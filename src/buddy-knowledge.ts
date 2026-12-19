@@ -25,7 +25,7 @@ export function plain(text: string, content?: Content): string {
 const SITE: Record<'nl' | 'en', string[]> = {
   nl: [
     'Schakel is een gratis leerplatform waarmee je snapt hoe techniek werkt, voor iedereen vanaf 8 jaar: hoe een computer rekent (van één lampje tot een eigen computer), hoe AI leert, hoe een netwerk werkt en hoe je een pc samenstelt, plus bordjes als de micro:bit, Pico en ESP32. Schakel is nog bèta.',
-    'Menu onderaan: Start (#start, met Begin met een vraag: geïllustreerde vragen die direct de bijbehorende les openen), Lessen (#leren, de leerpaden: Computer bouwen #pad-computer met alle lessen per hoofdstuk, en de paden Hoe AI werkt, Programmeren, Robots, Sensoren en slim huis, Pico op het prikbord, ESP32, Pc samenstellen, Hoe apparaten werken en Netwerk en veiligheid; elke les heeft een status: bezig, klaar of echt gebouwd), Bestellen (#bestellen, de onderdelen en je bestellijst), Begrippen (#begrippen, het woordenboek) en Meer (#meer: Mijn voortgang #voortgang, Mijn bouwprofiel #account, Wat is er nieuw #nieuw, Over Schakel #over, Bouwtest #bouwtest).',
+    'Menu onderaan: Start (#start, met Begin met een vraag: geïllustreerde vragen die direct de bijbehorende les openen), Lessen (#leren, de leerpaden: Computer bouwen #pad-computer met alle lessen per hoofdstuk, en de paden Hoe AI werkt, Programmeren, Robots, Sensoren en slim huis, Pico op het prikbord, ESP32, Pc samenstellen, Hoe apparaten werken, Netwerk en internet, Beveiliging en Ruimtevaart; elke les heeft een status: bezig, klaar of echt gebouwd), Bestellen (#bestellen, de onderdelen en je bestellijst), Begrippen (#begrippen, het woordenboek) en Meer (#meer: Mijn voortgang #voortgang, Mijn bouwprofiel #account, Wat is er nieuw #nieuw, Over Schakel #over, Bouwtest #bouwtest).',
     'Een les staat op #les-<nummer>. Een les loopt in vaste fasen: Doel, Theorie, Probeer, Voorspel, Bouw, Test, Snap en Verder. Bij Doel kies je Rustig (alle uitleg) of Snel (uitleg overslaan, de vraag blijft). Een stappenstrook bovenaan laat zien waar je bent. Oefenen bij een les staat op #oefenen-<nummer>. Een theoriemodule staat op #theorie-<naam>. Het proefbord, waar je zelf vrij bouwt, staat op #proefbord.',
     'Voortgang blijft op het toestel. Met een overzetcode (Meer, Mijn voortgang) neem je je voortgang mee naar een ander toestel. De site werkt ook zonder internet en als Android-app.',
   ],
@@ -63,7 +63,7 @@ export function knowledge(content: Content, lang: 'nl' | 'en'): string {
     out.push((en ? 'Understand: ' : 'Snap: ') + p(l.snap));
     for (const d of l.deeper) out.push((en ? 'Deeper: ' : 'Verdieping: ') + p(d.h) + ': ' + p(d.p));
     if (l.challenge) out.push((en ? 'Challenge: ' : 'Uitdaging: ') + p(l.challenge));
-    if (l.coach) out.push((en ? 'For parents and supervisors: ' : 'Voor ouders en begeleiders: ') + p(l.coach));
+    if (l.coach) out.push((en ? 'For anyone helping: ' : 'Voor wie meekijkt: ') + p(l.coach));
     if (l.parts.length) out.push((en ? 'Parts: ' : 'Onderdelen: ') + l.parts.map(([id, n]) => n + '× ' + (content.parts[id]?.name ?? id)).join(', '));
   });
   out.push('');

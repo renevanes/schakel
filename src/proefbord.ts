@@ -122,7 +122,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     return movePart(want, COLS.indexOf(to.col) - COLS.indexOf(h.col), to.row - h.row, rows, to.board - h.board);
   };
   /**
-   * Maakt het onderdeel dat er komt als je kind in gaatje at zet, zonder het neer te zetten.
+   * Maakt het onderdeel dat er komt als je een onderdeel van soort kind in gaatje at zet, zonder het neer te zetten.
    * from is het eerste gaatje als je de twee pootjes los aanwijst. why zegt waarom het niet kan.
    */
   const make = (kind: string, at: string, from?: string | null): { part: Part | null; why: string } => {
@@ -483,7 +483,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     if (board < 1 || board > boards || Math.abs(X[col] - x) > 9 || y < 4 || y > H) return null;
     return onBoard(board, holeName(col, Math.max(1, Math.min(rows, Math.round((y - 14) / 14) + 1))));
   };
-  /** Laat zien wat er komt als je kind in dit gaatje zet, in de weergave die nu open is. */
+  /** Laat zien wat er komt als je een onderdeel van soort kind in dit gaatje zet, in de weergave die nu open is. */
   const hoverAt = (kind: string, hole: string | null, x: number, y: number, art = '') => {
     const c = candidate(kind, hole);
     if (stage && !flat) stage.preview(c.part, c.ok); else flatPreview(c.part, c.ok);

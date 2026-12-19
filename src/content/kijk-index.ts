@@ -16,6 +16,7 @@ export const KIJK_LOAD: Record<string, () => Promise<PcLesson[]>> = {
   pcb: () => import('./pcbouw-lessen').then((m) => m.PCB_LESSONS),
   net: () => import('./netwerk-lessen').then((m) => m.NET_LESSONS),
   app: () => import('./apparaten-lessen').then((m) => m.APP_LESSONS),
+  bev: () => import('./beveiliging/pad').then((m) => m.BEV_LESSONS),
   reken: () => import('./reken-lessen').then((m) => m.REKEN_LESSONS),
   verhaal: () => import('./verhaal-lessen').then((m) => m.VERHAAL_LESSONS),
   diep: () => import('./diep-lessen').then((m) => m.DIEP_LESSONS),
@@ -25,6 +26,8 @@ export const KIJK_LOAD: Record<string, () => Promise<PcLesson[]>> = {
   ideeen: () => import('./ideeen-lessen').then((m) => m.IDEEEN_LESSONS),
   soft: () => import('./software-lessen').then((m) => m.SOFT_LESSONS),
   aip: () => import('./ai-programmeren-lessen').then((m) => m.AIP_LESSONS),
+  ruimte: () => import('./ruimtevaart-lessen').then((m) => m.RUIMTE_LESSONS),
   sdata: () => import('./sensor-data-lessen').then((m) => m.SDATA_LESSONS),
+  maak: () => import('./maken-uitleg-lessen').then((m) => m.MAAK_LESSONS),
   verhalen: () => import('./pad-verhaal').then((m) => m.PAD_VERHALEN.flatMap((v) => v.lessons)),
 };

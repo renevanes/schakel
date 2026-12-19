@@ -7,10 +7,13 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { APPARATEN_VERHAAL } from './pad-verhaal-apparaten';
+import { BEVEILIGING_VERHAAL } from './pad-verhaal-beveiliging';
+import { RUIMTEVAART_VERHAAL } from './pad-verhaal-ruimtevaart';
 import { multi, order } from './kijk-vragen';
+import { MEER_VERHALEN } from './meer-uitleg/verhalen';
 
 /** Het hoofdstuk Het verhaal per pad, met een eigen nummer. */
-export const PAD_VERHAAL_IDS = { programmeren: 19, robots: 20, sensoren: 21, pico: 22, esp32: 23, samenstellen: 24, netwerk: 25, apparaten: 28 } as const;
+export const PAD_VERHAAL_IDS = { programmeren: 19, robots: 20, sensoren: 21, pico: 22, esp32: 23, samenstellen: 24, netwerk: 25, apparaten: 28, beveiliging: 36, ruimtevaart: 37 } as const;
 export type VerhaalPad = keyof typeof PAD_VERHAAL_IDS;
 
 /** Een proefje in Het verhaal. */
@@ -401,7 +404,7 @@ const PICO: PadVerhaal = {
       ],
       widget: { w: 'pv-pin', h: ['Een uitgang en een ingang', 'An output and an input'], p: ['Links zet je pin GP15 op 1 of 0; daar zit een lampje aan. Rechts zit een knop aan pin GP14; houd hem ingedrukt en kijk wat het programma leest.', 'On the left you set pin GP15 to 1 or 0; a light is connected to it. On the right a button is connected to pin GP14; hold it down and look at what the program reads.'], goal: ['Zet het lampje aan, en laat het programma een 1 lezen op de knop.', 'Switch the light on, and make the program read a 1 on the button.'] },
       quiz: [
-        q(['Wat is een microcontroller?', 'What is a microcontroller?'], [['Een processor, geheugen en aansluitingen op één chip', 'A processor, memory and connections on one chip'], ['Een heel kleine laptop met een scherm en toetsen', 'A very small laptop with a screen and keys'], ['Een losse geheugenkaart waarop programma’s staan', 'A separate memory card that holds programs'], ['Een snoer dat een bordje met de computer verbindt', 'A lead that connects a board to the computer']], ['Alles om één programma te draaien zit op één chip. Daarom is hij klein en goedkoop.', 'Everything to run one program is on one chip. That is why it is small and cheap.']),
+        q(['Wat is een microcontroller?', 'What is a microcontroller?'], [['Een processor, geheugen en aansluitingen op één chip', 'A processor, memory and connections on one chip'], ['Een heel kleine laptop met een scherm en toetsen', 'A very small laptop with a screen and keys'], ['Een losse geheugenkaart waarop programma’s staan', 'A separate memory card that holds programs'], ['Een snoer dat een bordje met de computer verbindt', 'A wire that connects a board to the computer']], ['Alles om één programma te draaien zit op één chip. Daarom is hij klein en goedkoop.', 'Everything to run one program is on one chip. That is why it is small and cheap.']),
         q(['Een uitgangspin staat op 1. Wat is de spanning?', 'An output pin is set to 1. What is the voltage?'], [['3,3 volt', '3.3 volts'], ['0 volt', '0 volts'], ['230 volt', '230 volts'], ['1 volt', '1 volt']], ['Een 1 is de voedingsspanning van de Pico: 3,3 volt. Een 0 is 0 volt.', 'A 1 is the Pico’s supply voltage: 3.3 volts. A 0 is 0 volts.']),
         q(['Je drukt een knop in die aan een ingangspin en 3,3 volt zit. Wat leest het programma?', 'You press a button connected to an input pin and 3.3 volts. What does the program read?'], [['Een 1', 'A 1'], ['Een 0', 'A 0'], ['Het getal 33', 'The number 33'], ['Niets, een ingang leest geen knoppen', 'Nothing, an input does not read buttons']], ['Er komt spanning op de pin, dus leest hij een 1. Laat je los, dan trekt de zwakke stroomrem hem naar 0.', 'Voltage reaches the pin, so it reads a 1. Let go and the weak brake pulls it to 0.']),
       ],
@@ -674,7 +677,7 @@ const SAMENSTELLEN: PadVerhaal = {
 /* ---------------------------------------------------------------- Netwerk */
 const NETWERK: PadVerhaal = {
   pad: 'netwerk', id: PAD_VERHAAL_IDS.netwerk, titel: ['Hoe een bericht reist', 'How a message travels'],
-  sub: ['Hoe een bericht reist, wie er mee kan kijken en hoe bits door koper, glas en lucht gaan', 'How a message travels, who can look along and how bits go through copper, glass and air'],
+  sub: ['Hoe een bericht reist, wie er mee kan kijken en hoe bits door koper, glas en lucht gaan', 'How a message travels, who can listen in and how bits go through copper, glass and air'],
   end: ['Je weet nu hoe een bericht in stukjes over het internet reist en waar het onderweg kwetsbaar is. In het volgende hoofdstuk stuur je zelf bits over een draad.', 'You now know how a message travels across the internet in pieces and where it is vulnerable on the way. In the next chapter you send bits over a wire yourself.'],
   proeven: {
     'pv-bericht': { soort: 'volgorde', stappen: [
@@ -727,11 +730,11 @@ const NETWERK: PadVerhaal = {
     },
     {
       slug: 'verhaal-netwerk-wie-kijkt-mee',
-      title: ['Wie kan er meekijken?', 'Who can look along?'],
+      title: ['Wie kan er meekijken?', 'Who can listen in?'],
       goal: ['Ontdek waar een bericht onderweg kwetsbaar is, en hoe versleuteling, goede wachtwoorden en een scherp oog je beschermen.', 'Discover where a message is vulnerable on the way, and how encryption, good passwords and a sharp eye protect you.'],
-      learn: ['Onderweg gaat je bericht langs veel computers. Versleuteling maakt het onleesbaar voor wie meekijkt, maar de zwakste plek is vaak een mens die een wachtwoord of code weggeeft.', 'On the way your message passes many computers. Encryption makes it unreadable for anyone looking along, but the weakest spot is often a person who gives away a password or code.'],
+      learn: ['Onderweg gaat je bericht langs veel computers. Versleuteling maakt het onleesbaar voor wie meekijkt, maar de zwakste plek is vaak een mens die een wachtwoord of code weggeeft.', 'On the way your message passes many computers. Encryption makes it unreadable for anyone listening in, but the weakest spot is often a person who gives away a password or code.'],
       cards: [
-        card(['Een ansichtkaart', 'A postcard'], ['Een pakketje zonder versleuteling is als een ansichtkaart: iedereen die hem onderweg vasthoudt, kan meelezen. Je pakketje gaat langs je router, je provider en tientallen routers. Bij openbare wifi kan zelfs iemand in hetzelfde café meekijken.', 'A packet without encryption is like a postcard: anyone who holds it on the way can read along. Your packet passes your router, your provider and dozens of routers. On public wifi, even someone in the same café can look along.'],
+        card(['Een ansichtkaart', 'A postcard'], ['Een pakketje zonder versleuteling is als een ansichtkaart: iedereen die hem onderweg vasthoudt, kan meelezen. Je pakketje gaat langs je router, je provider en tientallen routers. Bij openbare wifi kan zelfs iemand in hetzelfde café meekijken.', 'A packet without encryption is like a postcard: anyone who holds it on the way can read along. Your packet passes your router, your provider and dozens of routers. On public wifi, even someone in the same café can listen in.'],
           ['Zonder versleuteling ziet elke computer op de route wat er in een pakketje staat. Op een open wifi-netwerk kan een ander apparaat de radiogolven opvangen. Daarom gebruikt bijna elke site nu versleuteling.', 'Without encryption every computer on the route sees what is in a packet. On an open wifi network another device can pick up the radio waves. That is why almost every site now uses encryption.'],
           ['Wie een verbinding kan afluisteren of ertussen kan gaan zitten (een man-in-het-midden), kan onversleutelde gegevens lezen en zelfs veranderen. Ook met versleuteling blijft zichtbaar met welke server je praat en hoeveel data er gaat.', 'Whoever can eavesdrop on a connection or sit in between (a man in the middle) can read and even change unencrypted data. Even with encryption, it stays visible which server you talk to and how much data goes back and forth.']),
         card(['Een slot dat alleen de ontvanger opent', 'A lock only the receiver opens'], ['Versleutelen is het bericht omzetten in onleesbare tekens, met een geheime sleutel. Alleen wie de goede sleutel heeft, kan het weer lezen. Het slotje naast een webadres betekent: dit gesprek is versleuteld.', 'Encrypting is turning the message into unreadable characters, with a secret key. Only whoever has the right key can read it again. The padlock next to a web address means: this conversation is encrypted.'],
@@ -770,14 +773,16 @@ const NETWERK: PadVerhaal = {
       widget: { w: 'pv-netwerk-kabel', h: ['Koper, glas of radio?', 'Copper, glass or radio?'], p: ['Kies bij elke verbinding of de bits als spanning door koper, als licht door glas of als radiogolf gaan.', 'For each connection, choose whether the bits travel as voltage through copper, as light through glass or as a radio wave.'], goal: ['Zet alle zes op de goede plek.', 'Put all six in the right place.'] },
       quiz: [
         q(['Waarom zijn de draadjes in een netwerkkabel om elkaar heen gedraaid?', 'Why are the wires in a network cable twisted around each other?'], [['Storing komt op beide even hard binnen en valt dan weg', 'Interference hits both equally and then cancels out'], ['Dan past de kabel beter door een buis in de muur', 'Then the cable fits better through a pipe in the wall'], ['Dan gaat het signaal sneller, want de weg is korter', 'Then the signal goes faster, as the path is shorter'], ['Dan is de kabel goedkoper, want er is minder koper nodig', 'Then the cable is cheaper, as it needs less copper']], ['De ontvanger kijkt naar het verschil tussen twee draadjes. Storing die op beide zit, telt dan niet mee.', 'The receiver looks at the difference between two wires. Interference on both then does not count.']),
-        q(['Waarom gebruiken kabels tussen werelddelen glas en geen koper?', 'Why do cables between continents use glass and not copper?'], [['Licht in glas gaat veel verder zonder zwak te worden', 'Light in glass goes much further without getting weak'], ['Glas is lichter dan water, dus de kabel blijft drijven', 'Glass is lighter than water, so the cable stays afloat'], ['Koper roest in zout water en is dan na een jaar kapot', 'Copper rusts in salt water and breaks within a year'], ['In glas kan niemand onderweg de bits stelen', 'In glass nobody on the way can steal the bits']], ['Een koperkabel mag zo’n 100 meter lang zijn, licht in glas gaat tientallen kilometers.', 'A copper cable can be about 100 metres long, light in glass travels tens of kilometres.']),
+        q(['Waarom gebruiken kabels tussen werelddelen glas en geen koper?', 'Why do cables between continents use glass and not copper?'], [['Licht in glas gaat veel verder zonder zwak te worden', 'Light in glass goes much further without getting weak'], ['Glas is lichter dan water, dus de kabel blijft drijven', 'Glass is lighter than water, so the cable stays afloat'], ['Koper roest in zeewater en is dan na een jaar kapot', 'Copper rusts in seawater and breaks within a year'], ['In glas kan niemand onderweg de bits stelen', 'In glass nobody on the way can steal the bits']], ['Een koperkabel mag zo’n 100 meter lang zijn, licht in glas gaat tientallen kilometers.', 'A copper cable can be about 100 metres long, light in glass travels tens of kilometres.']),
         multi(['Op welke manieren reizen bits van de ene computer naar de andere?', 'In what ways do bits travel from one computer to another?'], [['Als stroompjes door een koperdraad', 'As currents through a copper wire'], ['Als licht door glasvezel', 'As light through glass fibre'], ['Als radiogolf door de lucht', 'As a radio wave through the air'], ['Als geluid door een buis', 'As sound through a pipe'], ['Als warmte door een metalen plaat', 'As heat through a metal plate']], [0, 1, 2], ['Koper, glas en radio dragen allemaal enen en nullen. Welke je kiest, hangt af van hoe ver en hoe snel het moet. Zelfs met lichtsnelheid duurt een reis naar de andere kant van de wereld even.', 'Copper, glass and radio all carry ones and zeros. Which one you choose depends on how far and how fast it has to go. Even at the speed of light, a trip to the other side of the world takes a moment.']),
       ],
     },
   ],
 };
 
-export const PAD_VERHALEN: PadVerhaal[] = [PROGRAMMEREN, ROBOTS, SENSOREN, PICO, ESP32, SAMENSTELLEN, NETWERK, APPARATEN_VERHAAL];
+export const PAD_VERHALEN: PadVerhaal[] = [PROGRAMMEREN, ROBOTS, SENSOREN, PICO, ESP32, SAMENSTELLEN, NETWERK, APPARATEN_VERHAAL, BEVEILIGING_VERHAAL, RUIMTEVAART_VERHAAL];
+/* Meer uitleg vóór de vragen (18 dec 2026): extra kaarten achter de kaarten die de les al had. */
+for (const v of PAD_VERHALEN) for (const l of v.lessons) l.cards.push(...(MEER_VERHALEN[l.slug] ?? []));
 /** Het hoofdstuk Het verhaal van een pad, voor nl.ts, en.ts en paths.ts. */
 export const padVerhaalChapter = (v: PadVerhaal) => ({ key: String(v.id), title: v.titel, sub: v.sub, icon: 'story' });
 export const padVerhaalOf = (slug: string): PadVerhaal | undefined => PAD_VERHALEN.find((v) => v.lessons.some((l) => l.slug === slug));

@@ -2,6 +2,7 @@
  * Plaatjes die het idee van een les laten zien in plaats van het uit te leggen in zinnen:
  * de stroomweg als rondje, wat er gebeurt bij elke stand van de knoppen, en welke onderdelen je bij een stap pakt.
  */
+import { stapAantal } from './content/bouw';
 import { thumb } from './art';
 import { rebuilt } from './content/nagebouwd';
 import { realWorldIcon } from './real-world';
@@ -226,7 +227,7 @@ const screenBadge = (button: boolean): string =>
 
 /** Tijd, niveau en soort les als icoontjes. Tik of ga erop staan voor een uitlegvakje; de woorden staan er ook bij voor schermlezers. */
 export function metaBadges(L: Lesson, more = false, format: 'full' | 'essentials' = 'full'): string {
-  const [min, max, level] = L.estimate, built = L.steps.length > 0 && !L.tour;
+  const [min, max, level] = L.estimate, built = stapAantal(L) > 0 && !L.tour;
   const essentials = format === 'essentials';
   const b = (icon: string, text: string, label: string, body: string, cls = '') => badge(more, icon, text, label, body, cls);
   const list = [
@@ -237,7 +238,7 @@ export function metaBadges(L: Lesson, more = false, format: 'full' | 'essentials
   if (essentials) return '<ul class="badges cover-facts">' + list.slice(0, 2).join('') + '</ul>';
   const real = built ? rebuilt(L.slug) : undefined;
   if (real) list.push(b(ico('check'), t('Nagebouwd'), t('Echt nagebouwd op ') + real.date, t('Deze schakeling is met echte onderdelen nagebouwd en werkte.'), ' real'));
-  if (more && built) list.push(b(ico('steps'), String(L.steps.length), L.steps.length + t(' bouwstappen'), t('Zoveel stappen heeft het bouwen. Je ziet steeds één stap tegelijk.')));
+  if (more && built) list.push(b(ico('steps'), String(stapAantal(L)), stapAantal(L) + t(' bouwstappen'), t('Zoveel stappen heeft het bouwen. Je ziet steeds één stap tegelijk.')));
   if (more && L.parts.length) list.push(b(ico('parts'), String(L.parts.length), t('Onderdelen: ') + L.parts.length + t(' soorten'), t('Zoveel verschillende onderdelen gebruik je. Welke precies staat onder Dit heb je nodig.')));
   return '<ul class="badges">' + list.join('') + '</ul>';
 }

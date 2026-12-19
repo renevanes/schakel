@@ -110,7 +110,7 @@
   .hero2 .facts li + li::before { content: "·"; margin-right: 5px; }
   .hero2-cta .btn { padding-inline: 5px; font-size: .875rem; }
 }
-#paden, #vragen { scroll-margin-block-start: 60px; }
+#onderwerpen, #vragen { scroll-margin-block-start: 60px; }
 /* Probeer het meteen: één zin en de seinlamp, op een breed scherm naast elkaar. */
 .try-now { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); align-items: center; }
 @media (min-width: 820px) { .try-now { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 26px; } }
@@ -547,3 +547,34 @@ a.series-link { color: var(--brand); min-height: 32px; }
 .dp-say.ok { color: #1e7a3c; font-weight: 700; }
 .dp-say.bad { color: #a33; font-weight: 700; }
 .dp-uit { border-left: 4px solid var(--brand); }
+
+/* Start: zeven onderwerpen als ingang (keuze Rene, 18 dec 2026). Op een telefoon twee naast elkaar, breed vier. */
+.ow-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ow-grid > li { min-width: 0; }
+@media (min-width: 760px) { .ow-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+.ow-tile { display: flex; flex-direction: column; height: 100%; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); overflow: hidden; }
+.ow-tile:focus-visible { outline-offset: -4px; }
+.ow-tile:is(:hover, :focus-visible) { border-color: var(--pad); }
+.ow-art { display: grid; place-items: center; padding: 4px; background: color-mix(in srgb, var(--pad) 14%, var(--surface)); }
+.ow-art .sq-art { height: 76px; }
+@media (min-width: 760px) { .ow-art .sq-art { height: 104px; } }
+.ow-copy { display: flex; flex-direction: column; flex: 1; gap: 4px; padding: 10px 12px; min-width: 0; }
+.ow-copy small { color: color-mix(in srgb, var(--pad) 80%, var(--ink)); font-size: .85rem; font-weight: 700; }
+.ow-copy b { font: 700 1rem/1.25 var(--display); overflow-wrap: break-word; }
+.ow-foot { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; font-size: .82rem; color: var(--muted); }
+.ow-foot .ow-go { width: 26px; height: 26px; padding: 4px; margin-left: auto; border-radius: 50%; color: var(--pad); background: color-mix(in srgb, var(--pad) 12%, var(--surface)); }
+.ow-tile:is(:hover, :focus-visible) .ow-go { background: var(--pad); color: var(--surface); }
+/* Leer je voor je werk? */
+.ow-werk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.ow-werk { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 700; }
+.ow-werk span { flex: 1; min-width: 0; }
+.ow-werk .ic { flex: none; width: 22px; height: 22px; color: var(--brand); }
+.ow-werk:is(:hover, :focus-visible) { border-color: var(--brand); }
+/* Onderwerpscherm: losse hoofdstukken uit andere paden. */
+.ow-chs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ow-ch { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); border-left: 4px solid var(--pad); background: var(--surface); color: var(--ink); text-decoration: none; }
+.ow-ch > span { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ow-ch small { color: var(--muted); }
+.ow-ch .ic { flex: none; width: 20px; height: 20px; color: var(--pad); }
+.ow-head .kicker { color: color-mix(in srgb, var(--pad) 80%, var(--ink)); }
+.ow-vragen { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }

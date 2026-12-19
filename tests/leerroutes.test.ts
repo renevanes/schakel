@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen';
 import { readFileSync, readdirSync } from 'fs';
 import { nl } from '../src/content/nl';
 import { LEER_ROUTES, MATEN, type Maat } from '../src/content/leerroutes';
@@ -95,7 +96,7 @@ import { lessonTerms, ROUTE_TERMS_MAX, routeNewTerms, termSpots } from '../src/b
 
 /* Een route haalt lessen uit verschillende paden. Elk begrip moet in de route uitgelegd zijn vóór of bij het eerste gebruik. */
 describe('begrippen in een route', () => {
-  const modules = theoryModules(), spots = termSpots(nl, modules, 'nl', termMap(nl, modules, 'nl')), terms = lessonTerms(spots);
+  const modules = theoryModules(), spots = termSpots(nl, modules, 'nl', termMap(nl, modules, 'nl'), KIJK_TERMS), terms = lessonTerms(spots);
   it('elk begrip is in de route eerder uitgelegd, of staat als nieuw woord op het voorblad waar het voor het eerst voorkomt', () => {
     for (const r of LEER_ROUTES) for (const m of MATEN) {
       const slugs = routeItems(nl, r, m).map((x) => x.slug), explained = new Set<string>();

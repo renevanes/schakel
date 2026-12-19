@@ -12,6 +12,26 @@ import { VEILIG_VAKTERMEN } from './vaktermen/veilig';
 import { DATA_VAKTERMEN } from './vaktermen/data';
 import { SOFTWARE_VAKTERMEN } from './vaktermen/software';
 import { AI_VAKTERMEN } from './vaktermen/ai';
+import { GEHEIMSCHRIFT_VAKTERMEN } from './vaktermen/geheimschrift';
+import { DRAADLOOS_VAKTERMEN } from './vaktermen/draadloos';
+import { ENERGIE_VAK_VAKTERMEN } from './vaktermen/energie-vak';
+import { AI_SCHAAL_VAKTERMEN } from './vaktermen/ai-schaal';
+import { AI_DIEP_VAKTERMEN } from './vaktermen/ai-diep';
+import { SLEUTEL_VAKTERMEN } from './vaktermen/sleutels';
+import { CERTIFICAAT_VAKTERMEN } from './vaktermen/beveiliging-certificaten';
+import { INLOG_VAKTERMEN } from './vaktermen/beveiliging-inloggen';
+import { OPSLAG_VAKTERMEN } from './vaktermen/beveiliging-opslag';
+import { VERDEDIGEN_VAKTERMEN } from './vaktermen/beveiliging-verdedigen';
+import { WEB_VAKTERMEN } from './vaktermen/web-en-thuis';
+import { KIEZEN_VAKTERMEN } from './vaktermen/kiezen';
+import { LICHAAM_VAKTERMEN } from './vaktermen/lichaam';
+import { HEELAL_VAKTERMEN } from './vaktermen/heelal';
+import { RUIMTE_REKEN_VAKTERMEN } from './vaktermen/ruimte-reken';
+import { FPGA_VAKTERMEN } from './vaktermen/fpga';
+import { OS_VAKTERMEN } from './vaktermen/os';
+import { AI_PRAKTIJK_VAKTERMEN } from './vaktermen/ai-praktijk';
+import { AI_DENKEN_VAKTERMEN } from './vaktermen/ai-denken';
+import { MICRO_VAKTERMEN } from './vaktermen/microcontroller';
 
 export type VaktermText = [t: string, kid: string | null, s: string, x: string];
 export interface Vakterm { nl: VaktermText; w: { nl: string[]; en: string[] } }
@@ -202,7 +222,7 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   activatiefunctie: { nl: ['Activatiefunctie', 'de bocht in een neuron', 'Wat een neuron met zijn som doet voordat hij hem doorgeeft. Een bocht, zodat lagen samen meer kunnen dan één laag.', 'Bekende zijn de sigmoid (een zachte S van 0 naar 1), de ReLU (0 onder nul, daarboven de som zelf) en varianten als GELU en SwiGLU in taalmodellen. Zonder niet-lineaire activatie is een netwerk met veel lagen niet sterker dan één laag.'], w: { nl: ['activatiefunctie', 'activatie', 'ReLU', 'GELU', 'SwiGLU', 'sigmoid'], en: ['activation function', 'activation', 'ReLU', 'GELU', 'SwiGLU', 'sigmoid'] } },
   hyperparameter: { nl: ['Hyperparameter', 'instelling van het leren', 'Een instelling die de makers kiezen voordat het leren begint, zoals de leersnelheid of het aantal lagen. Het netwerk leert hem niet zelf.', 'Parameters zijn de gewichten en extraatjes die het netwerk leert; hyperparameters bepalen hoe dat leren gaat. Makers proberen er een paar uit op een aparte stapel voorbeelden en houden de beste.'], w: { nl: ['hyperparameter', 'hyperparameters'], en: ['hyperparameter', 'hyperparameters'] } },
   parameter: { nl: ['Parameter', 'gewicht', 'Een getal in een netwerk dat het leert: een gewicht of een extraatje (bias).', 'Het aantal parameters zegt hoe groot een model is. Jouw neuron heeft er 3, een cijferherkenner duizenden, een groot taalmodel honderden miljarden. Elke parameter kost 1 tot 4 bytes geheugen.'], w: { nl: ['parameter', 'parameters'], en: ['parameter', 'parameters'] } },
-  matrix: { nl: ['Matrix en vector', 'tabel en rij getallen', 'Een vector is een rij getallen, een matrix een tabel van getallen. Een laag van een netwerk is matrix maal vector.', 'Matrixvermenigvuldiging: elke uitgang is één rij van de matrix keer de vector, opgeteld. Neem je een stapel voorbeelden tegelijk (een batch), dan wordt het matrix maal matrix. Daar zijn GPU’s voor gebouwd.'], w: { nl: ['matrix', 'matrices', 'vector', 'vectoren', 'matrixvermenigvuldiging', 'batch', 'tensor', 'tensoren'], en: ['matrix', 'matrices', 'vector', 'vectors', 'matrix multiplication', 'batch', 'tensor', 'tensors'] } },
+  matrix: { nl: ['Matrix en vector', 'tabel en rij getallen', 'Een vector is een rij getallen, een matrix een tabel van getallen. Een laag van een netwerk is matrix maal vector.', 'Matrixvermenigvuldiging: elke uitgang is één rij van de matrix keer de vector, opgeteld. Neem je een stapel voorbeelden tegelijk (een batch), dan wordt het matrix maal matrix. Daar zijn GPU’s voor gebouwd.'], w: { nl: ['matrix', 'matrices', 'vector', 'vectoren', 'matrixvermenigvuldiging', 'tensor', 'tensoren'], en: ['matrix', 'matrices', 'vector', 'vectors', 'matrix multiplication', 'tensor', 'tensors'] } },
   token: { nl: ['Token', 'stukje tekst', 'Een stukje tekst waarmee een taalmodel rekent: een heel woord, een deel ervan of een leesteken.', 'Een taalmodel knipt tekst in tokens en geeft elk token een rij getallen (embedding). Een Engels woord is gemiddeld ongeveer 1,3 tokens. Rekenwerk en prijs van een taalmodel tel je per token.'], w: { nl: ['token', 'tokens'], en: ['token', 'tokens'] } },
 
   embedding: { nl: ['Embedding', 'woord als rij getallen', 'De rij getallen die een taalmodel bij een woord of token hoort. Woorden met dezelfde betekenis krijgen rijen die op elkaar lijken.', 'Alle embeddings samen vormen een tabel met één rij per token in de woordenschat, vaak met 1000 tot 10.000 getallen per rij. Ze worden geleerd zoals alle gewichten. Hoe dicht twee woorden bij elkaar liggen, meet men met de hoek tussen de rijen (cosinusgelijkenis).'], w: { nl: ['embedding', 'embeddings', 'cosinusgelijkenis', 'woordenschat'], en: ['embedding', 'embeddings', 'cosine similarity', 'vocabulary'] } },
@@ -341,6 +361,26 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   ...DATA_VAKTERMEN,
   ...SOFTWARE_VAKTERMEN,
   ...AI_VAKTERMEN,
+  ...GEHEIMSCHRIFT_VAKTERMEN,
+  ...DRAADLOOS_VAKTERMEN,
+  ...ENERGIE_VAK_VAKTERMEN,
+  ...AI_SCHAAL_VAKTERMEN,
+  ...AI_DIEP_VAKTERMEN,
+  ...SLEUTEL_VAKTERMEN,
+  ...CERTIFICAAT_VAKTERMEN,
+  ...INLOG_VAKTERMEN,
+  ...OPSLAG_VAKTERMEN,
+  ...VERDEDIGEN_VAKTERMEN,
+  ...WEB_VAKTERMEN,
+  ...KIEZEN_VAKTERMEN,
+  ...LICHAAM_VAKTERMEN,
+  ...HEELAL_VAKTERMEN,
+  ...RUIMTE_REKEN_VAKTERMEN,
+  ...FPGA_VAKTERMEN,
+  ...OS_VAKTERMEN,
+  ...AI_PRAKTIJK_VAKTERMEN,
+  ...AI_DENKEN_VAKTERMEN,
+  ...MICRO_VAKTERMEN,
   /* Pc samenstellen, deel Langer mee (17 dec 2026). */
   ewaste: { nl: ['E-waste', 'elektronisch afval', 'Apparaten met stroom of een stekker die weggegooid worden: van telefoon en laptop tot koelkast.', 'Er zitten waardevolle metalen in, zoals koper en goud, en stoffen die niet in het milieu mogen komen. Daarom lever je ze in bij een inleverpunt of de milieustraat, waar ze uit elkaar gehaald en gerecycled worden.'], w: { nl: ['e-waste', 'E-waste'], en: ['e-waste', 'E-waste'] } },
 };

@@ -19,7 +19,7 @@ export const MENS_TOEZICHT_ART: Record<string, Art[]> = {
   'ai-een-mens-beslist': [
     [['De AI doet een voorstel met een kans erbij. De mens weegt het en beslist.', 'The AI makes a proposal with a probability. The person weighs it and decides.'],
       ai(14, 40) + arrow(58, 57, 84, 57) + page(90, 28, 50, 58, 4) + tx(115, 104, '87%', 'mid small') + arrow(146, 57, 168, 57) + person(196, 62) + tx(196, 96, L('beslist', 'decides'), 'mid tiny')],
-    [['Hoe erger een fout en hoe lastiger te herstellen, hoe meer een mens meekijkt.', 'The worse a mistake and the harder to put right, the more a person looks along.'],
+    [['Hoe erger een fout en hoe lastiger te herstellen, hoe meer een mens meekijkt.', 'The worse a mistake and the harder to put right, the more closely a person must check.'],
       '<path d="M20 100H220" class="arrow"/>' + tx(30, 114, L('klein', 'small'), 'tiny') + tx(210, 114, L('groot', 'big'), 'tiny end') +
       box(24, 58, 56, 30) + tx(52, 77, L('mail', 'email'), 'mid tiny') + box(92, 44, 56, 44) + tx(120, 70, L('brief', 'letter'), 'mid tiny') + box(160, 22, 64, 66, 'hot') + tx(192, 50, L('baan', 'job'), 'mid tiny') + person(192, 78)],
     [['Blind vertrouwen: de navigatie zegt rechtdoor, ook al is daar water.', 'Blind trust: the satnav says straight on, even though there is water.'],

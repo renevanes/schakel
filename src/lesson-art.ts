@@ -10,15 +10,39 @@ import { AI_STAP_ART } from './lesson-art-stap';
 import { AI_VERDIEPING_ART } from './lesson-art-verdieping';
 import { VAK_ART } from './lesson-art-vak';
 import { AI_VAK_ART } from './lesson-art-ai-vak';
+import { AI_DIEP_ART } from './lesson-art-ai-diep';
 import { PAD_VERHAAL_ART } from './lesson-art-pad-verhaal';
 import { GESCHIEDENIS_ART } from './lesson-art-geschiedenis';
 import { APPARATEN_ART } from './lesson-art-apparaten';
+import { BEVEILIGING_ART } from './lesson-art-beveiliging';
+import { WEB_ART } from './lesson-art-web';
+import { KIEZEN_ART } from './lesson-art-kiezen';
+import { STORING_ART } from './lesson-art-storing';
+import { LICHAAM_ART } from './lesson-art-lichaam';
+import { HEELAL_ART } from './lesson-art-heelal';
+import { RUIMTE_REKEN_ART } from './lesson-art-ruimte-reken';
+import { MAAK_UITLEG_ART } from './lesson-art-maken-uitleg';
+import { RUIMTEVAART_ART } from './lesson-art-ruimtevaart';
 import { IDEEEN_ART } from './lesson-art-ideeen';
 import { SOFTWARE_ART } from './lesson-art-software';
 import { PRIVACY_ART } from './lesson-art-privacy';
 import { MENS_TOEZICHT_ART } from './lesson-art-mens-toezicht';
+import { CHATBOT_GEGEVENS_ART } from './lesson-art-chatbot-gegevens';
+import { DATA_VERTROUWEN_ART } from './lesson-art-data-vertrouwen';
+import { KETEN_ART } from './lesson-art-keten';
+import { DRAADLOOS_ART } from './lesson-art-draadloos';
+import { ENERGIE_VAK_ART } from './lesson-art-energie-vak';
+import { AI_SCHAAL_ART } from './lesson-art-ai-schaal';
 import { NEPSTEM_ART } from './lesson-art-nepstem';
 import { NIVEAU_ART } from './lesson-art-niveaus';
+import { MEER_ART } from './lesson-art-meer';
+import { ANALOOG_ART } from './lesson-art-analoog';
+import { FPGA_ART } from './lesson-art-fpga';
+import { OS_ART } from './lesson-art-os';
+import { AI_PRAKTIJK_ART } from './lesson-art-ai-praktijk';
+import { AI_DENKEN_ART } from './lesson-art-ai-denken';
+import { AI_ZIEN_ART } from './lesson-art-ai-zien';
+import { MAAK_BINNEN_ART } from './lesson-art-maken-binnen';
 import { cpu, fan, mobo, ram, ssd } from './lesson-art-pc-delen';
 import './lesson-art.css';
 
@@ -444,7 +468,7 @@ const AI: Record<string, Art[]> = {
   'ai-zo-wordt-een-chatbot-gemaakt': [
     [['Tekst wordt stukjes (tokens), en elk stukje wordt een rij getallen.', 'Text becomes pieces (tokens), and each piece becomes a row of numbers.'],
       ['kat', 'poes', 'fiets'].map((c, i) => '<rect x="14" y="' + (18 + i * 32) + '" width="60" height="24" rx="5" class="code"/>' + tx(44, 34 + i * 32, L(c, ['cat', 'kitty', 'bike'][i]), 'mid tiny codetx') + '<path d="M78 ' + (30 + i * 32) + 'h16" class="arrow"/>' + tx(100, 34 + i * 32, ['0.8 0.1 0.6', '0.7 0.2 0.6', '0.1 0.9 0.2'][i], 'tiny')).join('')],
-    [['Bij voortrainen leest het model een enorme stapel tekst en raadt het steeds het volgende stukje.', 'In pre-training the model reads an enormous pile of text and keeps guessing the next piece.'],
+    [['Bij voortrainen leest het model een enorme stapel tekst en raadt het steeds het volgende stukje.', 'In pretraining the model reads an enormous pile of text and keeps guessing the next piece.'],
       Array.from({ length: 7 }, (_, i) => '<rect x="' + (20 + (i % 2) * 6) + '" y="' + (96 - i * 12) + '" width="90" height="10" rx="2" class="book b' + (i % 3) + '"/>').join('') + '<path d="M124 56h16m-6-6 6 6-6 6" class="arrow"/>' +
       [0, 1, 2, 3].map((i) => '<rect x="' + (150 + (i % 2) * 38) + '" y="' + (30 + Math.floor(i / 2) * 34) + '" width="32" height="26" rx="3" class="chip"/>').join('')],
     [['Mensen kiezen het betere van twee antwoorden. Het model krijgt daar een beloning voor.', 'People choose the better of two answers. The model gets a reward for that.'],
@@ -947,7 +971,7 @@ const SEC: Record<string, Art[]> = {
       urlBar(20, 40, 'mijnbank-inloggen.xyz') + lock(38, 46) + '<path d="M54 70H200" class="redflag"/>' + tx(120, 100, L('slotje ≠ betrouwbaar', 'padlock ≠ trustworthy'), 'mid small')],
   ],
   'net-tweestaps': [
-    [['Wat je weet, kan uitlekken: via een nepbericht, een gelekte lijst of iemand die meekijkt.', 'What you know can leak: through a fake message, a leaked list or someone looking along.'],
+    [['Wat je weet, kan uitlekken: via een nepbericht, een gelekte lijst of iemand die meekijkt.', 'What you know can leak: through a fake message, a leaked list or someone looking over your shoulder.'],
       bubble(20, 24, 80, 34) + tx(60, 46, '••••••', 'mid') + '<path d="M110 50h40m-6-6 6 6-6 6" class="arrow"/>' + '<circle cx="190" cy="44" r="14" class="screen"/><path d="M168 94a22 22 0 0 1 44 0" class="w"/>'],
     [['Drie soorten bewijs: iets wat je weet, hebt of bent.', 'Three kinds of proof: something you know, have or are.'],
       bubble(14, 26, 56, 30) + tx(42, 46, '••••', 'mid small') + tx(42, 100, L('weet', 'know'), 'mid small') +
@@ -1012,7 +1036,7 @@ const SEC: Record<string, Art[]> = {
   'net-gijzelsoftware': [
     [['Gijzelsoftware versleutelt al je bestanden. Alleen de aanvaller heeft de sleutel.', 'Ransomware encrypts all your files. Only the attacker has the key.'],
       doc(20, 24, 4) + doc(76, 24, 4) + doc(132, 24, 4) + lock(43, 64) + lock(99, 64) + lock(155, 64) + '<circle cx="210" cy="50" r="10" class="key k0"/><path d="M210 60v26" class="w key-line k0"/>'],
-    [['Het komt meestal binnen via een bijlage of link in een nepmail.', 'It mostly gets in through an attachment or link in a fake mail.'],
+    [['Het komt meestal binnen via een bijlage of link in een nepmail.', 'It mostly gets in through an attachment or link in a fake email.'],
       '<rect x="30" y="24" width="110" height="70" rx="4" class="paper"/><path d="M30 24l55 36 55-36" class="w"/>' + '<path d="M150 60h30m-6-6 6 6-6 6" class="arrow"/>' + device(206, 60, '')],
     [['Betalen geeft niet zeker een werkende sleutel, en houdt de bende aan het werk.', 'Paying does not surely give a working key, and keeps the gang working.'],
       bubble(20, 16, 200, 44) + tx(120, 44, L('Betaal, dan krijg je de sleutel', 'Pay, and you get the key'), 'mid small') + tx(120, 96, '?', 'mid big')],
@@ -1243,9 +1267,25 @@ const NET_VAK: Record<string, Art[]> = {
   ],
 };
 
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...ALT, ...SEC_VAK, ...NET_VAK, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART, ...SOFTWARE_ART, ...PRIVACY_ART, ...MENS_TOEZICHT_ART, ...NEPSTEM_ART };
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...ALT, ...SEC_VAK, ...NET_VAK, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...BEVEILIGING_ART, ...RUIMTEVAART_ART, ...IDEEEN_ART, ...SOFTWARE_ART, ...PRIVACY_ART, ...MENS_TOEZICHT_ART, ...CHATBOT_GEGEVENS_ART, ...DATA_VERTROUWEN_ART, ...KETEN_ART, ...DRAADLOOS_ART, ...ENERGIE_VAK_ART, ...AI_SCHAAL_ART, ...WEB_ART };
+/* Deep dive Hoe AI werkt (18 dec 2026): op een eigen regel, zodat nieuwe hoofdstukken elkaar niet in de weg zitten. */
+Object.assign(CARDS, AI_DIEP_ART);
+Object.assign(CARDS, KIEZEN_ART);
+Object.assign(CARDS, STORING_ART);
+Object.assign(CARDS, LICHAAM_ART);
+Object.assign(CARDS, HEELAL_ART);
+Object.assign(CARDS, RUIMTE_REKEN_ART);
+Object.assign(CARDS, MAAK_UITLEG_ART);
+Object.assign(CARDS, ANALOOG_ART);
+Object.assign(CARDS, FPGA_ART);
+Object.assign(CARDS, OS_ART);
+Object.assign(CARDS, AI_PRAKTIJK_ART);
+Object.assign(CARDS, AI_DENKEN_ART);
+Object.assign(CARDS, AI_ZIEN_ART);
+Object.assign(CARDS, MAAK_BINNEN_ART);
+Object.assign(CARDS, NEPSTEM_ART);
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
-for (const [slug, extra] of [...Object.entries(AI_VERDIEPING_ART), ...Object.entries(NIVEAU_ART)]) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
+for (const [slug, extra] of [...Object.entries(AI_VERDIEPING_ART), ...Object.entries(NIVEAU_ART), ...Object.entries(MEER_ART)]) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {
   const a = CARDS[slug]?.[n];
   return a ? artFigure(lang === 'en' ? a[0][1] : a[0][0], a[1]) : '';

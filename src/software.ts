@@ -4,6 +4,7 @@
  */
 import { APP_START, APP_STEPS, BUG_AT, BUG_LINES, DISCOUNT_FROM, LAST_GOOD, PROMPTS, SOFT_CHAPTER, SOFT_LESSONS, SQUARE_SIZES, TEST_AMOUNTS, VAR_LINES, VAR_NAMES, VERSIONS } from './content/software-lessen';
 import { AGENT_KEUZES, AGENT_LOG, AIP_CHAPTER, AIP_LESSONS, CONTEXT, RISICO, UITLEG, VERZINT, VOORSPEL, type AipRegel, type AipRonde } from './content/ai-programmeren-lessen';
+import { KETEN_STAPPEN } from './content/vertrouwen-lessen';
 import type { Words } from './content/pc-lessen';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -237,15 +238,16 @@ const WIDGETS: Record<string, Widget> = {
   risico: regels(RISICO, () => t('Tik op de regels die riskant zijn.'), () => t('Alle drie gevonden. Het programma werkte, maar was niet veilig.')),
   context, agent,
   opdracht: twoWayWidget(PROMPTS.map((x) => ({ what: x.what, yes: x.clear })), ['check', () => t('Duidelijk')], ['x', () => t('Te vaag')], () => t('Alles goed. Zeg wat, voor wie, wat niet en wanneer het klaar is.')),
+  keten: twoWayWidget(KETEN_STAPPEN.map((x) => ({ what: x.what, yes: x.helpt })), ['check', () => t('Helpt veilig blijven')], ['x', () => t('Risico')], () => t('Alles goed. Overzicht houden en snel bijwerken maken gedeelde bouwstenen sterk.')),
 };
 
 const SOFT_SET: KijkSet = {
-  lessons: SOFT_LESSONS, chapter: SOFT_CHAPTER, home: '#pad-programmeren', widgets: WIDGETS,
+  lessons: SOFT_LESSONS, chapter: SOFT_CHAPTER, home: '#pad-maken', widgets: WIDGETS,
   cover: () => '',
   end: t('Je weet nu hoe software in elkaar zit: vakjes met een naam, stukjes die je hergebruikt, apps die met servers praten, en hoe je met AI software maakt, test en bewaart.'),
 };
 const AIP_SET: KijkSet = {
-  lessons: AIP_LESSONS, chapter: AIP_CHAPTER, home: '#pad-programmeren', widgets: WIDGETS,
+  lessons: AIP_LESSONS, chapter: AIP_CHAPTER, home: '#pad-maken', widgets: WIDGETS,
   cover: () => '',
   end: t('Je weet nu hoe een AI code schrijft, wat hij van je project moet weten, hoe je zijn code leest, test en controleert op verzonnen en onveilige stukken.'),
 };

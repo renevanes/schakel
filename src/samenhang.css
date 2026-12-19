@@ -1,0 +1,38 @@
+/* Samenhangskaart (#kaart) en keuzehulp Waar begin ik? (#keuze). */
+.map-stage { padding: 14px; overflow: hidden; }
+.map-svg { width: 100%; height: auto; display: block; }
+.map-edge { stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 4; }
+.map-edge.is-lit { stroke: var(--brand); stroke-dasharray: none; stroke-width: 2.5; }
+.map-node { text-decoration: none; }
+.map-box { fill: var(--bg); stroke: var(--pad, var(--brand)); stroke-width: 1.75; transition: stroke-color .15s, fill .15s; }
+.map-node.is-on .map-box { fill: color-mix(in srgb, var(--pad, var(--brand)) 12%, var(--surface)); stroke-width: 2.25; }
+.map-node:hover .map-box, .map-node:focus-visible .map-box { fill: color-mix(in srgb, var(--pad, var(--brand)) 14%, var(--surface)); stroke-width: 2.5; }
+.map-fill { fill: var(--pad, var(--brand)); }
+.map-title { fill: var(--ink); font-family: var(--display); font-size: 12px; font-weight: 700; text-anchor: middle; }
+.map-sub { fill: var(--muted); font-family: var(--mono); font-size: 10px; text-anchor: middle; }
+
+.map-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 640px) { .map-list { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
+.map-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--pad, var(--brand)); border-radius: 12px; background: var(--bg); color: var(--ink); text-decoration: none; }
+.map-item:hover { border-color: var(--pad, var(--brand)); }
+.map-item .icon { width: 28px; height: 28px; flex: 0 0 auto; color: var(--pad, var(--brand)); }
+.map-item span { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+.map-item b { font-size: .95rem; }
+.map-item small { color: var(--muted); font-size: .82rem; }
+.map-item .ic { flex: 0 0 auto; color: var(--muted); }
+
+.keuze-grid { display: grid; gap: 8px; }
+@media (min-width: 560px) { .keuze-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 780px) { .keuze-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.keuze-opt { display: flex; align-items: flex-start; gap: 10px; text-align: left; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); cursor: pointer; font: inherit; }
+.keuze-opt .ic { flex: 0 0 auto; margin-top: 2px; color: var(--brand); }
+.keuze-opt span { display: grid; gap: 2px; min-width: 0; }
+.keuze-opt b { font-size: .95rem; }
+.keuze-opt small { color: var(--muted); font-size: .82rem; line-height: 1.35; }
+.keuze-opt.is-on { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, var(--surface)); }
+.keuze-hit { border-left: 4px solid var(--pad, var(--brand)); }
+.keuze-head { display: flex; align-items: center; gap: 12px; }
+.keuze-head .icon { width: 34px; height: 34px; flex: 0 0 auto; color: var(--pad, var(--brand)); }
+.keuze-head h2 { margin: 0; font-size: 1.15rem; }
+.keuze-head .note { margin: 2px 0 0; }
+.learn-tools { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -13,7 +13,9 @@ import { displaySwitch } from './display-menu';
 import { kindTag, lessonCover, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup, paceChoice } from './lesson-kind';
 import { parseCourseHash, parseLessonHash } from './course-route';
 import { renderReactions } from './reacties';
-import { courseCheck, recordCourseCheck, chapterDeeper, lessonTheory, pace, setPace, skipped, theoryScreens } from './lesson-theory';
+import { pace, setPace } from './pace';
+import { skipped } from './lesson-kind';
+import { les } from './les-laden';
 import { renderField } from './field';
 import { projects } from './project-routes';
 import { renderPcLesson } from './pc';
@@ -48,10 +50,8 @@ import { lessonScene, samStairAction, sceneKind } from './lesson-scenes';
 import { highlightMotion, motionSnapshot } from './learning-motion';
 import { videos } from './content/videos';
 import { SELF_BUILD, twinOf } from './content/zelf-bouwen';
-import { lessonModules, renderModule } from './theory';
 import { GAMES, gameIcon } from './games';
 import { renderGame } from './games';
-import { renderExercises } from './exercises';
 import { leaveProefbord, onProefbord, renderProefbord, VARIANTS, type BoardSession } from './proefbord';
 import { kijkLesson, pathOfLesson } from './paths';
 import { herkomstVoor, lesPlek, onthoudHerkomst, plekKop } from './les-plek';
@@ -62,6 +62,7 @@ import { renderSamen } from './samen';
 import { renderGroups } from './groep';
 import { easierButton, levelPill, levelSwitch } from './levels';
 import { renderPuzzle } from './puzzle';
+import { renderOnderwerp, renderRoutes } from './onderwerp-page';
 import { boardExplorer, computerSim, renderAbout, renderCity, renderLearned, renderWorkshop, renderHome, renderQuestions, renderQuestion, renderLearn, renderPath, renderPathInfo, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { stepArts } from './step-art';
 import { termArt } from './term-art';
@@ -71,7 +72,8 @@ import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, r
 import { proefCard } from './proberen';
 import { diagramDelen, diagramDoos, diagramFor, diagramLegend, diagramSvg, groupLegend } from './poorten';
 import { lampOrder, proefDone, proefHints, proevenFor, stepState } from './proberen-core';
-import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
+import { bouwKlaar } from './bouw-laden';
+import { loadBouwLessen, levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { REPLACED_LESSONS } from './progress-core';
 import { lessonTermsSheet, newChipNote, noteBox, notesBar, priorKnowledge, routeTermsNote, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
@@ -84,6 +86,17 @@ import { startStats } from './statistiek';
 import { ZONDER_DIENSTEN } from './pakket';
 import { rebuilt } from './content/nagebouwd';
 import { VERPLAATST } from './content/verplaatst';
+
+/* De theorie en de uitleg per les laden pas met de bouwlessen (les-laden.ts). */
+type LT = typeof import('./lesson-theory');
+const courseCheck: LT['courseCheck'] = (...a) => les().lessonTheory.courseCheck(...a);
+const recordCourseCheck: LT['recordCourseCheck'] = (...a) => les().lessonTheory.recordCourseCheck(...a);
+const chapterDeeper: LT['chapterDeeper'] = (...a) => les().lessonTheory.chapterDeeper(...a);
+const lessonTheory: LT['lessonTheory'] = (...a) => les().lessonTheory.lessonTheory(...a);
+const theoryScreens: LT['theoryScreens'] = (...a) => les().lessonTheory.theoryScreens(...a);
+const lessonModules: typeof import('./theory')['lessonModules'] = (...a) => les().theory.lessonModules(...a);
+const renderModule: typeof import('./theory')['renderModule'] = (...a) => les().theory.renderModule(...a);
+const renderExercises: typeof import('./exercises')['renderExercises'] = (...a) => les().exercises.renderExercises(...a);
 
 /** Eerlijk over de les: echt nagebouwd, of alleen op het scherm nagerekend. */
 function rebuiltNote(slug: string): string {
@@ -460,7 +473,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           (lvl(2) ? '<details class="card fold"' + (level === 'maker' ? ' open' : '') + '><summary>' + t('Voor de echte bouwer') + '</summary>' + lvl(2) + '</details>' : '') +
           (L.parts.length ? '<details class="card fold"><summary>' + t('Dit heb je nodig') + '</summary><ul class="need">' + L.parts.map(([p, n]) => partRow(p, n)).join('') + '</ul><p class="note">' + t('Richtprijzen. De oudste prijs is nagekeken op ') + C.checked + '.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
           (projects.some(p => p.lessons.at(-1) === L.slug) ? '<a class="btn" href="#werktafel-' + projects.find(p => p.lessons.at(-1) === L.slug)!.key + '-1">' + t('Test je bouwwerk met vier proeven') + '</a>' : '') +
-          '<details class="card fold"><summary>' + t('Voor de begeleider') + '</summary><p>' + L.coach + '</p></details>' +
+          '<details class="card fold"><summary>' + t('Voor wie meekijkt') + '</summary><p>' + L.coach + '</p></details>' +
           /* Meteen door naar de volgende les, met Terug ernaast, in de vaste balk onderin (wens Rene, 14 dec 2026). */
           nextRow;
       }
@@ -736,6 +749,8 @@ function syncNotes(): void {
   saveNotes(notes);
 }
 function showTerm(id: string): void {
+  /* Waar een begrip staat, rekent Schakel uit de lessen zelf uit: die moeten er dan zijn (laden per pad). */
+  if (!bouwKlaar()) { void loadBouwLessen().then(() => showTerm(id)); return; }
   current = id;
   sheetBox.innerHTML = (notes.ids.length ? notesBar(notes.ids, id) : '') + termSheet(id) + (isPinned(notes, id) ? noteBox(id, notes.text[id] ?? '') : '');
   sheet.classList.add('open');
@@ -754,6 +769,7 @@ document.addEventListener('click', (e) => {
     showTerm(current);
     return;
   }
+  if (target.closest('[data-lesson-terms]') && !bouwKlaar()) { void loadBouwLessen().then(() => target.click()); return; }
   if (target.closest('[data-lesson-terms]')) {
     current = undefined;
     sheetBox.innerHTML = lessonTermsSheet();
@@ -777,7 +793,7 @@ sheet.addEventListener('input', (e) => {
   if (box) { notes = { ...notes, text: { ...notes.text, [box.dataset.noteText!]: box.value } }; saveNotes(notes); }
 });
 if (notes.open && notes.cur) showTerm(notes.cur); else syncNotes();
-sheet.addEventListener('input', (e) => { const f = (e.target as HTMLElement).closest<HTMLInputElement>('[data-term-find]'); if (f) showTermHits($('[data-term-hits]', sheet), f.value); });
+sheet.addEventListener('input', (e) => { const f = (e.target as HTMLElement).closest<HTMLInputElement>('[data-term-find]'); if (f) void loadBouwLessen().then(() => showTermHits($('[data-term-hits]', sheet), f.value)); });
 sheet.addEventListener('click', (e) => {
   const fix = (e.target as HTMLElement).closest<HTMLElement>('[data-term-q]'), f = sheet.querySelector<HTMLInputElement>('[data-term-find]');
   if (fix && f) { f.value = fix.dataset.termQ!; showTermHits($('[data-term-hits]', sheet), f.value); }
@@ -788,7 +804,11 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   projecten: { tab: 'leren', render: renderProjects },
   start: { tab: 'start', render: renderHome },
   vragen: { tab: 'start', render: renderQuestions },
+  onderwerp: { tab: 'start', render: () => renderOnderwerp(location.hash.replace(/^#onderwerp-/, '')) },
+  routes: { tab: 'leren', render: renderRoutes },
   leren: { tab: 'leren', render: renderLearn },
+  kaart: { tab: 'leren', render: () => { import('./samenhang').then((m) => { if (location.hash === '#kaart') { m.renderKaart(); document.title = t('Samenhangskaart') + t(' · Schakel'); } }); } },
+  keuze: { tab: 'leren', render: () => { import('./samenhang').then((m) => { if (location.hash === '#keuze') { m.renderKeuze(); document.title = t('Waar begin ik?') + t(' · Schakel'); } }); } },
   stad: { tab: 'leren', render: renderCity },
   puzzel: { tab: 'leren', render: renderPuzzle },
   werkplaats: { tab: 'meer', render: renderWorkshop, sub: true },
@@ -873,9 +893,31 @@ const renderVerhaalLesson = (h: string): void => later(kijk(() => import('./verh
 const renderGeschiedenisLesson = (h: string): void => later(kijk(() => import('./geschiedenis')), (x) => x.renderGeschiedenisLesson(h));
 const renderToekomstLesson = (h: string): void => later(kijk(() => import('./geschiedenis')), (x) => x.renderToekomstLesson(h));
 const renderAppLesson = (h: string): void => later(kijk(() => import('./apparaten')), (x) => x.renderAppLesson(h));
+const renderBevLesson = (h: string): void => later(kijk(() => import('./beveiliging')), (x) => x.renderBevLesson(h));
+const renderRuimteLesson = (h: string): void => later(kijk(() => import('./ruimtevaart')), (x) => x.renderRuimteLesson(h));
+const renderMaakLesson = (h: string): void => later(kijk(() => import('./maken-uitleg')), (x) => x.renderMaakLesson(h));
 const renderSensorDataLesson = (h: string): void => later(kijk(() => import('./sensor-data')), (x) => x.renderSensorDataLesson(h));
 
+/**
+ * Laden per pad (keuze Rene, 18 dec 2026): deze schermen hebben genoeg aan de lijst van de bouwlessen.
+ * Alle andere schermen wachten eerst tot de bouwlessen zelf binnen zijn (loadBouwLessen).
+ */
+const LICHT = /^#?(start|leren|vragen|routes|onderwerp-.*|kaart|keuze|stad|meer|over|over-.*|nieuw|bestellen|bestellen-.*|spullen-.*|pad-.*|route-.*|(pc|ai|pcb|net|reken|diep|vak|verhaal|geschiedenis|toekomst|idee|prog|app|data|ruimte)-.*)?$/;
+let routeNr = 0;
 function route(): void {
+  const nr = ++routeNr;
+  const later = (): void => { void loadBouwLessen().then(() => { if (nr === routeNr) routeNow(); }); };
+  /* Volg je een route (?via=), dan toont het voorblad de nieuwe woorden in je route: die rekent Schakel uit de lessen zelf uit. */
+  const licht = LICHT.test(location.hash.split('?')[0]) && !/[?&]via=/.test(location.hash);
+  if (!bouwKlaar() && !licht) { later(); return; }
+  try { routeNow(); } catch (e) {
+    /* Vroeg een licht scherm toch iets uit een bouwles: laad de lessen en teken het opnieuw. */
+    if (bouwKlaar() || !String(e).includes('Bouwles nog niet geladen')) throw e;
+    console.warn('Schakel: bouwlessen nodig voor %s', location.hash, (e as Error).stack);
+    later();
+  }
+}
+function routeNow(): void {
   leaveLessonLinks();
   const renamed = RENAMED[location.hash.slice(1).split('?')[0]];
   if (renamed) { location.replace('#' + renamed); return; }
@@ -889,14 +931,14 @@ function route(): void {
   view.classList.remove('les'); document.body.classList.remove('lesmodus');
   view.classList.toggle('wide', /^#(les-|code|robot|uitdaging-)/.test(location.hash));
   /* Start, Lessen en de padpagina's zijn op een groot scherm breder, met de padkaarten naast elkaar. */
-  view.classList.toggle('broad', /^#?(start|vragen|vraag-.*|leren|stad|pad-.*|route-.*|over-.*|spullen-.*)?$/.test(location.hash));
+  view.classList.toggle('broad', /^#?(start|vragen|vraag-.*|onderwerp-.*|routes|leren|kaart|keuze|stad|pad-.*|route-.*|over-.*|spullen-.*)?$/.test(location.hash));
   const raw = (location.hash || '#start').slice(1), addr = readLessonAddress(raw);
-  const h = raw.includes('?') && (addr.via || new URLSearchParams(raw.split('?', 2)[1]).has('stap')) && /^(code-|pc-|ai-|pcb-|net-|reken-|diep-|vak-|verhaal-|geschiedenis-|toekomst-|idee-|prog-|app-|data-)/.test(addr.base) ? addr.base : raw, m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('route-') || h.startsWith('over-') || h.startsWith('spullen-') || h.startsWith('verhaal-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('reken-') || h.startsWith('diep-') || h.startsWith('vak-') || h.startsWith('geschiedenis-') || h.startsWith('toekomst-') || h.startsWith('app-') || h.startsWith('data-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h.startsWith('denkpuzzel-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('geleerd-') || h.startsWith('diploma-') ? PAGES.geleerd : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('zoeken') ? PAGES.zoeken : h.startsWith('reacties-') ? PAGES.reacties : PAGES[h]) ?? PAGES.start;
+  const h = raw.includes('?') && (addr.via || new URLSearchParams(raw.split('?', 2)[1]).has('stap')) && /^(code-|pc-|ai-|pcb-|net-|reken-|diep-|vak-|verhaal-|geschiedenis-|toekomst-|idee-|prog-|app-|data-|bev-|ruimte-)/.test(addr.base) ? addr.base : raw, m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('route-') || h.startsWith('over-') || h.startsWith('spullen-') || h.startsWith('verhaal-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('reken-') || h.startsWith('diep-') || h.startsWith('vak-') || h.startsWith('geschiedenis-') || h.startsWith('toekomst-') || h.startsWith('app-') || h.startsWith('data-') || h.startsWith('bev-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h.startsWith('denkpuzzel-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('geleerd-') || h.startsWith('diploma-') ? PAGES.geleerd : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('zoeken') ? PAGES.zoeken : h.startsWith('reacties-') ? PAGES.reacties : h.startsWith('onderwerp-') ? PAGES.onderwerp : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
   const board = /^proefbord-(les|bewerk)-(.+)$/.exec(h), boardLesson = board ? C.lessons.find((l) => l.slug === board[2]) : undefined;
   if (h.startsWith('vraag-')) renderQuestion(h.slice(6));
-  else if (boardLesson && onProefbord(boardLesson)) renderProefbord({ lesson: boardLesson, mode: board![1] === 'les' ? 'bouw' : 'bewerk' }); else if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderPath('computer', +chapter[1]); else if (h.startsWith('over-')) renderPathInfo(h.slice(5), 'leer'); else if (h.startsWith('spullen-')) renderPathInfo(h.slice(8), 'spullen'); else if (h.startsWith('pad-')) renderPath(h.slice(4)); else if (h.startsWith('route-')) renderRoute(h.slice(6)); else if (h === 'code') renderCodeLab(); else if (h.startsWith('code-deel-')) renderCodeLab({ shared: h.slice(10) }); else if (h === 'robotlab') renderCodeLab({ robot: true }); else if (h.startsWith('robot-deel-')) { const x = h.slice(11), i = x.indexOf('-'); renderCodeLab({ robot: true, worldKey: x.slice(0, i), shared: x.slice(i + 1) }); } else if (h.startsWith('uitdaging-')) renderCodeLab({ challenge: h.slice(10) }); else if (h.startsWith('denkpuzzel-')) renderDenkpuzzel(h.slice(11)); else if (h === 'samen') renderSamen(); else if (h === 'groep' || h.startsWith('groep-')) renderGroups(h); else if (h.startsWith('code-')) renderCodeLesson(h.slice(5)); else if (h.startsWith('pc-')) renderPcLesson(h); else if (h.startsWith('ai-')) renderAiLesson(h); else if (h.startsWith('pcb-')) renderPcbLesson(h); else if (h.startsWith('net-')) renderNetLesson(h); else if (h.startsWith('reken-')) renderRekenLesson(h); else if (h.startsWith('verhaal-')) renderVerhaalLesson(h); else if (h.startsWith('diep-')) renderDiepLesson(h); else if (h.startsWith('vak-')) renderVakLesson(h); else if (h.startsWith('geschiedenis-')) renderGeschiedenisLesson(h); else if (h.startsWith('toekomst-')) renderToekomstLesson(h); else if (h.startsWith('idee-')) renderIdeeenLesson(h); else if (h.startsWith('prog-')) renderSoftwareLesson(h); else if (h.startsWith('app-')) renderAppLesson(h); else if (h.startsWith('data-')) renderSensorDataLesson(h); else if (h.startsWith('begrip-')) renderTerm(h.slice(7)); else if (m) renderLesson(m.id, m.work); else page.render();
+  else if (boardLesson && onProefbord(boardLesson)) renderProefbord({ lesson: boardLesson, mode: board![1] === 'les' ? 'bouw' : 'bewerk' }); else if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderPath('computer', +chapter[1]); else if (h.startsWith('over-')) renderPathInfo(h.slice(5), 'leer'); else if (h.startsWith('spullen-')) renderPathInfo(h.slice(8), 'spullen'); else if (h.startsWith('pad-')) renderPath(h.slice(4)); else if (h.startsWith('route-')) renderRoute(h.slice(6)); else if (h === 'code') renderCodeLab(); else if (h.startsWith('code-deel-')) renderCodeLab({ shared: h.slice(10) }); else if (h === 'robotlab') renderCodeLab({ robot: true }); else if (h.startsWith('robot-deel-')) { const x = h.slice(11), i = x.indexOf('-'); renderCodeLab({ robot: true, worldKey: x.slice(0, i), shared: x.slice(i + 1) }); } else if (h.startsWith('uitdaging-')) renderCodeLab({ challenge: h.slice(10) }); else if (h.startsWith('denkpuzzel-')) renderDenkpuzzel(h.slice(11)); else if (h === 'samen') renderSamen(); else if (h === 'groep' || h.startsWith('groep-')) renderGroups(h); else if (h.startsWith('code-')) renderCodeLesson(h.slice(5)); else if (h.startsWith('pc-')) renderPcLesson(h); else if (h.startsWith('ai-')) renderAiLesson(h); else if (h.startsWith('pcb-')) renderPcbLesson(h); else if (h.startsWith('net-')) renderNetLesson(h); else if (h.startsWith('reken-')) renderRekenLesson(h); else if (h.startsWith('verhaal-')) renderVerhaalLesson(h); else if (h.startsWith('diep-')) renderDiepLesson(h); else if (h.startsWith('vak-')) renderVakLesson(h); else if (h.startsWith('geschiedenis-')) renderGeschiedenisLesson(h); else if (h.startsWith('toekomst-')) renderToekomstLesson(h); else if (h.startsWith('idee-')) renderIdeeenLesson(h); else if (h.startsWith('prog-')) renderSoftwareLesson(h); else if (h.startsWith('app-')) renderAppLesson(h); else if (h.startsWith('data-')) renderSensorDataLesson(h); else if (h.startsWith('bev-')) renderBevLesson(h); else if (h.startsWith('ruimte-')) renderRuimteLesson(h); else if (h.startsWith('maak-')) renderMaakLesson(h); else if (h.startsWith('begrip-')) renderTerm(h.slice(7)); else if (m) renderLesson(m.id, m.work); else page.render();
   headAccount(me, uiIcon('profiel'));
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
@@ -973,6 +1015,10 @@ document.addEventListener('click', (e) => {
   if (a) onthoudHerkomst(a.getAttribute('href')!, location.hash);
 }, true);
 window.addEventListener('hashchange', () => { if (!openInsideLesson()) route(); });
+/* Vangnet: vraagt een scherm later (na een await) toch iets uit een bouwles die nog niet geladen is, laad dan de lessen en teken het scherm opnieuw. */
+const nogNietGeladen = (e: unknown): boolean => !bouwKlaar() && String((e as Error)?.message ?? e).includes('Bouwles nog niet geladen');
+window.addEventListener('error', (e) => { if (nogNietGeladen(e.error)) { e.preventDefault(); void loadBouwLessen().then(route); } });
+window.addEventListener('unhandledrejection', (e) => { if (nogNietGeladen(e.reason)) { e.preventDefault(); void loadBouwLessen().then(route); } });
 /* De hoogte van de lesbalk bovenin, voor alles wat er vast onder blijft staan (de opdracht bij Proberen). */
 {
   let seen: Element | null = null;

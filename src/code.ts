@@ -29,7 +29,7 @@ import { levelClick } from './level-switch';
 import { earn } from './rewards';
 import { extraQuestions, mountReview, reviewSlot } from './question-view';
 import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind';
-import { pace, setPace } from './lesson-theory';
+import { pace, setPace } from './pace';
 import { coverEstimate, readAloud } from './visuals';
 import { $, C, levelFor, linkTerms, save, store, view } from './shared';
 import './code.css';
@@ -419,7 +419,7 @@ const CODE_PHASES: CodePhase[] = ['doel', 'uitleg', 'probeer', 'test', 'extra'];
  */
 export function renderCodeLesson(slug: string): void {
   const found = findCodeLesson(slug);
-  if (!found) { location.replace('#pad-programmeren'); return; }
+  if (!found) { location.replace('#pad-maken'); return; }
   const L = found.lesson, path = found.path, list = codeSet(path.key).lessons;
   const plek = lesPlek(C, L.slug, readLessonAddress(location.hash).via, '#pad-' + path.key, herkomstVoor(location.hash)), home = plek.sluit;
   const i = list.indexOf(L);
@@ -622,7 +622,7 @@ export function renderCodeLab(o: LabOptions = {}): void {
   const program = fromLink ?? saved(slot);
   let worldKey = ch?.world ?? (o.worldKey && ROBOT_WORLDS.some((w) => w.key === o.worldKey) ? o.worldKey : store.robotWorld ?? 'kamer');
   store.code ??= {};
-  const back = ch ? '<a class="back" href="#samen">' + t('← Samen maken') + '</a>' : robot ? '<a class="back" href="#pad-robots">' + t('← Robots') + '</a>' : '<a class="back" href="#pad-programmeren">' + t('← Programmeren') + '</a>';
+  const back = ch ? '<a class="back" href="#samen">' + t('← Samen maken') + '</a>' : '<a class="back" href="#pad-maken">' + t('← Zelf apparaten maken') + '</a>';
   const title = ch ? w(ch.title) : robot ? t('Robotlab') : t('Programmeerlab');
   const lead = ch ? w(ch.goal) : robot ? t('Programmeer de robotauto zoals jij wilt. Kies een speelveld en kijk wat hij doet. Je programma blijft bewaard op dit toestel.') : t('Maak wat je wilt met het bordje. Alle sensoren staan aan. Je programma blijft bewaard op dit toestel.');
   view.innerHTML = back + '<section class="stack">' + (ch ? '<div class="row pills"><span class="pill">' + t('Uitdaging') + '</span>' + (store.done[slot] ? '<span class="pill ok">' + t('Gehaald') + '</span>' : '') + '</div>' : '') +

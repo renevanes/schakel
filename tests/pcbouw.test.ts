@@ -9,13 +9,13 @@ import { PAD_VERHALEN } from '../src/content/pad-verhaal';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('Pc samenstellen', () => {
-  it('heeft elf lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(PCB_LESSONS).toHaveLength(11);
-    expect(new Set(PCB_LESSONS.map((l) => l.widget.w)).size).toBe(11);
-    const src = readFileSync('src/pcbouw.ts', 'utf8');
+  it('heeft lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(PCB_LESSONS).toHaveLength(21);
+    expect(new Set(PCB_LESSONS.map((l) => l.widget.w)).size).toBe(21);
+    const src = readFileSync('src/pcbouw.ts', 'utf8') + readFileSync('src/pcb-storing.ts', 'utf8');
     for (const l of PCB_LESSONS) {
       expect(l.slug).toMatch(/^pcb-[a-z0-9-]+$/);
-      expect(src, l.widget.w).toMatch(new RegExp('\\n  ' + l.widget.w + ': '));
+      expect(src, l.widget.w).toMatch(new RegExp("\\n  '?" + l.widget.w + "'?: "));
       expect(l.cards.length).toBeGreaterThanOrEqual(3);
       expect(l.quiz.length).toBeGreaterThanOrEqual(3);
       const words = [l.title, l.goal, l.learn, l.widget.h, l.widget.p, l.widget.goal, ...l.cards.flatMap((c) => [c.h, c.p]), ...l.quiz.flatMap((q) => [q.q, q.why, ...q.opts])];

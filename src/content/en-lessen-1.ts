@@ -35,7 +35,7 @@ export const lessons1: Record<string, LessonText> = {
     tryText: '',
     snap: 'These are your building blocks for the first chapters. You meet new parts at the start of the chapter that needs them. Want to see or order everything at once? Look at All parts for this path.',
     challenge: 'Lay your parts on the table and name them one by one, without peeking.',
-    coach: 'Let your child hold each part while you read the card together. Look for the long leg of a light and the notch of a block.',
+    coach: 'Hold each part while you read the card together. Look for the long leg of a light and the notch of a block.',
     intro: {
       what: 'Before you start building, you get to know the parts for the first chapters. You see each part appear on the board and read what it is and what it is for. What you need later is shown at the start of each chapter, or all at once under All parts for this path.',
       happens: 'You tap from part to part. You can turn the board on your screen to look at everything up close.',
@@ -69,7 +69,7 @@ export const lessons1: Record<string, LessonText> = {
     tryText: 'Tap a hole. Everything joined to it lights up. Try the edge, and left and right of the gap.',
     snap: 'Under the board are metal strips. In the middle, five holes in a row are joined. The gap joins nothing. The plus row and the minus row run all the way along.',
     challenge: 'How many holes are joined to e12? And to a hole in the plus row?',
-    coach: 'This is the lesson that prevents the most mistakes later on. Have your child predict out loud which holes will light up, and only then tap.',
+    coach: 'This is the lesson that prevents the most mistakes later on. Predict out loud which holes will light up, and only then tap.',
     intro: {
       what: 'The board is the plate with holes that you build everything on. The secret is underneath: some holes are joined together there and others are not.',
       happens: 'You tap holes on a board on your screen. The holes that belong together light up.',
@@ -91,7 +91,7 @@ export const lessons1: Record<string, LessonText> = {
     tryText: 'The flashlight is already on. Choose Also see the breadboard to follow the circuit: from plus, through the light, back to minus.',
     snap: 'Current only runs when there is a loop: from plus, through the brake and the light, back to minus. The brake makes sure the light does not get too much.',
     challenge: 'Put the light in the other way round and see what happens. Then put it back.',
-    coach: 'Let your child find the holes. Ask at every step: where does the current go now?',
+    coach: 'Find the holes yourself. Ask at every step: where does the current go now?',
     intro: {
       what: 'You make the simplest thing there is: a light that glows. It looks small, but every computer starts with this: current running in a loop.',
       happens: 'As soon as you connect the power supply, the red light comes on and stays on.',
@@ -122,7 +122,7 @@ export const lessons1: Record<string, LessonText> = {
     tryText: 'The light is on. On the board, follow the loop from plus, through the brake and the light, to minus. Those are the places where you will put the probes of the meter.',
     snap: 'A meter (multimeter) shows what you cannot see with your eyes: how much voltage there is between two places, and whether a wire is whole. Measure along the loop, and where the voltage stops, that is where the fault is.',
     challenge: 'Let someone secretly move one wire by one row. Find with the meter where the voltage stops, and then put it back.',
-    coach: 'First let them predict what the meter will say, and only then measure. Always do the beep test with the power disconnected.',
+    coach: 'First predict what the meter will say, and only then measure. Always do the beep test with the power disconnected.',
     intro: {
       what: 'You learn to measure with a meter (multimeter). When a circuit does not work, you cannot see where the current stops. A meter shows you. That way you find a fault yourself, in every lesson still to come.',
       happens: 'Your first light stays on. You measure how much voltage there is across the power supply and across the light, and you beep-test a wire.',
@@ -226,7 +226,7 @@ export const lessons1: Record<string, LessonText> = {
     tryText: 'Tap Outside it is to make the sun set. When it gets dark, the light sensor notices and the street lamp turns on by itself. On your own breadboard, do the same experiment by covering the sensor with your hand.',
     snap: 'The light sensor brakes less in the light. Then the control current drains to minus and the valve stays closed. In the dark the current goes to the valve. The light comes on.',
     challenge: 'Swap the sensor and the 100k brake. What does the light do in daylight now?',
-    coach: 'Let your child guess where in the house there is a circuit like this. Then take the board into a dark closet together.',
+    coach: 'Guess together where in the house there is a circuit like this. Then take the board into a dark closet together.',
     intro: {
       what: 'You make a light that notices by itself when it gets dark, like a street lamp. It is your first circuit that does something without you pressing a button: it measures something and decides for itself.',
       happens: 'In the light the lamp stays off. Hold your hand over the sensor and it comes on.',
@@ -261,7 +261,7 @@ export const lessons1: Record<string, LessonText> = {
     tryText: 'Tap Door and Window to close both. Then open either one. As soon as a door or window opens, you can see the alarm go off.',
     snap: 'Two valves in a row answer a question: are the door and the window both closed? If so, the current takes the easy path and skips the light. A circuit like this is called a gatekeeper.',
     challenge: 'Think of a third contact, for example the shed door. How many valves do you need then?',
-    coach: 'Have your child try all four combinations and write them down: door open or closed, window open or closed. Later on, that little list is called a truth table.',
+    coach: 'Try all four combinations and write them down: door open or closed, window open or closed. Later on, that little list is called a truth table.',
     intro: {
       what: 'You make a burglar alarm with two contacts: one on the door and one on the window. It is your first circuit that answers a question: is everything closed? A circuit like that is called a gatekeeper (logic gate), and a computer calculates with them.',
       happens: 'If you hold both buttons down, everything is closed and the light stays off. If you let go of one, the light comes on: alarm.',
@@ -298,7 +298,7 @@ export const lessons1: Record<string, LessonText> = {
     tryText: 'Tap one button first and watch the safe. Then turn both buttons on. On the breadboard, the green light tells you whether the safe can open.',
     snap: 'The black block holds four gatekeepers. This one only says yes when both buttons say yes. Each gatekeeper is made of tiny valves, just like your alarm.',
     challenge: 'There are three more gatekeepers in the block. Can you make a lock that needs three buttons at once?',
-    coach: 'Let two children each work one button. The lock only opens when they work together; that makes the idea of AND clear all by itself.',
+    coach: 'Let two people each work one button. The lock only opens when they work together; that makes the idea of AND clear all by itself.',
     intro: {
       what: 'You make a lock with two buttons, like a safe where two people have to turn their keys at the same time. This time you do not build the gate yourself: it comes ready-made in a black block.',
       happens: 'With one button nothing happens. Only when both buttons are pressed at the same time does the green light come on: the lock is open.',

@@ -49,12 +49,13 @@ describe('de sensorlessen', () => {
     expect(l.check(() => new Runner(l.solution, 1, undefined, l.kit))).toBeNull();
     expect(l.check(() => new Runner(emptyProgram(), 1, undefined, l.kit))).not.toBeNull();
   });
-  it('heeft geldige hoofdstukken en staat in het pad Sensoren', () => {
+  it('heeft geldige hoofdstukken en staat in Zelf apparaten maken', () => {
     for (const l of SENSOR_LESSONS) expect(SENSOR_CHAPTERS.some((c) => c.key === l.chapter), l.slug).toBe(true);
-    const items = pathItems(nl, PATHS.find((p) => p.key === 'sensoren')!);
+    const items = pathItems(nl, PATHS.find((p) => p.key === 'maken')!);
     const code = SENSOR_LESSONS.map((l) => l.slug), at = code.findIndex((s) => SENSOR_LESSONS.find((l) => l.slug === s)!.chapter === 'data');
-    expect(items.map((i) => i.slug)).toEqual([...verhaal('sensoren'), ...code.slice(0, at), ...SDATA_LESSONS.map((l) => l.slug), ...code.slice(at)]);
-    expect(items.filter((i) => i.chapter.key === 'data').map((i) => i.slug)).toEqual(['data-grafiek-lezen', 'temperatuurlogger', 'vochtgrafiek']);
-    expect(findCodeLesson('plantenwachter')?.path.key).toBe('sensoren');
+    const mine = [...verhaal('sensoren'), ...code.slice(0, at), ...SDATA_LESSONS.map((l) => l.slug), ...code.slice(at)];
+    expect(items.map((i) => i.slug).filter((s) => mine.includes(s))).toEqual(mine);
+    expect(items.filter((i) => i.chapter.key === 'data').map((i) => i.slug)).toEqual(['data-grafiek-lezen', 'data-hoe-een-database-zoekt', 'data-tabellen-en-valkuilen', 'data-tekens-en-emojis', 'temperatuurlogger', 'vochtgrafiek']);
+    expect(findCodeLesson('plantenwachter')?.path.key).toBe('maken');
   });
 });

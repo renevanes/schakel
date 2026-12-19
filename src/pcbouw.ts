@@ -9,11 +9,14 @@ import { icon } from './icons';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
+import { GEBRUIK_ONDERDELEN, GEBRUIK_RIJEN, KERN_KEUZES, KERN_RONDES, RUIMTE_KEUZES, RUIMTE_RONDES, SPEC_RIJEN, VOEDING_MATEN, VOEDING_RONDES, kernMinuten, ruimteGb, voedingMaat } from './content/kiezen-lessen';
+import { STORING_WIDGETS } from './pcb-storing';
 import './pcbouw.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 
 const WIDGETS: Record<string, Widget> = {
+  ...STORING_WIDGETS,
   veilig: {
     html: () => '<ul class="pcb-sort" data-sort></ul><div class="row"><button type="button" class="btn primary" data-check>' + icon('check') + t('Kijk na') + '</button></div><p data-say role="status"></p>',
     mount: (root, done) => {
@@ -120,6 +123,11 @@ const WIDGETS: Record<string, Widget> = {
     },
   },
   upgrade: keuzeRondes(UPGRADE_RONDES.length, (i) => w(UPGRADE_RONDES[i].wat), (i) => UPGRADE_RONDES[i].goed, UPGRADE_SOORTEN.map((_, i) => i), (v) => w(UPGRADE_SOORTEN[v]), t('Kijk waar de laptop op wacht: de schijf of het werkgeheugen.'), (i) => t('Goed: ') + w(UPGRADE_SOORTEN[UPGRADE_RONDES[i].goed]) + '.', t('Zo kies je de upgrade die echt helpt.')),
+  gebruik: matchWidget(GEBRUIK_RIJEN, () => GEBRUIK_ONDERDELEN.map(w)),
+  kernen: keuzeRondes(KERN_RONDES.length, (i) => w(KERN_RONDES[i].wat) + '.', (i) => kernMinuten(KERN_RONDES[i]), KERN_KEUZES, (v) => v + t(' minuten'), t('Deel de minuten door het aantal kernen, behalve als het programma maar één kern gebruikt.'), (i) => t('Goed: ') + kernMinuten(KERN_RONDES[i]) + t(' minuten.'), t('Meer kernen helpen alleen als het werk te verdelen is.')),
+  ruimte: keuzeRondes(RUIMTE_RONDES.length, (i) => w(RUIMTE_RONDES[i].wat) + '?', (i) => ruimteGb(RUIMTE_RONDES[i]), RUIMTE_KEUZES, (v) => v + ' GB', t('Vermenigvuldig het aantal met de megabytes, en deel door 1000.'), (i) => t('Goed: ') + ruimteGb(RUIMTE_RONDES[i]) + ' GB.', t('Neem er nog een kwart bij om te groeien.')),
+  watt: keuzeRondes(VOEDING_RONDES.length, (i) => w(VOEDING_RONDES[i].wat) + '.', (i) => voedingMaat(VOEDING_RONDES[i].watt), VOEDING_MATEN, (v) => v + ' W', t('Tel alles op, neem de helft erbij en kies de eerstvolgende maat.'), (i) => t('Goed: samen ') + VOEDING_RONDES[i].watt + t(' watt, met de helft erbij ') + VOEDING_RONDES[i].watt * 1.5 + t(' watt.'), t('Zo vangt de voeding pieken op en werkt hij zuinig in het midden.')),
+  specs: twoWayWidget(SPEC_RIJEN, ['check', () => t('Zegt iets')], ['x', () => t('Reclame')], () => t('Alles goed. Vergelijk alleen wat je kunt tellen of opzoeken.')),
   koelen: {
     html: () => '<div class="pcb-koel" data-meter></div><div class="row" role="group" aria-label="' + t('Wat doe je?') + '" data-klus></div><p data-say role="status"></p>',
     mount: (root, done) => {

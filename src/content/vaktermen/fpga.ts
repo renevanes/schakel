@@ -1,0 +1,21 @@
+/**
+ * Vaktermen uit Computer bouwen, deel Programmeerbare chips (plan verdieping, 18 dec 2026).
+ * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
+ */
+import type { Vakterm, VaktermText } from '../vaktermen';
+
+export const FPGA_VAKTERMEN: Record<string, Vakterm> = {
+  fpga: { nl: ['FPGA', 'chip die je zelf bedraadt', 'Een chip vol lege blokjes en draden met schakelaars ertussen. Jij stelt in wat elk blokje doet en wat met wat verbonden is.', 'Field-programmable gate array. Bestaat uit logische blokken (opzoektabellen en flipflops), instelbare verbindingen en vaste blokken voor geheugen en vermenigvuldigen. De instelling staat meestal in SRAM en wordt bij het aanzetten geladen.'], w: { nl: ['FPGA', 'FPGA’s', 'FPGAs'], en: ['FPGA', 'FPGAs'] } },
+  opzoektabel: { nl: ['Opzoektabel', 'waarheidstabel in geheugen', 'Een paar geheugenplekjes met de uitkomsten van een waarheidstabel. De ingangen kiezen de rij. Zo maakt een FPGA elke poort.', 'Lookup table (LUT): 2ⁿ bits met een keuzeschakelaar die de n ingangen als adres gebruikt. Moderne FPGA’s gebruiken tabellen met 6 ingangen (64 bits).'], w: { nl: ['opzoektabel', 'opzoektabellen'], en: ['lookup table', 'lookup tables'] } },
+  hardwaretaal: { nl: ['Hardwaretaal', 'schakeling in tekst', 'Een taal waarin je een schakeling opschrijft in plaats van tekent. Elke regel is een draad of onderdeel dat er altijd is; alle regels gelden tegelijk.', 'De bekendste is Verilog. Synthese maakt van de tekst een netlijst van poorten en flipflops.'], w: { nl: ['hardwaretaal', 'hardwaretalen'], en: ['hardware description language', 'hardware description languages'] } },
+  bitstroom: { nl: ['Bitstroom', 'instelling van een FPGA', 'Het bestand met een 0 of 1 voor elke schakelaar en elk blokje van een FPGA. Bij het aanzetten laadt de FPGA het.', 'Een paar megabyte groot, vaak versleuteld en ondertekend zodat niemand het ontwerp kopieert of een vals ontwerp laadt.'], w: { nl: ['bitstroom'], en: ['bitstream'] } },
+  asic: { nl: ['ASIC', 'chip voor één taak', 'Een chip die speciaal voor één taak gemaakt wordt. Sneller en zuiniger dan een FPGA, maar vooraf duur en daarna niet meer te veranderen.', 'Application-specific integrated circuit. Vaste kosten (maskers, ontwerp) van honderdduizenden tot vele miljoenen euro’s; omslagpunt tegen een FPGA = vaste kosten / verschil in prijs per stuk.'], w: { nl: ['ASIC', 'ASIC’s', 'ASICs'], en: ['ASIC', 'ASICs'] } },
+};
+
+export const FPGA_VAKTERMEN_EN: Record<string, VaktermText> = {
+  fpga: ['FPGA', 'chip you wire yourself', 'A chip full of empty blocks and wires with switches in between. You set up what each block does and what is connected to what.', 'Field-programmable gate array. Consists of logic blocks (lookup tables and flip-flops), configurable connections and fixed blocks for memory and multiplying. The configuration usually sits in SRAM and is loaded at switch-on.'],
+  opzoektabel: ['Lookup table', 'truth table in memory', 'A few memory spots with the answers of a truth table. The inputs choose the row. That is how an FPGA makes any gate.', 'Lookup table (LUT): 2ⁿ bits with a selector that uses the n inputs as an address. Modern FPGAs use tables with 6 inputs (64 bits).'],
+  hardwaretaal: ['Hardware description language', 'circuit in text', 'A language in which you write a circuit down instead of drawing it. Every line is a wire or part that is always there; all lines hold at the same time.', 'The best known is Verilog. Synthesis turns the text into a netlist of gates and flip-flops.'],
+  bitstroom: ['Bitstream', 'configuration of an FPGA', 'The file with a 0 or 1 for every switch and every block of an FPGA. The FPGA loads it at switch-on.', 'A few megabytes in size, often encrypted and signed so nobody copies the design or loads a fake one.'],
+  asic: ['ASIC', 'chip for one task', 'A chip made specially for one task. Faster and more economical than an FPGA, but expensive in advance and impossible to change afterwards.', 'Application-specific integrated circuit. Fixed costs (masks, design) of hundreds of thousands to many millions of euros; break-even against an FPGA = fixed costs / difference in price per unit.'],
+};

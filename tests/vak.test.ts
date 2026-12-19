@@ -8,7 +8,7 @@ import { bitsToCode, charge, flipflopsFor, halfTime, lockStep, rcOk, tau, traceO
 describe('vakroute Computer bouwen', () => {
   it('heeft lessen met genoeg uitleg, een eigen proefje en vragen', () => {
     expect(new Set(VAK_LESSONS.map((l) => l.widget.w)).size).toBe(VAK_LESSONS.length);
-    const src = readFileSync('src/vak.ts', 'utf8');
+    const src = readFileSync('src/vak.ts', 'utf8') + readFileSync('src/analoog.ts', 'utf8') + readFileSync('src/fpga.ts', 'utf8');
     for (const l of VAK_LESSONS) {
       expect(l.slug).toMatch(/^vak-/);
       expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(5);
@@ -20,7 +20,7 @@ describe('vakroute Computer bouwen', () => {
   it('staat als extra route in Computer bouwen, met route en leerdoelvraag', () => {
     for (const c of [nl, en]) expect(c.chapters.some((x) => x.id === VAK_CHAPTER_ID)).toBe(true);
     expect(readFileSync('src/main.ts', 'utf8')).toContain('renderVakLesson(h)');
-    expect(readFileSync('src/content/pad-programma.ts', 'utf8')).toContain("'" + VAK_CHAPTER_ID + "': [");
+    expect(readFileSync('src/content/pad-programma.ts', 'utf8')).toContain("'" + VAK_CHAPTER_ID + "-1': [");
   });
   it('rekent de voorbeelden uit de kaarten goed uit', () => {
     expect(divider(10, 10).out).toBe(2.5);

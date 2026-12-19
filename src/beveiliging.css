@@ -1,0 +1,48 @@
+/* Pad Beveiliging: de proefjes op het scherm. */
+.bev-mono { font-family: var(--mono, ui-monospace, monospace); letter-spacing: .06em; }
+.bev-sleutel { gap: .5rem; }
+.bev-sleutel b { min-width: 1.6rem; text-align: center; font-family: var(--mono, ui-monospace, monospace); }
+/* Enigma: de geheimtekst met het bekende woord eronder. */
+.bev-crib { display: grid; gap: 3px; margin: .5rem 0; overflow-x: auto; }
+.bev-crib div { display: flex; gap: 2px; }
+.bev-crib span { flex: 0 0 auto; width: clamp(1.05rem, 5.4vw, 2rem); height: 2rem; display: grid; place-items: center; border: 2px solid var(--line, #ccd); border-radius: 6px; font-family: var(--mono, ui-monospace, monospace); font-weight: 700; }
+.bev-crib span:empty { border-color: transparent; }
+.bev-crib .past { border-color: var(--ok, #1b7a3d); }
+.bev-crib .bots { border-color: #c0392b; background: #fdecea; color: #c0392b; }
+/* Kladblok, lawine: rijen bits. */
+.bev-kladblok { display: grid; gap: .35rem; margin: .5rem 0; }
+.bev-kladblok .bitrow, .bev-bits { display: flex; flex-wrap: wrap; gap: 3px; }
+.bev-kladblok .bit { width: 38px; }
+.bev-bits { max-width: 340px; }
+.bev-bits .bit { width: 38px; min-width: 0; flex: 0 0 calc(12.5% - 3px); }
+.bev-bits span.bit { display: inline-grid; place-items: center; height: 34px; border-radius: 6px; border: 2px solid var(--line, #ccd); font-family: var(--mono, ui-monospace, monospace); font-weight: 700; }
+.bev-bits .bit.om { outline: 3px solid #c0392b; outline-offset: -3px; }
+/* Mini-DES: de rondes onder elkaar. */
+.bev-stappen { margin: .25rem 0; padding-left: 1.4rem; font-family: var(--mono, ui-monospace, monospace); }
+/* AES: rijen schuiven. */
+.bev-raster { display: grid; gap: .4rem; margin: .5rem 0; }
+.bev-rij { display: flex; align-items: center; gap: .5rem; }
+.bev-rij > span:first-child { display: flex; gap: 3px; }
+.bev-rij b { width: 2.4rem; height: 2.2rem; display: grid; place-items: center; border: 2px solid var(--line, #ccd); border-radius: 6px; }
+.bev-rij.goed b { border-color: var(--ok, #1b7a3d); }
+.bev-rij .btn { min-width: 2.6rem; padding: .3rem .5rem; }
+.bev-rij svg { color: var(--ok, #1b7a3d); }
+.bev-leeg { display: inline-block; width: 1.2rem; }
+/* Blokken aan elkaar: plaatjes van 8 × 8 puntjes. */
+.bev-beelden { display: flex; flex-wrap: wrap; gap: 1rem; margin: .5rem 0; }
+.bev-beelden figure { margin: 0; text-align: center; }
+.bev-beeld { display: grid; grid-template-columns: repeat(8, 14px); gap: 2px; padding: 4px; border: 2px solid var(--line, #ccd); border-radius: 8px; }
+.bev-beeld i { width: 14px; height: 14px; border-radius: 2px; background: var(--surface-2, #eef); }
+.bev-beeld i.aan { background: #c0392b; }
+/* Verjaardagsparadox: een balk met de kans, en een streep bij de helft. */
+.bev-kans { position: relative; height: 1.4rem; border: 2px solid var(--line, #ccd); border-radius: 8px; overflow: hidden; margin: .5rem 0; }
+.bev-kans i { display: block; height: 100%; background: var(--brand, #5b3cc4); transition: width .2s; }
+.bev-helft { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed var(--ink, #222); }
+.bev-cert { display: grid; grid-template-columns: auto 1fr; gap: .25rem .75rem; margin: 0 0 .75rem; padding: .6rem .8rem; border: 2px solid var(--line, #ccd); border-radius: 8px; }
+.bev-cert dt { font-weight: 700; }
+.bev-cert dd { margin: 0; overflow-wrap: break-word; }
+.bev-jwt { margin: 0 0 .5rem; font-size: .85rem; word-break: break-all; }
+.bev-jwt .kop { color: var(--bad, #b3261e); }
+.bev-jwt .inhoud { color: var(--accent, #5b3cc4); }
+.bev-jwt .hand { color: var(--ok, #1b7f3b); }
+.bev-cert code { font-size: .8rem; word-break: break-all; }

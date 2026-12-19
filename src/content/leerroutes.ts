@@ -8,7 +8,7 @@
  * Teksten in het Nederlands met de Engelse vertaling erbij, zoals in pad-programma.ts. tests/leerroutes.test.ts kijkt na dat elke les bestaat,
  * dat elk hoofdstuk lessen heeft in Kennismaken of Volledig, en dat een les in een route niet naar een eerdere les verwijst zonder hem te noemen.
  */
-import type { PathKey } from '../paths';
+import type { PathKey, PadKleur } from '../paths';
 
 export type Maat = 'kort' | 'volledig' | 'vak';
 export const MATEN: Maat[] = ['kort', 'volledig', 'vak'];
@@ -34,7 +34,7 @@ export interface LeerRoute {
   doel: Words;
   icon: string;
   /** Kleur en plaatje: die van het pad waar de route het dichtst bij ligt. */
-  kleur: PathKey;
+  kleur: PadKleur;
   chapters: RouteChapter[];
 }
 
@@ -82,7 +82,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'hardware', title: ['Waar AI rekent', 'Where AI calculates'], sub: ['Grafische kaarten, AI-chips en stroom', 'Graphics cards, AI chips and power'],
         vraag: ['Waarom rekent AI op grafische kaarten, en wat kost dat aan stroom?', 'Why does AI calculate on graphics cards, and what does that cost in power?'],
         eind: ['Je begrijpt waarom AI zoveel chips, stroom en koeling nodig heeft.', 'You understand why AI needs so many chips, so much power and cooling.'],
-        lessen: [['pc-scherm-en-videokaart', 'volledig'], ['ai-rijen-getallen-en-videokaarten', 'volledig'], ['toekomst-chips-voor-ai', 'kort'], ['ai-waar-rekent-ai', 'kort'], ['ai-hoe-groot-is-een-model', 'volledig'], ['pc-voeding-en-warmte', 'volledig'],
+        lessen: [['pc-scherm-en-videokaart', 'volledig'], ['ai-rijen-getallen-en-videokaarten', 'volledig'], ['toekomst-chips-voor-ai', 'kort'], ['ai-waar-rekent-ai', 'kort'], ['ai-een-vraag-aan-een-chatbot', 'volledig'], ['ai-hoe-groot-is-een-model', 'volledig'], ['pc-voeding-en-warmte', 'volledig'],
           ['ai-vak-zuinig-rekenen', 'vak']],
       },
       {
@@ -134,7 +134,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'veilig', title: ['Veilig en verantwoord gebruiken', 'Using it safely and responsibly'], sub: ['Wat je deelt en wat je gelooft', 'What you share and what you believe'],
         vraag: ['Waar gaat je tekst heen als je hem aan een AI geeft?', 'Where does your text go when you give it to an AI?'],
         eind: ['Je weet wat je beter niet deelt met een AI, herkent nepbeelden en vooroordelen, en beslist zelf wat je met een antwoord doet.', 'You know what you had better not share with an AI, recognise fakes and bias, and decide yourself what to do with an answer.'],
-        lessen: [['ai-slim-en-veilig', 'kort'], ['net-wat-apps-over-je-weten', 'volledig'], ['ai-ai-en-de-wereld', 'volledig'], ['ai-een-mens-beslist', 'volledig'], ['ai-een-nepstem-bij-fraude', 'volledig']],
+        lessen: [['ai-slim-en-veilig', 'kort'], ['ai-wat-je-in-een-chatbot-zet', 'volledig'], ['net-wat-apps-over-je-weten', 'volledig'], ['ai-ai-en-de-wereld', 'volledig'], ['ai-een-mens-beslist', 'volledig'], ['ai-een-nepstem-bij-fraude', 'volledig']],
       },
       {
         id: 'zelf', title: ['AI die zelf iets doet', 'AI that acts by itself'], sub: ['Assistenten die mailen, zoeken en klikken', 'Assistants that email, search and click'],
@@ -145,40 +145,40 @@ export const LEER_ROUTES: LeerRoute[] = [
     ],
   },
   {
-    key: 'beveiliging', icon: 'lock', kleur: 'netwerk',
-    title: ['Beveiliging', 'Security'],
+    key: 'beveiliging', icon: 'lock', kleur: 'beveiliging',
+    title: ['Inbreken en verdedigen', 'Breaking in and defending'],
     vraag: ['Hoe breekt iemand in, en hoe hou je hem buiten?', 'How does someone break in, and how do you keep them out?'],
     doel: ['Je begrijpt hoe aanvallen werken en hoe computers, netwerken en mensen zich beschermen. Alles vanuit wie beschermt.', 'You understand how attacks work and how computers, networks and people protect themselves. All from the side of the defender.'],
     chapters: [
       {
-        id: 'verhaal', title: ['Het verhaal', 'The story'], sub: ['Wie kijkt er mee?', 'Who is looking along?'],
+        id: 'verhaal', title: ['Het verhaal', 'The story'], sub: ['Wie kijkt er mee?', 'Who is listening in?'],
         vraag: ['Waar onderweg kan iemand je bericht zien of veranderen?', 'Where along the way can someone see or change your message?'],
-        eind: ['Je weet langs welke plekken een bericht reist en wie daar kan meekijken.', 'You know which places a message passes and who can look along there.'],
+        eind: ['Je weet langs welke plekken een bericht reist en wie daar kan meekijken.', 'You know which places a message passes and who can listen in there.'],
         lessen: [['verhaal-netwerk-reis-van-een-bericht', 'kort'], ['verhaal-netwerk-wie-kijkt-mee', 'kort'], ['net-wat-is-een-aanval', 'kort'], ['verhaal-esp32-zonder-cloud', 'volledig']],
       },
       {
         id: 'geheimen', title: ['Bits en geheimen', 'Bits and secrets'], sub: ['Versleutelen met nullen en enen', 'Encrypting with zeros and ones'],
         vraag: ['Hoe maak je een bericht onleesbaar voor iedereen behalve de ontvanger?', 'How do you make a message unreadable for everyone except the receiver?'],
         eind: ['Je versleutelt een bericht met een sleutel en ziet waarom dezelfde sleutel het weer opent.', 'You encrypt a message with a key and see why the same key opens it again.'],
-        lessen: [['geheimtaal-van-lampjes', 'volledig'], ['net-versleutelen', 'kort'], ['net-vingerafdruk', 'kort'], ['net-sleutelpaar', 'volledig'], ['net-slotje', 'volledig'], ['het-geheime-slot', 'volledig']],
+        lessen: [['geheimtaal-van-lampjes', 'volledig'], ['net-versleutelen', 'kort'], ['bev-aes-de-opvolger', 'volledig'], ['net-vingerafdruk', 'kort'], ['net-sleutelpaar', 'volledig'], ['bev-rsa-een-sleutelpaar-maken', 'volledig'], ['net-slotje', 'volledig'], ['bev-de-keten-van-vertrouwen', 'volledig'], ['het-geheime-slot', 'volledig']],
       },
       {
-        id: 'wie', title: ['Wie ben jij?', 'Who are you?'], sub: ['Wachtwoorden en codes', 'Passwords and codes'],
+        id: 'wie', title: ['Wie ben jij?', 'Who are you?'], sub: ['Wachtwoorden, codes en passkeys', 'Passwords, codes and passkeys'],
         vraag: ['Hoe weet een computer dat jij het echt bent?', 'How does a computer know it is really you?'],
-        eind: ['Je weet wat een wachtwoord sterk maakt en waarom een tweede stap een gestolen wachtwoord waardeloos maakt.', 'You know what makes a password strong and why a second step makes a stolen password worthless.'],
-        lessen: [['net-wachtwoorden', 'kort'], ['net-tweestaps', 'kort'], ['codeslot', 'volledig']],
+        eind: ['Je weet wat een wachtwoord sterk maakt, waarom een tweede stap helpt en hoe een passkey zonder wachtwoord werkt.', 'You know what makes a password strong, why a second step helps and how a passkey works without a password.'],
+        lessen: [['net-wachtwoorden', 'kort'], ['net-wachtwoordkluis', 'volledig'], ['net-account-terug', 'volledig'], ['net-tweestaps', 'kort'], ['bev-wie-ben-je-wat-mag-je', 'volledig'], ['net-inloggen-zonder-wachtwoord', 'volledig'], ['net-digitaal-bewijzen', 'volledig'], ['bev-een-keer-inloggen-voor-alles', 'volledig'], ['codeslot', 'volledig']],
       },
       {
         id: 'netwerk', title: ['Het netwerk', 'The network'], sub: ['Pakketjes, adressen en wifi', 'Packets, addresses and wifi'],
         vraag: ['Hoe vindt een pakketje zijn weg, en waar kan het misgaan?', 'How does a packet find its way, and where can it go wrong?'],
         eind: ['Je volgt een pakketje van adres tot adres en weet wat een router doet.', 'You follow a packet from address to address and know what a router does.'],
-        lessen: [['net-bits-over-een-draad', 'volledig'], ['net-pakketjes', 'kort'], ['net-adressen', 'kort'], ['net-firewall', 'volledig'], ['verhaal-esp32-wifi', 'volledig'], ['net-wifi-veilig', 'kort']],
+        lessen: [['net-bits-over-een-draad', 'volledig'], ['net-pakketjes', 'kort'], ['net-adressen', 'kort'], ['net-firewall', 'volledig'], ['verhaal-esp32-wifi', 'volledig'], ['net-wifi-veilig', 'kort'], ['bev-wifi-van-wep-tot-wpa3', 'volledig'], ['bev-een-tunnel-door-internet', 'volledig'], ['net-een-netwerk-voor-gasten', 'volledig'], ['net-een-tik-op-verstuur', 'volledig']],
       },
       {
-        id: 'software', title: ['Waar software zwak is', 'Where software is weak'], sub: ['Programma, geheugen en opstarten', 'Program, memory and starting up'],
+        id: 'software', title: ['Waar software zwak is', 'Where software is weak'], sub: ['Programma, geheugen, bouwstenen en opstarten', 'Program, memory, building blocks and starting up'],
         vraag: ['Waarom kan een programma dingen doen die de maker niet bedoelde?', 'Why can a program do things its maker did not intend?'],
-        eind: ['Je begrijpt dat programma en gegevens in hetzelfde geheugen staan, en waarom dat soms gevaarlijk is.', 'You understand that program and data sit in the same memory, and why that is sometimes dangerous.'],
-        lessen: [['net-updates', 'kort'], ['net-gijzelsoftware', 'kort'], ['geschiedenis-een-programma-in-het-geheugen', 'volledig'], ['net-te-veel-in-een-vakje', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['ai-een-app-krijgt-geheugen', 'volledig'], ['pc-opstarten', 'volledig'], ['diep-zo-onthoudt-een-eeprom', 'vak']],
+        eind: ['Je begrijpt dat programma en gegevens in hetzelfde geheugen staan, en waarom gedeelde bouwstenen updates vragen.', 'You understand that program and data sit in the same memory, and why shared building blocks call for updates.'],
+        lessen: [['net-updates', 'kort'], ['prog-code-van-anderen', 'volledig'], ['net-gijzelsoftware', 'kort'], ['geschiedenis-een-programma-in-het-geheugen', 'volledig'], ['net-te-veel-in-een-vakje', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['ai-een-app-krijgt-geheugen', 'volledig'], ['pc-opstarten', 'volledig'], ['bev-opstarten-dat-je-kunt-vertrouwen', 'volledig'], ['bev-een-versleutelde-schijf', 'volledig'], ['diep-zo-onthoudt-een-eeprom', 'vak']],
       },
       {
         id: 'mensen', title: ['Mensen en AI', 'People and AI'], sub: ['Nepberichten en slimme assistenten', 'Fake messages and smart assistants'],
@@ -187,10 +187,80 @@ export const LEER_ROUTES: LeerRoute[] = [
         lessen: [['net-echt-of-nep', 'kort'], ['ai-slim-en-veilig', 'kort'], ['ai-geheugen-en-verzinnen', 'volledig'], ['ai-assistenten-die-zelf-doen', 'volledig'], ['net-ai-om-de-tuin', 'volledig']],
       },
       {
-        id: 'vak', title: ['Onder de motorkap', 'Under the hood'], sub: ['Op Technisch niveau', 'At Technical level'],
+        id: 'vak', title: ['Van dichtbij', 'Up close'], sub: ['Op Technisch niveau', 'At Technical level'],
         vraag: ['Hoe reken je een geheimschrift uit, en hoe lekt een geheim zonder dat iemand het breekt?', 'How do you work out a cipher, and how does a secret leak without anyone breaking it?'],
         eind: ['Je rekent met ANDERS (XOR) en een sleutelafspraak, en weet hoe signalen, tijd en stroom een geheim kunnen verraden en hoe je een aanval in het logboek ziet.', 'You calculate with XOR and a key agreement, and know how signals, time and current can give a secret away and how you spot an attack in the log.'],
-        lessen: [['vak-rekenen-met-poorten', 'vak'], ['vak-chips-die-met-elkaar-praten', 'vak'], ['net-vak-wat-een-chip-verraadt', 'vak'], ['net-vak-sleutel-afspreken', 'vak'], ['net-vak-aanval-in-het-logboek', 'vak']],
+        lessen: [['vak-rekenen-met-poorten', 'vak'], ['vak-chips-die-met-elkaar-praten', 'vak'], ['net-vak-wat-een-chip-verraadt', 'vak'], ['net-vak-sleutel-afspreken', 'vak'], ['bev-een-saml-bewering-lezen', 'vak'], ['bev-een-webtoken-ontleden', 'vak'], ['net-vak-aanval-in-het-logboek', 'vak'], ['net-vak-inbreken-met-toestemming', 'vak'], ['net-vak-een-aanval-afhandelen', 'vak'], ['net-vak-verdachte-software-bekijken', 'vak']],
+      },
+    ],
+  },
+  {
+    key: 'geheimschrift-en-certificaten', icon: 'lock', kleur: 'beveiliging',
+    title: ['Geheimschrift en certificaten', 'Secret writing and certificates'],
+    vraag: ['Hoe blijft een bericht geheim, en hoe weet je met wie je praat?', 'How does a message stay secret, and how do you know who you are talking to?'],
+    doel: ['Je begrijpt hoe versleuteling werkt, van Caesar tot AES en RSA, en hoe certificaten en TLS bewijzen dat je met de echte website praat.', 'You understand how encryption works, from Caesar to AES and RSA, and how certificates and TLS prove you are talking to the real website.'],
+    chapters: [
+      {
+        id: 'verhaal', title: ['Het verhaal', 'The story'], sub: ['Wat wil je beschermen?', 'What do you want to protect?'],
+        vraag: ['Wat wil je eigenlijk beschermen als je een bericht beveiligt?', 'What do you actually want to protect when you secure a message?'],
+        eind: ['Je kent de drie vragen bij elk bericht en weet waarom het geheim in de sleutel zit.', 'You know the three questions about every message and why the secret is in the key.'],
+        lessen: [['verhaal-beveiliging-drie-vragen', 'kort'], ['verhaal-beveiliging-het-geheim-zit-in-de-sleutel', 'kort'], ['net-versleutelen', 'kort']],
+      },
+      {
+        id: 'geheimschrift', title: ['Geheimschrift', 'Secret writing'], sub: ['Van Caesar tot AES', 'From Caesar to AES'],
+        vraag: ['Hoe maak je een bericht onleesbaar voor iedereen zonder de sleutel?', 'How do you make a message unreadable for everyone without the key?'],
+        eind: ['Je legt uit hoe AES een blok versleutelt en waarom je blokken niet los mag versleutelen.', 'You explain how AES encrypts a block and why you must not encrypt blocks separately.'],
+        lessen: [['bev-geheimschrift-door-de-eeuwen', 'kort'], ['bev-de-enigma', 'volledig'], ['bev-het-onkraakbare-kladblok', 'volledig'], ['bev-echt-toeval-maken', 'volledig'], ['bev-des-de-eerste-standaard', 'kort'], ['bev-husselen-en-vervangen', 'volledig'], ['bev-aes-de-opvolger', 'kort'], ['bev-blokken-aan-elkaar', 'volledig']],
+      },
+      {
+        id: 'sleutels', title: ['Vingerafdrukken en sleutelparen', 'Fingerprints and key pairs'], sub: ['Hashes, RSA en krommen', 'Hashes, RSA and curves'],
+        vraag: ['Hoe stuur je iets geheim naar iemand met wie je nooit een sleutel hebt afgesproken?', 'How do you send something secret to someone you never agreed a key with?'],
+        eind: ['Je maakt zelf een klein RSA-sleutelpaar en weet welke sleutels een quantumcomputer zou breken.', 'You make a small RSA key pair yourself and know which keys a quantum computer would break.'],
+        lessen: [['net-vingerafdruk', 'kort'], ['bev-een-goede-vingerafdruk', 'volledig'], ['bev-wachtwoorden-bewaren', 'volledig'], ['bev-een-stempel-met-een-sleutel', 'volledig'], ['net-sleutelpaar', 'kort'], ['bev-rekenen-op-een-klok', 'volledig'], ['bev-rsa-een-sleutelpaar-maken', 'kort'], ['bev-rekenen-op-een-kromme', 'volledig'], ['bev-samen-sterk', 'volledig'], ['bev-quantumcomputers-en-sleutels', 'kort']],
+      },
+      {
+        id: 'certificaten', title: ['Certificaten en het slotje', 'Certificates and the padlock'], sub: ['Van de man in het midden tot TLS 1.3', 'From the man in the middle to TLS 1.3'],
+        vraag: ['Hoe weet je browser dat hij echt met je bank praat?', 'How does your browser know it is really talking to your bank?'],
+        eind: ['Je leest een certificaat, volgt de keten tot de wortel zoals je browser doet en speelt de handdruk van TLS 1.3 na.', 'You read a certificate, follow the chain to the root as your browser does and act out the TLS 1.3 handshake.'],
+        lessen: [['net-slotje', 'kort'], ['bev-de-man-in-het-midden', 'kort'], ['bev-een-certificaat-van-binnen', 'volledig'], ['bev-de-keten-van-vertrouwen', 'kort'], ['bev-een-certificaat-krijgen', 'volledig'], ['bev-als-een-certificaat-misgaat', 'volledig'], ['bev-iedereen-kijkt-mee', 'volledig'], ['bev-van-ssl-naar-tls', 'kort'], ['bev-de-handdruk-stap-voor-stap', 'volledig'], ['bev-elke-keer-een-nieuwe-sleutel', 'volledig'], ['bev-certificaten-buiten-de-browser', 'volledig'], ['bev-je-eigen-certificaat-thuis', 'volledig']],
+      },
+      {
+        id: 'vak', title: ['Van dichtbij', 'Up close'], sub: ['Op Technisch niveau', 'At Technical level'],
+        vraag: ['Hoe reken je zelf met ANDERS (XOR) en een sleutelafspraak, en hoe lekt een sleutel zonder dat iemand hem kraakt?', 'How do you calculate yourself with XOR and a key agreement, and how does a key leak without anyone cracking it?'],
+        eind: ['Je rekent een sleutelafspraak na en weet hoe stroom en tijd een geheim kunnen verraden.', 'You work out a key agreement and know how current and time can give a secret away.'],
+        lessen: [['vak-rekenen-met-poorten', 'vak'], ['net-vak-sleutel-afspreken', 'vak'], ['net-vak-wat-een-chip-verraadt', 'vak']],
+      },
+    ],
+  },
+  {
+    key: 'inloggen-op-het-werk', icon: 'user', kleur: 'beveiliging',
+    title: ['Inloggen op het werk', 'Logging in at work'],
+    vraag: ['Hoe weet een programma op je werk wie je bent en wat je mag?', 'How does a program at work know who you are and what you may do?'],
+    doel: ['Je begrijpt wat er gebeurt als je op je werk inlogt: van wachtwoord en tweede stap via rollen, het adresboek en Kerberos tot één keer inloggen met SAML, OAuth en OpenID Connect.', 'You understand what happens when you log in at work: from password and second step via roles, the address book and Kerberos to single sign-on with SAML, OAuth and OpenID Connect.'],
+    chapters: [
+      {
+        id: 'bewijzen', title: ['Bewijzen wie je bent', 'Proving who you are'], sub: ['Wachtwoorden, codes en passkeys', 'Passwords, codes and passkeys'],
+        vraag: ['Hoe weet een computer dat jij het echt bent?', 'How does a computer know it is really you?'],
+        eind: ['Je weet wat een wachtwoord sterk maakt, hoe een code van zes cijfers ontstaat en waarom een passkey niet op een nepsite werkt.', 'You know what makes a password strong, how a six-digit code is made and why a passkey does not work on a fake site.'],
+        lessen: [['net-wachtwoorden', 'kort'], ['net-tweestaps', 'kort'], ['bev-wie-ben-je-wat-mag-je', 'kort'], ['net-echt-of-nep', 'kort'], ['bev-codes-die-steeds-veranderen', 'volledig'], ['net-inloggen-zonder-wachtwoord', 'kort'], ['net-slotje', 'volledig']],
+      },
+      {
+        id: 'toegang', title: ['Wat je mag', 'What you may do'], sub: ['Sessies, rollen, het adresboek en Kerberos', 'Sessions, roles, the address book and Kerberos'],
+        vraag: ['Hoe onthoudt een organisatie wie je bent en wat je mag?', 'How does an organisation remember who you are and what you may do?'],
+        eind: ['Je weet hoe een sessie werkt, waarom rechten bij rollen en groepen horen en hoe Kerberos met kaartjes werkt.', 'You know how a session works, why rights belong to roles and groups and how Kerberos works with tickets.'],
+        lessen: [['bev-ingelogd-blijven', 'kort'], ['bev-rollen-en-rechten', 'kort'], ['bev-het-adresboek-van-een-organisatie', 'volledig'], ['bev-kerberos', 'volledig']],
+      },
+      {
+        id: 'sso', title: ['Eén keer inloggen', 'Single sign-on'], sub: ['SAML, OAuth en OpenID Connect', 'SAML, OAuth and OpenID Connect'],
+        vraag: ['Hoe kom je met één inlog bij al je programma’s, zonder dat ze je wachtwoord kennen?', 'How do you get into all your programs with one login, without them knowing your password?'],
+        eind: ['Je volgt een inlog met SAML en met OpenID Connect, en weet wanneer OAuth past.', 'You follow a login with SAML and with OpenID Connect, and know when OAuth fits.'],
+        lessen: [['bev-een-keer-inloggen-voor-alles', 'kort'], ['bev-saml-stap-voor-stap', 'volledig'], ['bev-oauth-toestemming-zonder-wachtwoord', 'kort'], ['bev-inloggen-met-google-of-apple', 'kort'], ['bev-komen-wisselen-en-gaan', 'kort']],
+      },
+      {
+        id: 'vak', title: ['Van dichtbij', 'Up close'], sub: ['Op Technisch niveau', 'At Technical level'],
+        vraag: ['Hoe controleer je een bewering of webtoken, en hoe zie je een aanval in het logboek?', 'How do you check an assertion or web token, and how do you spot an attack in the log?'],
+        eind: ['Je leest een SAML-bewering en een webtoken regel voor regel en kent de bekende aanvallen erop.', 'You read a SAML assertion and a web token line by line and know the well-known attacks on them.'],
+        lessen: [['bev-een-saml-bewering-lezen', 'vak'], ['bev-een-webtoken-ontleden', 'vak'], ['net-vak-aanval-in-het-logboek', 'vak']],
       },
     ],
   },
@@ -213,16 +283,16 @@ export const LEER_ROUTES: LeerRoute[] = [
         lessen: [['net-echt-of-nep', 'kort'], ['net-een-bron-nakijken', 'volledig'], ['net-een-foto-nakijken', 'volledig']],
       },
       {
-        id: 'inloggen', title: ['Veilig inloggen', 'Logging in safely'], sub: ['Wachtwoorden en twee keer bewijzen', 'Passwords and proving it twice'],
-        vraag: ['Wat maakt een wachtwoord sterk, en waarom helpt een tweede stap?', 'What makes a password strong, and why does a second step help?'],
-        eind: ['Je kiest een sterk wachtwoord en weet waarom een tweede stap een gestolen wachtwoord bijna waardeloos maakt.', 'You choose a strong password and know why a second step makes a stolen password almost worthless.'],
-        lessen: [['net-wachtwoorden', 'kort'], ['net-tweestaps', 'kort']],
+        id: 'inloggen', title: ['Veilig inloggen', 'Logging in safely'], sub: ['Wachtwoorden, tweestaps en passkeys', 'Passwords, two-step and passkeys'],
+        vraag: ['Wat maakt een wachtwoord sterk, en hoe werkt inloggen met een tweede stap of passkey?', 'What makes a password strong, and how does signing in with a second step or passkey work?'],
+        eind: ['Je kiest een sterk wachtwoord en weet waarom een tweede stap en een passkey phishing stoppen.', 'You choose a strong password and know why a second step and a passkey stop phishing.'],
+        lessen: [['net-wachtwoorden', 'kort'], ['net-wachtwoordkluis', 'kort'], ['net-account-terug', 'volledig'], ['net-tweestaps', 'kort'], ['net-inloggen-zonder-wachtwoord', 'volledig']],
       },
       {
-        id: 'slotje', title: ['Het slotje', 'The padlock'], sub: ['Versleuteld onderweg', 'Encrypted on the way'],
-        vraag: ['Wat betekent het slotje in je browser, en wat zegt het niet?', 'What does the padlock in your browser mean, and what does it not say?'],
-        eind: ['Je weet dat het slotje de verbinding beschermt, maar niet zegt of een website te vertrouwen is.', 'You know the padlock protects the connection, but does not say whether a website can be trusted.'],
-        lessen: [['net-hoe-een-website-werkt', 'volledig'], ['net-versleutelen', 'volledig'], ['net-vingerafdruk', 'volledig'], ['net-sleutelpaar', 'volledig'], ['net-slotje', 'kort'], ['net-van-begin-tot-eind-versleuteld', 'volledig']],
+        id: 'slotje', title: ['Het slotje en digitaal bewijs', 'The padlock and digital proof'], sub: ['Versleuteld onderweg en digitaal getekend', 'Encrypted on the way and digitally signed'],
+        vraag: ['Wat betekent het slotje in je browser, en hoe werkt een digitale handtekening?', 'What does the padlock in your browser mean, and how does a digital signature work?'],
+        eind: ['Je weet wat het slotje beschermt en hoe een digitale handtekening knoeien zichtbaar maakt.', 'You know what the padlock protects and how a digital signature makes tampering visible.'],
+        lessen: [['net-hoe-een-website-werkt', 'volledig'], ['net-versleutelen', 'volledig'], ['net-vingerafdruk', 'volledig'], ['net-sleutelpaar', 'volledig'], ['net-slotje', 'kort'], ['net-digitaal-bewijzen', 'volledig'], ['net-van-begin-tot-eind-versleuteld', 'volledig']],
       },
       {
         id: 'bestanden', title: ['Gijzelsoftware en reservekopieën', 'Ransomware and backups'], sub: ['Lekken dichten en een kopie bewaren', 'Closing holes and keeping a copy'],
@@ -234,19 +304,19 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'cloud', title: ['De cloud', 'The cloud'], sub: ['Andermans computer', 'Someone else’s computer'],
         vraag: ['Waar staan je bestanden als ze in de cloud staan, en wie kan erbij?', 'Where are your files when they are in the cloud, and who can get at them?'],
         eind: ['Je weet dat de cloud andermans computer is en welke gegevens apps over je verzamelen.', 'You know the cloud is someone else’s computer and which data apps collect about you.'],
-        lessen: [['net-de-cloud', 'kort'], ['net-wat-er-in-een-datacenter-staat', 'volledig'], ['net-wat-apps-over-je-weten', 'volledig']],
+        lessen: [['net-de-cloud', 'kort'], ['net-wat-er-in-een-datacenter-staat', 'volledig'], ['net-wat-apps-over-je-weten', 'volledig'], ['net-wat-een-cookie-onthoudt', 'kort'], ['net-een-chatbericht-via-de-server', 'volledig']],
       },
       {
         id: 'netwerk', title: ['Wifi en router', 'Wifi and router'], sub: ['Het netwerk dicht houden', 'Keeping the network closed'],
         vraag: ['Hoe hou je onbekenden buiten je wifi en je netwerk?', 'How do you keep strangers out of your wifi and your network?'],
         eind: ['Je weet hoe een router onbekende bezoekers tegenhoudt en wat je wifi dicht houdt.', 'You know how a router stops unknown visitors and what keeps your wifi closed.'],
-        lessen: [['net-adressen', 'volledig'], ['net-firewall', 'volledig'], ['net-wifi-veilig', 'volledig']],
+        lessen: [['net-adressen', 'volledig'], ['net-wat-je-router-doet', 'kort'], ['net-firewall', 'volledig'], ['net-wifi-veilig', 'volledig'], ['net-een-netwerk-voor-gasten', 'kort']],
       },
       {
         id: 'vak', title: ['Hoe beheerders kijken', 'How administrators look'], sub: ['Op Technisch niveau', 'At Technical level'],
         vraag: ['Hoe zie je een aanval aankomen, en hoe spreken twee computers een geheime sleutel af?', 'How do you see an attack coming, and how do two computers agree a secret key?'],
         eind: ['Je herkent een aanval in het logboek en rekent een sleutelafspraak na.', 'You spot an attack in the log and work out a key agreement.'],
-        lessen: [['net-vak-aanval-in-het-logboek', 'vak'], ['net-vak-sleutel-afspreken', 'vak']],
+        lessen: [['net-vak-aanval-in-het-logboek', 'vak'], ['net-vak-een-aanval-afhandelen', 'vak'], ['net-vak-verdachte-software-bekijken', 'vak'], ['net-vak-sleutel-afspreken', 'vak']],
       },
     ],
   },
@@ -310,13 +380,13 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'server', title: ['De server', 'The server'], sub: ['Een computer zonder scherm in een rek', 'A computer without a screen in a rack'],
         vraag: ['Wat zit er in een server, en hoe start hij op?', 'What is inside a server, and how does it start up?'],
         eind: ['Je herkent processor, geheugen en opslag, en weet waarom een server geen scherm heeft.', 'You recognise processor, memory and storage, and know why a server has no screen.'],
-        lessen: [['verhaal-samenstellen-wat-zit-erin', 'kort'], ['pc-processor', 'volledig'], ['pc-werkgeheugen', 'volledig'], ['pc-opslag', 'volledig'], ['pc-moederbord', 'volledig'], ['pc-opstarten', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['net-wat-er-in-een-datacenter-staat', 'kort']],
+        lessen: [['verhaal-samenstellen-wat-zit-erin', 'kort'], ['pc-processor', 'volledig'], ['pcb-processors-vergelijken', 'kort'], ['pc-werkgeheugen', 'volledig'], ['pc-opslag', 'volledig'], ['pc-moederbord', 'volledig'], ['pc-opstarten', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['net-wat-er-in-een-datacenter-staat', 'kort']],
       },
       {
         id: 'verbonden', title: ['Verbonden', 'Connected'], sub: ['Pakketjes, glasvezel en kopieën dichtbij', 'Packets, fibre and copies close by'],
         vraag: ['Hoe komt een vraag van jouw scherm bij een server aan de andere kant van de wereld?', 'How does a question from your screen reach a server on the other side of the world?'],
         eind: ['Je volgt een vraag van je browser via glasvezel en zeekabel naar de server, en terug.', 'You follow a question from your browser via fibre and sea cable to the server, and back.'],
-        lessen: [['net-pakketjes', 'volledig'], ['net-adressen', 'volledig'], ['net-hoe-een-website-werkt', 'kort'], ['net-koper-en-glasvezel', 'kort'], ['net-kabels-onder-de-zee', 'kort'], ['net-internet-via-satellieten', 'volledig'], ['net-een-kopie-dichtbij', 'volledig'], ['net-vak-pakket-in-lagen', 'vak'], ['net-vak-blokken-adressen', 'vak'], ['net-vak-kortste-weg', 'vak'], ['net-vak-tcp-raakt-niets-kwijt', 'vak']],
+        lessen: [['net-pakketjes', 'volledig'], ['net-adressen', 'volledig'], ['net-hoe-een-website-werkt', 'kort'], ['net-koper-en-glasvezel', 'kort'], ['net-kabels-onder-de-zee', 'kort'], ['net-internet-via-satellieten', 'volledig'], ['net-een-kopie-dichtbij', 'volledig'], ['net-vak-pakket-in-lagen', 'vak'], ['net-vak-blokken-adressen', 'vak'], ['net-vak-kortste-weg', 'vak'], ['net-vak-tcp-raakt-niets-kwijt', 'vak'], ['net-vak-kanalen-en-storing', 'vak'], ['net-vak-om-de-beurt', 'vak'], ['net-vak-signaalsterkte', 'vak'], ['net-vak-snelheid-kiezen', 'vak']],
       },
       {
         id: 'nooit-uit', title: ['Nooit uit', 'Never off'], sub: ['Dubbel bewaren en overnemen', 'Storing twice and taking over'],
@@ -381,10 +451,10 @@ export const LEER_ROUTES: LeerRoute[] = [
         lessen: [['idee-wat-een-algoritme-is', 'kort'], ['verhaal-sensoren-regelen', 'kort'], ['uit-het-doolhof', 'volledig'], ['ventilator', 'volledig'], ['vak-toestandsmachines', 'vak']],
       },
       {
-        id: 'praten', title: ['Programma’s die praten', 'Programs that talk'], sub: ['Apps, servers en bordjes op wifi', 'Apps, servers and boards on wifi'],
-        vraag: ['Hoe werken een app en een server samen?', 'How do an app and a server work together?'],
-        eind: ['Je volgt een verzoek van je telefoon naar een server en terug.', 'You follow a request from your phone to a server and back.'],
-        lessen: [['prog-een-app-en-een-server', 'kort'], ['verhaal-esp32-wifi', 'volledig'], ['lamp-via-telefoon', 'volledig']],
+        id: 'praten', title: ['Programma’s die praten', 'Programs that talk'], sub: ['Apps, servers, databanken en gedeelde code', 'Apps, servers, databases and shared code'],
+        vraag: ['Hoe werken een app, een server en gedeelde bouwstenen samen?', 'How do an app, a server and shared building blocks work together?'],
+        eind: ['Je volgt een verzoek van je telefoon naar een server en weet waarom bibliotheken updates vragen.', 'You follow a request from your phone to a server and know why libraries need updates.'],
+        lessen: [['prog-een-app-en-een-server', 'kort'], ['prog-code-van-anderen', 'volledig'], ['verhaal-esp32-wifi', 'volledig'], ['lamp-via-telefoon', 'volledig']],
       },
       {
         id: 'ai', title: ['Met AI bouwen', 'Building with AI'], sub: ['Vragen, controleren, testen en bewaren', 'Asking, checking, testing and saving'],
@@ -392,6 +462,88 @@ export const LEER_ROUTES: LeerRoute[] = [
         eind: ['Je geeft een AI een duidelijke opdracht, vindt een fout, test de grens en gaat terug naar een versie die werkte.', 'You give an AI a clear instruction, find a bug, test the boundary and go back to a version that worked.'],
         lessen: [['prog-zeg-precies-wat-je-wilt', 'kort'], ['prog-fouten-vinden', 'kort'], ['prog-testen-of-het-klopt', 'volledig'], ['prog-versies-bewaren', 'volledig'],
           ['prog-ai-hoe-een-ai-code-schrijft', 'volledig'], ['prog-ai-de-ai-kent-je-project-niet', 'volledig'], ['prog-ai-lezen-wat-de-ai-schreef', 'volledig'], ['prog-ai-als-de-ai-iets-verzint', 'volledig'], ['prog-ai-een-ai-die-zelf-test', 'volledig'], ['prog-ai-veilig-met-code-van-ai', 'volledig']],
+      },
+    ],
+  },
+  {
+    key: 'data-begrijpen', icon: 'calc', kleur: 'sensoren',
+    title: ['Data begrijpen', 'Understanding data'],
+    vraag: ['Hoe worden tekst, beeld en metingen getallen, en hoe lees je cijfers scherp?', 'How do text, pictures and measurements become numbers, and how do you read figures sharply?'],
+    doel: ['Je begrijpt hoe computers gegevens opslaan als bestanden, tekens en tabellen, hoe databanken snel zoeken en hoe je grafieken en cijfers kritisch beoordeelt.', 'You understand how computers store data as files, characters and tables, how databases search fast and how to judge charts and figures critically.'],
+    chapters: [
+      {
+        id: 'getallen', title: ['Alles wordt getallen', 'Everything becomes numbers'], sub: ['Bits, bestanden en tekens over de hele wereld', 'Bits, files and characters across the world'],
+        vraag: ['Hoe bewaart een computer letters, emoji’s, geluid en foto’s als getallen?', 'How does a computer store letters, emojis, sound and photos as numbers?'],
+        eind: ['Je weet dat een bestandsformaat en Unicode bepalen wat dezelfde bytes betekenen.', 'You know that a file format and Unicode decide what the same bytes mean.'],
+        lessen: [['reken-lampjes-zijn-getallen', 'kort'], ['ai-wat-een-bestand-is', 'kort'], ['data-tekens-en-emojis', 'kort'], ['ai-een-plaatje-is-getallen', 'volledig'], ['verhaal-apparaten-van-golf-naar-getallen', 'volledig']],
+      },
+      {
+        id: 'tabellen', title: ['Tabellen en databanken', 'Tables and databases'], sub: ['Van rekenblad tot miljoenen rijen', 'From spreadsheet to millions of rows'],
+        vraag: ['Hoe bewaart een databank miljoenen rijen en hoe vind je er in een oogwenk één terug?', 'How does a database store millions of rows and find one back in a blink?'],
+        eind: ['Je begrijpt tabellen, sleutels en registers, en weet hoe een rekenblad automatisch meerekent.', 'You understand tables, keys and indexes, and know how a spreadsheet recalculates automatically.'],
+        lessen: [['data-hoe-een-database-zoekt', 'kort'], ['data-tabellen-en-valkuilen', 'kort'], ['prog-een-app-en-een-server', 'volledig']],
+      },
+      {
+        id: 'grafieken', title: ['Meten en grafieken lezen', 'Measuring and reading charts'], sub: ['Gemiddelde, mediaan en uitschieters', 'Average, median and outliers'],
+        vraag: ['Wat laat een grafiek wel zien en waar kan een cijfer je op het verkeerde been zetten?', 'What does a chart show and where can a figure mislead you?'],
+        eind: ['Je prikt door ingezoomde assen, uitschieters en schijnbare oorzaken heen.', 'You see through zoomed axes, outliers and false causes.'],
+        lessen: [['verhaal-sensoren-van-meting-tot-getal', 'kort'], ['data-grafiek-lezen', 'kort'], ['temperatuurlogger', 'volledig'], ['vochtgrafiek', 'volledig']],
+      },
+      {
+        id: 'inpakken', title: ['Ordenen en inpakken', 'Sorting and packing'], sub: ['Kleiner maken en fouten herstellen', 'Making smaller and fixing errors'],
+        vraag: ['Hoe maakt een computer bestanden kleiner en hoe merkt hij dat er een bit omviel?', 'How does a computer make files smaller and notice when a bit flipped?'],
+        eind: ['Je kent het verschil tussen inpakken zonder en met verlies en weet hoe controlebits fouten vinden.', 'You know the difference between lossless and lossy packing and how check bits catch errors.'],
+        lessen: [['idee-sorteren', 'volledig'], ['idee-inpakken-zonder-verlies', 'kort'], ['idee-fouten-zelf-herstellen', 'volledig']],
+      },
+      {
+        id: 'kritisch', title: ['Eerlijk en zorgvuldig met data', 'Fair and careful with data'], sub: ['Bronnen, privacy en eerlijke modellen', 'Sources, privacy and fair models'],
+        vraag: ['Wie verzamelt gegevens over jou, en wanneer klopt een conclusie uit data niet?', 'Who collects data about you, and when is a conclusion from data wrong?'],
+        eind: ['Je kijkt kritisch naar bronnen, app-gegevens en scheve voorbeelden in AI.', 'You look critically at sources, app data and skewed examples in AI.'],
+        lessen: [['net-een-bron-nakijken', 'kort'], ['net-wat-apps-over-je-weten', 'volledig'], ['ai-eerlijk-voor-iedereen', 'volledig']],
+      },
+      {
+        id: 'vak', title: ['Meten en rekenen op Technisch niveau', 'Measuring and calculating at Technical level'], sub: ['Precisie, vangst en tabellen van getallen', 'Precision, recall and tables of numbers'],
+        vraag: ['Hoe meet je met harde cijfers hoe goed een model of gegevensreeks presteert?', 'How do you measure with hard numbers how well a model or dataset performs?'],
+        eind: ['Je rekent precisie, vangst en laagberekeningen zelf na.', 'You work out precision, recall and layer sums yourself.'],
+        lessen: [['ai-vak-evalueren', 'vak'], ['ai-vak-rekenen-met-rijen-en-tabellen', 'vak']],
+      },
+    ],
+  },
+  {
+    key: 'energie-en-slim-wonen', icon: 'plant', kleur: 'apparaten',
+    title: ['Energie en slim wonen', 'Energy and smart living'],
+    vraag: ['Waar komt de stroom in huis vandaan, en hoe stuur je apparaten slim aan zonder cloud?', 'Where does power at home come from, and how do you steer appliances smartly without a cloud?'],
+    doel: ['Je begrijpt batterijen, zonnepanelen, het stroomnet, de slimme meter en apparaten in huis, en je ziet hoe je met sensoren en wifi zelf slim regelt.', 'You understand batteries, solar panels, the power grid, the smart meter and home appliances, and see how to steer them smartly with sensors and wifi.'],
+    chapters: [
+      {
+        id: 'stroom-thuis', title: ['Stroom in je stopcontact', 'Power in your socket'], sub: ['Watt, kilowattuur en veilig omgaan met stroom', 'Watts, kilowatt-hours and staying safe with electricity'],
+        vraag: ['Hoeveel stroom gebruikt een apparaat, en hoe werkt de meterkast veilig?', 'How much electricity does an appliance use, and how does the fuse box keep you safe?'],
+        eind: ['Je rekent het verbruik van apparaten in kilowattuur uit en weet wat zekering en aardlekschakelaar doen.', 'You work out appliance use in kilowatt-hours and know what a fuse and residual current device do.'],
+        lessen: [['app-watt-en-kilowattuur', 'kort'], ['app-stroom-uit-het-stopcontact', 'kort'], ['app-veilig-met-stroom-thuis', 'volledig'], ['app-transformator-en-oplader', 'volledig']],
+      },
+      {
+        id: 'opwek-en-net', title: ['Zon, wind en het stroomnet', 'Sun, wind and the power grid'], sub: ['Van centrale en dak tot de slimme meter', 'From power station and roof to the smart meter'],
+        vraag: ['Hoe blijft het stroomnet op precies 50 hertz als zon en wind steeds wisselen?', 'How does the power grid stay at exactly 50 hertz when sun and wind keep changing?'],
+        eind: ['Je legt uit hoe vraag, aanbod, opslag en de slimme meter samen het net in balans houden.', 'You explain how supply, demand, storage and the smart meter keep the grid balanced together.'],
+        lessen: [['app-het-stroomnet', 'kort'], ['app-het-zonnepaneel', 'kort'], ['app-de-windmolen', 'volledig'], ['app-zonnestroom-over-dag-en-jaar', 'volledig'], ['app-energie-opslaan', 'volledig'], ['app-vraag-en-aanbod', 'kort'], ['app-de-slimme-meter', 'kort']],
+      },
+      {
+        id: 'accus-en-huis', title: ['Accu’s en apparaten in huis', 'Batteries and appliances at home'], sub: ['Batterijen, warmtepomp, koelkast en elektrisch rijden', 'Batteries, heat pump, fridge and electric driving'],
+        vraag: ['Hoe bewaart een accu energie en hoe werken warmtepomp en elektrische auto zo zuinig?', 'How does a battery store energy and how do a heat pump and electric car work so efficiently?'],
+        eind: ['Je weet waarom een accu slijt en hoe een motor, dynamo en warmtepomp energie verplaatsen.', 'You know why a battery wears out and how a motor, dynamo and heat pump move energy.'],
+        lessen: [['app-wat-er-in-een-batterij-gebeurt', 'volledig'], ['app-de-accu', 'kort'], ['app-waarom-een-accu-slijt', 'volledig'], ['app-koelkast-en-warmtepomp', 'kort'], ['app-de-elektrische-fiets-en-auto', 'volledig']],
+      },
+      {
+        id: 'slim-regelen', title: ['Meten en zelf regelen', 'Measuring and controlling yourself'], sub: ['Sensoren en een eigen wifi-bordje zonder cloud', 'Sensors and your own wifi board without a cloud'],
+        vraag: ['Hoe meet een klein apparaatje thuis iets en stuurt het veilig aan zonder cloud?', 'How does a small device at home measure something and control it safely without a cloud?'],
+        eind: ['Je snapt regellussen met een grens en weet waarom lokaal regelen op eigen wifi zuinig en privé is.', 'You understand control loops with a threshold and know why local control on your own wifi is frugal and private.'],
+        lessen: [['verhaal-sensoren-meten', 'kort'], ['verhaal-sensoren-regelen', 'kort'], ['verhaal-esp32-zonder-cloud', 'kort'], ['verhaal-esp32-zuinig-met-stroom', 'volledig'], ['slim-nachtlampje', 'volledig']],
+      },
+      {
+        id: 'vak', title: ['Rekenen aan stroom en vermogen', 'Calculating current and power'], sub: ['Op Technisch niveau', 'At Technical level'],
+        vraag: ['Hoe reken je spanning, verlies over een kabel en het dimmen van stroom precies na?', 'How do you calculate voltage, cable loss and dimming current precisely?'],
+        eind: ['Je rekent de wet van Ohm, kabelverlies en pulsen zelf door.', 'You work through Ohm’s law, cable drop and pulses yourself.'],
+        lessen: [['vak-de-wetten-van-stroom', 'vak'], ['vak-spanning-aan-het-eind', 'vak'], ['vak-het-lampje-dimmen', 'vak']],
       },
     ],
   },

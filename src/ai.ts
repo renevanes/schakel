@@ -13,12 +13,18 @@ import { MOTOR_WIDGETS } from './ai-motor';
 import { TAAL_WIDGETS } from './ai-taal';
 import { STAP_WIDGETS } from './ai-stap';
 import { AI_VAK_WIDGETS } from './ai-vak';
+import { AI_DIEP_BEELD_WIDGETS, AI_DIEP_SPEL_WIDGETS, AI_DIEP_VEILIG_WIDGETS, AI_DIEP_WIDGETS } from './ai-diep';
 import { ZIEN_WIDGETS } from './ai-zien';
 import { EIND_WIDGETS, importProject } from './ai-eind';
 import { SOFTWARE_WIDGETS } from './ai-software';
+import { OS_WIDGETS } from './os';
+import { AI_PRAKTIJK_WIDGETS } from './ai-praktijk';
+import { AI_DENKEN_WIDGETS } from './ai-denken';
 import { OMJEHEEN_WIDGETS, VERHAAL_AI_WIDGETS } from './ai-verhaal';
 import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { TOEZICHT_TAKEN } from './content/ai-mens-toezicht';
+import { DELEN_KEUZES, DELEN_TEKSTEN } from './content/ai-chatbot-gegevens';
+import { CHATBOT_KETEN_STAPPEN, CHATBOT_KETEN_START } from './content/keten-lessen';
 import { NEPSTEM_TEKENS } from './content/ai-nepstem';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './ai.css';
@@ -29,10 +35,17 @@ const stepper = (key: string, v: number, label: string): string => '<span class=
 const TASK_NAMES = (): Record<Task, string> => ({ muziek: t('Muziek'), browser: t('Browser'), download: t('Download'), wissel: t('Wissel') });
 
 const WIDGETS: Record<string, Widget> = {
+  ...OS_WIDGETS,
+  ...AI_PRAKTIJK_WIDGETS,
+  ...AI_DENKEN_WIDGETS,
   ...MOTOR_WIDGETS,
   ...TAAL_WIDGETS,
   ...STAP_WIDGETS,
   ...AI_VAK_WIDGETS,
+  ...AI_DIEP_WIDGETS,
+  ...AI_DIEP_SPEL_WIDGETS,
+  ...AI_DIEP_BEELD_WIDGETS,
+  ...AI_DIEP_VEILIG_WIDGETS,
   ...ZIEN_WIDGETS,
   ...EIND_WIDGETS,
   ...VERHAAL_AI_WIDGETS,
@@ -229,6 +242,7 @@ const WIDGETS: Record<string, Widget> = {
   chatbot: orderWidget(CHATBOT_STEPS, CHATBOT_START, () => t('Goed zo. Eerst taal leren uit tekst, dan leren van mensen, dan testen.')),
   wereld: matchWidget(WORLD_CASES, () => WORLD_ISSUES.map(w)),
   toezicht: twoWayWidget(TOEZICHT_TAKEN, ['star', () => t('AI mag het')], ['user', () => t('Mens beslist')], () => t('Alles goed. Hoe groter de gevolgen, hoe meer een mens beslist.')),
+  chatbotdelen: matchWidget(DELEN_TEKSTEN, () => DELEN_KEUZES.map(w)),
   nepstem: twoWayWidget(NEPSTEM_TEKENS, ['check', () => t('Helpt nagaan')], ['x', () => t('Bewijst niets')], () => t('Alles goed. Ga het na via een weg die jij kiest, niet via de stem of het nummer.')),
   sort: {
     html: () => '<ul class="ai-sort" data-sort></ul><div class="row"><button type="button" class="btn primary" data-check>' + icon('check') + t('Kijk na') + '</button></div><p data-sort-say role="status"></p>',
@@ -255,15 +269,16 @@ const WIDGETS: Record<string, Widget> = {
       draw();
     },
   },
+  ketenchatbot: orderWidget(CHATBOT_KETEN_STAPPEN, CHATBOT_KETEN_START, () => t('Goed: van typen en datacenter tot jouw eigen controle als laatste schakel.')),
 };
 
 const AI_SET: KijkSet = {
   lessons: AI_MAIN_LESSONS, chapter: AI_CHAPTER, home: '#pad-ai', widgets: WIDGETS, tryFirst: AI_FIRST,
   cover: () => '',
-  end: t('Je hebt de hoofdroute gedaan. Vergelijk je model met nieuwe tekeningen of kies een extra route.'),
+  end: t('Je hebt de kern gedaan. Vergelijk je model met nieuwe tekeningen of kies een hoofdstuk bij Verdieping.'),
 };
 const AI_TECH_SET: KijkSet = { ...AI_SET, lessons: AI_TECH_LESSONS, chapter: AI_TECH_CHAPTER, tryFirst: undefined,
-  end: t('Technische verdieping klaar. Je kunt terug naar de hoofdroute.') };
+  end: t('Technische verdieping klaar. Je kunt terug naar de kern.') };
 const SOFTWARE_SET: KijkSet = { ...AI_SET, lessons: SOFTWARE_LESSONS, chapter: SOFTWARE_CHAPTER,
   home: '#hoofdstuk-' + SOFTWARE_CHAPTER_ID, tryFirst: undefined, end: t('Je weet nu hoe een programma vertaald wordt, hoe apps de processor en het geheugen delen en hoe een spel een wereld tekent.') };
 

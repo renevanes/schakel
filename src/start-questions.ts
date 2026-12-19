@@ -1,4 +1,4 @@
-import { START_QUESTIONS } from './content/startvragen';
+import { START_QUESTIONS, type StartQuestion } from './content/startvragen';
 import type { Content } from './content/types';
 import { reducedMotion } from './display-settings';
 import { lang, t } from './i18n';
@@ -10,17 +10,21 @@ import { tipAttrs } from './tips';
 /* Hoe lang een vraag in beeld blijft. Het balkje onder de carrousel loopt in dezelfde tijd vol. */
 const SHOW_MS = 3000;
 
-export function startQuestions(content: Content, grid = false): string {
+/** Eén vraag als kaart: tekening, onderwerp, vraag en hoeveel lessen erbij horen. */
+export function questionCard(content: Content, question: StartQuestion): string {
   const language = lang === 'en' ? 1 : 0;
-  const cards = START_QUESTIONS.map((question) => {
-    const { items, path, min, max, href } = questionSeries(content, question);
-    return `<a class="start-q pad-${path.key}" href="${href}">
+  const { items, path, min, max, href } = questionSeries(content, question);
+  return `<a class="start-q pad-${path.key}" href="${href}">
       <span class="sq-picture">${questionArt(question.art)}</span>
       <span class="sq-copy">
         <small>${question.topic[language]}</small><b>${question.q[language]}</b>
         <span class="sq-foot"><span>${items.length}${t(' lessen')} · ${min}–${max}${t(' min')}</span>${icon('next', 'ic sq-go')}</span>
       </span></a>`;
-  });
+}
+
+/** De vragen als carrousel op Start, of met grid als raster (Alle vragen). Rene wil de carrousel op Start houden (18 dec 2026). */
+export function startQuestions(content: Content, grid = false): string {
+  const cards = START_QUESTIONS.map((question) => questionCard(content, question));
   if (grid) return `<ul class="sq-grid">${cards.map((card) => '<li>' + card + '</li>').join('')}</ul>`;
   const slides = cards.map((card, i) =>
     `<div class="sq-item" role="group" aria-roledescription="${t('dia')}" aria-label="${i + 1}${t(' van ')}${cards.length}">${card}</div>`).join('');

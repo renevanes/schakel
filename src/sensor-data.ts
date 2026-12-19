@@ -3,11 +3,14 @@
  * De teksten en de metingen staan in content/sensor-data-lessen.ts.
  */
 import { DAG, SDATA_CHAPTER, SDATA_LESSONS, UITSCHIETER, average } from './content/sensor-data-lessen';
+import { DB_RIJEN, DB_ZOEKEN, TEKEN_VOORBEELDEN, VALKUIL_ZINNEN } from './content/data-lessen';
+import { twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './sensor-data.css';
 
+const w = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: 1 });
 
 /** Een dag temperatuur als grafiek. Drie knoppen: het gemiddelde erbij, de uitschieter weg, en de as vanaf 0 of ingezoomd. */
@@ -46,9 +49,64 @@ const dag: Widget = {
   },
 };
 
+/** Database-index: vergelijk zoeken door één miljoen rijen zonder en met register. */
+const dataIndex: Widget = {
+  html: () => '<div class="row" data-db-list>' + DB_ZOEKEN.map((z, i) => '<button type="button" class="chip" data-db="' + i + '" aria-pressed="false">' + w(z.naam) + '</button>').join('') + '</div>' +
+    '<div class="card stack" data-db-out aria-live="polite"><p class="note">' + t('Kies een zoekopdracht hierboven.') + '</p></div><p data-say role="status"></p>',
+  mount: (root, done) => {
+    const seen = new Set<number>();
+    root.querySelector<HTMLElement>('[data-db-list]')!.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-db]');
+      if (!b) return;
+      const i = +b.dataset.db!, z = DB_ZOEKEN[i];
+      seen.add(i);
+      root.querySelectorAll<HTMLElement>('[data-db]').forEach((x) => x.setAttribute('aria-pressed', String(+x.dataset.db! === i)));
+      const factor = Math.round(z.rij / z.metIndex);
+      root.querySelector('[data-db-out]')!.innerHTML = '<p><b>' + w(z.naam) + '</b> (' + num(DB_RIJEN) + ' ' + t('rijen') + ')</p>' +
+        '<p>' + t('Zonder register: ') + '<b>' + num(z.rij) + ' ' + t('stappen') + '</b></p>' +
+        '<p>' + t('Met register (index): ') + '<b>' + z.metIndex + ' ' + t('stappen') + '</b> · ' + num(factor) + t(' keer sneller') + '</p>';
+      root.querySelector('[data-say]')!.textContent = seen.size === DB_ZOEKEN.length
+        ? t('Alle drie vergeleken: met een geordend register slaat de database bijna alles over.')
+        : t('Bekeken: ') + seen.size + t(' van ') + DB_ZOEKEN.length + '.';
+      if (seen.size === DB_ZOEKEN.length) done();
+    };
+  },
+};
+
+/** Valkuilen met cijfers: oorzaak of samenhang/misleiding. */
+const dataValkuil: Widget = twoWayWidget(
+  VALKUIL_ZINNEN.map((x) => ({ what: x.what, yes: x.oorzaak })),
+  ['check', () => t('Echte oorzaak')],
+  ['x', () => t('Valkuil')],
+  () => t('Alles goed. Je onderscheidt oorzaak van samenhang en een scheef gemiddelde.'),
+);
+
+/** Unicode en UTF-8: bekijk het nummer en het aantal bytes per teken. */
+const dataTekens: Widget = {
+  html: () => '<div class="row" data-char-list>' + TEKEN_VOORBEELDEN.map((c, i) => '<button type="button" class="chip" data-ch="' + i + '" aria-pressed="false">' + (c.teken === '[smile]' ? icon('star') + t('Emoji') : c.teken) + '</button>').join('') + '</div>' +
+    '<div class="card stack" data-char-out aria-live="polite"><p class="note">' + t('Tik op een teken hierboven.') + '</p></div><p data-say role="status"></p>',
+  mount: (root, done) => {
+    const seen = new Set<number>();
+    root.querySelector<HTMLElement>('[data-char-list]')!.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-ch]');
+      if (!b) return;
+      const i = +b.dataset.ch!, c = TEKEN_VOORBEELDEN[i];
+      seen.add(i);
+      root.querySelectorAll<HTMLElement>('[data-ch]').forEach((x) => x.setAttribute('aria-pressed', String(+x.dataset.ch! === i)));
+      root.querySelector('[data-char-out]')!.innerHTML = '<p><b>' + w(c.naam) + '</b> · <code>' + c.code + '</code></p>' +
+        '<p class="pc-big">' + c.bytes + ' ' + (c.bytes === 1 ? t('byte in UTF-8') : t('bytes in UTF-8')) + '</p><p>' + w(c.uitleg) + '</p>';
+      root.querySelector('[data-say]')!.textContent = seen.size === TEKEN_VOORBEELDEN.length
+        ? t('Alle vijf bekeken: gewone letters kosten 1 byte en elk teken ter wereld heeft zijn eigen nummer.')
+        : t('Bekeken: ') + seen.size + t(' van ') + TEKEN_VOORBEELDEN.length + '.';
+      if (seen.size === TEKEN_VOORBEELDEN.length) done();
+    };
+  },
+};
+
 const SDATA_SET: KijkSet = {
-  lessons: SDATA_LESSONS, chapter: SDATA_CHAPTER, home: '#pad-sensoren', widgets: { 'data-dag': dag },
+  lessons: SDATA_LESSONS, chapter: SDATA_CHAPTER, home: '#pad-maken',
+  widgets: { 'data-dag': dag, 'data-index': dataIndex, 'data-valkuil': dataValkuil, 'data-tekens': dataTekens },
   cover: () => '',
-  end: t('Je weet nu hoe je een grafiek van metingen leest: het verloop, het gemiddelde, een uitschieter en een as die misleidt. In de volgende lessen maak je zelf zo’n grafiek.'),
+  end: t('Je weet nu hoe je gegevens leest, ordent en bewaart: van grafiek en tabel tot databank en Unicode.'),
 };
 export const renderSensorDataLesson = (slug: string): void => renderKijkLesson(SDATA_SET, slug);

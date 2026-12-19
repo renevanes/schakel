@@ -29,9 +29,11 @@ import { chapterKits, kits, mergedKit } from './kits';
 import { dateText, shops } from './content/catalogus';
 import { PAD_PROGRAMMA } from './content/pad-programma';
 import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
-import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
+import { bouwKlaar } from './bouw-laden';
+import { loadBouwLessen, setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 import { startQuestions, wireQuestions } from './start-questions';
+import { onderwerpTegels, werkRij } from './onderwerp-page';
 import { recentQuestion } from './lesson-links';
 import { kruimelTekst, thuisVan } from './les-plek';
 import { questionArt, signalLamp } from './start-art';
@@ -39,7 +41,7 @@ import { questionByKey, questionSeries, seriesProgress } from './question-series
 import { routeSection } from './route-page';
 import { LEVELS, levelName, levelOf } from './levels';
 import { lookedOpen } from './lesson-progress';
-import { KIJK, PATHS, type PathDef, STATUS_ORDER, isExtra, aboutHours, itemMinutes, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths';
+import { KIJK, OUDE_HOOFDSTUKKEN, OUDE_PADEN, PATHS, type PathDef, STATUS_ORDER, isExtra, sectionKey, aboutHours, itemMinutes, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 import { accountsOn } from './schakel-account';
 import { reactionsTile } from './reacties';
@@ -78,6 +80,7 @@ export function renderHome(): void {
       ${startQuestions(C)}
       <ul class="facts">${[t('Gratis'), t('Zonder account'), t('Ook offline')].map((x) => '<li>' + btnIcon('check') + x + '</li>').join('')}</ul>
     </section>
+    ${onderwerpTegels()}
     <section class="try-now" aria-labelledby="try-title">
       <div class="try-text"><h2 class="sec-title" id="try-title">${t('Probeer het meteen')}</h2>
         <p class="sec-lead">${t('Druk op de knop en het lampje gaat aan. In de les bouw je het zelf, eerst op je scherm en daarna echt als je wilt.')}</p></div>
@@ -89,22 +92,22 @@ export function renderHome(): void {
           <span id="lamp-result" aria-live="polite"></span></figcaption>
       </figure>
     </section>` +
-    '<section class="stack" id="paden"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Volg één onderwerp vanaf het begin. Elke les bouwt voort op wat je al weet.') + '</p>' +
-      pathGroups('h3', 'start') + '</section>' +
-    monthCard('start') +
-    '<p class="parents-line">' + btnIcon('user') + '<span>' + t('Voor ouders en begeleiders: je kind kan als gast beginnen, zonder account.') + ' <a href="#over">' + t('Over Schakel') + '</a></span></p>';
+    werkRij() +
+    '<p class="parents-line">' + btnIcon('user') + '<span>' + t('Voor iedereen die zelf wil leren: thuis, in een club en op het werk. Je begint als gast, zonder account.') + ' <a href="#over">' + t('Over Schakel') + '</a></span></p>';
   enableConceptZoom(view);
   wireQuestions(view);
   const planEl = $('#lamp-plan'), preview = $('#lamp-preview'), toggle = $('#lamp-switch'), switchView = $('#lamp-view');
   let plan: BoardPlan | undefined;
   function show(pressed: boolean) {
-    const st = { S: pressed }, leds = lamp.logic(st, {}, {});
+    /* De seinlamp is één knop en één lampje: zolang de bouwles zelf nog niet geladen is (laden per pad), volgt het lampje gewoon de knop. */
+    const st = { S: pressed }, leds = bouwKlaar() ? lamp.logic(st, {}, {}) : { D1: pressed ? 1 : 0 };
     plan?.apply(st, leds);
     toggle.setAttribute('aria-pressed', String(pressed));
     preview.classList.toggle('is-lit', !!leds.D1);
     $('#lamp-result').textContent = leds.D1 ? t('1 · Lampje aan') : t('0 · Lampje uit');
   }
   switchView.onclick = () => {
+    if (!bouwKlaar()) { void loadBouwLessen().then(() => switchView.click()); return; }
     planEl.hidden = !planEl.hidden;
     $('.signal-label', preview).hidden = !planEl.hidden;
     if (!planEl.hidden) {
@@ -179,11 +182,11 @@ function pathGroups(h: 'h2' | 'h3', page: 'start' | 'leren'): string {
 }
 
 /** Op Start zie je de inhoud van het pad. Bij Lessen zie je ook je eigen voortgang. */
-export function pathCard(p: PathDef, page: 'start' | 'leren'): string {
+export function pathCard(p: PathDef, page: 'start' | 'leren', begin = MAIN_ROUTES.includes(p.key)): string {
   const pr = pathProgress(C, store, p), started = page === 'leren' && pr.done + pr.started > 0;
-  return '<li><a href="#pad-' + p.key + '" class="path-card pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + (MAIN_ROUTES.includes(p.key) ? '<span class="pill tip">' + t('Hoofdroute') + '</span>' : '') + '</span>' +
+  return '<li><a href="#pad-' + p.key + '" class="path-card pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + (begin ? '<span class="pill tip">' + t('Begin hier') + '</span>' : '') + '</span>' +
     '<span class="path-card-body"><b>' + p.title + '</b><small>' + p.sub + '</small>' +
-    '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pr.total + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'computer' ? t('met prikbord en lampjes') : t('met proefjes op het scherm')) + '</span>') + '</span></span>' +
+    '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pathItems(C, p).length + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'computer' ? t('met prikbord en lampjes') : t('met proefjes op het scherm')) + '</span>') + '</span></span>' +
     '<span class="path-card-go" aria-hidden="true">' + btnIcon('next') + '</span></a></li>';
 }
 
@@ -207,7 +210,10 @@ const progressLine = (p: PathProgress): string => p.done + t(' van ') + p.total 
 export function renderLearn(): void {
   const now = currentPath(C, store), np = pathProgress(C, store, now), next = np.next ?? { href: '#les-' + nextLesson().id, title: nextLesson().title };
   view.innerHTML =
-    '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een pad. Elk pad is een rij lessen die op elkaar voortbouwen. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p><a class="series-all" href="#vragen">' + btnIcon('question') + t('Alle vragen') + btnIcon('next') + '</a></section>' +
+    '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een route rond één vraag, of een pad dat bij het begin begint. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p>' +
+    '<div class="row learn-tools"><a class="series-all" href="#keuze">' + btnIcon('target') + t('Waar begin ik?') + btnIcon('next') + '</a>' +
+    '<a class="series-all" href="#kaart">' + btnIcon('map') + t('Samenhangskaart') + btnIcon('next') + '</a>' +
+    '<a class="series-all" href="#vragen">' + btnIcon('question') + t('Alle vragen') + btnIcon('next') + '</a></div></section>' +
     '<a class="level-row" href="#niveau">' + btnIcon(LEVELS.find((x) => x.key === levelOf(store.level))!.icon) + '<span>' + t('Uitleg: ') + '<b>' + levelName(levelOf(store.level)) + '</b> · ' + t('wissel in elke les') + '</span><span class="level-change">' + t('Wijzig') + '</span></a>' +
     '<section class="card stack path-now pad-' + now.key + '"><p class="kicker">' + t('Je pad nu') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
     nextUp(next.title) + '<div class="row">' + goOn(next.href, np.done || np.started ? t('Ga verder') : t('Begin')) + '<a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen') + '</a></div></section>' +
@@ -345,6 +351,11 @@ export function renderPath(arg: string, selected?: number): void {
   const [key, sub0] = arg.split('/');
   /* Rekenen met lampjes was eerst een eigen pad; het is nu een extra route in Computer bouwen. */
   if (key === 'rekenen') { location.replace('#hoofdstuk-' + REKEN_CHAPTER_ID); return; }
+  /* De veiligheidsdelen van Netwerk staan sinds 18 dec 2026 in het pad Beveiliging (hoofdstuk Jezelf beschermen). Grote hoofdstukken zijn toen in delen gesplitst. */
+  const verhuisd: Record<string, string> = { 'netwerk/13-2': 'beveiliging/39-1', 'netwerk/13-3': 'beveiliging/39-2', 'netwerk/13-6': 'beveiliging/39-4', 'samenstellen/11-2': 'samenstellen/11-1', 'computer/9': 'computer/9-1', 'computer/16': 'computer/16-1', 'computer/18': 'computer/18-1', 'computer/26': 'computer/26-1', 'computer/30': 'computer/30-1', 'ruimtevaart/38': 'ruimtevaart/38-1' };
+  if (verhuisd[arg]) { location.replace('#pad-' + verhuisd[arg]); return; }
+  /* De vijf bordjespaden (Programmeren, Robots, Sensoren, Pico, ESP32) zijn sinds 18 dec 2026 samen het pad Zelf apparaten maken. */
+  if (OUDE_PADEN.includes(key)) { const ch = sub0 && OUDE_HOOFDSTUKKEN[key + '/' + sub0]; location.replace('#pad-maken' + (ch ? '/' + ch : '')); return; }
   const p = pathOf(key);
   if (!p) { location.replace('#leren'); return; }
   const pr = pathProgress(C, store, p), back = '<a class="back" href="#leren">' + t('← Alle paden') + '</a>';
@@ -361,7 +372,7 @@ export function renderPath(arg: string, selected?: number): void {
   const items = pathItems(C, p), next = pr.next ?? items[0];
   /* Het nummer van een les: Les x van y in de hoofdroute, of binnen zijn extra route. Hetzelfde als op het voorblad (lessonNumber). */
   const mainItems = items.filter((x) => !isExtra(p, x));
-  const numOf = (slug: string): number => { const it = items.find((x) => x.slug === slug); if (!it) return 0; const list = isExtra(p, it) ? items.filter((x) => x.chapter.key === it.chapter.key) : mainItems; return list.indexOf(it) + 1; };
+  const numOf = (slug: string): number => { const it = items.find((x) => x.slug === slug); if (!it) return 0; const list = isExtra(p, it) ? items.filter((x) => sectionKey(x) === sectionKey(it)) : mainItems; return list.indexOf(it) + 1; };
   const g = PAD_PROGRAMMA[p.key], wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
   /* De hoofdstukken: Hoofdroute, Extra routes en Oefenen. Een hoofdstuk met delen (zoals Hoe AI werkt) wordt een hoofdstuk per deel. */
   type Tab = PathTab;
@@ -391,7 +402,7 @@ export function renderPath(arg: string, selected?: number): void {
     fact('book', (main.length > 1 ? main.length + t(' hoofdstukken') + ' · ' : '') + pr.total + t(' lessen')) + fact('clock', aboutHours(hours)) + fact('screen', t('Alles kan eerst op je scherm')) + '</ul>' +
     '<div class="path-links">' + (g ? '<a class="btn" href="#over-' + p.key + '">' + btnIcon('book') + t('Over dit pad') + '</a>' : '') + (spend || p.parts ? '<a class="btn" href="#spullen-' + p.key + '">' + btnIcon('cart') + t('Alle spullen') + '</a>' : '') + '</div></div>' +
     '<div class="ph-go"><div class="path-head">' + ring(pr.share, progressLine(pr), p.key) + '<span><b>' + progressLine(pr) + '</b>' +
-    (pr.extra.total ? '<small>' + t('Extra routes: ') + pr.extra.done + t(' van ') + pr.extra.total + t(' klaar') + '</small>' : '') + '</span></div>' +
+    (pr.extra.total ? '<small>' + t('Verdieping: ') + pr.extra.done + t(' van ') + pr.extra.total + t(' klaar') + '</small>' : '') + '</span></div>' +
     nextUp(next.title, '<small>' + (nextTab && !nextTab.group && main.length > 1 ? t('Hoofdstuk ') + number(nextTab) + ' · ' + nextTab.title : next.chapter.title) + (resume ? ' · ' + t('Stap ') + store.at![next.slug].n + t(' van ') + store.at![next.slug].of : '') + '</small>', itemThumb(p, next)) +
     goOn(next.href, resume || pr.done || pr.started ? t('Ga verder') : t('Begin')) + '</div></section>';
   const extraTabs = tabs.filter((x) => x.group === 'extra'), oefenTabs = tabs.filter((x) => x.group === 'oefen');
@@ -399,7 +410,7 @@ export function renderPath(arg: string, selected?: number): void {
    * Keuze Rene (14 dec 2026, variant A): links (op een telefoon als veegstrook) alle hoofdstukken van Hoofdroute, Extra routes en Oefenen, elk met zijn mijlpaal
    * en voortgang. Ernaast (op een telefoon eronder) het gekozen hoofdstuk met leerdoelvraag, mijlpaal en al zijn lessen met plaatje. Begin: het hoofdstuk waar je nu bent.
    */
-  const groups = ([[t('Hoofdroute'), main], [t('Extra routes'), extraTabs], [t('Oefenen'), oefenTabs]] as [string, Tab[]][]).filter((x) => x[1].length);
+  const groups = ([[t('Kern'), main], [t('Verdieping'), extraTabs], [t('Oefenen'), oefenTabs]] as [string, Tab[]][]).filter((x) => x[1].length);
   const dotOf = (tab: Tab) => { const total = tab.list.length; return total > 0 && doneOf(tab) === total ? btnIcon('check') : tab.group ? btnIcon(tab.group === 'oefen' ? 'grid' : 'chip') : String(number(tab)); };
   const vraagOf = (tab: Tab) => g?.vragen?.[tab.id] ?? (tab.id.includes('-') ? g?.vragen?.[tab.id.split('-')[0]] : undefined);
   const remembered = (() => { try { return sessionStorage.getItem('pad-hoofdstuk-' + p.key) ?? ''; } catch { return ''; } })();
@@ -413,7 +424,7 @@ export function renderPath(arg: string, selected?: number): void {
   };
   const panel = (tab: Tab) => {
     const vraag = vraagOf(tab), href = '#pad-' + p.key + '/' + tab.id;
-    const kicker = tab.group === 'extra' ? t('Extra route') : tab.group ? t('Oefenen') : t('Hoofdstuk ') + number(tab) + t(' van ') + main.length;
+    const kicker = tab.group === 'extra' ? t('Verdieping') : tab.group ? t('Oefenen') : t('Hoofdstuk ') + number(tab) + t(' van ') + main.length;
     const ms = endLine(tab);
     return '<p class="cs-kicker">' + kicker + '</p><h2 class="chapter-h">' + tab.title + '</h2>' +
       (vraag ? '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(vraag) + '</span></p>' : '') + ms + puzzleBlock(p.key, tab.id) +
@@ -426,7 +437,7 @@ export function renderPath(arg: string, selected?: number): void {
   const extraLink = (href: string, ic: string, text: string) => '<a class="pill" href="' + href + '">' + btnIcon(ic) + text + '</a>';
   const extras = '<nav class="path-extras" aria-label="' + t('Meer bij dit pad') + '">' + stampLine(p) +
     (p.key === 'computer' ? extraLink('#stad', 'grid', t('Schakelstad')) : p.key === 'ai' ? extraLink('#hoofdstuk-16', 'computer', t('Van computer tot software')) : '') +
-    (p.key === 'robots' ? extraLink('#robotlab', 'pencil', t('Robotlab')) : p.code && p.key !== 'pico' && p.key !== 'esp32' ? extraLink('#code', 'pencil', t('Programmeerlab')) : '') + '</nav>';
+    (p.key === 'maken' ? extraLink('#code', 'pencil', t('Programmeerlab')) + extraLink('#robotlab', 'pencil', t('Robotlab')) : '') + '</nav>';
   view.innerHTML = back + hero + '<section class="path-route pad-' + p.key + '" id="hoofdstukken">' + route + '</section>' + extras;
   const box = view.querySelector<HTMLElement>('#route-panel')!, buttons = [...view.querySelectorAll<HTMLButtonElement>('[data-chapter]')];
   const wide = window.matchMedia('(min-width: 900px)');
@@ -450,7 +461,7 @@ export function renderPath(arg: string, selected?: number): void {
     const steps = '<nav class="chapter-steps" aria-label="' + t('Hoofdstukken') + '">' + step(prev, '← ', 'prev') + step(after, '', 'next', ' →') + '</nav>';
     if (tab.id === 'opdrachten') { view.innerHTML = top + goalsSection() + steps; return; }
     const done = doneOf(tab);
-    const kicker = tab.group === 'extra' ? t('Extra route') : t('Hoofdstuk ') + number(tab) + t(' van ') + main.length;
+    const kicker = tab.group === 'extra' ? t('Verdieping') : t('Hoofdstuk ') + number(tab) + t(' van ') + main.length;
     const vraag = g?.vragen?.[tab.id] ?? (tab.id.includes('-') ? g?.vragen?.[tab.id.split('-')[0]] : undefined);
     const project = projects.find((pj) => tab.list.some((x) => x.slug === pj.lessons[pj.lessons.length - 1]));
     const ms = endLine(tab, project ? ' <a href="#project-' + project.key + '">' + t('Test je eigen bord') + '</a>' : '');
@@ -533,11 +544,11 @@ export function renderPathInfo(key: string, tab: 'leer' | 'spullen'): void {
   const together = '<div class="kit-groups" data-view="samen">' + merged.map((m) => '<section class="card stack kit-box"><h2>' + groupName[m.group] + '</h2><ul class="kit-items">' + m.items.map(line).join('') + '</ul></section>').join('') + '</div>';
   const chapterBox = (k: (typeof all)[number]) => '<section class="card stack kit-box"><div class="kit-head"><h2>' + k.title + '</h2><span class="price">' + euro(k.cost) + '</span></div><ul class="kit-items">' + k.items.map(line).join('') + '</ul></section>';
   const perChapter = '<div class="kit-groups" data-view="hoofdstuk" hidden>' + mainKits.map(chapterBox).join('') + '</div>';
-  view.innerHTML = head(t('Alle spullen'), '') + '<div class="kit-layout"><div class="kit-side stack"><div class="card stack kit-sum"><p class="kit-total"><span>' + t('Hoofdroute, alles samen') + '</span><b>' + euro(sum(mainKits)) + '</b></p>' +
+  view.innerHTML = head(t('Alle spullen'), '') + '<div class="kit-layout"><div class="kit-side stack"><div class="card stack kit-sum"><p class="kit-total"><span>' + t('Kern, alles samen') + '</span><b>' + euro(sum(mainKits)) + '</b></p>' +
     '<p class="note">' + kinds + t(' soorten onderdelen') + ' · ' + t('zonder verzendkosten') + (open ? ' · ' + t('sommige prijzen staan bij de winkel') : '') + ' · ' + t('alles kan ook gratis op je scherm') + '</p>' +
     '<button type="button" class="btn primary" data-kit-order>' + btnIcon('cart') + t('Alles op mijn lijst') + '</button><a class="btn" href="#bestellen">' + btnIcon('next') + t('Naar Bestellen') + '</a></div>' +
     '<div class="seg" role="group" aria-label="' + t('Weergave') + '"><button type="button" data-kit-view="samen" aria-pressed="true">' + t('Alles samen') + '</button><button type="button" data-kit-view="hoofdstuk" aria-pressed="false">' + t('Per hoofdstuk') + '</button></div>' +
-    '<p class="note">' + (more.length ? t('Extra routes: ongeveer ') + euro(sum(more)) + t(' erbij, alleen als je die ook bouwt. ') : '') + t('Wat elk onderdeel doet, lees je bij Bestellen.') + '</p>' + safetyNote() + '</div>' +
+    '<p class="note">' + (more.length ? t('Verdieping: ongeveer ') + euro(sum(more)) + t(' erbij, alleen als je die ook bouwt. ') : '') + t('Wat elk onderdeel doet, lees je bij Bestellen.') + '</p>' + safetyNote() + '</div>' +
     '<div class="kit-main">' + together + perChapter + '</div></div></section>';
   view.querySelector<HTMLButtonElement>('[data-kit-order]')!.onclick = (e) => {
     store.order = [...new Set([...store.order, ...mainKits.flatMap((k) => k.lessons)])];

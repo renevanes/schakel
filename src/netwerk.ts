@@ -4,7 +4,7 @@
  */
 import { DEVICES, MESSAGES, NET_CHAPTER, NET_LESSONS, PACKETS, PACKET_START, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from './content/netwerk-lessen';
 import type { Words } from './content/pc-lessen';
-import { adressenIn, kortsteWeg, downloadSec, glasMs, satMs, slotTijd, pariteit, serversNodig, uitUren, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
+import { adressenIn, bitsBijSnr, dbmOpAfstand, kanalenVrij, kortsteWeg, downloadSec, glasMs, satMs, slotTijd, pariteit, serversNodig, uitUren, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
 import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, AGENT_STEPS, ATTACKS, ATTACK_GOALS, BACKUPS, NAME_BOX, KNOCKS, PATCH_START, PATCH_STEPS, SITES, WIFI } from './content/beveiliging-lessen';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -14,7 +14,12 @@ import { BEL_STAPPEN, CEL_KEUZES, CEL_MBIT, CEL_RONDES, CLOUD_DINGEN, DC_DINGEN,
 import { DICHTBIJ_DINGEN, NEGEN_KEUZES, NEGEN_RONDES, NEGEN_UREN, PER_SERVER, RAID_RONDES, UITVAL_STAPPEN, UITVAL_START, VERDEEL_KEUZES, VERDEEL_RONDES } from './content/altijd-aan-lessen';
 import { DH_A, DH_B, DH_G, DH_KEUZES, DH_P, LOGBOEK, SLOT_CODE } from './content/beveiliging-vak-lessen';
 import { LAGEN, LAGEN_START, SUBNET_KEUZES, SUBNET_RONDES, TCP_KEUZES, TCP_RONDES, VERBINDINGEN, WEG_DOELEN, WEG_KEUZES } from './content/netwerk-vak-lessen';
+import { BEURT_START, BEURT_STAPPEN, DBM_KEUZES, DBM_OP_1M, DBM_RONDES, KANAAL_PAREN, QAM_TABEL, SNELHEID_KEUZES, SNELHEID_RONDES } from './content/netwerk-draadloos-lessen';
 import { APP_VRAGEN, BRON_TEKENS, FOTO_AANWIJZINGEN, MEELEZEN_KEUZES, MEELEZERS, ZOEK_START, ZOEK_STAPPEN } from './content/privacy-lessen';
+import { BEWIJS_CASES, PASSKEY_SITUATIES } from './content/vertrouwen-lessen';
+import { VERSTUUR_STAPPEN, VERSTUUR_START } from './content/keten-lessen';
+import { HERSTEL_START, HERSTEL_STAPPEN, INCIDENT_START, INCIDENT_STAPPEN, KLUIS_KEUZES, PENTEST_KEUZES, ZANDBAK_KEUZES } from './content/beveiliging/veilig-extra';
+import { CHAT_RIJEN, COOKIE_RIJEN, DEKKING_RIJEN, DNS_START, DNS_STAPPEN, GASTEN_RIJEN, KASTJE_RIJEN, MAIL_START, MAIL_STAPPEN, PUSH_START, PUSH_STAPPEN, STATUS_KEUZES, STATUS_RONDES, STORING_START, STORING_STAPPEN, THUISADRES_RIJEN } from './content/web-en-thuis-lessen';
 import './netwerk.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -269,12 +274,39 @@ const WIDGETS: Record<string, Widget> = {
   tcp: keuzeRondes(TCP_RONDES.length, (i) => t('Er komt een stukje binnen met volgnummer ') + num(TCP_RONDES[i].seq) + t(' en ') + num(TCP_RONDES[i].len) + t(' bytes. Welk nummer meldt de ontvanger terug?'),
     (i) => TCP_RONDES[i].seq + TCP_RONDES[i].len, TCP_KEUZES, (v) => num(v), t('Tel de lengte op bij het volgnummer: dat is de eerste byte die nog moet komen.'),
     () => t('Goed.'), t('Klaar: de bevestiging is steeds het nummer van de eerstvolgende byte die de ontvanger verwacht.')),
+  kanalen: twoWayWidget(KANAAL_PAREN.map(([a, b]) => ({ what: ['Kanaal ' + a + ' en kanaal ' + b, 'Channel ' + a + ' and channel ' + b] as Words, yes: kanalenVrij(a, b) })), ['check', () => t('Stoort niet')], ['x', () => t('Overlapt')], () => t('Alles goed. Minstens 5 nummers uit elkaar, of hetzelfde kanaal delen: nooit ertussenin.')),
+  beurt: orderWidget(BEURT_STAPPEN, BEURT_START, () => t('Goed: eerst luisteren, dan dobbelen, dan zenden, en de bevestiging gaat altijd voor.')),
+  dbm: keuzeRondes(DBM_RONDES.length, (i) => t('Op 1 meter meet je −20 dBm. Hoe sterk is het op ') + DBM_RONDES[i].m + t(' meter') + (DBM_RONDES[i].muur ? t(', achter een muur van ') + DBM_RONDES[i].muur + ' dB' : '') + '?',
+    (i) => dbmOpAfstand(DBM_OP_1M, DBM_RONDES[i].m, DBM_RONDES[i].muur), DBM_KEUZES, (v) => (v < 0 ? '−' : '') + Math.abs(v) + ' dBm', t('Elke keer twee keer zo ver kost 6 dB. Een muur trek je er ook af.'),
+    () => t('Goed.'), t('Klaar: drie keer verdubbelen kost 18 dB, en één muur soms nog meer.')),
+  snelheid: keuzeRondes(SNELHEID_RONDES.length, (i) => t('Signaal ') + '−' + Math.abs(SNELHEID_RONDES[i].signaal) + t(' dBm, ruis ') + '−' + Math.abs(SNELHEID_RONDES[i].ruis) + t(' dBm. Hoeveel bits per punt?'),
+    (i) => bitsBijSnr(SNELHEID_RONDES[i].signaal - SNELHEID_RONDES[i].ruis, QAM_TABEL), SNELHEID_KEUZES, (v) => String(v), t('Trek de ruis van het signaal af en zoek de hoogste drempel die je haalt.'),
+    (i) => t('Goed: ') + (SNELHEID_RONDES[i].signaal - SNELHEID_RONDES[i].ruis) + t(' dB boven de ruis.'), t('Klaar: hoe verder boven de ruis, hoe meer bits per punt.')),
   nep: twoWayWidget(MESSAGES.map((m) => ({ what: m.what, yes: !m.fake })), ['check', () => t('Vertrouw ik')], ['x', () => t('Nep')], () => t('Alles goed. Bij twijfel: niet klikken.')),
   zoeken: orderWidget(ZOEK_STAPPEN, ZOEK_START, () => t('Goed: het lezen gebeurde al lang voordat jij zocht.')),
   bron: twoWayWidget(BRON_TEKENS, ['check', () => t('Goed teken')], ['x', () => t('Let op')], () => t('Alles goed. Bij twijfel: eerst nakijken, dan pas delen.')),
   foto: twoWayWidget(FOTO_AANWIJZINGEN, ['check', () => t('Helpt bij nakijken')], ['x', () => t('Bewijst niets')], () => t('Alles goed. Waar en wanneer een foto eerder stond, zegt meer dan hoe echt hij eruitziet.')),
   toestemming: twoWayWidget(APP_VRAGEN, ['check', () => t('Nodig')], ['x', () => t('Niet nodig')], () => t('Alles goed. Wat een app niet nodig heeft, hoeft hij ook niet te krijgen.')),
   meelezen: matchWidget(MEELEZERS, () => MEELEZEN_KEUZES.map(w)),
+  passkey: twoWayWidget(PASSKEY_SITUATIES.map((x) => ({ what: x.what, yes: x.veilig })), ['check', () => t('Houdt tegen')], ['x', () => t('Let zelf op')], () => t('Alles goed. Een passkey stopt nepsites en gelekte wachtwoorden, maar jij blijft opletten wat je goedkeurt.')),
+  tekenen: twoWayWidget(BEWIJS_CASES.map((x) => ({ what: x.what, yes: x.echt })), ['check', () => t('Echt bewijs')], ['x', () => t('Niet te vertrouwen')], () => t('Alles goed. Zonder kloppende vingerafdruk en sleutel is een digitaal bewijs niets waard.')),
+  kluis: twoWayWidget(KLUIS_KEUZES, ['check', () => t('Goed idee')], ['x', () => t('Niet doen')], () => t('Alles goed. De kluis is zo sterk als je hoofdwachtwoord, en vult niets in op een nepsite.')),
+  herstel: orderWidget(HERSTEL_STAPPEN, HERSTEL_START, () => t('Goed: eerst zelf terug naar binnen, dan de inbreker eruit, en dan anderen waarschuwen.')),
+  pentest: twoWayWidget(PENTEST_KEUZES, ['check', () => t('Mag')], ['x', () => t('Mag niet')], () => t('Alles goed. Toestemming vooraf, binnen de afspraken, en netjes melden.')),
+  incident: orderWidget(INCIDENT_STAPPEN, INCIDENT_START, () => t('Goed: zonder voorbereiding geen snelle afhandeling, en zonder terugkijken gebeurt het opnieuw.')),
+  zandbak: twoWayWidget(ZANDBAK_KEUZES, ['check', () => t('Veilig')], ['x', () => t('Gevaarlijk')], () => t('Alles goed. Kijk van buiten of in een zandbak, en deel sporen zonder gegevens van anderen.')),
+  dnsweg: orderWidget(DNS_STAPPEN, DNS_START, () => t('Goed: zo wordt een naam een nummer, en de volgende keer gaat het meteen.')),
+  status: keuzeRondes(STATUS_RONDES.length, (i) => w(STATUS_RONDES[i].wat), (i) => STATUS_RONDES[i].code, STATUS_KEUZES, (v) => String(v), t('Codes met een 2 zijn goed, met een 3 verhuisd, met een 4 jouw kant en met een 5 de kant van de server.'), (i) => t('Goed: ') + STATUS_RONDES[i].code + '.', t('Aan het eerste cijfer zie je al wie er iets mis deed.')),
+  cookies: twoWayWidget(COOKIE_RIJEN, ['check', () => t('Nodig')], ['x', () => t('Volgt je')], () => t('Alles goed. Wat de site zelf nodig heeft mag, volgen over sites heen mag je weigeren.')),
+  mailweg: orderWidget(MAIL_STAPPEN, MAIL_START, () => t('Goed: zo gaat een e-mail van server naar server tot in de postbus.')),
+  vinkjes: twoWayWidget(CHAT_RIJEN, ['check', () => t('Server ziet het')], ['x', () => t('Server ziet het niet')], () => t('Alles goed. De server bezorgt, maar kan de inhoud niet lezen.')),
+  push: orderWidget(PUSH_STAPPEN, PUSH_START, () => t('Goed: één open lijntje voor alle apps samen spaart je batterij.')),
+  kastje: twoWayWidget(KASTJE_RIJEN, ['check', () => t('Router')], ['x', () => t('Provider')], () => t('Alles goed. De router regelt je huis, de provider de weg erbuiten.')),
+  thuisadres: twoWayWidget(THUISADRES_RIJEN, ['check', () => t('Thuisadres')], ['x', () => t('Op internet')], () => t('Alles goed. Adressen met 10, 172.16 tot 172.31 en 192.168 zijn voor binnenshuis.')),
+  dekking: twoWayWidget(DEKKING_RIJEN, ['check', () => t('Helpt')], ['x', () => t('Helpt niet')], () => t('Alles goed. Vrij ophangen, en een tweede punt liefst met een kabel.')),
+  gasten: twoWayWidget(GASTEN_RIJEN, ['check', () => t('Gastnetwerk')], ['x', () => t('Eigen netwerk')], () => t('Alles goed. Wat je niet kent of vertrouwt, zet je apart.')),
+  storing: orderWidget(STORING_STAPPEN, STORING_START, () => t('Goed: bij elke stap sluit je een schakel uit.')),
+  ketenverstuur: orderWidget(VERSTUUR_STAPPEN, VERSTUUR_START, () => t('Goed: in een fractie van een seconde door zes lagen techniek, van vinger tot scherm.')),
 };
 
 const NET_SET: KijkSet = {

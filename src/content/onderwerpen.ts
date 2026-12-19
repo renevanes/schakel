@@ -24,15 +24,13 @@ export const ONDERWERPEN: Onderwerp[] = [
 /** Per pad de onderwerpen van een hoofdstuk; '*' geldt voor elk hoofdstuk zonder eigen regel. */
 export const PER_HOOFDSTUK: Record<PathKey, Record<string, OnderwerpKey[]>> = {
   computer: { '*': ['rekenen'], 9: ['apparaten'], 16: ['software'], 26: ['geschiedenis'], 27: ['geschiedenis', 'apparaten'] },
-  programmeren: { '*': ['software'] },
-  robots: { '*': ['apparaten', 'software'] },
-  sensoren: { '*': ['apparaten', 'software'], data: ['data', 'apparaten'] },
-  pico: { '*': ['apparaten', 'software'] },
-  esp32: { '*': ['apparaten', 'netwerk'] },
+  maken: { '*': ['apparaten', 'software'], 19: ['software'], bordje: ['software'], 32: ['software'], 33: ['software'], data: ['data', 'apparaten'], esp32: ['apparaten', 'netwerk'], 'esp32-huis': ['apparaten', 'netwerk'], binnen: ['apparaten', 'software'] },
   ai: { '*': ['ai'] },
   samenstellen: { '*': ['apparaten'] },
   netwerk: { '*': ['netwerk'] },
   apparaten: { '*': ['apparaten'] },
+  beveiliging: { '*': ['netwerk'] },
+  ruimtevaart: { '*': ['apparaten', 'netwerk'] },
 };
 
 /** Lessen die ook bij een ander onderwerp horen dan hun hoofdstuk. */
@@ -40,6 +38,7 @@ export const EXTRA: Record<string, OnderwerpKey[]> = {
   'verhaal-van-rekenkamer-tot-telefoon': ['geschiedenis'],
   'ai-verhaal-van-schaakcomputer-tot-chatbot': ['geschiedenis'],
   'verhaal-programmeren-van-ponskaart-tot-blokken': ['geschiedenis'],
+  'verhaal-ruimtevaart-race': ['geschiedenis'],
   'toekomst-chips-voor-ai': ['ai'],
   'geheimtaal-van-lampjes': ['data'],
   'reken-lampjes-zijn-getallen': ['data'],
@@ -54,4 +53,8 @@ export const EXTRA: Record<string, OnderwerpKey[]> = {
   'net-wat-apps-over-je-weten': ['data'],
   'verhaal-apparaten-van-golf-naar-getallen': ['data'],
   'verhaal-sensoren-van-meting-tot-getal': ['data'],
+  'prog-code-van-anderen': ['netwerk'],
+  'net-een-tik-op-verstuur': ['apparaten', 'data'],
+  'ai-een-vraag-aan-een-chatbot': ['netwerk', 'apparaten'],
+  'app-een-videogesprek': ['netwerk', 'data'],
 };

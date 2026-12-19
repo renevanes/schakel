@@ -7,7 +7,7 @@ import { vaktermenEn } from '../src/content/en-vaktermen';
 import { GEWOON, NAMEN } from './gewone-woorden';
 
 /* Alle tekst uit src/content, per taal, gesplitst in niveauteksten (Met vakwoorden en Technisch) en de rest. */
-const mods = import.meta.glob('../src/content/*.ts', { eager: true }) as Record<string, Record<string, unknown>>;
+const mods = import.meta.glob(['../src/content/*.ts', '../src/content/*/*.ts', '!../src/content/vaktermen/*.ts'], { eager: true }) as Record<string, Record<string, unknown>>;
 interface Text { lang: Lang; level: boolean; where: string; s: string }
 const texts: Text[] = [];
 const seen = new WeakSet<object>();
@@ -46,11 +46,17 @@ const isLabel = (w: string): boolean => /^(?:[A-Z]{1,2}|GPIO|ADC)\d{1,3}$/.test(
 /** Een knop of stand in hoofdletters die gewoon Nederlands is: BEWAAR, AAN, BEZIG. */
 const isShout = (w: string, lang: Lang): boolean => w === w.toUpperCase() && w.length >= 2 && vocab[lang].has(w.toLowerCase()) && !/\d/.test(w);
 
+const NAMEN_SET = new Set(NAMEN);
+/* Begrippen weghalen (stripTerms) is traag; het haalt alleen woorden weg, dus een tekst zonder verdacht woord slaat het over. */
+const abbrIn = (s: string, lang: Lang): string[] => words(s).flatMap((w) => w.split('-')).filter((w) => isAbbr(w) && !isLabel(w) && !isShout(w, lang) && !NAMEN_SET.has(w));
+const wordsIn = (s: string, lang: Lang): string[] => words(s).filter((w) => !isAbbr(w) && !/\d/.test(w) && !vocab[lang].has(w.toLowerCase()) && parts(w).some((p) => !vocab[lang].has(p)));
 function unknownAbbr(t: Text): string[] {
-  return words(stripTerms(prose(t.s), glossary[t.lang], t.lang)).flatMap((w) => w.split('-')).filter((w) => isAbbr(w) && !isLabel(w) && !isShout(w, t.lang) && !NAMEN.includes(w));
+  const s = prose(t.s);
+  return abbrIn(s, t.lang).length ? abbrIn(stripTerms(s, glossary[t.lang], t.lang), t.lang) : [];
 }
 function unknownWords(t: Text): string[] {
-  return words(stripTerms(prose(t.s), glossary[t.lang], t.lang)).filter((w) => !isAbbr(w) && !/\d/.test(w) && !vocab[t.lang].has(w.toLowerCase()) && parts(w).some((p) => !vocab[t.lang].has(p)));
+  const s = prose(t.s);
+  return wordsIn(s, t.lang).length ? wordsIn(stripTerms(s, glossary[t.lang], t.lang), t.lang) : [];
 }
 const report = (f: (t: Text) => string[], only: (t: Text) => boolean): Record<string, string> => {
   const out: Record<string, string> = {};

@@ -101,3 +101,17 @@ export const modelGB = (billions: number, bits: number): number => (billions * b
 export const quantize = (w: number, bits: number): number => { const step = 2 / (2 ** bits - 1); return Math.round((w + 1) / step) * step - 1; };
 export const QUANT_WEIGHTS = [0.37, -0.82, 0.05];
 export const quantOk = (billions: number, bits: number): boolean => billions === 7 && bits >= 4 && modelGB(billions, bits) <= 6;
+
+/* ---------- Grote modellen trainen en bewaken (keuze Rene, 18 dec 2026) ---------- */
+/** Zo veel woordstukjes (in miljarden) als goed is voor n miljard gewichten: 20 per gewicht. */
+export const schaalTokens = (n: number): number => 20 * n;
+/** Kaarturen voor een training: 6 berekeningen per gewicht per woordstukje, 10¹⁸ berekeningen per kaartuur. n en d in miljarden. */
+export const kaartUren = (n: number, d: number): number => Math.round((6 * n * 1e9 * d * 1e9) / 1e18);
+/** Geheugen in GB bij het trainen: 16 bytes per gewicht. n in miljarden. */
+export const trainGB = (n: number): number => 16 * n;
+/** Minstens zo veel kaarten van 80 GB. */
+export const kaartenNodig = (n: number, kaartGB = 80): number => Math.ceil(trainGB(n) / kaartGB);
+/** Euro per miljoen woordstukjes voor een server die per uur `uur` euro kost en `perSec` woordstukjes per seconde maakt. */
+export const euroPerMiljoen = (uur: number, perSec: number): number => Math.round((uur / ((perSec * 3600) / 1e6)) * 100) / 100;
+/** Gespreksgeheugen in GB: woordstukjes maal megabyte per woordstukje. */
+export const kvGB = (tokens: number, mbPerToken: number): number => (tokens * mbPerToken) / 1000;

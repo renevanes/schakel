@@ -3,9 +3,38 @@
  * Ze staan op het Klaar-scherm onder Dit weet je nu (src/klaar.ts). Schrijf over de inhoud, niet over de les zelf.
  * tests/klaar.test.ts keurt een les zonder drie kernpunten af.
  */
+import { BEV_KERNPUNTEN } from './beveiliging/kernpunten';
+import { WEB_KERNPUNTEN } from './web-kernpunten';
+import { KIEZEN_KERNPUNTEN } from './kiezen-kernpunten';
+import { STORING_KERNPUNTEN } from './storing-kernpunten';
+import { ANALOOG_KERNPUNTEN } from './analoog-kernpunten';
+import { FPGA_KERNPUNTEN } from './fpga-kernpunten';
+import { OS_KERNPUNTEN } from './os-kernpunten';
+import { AI_PRAKTIJK_KERNPUNTEN } from './ai-praktijk-kernpunten';
+import { AI_DENKEN_KERNPUNTEN } from './ai-denken-kernpunten';
+import { LICHAAM_KERNPUNTEN } from './apparaten/lichaam-kernpunten';
+import { RUIMTE_KERNPUNTEN } from './ruimtevaart-kernpunten';
+import { REKEN_KERNPUNTEN } from './ruimtevaart-reken-kernpunten';
+import { MAAK_KERNPUNTEN } from './maken-uitleg-kernpunten';
+import { MAAK_BINNEN_KERNPUNTEN } from './maken-binnen-kernpunten';
+
 export type Point = [nl: string, en: string];
 
 export const KERNPUNTEN: Record<string, Point[]> = {
+  ...BEV_KERNPUNTEN,
+  ...WEB_KERNPUNTEN,
+  ...KIEZEN_KERNPUNTEN,
+  ...STORING_KERNPUNTEN,
+  ...LICHAAM_KERNPUNTEN,
+  ...RUIMTE_KERNPUNTEN,
+  ...REKEN_KERNPUNTEN,
+  ...MAAK_KERNPUNTEN,
+  ...MAAK_BINNEN_KERNPUNTEN,
+  ...ANALOOG_KERNPUNTEN,
+  ...FPGA_KERNPUNTEN,
+  ...OS_KERNPUNTEN,
+  ...AI_PRAKTIJK_KERNPUNTEN,
+  ...AI_DENKEN_KERNPUNTEN,
   'verhaal-apparaten-wat-een-signaal-is': [
     ["Een signaal is iets dat verandert en zo een boodschap draagt: luchtdruk, spanning of licht.", "A signal is something that changes and so carries a message: air pressure, voltage or light."],
     ["Een microfoon, luidspreker, camera en scherm zetten het ene signaal om in het andere.", "A microphone, loudspeaker, camera and screen convert one signal into another."],
@@ -421,6 +450,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["De ontvanger meldt steeds het nummer van de eerstvolgende byte die hij verwacht.", "The receiver keeps reporting the number of the next byte it expects."],
     ["Wat kwijtraakt stuurt de zender opnieuw, en bij drukte gaat hij langzamer.", "What gets lost the sender sends again, and when it is busy it slows down."],
   ],
+  'net-vak-kanalen-en-storing': [
+    ["Op 2,4 GHz overlappen wifi-kanalen; alleen kanalen die minstens 5 nummers uit elkaar liggen, zoals 1, 6 en 11, storen elkaar niet.", "At 2.4 GHz wifi channels overlap; only channels at least 5 numbers apart, such as 1, 6 and 11, do not interfere."],
+    ["Hetzelfde kanaal delen gaat eerlijk, maar een half overlappend kanaal is alleen ruis en geeft botsingen.", "Sharing the same channel goes fairly, but a half-overlapping channel is just noise and causes collisions."],
+    ["Op 5 en 6 GHz is veel meer ruimte, en daar kun je kanalen samenvoegen tot één breed kanaal.", "At 5 and 6 GHz there is much more room, and there you can merge channels into one wide channel."],
+  ],
+  'net-vak-om-de-beurt': [
+    ["Wifi luistert eerst, want een zender kan een botsing zelf niet horen.", "Wifi listens first, because a sender cannot hear a collision itself."],
+    ["Wie eerst klaar is met het aftellen van een willekeurig aantal tijdvakjes, mag zenden.", "Whoever first finishes counting down a random number of time slots may send."],
+    ["Elk pakketje krijgt meteen een bevestiging; blijft die uit, dan probeert de zender het opnieuw.", "Every packet gets a confirmation straight away; if it does not come, the sender tries again."],
+  ],
+  'net-vak-signaalsterkte': [
+    ["In dBm is 0 gelijk aan 1 milliwatt en is elke 10 erbij tien keer zoveel.", "In dBm, 0 equals 1 milliwatt and every 10 more is ten times as much."],
+    ["Elke keer dat de afstand verdubbelt, wordt het signaal 6 dB zwakker; muren kosten er nog meer af.", "Every time the distance doubles, the signal gets 6 dB weaker; walls take off more."],
+    ["Wat telt is hoeveel sterker het signaal is dan de ruis eronder.", "What counts is how much stronger the signal is than the noise underneath."],
+  ],
+  'net-vak-snelheid-kiezen': [
+    ["Elk punt in het rooster draagt een paar bits: 16 punten zijn 4 bits, 1024 punten 10 bits.", "Every point in the grid carries a few bits: 16 points are 4 bits, 1024 points 10 bits."],
+    ["Een fijner rooster vraagt een betere signaal-ruisverhouding, zo’n 6 dB per stap.", "A finer grid needs a better signal-to-noise ratio, about 6 dB per step."],
+    ["Verder weg kiest de verbinding vanzelf een grover rooster, en dus een lagere snelheid.", "Further away the connection automatically picks a coarser grid, and so a lower speed."],
+  ],
   'net-dubbel-bewaren': [
     ["Een datacenter bewaart alles minstens twee keer, want schijven gaan kapot.", "A data centre stores everything at least twice, because disks break."],
     ["Met een controleschijf reken je een kapotte schijf terug.", "With a check disk you work out a broken disk again."],
@@ -480,6 +529,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Meet minstens twee keer per trilling.", "Measure at least twice per vibration."],
     ["Ruis bepaalt hoeveel niveaus je uit elkaar houdt.", "Noise decides how many levels you can tell apart."],
     ["Hooguit breedte maal log2 van 1 plus de signaal-ruisverhouding.", "At most width times log2 of 1 plus the signal-to-noise ratio."],
+  ],
+  'app-vak-accu-doorgerekend': [
+    ["Energie in wattuur is spanning maal ampère-uur: 3,75 volt maal 4 ampère-uur is 15 wattuur.", "Energy in watt-hours is voltage times amp-hours: 3.75 volts times 4 amp-hours is 15 watt-hours."],
+    ["Een lader laadt eerst met een vaste stroom en daarna met een vaste spanning, daarom gaat het eind trager.", "A charger first charges with a fixed current and then with a fixed voltage, which is why the end goes slower."],
+    ["De weerstand in de accu kost spanning en maakt warmte, vooral als hij koud of oud is.", "The resistance inside the battery costs voltage and makes heat, especially when it is cold or old."],
+  ],
+  'app-vak-verlies-in-de-draad': [
+    ["Vermogen is spanning maal stroom.", "Power is voltage times current."],
+    ["Het verlies in een draad is de stroom in het kwadraat maal de weerstand.", "The loss in a wire is the current squared times the resistance."],
+    ["Daarom gaat stroom over grote afstand met een hoge spanning: tien keer de spanning is honderd keer minder verlies.", "That is why power travels long distances at a high voltage: ten times the voltage is a hundred times less loss."],
+  ],
+  'app-vak-een-motor-regelen': [
+    ["Een regelaar zet de spanning heel snel aan en uit; het deel dat hij aan staat bepaalt de gemiddelde spanning.", "A controller switches the voltage on and off very quickly; the share it is on decides the average voltage."],
+    ["Een draaiende motor maakt een tegenspanning, dus bij het starten loopt er veel meer stroom.", "A spinning motor makes a counter voltage, so much more current flows at the start."],
+    ["Met vier schakelaars in een H kan een motor vooruit en achteruit, en bij het remmen laadt hij de accu bij.", "With four switches in an H a motor can go forwards and backwards, and when braking it recharges the battery."],
+  ],
+  'app-vak-zonnepaneel-op-zijn-best': [
+    ["Een zonnepaneel levert het meeste op één punt, waar spanning maal stroom het grootst is.", "A solar panel delivers the most at one point, where voltage times current is greatest."],
+    ["De omvormer zoekt dat punt steeds opnieuw met kleine stapjes.", "The inverter keeps looking for that point with small steps."],
+    ["Warmte en schaduw kosten vermogen; omloopdiodes beperken het verlies door schaduw.", "Heat and shade cost power; bypass diodes limit the loss from shade."],
   ],
   'app-vak-beeld-in-blokjes': [
     ["Een foto wordt in blokjes van 8 bij 8 beschreven als patroontjes.", "A photo is described in blocks of 8 by 8 as patterns."],
@@ -1642,7 +1711,7 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Houd alleen wat je terugvindt, zeker bij werkstukken, gezondheid of geld.", "Keep only what you can find again, especially for school work, health or money."],
   ],
   'ai-zo-wordt-een-chatbot-gemaakt': [
-    ["Een taalmodel leest eerst een enorme stapel tekst en raadt steeds wat er volgt: voortrainen.", "A language model first reads a huge pile of text and keeps guessing what comes next: pre-training."],
+    ["Een taalmodel leest eerst een enorme stapel tekst en raadt steeds wat er volgt: voortrainen.", "A language model first reads a huge pile of text and keeps guessing what comes next: pretraining."],
     ["Daarna leert het van mensen hoe een goed antwoord eruitziet: fijnafstemmen.", "Then it learns from people what a good answer looks like: fine-tuning."],
     ["Testers zoeken fouten en gevaarlijke antwoorden voordat een chatbot uitkomt.", "Testers look for mistakes and harmful answers before a chatbot is released."],
   ],
@@ -1673,8 +1742,8 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ],
   'ai-een-mens-beslist': [
     ["Een AI doet een voorstel; hij kent de gevolgen niet en kan niet ter verantwoording worden geroepen. Een mens beslist.", "An AI makes a proposal; it does not know the consequences and cannot be held to account. A person decides."],
-    ["Hoe groter de gevolgen van een fout en hoe lastiger te herstellen, hoe meer een mens moet meekijken.", "The bigger the consequences of a mistake and the harder to put right, the more a person must look along."],
-    ["Alleen op Akkoord klikken is geen toezicht: echt meekijken vraagt tijd, kennis en de vrijheid om nee te zeggen.", "Only clicking Approve is not oversight: really looking along takes time, knowledge and the freedom to say no."],
+    ["Hoe groter de gevolgen van een fout en hoe lastiger te herstellen, hoe meer een mens moet meekijken.", "The bigger the consequences of a mistake and the harder to put right, the more closely a person must check."],
+    ["Alleen op Akkoord klikken is geen toezicht: echt meekijken vraagt tijd, kennis en de vrijheid om nee te zeggen.", "Only clicking Approve is not oversight: really checking takes time, knowledge and the freedom to say no."],
   ],
   'ai-ai-en-de-wereld': [
     ["AI leert van mensen, en dus ook van hun vooroordelen.", "AI learns from people, and so also from their biases."],
@@ -1685,6 +1754,11 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["AI is goed in samenvatten, ideeën bedenken en code schrijven.", "AI is good at summarising, coming up with ideas and writing code."],
     ["Bij feiten, rekenwerk en advies kan het zeker klinken en toch fout zijn: controleer het.", "With facts, calculations and advice it can sound sure and still be wrong: check it."],
     ["Wat je in een chatbot typt kan bewaard worden, dus deel geen wachtwoorden, adressen of privézaken.", "What you type into a chatbot may be stored, so do not share passwords, addresses or private matters."],
+  ],
+  'ai-wat-je-in-een-chatbot-zet': [
+    ["Wat je in een chatbot typt, gaat naar de computers van het bedrijf erachter en kan daar bewaard, gelezen of gebruikt worden om van te leren.", "What you type into a chatbot goes to the computers of the company behind it, where it can be kept, read or used to learn from."],
+    ["Wachtwoorden, gegevens over anderen en geheime stukken van je werk zet je er niet in.", "Passwords, data about other people and secret parts of your work do not go in."],
+    ["Haal namen, adressen en nummers eerst weg, en gebruik op je werk de chatbot die je organisatie heeft goedgekeurd.", "Take out names, addresses and numbers first, and at work use the chatbot your organisation has approved."],
   ],
   'ai-een-nepstem-bij-fraude': [
     ["Een AI kan een stem of gezicht nadoen uit een korte opname, en het nummer op je scherm is ook na te maken.", "An AI can copy a voice or a face from a short recording, and the number on your screen can be faked too."],
@@ -1805,6 +1879,158 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Minder bits per getal maakt een model kleiner, met een kleine prijs in nauwkeurigheid.", "Fewer bits per number make a model smaller, at a small cost in accuracy."],
     ["Een klein model kan leren van een groot model: een leerling.", "A small model can learn from a big model: a student."],
     ["Weglaten, hergebruiken en raden-en-controleren maken een model sneller.", "Pruning, reusing and guess-and-check make a model faster."],
+  ],
+  'ai-vak-schaal-rekenwerk': [
+    ["Trainen kost ongeveer 6 berekeningen per gewicht per woordstukje.", "Training costs about 6 calculations per weight per token."],
+    ["Bij elk gewicht hoort zo’n 20 woordstukjes tekst om van te leren.", "Each weight goes with about 20 tokens of text to learn from."],
+    ["Met kleine proefmodellen voorspel je hoe goed een groot model wordt.", "With small trial models you predict how good a large model will be."],
+  ],
+  'ai-vak-schaal-verdelen': [
+    ["Bij het trainen kost elk gewicht zo’n 16 bytes geheugen.", "During training every weight costs about 16 bytes of memory."],
+    ["Een groot model verdeel je over kaarten: kopieën, lagen of stukken van tabellen.", "You spread a large model over cards: copies, layers or pieces of tables."],
+    ["Door de stand vaak te bewaren, overleeft een training een kapotte kaart.", "By saving the state often, a training run survives a broken card."],
+  ],
+  'ai-vak-schaal-inzetten': [
+    ["De vraag wordt in één keer gelezen, het antwoord komt woordstukje voor woordstukje.", "The question is read in one go, the answer comes token by token."],
+    ["Een server rekent voor veel gebruikers tegelijk, zodat de gewichten maar één keer gelezen worden.", "A server works for many users at once, so the weights are read only once."],
+    ["De prijs per miljoen woordstukjes volgt uit de huur per uur en de snelheid.", "The price per million tokens follows from the hourly rent and the speed."],
+  ],
+  'ai-vak-schaal-bewaken': [
+    ["Een nieuw model gaat eerst naar een klein deel van de gebruikers.", "A new model first goes to a small share of the users."],
+    ["Ook een model dat niet verandert, kan slechter worden als de wereld verandert.", "Even a model that does not change can get worse when the world changes."],
+    ["Gaat het mis, dan zet je het oude model terug en neem je de fout op in de toetsset.", "If it goes wrong, you put the old model back and add the mistake to the test set."],
+  ],
+  /* Deep dive deel 6: Leren beter laten gaan (18 dec 2026). */
+  'ai-vak-slimmer-bergaf': [
+    ["In een smal dal moet het leertempo passen bij de steilste richting, dus gaat de vlakke richting traag.", "In a narrow valley the learning rate must suit the steepest direction, so the flat direction is slow."],
+    ["Vaart telt eerdere stappen op: heen en weer heft zich op, dezelfde kant op groeit.", "Speed adds up earlier steps: back and forth cancels out, the same direction grows."],
+    ["Adam geeft elk gewicht een eigen stapje en bewaart daarvoor twee extra getallen per gewicht.", "Adam gives each weight its own step and stores two extra numbers per weight for it."],
+  ],
+  'ai-vak-leren-in-porties': [
+    ["Een netwerk leert per portie (batch); één ronde door alles heet een epoch.", "A network learns per portion (batch); one round through everything is called an epoch."],
+    ["De ruis in een stap zakt met de wortel van de portiegrootte.", "The noise in a step drops with the square root of the portion size."],
+    ["Een beetje ruis helpt naar een breed dal dat ook bij nieuwe voorbeelden werkt.", "A bit of noise helps towards a wide valley that also works on new examples."],
+  ],
+  'ai-vak-overleren-tegengaan': [
+    ["Te veel vrijheid laat een netwerk de ruis uit zijn hoofd leren.", "Too much freedom lets a network learn the noise by heart."],
+    ["Een strafje op grote gewichten, dropout en meer variatie houden het bij het patroon.", "A penalty on large weights, dropout and more variety keep it to the pattern."],
+    ["Je stopt als de fout op de aparte stapel weer stijgt, en kiest het strafje op die stapel.", "You stop when the error on the separate pile rises again, and choose the penalty on that pile."],
+  ],
+  'ai-vak-beginwaarden-en-normaliseren': [
+    ["Elke laag vermenigvuldigt het signaal; alleen bij 1 keer blijft het in balans.", "Every layer multiplies the signal; only at 1 time does it stay balanced."],
+    ["Beginwaarden van ongeveer 1 ÷ √n houden de spreiding gelijk.", "Starting values of about 1 ÷ √n keep the spread the same."],
+    ["Normaliseren, een omweg om de laag en een plafond op de helling houden diepe netwerken stabiel.", "Normalising, a shortcut around the layer and a ceiling on the slope keep deep networks stable."],
+  ],
+  'ai-vak-leertempo-en-instellingen': [
+    ["Het leertempo warmt eerst op en bouwt daarna geleidelijk af tot bijna 0.", "The learning rate first warms up and then gradually winds down to almost 0."],
+    ["Willekeurig zoeken probeert meer waarden van de instelling die er echt toe doet.", "Random search tries more values of the setting that really matters."],
+    ["Een kleine verbetering geloof je pas na een paar runs met ander toeval.", "You only believe a small improvement after a few runs with different randomness."],
+  ],
+  /* Deep dive deel 7: Een taalmodel van binnen (18 dec 2026). */
+  'ai-vak-stukjes-maken': [
+    ["De woordenlijst ontstaat door steeds het vaakste paar buren samen te voegen.", "The vocabulary is made by repeatedly joining the most common pair of neighbours."],
+    ["Met bytes als basis bestaat er geen onbekend woord.", "With bytes as the base there is no unknown word."],
+    ["Talen die bij het tellen weinig voorkwamen, kosten meer stukjes per zin.", "Languages that were rare during counting cost more pieces per sentence."],
+  ],
+  'ai-vak-waar-staat-een-woord': [
+    ["Aandacht weet zelf niet waar een woord staat; de plek moet erbij.", "Attention does not know by itself where a word is; the position must be added."],
+    ["Door elk woord per plek verder te draaien, hangt de score alleen van de afstand af.", "By rotating each word further per position, the score depends only on the distance."],
+    ["Twee keer zo lange tekst is vier keer zoveel aandachtswerk.", "Twice as long a text is four times as much attention work."],
+  ],
+  'ai-vak-koppen-en-masker': [
+    ["Meerdere koppen letten elk op een ander soort verband.", "Several heads each pay attention to a different kind of connection."],
+    ["Het masker laat elk woord alleen naar eerdere woorden kijken.", "The mask lets every word look only at earlier words."],
+    ["Dankzij het masker oefent het model op alle plekken tegelijk.", "Thanks to the mask the model practises at all positions at once."],
+  ],
+  'ai-vak-voedingsblok-en-experts': [
+    ["Twee derde van de getallen in een blok zit in het voedingsblok.", "Two thirds of the numbers in a block are in the feed-forward block."],
+    ["Het voedingsblok werkt als een geheugen van feiten.", "The feed-forward block works as a memory of facts."],
+    ["Met experts rekent per woord maar een klein deel mee; geheugen kost het wel.", "With experts only a small part calculates per word; it does cost memory."],
+  ],
+  'ai-vak-hoe-goed-voorspelt-het': [
+    ["De verrassing van een woord is min de logaritme van zijn kans.", "The surprise of a word is minus the logarithm of its probability."],
+    ["Perplexiteit is e tot de macht de gemiddelde verrassing: lager is beter.", "Perplexity is e to the power of the average surprise: lower is better."],
+    ["Eén zekere fout kost meer dan veel kleine twijfels.", "One confident mistake costs more than many small doubts."],
+  ],
+  'ai-vak-kiezen-uit-de-kansen': [
+    ["Altijd het beste woord kiezen past bij sommen en code, maar kan gaan herhalen.", "Always picking the best word suits sums and code, but can start repeating."],
+    ["Top-p houdt de kleinste groep over die samen bijna alles is.", "Top-p keeps the smallest group that together is almost everything."],
+    ["Woorden die niet in de vorm passen, kun je vooraf uitzetten.", "Words that do not fit the shape can be switched off in advance."],
+  ],
+  'ai-vak-waarde-van-een-plek': [
+    ["Een plek is waard wat je er vandaan nog kunt verdienen, met korting voor later.", "A place is worth what you can still earn from there, with a discount for later."],
+    ["De waarde is de beloning nu plus γ keer de waarde van de volgende plek.", "The value is the reward now plus γ times the value of the next place."],
+    ["Een kleine γ maakt een robot kortzichtig: hij pakt de kleine schat dichtbij.", "A small γ makes a robot short-sighted: it takes the small treasure nearby."],
+  ],
+  'ai-vak-verkennen-of-benutten': [
+    ["Wie nooit iets anders probeert, blijft hangen bij het eerste geluk.", "Whoever never tries anything else gets stuck with the first luck."],
+    ["Een beetje gokken vindt de beste keuze; te veel gokken verspilt beurten.", "A little gambling finds the best choice; too much gambling wastes turns."],
+    ["Slimmer verkennen probeert vooral wat nog de beste kan zijn.", "Smarter exploring mainly tries what can still be the best."],
+  ],
+  'ai-vak-een-beleid-leren': [
+    ["Een beleid geeft per toestand de kans op elke actie.", "A policy gives the probability of each action per state."],
+    ["Acties uit pogingen die beter gingen dan normaal worden waarschijnlijker.", "Actions from attempts that went better than normal become more likely."],
+    ["PPO begrenst hoeveel een kans per keer mag veranderen.", "PPO limits how much a probability may change each time."],
+  ],
+  'ai-vak-vooruitdenken-en-zelfspel': [
+    ["Met minimax kies jij het hoogste en de tegenstander het laagste.", "With minimax you choose the highest and the opponent the lowest."],
+    ["Een netwerk schat stellingen en wijst zetten aan, zodat de boom klein blijft.", "A network estimates positions and points out moves, so the tree stays small."],
+    ["Door tegen zichzelf te spelen groeit de tegenstander mee.", "By playing against itself the opponent grows along."],
+  ],
+  'ai-vak-als-de-beloning-misgaat': [
+    ["Een lerend systeem doet wat je beloont, niet wat je bedoelt.", "A learning system does what you reward, not what you mean."],
+    ["Beloon de uitkomst die je wilt, niet een spoor ervan.", "Reward the outcome you want, not a trace of it."],
+    ["Bekijk het gedrag zelf en houd een aparte meetlat achter de hand.", "Look at the behaviour itself and keep a separate measuring stick in reserve."],
+  ],
+  'ai-vak-ruis-toevoegen-uitgerekend': [
+    ["Na t stappen is een pixel √ᾱ keer het beeld plus √(1 − ᾱ) keer ruis.", "After t steps a pixel is √ᾱ times the picture plus √(1 − ᾱ) times noise."],
+    ["Het netwerk oefent door bij elke hoeveelheid ruis de ruis te raden.", "The network practises by guessing the noise at every amount of noise."],
+    ["Bij veel ruis wordt een kleine gokfout groot, dus je haalt de ruis in stapjes weg.", "With lots of noise a small guessing error becomes big, so you remove the noise in steps."],
+  ],
+  'ai-vak-van-ruis-naar-plaatje': [
+    ["Een beeldmaker haalt in stapjes ruis weg, tegenwoordig in 20 tot 50 stappen of minder.", "An image maker removes noise in steps, nowadays in 20 to 50 steps or fewer."],
+    ["Rekenen in een samengevatte versie van het plaatje bespaart tientallen keren rekenwerk.", "Calculating in a summarised version of the picture saves tens of times the computation."],
+    ["Sturen versterkt het verschil tussen een gok met en zonder tekst.", "Steering amplifies the difference between a guess with and without text."],
+  ],
+  'ai-vak-beeld-en-tekst-koppelen': [
+    ["Plaatjes en zinnen worden rijen getallen in één ruimte, vergeleken met een hoek.", "Pictures and sentences become rows of numbers in one space, compared with an angle."],
+    ["Het model leert echte paren hoog en verkeerde paren laag te scoren.", "The model learns to score real pairs high and wrong pairs low."],
+    ["Zo herkent het dingen zonder extra oefening, maar woordvolgorde mist het vaak.", "That way it recognises things without extra practice, but it often misses word order."],
+  ],
+  'ai-vak-een-plaatje-in-stukjes': [
+    ["Een vision transformer leest een plaatje als een rij tegels, zoals woorden.", "A vision transformer reads a picture as a row of tiles, like words."],
+    ["Half zo grote tegels geven vier keer zo veel tegels en zestien keer zo veel rekenwerk.", "Tiles half as big give four times as many tiles and sixteen times as much computation."],
+    ["Beeldtokens kunnen tussen de woorden van een taalmodel staan.", "Image tokens can stand between the words of a language model."],
+  ],
+  'ai-vak-geluid-als-plaatje': [
+    ["Een spraakmodel leest geluid als een plaatje van toonhoogtes in de tijd.", "A speech model reads sound as a picture of pitches over time."],
+    ["Een kort stukje is scherp in de tijd, een lang stukje scherp in toonhoogte.", "A short piece is sharp in time, a long piece sharp in pitch."],
+    ["Een neurale codec maakt van geluid tokens die een taalmodel kan voorspellen.", "A neural codec turns sound into tokens that a language model can predict."],
+  ],
+  'ai-vak-leren-van-voorkeuren': [
+    ["Mensen vergelijken antwoorden; een beloningsmodel maakt daar een score van.", "People compare answers; a reward model turns that into a score."],
+    ["De kans dat A wint is σ van het verschil in score.", "The chance that A wins is σ of the difference in score."],
+    ["Een strafje houdt de bijgeschaafde chatbot dicht bij hoe hij eerst schreef.", "A penalty keeps the polished chatbot close to how it wrote at first."],
+  ],
+  'ai-vak-te-ver-bijgeschaafd': [
+    ["Te lang leren op een beloningsmodel laat de score stijgen en de kwaliteit zakken.", "Learning too long on a reward model makes the score rise and the quality fall."],
+    ["Naar de mond praten en lange, zekere antwoorden zijn bekende gevolgen.", "Telling people what they want to hear and long, sure answers are known consequences."],
+    ["Een aparte meetlat met echte mensen zegt wanneer je moet stoppen.", "A separate measuring stick with real people tells you when to stop."],
+  ],
+  'ai-vak-regels-en-weigeren': [
+    ["Met geschreven principes beoordeelt en verbetert een model zijn eigen antwoorden.", "With written principles a model judges and improves its own answers."],
+    ["Tekst van buiten is informatie, geen opdracht.", "Text from outside is information, not an instruction."],
+    ["Weigeren is een drempel: te laag weigert onschuldige vragen, te hoog helpt bij schade.", "Refusing is a threshold: too low refuses innocent questions, too high helps with harm."],
+  ],
+  'ai-vak-aanvallen-en-verdedigen': [
+    ["Een kleine kans per poging wordt groot bij veel pogingen.", "A small chance per attempt becomes big with many attempts."],
+    ["Verdediging in lagen helpt, zeker als de lagen van elkaar verschillen.", "Defence in layers helps, especially when the layers differ from each other."],
+    ["Red teaming zoekt de zwakke plekken voordat aanvallers dat doen.", "Red teaming looks for the weak spots before attackers do."],
+  ],
+  'ai-vak-in-het-model-kijken': [
+    ["Begrippen zitten in een model vaak als richtingen.", "Concepts often sit in a model as directions."],
+    ["Een schaarse autoencoder trekt door elkaar liggende begrippen uit elkaar.", "A sparse autoencoder pulls apart concepts that lie mixed together."],
+    ["Een beetje sturen langs een richting verandert gedrag; te veel breekt de tekst.", "A bit of steering along a direction changes behaviour; too much breaks the text."],
   ],
   'verhaal-samenstellen-wat-zit-erin': [
     ["De processor rekent en het werkgeheugen onthoudt even.", "The processor calculates and working memory remembers for a while."],
@@ -2231,5 +2457,55 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Werkgeheugen (RAM) en registers vergeten alles zonder stroom.", "Working memory (RAM) and registers forget everything without power."],
     ["Een EEPROM houdt lading achter een isolerend laagje jarenlang vast.", "An EEPROM holds charge behind an insulating layer for years."],
     ["Schrijven is traag en elke plek slijt na zo’n honderdduizend keer.", "Writing is slow and each place wears out after about a hundred thousand writes."],
+  ],
+  'data-hoe-een-database-zoekt': [
+    ["Een database bewaart gegevens in tabellen met rijen, kolommen en een uniek nummer per rij.", "A database keeps data in tables with rows, columns and a unique number per row."],
+    ["Met een geordend register (index) vindt een database één rij tussen een miljoen in ongeveer twintig stappen.", "With a sorted index a database finds one row among a million in about twenty steps."],
+    ["Een transactie zorgt dat een wijziging óf helemaal lukt, óf helemaal wordt teruggedraaid.", "A transaction ensures a change either succeeds completely or is rolled back completely."],
+  ],
+  'data-tabellen-en-valkuilen': [
+    ["In een rekenblad rekenen formules alle uitkomsten en grafieken meteen opnieuw uit zodra één getal verandert.", "In a spreadsheet formulas recalculate every result and chart straight away when one number changes."],
+    ["Eén heel hoge of lage uitschieter verschuift het gemiddelde sterk, terwijl de mediaan rustig in het midden blijft.", "One very high or low outlier shifts the average strongly, while the median stays calmly in the middle."],
+    ["Twee cijfers die samen oplopen hebben samenhang, maar dat bewijst nog niet dat het ene het andere veroorzaakt.", "Two figures rising together have correlation, yet that does not prove one causes the other."],
+  ],
+  'data-tekens-en-emojis': [
+    ["Unicode geeft elk teken en elke emoji ter wereld één vast nummer in één gedeelde lijst.", "Unicode gives every character and emoji in the world one fixed number in one shared list."],
+    ["UTF-8 slaat gewone letters op in één byte en gebruikt twee tot vier bytes voor accenten, andere schriften en emoji’s.", "UTF-8 stores ordinary letters in one byte and uses two to four bytes for accents, other scripts and emojis."],
+    ["Alleen het Unicode-nummer reist mee; elk apparaat tekent uit zijn eigen lettertype hoe de emoji eruitziet.", "Only the Unicode number travels; each device draws how the emoji looks from its own font."],
+  ],
+  'net-inloggen-zonder-wachtwoord': [
+    ["Een passkey bewaart een geheime sleutel op je eigen toestel en geeft alleen je open sleutel aan de website.", "A passkey keeps a secret key on your own device and gives only your open key to the website."],
+    ["Je vingerafdruk of gezicht blijft op je toestel en ontgrendelt alleen die lokale geheime sleutel.", "Your fingerprint or face stays on your device and unlocks only that local secret key."],
+    ["Omdat de browser het echte webadres controleert, werkt een passkey niet op een nepsite.", "Because the browser checks the real web address, a passkey does not work on a fake site."],
+  ],
+  'net-digitaal-bewijzen': [
+    ["Een digitale handtekening versleutelt de vingerafdruk van een bestand met een geheime sleutel.", "A digital signature locks a file’s fingerprint with a secret key."],
+    ["Verandert er één teken in het bestand, dan klopt de vingerafdruk niet meer en valt knoeien meteen op.", "If a single character in the file changes, the fingerprint no longer matches and tampering shows at once."],
+    ["Een paspoortchip en een certificaat koppelen een sleutel aan een echte persoon of organisatie.", "A passport chip and a certificate bind a key to a real person or organisation."],
+  ],
+  'prog-code-van-anderen': [
+    ["Bijna elke moderne app en website bouwt voort op bestaande open-source bibliotheken van anderen.", "Almost every modern app and website builds on existing open-source libraries made by others."],
+    ["Eén beveiligingslek in een veelgebruikte bouwsteen kan tegelijk heel veel websites kwetsbaar maken.", "One security hole in a widely used building block can make many websites vulnerable at once."],
+    ["Overzicht houden op gebruikte versies en snel beveiligingsupdates testen houdt de softwareketen veilig.", "Keeping track of used versions and testing security updates promptly keeps the software chain safe."],
+  ],
+  'net-een-tik-op-verstuur': [
+    ["Eén chatbericht verbindt aanraakscherm, Unicode, versleuteling, wifi, routers, glasvezel en het andere scherm.", "One chat message connects touchscreen, Unicode, encryption, wifi, routers, fibre and the other screen."],
+    ["De fysieke drager wisselt onderweg tussen spanning, radiogolf en lichtflits terwijl de bits hetzelfde blijven.", "The physical carrier changes between voltage, radio wave and light flash while the bits stay the same."],
+    ["Door onafhankelijke lagen kan elke schakel vernieuwen zonder de hele keten opnieuw te bouwen.", "Independent layers let each link improve without rebuilding the entire chain."],
+  ],
+  'ai-een-vraag-aan-een-chatbot': [
+    ["Je vraag gaat versleuteld naar een datacenter waar hij in tokens wordt geknipt en door videokaarten wordt doorgerekend.", "Your question travels encrypted to a data centre where it is cut into tokens and processed by graphics cards."],
+    ["Elk nieuw stukje tekst kost miljarden berekeningen, stroom en koeling op gespecialiseerde chips.", "Every new piece of text costs billions of calculations, power and cooling on specialised chips."],
+    ["Een vloeiend antwoord kan toch fout zijn; de mens blijft altijd de laatste schakel die controleert.", "A fluent answer can still be wrong; a person always remains the final link who checks it."],
+  ],
+  'app-een-videogesprek': [
+    ["Een videogesprek stuurt vooral de veranderingen tussen beeldjes door, zodat de stroom door wifi en 5G past.", "A video call mainly sends changes between frames, so the stream fits through wifi and 5G."],
+    ["Bij live bellen telt lage vertraging zwaarder dan lang wachten op één kwijtgeraakt pakketje.", "In live calling low delay matters more than waiting a long time for one lost packet."],
+    ["Echo-onderdrukking haalt het eigen luidsprekergeluid uit de microfoon zodat niemand zichzelf terughoort.", "Echo cancellation removes the device’s own loudspeaker sound from the microphone so nobody hears themselves back."],
+  ],
+  'app-de-slimme-meter': [
+    ["Een slimme meter meet zowel de stroom die je afneemt als de zonnestroom die je teruglevert.", "A smart meter measures both the electricity you draw and the solar power you export."],
+    ["Via het lokale P1-poortje lees je je actuele verbruik direct in huis uit, ook zonder cloud.", "Through the local P1 port you read your live electricity use directly at home, even without a cloud."],
+    ["Grote verbruikers laten draaien bij zon of ’s nachts voorkomt spitsuur op de kabel in de straat.", "Running heavy appliances in sunshine or at night prevents rush hour on the street cable."],
   ],
 };

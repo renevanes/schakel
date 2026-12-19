@@ -11,10 +11,10 @@ import { BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum
 
 describe('Hoe AI werkt', () => {
   it('behoudt alle kijklessen en voegt één instaples toe met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(66);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(66);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(66);
-    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8') + readFileSync('src/ai-verhaal.ts', 'utf8') + readFileSync('src/ai-stap.ts', 'utf8') + readFileSync('src/ai-vak.ts', 'utf8') + readFileSync('src/ai-software.ts', 'utf8');
+    expect(AI_LESSONS).toHaveLength(133);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(133);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(133);
+    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8') + readFileSync('src/ai-verhaal.ts', 'utf8') + readFileSync('src/ai-stap.ts', 'utf8') + readFileSync('src/ai-vak.ts', 'utf8') + readFileSync('src/ai-diep.ts', 'utf8') + readFileSync('src/ai-software.ts', 'utf8') + readFileSync('src/os.ts', 'utf8') + readFileSync('src/ai-praktijk.ts', 'utf8') + readFileSync('src/ai-denken.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);
       expect(src, l.widget.w).toContain('\n  ' + l.widget.w + ': ');
@@ -44,7 +44,7 @@ describe('Hoe AI werkt', () => {
     const p = pathOf('computer')!;
     const chapters = pathItems(nl, p).filter((l) => l.chapter.key === String(SOFTWARE_CHAPTER_ID));
     const slugs = ['ai-van-woorden-naar-getallen', 'ai-het-besturingssysteem', 'ai-wat-een-bestand-is', 'ai-een-app-krijgt-geheugen', 'ai-hoe-een-spel-een-wereld-tekent'];
-    expect(chapters.map((l) => l.href)).toEqual(slugs.map((slug) => '#' + slug));
+    expect(chapters.map((l) => l.href).slice(0, slugs.length)).toEqual(slugs.map((slug) => '#' + slug));
     for (const slug of slugs) expect(kijkOf(slug)?.id).toBe(SOFTWARE_CHAPTER_ID);
     expect(chapters.every((l) => isExtra(p, l))).toBe(true);
     expect(pathProgress(nl, { done: { [slugs[0]]: true } }, p).extra.done).toBe(1);
@@ -282,7 +282,7 @@ describe('AI onder de motorkap: opleiding en eindproject', () => {
   it('heeft zeven hoofddelen (Het verhaal voorop) en twee verdiepingsdelen die elk bij een les beginnen, in volgorde', async () => {
     const { AI_PARTS } = await import('../src/content/ai-lessen');
     expect(AI_PARTS).toHaveLength(9);
-    expect(AI_TECH_PARTS).toHaveLength(3);
+    expect(AI_TECH_PARTS).toHaveLength(15);
     for (const [parts, lessons] of [[AI_PARTS, AI_MAIN_LESSONS], [AI_TECH_PARTS, AI_TECH_LESSONS]] as const) {
       const at = parts.map((x) => lessons.findIndex((l) => l.slug === x.first));
       expect(at[0]).toBe(0);

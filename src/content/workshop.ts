@@ -29,7 +29,7 @@ const chipIds: Partial<Record<ChipType, string>> = {
   '74HC4017': 'c4017',
 };
 
-/** Assign a separate socket on a pin's metal strip to each lead.
+/** Assign a separate socket on a pin's metal strip to each wire.
  * Rails use explicit sockets in the first half, including on boards with split rails. */
 class Layout {
   chips: Record<string, Chip> = {};
@@ -209,7 +209,7 @@ export function workshop(id: number, lang: Language): Lesson {
       ['Verbind de voedingsrails.', 'Join the supply rails.'],
       [
         'Straks kies je met elk los ingangsdraadje tussen plus en min rechts.',
-        'Each input lead will select either the positive or the negative rail on the right.',
+        'Each input wire will select either the positive or the negative rail on the right.',
       ],
       [W(L.rail('+'), 'R+:1'), W(L.rail('-'), 'R-:1')],
     );
@@ -308,7 +308,7 @@ export function workshop(id: number, lang: Language): Lesson {
       ],
     );
     step(
-      ['Maak een herstartdraad.', 'Add a reset lead.'],
+      ['Maak een herstartdraad.', 'Add a reset wire.'],
       [
         'Zet R even op plus en terug op min voordat je begint. De teller wijst nu naar de startpositie. De eerste druk kiest opdracht één.',
         'Touch R to positive and return it to negative before starting. The counter now points to the starting position. The first press selects instruction one.',
@@ -319,7 +319,7 @@ export function workshop(id: number, lang: Language): Lesson {
       ['Steek opdracht 1: laad het getal twee.', 'Patch instruction 1: load two.'],
       [
         'Dit ene programmadraadje kiest laden. Het lage vakje wordt nul, het hoge één. Beide lampjes van de aparte aflezing worden gewist.',
-        'This program lead selects load. It clears the low bit, sets the high bit and clears the separate display register.',
+        'This program wire selects load. It clears the low bit, sets the high bit and clears the separate display register.',
       ],
       [
         wire('U1.2', 'U2.3'),
@@ -446,7 +446,7 @@ export function workshop(id: number, lang: Language): Lesson {
   const challenge = cpu
     ? w(
         'Zet de voeding uit. Verwissel alleen de teller-uiteinden van de programmadraadjes ERBIJ en TONEN. Herstart. Welk getal blijft nu op D staan? Voorspel het eerst, bouw het en controleer het dan. D toont 2 en het werkgetal wordt later 3.',
-        'Power down. Swap only the counter ends of the ADD and SHOW program leads. Reset. Predict and test: D now holds 2 while the working number later becomes 3.',
+        'Power down. Swap only the counter ends of the ADD and SHOW program wires. Reset. Predict and test: D now holds 2 while the working number later becomes 3.',
       )
     : pair
       ? w(
@@ -489,7 +489,7 @@ export function workshop(id: number, lang: Language): Lesson {
       what: cpu
         ? w(
             'Een machine met twee rijen antwoordlampjes. Jij kiest met vier draadjes de volgorde van de opdrachten.',
-            'A machine with two sets of number lights. Four patch leads set the instruction order.',
+            'A machine with two sets of number lights. Four patch wires set the instruction order.',
           )
         : pair
           ? w(
@@ -498,7 +498,7 @@ export function workshop(id: number, lang: Language): Lesson {
             )
           : w(
               'Drie ingangsdraadjes en twee lampjes die samen laten zien hoeveel ingangen aan staan.',
-              'Three input leads and two lights that show how many inputs are on.',
+              'Three input wires and two lights that show how many inputs are on.',
             ),
       happens: test,
       plan: [
@@ -530,7 +530,7 @@ export function workshop(id: number, lang: Language): Lesson {
     snap: cpu
       ? w(
           'De teller kiest één draad per stap. Die draad kiest de handeling. Je programma zit dus in de vier draden die jij zelf hebt gestoken.',
-          'The counter selects one lead at each step. That lead selects the operation. The four leads you inserted store the program.',
+          'The counter selects one wire at each step. That wire selects the operation. The four wires you inserted store the program.',
         )
       : w(
           'Het extra lampje geeft een één door. In de volgende kolom is die één twee keer zoveel waard.',

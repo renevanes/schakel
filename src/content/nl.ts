@@ -1,25 +1,18 @@
-import { lessonEstimate } from './lesson-guide';
 /**
  * Alle Nederlandse inhoud: onderdelen, begrippen, hoofdstukken en lessen.
- * De bouwlessen staan in nl-lessen-1.ts tot en met nl-lessen-3.ts, de uitleg per stap in nl-uitleg.ts.
+ * De bouwlessen staan in nl-lessen-1.ts tot en met nl-lessen-3.ts, de uitleg per stap in nl-uitleg.ts. Ze laden pas als je ze opent (nl-bouw.ts).
  * Een vertaling is een tweede bestand met dezelfde vorm (zie types.ts).
  *
  * Opmaak in teksten: <b>a5</b> markeert een gaatje, [[stroomrem|weerstand]] maakt
  * van het gewone woord een knop die de echte naam en uitleg laat zien.
  */
-import { uitleg } from './nl-uitleg';
-import { workshop } from "./workshop";
-import { calculator } from './rekenmachine';
-import { COMPUTER_CHAPTER, computer } from './computer';
-import { AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, SOFTWARE_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './kijk-index.gen';
+import { bouwHulzen, COMPUTER_CHAPTER } from './bouw';
+import { AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, VEILIG_CHAPTER_ID, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './kijk-index.gen';
 /* Laden per pad: de hoofdstuknamen komen uit de lijst, niet uit de lessen zelf. */
 const kijkChapter = (id: number) => KIJK_DATA.find((k) => k.id === id)!.chapter;
-const GESCHIEDENIS_CHAPTER = kijkChapter(GESCHIEDENIS_CHAPTER_ID), TOEKOMST_CHAPTER = kijkChapter(TOEKOMST_CHAPTER_ID), IDEEEN_CHAPTER = kijkChapter(IDEEEN_CHAPTER_ID), APP_CHAPTER = kijkChapter(APP_CHAPTER_ID);
+const GESCHIEDENIS_CHAPTER = kijkChapter(GESCHIEDENIS_CHAPTER_ID), TOEKOMST_CHAPTER = kijkChapter(TOEKOMST_CHAPTER_ID), IDEEEN_CHAPTER = kijkChapter(IDEEEN_CHAPTER_ID), APP_CHAPTER = kijkChapter(APP_CHAPTER_ID), BEV_CHAPTER = kijkChapter(BEV_CHAPTER_ID), RUIMTE_CHAPTER = kijkChapter(RUIMTE_CHAPTER_ID);
 const PAD_VERHALEN = KIJK_DATA.filter((k) => k.mod === 'verhalen').map((k) => ({ id: k.id, titel: k.chapter.title, sub: k.chapter.sub }));
-import type { Content, Lesson, PartInfo, Term } from './types';
-import { lessen1 } from './nl-lessen-1';
-import { lessen2 } from './nl-lessen-2';
-import { lessen3 } from './nl-lessen-3';
+import type { Content, PartInfo, Term } from './types';
 import { withShops, checkedSince } from './catalogus';
 import { chipGlossary } from './chips';
 import { nlVaktermen } from './vaktermen';
@@ -38,8 +31,8 @@ const parts: Record<string, PartInfo> = withShops({
   npn: { what: 'Een schakelaar die je met een klein stroompje bedient. De bouwsteen van elke chip.', spec: 'NPN, TO-92' },
   ldr: { what: 'Een stroomrem die verandert met het licht. In het donker houdt hij de stroom tegen.', spec: 'GL5528' },
   mb: { what: 'Een klein computerbordje met 25 lichtjes, twee knoppen en sensoren. Voor de paden Programmeren, Robots en Sensoren. De Go-set heeft een USB-kabel, een batterijhouder en twee AAA-batterijen.', spec: 'micro:bit V2.2 · USB · 2 × AAA' },
-  pico: { what: 'Een computertje van een paar euro met 40 pootjes die precies in je prikbord passen. Voor het pad Pico op het prikbord. Neem de H-versie: daar zitten de pootjes al aan. Een USB-kabel (micro-USB) zit er niet bij.', spec: 'Raspberry Pi Pico H · RP2040 · micro-USB' },
-  esp32: { what: 'Een computertje met wifi, van ongeveer 9 euro. Het maakt een eigen webpagina die je op je telefoon opent, in je eigen wifi en zonder cloud. Voor het pad ESP32. De pootjes zitten er al aan en het past in je prikbord. Een USB-kabel (micro-USB) zit er niet bij.', spec: 'Espressif ESP32-C3-DevKitM-1 · wifi · micro-USB' },
+  pico: { what: 'Een computertje van een paar euro met 40 pootjes die precies in je prikbord passen. Voor de Pico-hoofdstukken in Zelf apparaten maken. Neem de H-versie: daar zitten de pootjes al aan. Een USB-kabel (micro-USB) zit er niet bij.', spec: 'Raspberry Pi Pico H · RP2040 · micro-USB' },
+  esp32: { what: 'Een computertje met wifi, van ongeveer 9 euro. Het maakt een eigen webpagina die je op je telefoon opent, in je eigen wifi en zonder cloud. Voor de ESP32-hoofdstukken in Zelf apparaten maken. De pootjes zitten er al aan en het past in je prikbord. Een USB-kabel (micro-USB) zit er niet bij.', spec: 'Espressif ESP32-C3-DevKitM-1 · wifi · micro-USB' },
   cutebot: { what: 'Een robotautootje waar je micro:bit in past, met twee motoren, een afstandssensor en twee lijnvolgers. Zonder micro:bit en zonder batterijen.', spec: 'Elecfreaks Cutebot · 3 × AAA', note: 'Op 8 december 2026 niet op voorraad bij Kiwi. Kijk ook bij andere winkels.' },
   clips: { what: 'Snoertjes met een klemmetje aan één kant en een stekkertje aan de andere. Zo maak je onderdelen vast aan de grote aansluitingen van de micro:bit.', spec: '10 stuks, 24 cm' },
   vocht: { what: 'Steek je in de potgrond. Hoe natter de grond, hoe hoger het getal dat het bordje leest. Capacitief, dus hij roest niet.', spec: 'analoog · 3,3 tot 5,5 V' },
@@ -132,27 +125,8 @@ const glossary: Record<string, Term> = {
   ...nlVaktermen(),
 };
 
-const raw = [...lessen1, ...lessen2, ...lessen3];
-
-/**
- * De lessen zijn genummerd in de volgorde van raw. Lessen die later zijn toegevoegd krijgen een eigen
- * nummer, zodat de adressen (#les-N) van bestaande lessen gelijk blijven.
- */
-const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44, 'het-neuron-met-stroomremmen': 63, 'de-bel-voor-en-achter': 45, 'de-traplamp-zonder-chip': 46, 'de-traplamp-uit-vier-nen-poorten': 47, 'optellen-zonder-chip': 48, 'onthouden-zonder-chip': 49, 'het-geheugenvakje-zonder-chip': 50, 'een-geheugen-met-twee-plekken': 51, 'de-teller-zonder-chip': 52, 'op-en-af-tellen-zonder-chip': 53, 'de-stappenteller-zonder-chip': 54, 'de-kiezer-zonder-chip': 55, 'de-vertaler-zonder-chip': 56, 'de-toetsenchip-zonder-chip': 57, 'het-cijferblokje-zonder-chip': 58, 'het-poortje-zonder-chip': 59, 'de-volle-opteller-zonder-chip': 61, 'de-tikker-zonder-555': 62, 'het-berichtje-over-de-draad': 60, 'meten-en-fouten-zoeken': 65, 'de-toonzoemer': 66 };
-let counted = 0;
-const lessons: Lesson[] = raw.map((l) => {
-  const u = uitleg[l.title];
-  if (!u || u.steps.length !== l.steps.length) throw new Error('Uitleg ontbreekt of klopt niet voor: ' + l.title);
-  const slug = l.title.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const id = NEW_IDS[slug] ?? ++counted;
-  return { ...l, id, slug, estimate: lessonEstimate(slug), intro: u.intro, steps: l.steps.map((st, k) => ({ ...st, why: u.steps[k][0], without: u.steps[k][1] })) };
-});
-
-// Keep published lesson addresses stable while inserting the two intermediate builds.
-lessons.splice(lessons.findIndex((l) => l.slug === 'de-rekenmachine'), 0, workshop(18, 0), workshop(19, 0));
-lessons.splice(lessons.findIndex((l) => l.slug === 'de-computer-op-je-scherm') + 1, 0, workshop(20, 0));
-lessons.splice(lessons.findIndex((l) => l.slug === 'rekenen-tot-255') + 1, 0, ...calculator(lessons.find((l) => l.slug === 'rekenen-tot-255')!).nl);
-lessons.splice(lessons.findIndex((l) => l.slug === 'de-rekenmachine-van-255') + 1, 0, ...computer().nl);
+/* De bouwlessen zelf laden pas als je er een opent: zie bouw.ts en nl-bouw.ts. */
+const lessons = bouwHulzen('nl');
 
 export const nl: Content = {
   checked: checkedSince('nl'),
@@ -170,18 +144,21 @@ export const nl: Content = {
     { id: COMPUTER_CHAPTER, title: 'De computer van Schakel', sub: 'Een echte 8-bit computer met een geheugenchip', icon: 'computer' },
     { id: PC_CHAPTER_ID, title: 'Van jouw computer naar je laptop', sub: 'Elk onderdeel van een gewone pc, en wat jij er al van bouwde', icon: 'computer' },
     { id: AI_CHAPTER_ID, title: 'Hoe AI werkt', sub: 'Hoe een computer leert van voorbeelden, van één neuron tot een chatbot', icon: 'brain' },
-    { id: AI_TECH_CHAPTER_ID, title: 'Onder de motorkap van AI', sub: 'Extra route: van rekenen met fouten tot aandacht in een taalmodel, met een vakroute door de wiskunde onder AI', icon: 'brain' },
-    { id: SOFTWARE_CHAPTER_ID, title: 'Van computer tot software', sub: 'Extra route: hoe woorden opdrachten worden, apps samen één processor delen en een spel een wereld tekent', icon: 'computer' },
+    { id: AI_TECH_CHAPTER_ID, title: 'Onder de motorkap van AI', sub: 'Van rekenen met fouten tot aandacht in een taalmodel, tot de wiskunde onder AI op Technisch niveau', icon: 'brain' },
+    { id: SOFTWARE_CHAPTER_ID, title: 'Van computer tot software', sub: 'Hoe woorden opdrachten worden, apps samen één processor delen en een spel een wereld tekent', icon: 'computer' },
     { id: PCB_CHAPTER_ID, title: 'Pc samenstellen', sub: 'Zelf een echte pc in elkaar zetten, stap voor stap', icon: 'tools' },
-    { id: REKEN_CHAPTER_ID, title: 'Rekenen met lampjes', sub: 'Extra route: van een schakelaar en een lampje tot plus, min, keer en delen', icon: 'calc' },
-    { id: NET_CHAPTER_ID, title: 'Netwerk en veiligheid', sub: 'Hoe computers met elkaar praten, en hoe je dat veilig houdt', icon: 'wifi' },
-    { id: 6, title: 'Eigen chips', sub: 'Extra route: bouw zelf wat er in een blokje zit', icon: 'npn' },
-    { id: DIEP_CHAPTER_ID, title: 'Nog dieper', sub: 'Extra route: maak zelf een stroomrem, een schakelaar en een relais, en zie hoe een chip ontstaat', icon: 'npn' },
-    { id: VAK_CHAPTER_ID, title: 'Vakroute: elektronica en digitale techniek', sub: 'Extra route op Technisch niveau: reken zelf na wat je bouwde, zoals een vakopleiding het leert', icon: 'chip' },
+    { id: REKEN_CHAPTER_ID, title: 'Rekenen met lampjes', sub: 'Van een schakelaar en een lampje tot plus, min, keer en delen', icon: 'calc' },
+    { id: NET_CHAPTER_ID, title: 'Netwerk en internet', sub: 'Hoe computers met elkaar praten, van één draad tot zeekabels en datacenters', icon: 'wifi' },
+    { id: VEILIG_CHAPTER_ID, title: 'Jezelf beschermen', sub: 'Sterke wachtwoorden, nepberichten, sleutels, de portier, updates en reservekopieën', icon: 'shield' },
+    { id: 6, title: 'Eigen chips', sub: 'Bouw zelf wat er in een blokje zit', icon: 'npn' },
+    { id: DIEP_CHAPTER_ID, title: 'Nog dieper', sub: 'Maak zelf een stroomrem, een schakelaar en een relais, en zie hoe een chip ontstaat', icon: 'npn' },
+    { id: VAK_CHAPTER_ID, title: 'Elektronica en digitale techniek', sub: 'Op Technisch niveau: reken zelf na wat je bouwde, zoals een vakopleiding het leert', icon: 'chip' },
     { id: GESCHIEDENIS_CHAPTER_ID, title: GESCHIEDENIS_CHAPTER.title[0], sub: GESCHIEDENIS_CHAPTER.sub[0], icon: GESCHIEDENIS_CHAPTER.icon },
     { id: TOEKOMST_CHAPTER_ID, title: TOEKOMST_CHAPTER.title[0], sub: TOEKOMST_CHAPTER.sub[0], icon: TOEKOMST_CHAPTER.icon },
     { id: IDEEEN_CHAPTER_ID, title: IDEEEN_CHAPTER.title[0], sub: IDEEEN_CHAPTER.sub[0], icon: IDEEEN_CHAPTER.icon },
     { id: APP_CHAPTER_ID, title: APP_CHAPTER.title[0], sub: APP_CHAPTER.sub[0], icon: APP_CHAPTER.icon },
+    { id: BEV_CHAPTER_ID, title: BEV_CHAPTER.title[0], sub: BEV_CHAPTER.sub[0], icon: BEV_CHAPTER.icon },
+    { id: RUIMTE_CHAPTER_ID, title: RUIMTE_CHAPTER.title[0], sub: RUIMTE_CHAPTER.sub[0], icon: RUIMTE_CHAPTER.icon },
     ...PAD_VERHALEN.map((v) => ({ id: v.id, title: v.titel[0], sub: v.sub[0], icon: 'story' })),
   ],
   lessons,

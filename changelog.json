@@ -1,5 +1,403 @@
 [
   {
+    "version": "0.373",
+    "date": "2026-12-19",
+    "changes": [
+      "Tips voor wie meekijkt en andere teksten spreken je niet meer aan als ouder van een kind, maar werken voor iedereen die meeleest of helpt, ook in het Engels."
+    ]
+  },
+  {
+    "version": "0.372",
+    "date": "2026-12-19",
+    "changes": [
+      "Nieuw in AI om je heen: Een chatbot die eerst nadenkt en Wat er om een assistent heen zit, en op Technisch niveau de delen Modellen die zien en horen en Kleine modellen op je telefoon."
+    ]
+  },
+  {
+    "version": "0.371",
+    "date": "2026-12-19",
+    "changes": [
+      "Hoe AI werkt heeft bij Onder de motorkap twee nieuwe delen: Nadenken voor je antwoordt (hoe een taalmodel redeneert, met vijf lessen) en Een agent en zijn harnas (de software om een AI-agent heen, met zes lessen)."
+    ]
+  },
+  {
+    "version": "0.370",
+    "date": "2026-12-18",
+    "changes": [
+      "Ruimtevaart heeft bij Verdieping een nieuw hoofdstuk Ruimtevaart uitgerekend, met vijf lessen over het snelheidsbudget, banen uitrekenen, de overstap naar Mars, een zwak signaal van ver en stroom ver van de zon."
+    ]
+  },
+  {
+    "version": "0.369",
+    "date": "2026-12-18",
+    "changes": [
+      "Pc samenstellen heeft bij Verdieping een nieuw hoofdstuk Instellen en storingen zoeken, met vijf lessen over het BIOS, stuurprogramma's, een pc die niet start, vastlopers en een trage, warme of luide pc."
+    ]
+  },
+  {
+    "version": "0.368",
+    "date": "2026-12-18",
+    "changes": [
+      "Zelf apparaten maken heeft bij Verdieping een nieuw hoofdstuk Microcontroller van binnen, met zes lessen over registers, de klok en timers, onderbrekingen, flash en werkgeheugen, opstarten en vastlopen."
+    ]
+  },
+  {
+    "version": "0.367",
+    "date": "2026-12-18",
+    "changes": [
+      "Hoe AI werkt heeft bij Onder de motorkap een nieuw deel AI in de praktijk bouwen met zes lessen: een taalmodel aanroepen, opzoeken voor je antwoordt, gereedschap voor het model, een agent in een lus, meten of het werkt, en kosten en zelf draaien."
+    ]
+  },
+  {
+    "version": "0.366",
+    "date": "2026-12-18",
+    "changes": [
+      "Computer bouwen: bij Van computer tot software staat een nieuw deel Besturingssysteem van binnen met zes lessen: systeemaanroepen, beurten verdelen, geheugen in pagina's, bestanden op een schijf, onderdelen aansturen en programma's afschermen."
+    ]
+  },
+  {
+    "version": "0.365",
+    "date": "2026-12-18",
+    "changes": [
+      "Computer bouwen heeft bij Verdieping een nieuw deel Programmeerbare chips met vijf lessen: een chip die je zelf bedraadt (FPGA), een poort als tabel, een schakeling in tekst, van tekst naar chip en wanneer een eigen chip loont."
+    ]
+  },
+  {
+    "version": "0.364",
+    "date": "2026-12-18",
+    "changes": [
+      "Computer bouwen heeft bij Verdieping een nieuw deel Analoge elektronica met zes lessen: de transistor als versterker, de opamp, meten met een oscilloscoop, spanning regelen, van getal naar spanning en storing tegengaan."
+    ]
+  },
+  {
+    "version": "0.363",
+    "date": "2026-12-18",
+    "changes": [
+      "Zelf apparaten maken heeft twaalf nieuwe uitleglessen zonder spullen: wat er op je bordje zit, 25 lampjes met 10 draden, wat een knop van binnen doet, steeds opnieuw kijken, van spanning naar getal, een lampje dat licht meet, waarom een motor een schakelaar nodig heeft, een servo, afstand meten met geluid, hoe een robot een lijn ziet, stapjes in een meting en een webpagina op je bordje."
+    ]
+  },
+  {
+    "version": "0.362",
+    "date": "2026-12-18",
+    "changes": [
+      "Hoe AI werkt heeft bij Onder de motorkap een nieuw Technisch hoofdstuk Veilig en uitgelijnd, met vijf lessen: leren van voorkeuren, te ver bijgeschaafd, regels en weigeren, aanvallen en verdedigen, en in het model kijken.",
+      "Elke les heeft een eigen proefje: maak van vergelijkingen een score, kies hoe ver je bijschaaft, leg een weigerdrempel, stapel lagen van verdediging en draai aan een richting in het model."
+    ]
+  },
+  {
+    "version": "0.361",
+    "date": "2026-12-18",
+    "changes": [
+      "Hoe AI werkt heeft bij Onder de motorkap een nieuw Technisch hoofdstuk Beeld en geluid maken, met vijf lessen: ruis toevoegen uitgerekend, van ruis naar plaatje, beeld en tekst koppelen, een plaatje in stukjes en geluid als plaatje.",
+      "Elke les heeft een eigen proefje: schuif de ruisstap, stuur met tekst, koppel plaatjes aan zinnen, kies de maat van een tegel en kies de lengte van een stukje geluid."
+    ]
+  },
+  {
+    "version": "0.360",
+    "date": "2026-12-18",
+    "changes": [
+      "De kortste uitlegkaarten zijn aangevuld, zodat elke uitlegkaart nu een paar zinnen uitleg heeft."
+    ]
+  },
+  {
+    "version": "0.359",
+    "date": "2026-12-18",
+    "changes": [
+      "De lessen over rekenen met lampjes, Nog dieper, pc's en software hebben nu ook minstens vijf uitlegschermen vóór de vragen, met voorbeelden om zelf na te rekenen.",
+      "Ook de lessen over netwerk en internet, apparaten, grote ideeën, ruimtevaart en data hebben nu minstens vijf uitlegschermen vóór de vragen. Daarmee heeft elke kijkles er minstens vijf."
+    ]
+  },
+  {
+    "version": "0.358",
+    "date": "2026-12-18",
+    "changes": [
+      "Ruimtevaart heeft een tweede deel, Kijken naar het heelal, met vijf lessen over telescopen, licht dat lang onderweg is, wat sterlicht vertelt, telescopen boven de lucht en planeten bij andere sterren.",
+      "Nieuwe begrippen lichtjaar, roodverschuiving en exoplaneet, en een denkpuzzel over het schaduwtje van een planeet."
+    ]
+  },
+  {
+    "version": "0.357",
+    "date": "2026-12-18",
+    "changes": [
+      "Alle lessen van Hoe AI werkt, ook Onder de motorkap, hebben nu minstens vijf uitlegschermen vóór de vragen, met sommen om zelf na te rekenen."
+    ]
+  },
+  {
+    "version": "0.356",
+    "date": "2026-12-18",
+    "changes": [
+      "Hoe AI werkt heeft bij Onder de motorkap een nieuw Technisch hoofdstuk Leren door te spelen, met vijf lessen: wat een plek waard is, verkennen of benutten, direct een beleid leren, vooruitdenken en tegen jezelf spelen, en als de beloning misgaat.",
+      "Elke les heeft een eigen proefje: kies de korting, speel op drie gokkasten, vergelijk pogingen met normaal, kijk vooruit in een spelboom en ontwerp de beloning voor een schoonmaakrobot."
+    ]
+  },
+  {
+    "version": "0.355",
+    "date": "2026-12-18",
+    "changes": [
+      "Elke les in Het verhaal van de paden heeft nu minstens vijf uitlegschermen vóór de vragen, met een voorbeeld uit het echt en een eigen tekening."
+    ]
+  },
+  {
+    "version": "0.354",
+    "date": "2026-12-18",
+    "changes": [
+      "Hoe apparaten werken heeft een nieuw hoofdstuk Kijken in je lichaam: de röntgenfoto, de echo, de MRI-scanner, je hartslag meten en het gehoorapparaat."
+    ]
+  },
+  {
+    "version": "0.353",
+    "date": "2026-12-18",
+    "changes": [
+      "Hoe AI werkt heeft een nieuw Technisch deel Een taalmodel van binnen: zes lessen over hoe stukjes tekst ontstaan, hoe een model weet waar een woord staat, koppen en het masker, het voedingsblok en experts, hoe je meet hoe goed het voorspelt en hoe het uit de kansen kiest."
+    ]
+  },
+  {
+    "version": "0.352",
+    "date": "2026-12-18",
+    "changes": [
+      "Pc samenstellen heeft een nieuw hoofdstuk Kiezen en vergelijken: welk onderdeel telt bij wat je doet, processors vergelijken, geheugen en opslag uitrekenen, de voeding uitrekenen en een lijst met specificaties lezen."
+    ]
+  },
+  {
+    "version": "0.351",
+    "date": "2026-12-18",
+    "changes": [
+      "Hoe AI werkt heeft een nieuw Technisch deel Leren beter laten gaan: vijf lessen over slimmer bergaf (vaart en Adam), leren in kleine porties, overleren tegengaan, goede beginwaarden en het leertempo plannen, met proefjes om zelf na te rekenen."
+    ]
+  },
+  {
+    "version": "0.350",
+    "date": "2026-12-18",
+    "changes": [
+      "Netwerk en internet heeft een nieuw hoofdstuk Het web en je apps: hoe een naam een adres wordt, een pagina opvragen, cookies, de weg van een e-mail, chatberichten via de server en meldingen terwijl de app dicht is.",
+      "Netwerk en internet heeft een nieuw hoofdstuk Je netwerk thuis: wat je router doet, adressen in huis, wifi in elke kamer, een gastnetwerk en stap voor stap zoeken als het internet het niet doet."
+    ]
+  },
+  {
+    "version": "0.349",
+    "date": "2026-12-18",
+    "changes": [
+      "De carrousel met vragen staat weer bovenaan Start, boven de zeven onderwerpen."
+    ]
+  },
+  {
+    "version": "0.348",
+    "date": "2026-12-18",
+    "changes": [
+      "De paden Programmeren, Robots, Sensoren en slim huis, Pico en ESP32 zijn samen één pad: Zelf apparaten maken. De micro:bit-hoofdstukken staan bij Kern, Pico en ESP32 bij Verdieping.",
+      "Zelf apparaten maken heeft vijftien hoofdstukken van 3 tot 8 lessen; de robotauto, de Pico en de ESP32 beginnen elk met hun eigen verhaal.",
+      "Oude links naar de vijf bordjespaden en hun hoofdstukken komen vanzelf in het nieuwe pad uit; je voortgang blijft staan."
+    ]
+  },
+  {
+    "version": "0.347",
+    "date": "2026-12-18",
+    "changes": [
+      "Hoe AI werkt heeft een nieuw deel Grote modellen trainen en bewaken op Technisch niveau: vier lessen over rekenwerk en stroom, verdelen over videokaarten, inzetten voor veel gebruikers en bewaken na de uitrol."
+    ]
+  },
+  {
+    "version": "0.346",
+    "date": "2026-12-18",
+    "changes": [
+      "Nieuw in Beveiliging, Veilig online: Een wachtwoordkluis en Je account kwijt en weer terug.",
+      "Nieuw in Beveiliging, Aanvallen van dichtbij: Inbreken met toestemming, Een aanval afhandelen en Verdachte software veilig bekijken."
+    ]
+  },
+  {
+    "version": "0.345",
+    "date": "2026-12-18",
+    "changes": [
+      "Start laat nu alle inhoud zien: zeven onderwerpen, elk met een vraag om mee te beginnen, in plaats van de wisselende vragen en de rij paden.",
+      "Elk onderwerp heeft een eigen scherm met de vragen, paden, hoofdstukken en routes erover.",
+      "Op Start staan de routes voor wie voor zijn werk leert, en alle routes staan op een eigen scherm.",
+      "Een padkaart telt nu alle lessen van het pad, ook die bij Verdieping.",
+      "De uitdaging van de maand staat niet meer op Start, maar nog wel bij Lessen en Samen maken."
+    ]
+  },
+  {
+    "version": "0.344",
+    "date": "2026-12-18",
+    "changes": [
+      "Grote hoofdstukken zijn in kleinere delen van 3 tot 8 lessen gesplitst, zoals Energie in Batterijen en accu's, Stroom in huis en Zon, wind en het stroomnet.",
+      "Elk nieuw deel heeft een eigen leerdoelvraag, mijlpaal en denkpuzzel.",
+      "Pc samenstellen heeft In elkaar zetten en aanzetten nu als één hoofdstuk.",
+      "Oude links naar gesplitste hoofdstukken gaan vanzelf naar het eerste deel."
+    ]
+  },
+  {
+    "version": "0.343",
+    "date": "2026-12-18",
+    "changes": [
+      "Hoe apparaten werken heeft een nieuw hoofdstuk op Technisch niveau bij Verdieping: Energie uitgerekend, met vier lessen over een accu doorrekenen, verlies in de draad, een motor regelen en het beste punt van een zonnepaneel.",
+      "Elke les heeft een rekenproefje, tekeningen bij elke uitlegkaart en drie kernpunten, en het hoofdstuk heeft een denkpuzzel over een fietsaccu.",
+      "De les Koelen en stroom in Netwerk heeft een uitstapje naar Verlies in de draad.",
+      "Vier nieuwe begrippen: inwendige weerstand, H-brug, HVDC en MPPT."
+    ]
+  },
+  {
+    "version": "0.342",
+    "date": "2026-12-18",
+    "changes": [
+      "De lessen over veilig online, inbrekers en sleutels en je apparaten beschermen staan nu in het pad Beveiliging, in het nieuwe hoofdstuk Jezelf beschermen.",
+      "Netwerk en veiligheid heet nu Netwerk en internet en gaat over hoe berichten reizen, het internet van binnen en datacenters.",
+      "Het oude hoofdstuk Beveiligen is in tweeën gedeeld: Inbrekers en sleutels, en Je apparaten beschermen, met een eigen denkpuzzel.",
+      "De route Beveiliging heet nu Inbreken en verdedigen, zodat hij niet dezelfde naam heeft als het pad."
+    ]
+  },
+  {
+    "version": "0.341",
+    "date": "2026-12-18",
+    "changes": [
+      "Nieuw pad Ruimtevaart: hoe een raket omhoog komt, waarom een satelliet om de aarde blijft, hoe je telefoon met satellieten je plek vindt en hoe een rover zelf op Mars landt."
+    ]
+  },
+  {
+    "version": "0.340",
+    "date": "2026-12-18",
+    "changes": [
+      "In elk pad heten de groepen hoofdstukken nu Kern en Verdieping, in plaats van Hoofdroute en Extra routes.",
+      "Hoofdstukken op Technisch niveau heten nu naar hun onderwerp, zoals Protocollen en routering en Signalen uitgerekend, in plaats van Vakroute.",
+      "Bij een route heet de diepste maat nu Technisch, net als het niveau in de lessen.",
+      "Computer bouwen en Hoe AI werkt staan op Start en Lessen met het label Begin hier.",
+      "In Hoe AI werkt heet het verdiepingshoofdstuk over leren nu Leren van dichtbij, zodat het niet meer dezelfde naam heeft als het hoofdstuk in de kern."
+    ]
+  },
+  {
+    "version": "0.339",
+    "date": "2026-12-18",
+    "changes": [
+      "In Programmeren staan Hoe software werkt en AI laat programmeren nu bij de extra routes, niet meer als hoofdstuk 8 en 9.",
+      "In Netwerk en veiligheid en Hoe apparaten werken staan de hoofdstukken op Technisch niveau nu bij de extra routes, zodat de voortgang alleen de hoofdroute telt.",
+      "Het tweede hoofdstuk van Netwerk en veiligheid heet nu Bits, pakketjes en adressen, zodat het niet meer op het eerste lijkt.",
+      "Bovenaan Lessen staat nu dat je kunt kiezen uit een route of een pad."
+    ]
+  },
+  {
+    "version": "0.338",
+    "date": "2026-12-18",
+    "changes": [
+      "Elke route op Lessen heeft nu een eigen plaatje dat bij de vraag past, in plaats van het plaatje van een pad."
+    ]
+  },
+  {
+    "version": "0.337",
+    "date": "2026-12-18",
+    "changes": [
+      "Start, Lessen en de padpagina's laden sneller: de lesvragen, de theorie en de begrippen per les komen pas binnen als je een les opent."
+    ]
+  },
+  {
+    "version": "0.336",
+    "date": "2026-12-18",
+    "changes": [
+      "Nieuw in het pad Beveiliging: deel 5 Schijven, wifi en tunnels, met acht lessen over een versleutelde schijf, de TPM, veilig opstarten, je telefoon op slot, wifi van WEP tot WPA3, wifi op het werk, VPN en WireGuard.",
+      "De route Beveiliging heeft er vier lessen bij: wifi van WEP tot WPA3, een VPN, veilig opstarten en een versleutelde schijf."
+    ]
+  },
+  {
+    "version": "0.335",
+    "date": "2026-12-18",
+    "changes": [
+      "Nieuwe route Geheimschrift en certificaten: van Caesar en AES via RSA en krommen tot certificaten en de handdruk van TLS 1.3.",
+      "Nieuwe route Inloggen op het werk: van wachtwoord en tweede stap via rollen, het adresboek en Kerberos tot één keer inloggen met SAML, OAuth en OpenID Connect.",
+      "De route Beveiliging heeft er lessen bij uit het pad Beveiliging, zoals AES, RSA, de keten van vertrouwen, één keer inloggen en een webtoken ontleden."
+    ]
+  },
+  {
+    "version": "0.334",
+    "date": "2026-12-18",
+    "changes": [
+      "Beveiliging heeft een vierde deel, Inloggen en toegang: dertien lessen over wie je bent en wat je mag, ingelogd blijven, codes die elke 30 seconden veranderen, rollen en rechten, het adresboek van een organisatie, Kerberos, één keer inloggen, SAML, een SAML-bewering lezen, OAuth, OpenID Connect, een webtoken ontleden en komen, wisselen en gaan.",
+      "Bij elke les een proefje op het scherm, zoals zelf een code uitrekenen, een SAML-inlog op volgorde zetten en een webtoken nakijken.",
+      "De begrippenlijst heeft 29 nieuwe begrippen, zoals authenticatie, sessie, Kerberos, SAML, OAuth, OpenID Connect, webtoken en zero trust.",
+      "Een nieuwe denkpuzzel bij Inloggen en toegang."
+    ]
+  },
+  {
+    "version": "0.333",
+    "date": "2026-12-18",
+    "changes": [
+      "Netwerk en veiligheid heeft een nieuwe vakroute Draadloos op Technisch niveau, met vier lessen: kanalen en storing, om de beurt zenden, signaal over afstand in dBm en hoe wifi zijn snelheid kiest.",
+      "Elke les heeft een eigen proefje, tekeningen bij elke uitlegkaart en drie kernpunten, en het deel heeft een denkpuzzel.",
+      "De vier lessen staan ook in de route Datacenters, bij Verbonden, als vakles.",
+      "Acht nieuwe begrippen: wifi-kanaal, DFS, CSMA/CA, SIFS en DIFS, RTS en CTS, OFDMA, dBm en MCS."
+    ]
+  },
+  {
+    "version": "0.332",
+    "date": "2026-12-18",
+    "changes": [
+      "Beveiliging heeft een derde deel, Certificaten en het slotje: elf lessen over de man in het midden, een certificaat van binnen, de keten van vertrouwen, een certificaat krijgen, intrekken en DigiNotar, openbare logboeken, van SSL naar TLS, de handdruk van TLS 1.3, voorwaartse geheimhouding, certificaten buiten de browser en je eigen certificaat thuis.",
+      "Bij elke les een proefje op het scherm, zoals een certificaat veld voor veld lezen en de handdruk bericht voor bericht op volgorde zetten.",
+      "De begrippenlijst heeft 30 nieuwe begrippen, zoals X.509, certificaatautoriteit, Certificate Transparency, cipher suite en voorwaartse geheimhouding.",
+      "Een nieuwe denkpuzzel bij Certificaten en het slotje."
+    ]
+  },
+  {
+    "version": "0.331",
+    "date": "2026-12-18",
+    "changes": [
+      "Beveiliging heeft een tweede deel, Vingerafdrukken en sleutelparen: acht lessen over goede vingerafdrukken, wachtwoorden bewaren, stempels met een sleutel, rekenen op een klok, zelf een RSA-sleutelpaar maken, sleutels op een kromme, sleutelpaar en AES samen, en quantumcomputers.",
+      "Bij elke les een proefje op het scherm, zoals de verjaardagsparadox, knoeien met een betaling en je eigen kleine RSA.",
+      "De begrippenlijst heeft 23 nieuwe begrippen, zoals SHA-256, zout, HMAC, elliptische kromme en ML-KEM.",
+      "Een nieuwe denkpuzzel bij Vingerafdrukken en sleutelparen."
+    ]
+  },
+  {
+    "version": "0.330",
+    "date": "2026-12-18",
+    "changes": [
+      "Het Engels van het AI-pad, Computer bouwen en de grote rekenmachine is helemaal nagelezen: een draadje heet nu overal wire, en woorden als email, horizontal en keep watch zijn rechtgezet."
+    ]
+  },
+  {
+    "version": "0.329",
+    "date": "2026-12-18",
+    "changes": [
+      "Nagelezen: een certificaat van een website geldt sinds 2026 hooguit 200 dagen, en Wifi 7 stuurt twaalf bits per tik.",
+      "Nagelezen: de uitspraak uit 1979 over computers en verantwoordelijkheid staat er nu zoals hij echt luidde.",
+      "Nagelezen: in het proefje met valkuilen is de bewering over het gemiddelde salaris een echte valkuil geworden.",
+      "Nagelezen: de slimme meter, Git, datalekken, Unicode en lekken melden zijn op de technische punten preciezer uitgelegd.",
+      "In het Engels staat meekijken niet meer als look along, maar als listen in of keep watch."
+    ]
+  },
+  {
+    "version": "0.328",
+    "date": "2026-12-18",
+    "changes": [
+      "Nieuw pad Beveiliging: versleuteling in alle details, met eerst het verhaal over geheim, niet knoeien en bewijzen wie je bent.",
+      "Deel Geheimschrift: acht lessen van het sleutelwoord en de Enigma via het onkraakbare kladblok en echt toeval naar DES, AES en blokken aan elkaar, elk met een proefje op het scherm.",
+      "De samenhangskaart heeft een vijfde laag, Geheimen en vertrouwen."
+    ]
+  },
+  {
+    "version": "0.327",
+    "date": "2026-12-18",
+    "changes": [
+      "Start, Lessen en de padpagina's openen sneller: de bouwlessen zelf laden pas als je er een opent, of de begrippen of het zoeken gebruikt."
+    ]
+  },
+  {
+    "version": "0.326",
+    "date": "2026-12-18",
+    "changes": [
+      "Drie nieuwe Data-lessen en een nieuwe route Data begrijpen: over hoe een database zoekt, hoe een tabel misleidt en hoe tekens en plaatjes op elk scherm werken.",
+      "Drie nieuwe lessen over digitaal vertrouwen en moderne software: inloggen zonder wachtwoord, een digitale handtekening met de paspoortchip en code van anderen in open broncode.",
+      "Vier nieuwe ketenlessen en de route Energie en slim wonen: volg van begin tot eind een tik op Verstuur, een vraag aan een chatbot, een videogesprek en de slimme meter.",
+      "Veel meer uitstapjes tussen de tien leerpaden, en op het omslag van elke les staan nu zowel uitgaande als inkomende verwante lessen uit andere paden.",
+      "Nieuwe Samenhangskaart die laat zien hoe alle tien leerpaden op elkaar bouwen, en een keuzehulp Waar begin ik? die in twee vragen een passend startpunt voorstelt."
+    ]
+  },
+  {
+    "version": "0.325",
+    "date": "2026-12-17",
+    "changes": [
+      "Een begrip in de lestitel is op het groene Klaar-scherm weer te lezen.",
+      "Nieuwe les in het AI-pad en de route AI op het werk: Wat je wel en niet in een chatbot zet, over waar je tekst heen gaat en wie hem kan lezen."
+    ]
+  },
+  {
     "version": "0.324",
     "date": "2026-12-17",
     "changes": [

@@ -9,6 +9,12 @@ import type { Words } from './pc-lessen';
 export interface Uitstapje { from: string; card: number; to: string; p: Words }
 
 export const UITSTAPJES: Uitstapje[] = [
+  /* Datacenter naar Energie uitgerekend (18 dec 2026). */
+  { from: 'net-koelen-en-stroom', card: 0, to: 'app-vak-verlies-in-de-draad',
+    p: ['Ook de kabels naar een datacenter worden warm: het verlies in een draad groeit met de stroom in het kwadraat. Daarom komt de stroom met een hoge spanning binnen en wordt hij pas vlak bij de rekken omgezet.', 'The cables to a data centre get warm too: the loss in a wire grows with the current squared. That is why the power comes in at a high voltage and is only converted right next to the racks.'] },
+  /* Kijken in je lichaam naar AI (18 dec 2026). */
+  { from: 'app-het-gehoorapparaat', card: 3, to: 'ai-hoe-je-telefoon-je-verstaat',
+    p: ['Ook een spraakassistent moet een stem uit geroezemoes halen. Hij zet het geluid om in getallen en heeft van heel veel voorbeelden geleerd welke klanken bij welke woorden horen.', 'A voice assistant also has to pick a voice out of background chatter. It turns the sound into numbers and has learned from a great many examples which sounds belong to which words.'] },
   /* AI naar geluid, beeld, energie en de pc. */
   { from: 'ai-hoe-je-telefoon-je-verstaat', card: 0, to: 'app-meten-op-vaste-tijden',
     p: ['Een microfoon meet de trilling van de lucht duizenden keren per seconde, steeds op een vaste tik. Hoe vaak dat moet en waarom, zie je bij geluid als getallen.', 'A microphone measures the shaking of the air thousands of times per second, always on a fixed tick. How often that has to happen and why, you see in sound as numbers.'] },
@@ -103,4 +109,62 @@ export const UITSTAPJES: Uitstapje[] = [
     p: ['Hoeveel stroom en grondstoffen alle computers samen kosten, is een grote vraag voor de toekomst. Daar zie je ook hoe chips zuiniger kunnen worden.', 'How much electricity and raw materials all computers together cost is a big question for the future. There you also see how chips can become more thrifty.'] },
   { from: 'vak-de-wetten-van-stroom', card: 0, to: 'app-stroom-uit-het-stopcontact',
     p: ['Dezelfde wetten gelden voor het stopcontact, maar daar gaat de spanning vijftig keer per seconde heen en weer. Waarom dat zo is, zie je bij energie.', 'The same laws hold for the wall socket, but there the voltage goes back and forth fifty times per second. Why that is, you see in energy.'] },
+
+  /* Geschiedenis, toekomst en ideeën naar andere paden. */
+  { from: 'geschiedenis-een-programma-in-het-geheugen', card: 2, to: 'net-te-veel-in-een-vakje',
+    p: ['Omdat opdrachten en gegevens samen in hetzelfde geheugen staan, kan een te lange tekst over een grens heen lopen. Hoe dat een veiligheidslek wordt, zie je bij beveiliging.', 'Because instructions and data sit in the same memory, a text that is too long can spill past a boundary. How that turns into a security hole is shown under security.'] },
+  { from: 'geschiedenis-computers-gaan-praten', card: 1, to: 'net-pakketjes',
+    p: ['Berichten in kleine stukjes opknippen zodat elk stukje zijn eigen weg zoekt, werd het hart van het internet. Hoe pakketjes weer een heel bericht worden, probeer je bij netwerken.', 'Splitting messages into small pieces so each piece finds its own route became the heart of the internet. How packets become a whole message again is shown under networks.'] },
+  { from: 'geschiedenis-de-computer-in-je-zak', card: 1, to: 'app-alles-in-je-zak',
+    p: ['In een moderne telefoon zitten een camera, microfoon, zender, GPS en bewegingssensor op één kleine printplaat. Wat elk onderdeel doet, zie je bij je telefoon van binnen.', 'Inside a modern phone sit a camera, microphone, radio, GPS and motion sensor on one tiny circuit board. What each part does is shown under inside your phone.'] },
+  { from: 'toekomst-chips-voor-ai', card: 0, to: 'ai-rijen-getallen-en-videokaarten',
+    p: ['AI-modellen doen miljoenen vermenigvuldigingen van rijen getallen tegelijk. Waarom gewone processors daar te traag voor zijn en videokaarten uitblinken, reken je na bij AI.', 'AI models run millions of multiplications on rows of numbers at once. Why ordinary processors are too slow and graphics cards shine is worked out under AI.'] },
+  { from: 'toekomst-open-en-zuinig', card: 0, to: 'prog-code-van-anderen',
+    p: ['Open source maakt dat miljoenen apps op gedeelde bouwstenen draaien. Wat daarvan de kracht én het risico is, zie je bij bouwen op code van anderen.', 'Open source lets millions of apps run on shared building blocks. Both its strength and its risk are shown under building on code from others.'] },
+  { from: 'idee-inpakken-zonder-verlies', card: 1, to: 'app-beeld-kleiner-maken',
+    p: ['Tekst en programma’s pak je zonder verlies in, maar bij foto’s en muziek mag je weglaten wat oog of oor toch niet mist. Hoe dat werkt, zie je bij beeld kleiner maken.', 'Text and programs are packed without loss, whereas photos and music may drop what eye or ear does not miss. How that works is shown under making pictures smaller.'] },
+  { from: 'idee-fouten-zelf-herstellen', card: 1, to: 'net-bits-over-een-draad',
+    p: ['Over een draad of door de lucht kan een bit onderweg omvallen door ruis. Hoe bits na elkaar over één draad reizen, probeer je bij netwerken.', 'Over a wire or through the air a bit can flip from noise along the way. How bits travel one after another over a wire is shown under networks.'] },
+  { from: 'idee-de-kortste-route', card: 0, to: 'net-vak-kortste-weg',
+    p: ['Routers op het internet gebruiken precies hetzelfde idee om de snelste weg voor elk pakketje te kiezen. Dat reken je zelf na in Protocollen en routering, bij Verdieping in Netwerk en internet.', 'Routers on the internet use the very same idea to pick the fastest path for every packet. You can work that out yourself in Protocols and routing, under Deeper in Networks and the internet.'] },
+  { from: 'idee-raad-het-getal', card: 1, to: 'data-hoe-een-database-zoekt',
+    p: ['Steeds de helft overslaan in een gesorteerde lijst is precies hoe een database met een register één rij tussen een miljoen vindt.', 'Skipping half each time in a sorted list is exactly how a database with an index finds one row among a million.'] },
+
+  /* Data, software en AI-programmeren naar andere paden. */
+  { from: 'data-hoe-een-database-zoekt', card: 2, to: 'idee-raad-het-getal',
+    p: ['In twintig stappen één plek tussen een miljoen vinden werkt door steeds te halveren. Dat stappenplan probeer je zelf uit bij slim zoeken.', 'Finding one spot among a million in twenty steps works by halving each time. You can try that step-by-step plan under smart searching.'] },
+  { from: 'data-tabellen-en-valkuilen', card: 3, to: 'ai-eerlijk-voor-iedereen',
+    p: ['Ook een AI-model neemt scheve of ontbrekende gegevens over uit zijn voorbeelden. Hoe je meet of een model eerlijk werkt voor elke groep, zie je bij AI.', 'An AI model also inherits skewed or missing data from its examples. How you measure whether a model works fairly for every group is shown under AI.'] },
+  { from: 'data-tekens-en-emojis', card: 1, to: 'ai-wat-een-bestand-is',
+    p: ['Of een rij bytes tekst, een kleur of geluid voorstelt, hangt alleen af van de afspraak van het bestandsformaat. Dat probeer je met dezelfde getallen uit bij bestanden.', 'Whether a row of bytes stands for text, a colour or sound depends solely on the file format agreement. You can try that with the same numbers under files.'] },
+  { from: 'prog-code-van-anderen', card: 2, to: 'net-updates',
+    p: ['Zodra een lek in een veelgebruikte bouwsteen bekend is, helpt alleen snel bijwerken om aanvallers voor te blijven. Waarom snel installeren telt, zie je bij lekken dichten.', 'As soon as a hole in a widely used building block is known, only quick updating stays ahead of attackers. Why fast updates matter is shown under closing holes.'] },
+  { from: 'prog-ai-veilig-met-code-van-ai', card: 1, to: 'net-te-veel-in-een-vakje',
+    p: ['Onveilige code laat soms te veel tekst of foute invoer over grenzen in het geheugen lopen. Hoe dat misgaat en hoe software dat stopt, zie je bij beveiliging.', 'Unsafe code sometimes lets too much text or bad input spill across memory boundaries. How that goes wrong and how software stops it is shown under security.'] },
+
+  /* Verhalen van programmeerpaden en vertrouwen naar andere paden. */
+  { from: 'verhaal-esp32-zonder-cloud', card: 1, to: 'net-de-cloud',
+    p: ['Een slim apparaat met cloud stuurt zijn metingen steeds naar andermans computer in een datacenter. Wat de cloud precies is, zie je bij het internet van binnen.', 'A smart device with a cloud keeps sending its readings to someone else’s computer in a data centre. What the cloud actually is is shown under inside the internet.'] },
+  { from: 'verhaal-sensoren-regelen', card: 1, to: 'app-de-slimme-meter',
+    p: ['Ook een thuisbatterij of autolader regelt zichzelf: hij meet via de slimme meter hoeveel ruimte er is en stuurt het vermogen bij.', 'A home battery or car charger controls itself too: it reads spare capacity from the smart meter and adjusts charging power.'] },
+  { from: 'net-inloggen-zonder-wachtwoord', card: 2, to: 'app-alles-in-je-zak',
+    p: ['Je vingerafdruk en geheime sleutel zitten veilig op een apart stukje chip op de printplaat van je telefoon. Wat er nog meer in je telefoon zit, zie je bij apparaten.', 'Your fingerprint and secret key sit safely on a dedicated chip on your phone’s circuit board. What else sits inside your phone is shown under devices.'] },
+  { from: 'net-digitaal-bewijzen', card: 2, to: 'app-betalen-met-pas-en-telefoon',
+    p: ['Betalen met pas of telefoon gebruikt dezelfde NFC-techniek van dichtbij: een spoel levert stroom en de chip maakt een eenmalige beveiligde code.', 'Paying by card or phone uses the same close-range NFC technology: a coil supplies power and the chip creates a one-time secured code.'] },
+  { from: 'app-betalen-met-pas-en-telefoon', card: 2, to: 'net-digitaal-bewijzen',
+    p: ['Een chip die met een geheime sleutel een eenmalige code tekent, werkt precies als een digitale handtekening en een paspoortchip.', 'A chip signing a one-time code with a secret key works just like a digital signature and a passport chip.'] },
+
+  /* Ketenlessen als knooppunten tussen alle paden. */
+  { from: 'net-een-tik-op-verstuur', card: 0, to: 'app-het-aanraakscherm',
+    p: ['Onder het glas van je telefoon zit een fijn raster dat de lading bij elke kruising meet. Zo weet het scherm precies waar je vinger tikt.', 'Under your phone’s glass sits a fine grid measuring charge at every crossing. That is how the screen knows exactly where your finger taps.'] },
+  { from: 'net-een-tik-op-verstuur', card: 0, to: 'data-tekens-en-emojis',
+    p: ['Elke letter en emoji in je chatbericht wordt eerst een vast getal volgens Unicode en opgeslagen als UTF-8-bytes.', 'Every letter and emoji in your chat message first becomes a fixed number under Unicode and is stored as UTF-8 bytes.'] },
+  { from: 'ai-een-vraag-aan-een-chatbot', card: 0, to: 'net-pakketjes',
+    p: ['Je getypte vraag reist opgeknipt in genummerde, versleutelde pakketjes over het internet naar het datacenter en weer terug.', 'Your typed question travels cut into numbered, encrypted packets across the internet to the data centre and back again.'] },
+  { from: 'ai-een-vraag-aan-een-chatbot', card: 2, to: 'net-koelen-en-stroom',
+    p: ['Alle stroom die AI-chips in een datacenter gebruiken wordt warmte die continu afgevoerd moet worden. Hoe dat werkt, zie je bij datacenters.', 'All the electricity AI chips use in a data centre turns into heat that must be carried away continuously. How that works is shown under data centres.'] },
+  { from: 'app-een-videogesprek', card: 2, to: 'net-vak-tcp-raakt-niets-kwijt',
+    p: ['Websites gebruiken TCP om elk verloren pakketje opnieuw te sturen. Waarom live bellen een andere afweging maakt, wordt duidelijk als je TCP van dichtbij bekijkt.', 'Websites use TCP to resend every lost packet. Why live calling makes a different trade-off becomes clear when you look closely at TCP.'] },
+  { from: 'app-de-slimme-meter', card: 1, to: 'verhaal-esp32-zonder-cloud',
+    p: ['Met een klein bordje met wifi lees je de lokale P1-poort van je meter zelf uit, zodat je stroomgegevens gewoon binnen je eigen huis blijven.', 'With a small wifi board you can read your meter’s local P1 port yourself, keeping your power data right inside your own home.'] },
 ];

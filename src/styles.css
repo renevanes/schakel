@@ -976,11 +976,12 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 }
 
 /* ---------- Paden: elk pad een eigen kleur, een ring voor de voortgang en een status per les ---------- */
-:root { --pad-computer: var(--brand); --pad-programmeren: #7a3fb8; --pad-robots: #c4501b; --pad-sensoren: #2f8a3c; --pad-pico: #b8285c; --pad-ai: #0f7c86; --pad-samenstellen: #6b4fa0; --pad-apparaten: #8a6500; --pad-netwerk: #1d6fb8; --pad-esp32: #8a6100; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pad-programmeren: #c39bf0; --pad-robots: #ff9a6b; --pad-sensoren: #7fd88c; --pad-pico: #ff8fb5; --pad-ai: #6fd3dc; --pad-samenstellen: #b9a2e6; --pad-apparaten: #e8c35a; --pad-netwerk: #7fb8ef; --pad-esp32: #f0c35a; } }
-:root[data-theme="dark"] { --pad-programmeren: #c39bf0; --pad-robots: #ff9a6b; --pad-sensoren: #7fd88c; --pad-pico: #ff8fb5; --pad-ai: #6fd3dc; --pad-samenstellen: #b9a2e6; --pad-apparaten: #e8c35a; --pad-netwerk: #7fb8ef; --pad-esp32: #f0c35a; }
-.pad-computer { --pad: var(--pad-computer); } .pad-programmeren { --pad: var(--pad-programmeren); }
-.pad-robots { --pad: var(--pad-robots); } .pad-sensoren { --pad: var(--pad-sensoren); } .pad-pico { --pad: var(--pad-pico); } .pad-ai { --pad: var(--pad-ai); } .pad-samenstellen { --pad: var(--pad-samenstellen); } .pad-netwerk { --pad: var(--pad-netwerk); } .pad-esp32 { --pad: var(--pad-esp32); } .pad-apparaten { --pad: var(--pad-apparaten); }
+:root { --pad-computer: var(--brand); --pad-programmeren: #7a3fb8; --pad-robots: #c4501b; --pad-sensoren: #2f8a3c; --pad-pico: #b8285c; --pad-ai: #0f7c86; --pad-samenstellen: #6b4fa0; --pad-apparaten: #8a6500; --pad-netwerk: #1d6fb8; --pad-esp32: #8a6100; --pad-beveiliging: #4a5a6e; --pad-ruimtevaart: #3b3f9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pad-programmeren: #c39bf0; --pad-robots: #ff9a6b; --pad-sensoren: #7fd88c; --pad-pico: #ff8fb5; --pad-ai: #6fd3dc; --pad-samenstellen: #b9a2e6; --pad-apparaten: #e8c35a; --pad-netwerk: #7fb8ef; --pad-esp32: #f0c35a; --pad-beveiliging: #a9bccf; --pad-ruimtevaart: #a7abf5; } }
+:root[data-theme="dark"] { --pad-programmeren: #c39bf0; --pad-robots: #ff9a6b; --pad-sensoren: #7fd88c; --pad-pico: #ff8fb5; --pad-ai: #6fd3dc; --pad-samenstellen: #b9a2e6; --pad-apparaten: #e8c35a; --pad-netwerk: #7fb8ef; --pad-esp32: #f0c35a; --pad-beveiliging: #a9bccf; --pad-ruimtevaart: #a7abf5; }
+/* maken: Zelf apparaten maken (de vijf bordjespaden samen); de oude kleuren blijven voor routes. */
+.pad-maken { --pad: var(--pad-programmeren); } .pad-computer { --pad: var(--pad-computer); } .pad-programmeren { --pad: var(--pad-programmeren); }
+.pad-robots { --pad: var(--pad-robots); } .pad-sensoren { --pad: var(--pad-sensoren); } .pad-pico { --pad: var(--pad-pico); } .pad-ai { --pad: var(--pad-ai); } .pad-samenstellen { --pad: var(--pad-samenstellen); } .pad-netwerk { --pad: var(--pad-netwerk); } .pad-esp32 { --pad: var(--pad-esp32); } .pad-apparaten { --pad: var(--pad-apparaten); } .pad-beveiliging { --pad: var(--pad-beveiliging); } .pad-ruimtevaart { --pad: var(--pad-ruimtevaart); }
 .kicker { margin: 0; font: 700 0.8125rem var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--pad, var(--brand)); }
 .ring { width: 56px; height: 56px; flex: none; }
 .ring circle { fill: none; stroke-width: 6; }
@@ -1696,6 +1697,8 @@ body.lesmodus .card > .goal { position: sticky; top: calc(var(--lestop-h, 100px)
 .klaar-text { min-width: 0; }
 .klaar-text h2 { margin: 0; font-size: 1.25rem; line-height: 1.15; color: inherit; }
 .klaar-text p { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.35; overflow-wrap: break-word; }
+/* Een begrip in de lestitel op de groene kop: wit op groen, net als de rest van de kop. */
+.klaar-text .word { color: inherit; border-bottom-color: currentColor; }
 .klaar-sum { border: 2px solid color-mix(in srgb, var(--ok) 45%, var(--line)); gap: 8px; padding: 12px 14px; }
 .klaar-sum h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; }
 .klaar-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
@@ -1725,6 +1728,7 @@ a.next-up.is-next:hover { background: color-mix(in srgb, var(--brand) 14%, var(-
 
 /* Routes (plan invalshoeken, 15 dec 2026): maatkeuze op de routepagina en het pad waar een les vandaan komt. */
 .route-maat { margin-top: 12px; max-width: 460px; }
+@media (max-width: 400px) { .route-maat .pace-toggle button { min-width: 0; padding: 4px 3px; gap: 4px; font-size: 0.8125rem; } .route-maat .pace-toggle .ic { display: none; } }
 .route-maat .note { margin: 0; }
 .route-from { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; color: var(--muted); font-size: 0.8125rem; }
 .route-from .ic { width: 14px; height: 14px; flex: none; }

@@ -22,7 +22,7 @@ import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, q
 import { lang, t } from './i18n';
 import { earn } from './rewards';
 import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind';
-import { pace, setPace } from './lesson-theory';
+import { pace, setPace } from './pace';
 import { coverEstimate, readAloud } from './visuals';
 import { $, C, levelFor, linkTerms, save, store, view } from './shared';
 import { easierButton, levelPill, levelSwitch, type Level } from './levels';

@@ -6,6 +6,8 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { VOEDING_LESSEN } from './voeding-lessen';
+import { ANALOOG_LESSEN } from './analoog-lessen';
+import { FPGA_LESSEN } from './fpga-lessen';
 import { multi } from './kijk-vragen';
 
 const [SPANNING, BUFFER, DIMMEN] = VOEDING_LESSEN;
@@ -13,10 +15,18 @@ const [SPANNING, BUFFER, DIMMEN] = VOEDING_LESSEN;
 export const VAK_CHAPTER_ID = 18;
 export const VAK_CHAPTER = {
   key: String(VAK_CHAPTER_ID),
-  title: ['Vakroute: elektronica en digitale techniek', 'Specialist route: electronics and digital engineering'] as Words,
-  sub: ['Extra route op Technisch niveau: reken zelf na wat je bouwde, zoals een vakopleiding het leert', 'Extra route at Technical level: work out what you built yourself, the way a vocational course teaches it'] as Words,
+  title: ['Elektronica en digitale techniek', 'Electronics and digital engineering'] as Words,
+  sub: ['Op Technisch niveau: reken zelf na wat je bouwde, zoals een vakopleiding het leert', 'At Technical level: work out what you built yourself, the way a vocational course teaches it'] as Words,
   icon: 'chip',
 };
+/** Vijf delen op Technisch niveau (sleutel '18-1' tot '18-5'). */
+export const VAK_PARTS: { title: Words; sub: Words; first: string }[] = [
+  { title: ['Stroom en poorten uitgerekend', 'Current and gates worked out'], sub: ['Op Technisch niveau: de wetten van stroom, spanning op een lange draad, rekenen met poorten, snelheid en poorten van binnen', 'At Technical level: the laws of current, voltage on a long cable, calculating with gates, speed and gates on the inside'], first: 'vak-de-wetten-van-stroom' },
+  { title: ['Geheugen, lading en tijd', 'Memory, charge and time'], sub: ['Op Technisch niveau: opdrachtgetallen, geheugen en bussen, condensatoren, lading als buffer en dimmen door snel schakelen', 'At Technical level: instruction numbers, memory and buses, capacitors, charge as a buffer and dimming by fast switching'], first: 'vak-van-woorden-naar-opdrachtgetallen' },
+  { title: ['Van schakeling tot printplaat', 'From circuit to circuit board'], sub: ['Op Technisch niveau: toestandsmachines, een printplaat ontwerpen en hoe chips met elkaar praten', 'At Technical level: state machines, designing a circuit board and how chips talk to each other'], first: 'vak-toestandsmachines' },
+  { title: ['Analoge elektronica', 'Analogue electronics'], sub: ['Op Technisch niveau: versterken met een transistor en een opamp, meten met een oscilloscoop, spanning regelen, van getal naar spanning en storing tegengaan', 'At Technical level: amplifying with a transistor and an op-amp, measuring with an oscilloscope, regulating voltage, from number to voltage and fighting interference'], first: 'vak-de-transistor-als-versterker' },
+  { title: ['Programmeerbare chips', 'Programmable chips'], sub: ['Op Technisch niveau: een chip die je zelf bedraadt (FPGA), opzoektabellen, een schakeling in tekst, van tekst naar chip en wanneer een eigen chip loont', 'At Technical level: a chip you wire yourself (FPGA), lookup tables, a circuit in text, from text to chip and when your own chip pays off'], first: 'vak-een-chip-die-je-zelf-bedraadt' },
+];
 
 export const VAK_LESSONS: PcLesson[] = [
   {
@@ -341,6 +351,7 @@ export const VAK_LESSONS: PcLesson[] = [
     ],
     widget: { w: 'rc', h: ['Proefje: maak een vertraging van een halve seconde', 'Try it: make a half-second delay'], p: ['Kies een stroomrem en een condensator. Schakel tekent hoe de spanning stijgt en rekent uit wanneer hij de helft van 5 volt haalt: dan ziet een chip een 1.', 'Choose a brake and a capacitor. Schakel draws how the voltage rises and works out when it reaches half of 5 volts: then a chip sees a 1.'], goal: ['Zorg dat de chip na 0,45 tot 0,55 seconde een 1 ziet.', 'Make the chip see a 1 after 0.45 to 0.55 seconds.'] },
     quiz: [
+      multi(['Wat maakt het opladen van een condensator langzamer?', 'What makes charging a capacitor slower?'], [['Een grotere stroomrem ervoor', 'A bigger resistor in front of it'], ['Een condensator met meer capaciteit', 'A capacitor with more capacitance'], ['Een grotere stroomrem én meer capaciteit', 'A bigger resistor and more capacitance'], ['Een kleinere stroomrem ervoor', 'A smaller resistor in front of it'], ['Een condensator met minder capaciteit', 'A capacitor with less capacitance']], [0, 1, 2], ['De tijd is weerstand keer capaciteit. Maak je een van de twee groter, dan duurt opladen langer; maak je ze allebei groter, dan nog langer.', 'The time is resistance times capacitance. Make one of the two bigger and charging takes longer; make both bigger and it takes longer still.']),
       { q: ['Een stroomrem van 100 000 ohm en een condensator van 10 microfarad. Hoe groot is de tijdconstante?', 'A 100,000 ohm brake and a 10 microfarad capacitor. How big is the time constant?'], opts: [['1 seconde', '1 second'], ['10 seconden', '10 seconds'], ['0,1 seconde', '0.1 seconds'], ['1000 seconden', '1000 seconds']], a: 0, why: ['100 000 × 0,00001 = 1 seconde.', '100,000 × 0.00001 = 1 second.'] },
       { q: ['Hoe vol is een condensator na één tijdconstante opladen?', 'How full is a capacitor after one time constant of charging?'], opts: [['Ongeveer 63 procent', 'About 63 percent'], ['Helemaal vol', 'Completely full'], ['Precies de helft', 'Exactly half'], ['Ongeveer 10 procent', 'About 10 percent']], a: 0, why: ['Na één tijdconstante is het 1 − 1/e ≈ 63 procent.', 'After one time constant it is 1 − 1/e ≈ 63 percent.'] },
       { q: ['Waarom zet je een kleine condensator vlak bij elke chip?', 'Why do you put a small capacitor right next to every chip?'], opts: [['Hij levert de korte stootjes stroom als de chip omschakelt', 'It delivers the short bursts of current when the chip switches'], ['Om de chip trager te maken, zodat hij niet te heet wordt', 'To make the chip slower, so that it does not get too hot'], ['Om de batterij op te laden als de chip niets doet', 'To charge the battery while the chip is doing nothing'], ['Om de klok te maken die de chip laat tikken', 'To make the clock that keeps the chip ticking']], a: 0, why: ['Zo zakt de spanning niet in als de chip even veel stroom vraagt.', 'That way the voltage does not dip when the chip briefly asks for a lot of current.'] },
@@ -481,10 +492,13 @@ export const VAK_LESSONS: PcLesson[] = [
     ],
     widget: { w: 'uart', h: ['Proefje: stuur een letter over de draad', 'Try it: send a letter over the wire'], p: ['Het startbit en het stopbit staan vast. Tik de acht databits aan, de kleinste eerst, en kijk welk getal en welke letter de ontvanger leest.', 'The start bit and stop bit are fixed. Tap the eight data bits, the smallest first, and see which number and which letter the receiver reads.'], goal: ['Stuur de letter S (83).', 'Send the letter S (83).'] },
     quiz: [
+      multi(['Wat klopt er over UART, I2C en SPI?', 'What is true about UART, I2C and SPI?'], [['UART heeft geen aparte draad voor de maat', 'UART has no separate wire for the beat'], ['I2C deelt twee draden met veel chips', 'I2C shares two wires with many chips'], ['SPI kiest een chip met een eigen draad', 'SPI picks a chip with its own wire'], ['I2C heeft voor elke chip vier draden nodig', 'I2C needs four wires for every chip'], ['SPI werkt zonder een draad voor de maat', 'SPI works without a wire for the beat']], [0, 1, 2], ['UART spreekt vooraf een snelheid af, I2C geeft elke chip een adres op twee gedeelde draden, en SPI heeft een maatdraad en per chip een kiesdraad.', 'UART agrees a speed in advance, I2C gives every chip an address on two shared wires, and SPI has a beat wire and a select wire per chip.']),
       { q: ['Een UART-verbinding loopt op 9600 bits per seconde, met 10 bits per byte. Hoeveel bytes per seconde gaan er over?', 'A UART link runs at 9600 bits per second, with 10 bits per byte. How many bytes per second go across?'], opts: [['960', '960'], ['1200', '1200'], ['9600', '9600'], ['96', '96']], a: 0, why: ['Startbit, acht databits en stopbit zijn 10 bits: 9600 ÷ 10 = 960.', 'Start bit, eight data bits and stop bit are 10 bits: 9600 ÷ 10 = 960.'] },
       { q: ['Hoe weet een chip op een I2C-lijn dat een bericht voor hem is?', 'How does a chip on an I2C line know that a message is for it?'], opts: [['De baas noemt eerst zijn adres', 'The boss names its address first'], ['Hij heeft een eigen draad', 'It has its own wire'], ['Hij luistert naar alles en kiest zelf', 'It listens to everything and chooses itself'], ['Het bericht is in zijn kleur', 'The message is in its colour']], a: 0, why: ['Elke chip heeft een eigen adres van 7 bits. Alleen de chip met dat adres luistert verder.', 'Every chip has its own 7-bit address. Only the chip with that address keeps listening.'] },
       { q: ['De letter A is 65, in bits 01000001. Welk databit gaat als eerste over de draad, na het startbit?', 'The letter A is 65, in bits 01000001. Which data bit goes over the wire first, after the start bit?'], opts: [['1', '1'], ['0', '0'], ['65', '65'], ['Het stopbit', 'The stop bit']], a: 0, why: ['De kleinste eerst: het laatste bit van 01000001 is een 1.', 'The smallest first: the last bit of 01000001 is a 1.'] },
       { q: ['Een byte komt binnen met vijf enen, maar het pariteitsbit zegt: even. Wat weet de ontvanger?', 'A byte arrives with five ones, but the parity bit says: even. What does the receiver know?'], opts: [['Er is een bit omgedraaid, hij vraagt het opnieuw', 'A bit has flipped, it asks again'], ['Welk bit fout is, en hij draait dat bit zelf terug', 'Which bit is wrong, and it flips that bit back itself'], ['Dat alles goed is, want vijf enen is precies genoeg', 'That everything is fine, because five ones is just right'], ['Dat er precies twee bits fout zijn', 'That exactly two bits are wrong']], a: 0, why: ['Vijf is oneven, dus klopt het niet: er ging iets mis. Welk bit, dat zegt één pariteitsbit niet.', 'Five is odd, so it does not match: something went wrong. Which bit, a single parity bit does not tell.'] },
     ],
   },
+  ...ANALOOG_LESSEN,
+  ...FPGA_LESSEN,
 ];

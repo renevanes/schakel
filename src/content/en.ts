@@ -3,21 +3,15 @@
  * prijzen komen uit nl.ts. Hier staat alleen de Engelse tekst, die eroverheen wordt gelegd.
  * Ontbreekt er iets of klopt een aantal niet, dan geeft het bouwen van `en` een fout.
  */
-import { workshop } from './workshop';
-import { APP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, TOEKOMST_CHAPTER_ID } from './kijk-index.gen';
+import { APP_CHAPTER_ID, BEV_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, RUIMTE_CHAPTER_ID, TOEKOMST_CHAPTER_ID } from './kijk-index.gen';
 const kijkChapter = (id: number) => KIJK_DATA.find((k) => k.id === id)!.chapter;
-const GESCHIEDENIS_CHAPTER = kijkChapter(GESCHIEDENIS_CHAPTER_ID), TOEKOMST_CHAPTER = kijkChapter(TOEKOMST_CHAPTER_ID), IDEEEN_CHAPTER = kijkChapter(IDEEEN_CHAPTER_ID), APP_CHAPTER = kijkChapter(APP_CHAPTER_ID);
+const GESCHIEDENIS_CHAPTER = kijkChapter(GESCHIEDENIS_CHAPTER_ID), TOEKOMST_CHAPTER = kijkChapter(TOEKOMST_CHAPTER_ID), IDEEEN_CHAPTER = kijkChapter(IDEEEN_CHAPTER_ID), APP_CHAPTER = kijkChapter(APP_CHAPTER_ID), BEV_CHAPTER = kijkChapter(BEV_CHAPTER_ID), RUIMTE_CHAPTER = kijkChapter(RUIMTE_CHAPTER_ID);
 const PAD_VERHALEN = KIJK_DATA.filter((k) => k.mod === 'verhalen').map((k) => ({ id: k.id, titel: k.chapter.title, sub: k.chapter.sub }));
-import { calculator } from './rekenmachine';
-import { computer } from './computer';
 import type { Leds, State } from '../core';
-import { lessons1 } from './en-lessen-1';
-import { lessons2 } from './en-lessen-2';
-import { lessons3 } from './en-lessen-3';
-import { lessons4 } from './en-lessen-4';
 import { nl } from './nl';
 import type { Content, Intro } from './types';
 import { checkedSince } from './catalogus';
+import { bouwHulzen } from './bouw';
 import { chipGlossary } from './chips';
 import { vaktermGlossary } from './vaktermen';
 import { vaktermenEn } from './en-vaktermen';
@@ -38,7 +32,6 @@ export interface LessonText {
   deeper: [h: string, p: string][];
 }
 
-const lessons: Record<string, LessonText> = { ...lessons1, ...lessons2, ...lessons3, ...lessons4 };
 
 /** name, what, spec, note */
 const parts: Record<string, [string, string, string, string?]> = {
@@ -54,8 +47,8 @@ const parts: Record<string, [string, string, string, string?]> = {
   npn: ['Valve (transistor BC547)', 'A switch you work with a small current. The building block of every chip.', 'NPN, TO-92'],
   ldr: ['Light sensor (LDR GL5528)', 'A brake that changes with the light. In the dark it holds the current back.', 'GL5528'],
   mb: ['micro:bit V2 (Go set)', 'A small computer board with 25 lights, two buttons and sensors. For the paths Programming, Robots and Sensors. The Go set has a USB cable, a battery holder and two AAA batteries.', 'micro:bit V2.2 · USB · 2 × AAA'],
-  pico: ['Raspberry Pi Pico H', 'A tiny computer that costs a few euros, with 40 pins that fit exactly in your board. For the path Pico on the board. Get the H version: the pins are already attached. A USB cable (micro-USB) is not included.', 'Raspberry Pi Pico H · RP2040 · micro-USB'],
-  esp32: ['ESP32-C3 DevKitM-1', 'A tiny computer with wifi, about 9 euros. It makes its own web page that you open on your phone, on your own wifi and without a cloud. For the path ESP32. The pins are already attached and it fits in your board. A USB cable (micro-USB) is not included.', 'Espressif ESP32-C3-DevKitM-1 · wifi · micro-USB'],
+  pico: ['Raspberry Pi Pico H', 'A tiny computer that costs a few euros, with 40 pins that fit exactly in your board. For the Pico chapters in Make your own devices. Get the H version: the pins are already attached. A USB cable (micro-USB) is not included.', 'Raspberry Pi Pico H · RP2040 · micro-USB'],
+  esp32: ['ESP32-C3 DevKitM-1', 'A tiny computer with wifi, about 9 euros. It makes its own web page that you open on your phone, on your own wifi and without a cloud. For the ESP32 chapters in Make your own devices. The pins are already attached and it fits in your board. A USB cable (micro-USB) is not included.', 'Espressif ESP32-C3-DevKitM-1 · wifi · micro-USB'],
   cutebot: ['Robot car Cutebot', 'A little robot car your micro:bit fits into, with two motors, a distance sensor and two line sensors. Without micro:bit and without batteries.', 'Elecfreaks Cutebot · 3 × AAA', 'Out of stock at Kiwi on 8 December 2026. Also check other shops.'],
   clips: ['Clip leads (test clip to jumper)', 'Leads with a little clip on one end and a plug on the other. This is how you attach parts to the big pins of the micro:bit.', '10 pieces, 24 cm'],
   vocht: ['Soil moisture sensor (capacitive)', 'Put it in the potting soil. The wetter the soil, the higher the number the board reads. Capacitive, so it does not rust.', 'analog · 3.3 to 5.5 V'],
@@ -159,19 +152,22 @@ const chapters: Record<number, [string, string, string[]?]> = {
   7: ['The big calculator', 'Plus, minus, times and divide with numbers up to 255'],
   8: ['The computer of Schakel', 'A real 8-bit computer with a memory chip'],
   9: ['From your computer to your laptop', 'Every part of an ordinary PC, and what you already built of it'],
-  14: ['Calculating with lights', 'Extra route: from a switch and a light to plus, minus, times and divide'],
-  13: ['Networks and security', 'How computers talk to each other, and how to keep that safe'],
+  14: ['Calculating with lights', 'From a switch and a light to plus, minus, times and divide'],
+  13: ['Networks and the internet', 'How computers talk to each other, from one wire to sea cables and data centres'],
+  39: ['Protecting yourself', 'Strong passwords, fake messages, keys, the doorkeeper, updates and backups'],
   11: ['Building a PC', 'Put a real PC together yourself, step by step'],
   10: ['How AI works', 'How a computer learns from examples, from one neuron to a chatbot'],
-  16: ['From computer to software', 'Extra route: how words become instructions, apps share one processor and a game draws a world'],
-  17: ['Under the hood of AI', 'Extra route: from measuring mistakes to attention in a language model, with a specialist route through the maths under AI'],
-  6: ['Own chips', 'Extra route: build what is inside a block yourself'],
-  12: ['Even deeper', 'Extra route: make your own brake, switch and relay, and see how a chip is made'],
-  18: ['Specialist route: electronics and digital engineering', 'Extra route at Technical level: work out what you built yourself, the way a vocational course teaches it'],
+  16: ['From computer to software', 'How words become instructions, apps share one processor and a game draws a world'],
+  17: ['Under the hood of AI', 'From measuring mistakes to attention in a language model, up to the maths under AI at Technical level'],
+  6: ['Own chips', 'Build what is inside a block yourself'],
+  12: ['Even deeper', 'Make your own brake, switch and relay, and see how a chip is made'],
+  18: ['Electronics and digital engineering', 'At Technical level: work out what you built yourself, the way a vocational course teaches it'],
   [GESCHIEDENIS_CHAPTER_ID]: [GESCHIEDENIS_CHAPTER.title[1], GESCHIEDENIS_CHAPTER.sub[1]],
   [TOEKOMST_CHAPTER_ID]: [TOEKOMST_CHAPTER.title[1], TOEKOMST_CHAPTER.sub[1]],
   [IDEEEN_CHAPTER_ID]: [IDEEEN_CHAPTER.title[1], IDEEEN_CHAPTER.sub[1]],
   [APP_CHAPTER_ID]: [APP_CHAPTER.title[1], APP_CHAPTER.sub[1]],
+  [BEV_CHAPTER_ID]: [BEV_CHAPTER.title[1], BEV_CHAPTER.sub[1]],
+  [RUIMTE_CHAPTER_ID]: [RUIMTE_CHAPTER.title[1], RUIMTE_CHAPTER.sub[1]],
   ...Object.fromEntries(PAD_VERHALEN.map((v): [number, [string, string]] => [v.id, [v.titel[1], v.sub[1]]])),
 };
 
@@ -201,31 +197,7 @@ export const en: Content = {
     const [title, sub, soon] = need(chapters[c.id], 'hoofdstuk ' + c.id);
     return { ...c, title, sub, ...(c.soon ? { soon: need(soon, 'wat volgt in hoofdstuk ' + c.id) } : {}) };
   }),
-  lessons: nl.lessons.map((l) => {
-    if (l.id >= 18 && l.id <= 20) {
-      const e = workshop(l.id,1);
-      return { ...e, steps: e.steps.map((s,i) => ({...s, add:l.steps[i].add})) };
-    }
-    const big = calculator(nl.lessons.find((x) => x.slug === 'rekenen-tot-255')!).en.find((x) => x.slug === l.slug);
-    if (big) return big;
-    const pc = computer().en.find((x) => x.slug === l.slug);
-    if (pc) return pc;
-    const e = need(lessons[l.slug], 'les ' + l.slug);
-    same(e.steps.length, l.steps.length, 'de stappen van ' + l.slug);
-    same(e.help.length, l.help.length, 'de hulp van ' + l.slug);
-    same(e.deeper.length, l.deeper.length, 'de verdieping van ' + l.slug);
-    same(e.predict.opts.length, l.predict.opts.length, 'de antwoorden van ' + l.slug);
-    return {
-      ...l,
-      title: e.title, tech: e.tech, goal: e.goal, tryText: e.tryText, snap: e.snap, challenge: e.challenge, coach: e.coach, intro: e.intro,
-      ...(l.expect ? { expect: need(e.expect, 'de verwachting van ' + l.slug) } : {}),
-      predict: { ...l.predict, ...e.predict },
-      steps: l.steps.map((s, i) => ({ ...s, text: e.steps[i][0], why: e.steps[i][1], without: e.steps[i][2] })),
-      inputs: l.inputs.map((i) => { const x = e.inputs?.[i.id]; return x ? { ...i, label: x[0], ...(x[1] ? { on: x[1] } : {}), ...(x[2] ? { off: x[2] } : {}) } : i; }),
-      say: e.say,
-      help: e.help.map(([q, fix]) => ({ q, fix })),
-      deeper: l.deeper.map((d, i) => ({ ...d, h: e.deeper[i][0], p: e.deeper[i][1] })),
-    };
-  }),
+  /* De Engelse bouwlessen zelf laden pas als je er een opent: zie bouw.ts en en-bouw.ts. */
+  lessons: bouwHulzen('en'),
 };
 

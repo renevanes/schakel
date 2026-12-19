@@ -19,16 +19,16 @@ import { artThumb, termArt, termSvg } from './term-art';
 import { buildThumb, codeThumb, kijkThumb } from './item-art';
 import { LEVELS, levelBars } from './levels';
 import { $, C, icon as pathIcon, linkTerms, view } from './shared';
-import { theoryParts } from './theory';
+import { les } from './les-laden';
 import { activeRouteSlugs, kijkLesson } from './paths';
 
-const modules = () => theoryParts().flatMap((p) => p.modules);
+const modules = () => les().theory.theoryParts().flatMap((p) => p.modules);
 let mapCache: TermMap | null = null, itemCache: SearchItem[] | null = null;
 const map = (): TermMap => (mapCache ??= termMap(C, modules(), lang));
 const items = (): SearchItem[] => (itemCache ??= searchItems(C, modules(), lang));
 let spotCache: TermSpots | null = null;
 /** Waar elk begrip staat in alle lessen, ook de kijk- en programmeerlessen. Rekent Schakel uit de lessen zelf uit. */
-const spots = (): TermSpots => (spotCache ??= termSpots(C, modules(), lang, map()));
+const spots = (): TermSpots => (spotCache ??= termSpots(C, modules(), lang, map(), les().kijkTerms));
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 /** Waar een les staat, zoals boven de titel van de les: pad › hoofdstuk. */
