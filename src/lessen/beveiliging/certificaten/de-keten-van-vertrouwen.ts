@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "bev-de-keten-van-vertrouwen",
+  titel: ["De keten van vertrouwen", "The chain of trust"],
+  doel: ["Volg een keten van certificaten van een website tot de wortel die je browser vertrouwt.", "Follow a chain of certificates from a website to the root your browser trusts."],
+  leer: ["Je browser kent een paar honderd wortelcertificaten van uitgevers (CA’s). Die ondertekenen bijna nooit zelf een website, maar een tussencertificaat, en dat ondertekent de website. Je browser volgt de keten van handtekeningen omhoog tot een wortel die hij kent. Klopt één schakel niet, dan vertrouwt hij de hele keten niet.", "Your browser knows a few hundred root certificates from issuers (CAs). They almost never sign a website themselves, but an intermediate certificate, and that signs the website. Your browser follows the chain of signatures upwards to a root it knows. If one link is wrong, it does not trust the whole chain."],
+  kaarten: [
+    {
+      kop: ["Wie vertrouw je?", "Whom do you trust?"],
+      tekst: ["Je kent niet elke website, maar je browser kent wel een korte lijst met uitgevers die hij vertrouwt. Die uitgevers controleren websites, en hun handtekening is genoeg. Zoals je een paspoort vertrouwt omdat je de overheid vertrouwt die het uitgaf.", "You do not know every website, but your browser knows a short list of issuers it trusts. Those issuers check websites, and their signature is enough. Just as you trust a passport because you trust the government that issued it."],
+      bouwer: ["Zo’n uitgever heet een certificaatautoriteit (CA). De lijst met vertrouwde wortelcertificaten (root store) wordt bijgehouden door Apple, Google, Microsoft en Mozilla. Elke CA moet voldoen aan de regels van het CA/Browser Forum en laat zich elk jaar controleren.", "Such an issuer is called a certificate authority (CA). The list of trusted root certificates (root store) is kept by Apple, Google, Microsoft and Mozilla. Every CA must follow the rules of the CA/Browser Forum and is audited every year."],
+      maker: ["Een wortelcertificaat is door zichzelf ondertekend: zijn uitgever is hijzelf. Die handtekening bewijst niets; het vertrouwen komt alleen uit het feit dat hij in de lijst staat. Wie een wortel in jouw lijst krijgt, kan voor elke naam een certificaat maken dat je browser accepteert.", "A root certificate is signed by itself: its issuer is itself. That signature proves nothing; the trust comes only from being on the list. Whoever gets a root into your list can make a certificate for any name that your browser accepts."]
+    },
+    {
+      kop: ["Wortel, tussenschakel, website", "Root, intermediate, website"],
+      tekst: ["De wortel is zo belangrijk dat zijn geheime sleutel in een kluis blijft en bijna nooit gebruikt wordt. Hij ondertekent een paar tussenschakels, en die ondertekenen elke dag duizenden websites.", "The root is so important that its secret key stays in a vault and is hardly ever used. It signs a few intermediates, and those sign thousands of websites every day."],
+      bouwer: ["De keten heet wortelcertificaat (root), tussencertificaat (intermediate) en eindcertificaat (leaf). De website stuurt zijn eigen certificaat en het tussencertificaat mee; de wortel heeft je browser al. Vergeet een website het tussencertificaat, dan werkt hij op sommige apparaten niet.", "The chain is called root certificate, intermediate certificate and leaf certificate. The website sends its own certificate and the intermediate; your browser already has the root. If a website forgets the intermediate, it does not work on some devices."],
+      maker: ["De geheime sleutel van een wortel staat in een hardwarekluis (HSM) zonder netwerk en wordt alleen in een sleutelceremonie met meerdere mensen en camera’s gebruikt. Lekt een tussencertificaat, dan trekt de wortel het in en maakt een nieuw, zonder dat de wortel in alle browsers vervangen hoeft te worden.", "The root’s secret key sits in a hardware vault (HSM) with no network and is only used in a key ceremony with several people and cameras. If an intermediate leaks, the root revokes it and makes a new one, without the root having to be replaced in every browser."]
+    },
+    {
+      kop: ["De keten nalopen", "Walking the chain"],
+      tekst: ["Je browser begint bij het certificaat van de website. Hij kijkt wie de uitgever is, zoekt dat certificaat, en controleert de handtekening met de openbare sleutel daarin. Zo gaat hij omhoog tot hij bij een wortel uit zijn lijst komt.", "Your browser starts at the website’s certificate. It looks at who the issuer is, finds that certificate, and checks the signature with the public key in it. That way it goes up until it reaches a root on its list."],
+      bouwer: ["Bij elke schakel controleert hij ook de tijd, of de uitgever wel uitgever mag zijn (CA:TRUE), en of de namen binnen de grenzen vallen die de uitgever mag gebruiken. Faalt er één, dan is de hele keten ongeldig.", "At each link it also checks the time, whether the issuer is allowed to be an issuer (CA:TRUE), and whether the names fall within the limits the issuer may use. If one fails, the whole chain is invalid."],
+      maker: ["Dit heet padvalidatie (path validation, RFC 5280). Er kunnen meerdere paden zijn, bijvoorbeeld via een kruiscertificaat waarmee een nieuwe wortel zich door een oude laat ondertekenen. Zo werkte Let’s Encrypt in het begin op oude apparaten via een handtekening van IdenTrust.", "This is called path validation (RFC 5280). There can be several paths, for example through a cross-certificate in which a new root has itself signed by an old one. That is how Let’s Encrypt worked on old devices at first, through a signature from IdenTrust."]
+    },
+    {
+      kop: ["Uit de lijst gezet", "Removed from the list"],
+      tekst: ["Een uitgever die slordig werkt, kan uit de lijst van browsers gezet worden. Dan werken al zijn certificaten niet meer. Dat is de zwaarste straf die er is, en het gebeurt echt.", "An issuer that works sloppily can be removed from the browsers’ list. Then none of its certificates work any more. That is the heaviest punishment there is, and it really happens."],
+      bouwer: ["Symantec, ooit een van de grootste, werd in 2018 uit de lijsten gezet na jaren van fouten. Het Chinese CNNIC en Entrust volgden. De lijsthouders lezen elke fout die een CA meldt in een openbaar overzicht.", "Symantec, once one of the largest, was removed from the lists in 2018 after years of mistakes. The Chinese CNNIC and Entrust followed. The list keepers read every mistake a CA reports in a public tracker."],
+      maker: ["Browsers wantrouwen een CA vaak geleidelijk: certificaten die al bestaan blijven geldig, maar nieuwe na een bepaalde datum niet meer. Zo krijgen websites tijd om over te stappen. Chrome deed dat bij Entrust in november 2024.", "Browsers often distrust a CA gradually: certificates that already exist stay valid, but new ones after a certain date no longer do. That gives websites time to move. Chrome did that with Entrust in November 2024."]
+    },
+    {
+      kop: ["Een voorbeeld: drie schakels", "An example: three links"],
+      tekst: ["www.bank.nl heeft een certificaat van Tussen CA 7. Tussen CA 7 is ondertekend door Wortel CA, en Wortel CA staat in je browser. Drie handtekeningen kloppen, dus je ziet een slotje.", "www.bank.nl has a certificate from Intermediate CA 7. Intermediate CA 7 is signed by Root CA, and Root CA is in your browser. Three signatures match, so you see a padlock."],
+      bouwer: ["Stel dat Tussen CA 7 al verlopen is. Dan klopt de handtekening wel, maar de schakel is ongeldig. Of het certificaat van de bank is ondertekend door een andere tussenschakel dan het zegt: dan klopt de handtekening niet. In beide gevallen waarschuwt je browser.", "Suppose Intermediate CA 7 has already expired. Then the signature matches, but the link is invalid. Or the bank’s certificate was signed by another intermediate than it says: then the signature does not match. In both cases your browser warns you."],
+      maker: ["In code ziet het nalopen er zo uit: voor elk paar (kind, ouder) controleer je verify(ouder.publicKey, kind.tbs, kind.signature), ouder.basicConstraints.ca, de tijd en de naamgrenzen. Het laatste certificaat moet byte voor byte in de root store staan.", "In code walking it looks like this: for each pair (child, parent) you check verify(parent.publicKey, child.tbs, child.signature), parent.basicConstraints.ca, the time and the name constraints. The last certificate must be in the root store byte for byte."]
+    }
+  ],
+  proef: {
+    w: "keten",
+    kop: ["Proefje: welke schakel is kapot?", "Try it: which link is broken?"],
+    tekst: ["Je browser loopt vier ketens na. Zeg bij elke keten of je browser hem vertrouwt.", "Your browser walks four chains. Say for each chain whether your browser trusts it."],
+    opdracht: ["Zeg bij elke keten of je browser hem vertrouwt.", "Say for each chain whether your browser trusts it."]
+  },
+  vragen: [
+    {
+      q: ["Waarom vertrouwt je browser een wortelcertificaat?", "Why does your browser trust a root certificate?"],
+      opts: [
+        ["Het staat in de ingebouwde lijst van je browser of systeem", "It is in the built-in list of your browser or system"],
+        ["Het heeft een handtekening van zichzelf", "It has a signature from itself"],
+        ["Het is langer geldig dan andere certificaten", "It is valid for longer than other certificates"],
+        ["Het wordt elke dag opnieuw opgehaald van internet", "It is fetched from the internet again every day"]
+      ],
+      a: 0,
+      why: ["Een eigen handtekening bewijst niets; de lijst wel.", "A self-signature proves nothing; the list does."]
+    },
+    {
+      q: ["Zet op volgorde hoe je browser een keten naloopt.", "Put in order how your browser walks a chain."],
+      opts: [
+        ["Hij krijgt het certificaat van de website", "It gets the website’s certificate"],
+        ["Hij controleert de handtekening met het tussencertificaat", "It checks the signature with the intermediate"],
+        ["Hij controleert het tussencertificaat met de wortel", "It checks the intermediate with the root"],
+        ["Hij ziet dat de wortel in zijn lijst staat", "It sees the root is on its list"]
+      ],
+      why: ["Van de website omhoog naar de wortel.", "From the website up to the root."],
+      kind: "order"
+    },
+    {
+      q: ["Waarom ondertekent een wortel bijna nooit zelf een website?", "Why does a root almost never sign a website itself?"],
+      opts: [
+        ["Zijn geheime sleutel blijft veilig in een kluis", "Its secret key stays safe in a vault"],
+        ["Een wortel mag alleen namen uit één land ondertekenen", "A root may only sign names from one country"],
+        ["Websites willen liever een jonger certificaat", "Websites prefer a younger certificate"],
+        ["Een wortel heeft geen openbare sleutel", "A root has no public key"]
+      ],
+      a: 0,
+      why: ["Lekt een tussenschakel, dan is dat te herstellen.", "If an intermediate leaks, that can be repaired."]
+    }
+  ],
+  kern: [
+    ["Je browser vertrouwt een korte lijst met wortelcertificaten van uitgevers (CA’s).", "Your browser trusts a short list of root certificates from issuers (CAs)."],
+    ["Een wortel ondertekent een tussencertificaat, en dat ondertekent de website.", "A root signs an intermediate certificate, and that signs the website."],
+    ["Klopt één schakel niet, dan vertrouwt je browser de hele keten niet.", "If one link is wrong, your browser does not trust the whole chain."]
+  ]
+});

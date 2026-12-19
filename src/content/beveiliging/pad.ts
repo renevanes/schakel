@@ -6,12 +6,8 @@
  * en vragen. De lessen staan per deel in deze map. Teksten staan als [Nederlands, Engels].
  */
 import type { PcLesson, Words } from '../pc-lessen';
-import { GEHEIMSCHRIFT_LESSEN } from './geheimschrift';
-import { SLEUTEL_LESSEN } from './sleutels';
-import { CERTIFICAAT_LESSEN } from './certificaten';
-import { TOEGANG_LESSEN } from './toegang';
-import { INLOG_LESSEN } from './inloggen';
-import { TUNNEL_LESSEN } from './opslag-en-tunnels';
+import { BEV_LESSEN } from '../../lessen/beveiliging';
+import { naarKijkles } from '../../lessen/les';
 
 export const BEV_CHAPTER_ID = 35;
 export const BEV_CHAPTER = {
@@ -324,7 +320,8 @@ export const VERTREK_RIJEN: { what: Words; yes: boolean }[] = [
   { what: ['De groep Verkoop', 'The Sales group'], yes: false },
 ];
 
-export const BEV_LESSONS: PcLesson[] = [...GEHEIMSCHRIFT_LESSEN, ...SLEUTEL_LESSEN, ...CERTIFICAAT_LESSEN, ...TOEGANG_LESSEN, ...INLOG_LESSEN, ...TUNNEL_LESSEN];
+/** De lessen zelf staan in src/lessen/beveiliging/, elk in één bestand. */
+export const BEV_LESSONS: PcLesson[] = BEV_LESSEN.map(naarKijkles);
 
 /* Deel 5: Schijven, wifi en tunnels. */
 export const SCHIJF_RIJEN: { what: Words; yes: boolean }[] = [

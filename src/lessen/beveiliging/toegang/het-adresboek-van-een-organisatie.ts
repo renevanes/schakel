@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "bev-het-adresboek-van-een-organisatie",
+  titel: ["Het adresboek van een organisatie", "The address book of an organisation"],
+  doel: ["Ontdek waar een organisatie bijhoudt wie er werkt, in welke groepen iedereen zit en hoe programma’s dat opzoeken.", "Discover where an organisation keeps track of who works there, which groups everyone is in and how programs look that up."],
+  leer: ["Een organisatie heeft één centraal adresboek: een directory. Daarin staat elke medewerker, elke computer en elke groep, met eigenschappen als afdeling en e-mailadres. Programma’s vragen daar op wie iemand is en in welke groepen hij zit, en geven op basis daarvan rechten. Wie het adresboek beheerst, beheerst dus de hele organisatie.", "An organisation has one central address book: a directory. It holds every employee, every computer and every group, with properties like department and email address. Programs ask it who someone is and which groups they are in, and grant rights based on that. Whoever controls the address book controls the whole organisation."],
+  kaarten: [
+    {
+      kop: ["Eén adresboek voor alles", "One address book for everything"],
+      tekst: ["Zonder centraal adresboek heeft elk programma een eigen lijst met gebruikers en wachtwoorden. Komt er iemand bij, dan moet je hem overal toevoegen; gaat hij weg, dan vergeet je er altijd een. Met één adresboek doe je het op één plek.", "Without a central address book every program has its own list of users and passwords. When someone joins, you have to add them everywhere; when they leave, you always forget one. With one address book you do it in one place."],
+      bouwer: ["Zo’n adresboek heet een directory. Het bekendste is Active Directory van Microsoft, in bijna elke organisatie met Windows-computers. De online opvolger heet Microsoft Entra ID. Daarnaast bestaan OpenLDAP en Google Workspace.", "Such an address book is called a directory. The best known is Microsoft’s Active Directory, in almost every organisation with Windows computers. The online successor is called Microsoft Entra ID. There are also OpenLDAP and Google Workspace."],
+      maker: ["Een directory is geoptimaliseerd voor heel veel lezen en weinig schrijven, en is over meerdere servers verdeeld (domeincontrollers) die wijzigingen aan elkaar doorgeven. Valt er één uit, dan blijft het inloggen werken. Ook computers en printers hebben er een account.", "A directory is optimised for lots of reading and little writing, and is spread over several servers (domain controllers) that pass changes to each other. If one fails, logging in keeps working. Computers and printers have an account in it too."]
+    },
+    {
+      kop: ["Een boom met namen", "A tree of names"],
+      tekst: ["Het adresboek is opgebouwd als een boom. Bovenaan staat de organisatie, daaronder afdelingen, daaronder mensen. Elk ding heeft een unieke naam die het hele pad van boven naar beneden beschrijft.", "The address book is built like a tree. At the top is the organisation, below it departments, below those people. Each thing has a unique name that describes the whole path from top to bottom."],
+      bouwer: ["De taal om zo’n adresboek te bevragen heet LDAP (Lightweight Directory Access Protocol). Een volledige naam heet een distinguished name, bijvoorbeeld CN=Noor Bakker,OU=HR,DC=werk,DC=nl. CN is de naam, OU de afdeling en DC een stukje van de domeinnaam.", "The language for querying such an address book is called LDAP (Lightweight Directory Access Protocol). A full name is called a distinguished name, for example CN=Noor Bakker,OU=HR,DC=work,DC=nl. CN is the name, OU the department and DC a piece of the domain name."],
+      maker: ["Een zoekvraag in LDAP ziet eruit als (&(objectClass=user)(memberOf=CN=HR,OU=Groepen,DC=werk,DC=nl)): alle gebruikers die lid zijn van HR. Een programma dat zo’n zoekvraag aan elkaar plakt met tekst die een gebruiker intypt, is kwetsbaar voor LDAP-injectie, net als bij SQL.", "An LDAP search looks like (&(objectClass=user)(memberOf=CN=HR,OU=Groups,DC=work,DC=nl)): all users who are members of HR. A program that glues such a query together with text a user types is vulnerable to LDAP injection, just like with SQL."]
+    },
+    {
+      kop: ["Groepen", "Groups"],
+      tekst: ["Rechten geef je bijna nooit aan één persoon, maar aan een groep. De map Salarissen is voor de groep HR. Wie in HR zit, mag erin. Zet je iemand in de groep, dan krijgt hij meteen toegang.", "You almost never give rights to one person, but to a group. The Salaries folder is for the HR group. Whoever is in HR may enter. Put someone in the group, and they get access at once."],
+      bouwer: ["Groepen kunnen in andere groepen zitten (geneste groepen). De groep Alle medewerkers bevat de groepen HR, Verkoop en ICT. Een recht op Alle medewerkers geldt dus voor iedereen in die drie. Handig, maar het maakt het lastig om te zien wie echt waar bij kan.", "Groups can be inside other groups (nested groups). The group All employees contains the groups HR, Sales and IT. A right on All employees therefore applies to everyone in those three. Handy, but it makes it hard to see who can really reach what."],
+      maker: ["De gevaarlijkste groepen heten in Active Directory Domain Admins en Enterprise Admins: wie daarin zit, beheert alle computers. Aanvallers zoeken een korte weg daarheen, bijvoorbeeld een helpdeskgroep die het wachtwoord van een beheerder mag resetten. Die indirecte rechten zijn wat BloodHound in kaart brengt.", "The most dangerous groups in Active Directory are called Domain Admins and Enterprise Admins: whoever is in them manages all computers. Attackers look for a shortcut there, for example a help desk group allowed to reset an administrator’s password. Those indirect rights are what BloodHound maps."]
+    },
+    {
+      kop: ["Van lokaal naar de cloud", "From local to the cloud"],
+      tekst: ["Vroeger stond het adresboek op een server in het eigen gebouw. Nu gebruiken organisaties steeds vaker een adresboek in de cloud, zodat je ook thuis en op je telefoon met hetzelfde account inlogt bij online diensten.", "In the past the address book was on a server in the organisation’s own building. Now organisations increasingly use an address book in the cloud, so you log in with the same account at home and on your phone to online services."],
+      bouwer: ["Vaak draaien ze allebei: het lokale Active Directory is de bron, en een koppeling zet elke wijziging door naar Entra ID. Online diensten gebruiken dan Entra ID; de computers op kantoor nog het lokale adresboek.", "Often both run: the local Active Directory is the source, and a link passes every change on to Entra ID. Online services then use Entra ID; the computers in the office still use the local address book."],
+      maker: ["De koppeling heeft zelf hoge rechten in beide werelden. Wie de koppelserver overneemt, kan wachtwoorden of hashes laten meesynchroniseren en zo van het kantoornetwerk naar de cloud springen, of andersom. Beheerders behandelen zulke servers daarom als even gevoelig als een domeincontroller.", "The link itself has high rights in both worlds. Whoever takes over the sync server can have passwords or hashes synced along and so jump from the office network to the cloud, or the other way round. Administrators therefore treat such servers as just as sensitive as a domain controller."]
+    },
+    {
+      kop: ["Een voorbeeld: wie zit waar?", "An example: who is where?"],
+      tekst: ["Noor werkt bij HR, Daan bij ICT, Sem bij Verkoop, en Lot bij Verkoop en HR tegelijk. Iedereen zit ook in Alle medewerkers. De map Salarissen is voor HR, dus Noor en Lot kunnen erin, Daan en Sem niet.", "Noor works in HR, Daan in IT, Sem in Sales, and Lot in Sales and HR at the same time. Everyone is also in All employees. The Salaries folder is for HR, so Noor and Lot can open it, Daan and Sem cannot."],
+      bouwer: ["Gaat Noor naar Verkoop, dan haalt de beheerder Noor uit HR en zet haar in Verkoop. Bij de volgende inlog ziet de computer de nieuwe groepen en is de map Salarissen dicht. Een al geopende sessie kan de oude groepen nog even onthouden.", "If Noor moves to Sales, the administrator takes Noor out of HR and puts her in Sales. At the next login the computer sees the new groups and the Salaries folder is closed. An already open session may remember the old groups for a while."],
+      maker: ["Dat even onthouden komt doordat de groepen bij het inloggen in een kaartje of inlogbewijs worden gezet, dat een tijdje geldig blijft. In Windows staan ze in het toegangskaartje van Kerberos, standaard tien uur geldig. Wie direct moet afsluiten, schakelt het account uit en laat de sessies intrekken.", "That temporary memory exists because the groups are put into a ticket or login proof at login, which stays valid for a while. In Windows they are in the Kerberos ticket, valid for ten hours by default. Whoever must lock someone out immediately disables the account and has the sessions revoked."]
+    }
+  ],
+  proef: {
+    w: "adresboek",
+    kop: ["Proefje: zoek het op in het adresboek", "Try it: look it up in the address book"],
+    tekst: ["Dit is een klein adresboek met vier mensen en hun groepen. Beantwoord de vragen.", "This is a small address book with four people and their groups. Answer the questions."],
+    opdracht: ["Zoek de mensen en hun groepen op.", "Look up the people and their groups."]
+  },
+  vragen: [
+    {
+      q: ["Waarom gebruikt een organisatie één centraal adresboek?", "Why does an organisation use one central address book?"],
+      opts: [
+        ["Komen en gaan regel je dan op één plek", "Joining and leaving are then handled in one place"],
+        ["Dan hoeven medewerkers geen wachtwoord meer", "Then employees no longer need a password"],
+        ["Het maakt de computers sneller", "It makes the computers faster"],
+        ["Zo kan iedereen elkaars mail lezen", "That way everyone can read each other’s mail"]
+      ],
+      a: 0,
+      why: ["Anders vergeet je bij vertrek altijd ergens een account.", "Otherwise you always forget an account somewhere when someone leaves."]
+    },
+    {
+      q: ["De map Salarissen is voor de groep HR. Hoe krijgt een nieuwe HR-medewerker toegang?", "The Salaries folder is for the HR group. How does a new HR employee get access?"],
+      opts: [
+        ["Door haar in de groep HR te zetten", "By putting her in the HR group"],
+        ["Door de map naar haar te mailen", "By mailing the folder to her"],
+        ["Door haar het wachtwoord van de map te geven", "By giving her the folder’s password"],
+        ["Door een kopie van de map voor haar te maken", "By making a copy of the folder for her"]
+      ],
+      a: 0,
+      why: ["Rechten horen bij de groep.", "Rights belong to the group."]
+    },
+    {
+      q: ["Waarom is het adresboek zo’n gewild doelwit voor aanvallers?", "Why is the address book such a sought-after target for attackers?"],
+      opts: [
+        ["Wie het beheert, kan iedereen overal rechten geven", "Whoever controls it can give anyone rights everywhere"],
+        ["Er staan alle telefoonnummers van klanten in", "It holds all the phone numbers of customers"],
+        ["Het is de enige server zonder versleuteling", "It is the only server without encryption"],
+        ["Je kunt er gratis software mee kopen", "You can buy software for free with it"]
+      ],
+      a: 0,
+      why: ["Het adresboek bepaalt wie wat mag.", "The address book decides who may do what."]
+    }
+  ],
+  kern: [
+    ["Een organisatie houdt mensen, computers en groepen bij in één adresboek (directory).", "An organisation keeps people, computers and groups in one address book (directory)."],
+    ["Rechten gaan naar groepen; wie je in een groep zet, krijgt die rechten.", "Rights go to groups; whoever you put in a group gets those rights."],
+    ["Wie het adresboek beheerst, beheerst de hele organisatie.", "Whoever controls the address book controls the whole organisation."]
+  ]
+});

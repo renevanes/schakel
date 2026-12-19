@@ -1,0 +1,87 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "bev-iedereen-kijkt-mee",
+  titel: ["Iedereen kijkt mee", "Everyone watches"],
+  doel: ["Ontdek hoe openbare logboeken van certificaten een nepcertificaat zichtbaar maken.", "Discover how public logs of certificates make a fake certificate visible."],
+  leer: ["Sinds 2018 accepteert Chrome alleen certificaten die in minstens twee openbare logboeken staan, en Apple doet hetzelfde. Iedereen kan meelezen. Krijgt iemand een certificaat voor jouw naam, dan zie jij dat in het logboek. De logboeken kunnen niets wissen zonder dat het opvalt, omdat ze een boom van vingerafdrukken gebruiken.", "Since 2018 Chrome only accepts certificates that are in at least two public logs, and Apple does the same. Anyone can read along. If someone gets a certificate for your name, you see it in the log. The logs cannot delete anything without it showing, because they use a tree of fingerprints."],
+  kaarten: [
+    {
+      kop: ["Alles in het openbaar", "Everything in public"],
+      tekst: ["Stel dat elke uitgever elk certificaat dat hij maakt in een openbaar schrift moet zetten. Dan kan iedere eigenaar kijken of er voor zijn naam iets is gemaakt dat hij niet aanvroeg.", "Suppose every issuer has to write every certificate it makes in a public book. Then every owner can check whether something was made for their name that they did not request."],
+      bouwer: ["Dat systeem heet Certificate Transparency (CT). De uitgever stuurt een certificaat naar een paar logboeken, krijgt van elk een ondertekend bonnetje (SCT), en zet die bonnetjes in het certificaat. Zonder genoeg bonnetjes weigert de browser het.", "That system is called Certificate Transparency (CT). The issuer sends a certificate to a few logs, gets a signed receipt (SCT) from each, and puts those receipts in the certificate. Without enough receipts the browser refuses it."],
+      maker: ["Een SCT is een belofte van het logboek om het certificaat binnen 24 uur op te nemen. Chrome eist bonnetjes van verschillende logboekbeheerders. Er zijn nu miljarden certificaten gelogd; het logboek is daarmee ook een openbare lijst van bijna alle websitenamen.", "An SCT is a promise from the log to include the certificate within 24 hours. Chrome demands receipts from different log operators. Billions of certificates have now been logged; the log is therefore also a public list of almost every website name."]
+    },
+    {
+      kop: ["Een boom van vingerafdrukken", "A tree of fingerprints"],
+      tekst: ["Hoe weet je dat een logboek niet stiekem iets weghaalt? Het logboek maakt een vingerafdruk van elk certificaat, dan van elk paar vingerafdrukken, en zo verder tot er één vingerafdruk bovenaan staat. Haal je iets weg, dan verandert die bovenste.", "How do you know a log does not secretly remove something? The log makes a fingerprint of every certificate, then of every pair of fingerprints, and so on until there is one fingerprint at the top. Remove something and that top one changes."],
+      bouwer: ["Die opbouw heet een Merkle-boom en de bovenste vingerafdruk de wortel (root hash). Het logboek ondertekent regelmatig de wortel met de grootte van de boom. Controleurs (monitors en auditors) vergelijken die wortels over de tijd.", "That structure is called a Merkle tree and the top fingerprint the root hash. The log regularly signs the root with the size of the tree. Checkers (monitors and auditors) compare those roots over time."],
+      maker: ["Met een bewijs van opname (inclusion proof) van log2(n) vingerafdrukken laat het logboek zien dat een certificaat in de boom zit. Met een bewijs van samenhang (consistency proof) laat het zien dat de nieuwe boom de oude ongewijzigd bevat. Bij een miljard certificaten zijn dat ongeveer 30 vingerafdrukken.", "With an inclusion proof of log2(n) fingerprints the log shows a certificate is in the tree. With a consistency proof it shows the new tree contains the old one unchanged. With a billion certificates that is about 30 fingerprints."]
+    },
+    {
+      kop: ["Wie kijkt er mee?", "Who is watching?"],
+      tekst: ["Grote bedrijven en beveiligers lezen de logboeken de hele dag. Ze krijgen een melding zodra er een certificaat verschijnt voor een van hun namen, of voor een naam die erop lijkt.", "Large companies and security people read the logs all day. They get an alert as soon as a certificate appears for one of their names, or for a name that looks like it."],
+      bouwer: ["Iedereen kan zoeken op crt.sh of vergelijkbare sites. Je ziet dan elk certificaat voor een naam, met datum en uitgever. Beveiligers vinden zo ook nepwinkels en phishing, zoals bank-nl-inloggen.com.", "Anyone can search on crt.sh or similar sites. You then see every certificate for a name, with date and issuer. Security people also find fake shops and phishing that way, such as bank-nl-login.com."],
+      maker: ["Het nadeel: interne namen zoals vpn.intern.bank.nl worden openbaar zodra je er een publiek certificaat voor haalt. Aanvallers lezen de logboeken ook, en vallen nieuwe servers soms binnen minuten na het verschijnen van hun certificaat aan, nog voordat ze helemaal zijn ingericht.", "The downside: internal names such as vpn.internal.bank.nl become public as soon as you get a public certificate for them. Attackers read the logs too, and sometimes attack new servers within minutes of their certificate appearing, before they are fully set up."]
+    },
+    {
+      kop: ["Wat het oplevert", "What it delivers"],
+      tekst: ["Sinds alle certificaten openbaar zijn, zijn er fouten van uitgevers ontdekt die anders onopgemerkt waren gebleven. Een uitgever die stiekem een certificaat voor google.com maakt, wordt nu binnen een dag betrapt.", "Since all certificates are public, issuers’ mistakes have been found that would otherwise have gone unnoticed. An issuer that secretly makes a certificate for google.com is now caught within a day."],
+      bouwer: ["In 2015 ontdekte Google via de logboeken dat Symantec testcertificaten voor google.com had gemaakt zonder het te vragen. Dat was het begin van het einde van Symantec als uitgever.", "In 2015 Google discovered through the logs that Symantec had made test certificates for google.com without asking. That was the beginning of the end of Symantec as an issuer."],
+      maker: ["CT voorkomt geen nepcertificaat, maar maakt het zichtbaar. Het werkt alleen als de eigenaar ook kijkt. Daarom zijn er gratis diensten die je per e-mail waarschuwen, en zetten grote CA’s eigen monitors op hun uitgifte.", "CT does not prevent a fake certificate, but makes it visible. It only works if the owner also looks. That is why there are free services that warn you by email, and large CAs run their own monitors on their issuance."]
+    },
+    {
+      kop: ["Een voorbeeld: zoek de indringer", "An example: find the intruder"],
+      tekst: ["Je beheert de website van een bakkerij, bakkerij.nl. In het logboek zie je drie certificaten van Let’s Encrypt die je server zelf aanvroeg, en ineens één van een uitgever die je niet kent. Dat is reden voor alarm.", "You run the website of a bakery, bakery.nl. In the log you see three certificates from Let’s Encrypt that your server requested itself, and suddenly one from an issuer you do not know. That is a reason for alarm."],
+      bouwer: ["Je meldt het bij die uitgever. Die moet onderzoeken hoe hij de naam heeft gecontroleerd en het certificaat binnen 24 uur intrekken als het onterecht is. Daarna zet je een CAA-regel in de DNS, zodat alleen Let’s Encrypt nog voor je naam mag uitgeven.", "You report it to that issuer. It has to investigate how it checked the name and revoke the certificate within 24 hours if it was wrong. Then you put a CAA record in DNS, so only Let’s Encrypt may issue for your name."],
+      maker: ["Een CAA-regel ziet er zo uit: bakkerij.nl. CAA 0 issue \"letsencrypt.org\". Met iodef kun je er een adres bij zetten waar uitgevers geweigerde aanvragen melden. CA’s moeten CAA controleren vlak voordat ze uitgeven.", "A CAA record looks like this: bakery.nl. CAA 0 issue \"letsencrypt.org\". With iodef you can add an address where issuers report refused requests. CAs must check CAA just before they issue."]
+    }
+  ],
+  proef: {
+    w: "ctlog",
+    kop: ["Proefje: zoek het nepcertificaat", "Try it: find the fake certificate"],
+    tekst: ["Dit zijn de certificaten voor bakkerij.nl in het openbare logboek. De bakkerij gebruikt alleen Let’s Encrypt. Zeg bij elk certificaat of het past of verdacht is.", "These are the certificates for bakery.nl in the public log. The bakery only uses Let’s Encrypt. Say for each certificate whether it fits or is suspicious."],
+    opdracht: ["Zeg bij elk certificaat of het past of verdacht is.", "Say for each certificate whether it fits or is suspicious."]
+  },
+  vragen: [
+    {
+      q: ["Wat doen openbare logboeken van certificaten?", "What do public logs of certificates do?"],
+      opts: [
+        ["Ze maken elk certificaat zichtbaar voor iedereen", "They make every certificate visible to everyone"],
+        ["Ze voorkomen dat een uitgever ooit een fout maakt", "They prevent an issuer from ever making a mistake"],
+        ["Ze versleutelen certificaten zodat niemand ze kan lezen", "They encrypt certificates so nobody can read them"],
+        ["Ze bewaren de geheime sleutels van websites", "They store the secret keys of websites"]
+      ],
+      a: 0,
+      why: ["Zichtbaar, niet voorkomen.", "Visible, not prevented."]
+    },
+    {
+      q: ["Hoe merk je dat een logboek stiekem iets heeft weggehaald?", "How do you notice that a log has secretly removed something?"],
+      opts: [
+        ["De bovenste vingerafdruk klopt niet meer", "The top fingerprint no longer matches"],
+        ["Het logboek wordt ineens veel sneller", "The log suddenly gets much faster"],
+        ["Je browser toont een rood slotje", "Your browser shows a red padlock"],
+        ["De uitgever stuurt een e-mail", "The issuer sends an email"]
+      ],
+      a: 0,
+      why: ["Elke verandering werkt door tot in de wortel van de boom.", "Every change works its way up to the root of the tree."]
+    },
+    {
+      q: ["Wat kan een aanvaller uit de openbare logboeken halen?", "What can an attacker get from the public logs?"],
+      opts: [
+        ["Namen van interne servers", "Names of internal servers"],
+        ["Welke nieuwe servers net online komen", "Which new servers are just coming online"],
+        ["De geheime sleutels van websites", "The secret keys of websites"],
+        ["De wachtwoorden van bezoekers", "The passwords of visitors"]
+      ],
+      a: [0, 1],
+      why: ["Openbare certificaten bevatten geen geheimen, wel namen.", "Public certificates contain no secrets, but they do contain names."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Elk certificaat moet in openbare logboeken staan, anders weigert je browser het.", "Every certificate must be in public logs, or your browser refuses it."],
+    ["Een boom van vingerafdrukken zorgt dat een logboek niets ongemerkt kan weghalen.", "A tree of fingerprints makes sure a log cannot remove anything unnoticed."],
+    ["Een eigenaar ziet zo meteen als iemand anders een certificaat voor zijn naam krijgt.", "That way an owner sees at once when someone else gets a certificate for their name."]
+  ]
+});
