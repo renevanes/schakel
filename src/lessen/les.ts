@@ -50,4 +50,4 @@ export const naarKijkles = (l: Les): PcLesson => ({
 });
 
 /** De kernpunten per les, voor het Klaar-scherm. */
-export const kernVan = (lessen: Les[]): Record<string, Point[]> => Object.fromEntries(lessen.map((l) => [l.slug, l.kern]));
+export const kernVan = (lessen: { slug: string; kern: Point[] }[]): Record<string, Point[]> => Object.fromEntries(lessen.map((l) => [l.slug, l.kern]));

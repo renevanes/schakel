@@ -1,0 +1,73 @@
+import { theorie } from '../../../theorie';
+
+export default theorie({
+  slug: "anders",
+  titel: ["ANDERS: ja als ze verschillen", "XOR: yes when they differ"],
+  sub: ["De poortwachter van de traplamp", "The gatekeeper of the stair light"],
+  icoon: "gates",
+  les: "de-traplamp",
+  kaarten: [
+    {
+      kop: ["Ja als ze verschillen", "Yes when they differ"],
+      tekst: ["De poortwachter ANDERS (XOR) zegt 1 als A en B verschillend staan. Staan ze hetzelfde, allebei 0 of allebei 1, dan zegt hij 0.", "The XOR gatekeeper says 1 when A and B are different. When they are the same, both 0 or both 1, it says 0."]
+    },
+    {
+      kop: ["Twee schakelaars, één lamp", "Two switches, one light"],
+      tekst: ["Boven en onder aan de trap zit een schakelaar. Zet je er één om, dan verandert het antwoord altijd: van aan naar uit, of van uit naar aan.", "There is a switch at the top and at the bottom of the stairs. Flip one, and the answer always changes: from on to off, or from off to on."]
+    },
+    {
+      kop: ["Je ziet hem straks weer", "You will meet it again"],
+      tekst: ["ANDERS zit ook in elke opteller. Daar rekent hij het cijfer van de kolom uit. Onthoud hem dus goed.", "XOR is also inside every adder. There it works out the digit of the column. So remember it well."]
+    }
+  ],
+  voorbeelden: [
+    {
+      kop: ["Stap voor stap: de trap", "Step by step: the stairs"],
+      tekst: ["Beneden 0, boven 0: de lamp is uit. Zet beneden om: 1 en 0 verschillen, de lamp gaat aan. Zet boven ook om: 1 en 1 zijn gelijk, de lamp gaat uit. Elke keer omzetten verandert de lamp.", "Downstairs 0, upstairs 0: the lamp is off. Flip downstairs: 1 and 0 differ, the lamp goes on. Flip upstairs too: 1 and 1 are the same, the lamp goes off. Every flip changes the lamp."]
+    },
+    {
+      kop: ["Een geheimschrift", "A secret code"],
+      tekst: ["Neem het bericht 1010 en de geheime sleutel 0110. ANDERS per kolom geeft 1100: dat stuur je op. De ontvanger doet weer ANDERS met dezelfde sleutel en krijgt 1010 terug.", "Take the message 1010 and the secret key 0110. XOR per column gives 1100: that is what you send. The receiver does XOR again with the same key and gets 1010 back."]
+    }
+  ],
+  vragen: [
+    {
+      q: ["A blijft 1. B is eerst 1, daarna 0. Wat geeft ANDERS?", "A stays 1. B is 1 first, then 0. What does XOR output?"],
+      opts: [
+        ["0 → 1", "0 → 1"],
+        ["0 → 0", "0 → 0"],
+        ["1 → 0", "1 → 0"],
+        ["1 → 1", "1 → 1"]
+      ],
+      a: 0,
+      why: ["A en B zijn hetzelfde, dus 0. Met B op 0 verschillen ze, dus dan krijg je 1.", "A and B are the same, so 0. With B at 0 they differ, so then you get 1."]
+    },
+    {
+      q: ["Je zet één trapschakelaar om. Wat doet de lamp?", "You flip one stair switch. What does the light do?"],
+      opts: [
+        ["Hij wisselt altijd", "It always changes"],
+        ["Hij gaat altijd aan", "It always goes on"],
+        ["Er gebeurt niets", "Nothing happens"],
+        ["Hij gaat altijd uit", "It always goes off"]
+      ],
+      a: 0,
+      why: ["Eén schakelaar om maakt verschillend gelijk, of gelijk verschillend. Dus de lamp wisselt.", "Flipping one switch turns different into the same, or the same into different. So the light changes."]
+    },
+    {
+      q: ["A blijft 0. B is eerst 1, daarna 0. Wat geeft ANDERS?", "A stays 0. B is 1 first, then 0. What does XOR output?"],
+      opts: [
+        ["1 → 0", "1 → 0"],
+        ["0 → 0", "0 → 0"],
+        ["0 → 1", "0 → 1"],
+        ["1 → 1", "1 → 1"]
+      ],
+      a: 0,
+      why: ["Ze verschillen, dus 1. Daarna zijn ze allebei 0 en is de uitgang ook 0.", "They differ, so 1. Then they are both 0, and the output is 0 too."]
+    }
+  ],
+  kern: [
+    ["ANDERS (XOR) zegt 1 als A en B verschillend staan.", "XOR says 1 when A and B are different."],
+    ["Zet je één ingang om, dan verandert het antwoord altijd, zoals bij een traplamp.", "Flip one input and the answer always changes, like a stair light."],
+    ["ANDERS rekent in elke opteller het cijfer van de kolom uit.", "XOR works out the digit of the column in every adder."]
+  ]
+});
