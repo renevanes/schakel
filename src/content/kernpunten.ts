@@ -15,7 +15,7 @@ import { RUIMTE_KERNPUNTEN } from './ruimtevaart-kernpunten';
 import { RUIMTE_LESSEN } from '../lessen/ruimtevaart';
 import { PCB_LESSEN } from '../lessen/pc-samenstellen';
 import { NET_LESSEN } from '../lessen/netwerk';
-import { VEILIG_LESSEN } from '../lessen/beveiliging';
+import { BEV_LESSEN, VEILIG_LESSEN } from '../lessen/beveiliging';
 import { kernVan } from '../lessen/les';
 import { MAAK_KERNPUNTEN } from './maken-uitleg-kernpunten';
 import { MAAK_BINNEN_KERNPUNTEN } from './maken-binnen-kernpunten';
@@ -31,6 +31,7 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...kernVan(PCB_LESSEN),
   ...kernVan(NET_LESSEN),
   ...kernVan(VEILIG_LESSEN),
+  ...kernVan(BEV_LESSEN),
   ...MAAK_KERNPUNTEN,
   ...MAAK_BINNEN_KERNPUNTEN,
   ...ANALOOG_KERNPUNTEN,

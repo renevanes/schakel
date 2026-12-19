@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "bev-samen-sterk",
+  titel: ["Samen sterk: twee soorten sleutels", "Stronger together: two kinds of keys"],
+  doel: ["Ontdek waarom bijna alle versleuteling twee soorten sleutels combineert: een sleutelpaar om af te spreken, en AES voor de rest.", "Discover why almost all encryption combines two kinds of keys: a key pair to agree, and AES for the rest."],
+  leer: ["Versleutelen met een sleutelpaar is traag en kan maar kleine stukjes aan. AES is razendsnel, maar beide kanten moeten dezelfde sleutel hebben. Daarom doe je het samen: met het sleutelpaar spreek je een nieuwe AES-sleutel af, en daarmee versleutel je de rest. Zo werken het slotje in je browser, je mail en je berichtenapp.", "Encrypting with a key pair is slow and can only handle small pieces. AES is lightning fast, but both sides must have the same key. That is why you do it together: with the key pair you agree a new AES key, and with that you encrypt the rest. That is how the padlock in your browser, your email and your messaging app work."],
+  kaarten: [
+    {
+      kop: ["Twee soorten, twee zwakten", "Two kinds, two weaknesses"],
+      tekst: ["Met één gedeelde sleutel (symmetrisch) moet je eerst die sleutel veilig bij de ander krijgen. Met een sleutelpaar (asymmetrisch) hoeft dat niet, maar het rekenen is duizend keer trager en een sleutelpaar kan maar een paar honderd bytes tegelijk versleutelen.", "With one shared key (symmetric) you first have to get that key safely to the other side. With a key pair (asymmetric) you do not need to, but the calculating is a thousand times slower and a key pair can only encrypt a few hundred bytes at once."],
+      bouwer: ["De oplossing heet hybride versleuteling. Het sleutelpaar doet alleen het moeilijke deel: een sleutel van 32 bytes afspreken of overbrengen. AES met die sleutel doet de rest, of het nu om een bericht of een film gaat.", "The solution is called hybrid encryption. The key pair only does the hard part: agreeing or transporting a key of 32 bytes. AES with that key does the rest, whether it is a message or a film."],
+      maker: ["In de vaktaal: een KEM (key encapsulation mechanism) pakt een toevallige sleutel in voor de ontvanger, en een DEM (data encapsulation mechanism) versleutelt de gegevens met AEAD. Bijna elke moderne opzet is zo’n KEM-DEM-combinatie.", "In technical terms: a KEM (key encapsulation mechanism) wraps a random key for the receiver, and a DEM (data encapsulation mechanism) encrypts the data with AEAD. Almost every modern design is such a KEM-DEM combination."]
+    },
+    {
+      kop: ["Een brief in een kluisje", "A letter in a lockbox"],
+      tekst: ["Stel je voor: je doet je brief in een kistje met een cijferslot (AES). Het cijfer schrijf je op een briefje en dat stop je in een kluisje dat alleen de ontvanger kan openen (zijn openbare sleutel). Je stuurt kistje en kluisje samen op.", "Imagine this: you put your letter in a box with a combination lock (AES). You write the combination on a note and put that in a lockbox only the receiver can open (their public key). You send the box and the lockbox together."],
+      bouwer: ["Zo werkt versleutelde mail met PGP. Voor elk bericht komt er een nieuwe AES-sleutel, die met de openbare sleutel van elke ontvanger apart wordt ingepakt. Zo kan één bericht naar tien mensen zonder het tien keer te versleutelen.", "That is how encrypted email with PGP works. Every message gets a new AES key, which is wrapped separately with the public key of each receiver. That way one message can go to ten people without encrypting it ten times."],
+      maker: ["Een nadeel van inpakken met RSA: lekt de geheime sleutel van de ontvanger ooit, dan zijn alle oude berichten te lezen. Daarom gebruiken gesprekken liever een afspraak met tijdelijke sleutels (ephemeral Diffie-Hellman), die na afloop weg zijn.", "A drawback of wrapping with RSA: if the receiver’s secret key ever leaks, all old messages can be read. That is why conversations prefer an agreement with temporary keys (ephemeral Diffie-Hellman), which are gone afterwards."]
+    },
+    {
+      kop: ["Het slotje in je browser", "The padlock in your browser"],
+      tekst: ["Opent je browser een website met een slotje, dan spreken ze eerst op een kromme een nieuwe sleutel af. De website zet daar een handtekening onder, zodat je weet dat je met de echte website praat. Daarna gaat alles met AES of ChaCha20.", "When your browser opens a website with a padlock, they first agree a new key on a curve. The website signs it, so you know you are talking to the real website. After that everything goes with AES or ChaCha20."],
+      bouwer: ["Dat afspreken en ondertekenen heet de handdruk van TLS. Hij kost één keer heen en terug over het netwerk. Daarna is versleutelen zo goedkoop dat je het niet merkt: processors hebben er eigen opdrachten voor.", "That agreeing and signing is called the TLS handshake. It costs one round trip over the network. After that encrypting is so cheap you do not notice it: processors have their own instructions for it."],
+      maker: ["In TLS 1.3 komen uit het gedeelde geheim met een sleutelafleidingsfunctie (HKDF) aparte sleutels voor elke richting en voor de handdruk zelf. Elke sleutel heeft één taak, zodat een fout op de ene plek de andere niet raakt.", "In TLS 1.3 a key derivation function (HKDF) turns the shared secret into separate keys for each direction and for the handshake itself. Each key has one job, so a mistake in one place does not affect the others."]
+    },
+    {
+      kop: ["Van begin tot eind", "From end to end"],
+      tekst: ["Bij een berichtenapp met versleuteling van begin tot eind hebben alleen jouw telefoon en die van de ander de sleutels. De server van de app ziet alleen geheimtekst. Ook daar spreken de telefoons eerst sleutels af en gaat de rest met AES.", "In a messaging app with end-to-end encryption only your phone and the other phone have the keys. The app’s server only sees secret text. There too the phones first agree keys and the rest goes with AES."],
+      bouwer: ["Signal en WhatsApp maken na elk bericht een nieuwe sleutel uit de vorige, en spreken af en toe ook een helemaal nieuwe af. Wie één sleutel steelt, kan dan geen oude berichten lezen en ook niet lang meelezen.", "Signal and WhatsApp make a new key from the previous one after every message, and every now and then also agree a completely new one. Whoever steals one key then cannot read old messages, nor read along for long."],
+      maker: ["Dat heet de double ratchet: een ratel met de vingerafdruk voor elk bericht, en een ratel met Diffie-Hellman bij elke beurt. Het geeft voorwaartse geheimhouding en herstel na inbraak (post-compromise security).", "That is called the double ratchet: a ratchet with the fingerprint for every message, and a ratchet with Diffie-Hellman at every turn. It gives forward secrecy and recovery after a break-in (post-compromise security)."]
+    },
+    {
+      kop: ["Een voorbeeld: een foto versturen", "An example: sending a photo"],
+      tekst: ["Je stuurt een foto van 3 megabyte. Je telefoon maakt een toevallige AES-sleutel van 32 bytes en versleutelt de foto daarmee. Alleen die 32 bytes gaan door het trage sleutelpaar. De foto zelf is in een paar milliseconden versleuteld.", "You send a photo of 3 megabytes. Your phone makes a random AES key of 32 bytes and encrypts the photo with it. Only those 32 bytes go through the slow key pair. The photo itself is encrypted in a few milliseconds."],
+      bouwer: ["De versleutelde foto kan zelfs op een gewone server staan. De ontvanger haalt hem op en krijgt de sleutel apart via het versleutelde gesprek. Zonder die sleutel heeft niemand iets aan het bestand.", "The encrypted photo can even sit on an ordinary server. The receiver fetches it and gets the key separately through the encrypted conversation. Without that key nobody can do anything with the file."],
+      maker: ["Met RSA-3072 duurt één bewerking met de geheime sleutel ongeveer een milliseconde; met AES-GCM gaat er een gigabyte per seconde doorheen. De verhouding is meer dan duizend keer, en daarom versleutelt niemand een foto direct met RSA.", "With RSA-3072 one operation with the secret key takes about a millisecond; with AES-GCM a gigabyte per second goes through. The ratio is more than a thousand times, and that is why nobody encrypts a photo directly with RSA."]
+    }
+  ],
+  proef: {
+    w: "hybride",
+    kop: ["Proefje: een versleuteld bericht", "Try it: an encrypted message"],
+    tekst: ["Zet de stappen op volgorde, van een nieuwe sleutel tot een bericht dat de ander kan lezen.", "Put the steps in order, from a new key to a message the other side can read."],
+    opdracht: ["Zet alle stappen in de goede volgorde.", "Put all the steps in the right order."]
+  },
+  vragen: [
+    {
+      q: ["Waarom versleutel je een foto niet direct met een sleutelpaar?", "Why do you not encrypt a photo directly with a key pair?"],
+      opts: [
+        ["Het is veel te traag en past maar op kleine stukjes", "It is far too slow and only fits small pieces"],
+        ["Een sleutelpaar kan alleen tekst versleutelen", "A key pair can only encrypt text"],
+        ["Dan kan de ontvanger de foto nooit openen", "Then the receiver can never open the photo"],
+        ["Foto’s zijn al versleuteld als je ze maakt", "Photos are already encrypted when you take them"]
+      ],
+      a: 0,
+      why: ["Daarom gaat alleen de AES-sleutel door het sleutelpaar.", "That is why only the AES key goes through the key pair."]
+    },
+    {
+      q: ["Zet op volgorde wat je browser doet bij een website met een slotje.", "Put in order what your browser does with a website with a padlock."],
+      opts: [
+        ["Een nieuwe sleutel afspreken op een kromme", "Agree a new key on a curve"],
+        ["De handtekening van de website controleren", "Check the website’s signature"],
+        ["Uit het gedeelde geheim AES-sleutels maken", "Make AES keys from the shared secret"],
+        ["De pagina versleuteld met AES ophalen", "Fetch the page encrypted with AES"]
+      ],
+      why: ["Eerst afspreken en controleren, dan snel versleutelen.", "First agree and check, then encrypt fast."],
+      kind: "order"
+    },
+    {
+      q: ["Wat ziet de server van een app met versleuteling van begin tot eind?", "What does the server of an app with end-to-end encryption see?"],
+      opts: [
+        ["Alleen geheimtekst die hij niet kan lezen", "Only secret text it cannot read"],
+        ["Alle berichten, maar pas een dag later", "All messages, but only a day later"],
+        ["De berichten, maar niet de foto’s", "The messages, but not the photos"],
+        ["De sleutels, maar niet de berichten", "The keys, but not the messages"]
+      ],
+      a: 0,
+      why: ["Alleen de telefoons hebben de sleutels.", "Only the phones have the keys."]
+    }
+  ],
+  kern: [
+    ["Een sleutelpaar is traag, AES is snel maar heeft een gedeelde sleutel nodig.", "A key pair is slow, AES is fast but needs a shared key."],
+    ["Daarom spreek je met een sleutelpaar een AES-sleutel af en versleutel je de rest met AES.", "So you agree an AES key with a key pair and encrypt the rest with AES."],
+    ["Zo werken het slotje in je browser en berichtenapps die van begin tot eind versleutelen.", "That is how the padlock in your browser and end-to-end encrypted messaging apps work."]
+  ]
+});
