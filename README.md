@@ -4,31 +4,24 @@ Een leerplatform waarmee je snapt hoe techniek werkt: hoe een computer rekent (v
 
 **Live:** https://renevanes.github.io/schakel/
 
-**Status: bèta (0.x).** Ongeveer 370 lessen in tien paden werken op het scherm. De schakelingen zijn doorgerekend door automatische tests; nog geen enkele les is met echte onderdelen nagebouwd. Dat is geen voorwaarde voor versie 1.0.
+**Status: bèta (0.x).** Ruim 600 lessen in acht paden werken op het scherm. De schakelingen zijn doorgerekend door automatische tests; nog geen enkele les is met echte onderdelen nagebouwd. Dat is geen voorwaarde voor versie 1.0.
 
 ## Wat erin zit
 
-- **Een korte startpagina**: de carrousel met vragen, meteen daaronder de seinlamp om zelf te proberen, dan de paden en de uitdaging van de maand. Op een telefoon past alles in ongeveer drie schermen. De routes staan onder Lessen.
-- **Tien leerpaden**: twee hoofdroutes, Computer bouwen en Hoe AI werkt, en daarnaast Netwerk en veiligheid, Pc samenstellen, Programmeren (micro:bit), Robots, Sensoren en slim huis, Pico op het prikbord, ESP32 en Hoe apparaten werken. Elk pad heeft een eigen pagina met voortgang.
-- **Begin met een vraag** op Start is een carrousel met twaalf vragen, zonder kop of teller in beeld (voor een schermlezer heet hij Begin met een vraag), elk met een eigen tekening, het pad en de geschatte lesduur. Er staat één vraag tegelijk in beeld; na drie seconden komt vanzelf de volgende. De carrousel stopt bij aanraken, hover en toetsenbordfocus, en staat stil bij minder beweging. Blader met de pijl terug en vooruit onder de vraag, veeg, of gebruik de pijltjestoetsen. Een tik op de vraag opent de bijbehorende les.
-- **Vindbaar**: bij elke build komt er een gewone pagina per pad, les en begrip (`les/`, `pad/`, `begrip/`, overzicht `lessen/`) plus `sitemap.xml`, zodat zoekmachines elke les vinden. Zie `src/vindbaar.ts`.
-- **Computer bouwen in acht hoofdstukken**: Voor je begint, Licht, Slimme schakelingen, Rekenmachine, Geheugen, Computer, De grote rekenmachine en Eigen chips. Je leert eerst je spullen en het prikbord kennen. Daarna maak je onder meer een seinlamp, een nachtlampje, een alarm, een geheim slot, een rekenmachine die optelt tot 30, een tikker, een geheugenvakje, een register voor een heel getal en een rekenmachine die ook aftrekt.
-- **Uitleg bij alles**: elke les begint met wat je maakt, wat er gaat gebeuren, het bouwplan en wat je leert. Elke bouwstap zegt waarom hij nodig is en wat er gebeurt als je hem weglaat.
-- **Een doorlopende leerlijn onder Leren**: acht hoofdstukken van stroomkring tot programma, met drie niveaus, bronverwijzingen en teruglinks vanuit bestaande bouwopdrachten. Theorievoortgang staat los van afgeronde bouwlessen.
-- **Elke les in zeven korte fasen**: doel, proberen op het scherm, voorspellen, bouwen, testen, snappen, verder. Het vakwoord komt pas na het snappen.
-- **Tekeningen van de echte onderdelen**, zodat je ze herkent: in de les Je spullen, in de bestellijst en bij Leg dit klaar.
-- **Een draaibaar prikbord in 3D.** Per bouwstap licht het nieuwe onderdeel op, de gaatjes zijn gemarkeerd en de rest van het bord is vervaagd. Bewegende lichtjes laten zien hoe de stroom loopt.
-- **Bestellen**: kies één of meer lessen en krijg één bestellijst met aantallen, prijzen en links per winkel, om te kopiëren en te delen.
-- **Mijn voortgang**: wat je gedaan hebt, badges en welke woorden je kent, op je eigen toestel. Met een overzetcode neem je het mee naar een ander toestel. Een Schakel-account voor ouders met kindcodes is gebouwd, maar staat nog uit (zie `docs/accounts.md`).
-- **Samen maken**: een uitdaging per maand, een galerij met voorbeelden, delen via een link of QR-code en leren in een groep, zonder server.
+- **Acht leerpaden**, elk met dezelfde opbouw: eerst een kort verhaal, dan de praktische introductie, dan hoofdstukken in **Kern** (telt voor je voortgang) en **Verdieping** (tot op Technisch niveau). De paden: Computer bouwen, Hoe AI werkt, Zelf apparaten maken (micro:bit, robotauto, Pico, ESP32), Hoe apparaten werken, Beveiliging, Netwerk en internet, Pc samenstellen en Ruimtevaart. Samen ruim 600 lessen.
+- **Routes over paden heen**, zoals AI van chip tot chatbot, Datacenters en AI op het werk, in de maten Kennismaken, Volledig en Technisch. Een les heeft één thuis (een pad) en kan in meer routes voorkomen.
+- **Een korte startpagina**: de carrousel met vragen, zeven onderwerpen als ingang, de seinlamp om zelf te proberen, en Leer je voor je werk?
+- **Elke les in vijf fasen**: Uitleg, Proberen, Bouwen (of Programmeren of Maken), Testen en Klaar. Een kort voorblad, uitlegschermen met een eigen tekening, proefjes op het scherm, vragen over de inhoud en op het eind drie kernpunten.
 - **Drie niveaus per les**: Gewone woorden, Met vakwoorden en Technisch. Je wisselt per les, zonder leeftijden.
-- **Te installeren en offline te gebruiken**: na één bezoek werken de lessen zonder internet. De site haalt niets op bij andere bedrijven, behalve het reactievak als je daar zelf om vraagt.
-- **Hulp als het niet werkt**: vragen die elk één oorzaak uitsluiten.
-- **Begrippen in lagen**: het gewone woord, de echte naam en de uitleg voor bouwers.
-- **Nederlands en Engels**: alle lessen en schermen in twee talen, met een knop om te wisselen. De taal volgt het toestel.
-- **Reacties en ideeën**: per les en algemeen, via GitHub Discussions en giscus. Zie [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Uitleg bij alles**: elk begrip, vakwoord, elke afkorting en elke chip wordt uitgelegd vóór of bij het eerste gebruik en is aan te tikken. De begrippenlijst rekent Schakel uit de lessen zelf uit.
+- **Een draaibaar prikbord in 3D** voor de bouwlessen, met nakijken per stap. Elke schakeling wordt nagerekend door de tests.
+- **Bestellen**: kies lessen en krijg één bestellijst met aantallen, prijzen en links per winkel.
+- **Herhalen en denkpuzzels**: korte herhaalvragen met gespreide herhaling, en een denkpuzzel per hoofdstuk.
+- **Sam, het chatmaatje**, voorlezen, reacties per les (giscus, pas na een tik), een account om voortgang te bewaren (optioneel), en groepen via een link.
+- **Vindbaar**: bij elke build een gewone pagina per pad, les, begrip en route, plus `sitemap.xml` (`src/vindbaar.ts`).
+- **Te installeren en offline te gebruiken**, ook als Android-app. De site haalt niets op bij andere bedrijven, met twee vastgelegde uitzonderingen (zie AGENTS.md).
+- **Nederlands en Engels**: alle lessen en schermen in twee talen.
 - **Wat is er nieuw**: elke versie met zijn wijzigingen, ook in de app.
-- **Een bouwtest voor testers** (`#bouwtest`): per les een afvinklijst, wat er hoort te gebeuren, de uitslag en een verslag om te kopiëren.
 
 ## Starten
 
@@ -58,7 +51,7 @@ npm run build:organisatie   # pakket voor organisaties: zip in dist-pakketten/ (
 | `src/start.ts` | Het begin van de site: laadt bij Engels eerst het taalpakket (`src/content/en-pack.ts`, via `src/lang-pack.ts`) en start dan `main.ts`. Wie Nederlands gebruikt, downloadt de Engelse tekst niet. |
 | `src/pakket.ts`, `src/pakket-start.ts` | Pakketten om zelf neer te zetten, zoals het organisatiepakket: de hele site in één map, zonder statistiek, reacties, chatmaatje, galerij, accounts, Google-login en winkellinks. `scripts/pakket.mjs` maakt de zip, `tests/pakket.test.ts` kijkt na dat er geen adres van buiten in staat. |
 | `src/main.ts` | De lessen, het woordenboek en de navigatie. |
-| `src/paths.ts` | De vijf leerpaden en de status van een les. |
+| `src/paths.ts` | De leerpaden, hun hoofdstukken (Kern en Verdieping), de routes en de status van een les. |
 | `src/code.ts`, `src/code-core.ts` | De blokkeneditor, het bordje en de robotauto op het scherm, en de vertaling naar Python. |
 | `src/content/code-lessen.ts`, `robot-lessen.ts`, `sensor-lessen.ts`, `pico-lessen.ts` | De programmeerlessen per pad. |
 | `src/pages.ts` | Start, leerpad, bestellen, voortgang, meer, over en wat is er nieuw. |
@@ -69,7 +62,7 @@ npm run build:organisatie   # pakket voor organisaties: zip in dist-pakketten/ (
 | `vite.config.ts` | De build, met de stap die de site offline bruikbaar maakt. |
 | `tests/` | De tests voor schakelingen, inhoud, bestellijst, overzetcode en versies. |
 | `changelog.json`, `wijzigingen/` | De versies en de regels voor de volgende versie. |
-| `docs/ontwerpregels.md` | De acht ontwerpregels en het onderzoek erachter. |
+| `docs/ontwerpregels.md` | De ontwerpregels, de vijf lesfasen en het onderzoek erachter. |
 
 Eén beschrijving van een schakeling voedt het 3D-beeld, de simulatie, het stroompad en de tests. Een fout kan zo niet op één plek goed staan en op een andere plek fout.
 
@@ -95,11 +88,10 @@ De tests controleren ook zichzelf: een verkeerd gestoken draadje, een chip zonde
 - De lessen zijn nog niet fysiek nagebouwd, alleen op het scherm nagerekend. Met de bouwtest in de app (`#bouwtest`) kan iemand een les nabouwen en een verslag sturen.
 - Van de tikker en het nachtlampje is alleen de bedrading gecontroleerd. Het tempo en de lichtgevoeligheid zijn berekend, niet gemeten.
 - De les Jouw eerste programma gebruikt een prikbord van 60 rijen; volg de aparte materiaalkeuze in die bouwles.
-- De les De computer op je scherm draait alleen op het scherm. Een bouwles voor een echte computer op het prikbord komt nog.
-- De programmeerlessen zijn niet op een echte micro:bit, robotauto of Pico getest.
+- De programmeerlessen zijn niet op een echte micro:bit, robotauto, Pico of ESP32 getest.
 - De voeding heeft nog geen prijs in de bestellijst; die staat op de pagina van de winkel.
-- Er zijn nog geen dozen te koop; bestellen gaat per onderdeel. De winkels hebben geen link die een heel mandje vult, dus de bestellijst opent elk onderdeel apart.
-- De Engelse versie is een vertaling die niet door een moedertaalspreker is nagelezen. De winkels in de bestellijst zijn Nederlands, en de wijzigingsregels ook.
+- Er zijn nog geen dozen te koop; bestellen gaat per onderdeel. Alleen DigiKey heeft een link die een heel mandje vult; bij de andere winkels opent de bestellijst elk onderdeel apart.
+- De Engelse versie is een vertaling; ze is inhoudelijk nagelezen, maar niet door een moedertaalspreker. De winkels in de bestellijst zijn Nederlands, en de wijzigingsregels ook.
 - Het 3D-deel is ongeveer 570 kB (143 kB gecomprimeerd) en laadt pas bij het openen van een les.
 
 ## Versies en wijzigingen
