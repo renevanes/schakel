@@ -381,4 +381,76 @@ export const UITBREIDING_BEVEILIGING: Record<string, Art[]> = {
     [['De lijst van de scanner mist precies het verstopte bestand.', 'The scanner’s list misses exactly the hidden file.'],
       box(30, 14, 120, 92, 'paper', 4) + [30, 46, 62, 78].map((y, i) => (i === 2 ? line('M44 ' + y + 'h90', 'sig hot') : line('M44 ' + y + 'h90', 'w fine'))).join('') + box(170, 46, 50, 30, 'code', 4) + dot(195, 61, 'hot', 5)],
   ],
+  'bev-de-kluis-in-je-computer': [
+    [['Over de draadjes tussen TPM en processor gaat de sleutel.', 'The key travels over the wires between TPM and processor.'],
+      box(14, 40, 50, 40, 'chip', 4) + tx(39, 64, 'TPM', 'mid tiny chiptx') + box(176, 30, 54, 60, 'chip', 4) + line('M64 54H176M64 66H176', 'w') + dot(120, 60, 'hot', 6) + line('M120 66V96', 'sig') + box(100, 96, 40, 18, 'part', 3)],
+    [['Na een paar foute pincodes laat de TPM je wachten.', 'After a few wrong PINs the TPM makes you wait.'],
+      bars([['1-3', 10, '0 s', 'soft'], ['4', 40, '1 min'], ['5', 80, '5 min'], ['6+', 110, L('lang', 'long'), 'hot']], 10, 26)],
+  ],
+  'bev-een-tunnel-door-internet': [
+    [['Eén vraag glipt naast de tunnel langs naar de provider.', 'One question slips past the tunnel to the provider.'],
+      box(10, 46, 40, 30, 'part', 4) + box(60, 40, 120, 42, 'code', 20) + line('M50 61H190', 'sig') + box(190, 46, 40, 30, 'part', 4) + line('M30 76V100H120', 'sig hot') + dot(124, 100, 'hot', 5)],
+    [['De VPN-dienst ziet nu wat eerst de provider zag.', 'The VPN service now sees what the provider saw before.'],
+      tag(10, 24, 80, 'provider', 'code') + tag(10, 74, 80, 'VPN', 'chip') + arrow(92, 35, 150, 35) + arrow(92, 85, 150, 85) + '<circle cx="190" cy="85" r="14" class="part"/>' + dot(190, 85, 'hot', 5)],
+  ],
+  'bev-een-versleutelde-schijf': [
+    [['Bij slapen staat de sleutel nog in het werkgeheugen.', 'When asleep, the key is still in working memory.'],
+      box(14, 30, 90, 60, 'part', 4) + tx(59, 104, L('slaapt', 'asleep'), 'mid tiny') + box(30, 48, 58, 24, 'chip', 3) + dot(59, 60, 'hot', 5) + box(136, 30, 90, 60, 'part', 4) + tx(181, 104, L('uit', 'off'), 'mid tiny') + box(152, 48, 58, 24, 'paper', 3)],
+    [['Het wachtwoord werd gecontroleerd, maar zat niet in de sleutel.', 'The password was checked, but was not in the key.'],
+      tag(10, 20, 90, L('wachtwoord', 'password'), 'code') + arrow(102, 31, 130, 31) + tag(132, 20, 70, L('controle', 'check')) + tag(132, 78, 70, L('sleutel', 'key'), 'chip') + line('M100 89H130', 'sig') + line('M60 44V88', 'sig hot') + dot(60, 89, 'hot', 5)],
+  ],
+  'bev-je-telefoon-op-slot': [
+    [['Na een herstart zit alles weer extra goed op slot.', 'After a restart everything is extra well locked again.'],
+      tel(30, 30) + tel(170, 30) + tx(47, 104, L('net aan', 'just on'), 'mid tiny') + tx(187, 104, L('ontgrendeld', 'unlocked'), 'mid tiny') + dot(47, 54, 'on', 7) + dot(187, 54, 'hot', 7) + arrow(70, 60, 166, 60)],
+    [['Langere codes kosten veel meer pogingen.', 'Longer codes take many more attempts.'],
+      bars([[L('4 cijfers', '4 digits'), 12, '10 000', 'soft'], [L('6 cijfers', '6 digits'), 60, '1 000 000'], [L('letters', 'letters'), 100, L('enorm', 'huge'), 'hot']], 20, 32)],
+  ],
+  'bev-opstarten-dat-je-kunt-vertrouwen': [
+    [['Ondertekend, maar op de zwarte lijst: start niet.', 'Signed, but on the blacklist: does not start.'],
+      box(14, 24, 90, 72, 'paper', 4) + line('M24 40h70M24 56h70M24 72h50', 'w fine') + line('M24 56h70', 'sig hot') + arrow(106, 60, 150, 60) + tag(152, 49, 76, L('oud', 'old'), 'code') + line('M184 74l12 12M196 74l-12 12', 'sig hot')],
+    [['De sleutel zit in de processor gebrand en kan nooit meer veranderen.', 'The key is burned into the processor and can never change again.'],
+      box(70, 24, 100, 72, 'chip', 6) + box(96, 46, 48, 28, 'part', 3) + dot(120, 60, 'hot', 6) + arrow(172, 60, 214, 60) + box(10, 46, 46, 28, 'paper', 3) + arrow(58, 60, 68, 60)],
+  ],
+  'bev-wifi-op-het-werk': [
+    [['Twee toegangspunten met dezelfde naam; één is nep.', 'Two access points with the same name; one is fake.'],
+      tag(20, 20, 80, 'Kantoor', 'chip') + tag(140, 20, 80, 'Kantoor', 'code') + dot(180, 14, 'hot', 5) + box(96, 74, 48, 32, 'part', 4) + arrow(110, 72, 70, 44) + arrow(130, 72, 170, 44)],
+    [['Printers en gasten in een eigen, afgeschermd netwerkje.', 'Printers and guests in their own shielded small network.'],
+      box(10, 18, 140, 84, 'part', 8) + box(160, 18, 70, 38, 'paper', 6) + box(160, 64, 70, 38, 'paper', 6) + tx(195, 41, 'printer', 'mid tiny') + tx(195, 87, L('gast', 'guest'), 'mid tiny') + tx(80, 64, L('kantoor', 'office'), 'mid tiny')],
+  ],
+  'bev-wifi-van-wep-tot-wpa3': [
+    [['Dezelfde teller twee keer: dezelfde sleutelstroom.', 'The same counter twice: the same key stream.'],
+      tag(10, 20, 100, L('teller 0', 'counter 0'), 'code') + tag(10, 78, 100, L('teller 0', 'counter 0'), 'code') + arrow(112, 31, 150, 56) + arrow(112, 89, 150, 64) + tag(152, 49, 80, L('zelfde', 'same'), 'chip') + dot(192, 40, 'hot', 5)],
+    [['Een ondertekend beheerbericht; het nepbericht wordt genegeerd.', 'A signed management message; the fake one is ignored.'],
+      tag(10, 20, 100, L('getekend', 'signed'), 'chip') + tag(10, 78, 100, L('nep', 'fake'), 'code') + arrow(112, 31, 170, 54) + line('M112 89L140 76', 'sig') + line('M136 70l10 10M146 70l-10 10', 'sig hot') + box(172, 40, 50, 40, 'part', 4)],
+  ],
+  'bev-wireguard-van-binnen': [
+    [['Ander adres, zelfde sleutel: de tunnel loopt door.', 'Different address, same key: the tunnel carries on.'],
+      tel(20, 30) + tag(62, 20, 50, 'wifi') + tag(62, 78, 50, '4G', 'code') + arrow(114, 31, 170, 56) + arrow(114, 89, 170, 64) + box(172, 40, 54, 40, 'chip', 4)],
+    [['Eén vaste manier, niets om fout in te stellen.', 'One fixed way, nothing to set wrong.'],
+      Array.from({ length: 6 }, (_, i) => box(14, 12 + i * 16, 70, 12, i === 2 ? 'code' : 'paper', 2)).join('') + arrow(92, 60, 140, 60) + tag(142, 49, 88, 'ChaCha20', 'chip')],
+  ],
+  'net-vak-aanval-in-het-logboek': [
+    [['Vier logboeken samen vertellen het verhaal van de aanval.', 'Four logs together tell the story of the attack.'],
+      [12, 38, 64, 90].map((y, i) => tag(8, y, 70, ['mail', 'laptop', 'firewall', 'login'][i]) + arrow(80, y + 11, 140, 60)).join('') + box(142, 38, 90, 44, 'chip', 4) + tx(187, 64, 'SIEM', 'mid tiny chiptx')],
+  ],
+  'net-vak-een-aanval-afhandelen': [
+    [['Aan tafel een verzonnen aanval stap voor stap doorlopen.', 'Walking through a made-up attack step by step at the table.'],
+      '<ellipse cx="120" cy="64" rx="70" ry="30" class="part"/>' + [[40, 40], [200, 40], [40, 92], [200, 92], [120, 22]].map(([x, y]) => dot(x, y, 'on', 8)).join('') + box(104, 54, 32, 20, 'paper', 2)],
+  ],
+  'net-vak-inbreken-met-toestemming': [
+    [['Melden volgens de regels, en soms een beloning.', 'Reporting according to the rules, and sometimes a reward.'],
+      tag(10, 49, 70, L('melding', 'report'), 'code') + arrow(82, 60, 120, 60) + box(122, 36, 50, 48, 'part', 4) + arrow(174, 60, 196, 60) + '<circle cx="214" cy="60" r="14" class="chip"/>' + tx(214, 64, '€', 'mid small chiptx')],
+  ],
+  'net-vak-sleutel-afspreken': [
+    [['Twee manieren tegelijk; een aanvaller moet ze allebei kraken.', 'Two ways at once; an attacker must crack both.'],
+      tag(10, 20, 100, L('oude manier', 'old way'), 'chip') + tag(10, 78, 100, L('roosters', 'lattices'), 'chip') + arrow(112, 31, 150, 56) + arrow(112, 89, 150, 64) + tag(152, 49, 80, L('sleutel', 'key'), 'code')],
+  ],
+  'net-vak-verdachte-software-bekijken': [
+    [['Getallen terug naar leesbare opdrachten.', 'Numbers back to readable instructions.'],
+      box(10, 20, 90, 80, 'code', 4) + tx(55, 44, '48 89 E5', 'mid tiny codetx') + tx(55, 64, '83 EC 20', 'mid tiny codetx') + tx(55, 84, 'E8 1A 00', 'mid tiny codetx') + arrow(102, 60, 136, 60) + box(138, 20, 92, 80, 'paper', 4) + tx(184, 44, 'push', 'mid tiny') + tx(184, 64, 'sub', 'mid tiny') + tx(184, 84, 'call', 'mid tiny')],
+  ],
+  'net-vak-wat-een-chip-verraadt': [
+    [['Een korte dip in de stroom laat de chip één stap overslaan.', 'A short dip in the power makes the chip skip one step.'],
+      line('M10 40H100V80H106V40H230', 'sig') + dot(103, 86, 'hot', 5) + [40, 70, 130, 160, 190].map((x, i) => box(x, 92, 22, 16, 'paper', 2)).join('') + box(100, 92, 22, 16, 'code', 2)],
+  ],
 };
