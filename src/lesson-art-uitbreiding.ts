@@ -368,4 +368,75 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
     [['Drie knoppen geven je meer grip op je gesprekken.', 'Three switches give you more control over your conversations.'],
       Array.from({ length: 3 }, (_, i) => box(14, 14 + i * 34, 150, 26, 'paper', 4) + box(176, 18 + i * 34, 40, 18, 'code', 9) + dot(206, 27 + i * 34, 'on', 6)).join('')],
   ],
+  'ai-bergafwaarts-lopen': [
+    [['Elke stap is half zo groot als de vorige.', 'Each step is half the size of the one before.'],
+      line('M20 14C60 110 180 110 220 14', 'w') + dot(196, 46, 'hot', 5) + dot(172, 74, 'hot', 5) + dot(150, 86, 'hot', 5) + dot(138, 90, 'on', 5) + tx(120, 112, 'w = 5 → 4 → 3,5 → 3,25', 'mid tiny')],
+    [['Met twee gewichten loop je schuin het dal in.', 'With two weights you walk into the valley at an angle.'],
+      Array.from({ length: 4 }, (_, i) => '<ellipse cx="120" cy="60" rx="' + (100 - i * 24) + '" ry="' + (50 - i * 12) + '" class="w fine" fill="none"/>').join('') + arrow(200, 30, 160, 48) + arrow(160, 48, 132, 58) + dot(120, 60, 'on', 4)],
+  ],
+  'ai-bochten-in-een-neuron': [
+    [['Ver van nul wordt de S bijna plat.', 'Far from zero the S becomes almost flat.'],
+      line('M20 104H220M120 10V104', 'w fine') + line('M20 100C90 100 100 20 220 18', 'sig') + tx(120, 70, '0,5', 'mid tiny') + tx(205, 34, '0,98', 'mid tiny')],
+    [['Onder nul is de ReLU plat, en daar leert niets.', 'Below zero the ReLU is flat, and nothing learns there.'],
+      line('M20 90H120L210 20', 'sig') + line('M20 104H220', 'w fine') + box(24, 76, 92, 24, 'bar weak', 3) + tx(70, 116, L('helling 0', 'slope 0'), 'mid tiny')],
+  ],
+  'ai-een-filter-dat-schuift': [
+    [['Negen gedeelde gewichten tegen 100 miljoen losse.', 'Nine shared weights against 100 million separate ones.'],
+      Array.from({ length: 9 }, (_, i) => box(20 + (i % 3) * 20, 30 + Math.floor(i / 3) * 20, 18, 18, 'code', 2)).join('') + tx(50, 104, '9', 'mid') +
+      Array.from({ length: 60 }, (_, i) => line('M120 ' + (12 + (i % 10) * 10) + 'L220 ' + (12 + Math.floor(i / 6) * 10), 'w fine')).join('')],
+    [['Een filter loopt door alle kaarten tegelijk.', 'A filter runs through all maps at once.'],
+      Array.from({ length: 5 }, (_, i) => box(20 + i * 10, 20 + i * 8, 80, 60, 'paper', 3)).join('') + box(90, 70, 24, 24, 'code', 2) + arrow(140, 60, 170, 60) + box(176, 40, 44, 44, 'paper', 3)],
+  ],
+  'ai-hoe-fout-is-fout': [
+    [['Hoe kleiner de kans op het goede antwoord, hoe groter de fout.', 'The smaller the chance of the right answer, the larger the error.'],
+      bars([['99%', 2, '0,01'], ['70%', 36, '0,36'], ['10%', 115, '2,3']], 14, 32)],
+    [['Eén misser van 10 weegt zwaarder dan negen van 1.', 'One miss of 10 weighs more than nine of 1.'],
+      bars([[L('9 × 1', '9 × 1'), 10, '9'], [L('1 × 10', '1 × 10'), 115, '100']], 30, 40)],
+  ],
+  'ai-hoe-groot-zijn-je-stapjes': [
+    [['Eerst opwarmen, dan langzaam afkoelen.', 'First warm up, then slowly cool down.'],
+      line('M20 104H220M20 104V10', 'w fine') + line('M20 100L50 20C120 20 160 90 220 98', 'sig') + tx(36, 116, L('opwarmen', 'warm-up'), 'mid tiny') + tx(170, 116, L('afkoelen', 'cool-down'), 'mid tiny')],
+    [['Met vaart groeit de stap tot 10 keer zo groot.', 'With speed the step grows to 10 times as big.'],
+      Array.from({ length: 8 }, (_, i) => { const h = Math.round(9 * (1 - Math.pow(0.9, i + 1)) / 0.1 * 1) ; return box(20 + i * 25, 104 - h, 18, h, 'bar strong', 2); }).join('') + line('M16 14H220', 'sig hot') + tx(120, 10, '10 ×', 'mid tiny')],
+  ],
+  'ai-rijen-getallen-en-videokaarten': [
+    [['256 voorbeelden in één tabel, de gewichten één keer gehaald.', '256 examples in one table, the weights fetched once.'],
+      Array.from({ length: 6 }, (_, i) => box(16, 14 + i * 16, 80, 12, 'paper', 2)).join('') + tx(108, 64, '×', 'mid') + box(122, 24, 70, 70, 'code', 4) + tx(210, 64, '=', 'mid')],
+    [['Een 16-bits getal is half zo lang als een 32-bits getal.', 'A 16-bit number is half as long as a 32-bit number.'],
+      Array.from({ length: 32 }, (_, i) => box(14 + i * 6.6, 30, 5, 18, 'bar strong', 1)).join('') + Array.from({ length: 16 }, (_, i) => box(14 + i * 6.6, 70, 5, 18, 'bar strong', 1)).join('') + tx(14, 24, '32 bits', 'tiny') + tx(14, 64, '16 bits', 'tiny')],
+  ],
+  'ai-terugrekenen': [
+    [['Na één stap zegt het netwerk 1,96 in plaats van 1.', 'After one step the network says 1.96 instead of 1.'],
+      tag(14, 20, 96, 'a = 1,4') + tag(14, 60, 96, 'b = 1,4') + arrow(116, 50, 140, 50) + tag(146, 38, 80, '1,96', 'code')],
+    [['Het programma loopt zijn lijst met sommen achterstevoren af.', 'The program walks its list of sums backwards.'],
+      Array.from({ length: 4 }, (_, i) => box(14 + i * 56, 24, 44, 26, 'paper', 3)).join('') + Array.from({ length: 3 }, (_, i) => arrow(58 + i * 56, 37, 70 + i * 56, 37)).join('') + line('M214 70H26', 'sig hot') + arrow(40, 70, 24, 70)],
+  ],
+  'ai-vak-evalueren': [
+    [['Twee antwoorden naast elkaar, een mens kiest het betere.', 'Two answers side by side, a person picks the better one.'],
+      box(14, 14, 96, 70, 'paper', 4) + box(130, 14, 96, 70, 'paper', 4) + tx(62, 54, 'A', 'mid') + tx(178, 54, 'B', 'mid') + tx(178, 104, '✓', 'mid')],
+  ],
+  'ai-vak-finetunen': [
+    [['Een bestandje van 17 megabyte naast een model van 14 gigabyte.', 'A file of 17 megabytes next to a model of 14 gigabytes.'],
+      box(20, 14, 120, 92, 'chip', 6) + tx(80, 64, '14 GB', 'mid chiptx') + box(170, 76, 30, 30, 'code', 4) + tx(185, 70, '17 MB', 'mid tiny')],
+  ],
+  'ai-vak-zuinig-rekenen': [
+    [['Een vier keer kleiner model is bijna vier keer sneller.', 'A model four times smaller is almost four times faster.'],
+      bars([['14 GB', 28, '71/s'], ['3,5 GB', 112, '286/s']], 30, 40)],
+  ],
+  'ai-vak-schaal-bewaken': [
+    [['Het verschil is veel groter dan de foutmarge.', 'The difference is much larger than the margin of error.'],
+      bars([[L('oud', 'old'), 80, '4,0%'], [L('nieuw', 'new'), 92, '4,6%', 'weak']], 30, 40)],
+  ],
+  'ai-vak-schaal-inzetten': [
+    [['Een halve megabyte per woordstukje telt snel op.', 'Half a megabyte per token adds up quickly.'],
+      Array.from({ length: 40 }, (_, i) => box(14 + (i % 10) * 22, 14 + Math.floor(i / 10) * 22, 18, 18, i < 5 ? 'code' : 'paper', 2)).join('') + tx(120, 112, '8000 × 0,5 MB = 4 GB', 'mid tiny')],
+  ],
+  'ai-vak-schaal-rekenwerk': [
+    [['600.000 kaarturen zijn 60 uur op 10.000 kaarten.', '600,000 card hours are 60 hours on 10,000 cards.'],
+      Array.from({ length: 50 }, (_, i) => box(14 + (i % 10) * 22, 14 + Math.floor(i / 10) * 18, 18, 14, 'chip', 2)).join('') + tx(120, 112, '6 × 10²³', 'mid tiny')],
+  ],
+  'ai-vak-schaal-verdelen': [
+    [['1120 gigabyte past pas op 14 kaarten van 80.', '1120 gigabytes only fits on 14 cards of 80.'],
+      Array.from({ length: 14 }, (_, i) => box(14 + (i % 7) * 31, 24 + Math.floor(i / 7) * 40, 26, 32, 'chip', 3)).join('') + tx(120, 112, '14 × 80 GB', 'mid tiny')],
+  ],
 };
