@@ -92,4 +92,92 @@ export const UITBREIDING_MAKEN: Record<string, Art[]> = {
     [['Een wiebelend pulsje laat de servo trillen.', 'A wobbly pulse makes the servo jitter.'],
       line('M14 90H40V50H70V90H110V50H144V90H180V50H206V90H226', 'sig') + line('M70 44V96M144 44V96M206 44V96', 'w fine')],
   ],
+  'maak-stapjes-in-een-meting': [
+    [['Zakt de voeding, dan zakken sensor en maatlat samen mee.', 'If the supply drops, sensor and ruler drop together.'],
+      bars([[L('sensor', 'sensor'), 70, L('1,6 V', '1.6 V')], [L('maatlat', 'ruler'), 100, L('3,3 V', '3.3 V')], [L('getal', 'number'), 70, L('half', 'half'), 'hot']])],
+  ],
+  'maak-een-webpagina-op-je-bordje': [
+    [['De pagina vraagt elke paar seconden een nieuw getal.', 'The page asks for a new number every few seconds.'],
+      box(14, 24, 80, 70, 'paper', 4) + tx(54, 64, '21,4', 'mid small') + box(160, 36, 60, 46, 'chip', 4) + tx(190, 63, 'ESP32', 'mid tiny chiptx') + arrow(98, 46, 154, 46) + arrow(154, 74, 98, 74, 'arrow hot')],
+  ],
+  'maak-binnen-een-pin-is-een-vakje': [
+    [['Eén schrijfactie zet twee bits tegelijk.', 'One write sets two bits at once.'],
+      [0, 1, 2, 3, 4, 5, 6, 7].map((i) => bit(30 + i * 24, 40, i === 0 || i === 3 ? '1' : '0', i === 0 || i === 3 ? 'code' : 'part')).join('') + line('M39 66V90M111 66V90', 'w') + dot(39, 96, 'hot', 6) + dot(111, 96, 'hot', 6)],
+  ],
+  'maak-binnen-de-klok-en-de-timers': [
+    [['Elke draai van de windmeter is een pulsje voor de teller.', 'Every turn of the wind meter is a pulse for the counter.'],
+      '<circle cx="50" cy="60" r="28" class="part"/>' + line('M50 60L50 34M50 60L72 74M50 60L28 74', 'w') + line('M96 80h14v-30h10v30h14v-30h10v30h14v-30h10v30h14', 'sig') + box(186, 44, 40, 34, 'chip', 4) + tx(206, 66, '3', 'mid small chiptx')],
+  ],
+  'maak-binnen-onderbrekingen-van-binnen': [
+    [['Het seintje met de hoogste voorrang gaat eerst.', 'The signal with the highest priority goes first.'],
+      tag(20, 30, 70, L('knop', 'button'), 'part') + tag(20, 70, 70, L('timer', 'timer'), 'hot') + arrow(94, 81, 150, 60, 'arrow hot') + arrow(94, 41, 130, 50) + box(154, 40, 70, 40, 'chip', 4) + tx(189, 64, '1', 'mid small chiptx')],
+  ],
+  'maak-binnen-flash-en-werkgeheugen': [
+    [['Programma: honderden keren. Meting per minuut: veel vaker.', 'Program: hundreds of times. Reading per minute: far more often.'],
+      bars([[L('programma', 'program'), 20, '300'], [L('grens', 'limit'), 70, L('10 000', '10,000')], [L('metingen', 'readings'), 110, L('1 dag', '1 day'), 'hot']])],
+  ],
+  'maak-binnen-van-aanzetten-tot-programma': [
+    [['Twee plekken: het nieuwe programma gaat naar de lege plek.', 'Two slots: the new program goes to the empty slot.'],
+      box(20, 30, 80, 60, 'chip', 4) + tx(60, 64, 'A', 'mid small chiptx') + box(140, 30, 80, 60, 'paper', 4) + tx(180, 64, 'B', 'mid small') + arrow(60, 104, 180, 104, 'arrow hot')],
+  ],
+  'maak-binnen-als-het-vastloopt': [
+    [['De chip onthoudt waarom hij opnieuw begon.', 'The chip remembers why it started again.'],
+      box(20, 30, 70, 60, 'chip', 4) + arrow(94, 60, 124, 60) + [L('waakhond', 'watchdog'), L('spanning', 'voltage'), L('knop', 'button')].map((s, i) => tag(130, 16 + i * 32, 96, s, i === 0 ? 'hot' : 'part')).join('')],
+  ],
+  'prog-een-naam-voor-een-geheugenvakje': [
+    [['Vier vakjes met elk een ander soort inhoud.', 'Four boxes, each with a different kind of content.'],
+      [['15', 'part'], [L('21,5', '21.5'), 'part'], ['"Sam"', 'paper'], [L('ja', 'yes'), 'hot']].map(([s, c], i) => tag(14 + i * 56, 48, 48, s, c)).join('')],
+  ],
+  'prog-een-stukje-dat-je-vaker-gebruikt': [
+    [['Drie getallen erin, één getal eruit.', 'Three numbers in, one number out.'],
+      ['4', '6', '8'].map((s, i) => bit(20, 20 + i * 30, s)).join('') + arrow(44, 60, 84, 60) + box(88, 36, 70, 48, 'chip', 6) + arrow(162, 60, 196, 60, 'arrow hot') + bit(200, 50, '6', 'code')],
+  ],
+  'prog-een-app-en-een-server': [
+    [['Na 1, 2 en 4 seconden opnieuw proberen.', 'Try again after 1, 2 and 4 seconds.'],
+      line('M14 90H226', 'w fine') + [[30, '1'], [70, '2'], [150, '4']].map(([x, s]) => dot(+x, 90, 'hot', 6) + tx(+x, 76, s + ' s', 'mid tiny')).join('') + dot(226, 90, 'part', 6)],
+  ],
+  'prog-zeg-precies-wat-je-wilt': [
+    [['Eerst vragen, dan een plan, dan pas code.', 'Questions first, then a plan, then code.'],
+      tag(10, 48, 64, '?', 'part') + arrow(76, 59, 90, 59) + tag(92, 48, 60, L('plan', 'plan'), 'paper') + arrow(154, 59, 168, 59) + tag(170, 48, 60, L('code', 'code'), 'code')],
+  ],
+  'prog-fouten-vinden': [
+    [['Steeds halverwege kijken: 1000, 500, 250 regels.', 'Always check halfway: 1000, 500, 250 lines.'],
+      bars([['1000', 110, ''], ['500', 55, ''], ['250', 28, '', 'hot']])],
+  ],
+  'prog-testen-of-het-klopt': [
+    [['Eerst faalt de test door de expres gemaakte fout, daarna slaagt hij.', 'First the test fails because of the error made on purpose, then it passes.'],
+      dot(70, 60, 'hot', 22) + arrow(100, 60, 140, 60) + '<circle cx="170" cy="60" r="22" class="on"/>' + tx(70, 104, L('fout', 'error'), 'mid tiny') + tx(170, 104, L('goed', 'right'), 'mid tiny')],
+  ],
+  'prog-versies-bewaren': [
+    [['Twee takken veranderen dezelfde regel: een mens kiest.', 'Two branches change the same line: a person chooses.'],
+      line('M20 60H80M80 60L130 30M80 60L130 90M130 30L190 60M130 90L190 60M190 60H222', 'w') + dot(130, 30, 'part', 7) + dot(130, 90, 'hot', 7) + dot(190, 60, 'part', 9) + dot(80, 60, 'part', 6)],
+  ],
+  'prog-code-van-anderen': [
+    [['Elke bouwsteen heeft zijn eigen licentie.', 'Every building block has its own licence.'],
+      ['MIT', 'Apache', 'GPL'].map((s, i) => box(20 + i * 72, 30, 60, 46, 'part', 4) + tag(20 + i * 72, 84, 60, s, i === 2 ? 'hot' : 'paper')).join('')],
+  ],
+  'prog-ai-hoe-een-ai-code-schrijft': [
+    [['Dezelfde vraag, twee keer: twee verschillende antwoorden.', 'The same question, twice: two different answers.'],
+      tag(14, 49, 40, '?', 'part') + arrow(56, 54, 100, 34) + arrow(56, 66, 100, 86) + box(104, 20, 110, 28, 'code', 4) + box(104, 72, 110, 28, 'code', 4) + dot(226, 34, 'on', 6) + dot(226, 86, 'hot', 6)],
+  ],
+  'prog-ai-de-ai-kent-je-project-niet': [
+    [['Te veel bestanden: het belangrijke stukje raakt zoek.', 'Too many files: the important piece gets lost.'],
+      Array.from({ length: 18 }, (_, i) => box(16 + (i % 9) * 24, 28 + Math.floor(i / 9) * 36, 18, 26, i === 13 ? 'hot' : 'paper', 2)).join('')],
+  ],
+  'prog-ai-lezen-wat-de-ai-schreef': [
+    [['Probeer een leeg rijtje, één getal en vijf getallen.', 'Try an empty list, one number and five numbers.'],
+      [[0, 'hot'], [1, 'part'], [5, 'part']].map(([n, c], i) => box(20 + i * 72, 30, 60, 50, 'paper', 4) + Array.from({ length: +n }, (_, j) => dot(32 + i * 72 + j * 9, 55, String(c), 3)).join('')).join('') + tx(50, 100, '0', 'mid tiny') + tx(122, 100, '1', 'mid tiny') + tx(194, 100, '5', 'mid tiny')],
+  ],
+  'prog-ai-als-de-ai-iets-verzint': [
+    [['Een nieuw pakket met precies de verzonnen naam.', 'A new package with exactly the invented name.'],
+      tag(14, 30, 90, L('verzonnen', 'invented'), 'paper') + arrow(108, 41, 140, 60, 'arrow hot') + box(144, 44, 80, 52, 'hot', 4) + line('M144 58H224', 'w fine')],
+  ],
+  'prog-ai-een-ai-die-zelf-test': [
+    [['Schrijver en meekijker los van elkaar.', 'Writer and reviewer kept apart.'],
+      box(20, 34, 70, 52, 'chip', 6) + box(150, 34, 70, 52, 'chip', 6) + box(98, 46, 44, 28, 'code', 3) + arrow(90, 60, 98, 60) + arrow(150, 60, 142, 60, 'arrow hot')],
+  ],
+  'prog-ai-veilig-met-code-van-ai': [
+    [['De agent werkt in een afgeschermd hok, zonder je sleutels.', 'The agent works in a shielded pen, without your keys.'],
+      box(20, 20, 120, 80, 'paper', 6) + box(50, 44, 50, 34, 'chip', 4) + '<circle cx="190" cy="54" r="12" class="part"/>' + line('M190 66V96M190 84h10M190 92h8', 'w')],
+  ],
 };
