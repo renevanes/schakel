@@ -49,7 +49,7 @@ export function onderwerpTegels(): string {
     '<p class="sec-lead">' + t('Kies een onderwerp. Je begint met een vraag en ziet daarna alle paden en routes erover.') + '</p>' +
     '<ul class="ow-grid">' + START_ONDERWERPEN.map(tegel).join('') + '</ul>' +
     '<div class="row learn-tools"><a class="series-all" href="#vragen">' + btnIcon('question') + t('Alle vragen') + btnIcon('next') + '</a>' +
-    '<a class="series-all" href="#leren">' + btnIcon('map') + t('Alle paden') + btnIcon('next') + '</a>' +
+    '<a class="series-all" href="#leren?tab=paden">' + btnIcon('map') + t('Alle paden') + btnIcon('next') + '</a>' +
     '<a class="series-all" href="#routes">' + btnIcon('list') + t('Alle routes') + btnIcon('next') + '</a>' +
     '<a class="series-all" href="#zoeken">' + btnIcon('search') + t('Zoek een les') + btnIcon('next') + '</a></div></section>';
 }
