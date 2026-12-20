@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.6",
+    "date": "2026-12-20",
+    "changes": [
+      "Nieuwe les 32-bit en 64-bit in Computer bouwen: wat bitbreedte is, waarom een oude computer niet meer dan 4 gigabyte werkgeheugen kon gebruiken en waarom programma's 32- of 64-bit zijn."
+    ]
+  },
+  {
     "version": "1.5",
     "date": "2026-12-20",
     "changes": [
