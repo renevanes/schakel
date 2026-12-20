@@ -835,4 +835,58 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
     [['Snelle kernen voor wat je ziet, zuinige voor de achtergrond.', 'Fast cores for what you see, thrifty ones for the background.'],
       box(20, 14, 200, 92, 'part', 6) + Array.from({ length: 4 }, (_, i) => box(30 + i * 44, 24, 38, 38, 'chip', 4)).join('') + Array.from({ length: 8 }, (_, i) => box(30 + i * 22, 72, 18, 18, 'code', 3)).join('')],
   ],
+  'reken-aftrekken': [
+    [['Het linker lampje telt voor −8: 1101 is −3.', 'The left light counts for −8: 1101 is −3.'],
+      ['1', '1', '0', '1'].map((b, i) => bit(60 + i * 32, 30, b, b === '1' ? 'code' : 'part') + tx(69 + i * 32, 72, ['−8', '4', '2', '1'][i], 'mid tiny')).join('') + tx(120, 104, '−8 + 4 + 1 = −3', 'mid small')],
+  ],
+  'reken-keer': [
+    [['15 × 15 = 225: daarvoor zijn acht lampjes nodig.', '15 × 15 = 225: that needs eight lights.'],
+      ['1', '1', '1', '1'].map((b, i) => bit(20 + i * 22, 20, b, 'code')).join('') + tx(120, 35, '×', 'mid') + ['1', '1', '1', '1'].map((b, i) => bit(136 + i * 22, 20, b, 'code')).join('') +
+      tx(28, 82, '=', 'mid') + '11100001'.split('').map((b, i) => bit(44 + i * 22, 66, b, b === '1' ? 'code' : 'part')).join('') + tx(120, 112, '225', 'mid small')],
+  ],
+  'reken-lampjes-zijn-getallen': [
+    [['Vijf vingers als lampjes: 1, 2, 4, 8 en 16, samen 31.', 'Five fingers as lights: 1, 2, 4, 8 and 16, together 31.'],
+      [16, 8, 4, 2, 1].map((v, i) => box(40 + i * 34, 30 - (i === 4 ? -20 : i === 0 ? -6 : 0), 22, i === 4 ? 40 : i === 0 ? 54 : 60, 'code', 10) + tx(51 + i * 34, 106, String(v), 'mid tiny')).join('')],
+  ],
+  'reken-optellen': [
+    [['De doorgegeven 1 loopt kolom voor kolom naar links.', 'The carried 1 travels column by column to the left.'],
+      ['0', '1', '1', '1'].map((b, i) => bit(60 + i * 32, 20, b)).join('') + ['0', '0', '0', '1'].map((b, i) => bit(60 + i * 32, 46, b)).join('') + line('M60 72H184', 'w') +
+      ['1', '0', '0', '0'].map((b, i) => bit(60 + i * 32, 78, b, 'code')).join('') + arrow(166, 108, 140, 108) + arrow(134, 108, 108, 108) + arrow(102, 108, 76, 108)],
+  ],
+  'reken-schakelaar-en-lampje': [
+    [['Een draadje zonder lampje: niets remt, alles wordt heet.', 'A wire without a light: nothing slows it, everything gets hot.'],
+      box(30, 40, 30, 50, 'part', 4) + tx(45, 36, '+', 'mid small') + line('M45 90V104H195V20H45V40', 'w thick') + line('M200 50c-6-8 6-12 0-20M212 50c-6-8 6-12 0-20', 'sig hot') + tx(120, 64, L('kortsluiting', 'short circuit'), 'mid tiny')],
+  ],
+  'diep-een-poort-van-relais': [
+    [['Twee wisselende relais maken ANDERS (XOR), net als de trap.', 'Two changeover relays make XOR, just like the stairs.'],
+      box(20, 30, 50, 40, 'chip', 4) + tx(45, 55, 'A', 'mid small chiptx') + box(170, 30, 50, 40, 'chip', 4) + tx(195, 55, 'B', 'mid small chiptx') + line('M70 40H170M70 60H170', 'w') + line('M70 40L170 60M70 60L170 40', 'w dash') + dot(120, 96, 'hot', 9) + tx(120, 116, L('precies één', 'exactly one'), 'mid tiny')],
+  ],
+  'diep-een-relais-van-een-spijker': [
+    [['Een klepje over de spoel laat de stroom rustig uitdoven.', 'A diode across the coil lets the current die out quietly.'],
+      Array.from({ length: 6 }, (_, i) => '<ellipse cx="' + (70 + i * 16) + '" cy="60" rx="8" ry="18" class="w"/>').join('') + line('M62 60H40V20H200V60H160', 'w') + '<path d="M112 12L128 20L112 28Z" class="part"/>' + line('M128 12V28', 'w') + tx(120, 108, L('eenrichtingsklepje', 'diode'), 'mid tiny')],
+  ],
+  'diep-een-schakelaar-van-een-paperclip': [
+    [['Eén druk, maar het contact stuitert een paar keer.', 'One press, but the contact bounces a few times.'],
+      line('M20 90H70V30H78V90H84V30H90V90H96V30H220', 'sig') + tx(84, 110, L('denderen', 'bouncing'), 'mid tiny') + tx(170, 24, L('dicht', 'closed'), 'mid tiny')],
+  ],
+  'diep-een-stroomrem-van-potlood': [
+    [['Schuif het draadje verder: langere weg, zwakker lampje.', 'Slide the wire further: longer path, dimmer light.'],
+      box(30, 50, 180, 14, 'bar strong', 7) + dot(36, 57, 'part', 6) + dot(150, 57, 'part', 6) + arrow(120, 84, 170, 84) + line('M36 50V30H200V100', 'w') + dot(200, 100, 'hot', 9)],
+  ],
+  'diep-zo-maak-je-een-chip': [
+    [['In gewone lucht miljoenen stofjes, in een cleanroom bijna geen.', 'Millions of specks in ordinary air, almost none in a cleanroom.'],
+      box(14, 14, 100, 92, 'paper', 6) + Array.from({ length: 40 }, (_, i) => dot(22 + ((i * 37) % 86), 22 + ((i * 53) % 78), 'part', 2)).join('') + box(126, 14, 100, 92, 'paper', 6) + dot(170, 50, 'part', 2) + dot(196, 84, 'part', 2)],
+  ],
+  'diep-zo-maak-je-een-transistor': [
+    [['De knop zit achter een laagje: spanning opent de weg, er loopt bijna geen stroom in.', 'The knob sits behind a layer: voltage opens the way, almost no current flows in.'],
+      box(20, 60, 200, 44, 'part', 4) + box(30, 60, 50, 20, 'code', 2) + box(160, 60, 50, 20, 'code', 2) + box(80, 44, 80, 8, 'paper', 1) + box(80, 22, 80, 22, 'chip', 3) + line('M80 66H160', 'sig hot') + tx(120, 37, L('knop', 'gate'), 'mid tiny chiptx')],
+  ],
+  'diep-zo-onthoudt-een-eeprom': [
+    [['Acht standen in één vakje: drie bits.', 'Eight states in one cell: three bits.'],
+      Array.from({ length: 8 }, (_, i) => box(18 + i * 27, 100 - (i + 1) * 10, 20, (i + 1) * 10, 'bar strong', 2) + tx(28 + i * 27, 114, (i >>> 0).toString(2).padStart(3, '0'), 'mid tiny')).join('')],
+  ],
+  'diep-zo-werkt-een-lettervenster': [
+    [['Elk puntje is drie vakjes: rood, groen en blauw.', 'Every dot is three cells: red, green and blue.'],
+      Array.from({ length: 3 }, (_, p) => ['#d33', '#3a3', '#36d'].map((c, i) => '<rect x="' + (40 + p * 56 + i * 16) + '" y="30" width="14" height="50" rx="2" fill="' + c + '"/>').join('')).join('') + tx(120, 104, L('pixel = 3 subpixels', 'pixel = 3 subpixels'), 'mid tiny')],
+  ],
 };
