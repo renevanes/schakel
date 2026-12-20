@@ -75,7 +75,7 @@ export default les({
         ["−50 dBm, twee keer zo sterk", "−50 dBm, twice as strong"]
       ],
       a: 0,
-      why: ["20 dB verschil is twee keer tien keer: honderd keer zoveel vermogen.", "A difference of 20 dB is ten times twice: a hundred times as much power."]
+      why: ["20 dB verschil is twee keer tien keer: honderd keer zoveel vermogen.", "A difference of 20 dB is ten times ten: a hundred times as much power."]
     },
     {
       q: ["Waarom zegt de signaalsterkte alleen niet hoe goed de verbinding is?", "Why does the signal strength alone not say how good the connection is?"],
