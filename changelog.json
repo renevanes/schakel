@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.16",
+    "date": "2026-12-20",
+    "changes": [
+      "Hoe AI werkt: de verdieping Grote modellen heeft per les twee extra uitlegkaarten, en de vaklessen over de wiskunde achter AI hebben er elk een rekenvoorbeeld bij."
+    ]
+  },
+  {
     "version": "1.15",
     "date": "2026-12-20",
     "changes": [
