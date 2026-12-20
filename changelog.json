@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.31",
+    "date": "2026-12-20",
+    "changes": [
+      "De Beveiliging-hoofdstukken over TLS en toegang hebben elk twee nieuwe uitlegkaarten met tekening, bijvoorbeeld over de handdruk, rollen en rechten en Kerberos."
+    ]
+  },
+  {
     "version": "1.30",
     "date": "2026-12-20",
     "changes": [

@@ -1,1 +1,0 @@
-De Beveiliging-hoofdstukken over TLS en toegang hebben elk twee nieuwe uitlegkaarten met tekening, bijvoorbeeld over de handdruk, rollen en rechten en Kerberos.
