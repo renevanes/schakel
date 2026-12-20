@@ -289,4 +289,83 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
     [['Eerst de regels in gewone taal, dan oefenen.', 'First the rules in plain language, then practice.'],
       box(30, 14, 90, 92, 'paper', 4) + Array.from({ length: 5 }, (_, i) => line('M40 ' + (32 + i * 14) + 'H110', 'w fine')).join('') + arrow(124, 60, 150, 60) + box(156, 36, 60, 48, 'chip', 6)],
   ],
+  'ai-assistenten-die-zelf-doen': [
+    [['Een fout komt terug in het gesprek, en de assistent kiest iets anders.', 'An error comes back into the conversation, and the assistant picks something else.'],
+      tag(14, 20, 90, L('trein 10 uur', '10 o’clock')) + tx(120, 36, '✗', 'mid bad') + arrow(120, 46, 120, 66) + tag(14, 74, 90, L('trein 11 uur', '11 o’clock'), 'code') + tx(120, 90, '✓', 'mid') + tag(150, 46, 76, L('poging 2', 'attempt 2'))],
+    [['Bij 10 stappen van 95 procent gaat het 6 van de 10 keer goed.', 'With 10 steps of 95 per cent it goes right 6 times out of 10.'],
+      bars([[L('1 stap', '1 step'), 114, '95%'], [L('10 stappen', '10 steps'), 72, '60%'], [L('20 stappen', '20 steps'), 43, '36%']], 14, 32)],
+  ],
+  'ai-een-chatbot-die-eerst-nadenkt': [
+    [['Eerst twee makkelijke keersommen, dan optellen.', 'First two easy multiplications, then add.'],
+      tag(10, 10, 220, '48 × 27 = ?') + tag(10, 38, 220, '48 × 20 = 960') + tag(10, 66, 220, '48 × 7 = 336') + tag(10, 94, 220, '960 + 336 = 1296', 'code')],
+    [['Het denken kan veel langer zijn dan het antwoord zelf.', 'The thinking can be much longer than the answer itself.'],
+      bars([[L('denken', 'thinking'), 120, '5000'], [L('antwoord', 'answer'), 3, '100', 'weak']], 30, 40)],
+  ],
+  'ai-een-vraag-aan-een-chatbot': [
+    [['De reis duurt een fractie, het rekenen duurt het langst.', 'The trip takes a fraction, the calculating takes longest.'],
+      bars([[L('reis', 'trip'), 2, '0,03 s'], [L('rekenen', 'calculating'), 110, '6 s']], 30, 40)],
+    [['Eén keer de gewichten ophalen, voor veel vragen tegelijk.', 'Fetch the weights once, for many questions at once.'],
+      box(14, 34, 60, 52, 'chip', 6) + Array.from({ length: 4 }, (_, i) => arrow(78, 60, 150, 18 + i * 28) + box(154, 8 + i * 28, 72, 20, 'paper', 3)).join('')],
+  ],
+  'ai-eerlijk-voor-iedereen': [
+    [['De postcode verraadt wat je wegliet.', 'The postcode gives away what you left out.'],
+      tag(14, 20, 90, L('groep', 'group')) + line('M14 20L104 42', 'sig hot') + tag(14, 74, 90, L('postcode', 'postcode'), 'code') + arrow(110, 85, 150, 60) + box(154, 40, 72, 40, 'chip', 6)],
+    [['Twee maten voor eerlijk, en je haalt ze niet allebei.', 'Two measures of fair, and you cannot reach both.'],
+      box(14, 24, 96, 72, 'paper', 6) + tx(62, 64, L('gelijk deel', 'equal share'), 'mid tiny') + box(130, 24, 96, 72, 'paper', 6) + tx(178, 64, L('gelijke fouten', 'equal errors'), 'mid tiny') + tx(120, 64, '≠', 'mid')],
+  ],
+  'ai-hoe-je-telefoon-je-verstaat': [
+    [['Per seconde 100 kolommen van 80 toonhoogtes.', 'Per second 100 columns of 80 pitches.'],
+      Array.from({ length: 20 }, (_, i) => Array.from({ length: 8 }, (_, j) => '<rect x="' + (20 + i * 10) + '" y="' + (14 + j * 11) + '" width="9" height="10" class="' + ((i * 3 + j * 5) % 7 < 3 ? 'bar strong' : 'bar weak') + '"/>').join('')).join('')],
+    [['Ruis en een vreemd woord maken het lastiger.', 'Noise and an unusual word make it harder.'],
+      wave(14, 60, 140, 18, 6) + wave(14, 60, 140, 6, 20, 'sig hot') + tag(164, 48, 62, '?', 'code')],
+  ],
+  'ai-waar-rekent-ai': [
+    [['Een paar slimme kernen tegen duizenden kleine.', 'A few clever cores against thousands of small ones.'],
+      box(14, 30, 80, 60, 'chip', 6) + Array.from({ length: 4 }, (_, i) => box(24 + (i % 2) * 32, 40 + Math.floor(i / 2) * 22, 26, 18, 'paper', 3)).join('') +
+      box(120, 20, 106, 80, 'chip', 6) + Array.from({ length: 48 }, (_, i) => '<rect x="' + (126 + (i % 8) * 12.5) + '" y="' + (26 + Math.floor(i / 8) * 12) + '" width="9" height="9" class="bar strong"/>').join('')],
+    [['40 kilowatt is zoveel als 20 waterkokers.', '40 kilowatts is as much as 20 kettles.'],
+      rek(14, 20, 6) + tx(80, 64, '=', 'mid') + Array.from({ length: 20 }, (_, i) => box(100 + (i % 5) * 26, 16 + Math.floor(i / 5) * 24, 18, 18, 'part', 4)).join('')],
+  ],
+  'ai-wat-er-om-een-assistent-heen-zit': [
+    [['Lezen mag meteen, versturen vraagt eerst jouw ja.', 'Reading is allowed at once, sending first asks for your yes.'],
+      box(14, 34, 60, 52, 'chip', 6) + arrow(78, 46, 120, 30) + tag(124, 18, 100, L('lezen ✓', 'read ✓'), 'code') + arrow(78, 74, 120, 90) + tag(124, 78, 100, L('versturen ?', 'send ?'))],
+    [['Alleen de titels staan op tafel, de handleiding komt als het nodig is.', 'Only the titles are on the table, the manual comes when needed.'],
+      line('M14 50H226', 'w') + Array.from({ length: 7 }, (_, i) => box(24 + i * 28, 14, 20, 36, i === 3 ? 'code' : 'paper', 2)).join('') + arrow(114, 54, 114, 80) + box(84, 82, 60, 30, 'code', 4)],
+  ],
+  'ai-wat-je-hierna-ziet': [
+    [['Eerst een kleine groep, kijken die lang, dan een grotere.', 'First a small group, if they watch long, then a bigger one.'],
+      box(14, 46, 30, 30, 'code', 4) + arrow(48, 61, 70, 61) + Array.from({ length: 3 }, (_, i) => dot(84 + i * 14, 61, 'hot', 5)).join('') + arrow(122, 61, 144, 61) + Array.from({ length: 12 }, (_, i) => dot(156 + (i % 4) * 18, 34 + Math.floor(i / 4) * 27, 'hot', 5)).join('')],
+    [['Kijken, doorvegen en delen worden allemaal voorbeelden.', 'Watching, swiping and sharing all become examples.'],
+      box(20, 14, 60, 92, 'screen', 8) + arrow(84, 60, 120, 60) + Array.from({ length: 3 }, (_, i) => box(126, 18 + i * 30, 100, 22, 'paper', 3)).join('')],
+  ],
+  'ai-ai-en-de-wereld': [
+    [['Een label in het bestand kan wegvallen bij kopiëren.', 'A label in the file can get lost when copying.'],
+      box(14, 20, 90, 70, 'paper', 4) + tag(24, 66, 70, 'AI', 'code') + arrow(110, 55, 130, 55) + box(136, 20, 90, 70, 'paper', 4) + tx(181, 60, '?', 'mid big')],
+    [['Uit een rij bouwsteentjes voorspelt AI een gevouwen vorm.', 'From a row of building blocks AI predicts a folded shape.'],
+      Array.from({ length: 8 }, (_, i) => dot(16 + i * 12, 60, i % 2 ? 'hot' : 'on', 5)).join('') + arrow(112, 60, 136, 60) + line('M150 70C150 20 200 20 196 50S160 96 214 90', 'sig')],
+  ],
+  'ai-een-mens-beslist': [
+    [['Bij een groot besluit mag je om een mens vragen.', 'With a big decision you may ask for a human.'],
+      box(14, 30, 70, 60, 'chip', 6) + arrow(88, 60, 118, 60) + dot(150, 46, 'on', 12) + line('M132 96C132 70 168 70 168 96', 'w') + tx(206, 64, '✓', 'mid')],
+    [['Vier vragen helpen je om echt mee te kijken.', 'Four questions help you to really keep watch.'],
+      Array.from({ length: 4 }, (_, i) => tag(14, 8 + i * 28, 212, [L('waar komt het vandaan?', 'where is it from?'), L('wat als het fout is?', 'what if it is wrong?'), L('kan het terug?', 'can it be undone?'), L('wat vind ik zelf?', 'what do I think?')][i], i === 3 ? 'code' : 'part')).join('')],
+  ],
+  'ai-een-nepstem-bij-fraude': [
+    [['Iedereen in het videogesprek was nep.', 'Everyone in the video call was fake.'],
+      box(14, 14, 212, 92, 'screen', 6) + Array.from({ length: 4 }, (_, i) => box(24 + (i % 2) * 100, 22 + Math.floor(i / 2) * 42, 92, 36, 'paper', 4) + tx(70 + (i % 2) * 100, 44 + Math.floor(i / 2) * 42, '?', 'mid')).join('')],
+    [['Een paar seconden stem is genoeg om hem na te maken.', 'A few seconds of voice are enough to clone it.'],
+      wave(14, 60, 60, 16, 4) + arrow(80, 60, 104, 60) + box(108, 38, 50, 44, 'chip', 6) + arrow(162, 60, 180, 60) + wave(184, 60, 44, 16, 3, 'sig hot')],
+  ],
+  'ai-slim-en-veilig': [
+    [['Laat je overhoren in plaats van het werk te laten doen.', 'Let it test you instead of doing the work for you.'],
+      box(14, 20, 100, 80, 'paper', 4) + tx(64, 66, '?', 'mid big') + arrow(118, 60, 140, 60) + box(144, 20, 82, 80, 'paper', 4) + Array.from({ length: 4 }, (_, i) => line('M154 ' + (38 + i * 16) + 'H214', 'w fine')).join('')],
+    [['Bij iets belangrijks of moeilijks praat je met een mens.', 'For something important or hard you talk to a person.'],
+      box(14, 30, 70, 60, 'chip', 6) + tx(110, 64, '→', 'mid') + dot(170, 46, 'on', 14) + line('M148 100C148 70 192 70 192 100', 'w')],
+  ],
+  'ai-wat-je-in-een-chatbot-zet': [
+    [['Geheime code ging naar de computers van een ander bedrijf.', 'Secret code went to the computers of another company.'],
+      box(14, 30, 80, 60, 'code', 4) + Array.from({ length: 4 }, (_, i) => line('M22 ' + (42 + i * 12) + 'H' + (60 + (i % 2) * 24), 'w fine')).join('') + arrow(98, 60, 140, 60) + rek(150, 30, 4) + rek(190, 30, 4)],
+    [['Drie knoppen geven je meer grip op je gesprekken.', 'Three switches give you more control over your conversations.'],
+      Array.from({ length: 3 }, (_, i) => box(14, 14 + i * 34, 150, 26, 'paper', 4) + box(176, 18 + i * 34, 40, 18, 'code', 9) + dot(206, 27 + i * 34, 'on', 6)).join('')],
+  ],
 };

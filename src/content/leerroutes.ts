@@ -116,7 +116,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'wat', title: ['Wat AI is', 'What AI is'], sub: ['Een computer die leert van voorbeelden', 'A computer that learns from examples'],
         vraag: ['Wat maakt een programma tot AI?', 'What makes a program AI?'],
         eind: ['Je weet dat een AI een model is dat van voorbeelden heeft geleerd, en dat hij het bij iets nieuws mis kan hebben.', 'You know an AI is a model that learned from examples, and that it can get something new wrong.'],
-        lessen: [['ai-verhaal-overal', 'kort'], ['ai-verhaal-van-schaakcomputer-tot-chatbot', 'volledig'], ['ai-wat-is-een-model', 'kort'], ['ai-oefenen-en-toetsen', 'volledig']],
+        lessen: [['ai-verhaal-overal', 'kort'], ['ai-verhaal-van-schaakcomputer-tot-chatbot', 'volledig'], ['ai-wat-is-een-model', 'kort'], ['ai-oefenen-en-toetsen', 'vak']],
       },
       {
         id: 'taal', title: ['Hoe een taalmodel schrijft', 'How a language model writes'], sub: ['Van stukjes tekst tot een antwoord', 'From pieces of text to an answer'],
