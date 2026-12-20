@@ -1,0 +1,1 @@
+De Beveiliging-hoofdstukken over één keer inloggen en kwaadaardige software hebben elk twee nieuwe uitlegkaarten met tekening, bijvoorbeeld over OAuth, botnets en rootkits.
