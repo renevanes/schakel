@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.12",
+    "date": "2026-12-20",
+    "changes": [
+      "Hoe AI werkt: de lessen van Van voorbeelden naar neuronen en Hoe een netwerk leert hebben er twee stappen bij, met nieuwe rekenvoorbeelden en tekeningen."
+    ]
+  },
+  {
     "version": "1.11",
     "date": "2026-12-20",
     "changes": [

@@ -1,1 +1,0 @@
-Hoe AI werkt: de lessen van Van voorbeelden naar neuronen en Hoe een netwerk leert hebben er twee stappen bij, met nieuwe rekenvoorbeelden en tekeningen.
