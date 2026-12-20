@@ -1,1 +1,0 @@
-Organisaties kunnen eigen lessen en een eigen indeling schrijven in gewone tekst, en die nakijken met npm run organisatie:controle (zie docs/organisaties.md).
