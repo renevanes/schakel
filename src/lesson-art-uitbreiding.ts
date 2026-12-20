@@ -1028,4 +1028,64 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
     [['80 procent van de uitstoot ontstaat bij het maken.', '80 percent of the emissions come from manufacturing.'],
       bars([[L('maken', 'making'), 100, '80%'], [L('gebruiken', 'using'), 20, '15%'], [L('afvoer', 'disposal'), 5, '5%']], 14, 32)],
   ],
+  'geschiedenis-gaatjes-die-sturen': [
+    [['Eén kaart is één regel; een schuine streep redt een gevallen stapel.', 'One card is one line; a diagonal line saves a dropped stack.'],
+      Array.from({ length: 6 }, (_, i) => box(30 + i * 6, 20 + i * 6, 120, 60, 'paper', 3)).join('') + line('M36 26L186 110', 'sig hot') + Array.from({ length: 8 }, (_, i) => box(80 + i * 10, 60 + ((i * 3) % 4) * 6, 4, 6, 'code', 0)).join('') + tx(200, 40, '80', 'mid small') + tx(200, 54, L('tekens', 'chars'), 'mid tiny')],
+  ],
+  'geschiedenis-klikkende-relais': [
+    [['Een mot tussen de contacten: de eerste echte bug.', 'A moth between the contacts: the first actual bug.'],
+      box(40, 30, 60, 50, 'part', 4) + line('M100 44H150M100 66H150', 'w') + '<ellipse cx="160" cy="55" rx="14" ry="6" class="part"/>' + line('M150 49l-12-10M150 61l-12 10M170 49l12-10M170 61l12 10', 'w fine') + tx(120, 106, '9-9-1947', 'mid tiny')],
+  ],
+  'geschiedenis-kralen-en-tandwielen': [
+    [['Twee schalen langs elkaar schuiven: 2 keer 3 lees je af bij 6.', 'Slide two scales past each other: 2 times 3 you read at 6.'],
+      box(10, 30, 220, 24, 'paper', 2) + box(50, 54, 180, 24, 'paper', 2) + ['1', '2', '3', '4', '6', '8'].map((n, i) => { const x = 10 + Math.log10(+n) * 200; return line('M' + x + ' 30v8', 'w') + tx(x, 48, n, 'mid tiny'); }).join('') + ['1', '2', '3'].map((n) => { const x = 50 + Math.log10(+n) * 200; return line('M' + x + ' 70v8', 'w') + tx(x, 68, n, 'mid tiny'); }).join('') + line('M' + (10 + Math.log10(6) * 200) + ' 24V96', 'sig hot')],
+  ],
+  'geschiedenis-magnetische-trommel': [
+    [['De ZEBRA: een trommel met 8192 woorden, ontworpen in Nederland.', 'The ZEBRA: a drum of 8192 words, designed in the Netherlands.'],
+      '<ellipse cx="80" cy="30" rx="40" ry="10" class="part"/>' + line('M40 30V90M120 30V90', 'w') + '<path d="M40 90a40 10 0 0 0 80 0" class="w"/>' + box(140, 50, 30, 14, 'chip', 2) + line('M124 57H140', 'w') + tx(190, 40, '8192', 'mid small') + tx(190, 56, L('woorden', 'words'), 'mid tiny')],
+  ],
+  'geschiedenis-waar-en-niet-waar': [
+    [['Honden EN katten: alleen wat in beide lijsten staat.', 'Dogs AND cats: only what is in both lists.'],
+      '<circle cx="95" cy="58" r="40" class="w"/>' + '<circle cx="145" cy="58" r="40" class="w"/>' + '<path d="M120 26a40 40 0 0 1 0 64a40 40 0 0 1 0-64Z" class="bar strong"/>' + tx(70, 62, L('honden', 'dogs'), 'mid tiny') + tx(170, 62, L('katten', 'cats'), 'mid tiny')],
+  ],
+  'geschiedenis-computer-speelt-muziek': [
+    [['Tikken in een vaste maat: de wachttijd kan alleen in hele stappen.', 'Clicks at a fixed pace: the waiting time can only be in whole steps.'],
+      Array.from({ length: 10 }, (_, i) => line('M' + (20 + i * 20) + ' 80V40', 'sig')).join('') + line('M20 80H220', 'w fine') + Array.from({ length: 11 }, (_, i) => line('M' + (20 + i * 20) + ' 96v6', 'w fine')).join('') + tx(120, 116, L('240 µs per stap', '240 µs per step'), 'mid tiny')],
+  ],
+  'geschiedenis-een-programma-in-het-geheugen': [
+    [['Een stukje programma dat je aanroept en dat terugspringt.', 'A piece of program you call and that jumps back.'],
+      tag(14, 20, 90, L('programma', 'program'), 'code') + tag(14, 50, 90, L('roep aan', 'call'), 'code') + tag(14, 80, 90, L('verder', 'continue'), 'code') + tag(140, 40, 86, L('wortel', 'square root'), 'chip') + arrow(106, 61, 138, 52) + arrow(138, 60, 106, 90)],
+  ],
+  'geschiedenis-hoe-computers-onthouden': [
+    [['1956: 3,75 megabyte in twee kasten. Nu: 1 terabyte op een kaartje.', '1956: 3.75 megabytes in two cabinets. Now: 1 terabyte on a card.'],
+      box(20, 14, 50, 90, 'part', 4) + box(76, 14, 50, 90, 'part', 4) + Array.from({ length: 6 }, (_, i) => line('M26 ' + (24 + i * 12) + 'H64M82 ' + (24 + i * 12) + 'H120', 'w fine')).join('') + box(190, 70, 16, 22, 'chip', 2) + tx(73, 116, '3,75 MB', 'mid tiny') + tx(198, 110, '1 TB', 'mid tiny')],
+  ],
+  'geschiedenis-rekenen-met-golven': [
+    [['Transistors werden sneller, en de golven verdwenen.', 'Transistors became faster, and the waves disappeared.'],
+      bars([[L('parametron', 'parametron'), 8, L('10 000 / s', '10,000 / s')], [L('transistor', 'transistor'), 80, L('100 000+ / s', '100,000+ / s')]], 30, 40)],
+  ],
+  'geschiedenis-van-transistor-tot-chip': [
+    [['Een laagje glas op silicium beschermt en dient als masker.', 'A glassy layer on silicon protects and serves as a mask.'],
+      box(20, 60, 200, 40, 'part', 2) + box(20, 48, 70, 12, 'paper', 1) + box(110, 48, 110, 12, 'paper', 1) + box(90, 60, 20, 16, 'code', 1) + arrow(100, 20, 100, 44) + tx(160, 40, L('oxide', 'oxide'), 'mid tiny') + tx(120, 114, L('silicium', 'silicon'), 'mid tiny')],
+  ],
+  'geschiedenis-computers-gaan-praten': [
+    [['Eén afspraak verbindt alle netwerken: 1 januari 1983.', 'One agreement connects all networks: 1 January 1983.'],
+      [[40, 40], [120, 24], [200, 40], [70, 90], [170, 90]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="16" class="part"/>').join('') + line('M56 40L104 26M136 26L184 40M48 54L64 76M190 54L176 76M86 90H154', 'w') + tx(120, 116, 'TCP/IP', 'mid tiny')],
+  ],
+  'geschiedenis-de-computer-in-je-zak': [
+    [['Een winkel vol apps maakte de telefoon een computer voor alles.', 'A shop full of apps made the phone a computer for everything.'],
+      box(80, 6, 80, 108, 'screen', 10) + Array.from({ length: 12 }, (_, i) => box(90 + (i % 3) * 22, 18 + Math.floor(i / 3) * 22, 16, 16, i % 4 === 0 ? 'chip' : 'code', 4)).join('') + tx(40, 60, '2008', 'mid small')],
+  ],
+  'geschiedenis-een-computer-voor-iedereen': [
+    [['Vensters en een muis in plaats van commando’s typen.', 'Windows and a mouse instead of typing commands.'],
+      box(20, 10, 150, 96, 'screen', 6) + box(32, 22, 80, 50, 'paper', 3) + box(32, 22, 80, 10, 'code', 3) + box(80, 46, 80, 50, 'paper', 3) + box(80, 46, 80, 10, 'code', 3) + '<ellipse cx="205" cy="80" rx="16" ry="22" class="part"/>' + line('M205 58V70', 'w')],
+  ],
+  'geschiedenis-een-processor-op-een-chip': [
+    [['De 6502 kostte 25 dollar, andere processors bijna 180.', 'The 6502 cost 25 dollars, other processors almost 180.'],
+      bars([['6800', 108, '$179'], ['6502', 15, '$25']], 30, 40)],
+  ],
+  'geschiedenis-flash-opslag': [
+    [['De eerste usb-stick had 8 megabyte; nu passen er terabytes in een laptop.', 'The first USB stick had 8 megabytes; now terabytes fit in a laptop.'],
+      box(20, 46, 56, 24, 'part', 4) + box(76, 50, 14, 16, 'code', 2) + tx(48, 90, '8 MB', 'mid tiny') + tx(48, 104, '2000', 'mid tiny') + arrow(104, 58, 136, 58) + box(150, 40, 70, 36, 'chip', 4) + tx(185, 90, '2 TB', 'mid tiny') + tx(185, 104, L('nu', 'now'), 'mid tiny')],
+  ],
 };

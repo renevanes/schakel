@@ -126,7 +126,7 @@ export const GESCHIEDENIS_ART: Record<string, Art[]> = {
       Array.from({ length: 24 }, (_, i) => tube(22 + (i % 8) * 28, 30 + Math.floor(i / 8) * 34, 0.8)).join('')],
     [['Plus 1 op de strook: van 0111 maakt de kop 1000, met drie keer doorschuiven.', 'Plus 1 on the strip: the head turns 0111 into 1000, carrying three times.'],
       tape(40, 16, '0111', 3, 34) + arrow(108, 60, 108, 72) + tape(40, 82, '1000', 0, 34) + tx(196, 40, '7', 'mid') + tx(196, 106, '8', 'mid hot')],
-    [['In een relais, een buis en een stroomdeurtje bedient stroom telkens stroom. Elke stap ging veel sneller.', 'In a relay, a tube and a valve current always controls current. Every step was much faster.'],
+    [['Een relais, een buis en een stroomdeurtje doen hetzelfde: stroom stuurt stroom. Elke stap ging veel sneller.', 'A relay, a tube and a valve all do the same thing: current controls current. Every step was much faster.'],
       relay(40, 50, true) + tube(120, 56, 1.2) + npn(196, 50) + tx(40, 100, L('klik', 'click'), 'mid tiny') + tx(120, 100, L('gloeit', 'glows'), 'mid tiny') + tx(196, 100, L('stil', 'silent'), 'mid tiny') + arrow(70, 112, 170, 112)],
   ],
   'geschiedenis-een-programma-in-het-geheugen': [
