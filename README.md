@@ -4,7 +4,7 @@ Een leerplatform waarmee je snapt hoe techniek werkt: hoe een computer rekent (v
 
 **Live:** https://renevanes.github.io/schakel/
 
-**Status: bèta (0.x).** Ruim 600 lessen in acht paden werken op het scherm. De schakelingen zijn doorgerekend door automatische tests; nog geen enkele les is met echte onderdelen nagebouwd. Dat is geen voorwaarde voor versie 1.0.
+**Status: versie 1 (sinds 20 december 2026).** Ruim 600 lessen in acht paden werken op het scherm en zijn allemaal nagelezen. De schakelingen zijn doorgerekend door automatische tests; nog geen enkele les is met echte onderdelen nagebouwd.
 
 ## Wat erin zit
 
