@@ -35,7 +35,6 @@ import { recentQuestion } from './lesson-links';
 import { kruimelTekst, thuisVan } from './les-plek';
 import { questionArt, signalLamp } from './start-art';
 import { questionByKey, questionSeries, seriesProgress } from './question-series';
-import { routeSection } from './route-page';
 import { LEVELS, levelName, levelOf } from './levels';
 import { lookedOpen } from './lesson-progress';
 import { KIJK, OUDE_HOOFDSTUKKEN, OUDE_PADEN, PATHS, type PathDef, STATUS_ORDER, isExtra, sectionKey, aboutHours, itemMinutes, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths';
@@ -211,13 +210,12 @@ function pathNowCard(): string {
 }
 
 /**
- * Lessen: je pad nu, de routes en alle paden (plan Schakel 1.0 fase 2, keuze Rene 20 dec 2026). Herhalen, de puzzel van de dag
+ * De tab Paden op Lessen: je pad nu, alle paden en Oefenen en proberen (plan Schakel 1.0 fase 2, keuze Rene 20 dec 2026).
+ * Lessen zelf is de bibliotheek (src/bibliotheek.ts); de routes staan in de tab Routes. Herhalen, de puzzel van de dag
  * en je bouwpas staan in Mijn voortgang; Waar begin ik? en de Samenhangskaart zijn opgegaan in de onderwerpen op Start.
  */
-export function renderLearn(): void {
-  view.innerHTML =
-    '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een route rond één vraag, of een pad dat bij het begin begint. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p></section>' +
-    pathNowCard() + routeSection('h2') + '<section class="stack"><h2>' + t('Alle paden') + '</h2>' + pathGroups('h3', 'leren') + '</section>' +
+export function learnPaths(): string {
+  return pathNowCard() + '<section class="stack"><h2>' + t('Alle paden') + '</h2>' + pathGroups('h3', 'leren') + '</section>' +
     '<section class="stack"><h2>' + t('Oefenen en proberen') + '</h2><ul class="tiles">' +
     '<li><a href="#proefbord">' + uiIcon('bouwen') + '<span><b>' + t('Proefbord') + '</b><small>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</small></span></a></li>' +
     '<li><a href="#samen">' + uiIcon('profiel') + '<span><b>' + t('Samen maken') + '</b><small>' + (ZONDER_DIENSTEN ? t('Uitdagingen en je eigen programma delen met een link of QR-code') : t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code')) + '</small></span></a></li></ul></section>';

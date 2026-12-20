@@ -70,7 +70,8 @@ export function renderOnderwerp(key: string): void {
   }).join('');
   const routes = o.routes.map(routeOf).filter((r) => !!r).map((r) => routeCard(r!)).join('');
   view.innerHTML = '<a class="back" href="#start">' + t('← Start') + '</a>' +
-    '<section class="stack ow-head pad-' + o.kleur + '"><p class="kicker">' + t('Onderwerp') + ' · ' + lessen(tel) + '</p><h1>' + wd(info.title) + '</h1><p class="lead">' + wd(info.sub) + '</p></section>' +
+    '<section class="stack ow-head pad-' + o.kleur + '"><p class="kicker">' + t('Onderwerp') + ' · ' + lessen(tel) + '</p><h1>' + wd(info.title) + '</h1><p class="lead">' + wd(info.sub) + '</p>' +
+      '<a class="series-all ow-lib" href="#leren?onderwerp=' + o.key + '">' + btnIcon('search') + t('Alle lessen hierover') + btnIcon('next') + '</a></section>' +
     '<section class="stack"><h2>' + (o.vragen.length ? t('Begin met een vraag') : t('Begin hier')) + '</h2><ul class="sq-grid ow-vragen">' + vragen + '</ul></section>' +
     (paden ? '<section class="stack"><h2>' + t('Paden') + '</h2><p class="sec-lead">' + t('Een pad begint bij het begin en bouwt les voor les op.') + '</p><ul class="path-cards more-paths">' + paden + '</ul></section>' : '') +
     (hoofdstukken ? '<section class="stack"><h2>' + t('Hoofdstukken') + '</h2><p class="sec-lead">' + t('Hoofdstukken over dit onderwerp uit de paden.') + '</p><ul class="ow-chs">' + hoofdstukken + '</ul></section>' : '') +

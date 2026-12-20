@@ -1,0 +1,21 @@
+/** Engelse schermteksten van de bibliotheek op Lessen (src/bibliotheek.ts). De sleutel is de Nederlandse brontekst; en-ui.ts neemt ze over. */
+export const UI_BIBLIOTHEEK: Record<string, string> = {
+  "Niveau": "Level",
+  "Duur": "Duration",
+  "Lesvorm": "Lesson type",
+  "Beroep": "Profession",
+  "Maker": "Maker",
+  "Kort, tot 10 min": "Short, up to 10 min",
+  "Middel, 10 tot 20 min": "Medium, 10 to 20 min",
+  "Lang, meer dan 20 min": "Long, over 20 min",
+  "Kijken en proberen": "Watch and try",
+  "Lezen en doen": "Read and do",
+  "Van ": "By ",
+  "Alle lessen op één plek. Zoek een les of kies wat je wilt leren. Liever een vaste volgorde? Kies een pad of een route.": "All lessons in one place. Search for a lesson or choose what you want to learn. Prefer a set order? Choose a path or a route.",
+  "Sluit deze keuzes. Wat je gekozen hebt blijft staan.": "Close these choices. What you picked stays on.",
+  "Geen lessen met deze keuze. Haal een filter weg of zoek op een ander woord.": "No lessons with this choice. Remove a filter or search for another word.",
+  "Meer lessen": "More lessons",
+  "Zoek, bijvoorbeeld wifi": "Search, for example wifi",
+  "Gekozen filters": "Chosen filters",
+  "Alle lessen hierover": "All lessons on this",
+};
