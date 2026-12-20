@@ -18,9 +18,12 @@ export function loadKernpunten(): Promise<void> {
   }));
 }
 
+/** Kernpunten van lessen buiten Schakel zelf: de eigen lessen van een organisatie (src/organisatie/les.ts). */
+export const EIGEN_KERNPUNTEN: Record<string, [string, string][]> = {};
+
 /** De kernpunten van een les in de gekozen taal. Zonder kernpunten: de zin Dit leer je van de les. */
 export function klaarPoints(slug: string, learn = ''): string[] {
-  const list = KERNPUNTEN?.[slug];
+  const list = EIGEN_KERNPUNTEN[slug] ?? KERNPUNTEN?.[slug];
   if (list?.length) return list.map((p) => p[lang === 'en' ? 1 : 0]);
   return learn ? [learn] : [];
 }
@@ -39,7 +42,7 @@ export function klaarHead(title: string, open = 0, cover = true): string {
 
 /** De samenvatting: wat je nu weet, en de nieuwe begrippen om aan te tikken. */
 export function klaarSummary(slug: string, learn = ''): string {
-  if (!KERNPUNTEN) { void loadKernpunten(); return '<div data-klaar-sum data-slug="' + slug + '" data-learn="' + learn.replace(/"/g, '&quot;') + '"></div>'; }
+  if (!KERNPUNTEN && !EIGEN_KERNPUNTEN[slug]) { void loadKernpunten(); return '<div data-klaar-sum data-slug="' + slug + '" data-learn="' + learn.replace(/"/g, '&quot;') + '"></div>'; }
   const points = klaarPoints(slug, learn), terms = learnedTerms(slug);
   if (!points.length && !terms) return '';
   return '<div class="card stack klaar-sum"><h3>' + icon('bulb') + t('Dit weet je nu') + '</h3>' +

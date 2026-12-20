@@ -60,7 +60,8 @@ export function boardSvg(hl?: BoardSpot, live = false, seen: Set<BoardSpot> = ne
 export type Mount = (root: HTMLElement, done: () => void) => void;
 export interface Widget { html: () => string; mount: Mount }
 /** Een reeks kijklessen met eigen proefjes: Van jouw computer naar je laptop, of Hoe AI werkt. */
-export interface KijkSet { lessons: PcLesson[]; chapter: { title: Words }; home: string; widgets: Record<string, Widget>; cover: (L: PcLesson) => string; related?: (L: PcLesson) => { href: string; title: string }[]; end: string; tryFirst?: string }
+/** tryLabel: de naam van de fase Proberen, zoals Opdracht bij de eigen lessen van een organisatie. */
+export interface KijkSet { lessons: PcLesson[]; chapter: { title: Words }; home: string; widgets: Record<string, Widget>; cover: (L: PcLesson) => string; related?: (L: PcLesson) => { href: string; title: string }[]; end: string; tryFirst?: string; tryLabel?: string }
 const WIDGETS: Record<PcWidget, Widget> = {
   speed: {
     html: () => '<label class="field pc-range"><span>' + t('Een laptop tikt met') + ' <b data-ghz>3</b> GHz</span><input type="range" min="1" max="5" step="0.5" value="3" data-speed></label><p class="pc-big" data-years></p>',
@@ -274,14 +275,16 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   /* De volgende les volgt de ingang (vraag, route), anders het pad, ook als die in een ander hoofdstuk of een bouwles is. */
   const after = plek.volgende;
   const tryFirst = set.tryFirst === L.slug;
-  const experiment: Screen = { kind: 'probeer', n: 0 };
-  const screens: Screen[] = [{ kind: 'doel', n: 0 }, ...(tryFirst ? [experiment] : []), ...L.cards.map((_, n) => ({ kind: 'uitleg' as const, n })), ...(L.make ? [{ kind: 'maak' as const, n: 0 }] : []), ...(tryFirst ? [] : [experiment]), ...questions.map((_, n) => ({ kind: 'vraag' as const, n })), { kind: 'klaar', n: 0 }];
-  const tryGroup: PhaseGroup = { kind: 'probeer', label: L.make ? t('Maken') : t('Proberen'), target: tryFirst ? 1 : 1 + L.cards.length, units: 1 + makeUnits, start: tryFirst ? 0 : L.cards.length };
+  /* Een les zonder proefje (een eigen les van een organisatie zonder opdracht) slaat Proberen over. */
+  const tries = set.widgets[L.widget.w] ? 1 : 0;
+  const experiment: Screen[] = tries ? [{ kind: 'probeer', n: 0 }] : [];
+  const screens: Screen[] = [{ kind: 'doel', n: 0 }, ...(tryFirst ? experiment : []), ...L.cards.map((_, n) => ({ kind: 'uitleg' as const, n })), ...(L.make ? [{ kind: 'maak' as const, n: 0 }] : []), ...(tryFirst ? [] : experiment), ...questions.map((_, n) => ({ kind: 'vraag' as const, n })), { kind: 'klaar', n: 0 }];
+  const tryGroup: PhaseGroup = { kind: 'probeer', label: set.tryLabel ?? (L.make ? t('Maken') : t('Proberen')), target: tryFirst ? 1 : 1 + L.cards.length, units: tries + makeUnits, start: tryFirst ? 0 : L.cards.length };
   const explainGroup: PhaseGroup = { kind: 'uitleg', label: t('Uitleg'), target: tryFirst ? 2 : 1, units: L.cards.length, start: tryFirst ? 1 : 0 };
   const groups: PhaseGroup[] = [
     ...(tryFirst ? [tryGroup, explainGroup] : [explainGroup, tryGroup]),
-    { kind: 'vraag', label: t('Vragen'), target: 2 + mk + L.cards.length, units: questions.length, start: L.cards.length + 1 + makeUnits },
-    { kind: 'klaar', label: t('Klaar'), target: screens.length - 1, units: 1, start: L.cards.length + 1 + makeUnits + questions.length },
+    { kind: 'vraag', label: t('Vragen'), target: 1 + tries + mk + L.cards.length, units: questions.length, start: L.cards.length + tries + makeUnits },
+    { kind: 'klaar', label: t('Klaar'), target: screens.length - 1, units: 1, start: L.cards.length + tries + makeUnits + questions.length },
   ].filter(g => g.units > 0) as PhaseGroup[];
   const keyOf = (s: Screen) => s.kind === 'doel' ? undefined : stepKey(s.kind, s.kind === 'uitleg' || s.kind === 'vraag' ? s.n : undefined);
   const links = useLessonLinks(L.slug, address => open(address.step), plek.via?.waarde);
@@ -326,7 +329,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
           pace: tryFirst ? '' : paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
           groups, href: hrefFor, detail: computer ? undefined : { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }, extra: (store.done[L.slug] ? '' : viewSummary(L.slug, [
             { label: t('Uitleg'), keys: screens.filter(x => x.kind === 'uitleg').map(x => keyOf(x)!) },
-            { label: L.make ? t('Maken') : t('Proberen'), keys: screens.filter(x => x.kind === 'maak' || x.kind === 'probeer').map(x => keyOf(x)!) },
+            { label: set.tryLabel ?? (L.make ? t('Maken') : t('Proberen')), keys: screens.filter(x => x.kind === 'maak' || x.kind === 'probeer').map(x => keyOf(x)!) },
           ], questionCounts(L.slug, questions), questionsHref())) + builtCard() + extraLink + related() + ookIn(L.slug),
         });
       }
