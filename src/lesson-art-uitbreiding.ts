@@ -603,4 +603,124 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
     [['Na het strafje wint het antwoord dat dicht bij het begin blijft.', 'After the penalty the answer that stays close to the start wins.'],
       bars([['A', 40, '5 − 3 = 2', 'weak'], ['B', 70, '4 − 0,5 = 3,5']], 30, 40)],
   ],
+  'ai-vak-praktijk-een-agent-in-een-lus': [
+    [['De lus gaat door tot de test slaagt.', 'The loop goes on until the test passes.'],
+      Array.from({ length: 6 }, (_, i) => box(14 + i * 36, 44, 30, 30, i === 5 ? 'code' : 'paper', 4) + tx(29 + i * 36, 64, String(i + 1), 'mid tiny' + (i === 5 ? ' codetx' : ''))).join('') + tx(124, 100, '✗', 'mid bad') + tx(209, 100, '✓', 'mid')],
+  ],
+  'ai-vak-praktijk-een-model-aanroepen': [
+    [['Bij elke beurt gaat het hele gesprek opnieuw mee.', 'With every turn the whole conversation goes along again.'],
+      Array.from({ length: 10 }, (_, i) => box(14 + i * 22, 104 - (i + 1) * 9, 16, (i + 1) * 9, 'bar strong', 2)).join('') + tx(120, 116, L('beurt 1 tot 10', 'turn 1 to 10'), 'mid tiny')],
+  ],
+  'ai-vak-praktijk-gereedschap-voor-het-model': [
+    [['Een naam, een zin en een lijstje dat het model invult.', 'A name, a sentence and a short list the model fills in.'],
+      box(30, 12, 180, 96, 'paper', 6) + tx(120, 32, L('weer_opvragen', 'get_weather'), 'mid tiny') + tag(44, 44, 152, L('plaats: tekst', 'place: text'), 'code') + tag(44, 74, 152, L('dag: datum', 'day: date'), 'code')],
+  ],
+  'ai-vak-praktijk-kosten-en-zelf-draaien': [
+    [['Invoer en uitvoer kosten elk 4,50 per dag.', 'Input and output each cost 4.50 a day.'],
+      bars([[L('invoer', 'input'), 100, '€ 4,50'], [L('uitvoer', 'output'), 100, '€ 4,50']], 30, 40)],
+  ],
+  'ai-vak-praktijk-opzoeken-voor-je-antwoordt': [
+    [['Twee zoeklijsten worden samen één.', 'Two search lists become one.'],
+      Array.from({ length: 3 }, (_, i) => box(14, 20 + i * 28, 60, 20, 'paper', 3) + box(166, 20 + i * 28, 60, 20, 'paper', 3)).join('') + arrow(78, 60, 100, 60) + arrow(162, 60, 140, 60) + box(104, 40, 32, 40, 'code', 3)],
+  ],
+  'ai-vak-denken-een-denkmodel-trainen': [
+    [['Drie van de acht goed: goede omhoog, foute omlaag.', 'Three of eight right: right ones up, wrong ones down.'],
+      Array.from({ length: 8 }, (_, i) => box(14 + i * 27, i < 3 ? 30 : 64, 22, i < 3 ? 30 : 22, i < 3 ? 'bar strong' : 'bar weak', 2)).join('') + line('M14 62H230', 'w fine')],
+  ],
+  'ai-vak-denken-hardop-rekenen': [
+    [['Eerst 3 × 12, dan pas min 5.', 'First 3 × 12, only then minus 5.'],
+      tag(14, 20, 212, '3 × 12 = 36') + tag(14, 50, 212, '36 − 5 = 31') + tag(14, 80, 212, '31', 'code')],
+  ],
+  'ai-vak-denken-klopt-wat-het-denkt': [
+    [['Het antwoord volgt de hint, het kladblok zwijgt erover.', 'The answer follows the hint, the scratchpad says nothing about it.'],
+      tag(14, 20, 90, 'hint: C', 'code') + box(124, 14, 102, 60, 'paper', 4) + Array.from({ length: 3 }, (_, i) => line('M134 ' + (30 + i * 14) + 'H216', 'w fine')).join('') + arrow(60, 46, 60, 86) + tag(30, 88, 60, 'C')],
+  ],
+  'ai-vak-denken-langer-nadenken': [
+    [['Vijf keer stemmen: van 60 naar 68 procent goed.', 'Voting five times: from 60 to 68 per cent right.'],
+      bars([[L('1 poging', '1 try'), 72, '60%'], [L('5 pogingen', '5 tries'), 82, '68%'], [L('15 pogingen', '15 tries'), 95, '79%']], 14, 32)],
+  ],
+  'ai-vak-denken-waar-denken-tekortschiet': [
+    [['Een grote boot: alles kan in één keer over.', 'A big boat: everything can go across in one go.'],
+      line('M14 90C60 80 180 100 226 90', 'sig') + box(70, 50, 100, 30, 'paper', 8) + dot(95, 42, 'on', 6) + dot(120, 42, 'hot', 6) + dot(145, 42, 'on', 6)],
+  ],
+  'ai-vak-harnas-agents-die-samenwerken': [
+    [['Samenwerkende agents gebruikten zo’n 15 keer zoveel stukjes.', 'Cooperating agents used about 15 times as many pieces.'],
+      bars([[L('gesprek', 'chat'), 7, '1 ×'], [L('één agent', 'one agent'), 28, '4 ×'], [L('samen', 'team'), 105, '15 ×']], 14, 32)],
+  ],
+  'ai-vak-harnas-een-stekker-voor-gereedschap': [
+    [['Doen, lezen en kant-en-klare opdrachten.', 'Doing, reading and ready-made instructions.'],
+      box(84, 40, 72, 40, 'chip', 6) + tag(10, 8, 80, L('doen', 'do')) + tag(150, 8, 80, L('lezen', 'read')) + tag(80, 92, 80, L('opdracht', 'prompt'), 'code') + arrow(84, 44, 70, 30) + arrow(156, 44, 170, 30) + arrow(120, 80, 120, 92)],
+  ],
+  'ai-vak-harnas-een-vol-contextvenster': [
+    [['30 bestanden en 10 testruns vullen 170.000 van de 200.000 stukjes.', '30 files and 10 test runs fill 170,000 of the 200,000 pieces.'],
+      box(14, 40, 212, 30, 'paper', 4) + box(14, 40, 150, 30, 'bar strong', 4) + box(164, 40, 30, 30, 'bar weak', 0) + tx(120, 92, L('170.000 van 200.000', '170,000 of 200,000'), 'mid tiny')],
+  ],
+  'ai-vak-harnas-instructies-en-geheugen': [
+    [['Korte regels die elke sessie opnieuw gelezen worden.', 'Short rules that are read again every session.'],
+      box(40, 10, 160, 100, 'paper', 6) + Array.from({ length: 3 }, (_, i) => dot(56, 34 + i * 28, 'on', 4) + line('M66 ' + (34 + i * 28) + 'H' + (180 - i * 20), 'w')).join('')],
+  ],
+  'ai-vak-harnas-model-en-harnas': [
+    [['Het vaste begin wordt hergebruikt, alleen het nieuwe deel kost de volle prijs.', 'The fixed start is reused, only the new part costs the full price.'],
+      box(14, 40, 140, 30, 'code', 4) + box(154, 40, 72, 30, 'paper', 4) + tx(84, 92, L('vast begin', 'fixed start'), 'mid tiny') + tx(190, 92, L('nieuw', 'new'), 'mid tiny')],
+  ],
+  'ai-vak-harnas-veilig-laten-werken': [
+    [['De sleutel komt er pas buiten de zandbak bij.', 'The key is only added outside the sandbox.'],
+      box(14, 24, 90, 72, 'paper', 6) + box(30, 44, 50, 30, 'chip', 4) + arrow(108, 60, 140, 60) + box(144, 40, 40, 40, 'code', 4) + '<circle cx="158" cy="60" r="6" class="sig hot" fill="none"/>' + line('M164 60H178M174 60V66', 'sig hot') + arrow(188, 60, 226, 60)],
+  ],
+  'ai-vak-zien-een-taalmodel-dat-kijkt': [
+    [['De vorm ziet het model goed, het precieze getal minder.', 'The model sees the shape well, the exact number less so.'],
+      line('M30 104H226M30 104V10', 'w fine') + Array.from({ length: 6 }, (_, i) => box(40 + i * 30, 104 - [40, 56, 30, 70, 62, 84][i], 20, [40, 56, 30, 70, 62, 84][i], 'bar strong', 2)).join('') + tx(160, 30, '47?', 'mid tiny')],
+  ],
+  'ai-vak-zien-filmpjes-begrijpen': [
+    [['Eén beeldje per seconde, 258 stukjes per beeldje.', 'One frame per second, 258 pieces per frame.'],
+      Array.from({ length: 6 }, (_, i) => box(14 + i * 36, 30, 30, 40, 'paper', 3) + tx(29 + i * 36, 86, String(i + 1) + ' s', 'mid tiny')).join('') + tx(120, 108, '60 × 258', 'mid tiny')],
+  ],
+  'ai-vak-zien-lezen-wat-er-staat': [
+    [['De regels moeten optellen tot het totaal.', 'The lines must add up to the total.'],
+      box(60, 8, 120, 104, 'paper', 4) + tx(120, 28, '2,40', 'mid tiny').replace('2,40', L('2,40', '2.40')) + tx(120, 46, L('5,10', '5.10'), 'mid tiny') + tx(120, 64, L('3,20', '3.20'), 'mid tiny') + line('M80 74H160', 'w') + tx(120, 92, L('10,70', '10.70'), 'mid tiny') + tx(200, 92, '✓', 'mid')],
+  ],
+  'ai-vak-zien-praten-met-je-stem': [
+    [['Vier stappen tellen op tot 1,1 seconde.', 'Four steps add up to 1.1 seconds.'],
+      box(14, 46, 60, 24, 'paper', 3) + box(74, 46, 40, 24, 'code', 3) + box(114, 46, 80, 24, 'chip', 3) + box(194, 46, 32, 24, 'code', 3) + tx(120, 96, L('0,3 + 0,2 + 0,4 + 0,2', '0.3 + 0.2 + 0.4 + 0.2'), 'mid tiny')],
+  ],
+  'ai-vak-zien-waar-kijken-misgaat': [
+    [['Hoe vaak kruisen deze lijnen? Een model telt vaak mis.', 'How often do these lines cross? A model often miscounts.'],
+      line('M20 90L80 20L140 90L200 20', 'sig') + line('M20 30L100 80L180 30L220 70', 'sig hot')],
+  ],
+  'ai-vak-klein-accu-en-warmte': [
+    [['15 wattuur gedeeld door een kleine slok per antwoord.', '15 watt-hours divided by a small sip per answer.'],
+      box(60, 20, 100, 60, 'paper', 6) + box(160, 40, 8, 20, 'part', 2) + box(66, 26, 88, 48, 'bar strong', 3) + tx(110, 100, L('ongeveer 2700 antwoorden', 'about 2700 answers'), 'mid tiny')],
+  ],
+  'ai-vak-klein-een-rekenblok-voor-ai': [
+    [['Een 8-bits rekenaar is veel kleiner dan een 32-bits.', 'An 8-bit calculator is much smaller than a 32-bit one.'],
+      box(20, 30, 90, 60, 'chip', 6) + tx(65, 104, '32 bits', 'mid tiny') + Array.from({ length: 9 }, (_, i) => box(140 + (i % 3) * 26, 30 + Math.floor(i / 3) * 22, 20, 18, 'chip', 3)).join('') + tx(180, 104, L('9 × 8 bits', '9 × 8 bits'), 'mid tiny')],
+  ],
+  'ai-vak-klein-past-het-in-je-telefoon': [
+    [['Een model van 1,5 gigabyte: zo’n 40 stukjes per seconde.', 'A model of 1.5 gigabytes: about 40 pieces per second.'],
+      bars([['1,5 GB', 107, '40/s'], ['4 GB', 40, '15/s']], 30, 40)],
+  ],
+  'ai-vak-klein-telefoon-en-rekencentrum-samen': [
+    [['Makkelijke vragen blijven op de telefoon, grote gaan weg.', 'Easy questions stay on the phone, big ones go away.'],
+      box(20, 20, 50, 80, 'screen', 8) + tag(84, 20, 60, L('wekker', 'alarm'), 'code') + tag(84, 50, 60, L('samenvatten', 'summary'), 'code') + tag(84, 80, 60, L('reis', 'trip')) + arrow(148, 91, 174, 70) + rek(184, 40, 4)],
+  ],
+  'ai-vak-klein-waarom-op-je-telefoon': [
+    [['Alleen de kleine verbeteringen gaan weg, niet je tekst.', 'Only the small improvements leave, not your text.'],
+      Array.from({ length: 3 }, (_, i) => box(14, 10 + i * 36, 34, 30, 'screen', 6) + arrow(52, 25 + i * 36, 140, 60)).join('') + box(146, 40, 40, 40, 'chip', 6) + tx(206, 64, 'Σ', 'mid')],
+  ],
+  'ai-vak-data-als-de-data-opraakt': [
+    [['Elk jaar 2,5 keer meer: binnen een paar jaar is de voorraad op.', '2.5 times more each year: within a few years the stock runs out.'],
+      line('M20 104H226M20 104V10', 'w fine') + line('M20 30H226', 'sig hot') + Array.from({ length: 4 }, (_, i) => box(40 + i * 44, 104 - [5, 13, 32, 80][i], 28, [5, 13, 32, 80][i], 'bar strong', 2)).join('') + tx(200, 24, L('voorraad', 'stock'), 'mid tiny')],
+  ],
+  'ai-vak-data-mag-dat': [
+    [['Een klein bestand zegt welke crawlers niet mogen komen.', 'A small file says which crawlers may not come.'],
+      box(40, 14, 160, 92, 'paper', 4) + tx(120, 40, 'robots.txt', 'mid tiny') + tag(56, 56, 128, 'Disallow: /', 'code')],
+  ],
+  'ai-vak-data-mensen-die-labelen': [
+    [['Veertien miljoen foto’s keer tien seconden is bijna 39.000 uur.', 'Fourteen million photos times ten seconds is almost 39,000 hours.'],
+      Array.from({ length: 40 }, (_, i) => box(14 + (i % 10) * 22, 14 + Math.floor(i / 10) * 22, 18, 18, 'paper', 2)).join('') + tx(120, 112, '14 mln × 10 s', 'mid tiny')],
+  ],
+  'ai-vak-data-tekst-van-het-internet': [
+    [['Twee pagina’s met bijna dezelfde vingerafdruk zijn bijna dubbel.', 'Two pages with almost the same fingerprint are almost duplicates.'],
+      box(20, 20, 80, 80, 'paper', 4) + box(140, 20, 80, 80, 'paper', 4) + Array.from({ length: 5 }, (_, i) => line('M30 ' + (36 + i * 12) + 'H90', 'w fine') + line('M150 ' + (36 + i * 12) + 'H' + (i === 3 ? 180 : 210), 'w fine')).join('') + tx(120, 64, '≈', 'mid')],
+  ],
 };
