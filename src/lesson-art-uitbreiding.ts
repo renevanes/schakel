@@ -91,8 +91,9 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
       wave(10, 30, 220, 12, 8) + Array.from({ length: 7 }, (_, i) => line('M' + (36 + i * 28) + ' 14V46', 'w dash')).join('') + arrow(120, 52, 120, 66) + tag(40, 72, 160, L('goede morgen.', 'good morning.'), 'code')],
   ],
   'ai-verhaal-van-schakelaar-tot-neuron': [
-    [['Een zenuwcel krijgt seintjes van duizenden andere.', 'A nerve cell gets signals from thousands of others.'],
-      dot(120, 60, 'part', 16) + [[30, 20], [24, 60], [30, 100], [70, 10], [70, 110]].map(([x, y]) => line('M' + x + ' ' + y + 'L108 60', 'w')).join('') + line('M136 60H220', 'sig') + dot(220, 60, 'hot', 4)],
+    [['Met de hand een paar seconden, op een videokaart duizend biljoen per seconde.', 'By hand a few seconds, on a graphics card a thousand million million per second.'],
+      box(14, 30, 70, 60, 'paper', 6) + tx(49, 66, '3 × 1', 'mid small') + box(110, 20, 116, 80, 'chip', 6) +
+      Array.from({ length: 24 }, (_, i) => box(118 + (i % 6) * 18, 28 + Math.floor(i / 6) * 17, 12, 11, 'code', 2)).join('')],
     [['Geen harde stap, maar een zachte kromme.', 'Not a hard step, but a soft curve.'],
       line('M20 104H228M20 104V12', 'w fine') + line('M20 96H124V24H228', 'w dash') + line('M20 95C100 95 100 26 124 25S200 24 228 24', 'sig') + tx(150, 70, '0,7', 'small')],
   ],
