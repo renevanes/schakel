@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.32",
+    "date": "2026-12-20",
+    "changes": [
+      "De Beveiliging-hoofdstukken over één keer inloggen en kwaadaardige software hebben elk twee nieuwe uitlegkaarten met tekening, bijvoorbeeld over OAuth, botnets en rootkits."
+    ]
+  },
+  {
     "version": "1.31",
     "date": "2026-12-20",
     "changes": [
