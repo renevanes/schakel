@@ -100,7 +100,7 @@ export function renderRoute(key: string): void {
       '<div class="cs-main stack"><h2>' + lessons(x.list.length) + '</h2><ol class="lesson-rows">' + x.list.map(row).join('') + '</ol>' + steps + '</div></section>';
     return;
   }
-  view.innerHTML = '<a class="back" href="#leren">' + t('← Alle paden') + '</a>' + hero +
+  view.innerHTML = '<a class="back" href="#leren?tab=paden">' + t('← Alle paden') + '</a>' + hero +
     '<section class="path-route pad-' + r.kleur + '" id="hoofdstukken"><p class="route-swipe">' + btnIcon('next') + t('Veeg voor alle hoofdstukken') + '</p>' +
     '<div class="route-nav"><h2 class="reis-h">' + t('Hoofdstukken') + '</h2><ol class="pad-route">' + chapters.map(navRow).join('') + '</ol></div>' +
     '<div class="route-panel stack" id="route-panel" aria-live="polite">' + panel(first) + '</div></section>';

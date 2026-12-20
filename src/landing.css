@@ -551,7 +551,9 @@ a.series-link { color: var(--brand); min-height: 32px; }
 /* Start: zeven onderwerpen als ingang (keuze Rene, 18 dec 2026). Op een telefoon twee naast elkaar, breed vier. */
 .ow-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ow-grid > li { min-width: 0; }
-@media (min-width: 760px) { .ow-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+/* Negen onderwerpen: op een telefoon twee naast elkaar en de laatste breed, op een groot scherm drie rijen van drie. */
+@media (max-width: 759px) { .ow-grid > li:last-child:nth-child(odd) { grid-column: span 2; } }
+@media (min-width: 760px) { .ow-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
 .ow-tile { display: flex; flex-direction: column; height: 100%; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); overflow: hidden; }
 .ow-tile:focus-visible { outline-offset: -4px; }
 .ow-tile:is(:hover, :focus-visible) { border-color: var(--pad); }

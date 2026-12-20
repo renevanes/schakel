@@ -12,11 +12,15 @@ import { icon as btnIcon } from './icons';
 import { tipAttrs } from './tips';
 import { ONDERWERPEN } from './content/onderwerpen';
 import { BEROEPEN } from './content/beroepen';
-import { DUREN, LESVORMEN, NIVEAUS, SCHAKEL, beroepText, libraryBase, onderwerpText, type LibItem } from './bibliotheek-index';
+import { DUREN, LESVORMEN, NIVEAUS, SCHAKEL, beroepText, libraryBase, onderwerpText, registerLibItems, type LibItem } from './bibliotheek-index';
+import { bibItems } from './bibliotheek-bron';
 import { DIMS, countLib, emptyFilters, filterLib, hasFilters, libHash, parseLibHash, presentValues, type Dim, type LibState, type LibTab } from './bibliotheek-filter';
 import { itemThumb, learnPaths, statusChip } from './pages';
 import { routeSection } from './route-page';
 import './bibliotheek.css';
+
+/* De ingestuurde lessen uit bibliotheek/<maker>/ (docs/insturen.md) staan achter de lessen van de paden. */
+registerLibItems(bibItems());
 
 const PAGE = 24;
 const lng = (): 'nl' | 'en' => (lang === 'en' ? 'en' : 'nl');
@@ -58,7 +62,7 @@ function tile(i: LibItem): string {
   const time = (i.min === i.max ? String(i.min) : i.min + '–' + i.max) + t(' min');
   return '<li><a href="' + i.href + '" class="lesson-row has-thumb lib-tile' + (store.done[i.slug] ? ' done' : '') + (i.path ? ' pad-' + i.path.key : '') + '">' + thumb +
     '<span class="lr-t"><b>' + i.title + '</b><small>' + i.goal + '</small>' +
-    '<span class="lib-where">' + (i.maker !== SCHAKEL ? t('Van ') + esc(i.maker) + ' · ' : '') + i.pathTitle + (i.chapter && i.chapter !== i.pathTitle ? ' · ' + i.chapter : '') + '</span>' +
+    '<span class="lib-where">' + (i.maker !== SCHAKEL ? t('Gemaakt door ') + esc(i.maker) + (i.pathTitle && i.pathTitle !== i.maker ? ' · ' + i.pathTitle : '') : i.pathTitle + (i.chapter && i.chapter !== i.pathTitle ? ' · ' + i.chapter : '')) + '</span>' +
     '<span class="lib-meta">' + btnIcon('clock') + '<span>' + time + '</span><span>' + valueName('vorm', i.soort) + '</span>' + (i.niveau !== 'kern' ? '<span>' + valueName('niveau', i.niveau) + '</span>' : '') + '</span>' +
     statusChip(i.slug) + '</span></a></li>';
 }

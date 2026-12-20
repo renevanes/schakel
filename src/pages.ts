@@ -133,7 +133,7 @@ export function renderQuestions(): void {
     <h1>${t('Alle vragen')}</h1>
     <p class="lead">${t('Kies een vraag om alle lessen erbij te zien. Je kunt zelf kiezen met welke les je begint.')}</p>
     ${startQuestions(C, true)}
-    <div class="row"><a class="btn" href="#leren">${btnIcon('map')}${t('Alle paden')}</a></div>
+    <div class="row"><a class="btn" href="#leren?tab=paden">${btnIcon('map')}${t('Alle paden')}</a></div>
   </section>`;
 }
 
@@ -311,7 +311,7 @@ export function renderPath(arg: string, selected?: number): void {
   if (OUDE_PADEN.includes(key)) { const ch = sub0 && OUDE_HOOFDSTUKKEN[key + '/' + sub0]; location.replace('#pad-maken' + (ch ? '/' + ch : '')); return; }
   const p = pathOf(key);
   if (!p) { location.replace('#leren'); return; }
-  const pr = pathProgress(C, store, p), back = '<a class="back" href="#leren">' + t('← Alle paden') + '</a>';
+  const pr = pathProgress(C, store, p), back = '<a class="back" href="#leren?tab=paden">' + t('← Alle paden') + '</a>';
   if (!pr.total) {
     const after = p.after.map((slug) => C.lessons.find((l) => l.slug === slug)).filter((l): l is NonNullable<typeof l> => !!l);
     view.innerHTML = back + '<section class="stack path-hero pad-' + p.key + '">' + icon(p.icon) + '<h1>' + p.title + '</h1><span class="pill">' + t('Komt eraan') + '</span><p class="lead">' + p.learn + '</p></section>' +

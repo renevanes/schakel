@@ -17,6 +17,8 @@ import { homeOf, lessonStatus } from '../paths';
 import type { Words } from '../content/pc-lessen';
 import { BRONNEN, naarKijkles, orgItems, type Bron, type BronNaam, type OrgItem } from './bron';
 import type { EigenInhoud } from './lezen';
+import { makerVan } from '../bibliotheek-bron';
+import { LICENTIE } from '../bibliotheek-insturen';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 const lessons = (n: number): string => n + (n === 1 ? t(' les') : t(' lessen'));
@@ -115,16 +117,21 @@ const OPDRACHT: Widget = {
   },
 };
 
-/** #eigen-<naam> of #lesmaker-les-<naam>: een eigen les in de lesspeler. */
+const esc = (x: string): string => x.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+/** Op het voorblad van een ingestuurde les: wie hem maakte en onder welke licentie hij staat. Geen links naar buiten: het organisatiepakket heeft er geen. */
+const gemaaktDoor = (naam: string): string => '<p class="note">' + t('Gemaakt door ') + esc(naam) + ' · ' + t('Nagelezen door Schakel') + ' · ' + LICENTIE + '</p>';
+
+/** #eigen-<naam>, #lesmaker-les-<naam> of #bib-<naam>: een eigen of ingestuurde les in de lesspeler. */
 export function renderEigenLes(naam: BronNaam, slug: string): void {
   const bron: Bron = BRONNEN[naam], inhoud = bron.inhoud(), org = inhoud?.organisatie;
-  if (!inhoud) { location.replace(naam === 'lesmaker' ? '#lesmaker' : '#start'); return; }
+  if (!inhoud) { location.replace(naam === 'lesmaker' ? '#lesmaker' : naam === 'bibliotheek' ? '#leren' : '#start'); return; }
   begrippenErbij(inhoud);
+  const maker = naam === 'bibliotheek' ? makerVan(slug) : undefined;
   const lessen = inhoud.lessen.map((L) => naarKijkles(L, bron));
   for (const L of inhoud.lessen) EIGEN_KERNPUNTEN[bron.sleutel(L.slug)] = L.kern.map((k) => [k[0], k[1]]);
   const set: KijkSet = {
-    lessons: lessen, chapter: { title: org?.naam ?? ['', ''] }, home: bron.pagina, widgets: { opdracht: OPDRACHT }, tryLabel: t('Opdracht'),
-    cover: () => '', end: org ? t('Je bent klaar met ') + w(org.naam) + '.' : '',
+    lessons: lessen, chapter: { title: org?.naam ?? maker?.naam ?? ['', ''] }, home: bron.pagina, widgets: { opdracht: OPDRACHT }, tryLabel: t('Opdracht'),
+    cover: () => maker ? gemaaktDoor(w(maker.naam)) : '', end: org ? t('Je bent klaar met ') + w(org.naam) + '.' : '',
   };
   renderKijkLesson(set, bron.sleutel(slug));
 }
