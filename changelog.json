@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.2",
+    "date": "2026-12-20",
+    "changes": [
+      "Nieuw onder Meer: de Lesmaker, om lessen voor je eigen organisatie te schrijven, meteen na te kijken, te bekijken en op te slaan als zip.",
+      "In het organisatiepakket staat de eigen indeling van de organisatie bovenaan Start, met de eigen lessen in de gewone lesspeler en een opdracht op de plek van het proefje."
+    ]
+  },
+  {
     "version": "1.1",
     "date": "2026-12-20",
     "changes": [
