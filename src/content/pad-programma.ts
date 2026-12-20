@@ -85,6 +85,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '18-3': ['Hoe onthoudt een schakeling in welke stand hij is, en hoe praten chips op een printplaat met elkaar?', 'How does a circuit remember which state it is in, and how do chips on a circuit board talk to each other?'],
       '18-4': ['Wat gebeurt er tussen 0 en 1: hoe versterk, meet en regel je een spanning, en hoe houd je storing buiten?', 'What happens between 0 and 1: how do you amplify, measure and regulate a voltage, and how do you keep interference out?'],
       '18-5': ['Hoe maak je van één chip elke schakeling die je wilt, en wanneer laat je een eigen chip maken?', 'How do you turn one chip into any circuit you want, and when do you have your own chip made?'],
+      '18-6': ['Hoe rekent een quantumcomputer met qubits, waar is hij sneller dan een gewone computer en waarom is hij zo moeilijk te bouwen?', 'How does a quantum computer calculate with qubits, where is it faster than an ordinary computer and why is it so hard to build?'],
       '12': ['Hoe worden onderdelen zoals een stroomrem en een chip gemaakt?', 'How are parts like a brake and a chip made?'],
       '26-1': ['Hoe rekenden mensen met kralen, tandwielen, gaatjes en relais?', 'How did people calculate with beads, gears, holes and relays?'],
       '26-2': ['Hoe kreeg een computer zijn programma en zijn geheugen?', 'How did a computer get its program and its memory?'],

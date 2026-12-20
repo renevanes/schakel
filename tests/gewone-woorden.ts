@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Quantumcomputers van binnen (18-6) */
+  'achterdeurtjes', 'atoomkernen', 'bell-ongelijkheid', 'besturingselektronica', 'briefjes', 'considerable', 'continued', 'controlled', 'cubed', 'dataqubits', 'diffusiestap', 'dilution', 'doelqubit', 'draairichting', 'energietrappen', 'exponentiële', 'fasedraaiingen', 'herhalend', 'herhalingscode', 'hulpqubit', 'ineenstorting', 'inequality', 'josephsonjunctie', 'kettingbreuk', 'kickback', 'koelvermogen', 'kopieermachine', 'loopholes', 'meetrichtingen', 'microgolven', 'nabootst', 'no-cloning', 'omrekent', 'omvallende', 'opgeblazen', 'overhead', 'pariteitscontrole', 'petabyte', 'physicist', 'pincet', 'puffed-up', 'quantumaanpak', 'quantumcircuit', 'quantumdot', 'quantumnetwerk', 'quantumwereld', 'rekentrucs', 'rydberg-toestand', 'simulates', 'standaardbasis', 'stuurqubit', 'teleported', 'teleporteerde', 'terugslag', 'tweezers', 'unitair', 'unitary', 'verdunningskoelkast', 'zoekraakt',
   /* Energie en elektriciteit: het verhaal, Wat energie is en Warmte (20 dec 2026) */
   'afvoerwater', 'arbeid', 'autumn', 'barbecue', 'barbecuetangen', 'barrel', 'boterhammen', 'bouncy', 'broeikasgassen', 'bulbs', 'computerchip', 'concentrated', 'cubes', 'cyclist', 'datacentra', 'digesting', 'dominoes', 'dominostenen', 'douchen', 'douchewarmtewisselaar', 'douchewater', 'drainage', 'drank', 'draughty', 'driehonderdste', 'duurzaam', 'efficiencies', 'emissions', 'energiegebruikers', 'energiemeter', 'energieslurpende', 'energy-hungry', 'flatgebouwen', 'flinterdun', 'fusing', 'garment', 'gebracht', 'geconcentreerde', 'gloeilampen', 'grondwarmtepomp', 'halte', 'herfst', 'hernieuwbare', 'heteluchtballon', 'hometrainer', 'ijsblokjes', 'insulates', 'inventions', 'kerncentrales', 'ketel', 'kier', 'kilocalorie', 'kledingstuk', 'kleurenbeeld', 'kogellagers', 'kozijn', 'laboratoria', 'laboratories', 'lampverpakking', 'leidingwater', 'lichaamswarmte', 'lubricating', 'luchtdeeltjes', 'luchtspleetjes', 'luchtwarmtepomp', 'maalsteen', 'millstone', 'mok', 'nachtlucht', 'natuurkundigen', 'opstijgende', 'optilt', 'opvult', 'opwarmde', 'ovenwant', 'paddle', 'panes', 'physicists', 'pleasanter', 'poker', 'poldermolen', 'pook', 'preheat', 'prettigere', 'rendementen', 'ruiten', 'sandwiches', 'sauna', 'schoepenrad', 'showering', 'smeerolie', 'solids', 'sprint', 'stilzit', 'stuiterbal', 'sustainable', 'tochtige', 'tongs', 'uitdrukken', 'uitgestraalde', 'uitsterft', 'uitstoot', 'uitvindingen', 'uninsulated', 'uraniumkernen', 'usefully', 'vallend', 'ventilatiesysteem', 'ventilation', 'verrichten', 'verteren', 'verwarm', 'vieze', 'voorverwarmen', 'warmed', 'warmere', 'warmtebuffer', 'warmtecamera', 'warmtepasta', 'warmteterugwinning', 'watertemperatuur', 'wielrenner', 'winterdagen', 'zaag', 'zonne-energie',
   /* Ruimtevaart uitgerekend 2 */
@@ -281,6 +283,8 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  /* Quantumcomputers van binnen (18-6) */
+  'Bloch', 'Felix', 'Josephson', 'Lov', 'Pauli', 'Wolfgang', 'Rydberg',
   /* Ruimtevaart uitgerekend */
   'Dipping', 'Huygens', 'Juno', 'Uranus', 'Venus',
   /* Pc instellen en storingen */
