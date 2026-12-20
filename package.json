@@ -16,6 +16,8 @@
     "prebuild": "node scripts/lijsten.mjs",
     "build": "tsc --noEmit && vite build",
     "build:organisatie": "node scripts/lijsten.mjs && tsc --noEmit && vite build --mode organisatie && node scripts/pakket.mjs organisatie",
+    "organisatie:nieuw": "node scripts/organisatie.mjs nieuw",
+    "organisatie:controle": "node scripts/lijsten.mjs && node scripts/organisatie.mjs controle",
     "preview": "vite preview",
     "pretest": "node scripts/lijsten.mjs",
     "test": "vitest run",
