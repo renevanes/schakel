@@ -1,0 +1,61 @@
+/**
+ * Tekeningen bij uitgebreide lessen van Ruimtevaart. Zelfgetekende SVG, viewBox 240 × 120.
+ * lesson-art-uitbreiding.ts voegt dit samen met de andere delen.
+ */
+import { L, arrow, bars, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp';
+import { tx } from './term-art';
+
+const aarde = (x: number, y: number, r = 26): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="part"/>';
+const baan = (x: number, y: number, rx: number, ry: number): string => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" class="w fine"/>';
+const raket = (x: number, y: number): string => box(x - 8, y, 16, 50, 'paper', 6) + line('M' + (x - 8) + ' ' + (y + 12) + 'L' + x + ' ' + (y - 10) + 'L' + (x + 8) + ' ' + (y + 12), 'w');
+
+export const UITBREIDING_RUIMTE: Record<string, Art[]> = {
+  'ruimte-hoe-een-raket-omhoog-komt': [
+    [['Een tank brandstof, een tank zuurstof, samen in de motor.', 'A tank of fuel, a tank of oxygen, together in the engine.'],
+      box(60, 10, 50, 44, 'part', 4) + box(60, 58, 50, 34, 'paper', 4) + tx(85, 36, L('brandstof', 'fuel'), 'mid tiny') + tx(85, 79, L('zuurstof', 'oxygen'), 'mid tiny') + line('M110 32H140V96M110 75H130V96', 'w') + line('M124 96L118 112H152L146 96Z', 'w') + dot(135, 114, 'hot', 5)],
+    [['Hoe harder het gas eruit spuit, hoe meer duw per kilo.', 'The harder the gas sprays out, the more push per kilo.'],
+      bars([[L('zacht', 'gentle'), 40, '1 km/s'], [L('kerosine', 'kerosene'), 90, '3 km/s'], [L('waterstof', 'hydrogen'), 110, L('4,4 km/s', '4.4 km/s'), 'hot']])],
+  ],
+  'ruimte-waarom-een-raket-in-stukken-gaat': [
+    [['Bij elk extra stuk horen motoren, tanks en een manier om los te komen.', 'Every extra stage needs engines, tanks and a way to come loose.'],
+      [0, 1, 2].map((i) => box(40 + i * 60, 20 + i * 12, 40, 80 - i * 24, i === 2 ? 'hot' : 'paper', 4) + line('M' + (48 + i * 60) + ' ' + (100 - i * 12) + 'h24', 'w')).join('')],
+    [['De eerste trap draait om, remt en landt op een schip.', 'The first stage turns around, brakes and lands on a ship.'],
+      line('M20 100Q60 10 120 30Q170 50 180 92', 'w fine') + raket(180, 40) + box(150, 100, 60, 10, 'part', 2) + dot(180, 96, 'hot', 4)],
+  ],
+  'ruimte-vallen-en-toch-missen': [
+    [['Onderin het snelst, bovenin het langzaamst.', 'Fastest at the bottom, slowest at the top.'],
+      aarde(70, 60, 22) + baan(110, 60, 92, 42) + dot(26, 60, 'hot', 6) + dot(202, 60, 'part', 6) + tx(26, 92, L('snel', 'fast'), 'mid tiny') + tx(202, 92, L('traag', 'slow'), 'mid tiny')],
+    [['Een rondje van één dag: de satelliet hangt stil boven hetzelfde punt.', 'A lap of one day: the satellite hangs still above the same point.'],
+      aarde(120, 60, 22) + '<circle cx="120" cy="60" r="50" class="w fine"/>' + dot(170, 60, 'hot', 6) + line('M142 60H164', 'w') + tx(120, 116, L('36 000 km', '36,000 km'), 'mid tiny')],
+  ],
+  'ruimte-wat-satellieten-doen': [
+    [['Veel kleine satellieten dichtbij in plaats van één ver weg.', 'Many small satellites close by instead of one far away.'],
+      line('M10 104H230', 'w') + Array.from({ length: 9 }, (_, i) => dot(20 + i * 25, 64, 'part', 4)).join('') + dot(120, 14, 'hot', 7) + box(110, 92, 20, 12, 'paper', 2)],
+    [['Laag valt hij terug, hoog gaat hij naar een parkeerbaan.', 'Low it falls back, high it goes to a parking orbit.'],
+      aarde(60, 60, 24) + '<circle cx="60" cy="60" r="34" class="w fine"/>' + arrow(86, 80, 74, 70, 'arrow hot') + '<circle cx="60" cy="60" r="52" class="w fine"/>' + '<circle cx="60" cy="60" r="58" class="w fine"/>' + arrow(112, 50, 118, 46)],
+  ],
+  'ruimte-hoe-je-telefoon-weet-waar-je-bent': [
+    [['Vier systemen: veel meer satellieten om uit te kiezen.', 'Four systems: many more satellites to choose from.'],
+      [['GPS', 30], ['Galileo', 90], ['Glonass', 150], ['Beidou', 210]].map(([s, x]) => dot(+x, 30, 'part', 6) + tx(+x, 56, String(s), 'mid tiny') + line('M' + x + ' 64L120 96', 'w fine')).join('') + box(110, 92, 20, 24, 'chip', 3)],
+    [['De mast vertelt waar de satellieten staan: sneller een plek.', 'The mast tells where the satellites are: a fix faster.'],
+      line('M40 100L50 30L60 100M44 70H56', 'w') + wave(64, 50, 60, 6, 4) + box(130, 40, 26, 44, 'chip', 4) + dot(200, 24, 'part', 6) + dot(210, 60, 'part', 6) + line('M200 30L160 50M210 60L160 62', 'w fine')],
+  ],
+  'ruimte-leven-in-het-ruimtestation': [
+    [['Zonder zwaartekracht wordt een vlam een bolletje.', 'Without gravity a flame becomes a little ball.'],
+      line('M60 100Q48 70 60 30Q72 70 60 100Z', 'hot') + tx(60, 116, L('aarde', 'Earth'), 'mid tiny') + dot(170, 66, 'hot', 18) + tx(170, 116, L('station', 'station'), 'mid tiny')],
+    [['Water langs de wand houdt straling tegen.', 'Water along the wall stops radiation.'],
+      box(80, 20, 90, 80, 'paper', 6) + [0, 1, 2].map((i) => box(84, 24 + i * 25, 12, 22, 'part', 3)).join('') + [24, 50, 76].map((y) => arrow(20, y, 76, y + 4, 'arrow hot')).join('')],
+  ],
+  'ruimte-praten-met-een-ruimtesonde': [
+    [['Eén plan per dag; onderweg kiest de rover zelf.', 'One plan a day; on the way the rover decides itself.'],
+      box(14, 40, 50, 40, 'paper', 4) + arrow(66, 60, 104, 60) + box(108, 50, 40, 22, 'chip', 4) + line('M150 60Q170 30 190 60T226 60', 'w') + dot(190, 46, 'hot', 7)],
+    [['De rover zendt naar een satelliet boven Mars, die zendt naar de aarde.', 'The rover sends to a satellite above Mars, which sends to Earth.'],
+      '<circle cx="50" cy="96" r="20" class="hot"/>' + box(44, 70, 12, 8, 'chip', 2) + dot(110, 30, 'part', 6) + arrow(54, 68, 104, 34) + arrow(116, 30, 196, 60, 'arrow hot') + aarde(214, 74, 16)],
+  ],
+  'ruimte-landen-op-mars': [
+    [['De lander vergelijkt wat hij ziet met de kaart en schuift op.', 'The lander compares what it sees with the map and moves over.'],
+      line('M10 104H230', 'w') + [40, 70, 100].map((x) => dot(x, 100, 'part', 6)).join('') + dot(170, 30, 'paper', 8) + arrow(170, 40, 190, 92, 'arrow hot') + box(176, 96, 30, 6, 'on', 2)],
+    [['Op de Maan alles met raketten, op Mars eerst de lucht.', 'On the Moon all with rockets, on Mars the air first.'],
+      bars([[L('Maan', 'Moon'), 110, L('motor', 'engine'), 'hot'], [L('Mars', 'Mars'), 30, L('motor', 'engine'), 'hot'], [L('Mars', 'Mars'), 80, L('lucht', 'air')]])],
+  ],
+};
