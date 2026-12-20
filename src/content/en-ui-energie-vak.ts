@@ -1,4 +1,4 @@
-/** Engelse schermteksten van Energie uitgerekend (Hoe apparaten werken, deel 29-12). De sleutel is de Nederlandse brontekst; en-ui.ts neemt ze over. */
+/** Engelse schermteksten van Energie uitgerekend (Energie en elektriciteit, deel 42-7). De sleutel is de Nederlandse brontekst; en-ui.ts neemt ze over. */
 export const UI_ENERGIE_VAK: Record<string, string> = {
   "Een accu van ": "A battery of ",
   " volt en ": " volts and ",

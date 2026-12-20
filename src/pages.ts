@@ -297,7 +297,7 @@ export function renderPath(arg: string, selected?: number): void {
   /* Rekenen met lampjes was eerst een eigen pad; het is nu een extra route in Computer bouwen. */
   if (key === 'rekenen') { location.replace('#hoofdstuk-' + REKEN_CHAPTER_ID); return; }
   /* De veiligheidsdelen van Netwerk staan sinds 18 dec 2026 in het pad Beveiliging (hoofdstuk Jezelf beschermen). Grote hoofdstukken zijn toen in delen gesplitst. */
-  const verhuisd: Record<string, string> = { 'netwerk/13-2': 'beveiliging/39-1', 'netwerk/13-3': 'beveiliging/39-2', 'netwerk/13-6': 'beveiliging/39-4', 'samenstellen/11-2': 'samenstellen/11-1', 'computer/9': 'computer/9-1', 'computer/16': 'computer/16-1', 'computer/18': 'computer/18-1', 'computer/26': 'computer/26-1', 'computer/30': 'computer/30-1', 'ruimtevaart/38': 'ruimtevaart/38-1' };
+  const verhuisd: Record<string, string> = { 'netwerk/13-2': 'beveiliging/39-1', 'netwerk/13-3': 'beveiliging/39-2', 'netwerk/13-6': 'beveiliging/39-4', 'samenstellen/11-2': 'samenstellen/11-1', 'computer/9': 'computer/9-1', 'computer/16': 'computer/16-1', 'computer/18': 'computer/18-1', 'computer/26': 'computer/26-1', 'computer/30': 'computer/30-1', 'ruimtevaart/38': 'ruimtevaart/38-1', 'apparaten/29-6': 'energie/42-3', 'apparaten/29-13': 'energie/42-4', 'apparaten/29-14': 'energie/42-5', 'apparaten/29-7': 'energie/42-6', 'apparaten/29-12': 'energie/42-7' };
   if (verhuisd[arg]) { location.replace('#pad-' + verhuisd[arg]); return; }
   /* De vijf bordjespaden (Programmeren, Robots, Sensoren, Pico, ESP32) zijn sinds 18 dec 2026 samen het pad Zelf apparaten maken. */
   if (OUDE_PADEN.includes(key)) { const ch = sub0 && OUDE_HOOFDSTUKKEN[key + '/' + sub0]; location.replace('#pad-maken' + (ch ? '/' + ch : '')); return; }

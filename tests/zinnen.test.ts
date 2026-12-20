@@ -14,7 +14,7 @@ const files: string[] = [];
   for (const f of readdirSync(d)) {
     const p = join(d, f);
     if (statSync(p).isDirectory()) walk(p);
-    else if (f.endsWith('.ts') && !f.startsWith('en')) files.push(p);
+    else if (f.endsWith('.ts') && !/^en[.-]/.test(f)) files.push(p);
   }
 })('src');
 

@@ -1,6 +1,6 @@
 /**
- * Pad Hoe apparaten werken (keuze Rene, 15 dec 2026): kijklessen over geluid, radio, beeld, schermen, energie en
- * de apparaten om je heen. Eén hoofdstuk met delen (APP_PARTS), net als Hoe AI werkt; elk deel eindigt met een mijlpaal.
+ * Pad Hoe apparaten werken (keuze Rene, 15 dec 2026): kijklessen over geluid, radio, beeld, schermen en
+ * de apparaten om je heen. De delen over energie staan sinds 20 dec 2026 in het pad Energie en elektriciteit (energie-lessen.ts). Eén hoofdstuk met delen (APP_PARTS), net als Hoe AI werkt; elk deel eindigt met een mijlpaal.
  * Elke les heeft uitleg op drie niveaus (levels: bouwer = Met vakwoorden, maker = Technisch), een tekening per kaart
  * (lesson-art-apparaten.ts), een eigen proefje (apparaten.ts, rekenregels in apparaten-core.ts) en vragen.
  * Teksten staan als [Nederlands, Engels].
@@ -18,23 +18,18 @@ export const APP_CHAPTER = {
   icon: 'sound',
 };
 
-/** De delen van het hoofdstuk, elk met een eigen mijlpaal op de padpagina (sleutel '29-1', '29-2' ...). */
+/** De delen van het hoofdstuk, elk met een eigen mijlpaal op de padpagina (sleutel '29-1', '29-2' ...). De nummers 6, 7 en 12 tot 14 waren de delen over energie. */
 export const APP_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
   { title: ['Geluid', 'Sound'], sub: ['Wat geluid is, hoe je oor werkt en hoe een luidspreker, een toon en een versterker werken', 'What sound is, how your ear works and how a loudspeaker, a tone and an amplifier work'], first: 'app-wat-geluid-is' },
   { title: ['Geluid als getallen', 'Sound as numbers'], sub: ['Hoe een golf getallen wordt, hoe die weer geluid worden en hoe een liedje klein genoeg wordt om te streamen', 'How a wave becomes numbers, how they become sound again and how a song gets small enough to stream'], first: 'app-meten-op-vaste-tijden' },
   { title: ['Radio', 'Radio'], sub: ['Golven zonder lucht, zender en draaggolf, AM en FM, afstemmen, de ontvanger, digitale radio en wifi', 'Waves without air, transmitter and carrier, AM and FM, tuning, the receiver, digital radio and wifi'], first: 'app-golven-zonder-lucht' },
   { title: ['Beeld', 'Pictures'], sub: ['Hoe je oog ziet, pixels, kleur uit drie lampjes, beweging, de camera en beeld kleiner maken', 'How your eye sees, pixels, colour from three lights, movement, the camera and making pictures smaller'], first: 'app-hoe-je-oog-ziet' },
   { title: ['Televisie en schermen', 'TV and screens'], sub: ['Lijn voor lijn, het beeldsignaal, LCD, OLED, beeld over een kabel, van uitzending tot stream en het aanraakscherm', 'Line by line, the video signal, LCD, OLED, pictures over a cable, from broadcast to stream and the touchscreen'], first: 'app-lijn-voor-lijn' },
-  { title: ['Batterijen en accu’s', 'Batteries and rechargeables'], sub: ['Wat er in een batterij gebeurt, de accu, soorten batterijen en waarom een accu slijt', 'What happens inside a battery, the rechargeable battery, kinds of batteries and why a battery wears out'], first: 'app-wat-er-in-een-batterij-gebeurt' },
-  { title: ['Stroom in huis', 'Power at home'], sub: ['Watt en kilowattuur, het stopcontact, veilig met stroom en de oplader', 'Watts and kilowatt-hours, the socket, safety with electricity and the charger'], first: 'app-watt-en-kilowattuur', nr: 13 },
-  { title: ['Zon, wind en het stroomnet', 'Sun, wind and the power grid'], sub: ['Het stroomnet, zonnepanelen, windmolens, energie opslaan, het net in balans en de slimme meter', 'The power grid, solar panels, wind turbines, storing energy, a balanced grid and the smart meter'], first: 'app-het-stroomnet', nr: 14 },
-  { title: ['Magneten en motoren', 'Magnets and motors'], sub: ['Hoe stroom een magneet maakt, hoe een motor draait, hoe een dynamo stroom maakt, hoe een motor precies naar een stand gaat en hoe een elektrische fiets en auto rijden', 'How current makes a magnet, how a motor turns, how a dynamo makes electricity, how a motor goes exactly to a position and how an e-bike and an electric car run'], first: 'app-stroom-maakt-een-magneet' },
-  { title: ['Apparaten in huis', 'Appliances at home'], sub: ['Hoe de magnetron, de inductieplaat, de koelkast, de wasmachine en de afstandsbediening werken', 'How the microwave, the induction hob, the fridge, the washing machine and the remote control work'], first: 'app-de-magnetron' },
-  { title: ['Waar ben je?', 'Where are you?'], sub: ['Hoe GPS je plek uitrekent, hoe sonar en radar met een echo meten en hoe je telefoon voelt hoe hij staat', 'How GPS works out your place, how sonar and radar measure with an echo and how your phone senses which way it is held'], first: 'app-gps-en-satellieten' },
-  { title: ['Je telefoon van binnen', 'Inside your phone'], sub: ['Welke apparaten er samen in je telefoon zitten, hoe een foto in je galerij komt en hoe je met pas of telefoon betaalt', 'Which devices sit together in your phone, how a photo gets into your gallery and how you pay with a card or phone'], first: 'app-alles-in-je-zak' },
+  { title: ['Apparaten in huis', 'Appliances at home'], sub: ['Hoe de magnetron, de inductieplaat, de koelkast, de wasmachine en de afstandsbediening werken', 'How the microwave, the induction hob, the fridge, the washing machine and the remote control work'], first: 'app-de-magnetron', nr: 8 },
+  { title: ['Waar ben je?', 'Where are you?'], sub: ['Hoe GPS je plek uitrekent, hoe sonar en radar met een echo meten en hoe je telefoon voelt hoe hij staat', 'How GPS works out your place, how sonar and radar measure with an echo and how your phone senses which way it is held'], first: 'app-gps-en-satellieten', nr: 9 },
+  { title: ['Je telefoon van binnen', 'Inside your phone'], sub: ['Welke apparaten er samen in je telefoon zitten, hoe een foto in je galerij komt en hoe je met pas of telefoon betaalt', 'Which devices sit together in your phone, how a photo gets into your gallery and how you pay with a card or phone'], first: 'app-alles-in-je-zak', nr: 10 },
   { title: ['Kijken in je lichaam', 'Looking inside your body'], sub: ['De röntgenfoto, de echo, de MRI-scanner, je hartslag meten en het gehoorapparaat', 'The X-ray, the ultrasound scan, the MRI scanner, measuring your heartbeat and the hearing aid'], first: 'app-een-rontgenfoto', nr: 15 },
-  { title: ['Signalen uitgerekend', 'Signals worked out'], sub: ['Decibel, golven uit elkaar halen, filters, modulatie, hoeveel bits erdoor passen en beeld in blokjes, met de sommen erbij', 'Decibels, taking waves apart, filters, modulation, how many bits fit through and pictures in blocks, with the sums'], first: 'app-vak-decibel-en-gehoor' },
-  { title: ['Energie uitgerekend', 'Energy worked out'], sub: ['Een accu doorgerekend, verlies in de draad, een motor regelen en het beste punt van een zonnepaneel, met de sommen erbij', 'A battery worked out, loss in the wire, controlling a motor and the best point of a solar panel, with the sums included'], first: 'app-vak-accu-doorgerekend' },
+  { title: ['Signalen uitgerekend', 'Signals worked out'], sub: ['Decibel, golven uit elkaar halen, filters, modulatie, hoeveel bits erdoor passen en beeld in blokjes, met de sommen erbij', 'Decibels, taking waves apart, filters, modulation, how many bits fit through and pictures in blocks, with the sums'], first: 'app-vak-decibel-en-gehoor', nr: 11 },
 ];
 
 /** Onweer: hoeveel seconden tussen bliksem en donder, per ronde van het proefje. */
@@ -180,117 +175,6 @@ export const TV_STAPPEN: Words[] = [
 ];
 /** Les Het aanraakscherm: de kruispunten om aan te raken, als [rij, kolom] vanaf 0 in een rooster van 6 bij 6. */
 export const AANRAAK_DOELEN: [number, number][] = [[1, 4], [3, 2], [5, 0]];
-/** Les Wat er in een batterij gebeurt: apparaten en de spanning die ze nodig hebben; elke cel geeft CEL_VOLT. */
-export const CEL_VOLT = 1.5;
-export const BATTERIJ_DOELEN: { what: Words; volt: number }[] = [
-  { what: ['Zaklamp', 'Torch'], volt: 3 },
-  { what: ['Speelgoedauto', 'Toy car'], volt: 4.5 },
-  { what: ['Rookmelder', 'Smoke detector'], volt: 9 },
-];
-/** Les De accu: een telefoonaccu en wat hij bij elk gebruik geeft, in milliampère. */
-export const ACCU_MAH = 4000;
-export const ACCU_GEBRUIK: { what: Words; ma: number }[] = [
-  { what: ['Filmpje kijken met het scherm aan', 'Watching a video with the screen on'], ma: 400 },
-  { what: ['Een zwaar spel spelen', 'Playing a demanding game'], ma: 800 },
-  { what: ['In je zak met het scherm uit', 'In your pocket with the screen off'], ma: 20 },
-];
-export const ACCU_KEUZES = [5, 10, 50, 200];
-/** Les Soorten batterijen: mag hij aan de lader (true) of niet? */
-export const OPLADEN_MAG: { what: Words; mag: boolean }[] = [
-  { what: ['Een gewone penlite met alkaline op het etiket', 'An ordinary AA battery with alkaline on the label'], mag: false },
-  { what: ['Een oplaadbare penlite van 1,2 volt', 'A rechargeable 1.2-volt AA battery'], mag: true },
-  { what: ['De knoopcel uit een autosleutel', 'The button cell from a car key'], mag: false },
-  { what: ['De accu van je telefoon', 'The battery of your phone'], mag: true },
-  { what: ['De blokbatterij uit een rookmelder', 'The block battery from a smoke detector'], mag: false },
-  { what: ['De accu van een elektrische tandenborstel', 'The battery of an electric toothbrush'], mag: true },
-];
-/** Les Waarom een accu slijt: powerbanks (milliampère-uur, volt) en de wattuur waaruit je kiest. Tot POWERBANK_MAX mag hij mee. */
-export const POWERBANKS: { mah: number; volt: number }[] = [{ mah: 10000, volt: 3.6 }, { mah: 20000, volt: 3.7 }, { mah: 50000, volt: 3.6 }];
-export const POWERBANK_KEUZES = [36, 74, 180, 360, 740];
-export const POWERBANK_MAX = 100;
-/** Les Watt en kilowattuur: apparaten met hun watt en uren per dag. */
-export const KWH_APPARATEN: { what: Words; w: number; uur: number }[] = [
-  { what: ['Waterkoker, 6 minuten', 'Kettle, 6 minutes'], w: 2000, uur: 0.1 },
-  { what: ['Ledlamp, 5 uur', 'LED lamp, 5 hours'], w: 8, uur: 5 },
-  { what: ['Laptop, 8 uur', 'Laptop, 8 hours'], w: 50, uur: 8 },
-  { what: ['Wasdroger, 1 uur', 'Tumble dryer, 1 hour'], w: 2000, uur: 1 },
-];
-export const KWH_KEUZES = [0.04, 0.2, 0.4, 2];
-/** Les Stroom uit het stopcontact: de top van de golf in volt, en de momenten (ms) om te vinden. */
-export const WISSEL_TOP = 325;
-export const WISSEL_DOELEN: { what: Words; ms: number }[] = [
-  { what: ['de top', 'the peak'], ms: 5 },
-  { what: ['het nulpunt in het midden', 'the zero point in the middle'], ms: 10 },
-  { what: ['het dal', 'the trough'], ms: 15 },
-];
-/** Les Transformator en oplader: de eerste spoel en de spanningen om te maken. */
-export const TRAFO = { wikkelingen: 460, volt: 230 };
-export const TRAFO_DOELEN = [12, 5];
-/** Les Veilig met stroom thuis: wat grijpt in (een van BEVEILIGINGEN)? */
-export const BEVEILIGINGEN: Words[] = [['Zekering', 'Fuse'], ['Aardlekschakelaar', 'Residual current device'], ['Aarde', 'Earth']];
-export const BEVEILIG_RONDES: { wat: Words; b: number }[] = [
-  { wat: ['De oven, de waterkoker en de wasdroger staan tegelijk aan op één groep.', 'The oven, the kettle and the tumble dryer are on at the same time on one group.'], b: 0 },
-  { wat: ['Iemand raakt een kapot snoer aan, en de stroom gaat door hem naar de vloer.', 'Someone touches a broken cord, and the current goes through them to the floor.'], b: 1 },
-  { wat: ['Binnen in de wasmachine raakt een losse draad de metalen kast. Wat voert de stroom van de kast weg?', 'Inside the washing machine a loose wire touches the metal case. What carries the current away from the case?'], b: 2 },
-  { wat: ['In een oud snoer raken de twee draden elkaar, en de stroom schiet in één klap omhoog.', 'In an old cord the two wires touch, and the current shoots up in one go.'], b: 0 },
-  { wat: ['Een föhn valt in een wasbak vol water, en er lekt stroom weg door het water.', 'A hairdryer falls into a basin full of water, and current leaks away through the water.'], b: 1 },
-];
-/** Les Het stroomnet: de stappen in de goede volgorde. */
-export const NET_STAPPEN: Words[] = [
-  ['De centrale of het windpark maakt stroom', 'The power station or wind farm makes electricity'],
-  ['Een transformator zet hem op 380 000 volt', 'A power transformer steps it up to 380,000 volts'],
-  ['Hoogspanningsmasten voeren hem door het land', 'High-voltage pylons carry it across the country'],
-  ['Een onderstation zet hem omlaag voor de regio', 'A substation steps it down for the region'],
-  ['Het wijkstation zet hem omlaag naar 230 volt', 'The neighbourhood station steps it down to 230 volts'],
-  ['Een kabel onder de stoep brengt hem naar je stopcontact', 'A cable under the pavement brings it to your socket'],
-];
-/** Les Het zonnepaneel: hoe hoog de zon staat (graden), eerst zomer dan winter. */
-export const ZON_HOOGTES = [60, 15];
-/** Les Zonnestroom over de dag en het jaar: een thuisbatterij van THUIS_ACCU kWh, en per dag wat er overdag over is en wat het huis 's avonds nodig heeft (kWh). */
-export const THUIS_ACCU = 5;
-export const THUIS_DAGEN: { what: Words; over: number; avond: number }[] = [
-  { what: ['Een zonnige dag in juni', 'A sunny day in June'], over: 8, avond: 4 },
-  { what: ['Een grijze dag in december', 'A grey day in December'], over: 2, avond: 5 },
-  { what: ['Een zonnige dag, en ’s avonds laadt de auto', 'A sunny day, and the car charges in the evening'], over: 9, avond: 7 },
-];
-export const THUIS_KEUZES = [0, 1, 2, 3, 4, 5];
-/** Les De windmolen: vanaf welke wind hij draait, vol vermogen haalt en stilgezet wordt (m/s). */
-export const WIND = { start: 3, vol: 12, storm: 25 };
-/** Les Energie opslaan: is het goed voor uren (true) of voor weken en langer (false)? */
-export const OPSLAG_DUUR: { what: Words; uren: boolean }[] = [
-  { what: ['Een thuisaccu', 'A home battery'], uren: true },
-  { what: ['Waterstof in een leeg gasveld', 'Hydrogen in an empty gas field'], uren: false },
-  { what: ['Een accupark naast een zonnepark', 'A battery park next to a solar park'], uren: true },
-  { what: ['Een stuwmeer in de bergen van Noorwegen', 'A reservoir in the mountains of Norway'], uren: false },
-  { what: ['De accu van een auto aan de laadpaal', 'The battery of a car at the charging point'], uren: true },
-  { what: ['Zomerwarmte in de grond voor de winter', 'Summer heat in the ground for the winter'], uren: false },
-];
-/** Les Vraag en aanbod: per moment de vraag en wat zon en wind geven, in gigawatt. */
-export const NET_RONDES: { what: Words; vraag: number; zon: number; wind: number }[] = [
-  { what: ['Ochtend', 'Morning'], vraag: 12, zon: 0, wind: 3 },
-  { what: ['Zonnige middag', 'Sunny afternoon'], vraag: 14, zon: 6, wind: 3 },
-  { what: ['Winderige middag', 'Windy afternoon'], vraag: 11, zon: 6, wind: 4 },
-  { what: ['Etenstijd', 'Dinner time'], vraag: 16, zon: 4, wind: 4 },
-];
-/** Les Stroom maakt een magneet: hoeveel paperclips de magneet moet tillen, in deze volgorde. */
-export const CLIP_DOELEN = [1, 3, 5];
-/** Les De elektromotor: hoeveel halve slagen de spoel moet maken. */
-export const MOTOR_HALVE_SLAGEN = 4;
-/** Les De dynamo: de frequentie van het stopcontact. */
-export const DYNAMO_DOEL = 50;
-/** Les Stappenmotor en servo: stappen per rondje, de hoeken om te draaien en de keuzes. */
-export const STAPPEN_RONDJE = 200;
-export const STAP_HOEKEN = [90, 180, 9];
-export const STAP_KEUZES = [5, 50, 100, 200];
-/** Les De elektrische fiets en auto: kost dit moment stroom (true) of laadt het de accu bij (false)? */
-export const RIT_MOMENTEN: { what: Words; kost: boolean }[] = [
-  { what: ['Optrekken bij het stoplicht', 'Pulling away at the traffic light'], kost: true },
-  { what: ['Afremmen voor het stoplicht', 'Slowing down for the traffic light'], kost: false },
-  { what: ['Bergop fietsen met de hoogste hulpstand', 'Cycling uphill on the highest help setting'], kost: true },
-  { what: ['Een lange helling af, met de voet van het gaspedaal', 'Down a long slope, with your foot off the accelerator'], kost: false },
-  { what: ['Hard rijden op de snelweg', 'Driving fast on the motorway'], kost: true },
-  { what: ['Uitrollen naar een rotonde', 'Coasting towards a roundabout'], kost: false },
-];
 /* Deel Apparaten in huis */
 /** Magnetron: hoeveel water en hoeveel watt; 80 graden opwarmen (van 20 naar 100). */
 export const MAGNETRON_RONDES: { ml: number; watt: number }[] = [{ ml: 250, watt: 800 }, { ml: 500, watt: 800 }, { ml: 250, watt: 200 }];

@@ -3,6 +3,7 @@ import { UI_BEVEILIGING } from './en-ui-beveiliging';
 import { UI_RUIMTEVAART } from './en-ui-ruimtevaart';
 import { UI_DRAADLOOS } from './en-ui-draadloos';
 import { UI_ENERGIE_VAK } from './en-ui-energie-vak';
+import { UI_ENERGIE } from './en-ui-energie';
 import { UI_WEB } from './en-ui-web';
 import { UI_VERDIEPING } from './en-ui-verdieping';
 import { UI_AI_SCHAAL } from './en-ui-ai-schaal';
@@ -12,6 +13,7 @@ export const ui: Record<string, string> = {
   ...UI_RUIMTEVAART,
   ...UI_DRAADLOOS,
   ...UI_ENERGIE_VAK,
+  ...UI_ENERGIE,
   ...UI_WEB,
   ...UI_VERDIEPING,
   ...UI_AI_SCHAAL,
@@ -157,7 +159,6 @@ export const ui: Record<string, string> = {
   "Een heel rondje is 360 graden en 200 stappen.": "A whole turn is 360 degrees and 200 steps.",
   " stappen van 1,8 graad is ": " steps of 1.8 degrees is ",
   "Tel de pulsjes, en je weet precies waar hij staat.": "Count the pulses, and you know exactly where it is.",
-  "Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien, waar de stroom vandaan komt, hoe een motor draait, hoe apparaten in huis werken en wat er in je telefoon zit.": "You now know how sound and pictures become numbers, how a screen shows them, where electricity comes from, how a motor turns, how appliances at home work and what is inside your phone.",
   " ml water op ": " ml of water at ",
   " watt: hoe lang?": " watts: how long?",
   " seconden": " seconds",
