@@ -15,7 +15,7 @@ const makeArt = (slug: string, n: number): string => lessonArtNow().makeArt(slug
 import type { BoardSpot, PcLesson, PcWidget, Words } from './content/pc-lessen';
 import { BOARD_SPOTS } from './content/moederbord';
 import { KIJK_DATA, PC_CHAPTER_ID } from './content/kijk-index.gen';
-import { BOOT_START, BOOT_STEPS, MICRO_LINES, MICRO_OPS, MICRO_START, microRight, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick, type PcPick, type PcSlot } from './pc-core';
+import { BITS_DOEL, BITS_MAX, BITS_MIN, BITS_START, addressable, biggest, BOOT_START, BOOT_STEPS, MICRO_LINES, MICRO_OPS, MICRO_START, microRight, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick, type PcPick, type PcSlot } from './pc-core';
 import { icon, nameLinks } from './icons';
 import { kijkQuestion, questionStatus } from './question-core';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot } from './question-view';
@@ -71,6 +71,23 @@ const WIDGETS: Record<PcWidget, Widget> = {
         root.querySelector('[data-ghz]')!.textContent = num(ghz, 1);
         root.querySelector('[data-years]')!.innerHTML = t('Jouw computer is bezig: ') + '<b>' + num(years) + ' ' + t('jaar') + '</b>';
         if (years > 100) done();
+      };
+      input.oninput = show; show();
+    },
+  },
+  bits: {
+    html: () => '<label class="field pc-range"><span><b data-bits>' + BITS_START + '</b> ' + t('bits') + '</span><input type="range" min="' + BITS_MIN + '" max="' + BITS_MAX + '" step="1" value="' + BITS_START + '" data-bits-in></label>' +
+      '<p class="pc-bits-row">' + t('Grootste getal:') + ' <b class="pc-bits-num" data-bits-max></b></p><p class="pc-big">' + t('Werkgeheugen aan te wijzen:') + ' <b data-bits-mem></b></p><p class="say" role="status" data-bits-say></p>',
+    mount: (root, done) => {
+      const input = root.querySelector<HTMLInputElement>('[data-bits-in]')!;
+      const units = [t('byte'), t('kilobyte'), t('megabyte'), t('gigabyte')];
+      const show = () => {
+        const n = +input.value, mem = addressable(n);
+        root.querySelector('[data-bits]')!.textContent = String(n);
+        root.querySelector('[data-bits-max]')!.textContent = biggest(n).toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
+        root.querySelector('[data-bits-mem]')!.textContent = num(mem.n) + ' ' + units[mem.unit] + (lang === 'en' && mem.n !== 1 ? 's' : '');
+        root.querySelector('[data-bits-say]')!.textContent = n < BITS_DOEL ? t('Te weinig: 16 gigabyte past hier niet in.') : n > BITS_DOEL ? t('Dat past, maar kan het met minder bits?') : t('Precies genoeg: 34 bits wijzen 16 gigabyte aan.');
+        if (n === BITS_DOEL) done();
       };
       input.oninput = show; show();
     },

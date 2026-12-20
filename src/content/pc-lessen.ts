@@ -8,7 +8,7 @@ import { naarKijkles } from '../lessen/les';
 export type Words = [string, string];
 
 /** Het proefje op het scherm. Zie src/pc.ts. */
-export type PcWidget = 'speed' | 'dram' | 'flash' | 'mobo' | 'watt' | 'pixels' | 'boot' | 'builder' | 'micro';
+export type PcWidget = 'speed' | 'dram' | 'flash' | 'mobo' | 'watt' | 'pixels' | 'boot' | 'builder' | 'micro' | 'bits';
 /** De plekken op de plaat van het moederbord. */
 export type BoardSpot = 'cpu' | 'ram' | 'ssd' | 'pcie' | 'power' | 'chipset' | 'bios' | 'io';
 
@@ -48,7 +48,7 @@ export const PC_CHAPTER_ID = 9;
 export const PC_CHAPTER = { key: String(PC_CHAPTER_ID), title: ['Van jouw computer naar je laptop', 'From your computer to your laptop'] as Words, sub: ['Elk onderdeel van een gewone pc, en wat jij er al van bouwde', 'Every part of an ordinary PC, and what you already built of it'] as Words, icon: 'computer' };
 /** Twee delen, elk met een mijlpaal op de padpagina (sleutel '9-1', '9-2'). */
 export const PC_PARTS: { title: Words; sub: Words; first: string }[] = [
-  { title: ['Rekenen en onthouden in je laptop', 'Calculating and remembering in your laptop'], sub: ['De processor, microcode, werkgeheugen en opslag in een gewone laptop', 'The processor, microcode, memory and storage in an ordinary laptop'], first: 'pc-processor' },
+  { title: ['Rekenen en onthouden in je laptop', 'Calculating and remembering in your laptop'], sub: ['De processor, microcode, werkgeheugen, opslag en 32- of 64-bit in een gewone laptop', 'The processor, microcode, memory, storage and 32- or 64-bit in an ordinary laptop'], first: 'pc-processor' },
   { title: ['Van moederbord tot opstarten', 'From motherboard to starting up'], sub: ['Het moederbord, voeding en warmte, scherm en videokaart, opstarten en zelf een pc samenstellen', 'The motherboard, power and heat, screen and graphics card, starting up and putting your own PC together'], first: 'pc-moederbord' },
 ];
 

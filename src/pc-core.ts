@@ -125,3 +125,14 @@ export const microWord = (on: number[]): number => on.reduce((sum, i) => sum | (
 export const microRight = (filled: number[]): boolean[] => MICRO_OPS.map((op, i) => filled[i] === microWord(op.on));
 /** Laad staat al ingevuld als voorbeeld; de rest begint leeg. */
 export const MICRO_START = (): number[] => MICRO_OPS.map((op, i) => (i === 0 ? microWord(op.on) : 0));
+
+/** 32-bit en 64-bit: het grootste getal met n bits, en hoeveel bytes je met n adresbits aanwijst. */
+export const BITS_MIN = 4, BITS_MAX = 64, BITS_START = 8;
+/** Het doel van het proefje: zoveel adresbits zijn precies genoeg voor 16 gigabyte. */
+export const BITS_DOEL = 34;
+export const biggest = (bits: number): bigint => (1n << BigInt(bits)) - 1n;
+/** 2^bits bytes als een heel getal met een eenheid: 0 byte, 1 kilobyte, 2 megabyte, 3 gigabyte (elk 1024 keer zo groot). Boven de gigabyte blijft het gigabyte, zoals in de les. */
+export const addressable = (bits: number): { n: number; unit: number } => {
+  const unit = Math.min(3, Math.floor(bits / 10));
+  return { n: 2 ** (bits - unit * 10), unit };
+};
