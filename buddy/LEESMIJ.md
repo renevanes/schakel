@@ -128,3 +128,16 @@ Is het langer dan vijf minuten stil geweest, dan moet de kennis opnieuw in de ca
 `claude-opus-5-5` ongeveer dertig cent. Met `claude-haiku-5-5` kost elke vraag, ook de eerste, minder dan een cent.
 Een analyse kost een paar tientjes cent. `MAX_PER_DAG` houdt het totaal per dag in de hand. In de tabel `chats`
 staan per vraag de tokens (`invoer`, `uitvoer`), zodat je het gebruik kunt nakijken.
+
+## Lessen insturen voor de bibliotheek
+
+Dezelfde server neemt lessen aan die iemand met een Schakel-account vanuit de lesmaker instuurt (`src/lessen.ts`,
+tabel in `migrations/0005_lessen.sql`, uitleg in `docs/insturen.md`).
+
+- `POST /lessen` (met account, alleen de eigenaar): `{ map, naam, bestanden, toestemming: true }`. De server kijkt alleen
+  de vorm en de grootte na; de volledige controle draait in de lesmaker en in de workflow. Status *nieuw*.
+- `GET /lessen/mijn` en `DELETE /lessen/<id>` (terugtrekken zolang hij *nieuw* is).
+- Beheer, met de beheersleutel: `GET /beheer/lessen?status=nieuw` (met de bestanden) en `POST /beheer/lessen/<id>/status`
+  met `{ status: 'pr' | 'gepubliceerd' | 'afgewezen' | 'nieuw', pr? }`.
+- De workflow Ingestuurde lessen (`.github/workflows/inzendingen.yml`) gebruikt het geheim `MAATJE_BEHEER_SLEUTEL`,
+  hetzelfde dat Chatmaatje uitrollen als `BEHEER_SLEUTEL` aan de Worker geeft.
