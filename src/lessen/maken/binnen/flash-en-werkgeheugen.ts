@@ -33,7 +33,7 @@ export default les({
     {
       kop: ["Bewaren na een herstart", "Keeping after a restart"],
       tekst: ["Wil je iets onthouden na een herstart, zoals het wachtwoord van je wifi of de hoogste meting ooit, dan moet het in het flashgeheugen. Je programma kan daar zelf ook in schrijven, maar niet te vaak.", "If you want to remember something after a restart, like the password of your wifi or the highest measurement ever, it has to go in flash memory. Your program can write there itself too, but not too often."],
-      bouwer: ["Een stukje flashgeheugen kun je maar zo’n 10.000 tot 100.000 keer wissen. Schrijf je elke seconde een meting, dan is het na een paar dagen versleten. Bewaar daarom alleen wat echt moet, en niet vaker dan nodig.", "A piece of flash memory can only be erased around 10,000 to 100,000 times. If you write a measurement every second, it is worn out after a few days. So only keep what really has to be kept, and not more often than needed."],
+      bouwer: ["Een stukje flashgeheugen kun je maar zo’n 10.000 tot 100.000 keer wissen. Schrijf je elke seconde een meting op dezelfde plek, dan is dat stukje na een paar uur tot een dag versleten. Bewaar daarom alleen wat echt moet, en niet vaker dan nodig.", "A piece of flash memory can only be erased around 10,000 to 100,000 times. If you write a measurement to the same place every second, that piece is worn out after a few hours to a day. So only keep what really has to be kept, and not more often than needed."],
       maker: ["Flash wis je per blok van meestal 4 kilobyte, en een gewist blok bestaat uit enen. Een bestandssysteem op het bordje spreidt het schrijven over alle blokken, zodat ze gelijk slijten. Het ESP32-bordje bewaart kleine instellingen in een apart deel dat daar speciaal voor gemaakt is.", "Flash is erased per block of usually 4 kilobytes, and an erased block consists of ones. A file system on the board spreads the writing over all blocks, so they wear evenly. The ESP32 board keeps small settings in a separate part made especially for that."]
     }
   ],
@@ -64,7 +64,7 @@ export default les({
         ["De meting wordt dan elke keer een stukje minder precies", "The measurement then gets a bit less precise each time"]
       ],
       a: 0,
-      why: ["Na een paar dagen elke seconde schrijven is het versleten.", "After a few days of writing every second it is worn out."]
+      why: ["Elke seconde op dezelfde plek schrijven slijt een blok in een paar uur tot een dag.", "Writing to the same place every second wears out a block in a few hours to a day."]
     },
     {
       q: ["Wat staat er op de stapel? Kies er twee.", "What is on the stack? Choose two."],
