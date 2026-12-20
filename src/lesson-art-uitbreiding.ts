@@ -499,4 +499,48 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
     [['Een duwtje van 0,001 geeft 0,008 meer fout: helling 8.', 'A nudge of 0.001 gives 0.008 more error: slope 8.'],
       line('M20 104H220M20 104V10', 'w fine') + line('M30 96L210 20', 'sig') + line('M120 58H150V45', 'sig hot') + tx(135, 70, '0,001', 'mid tiny') + tx(176, 52, '0,008', 'mid tiny')],
   ],
+  'ai-vak-beginwaarden-en-normaliseren': [
+    [['Per stapel kijk je naar een kolom, per woord naar een rij.', 'Per batch you look at a column, per word at a row.'],
+      Array.from({ length: 20 }, (_, i) => box(30 + (i % 5) * 22, 14 + Math.floor(i / 5) * 22, 18, 18, 'paper', 2)).join('') + box(28, 12, 22, 88, 'w fine', 3).replace('class="w fine"', 'class="sig hot" fill="none"') + box(28, 56, 112, 22, 'w fine', 3).replace('class="w fine"', 'class="sig" fill="none"') + tx(190, 40, L('stapel', 'batch'), 'mid tiny') + tx(190, 70, L('woord', 'word'), 'mid tiny')],
+  ],
+  'ai-vak-leertempo-en-instellingen': [
+    [['Bij een breder model past een kleiner leertempo.', 'A wider model suits a smaller learning rate.'],
+      bars([[L('smal', 'narrow'), 110, '0,01'], [L('breed', 'wide'), 28, '0,0025']], 30, 40)],
+  ],
+  'ai-vak-leren-in-porties': [
+    [['Vier porties van 8 geven samen één stap van 32.', 'Four batches of 8 together give one step of 32.'],
+      Array.from({ length: 4 }, (_, i) => box(14 + i * 40, 40, 32, 40, 'paper', 3) + tx(30 + i * 40, 64, '8', 'mid tiny')).join('') + arrow(176, 60, 194, 60) + box(198, 36, 28, 48, 'code', 3) + tx(212, 64, '32', 'mid tiny codetx')],
+  ],
+  'ai-vak-overleren-tegengaan': [
+    [['De toetsfout stijgt eerst en daalt dan opnieuw.', 'The test error rises first and then falls again.'],
+      line('M20 104H220M20 104V10', 'w fine') + line('M24 40C50 80 70 80 90 50C100 20 110 20 120 40C150 90 190 96 220 96', 'sig') + line('M110 104V20', 'w fine') + tx(110, 116, L('even groot', 'equal size'), 'mid tiny')],
+  ],
+  'ai-vak-slimmer-bergaf': [
+    [['Eerst de gewone stap, dan los een stukje krimpen.', 'First the normal step, then shrink a bit separately.'],
+      tag(14, 48, 70, 'Adam') + arrow(88, 59, 108, 59) + tag(112, 48, 114, L('× (1 − η·λ)', '× (1 − η·λ)'), 'code')],
+  ],
+  'ai-vak-hoe-goed-voorspelt-het': [
+    [['Elke halvering van de kans kost één bit extra.', 'Every halving of the chance costs one extra bit.'],
+      bars([['0,5', 38, '1 bit'], ['0,25', 76, '2 bits'], ['0,125', 114, '3 bits']], 14, 32)],
+  ],
+  'ai-vak-kiezen-uit-de-kansen': [
+    [['Woorden die al vaak kwamen, krijgen een lagere score.', 'Words that came often already get a lower score.'],
+      bars([[L('al gebruikt', 'used'), 50, '↓', 'weak'], [L('nieuw', 'new'), 100, '']], 30, 40)],
+  ],
+  'ai-vak-koppen-en-masker': [
+    [['Elk woord kijkt alleen in zijn eigen raam terug.', 'Each word only looks back in its own window.'],
+      Array.from({ length: 36 }, (_, i) => { const r = Math.floor(i / 6), c = i % 6; return box(60 + c * 20, 6 + r * 18, 16, 14, c <= r && c >= r - 2 ? 'code' : 'paper', 2); }).join('')],
+  ],
+  'ai-vak-stukjes-maken': [
+    [['100.000 woorden worden zo’n 130.000 stukjes.', '100,000 words become about 130,000 pieces.'],
+      bars([[L('woorden', 'words'), 85, '100.000'], [L('stukjes', 'pieces'), 110, '130.000']], 30, 40).replace(/100\.000/g, L('100.000', '100,000')).replace(/130\.000/g, L('130.000', '130,000'))],
+  ],
+  'ai-vak-voedingsblok-en-experts': [
+    [['De ene brede rij bepaalt hoeveel er van de andere door mag.', 'One wide row decides how much of the other may pass.'],
+      tag(14, 48, 40, 'x') + arrow(56, 54, 80, 30) + arrow(56, 66, 80, 90) + box(84, 20, 70, 20, 'paper', 3) + box(84, 80, 70, 20, 'code', 3) + tx(170, 64, '⊙', 'mid') + arrow(184, 60, 204, 60) + tag(206, 48, 24, 'y')],
+  ],
+  'ai-vak-waar-staat-een-woord': [
+    [['Het eerste paartje draait snel, het laatste heel langzaam.', 'The first pair rotates fast, the last very slowly.'],
+      '<circle cx="64" cy="60" r="40" class="w fine" fill="none"/>' + line('M64 60L96 36', 'sig hot') + '<circle cx="176" cy="60" r="40" class="w fine" fill="none"/>' + line('M176 60L178 22', 'sig') + tx(64, 116, L('snel', 'fast'), 'mid tiny') + tx(176, 116, L('langzaam', 'slow'), 'mid tiny')],
+  ],
 };
