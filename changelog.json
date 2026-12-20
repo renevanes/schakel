@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.381",
+    "date": "2026-12-20",
+    "changes": [
+      "Kleine fouten in lessen van Zelf apparaten maken zijn verbeterd, zoals hoe snel een kristal afwijkt en hoe snel flashgeheugen slijt."
+    ]
+  },
+  {
     "version": "0.380",
     "date": "2026-12-20",
     "changes": [
