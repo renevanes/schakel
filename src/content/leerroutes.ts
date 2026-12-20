@@ -122,7 +122,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'taal', title: ['Hoe een taalmodel schrijft', 'How a language model writes'], sub: ['Van stukjes tekst tot een antwoord', 'From pieces of text to an answer'],
         vraag: ['Hoe maakt een chatbot een antwoord?', 'How does a chatbot make an answer?'],
         eind: ['Je weet dat een chatbot steeds het volgende stukje tekst kiest dat het best past, zonder te weten of het waar is.', 'You know a chatbot keeps choosing the next piece of text that fits best, without knowing whether it is true.'],
-        lessen: [['ai-een-taalmodel', 'volledig'], ['ai-een-antwoord-woord-voor-woord', 'kort'], ['ai-zo-wordt-een-chatbot-gemaakt', 'volledig'], ['ai-aandacht', 'vak'], ['ai-vak-finetunen', 'vak']],
+        lessen: [['ai-een-taalmodel', 'kort'], ['ai-een-antwoord-woord-voor-woord', 'volledig'], ['ai-zo-wordt-een-chatbot-gemaakt', 'volledig'], ['ai-aandacht', 'vak'], ['ai-vak-finetunen', 'vak']],
       },
       {
         id: 'misgaan', title: ['Waar het misgaat', 'Where it goes wrong'], sub: ['Verzinnen en nakijken', 'Making things up and checking'],

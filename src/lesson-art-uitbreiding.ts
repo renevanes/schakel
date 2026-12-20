@@ -214,4 +214,79 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
       tag(8, 20, 30, 'A') + tag(8, 78, 30, 'B') + dot(100, 60, 'part', 16) + tx(100, 64, L('EN', 'AND'), 'mid tiny') + dot(190, 60, 'part', 16) +
       arrow(38, 31, 84, 54) + arrow(38, 89, 84, 66) + arrow(116, 60, 174, 60) + line('M38 28C120 4 160 20 180 46M38 92C120 116 160 100 180 74', 'sig dash')],
   ],
+
+  'ai-een-plaatje-is-getallen': [
+    [['Ruim 6 miljoen getallen per beeldje, 30 beeldjes per seconde.', 'Over 6 million numbers per frame, 30 frames per second.'],
+      [0, 1, 2, 3].map((i) => box(10 + i * 12, 20 + i * 10, 100, 66, i === 3 ? 'screen' : 'paper', 4)).join('') + tx(195, 56, '× 30', 'mid') + tx(195, 80, L('per seconde', 'per second'), 'mid tiny')],
+    [['Verkleind tot 224 pixels en geknipt in tegels.', 'Scaled down to 224 pixels and cut into tiles.'],
+      box(10, 20, 90, 80, 'paper', 4) + arrow(106, 60, 130, 60) + Array.from({ length: 16 }, (_, i) => box(140 + (i % 4) * 22, 16 + Math.floor(i / 4) * 22, 20, 20, i === 5 ? 'code' : 'part', 2)).join('')],
+  ],
+  'ai-plaatjes-herkennen': [
+    [['Hetzelfde filter schuift over het hele plaatje.', 'The same filter slides over the whole picture.'],
+      Array.from({ length: 48 }, (_, i) => box(20 + (i % 8) * 18, 8 + Math.floor(i / 8) * 18, 16, 16, 'paper', 1)).join('') + box(55, 25, 54, 54, 'w', 3) + arrow(112, 52, 140, 52) + tx(200, 56, '3 × 3', 'mid small')],
+    [['Het netwerk wijst plekken aan, de dokter beslist.', 'The network points out spots, the doctor decides.'],
+      box(20, 14, 110, 92, 'screen', 6) + dot(60, 50, 'part', 10) + '<circle cx="90" cy="76" r="14" class="w dash"/>' + tag(150, 48, 80, L('dokter', 'doctor'), 'code')],
+  ],
+  'ai-een-cijferherkenner': [
+    [['Een 3 wordt soms een 8, een 1 soms een 7.', 'A 3 sometimes becomes an 8, a 1 sometimes a 7.'],
+      Array.from({ length: 16 }, (_, i) => box(60 + (i % 4) * 30, 10 + Math.floor(i / 4) * 26, 28, 24, i % 5 === 0 ? 'code' : i === 7 ? 'hot' : 'paper', 2)).join('') + tx(30, 64, L('was', 'was'), 'mid tiny') + tx(120, 116, L('gezegd', 'said'), 'mid tiny')],
+    [['Oefen met jouw tekening én de oude voorbeelden door elkaar.', 'Practise with your drawing and the old examples mixed together.'],
+      Array.from({ length: 12 }, (_, i) => box(30 + (i % 6) * 32, 30 + Math.floor(i / 6) * 34, 26, 26, i === 4 ? 'code' : 'paper', 3)).join('') + tx(134, 48, '7', 'mid small codetx')],
+  ],
+  'ai-tekst-in-stukjes': [
+    [['Dezelfde zin kost in het Nederlands vaak meer stukjes.', 'The same sentence often costs more pieces in Dutch.'],
+      bars([[L('Engels', 'English'), 60, '12'], [L('Nederlands', 'Dutch'), 84, '17']], 30, 40)],
+    [['48213 wordt misschien 482 en 13.', '48213 may become 482 and 13.'],
+      tag(40, 24, 160, '48213') + arrow(120, 48, 80, 66) + arrow(120, 48, 160, 66) + tag(40, 70, 80, '482', 'code') + tag(130, 70, 60, '13', 'code')],
+  ],
+  'ai-een-taalmodel': [
+    [['Hoe verder je terugkijkt, hoe vaker een rijtje nooit voorkwam.', 'The further you look back, the more often a row never occurred.'],
+      bars([[L('1 terug', '1 back'), 4, L('bijna alles gezien', 'almost all seen')], [L('2 terug', '2 back'), 30, ''], [L('4 terug', '4 back'), 80, L('nooit gezien', 'never seen'), 'weak']], 14, 32)],
+    [['Een vraag met antwoord, een zin met vertaling: allemaal tekst.', 'A question with answer, a sentence with translation: all text.'],
+      tag(10, 18, 220, L('Vraag: … Antwoord: …', 'Question: … Answer: …')) + tag(10, 54, 220, L('Kat. In het Engels: cat.', 'Cat. In French: chat.')) + tag(10, 90, 220, L('Hond. In het Engels: …', 'Dog. In French: …'), 'code')],
+  ],
+  'ai-woorden-als-plekken': [
+    [['Koning min man plus vrouw: vlak bij koningin.', 'King minus man plus woman: close to queen.'],
+      dot(40, 90, 'part', 5) + tx(40, 108, 'man', 'mid tiny') + dot(110, 90, 'part', 5) + tx(110, 108, L('vrouw', 'woman'), 'mid tiny') + arrow(46, 90, 104, 90) +
+      dot(60, 30, 'part', 5) + tx(60, 20, L('koning', 'king'), 'mid tiny') + dot(130, 30, 'hot', 5) + tx(130, 20, L('koningin', 'queen'), 'mid tiny') + arrow(66, 30, 124, 30, 'arrow dash')],
+    [['Bank schuift naar stoel of naar spaarrekening.', 'Bank shifts towards chair or towards savings account.'],
+      dot(120, 60, 'part', 6) + tx(120, 80, 'bank', 'mid small') + arrow(114, 56, 60, 26) + arrow(126, 56, 180, 26) + tx(50, 18, L('stoel', 'chair'), 'mid tiny') + tx(190, 18, L('sparen', 'savings'), 'mid tiny')],
+  ],
+  'ai-van-scores-naar-kansen': [
+    [['Met e tot de macht: zon 94, maan 4, lamp 2 procent.', 'With e to the power: sun 94, moon 4, lamp 2 per cent.'],
+      bars([[L('zon', 'sun'), 113, '94%'], [L('maan', 'moon'), 5, '4%'], ['lamp', 2, '2%']], 14, 32)],
+    [['Hoe kleiner de kans op het goede woord, hoe groter de duw.', 'The smaller the chance of the right word, the bigger the push.'],
+      line('M20 104H228M20 104V12', 'w fine') + line('M24 14C40 70 80 92 228 100', 'sig') + tx(124, 116, L('kans op goed woord', 'chance of right word'), 'mid tiny')],
+  ],
+  'ai-kiezen-met-temperatuur': [
+    [['Scores delen door de temperatuur: lager is scherper.', 'Dividing scores by the temperature: lower is sharper.'],
+      tx(40, 30, 'T = 0,5', 'mid tiny') + box(80, 22, 120, 10, 'bar strong', 2) + box(80, 34, 2, 10, 'bar weak', 2) +
+      tx(40, 70, 'T = 2', 'mid tiny') + box(80, 62, 80, 10, 'bar strong', 2) + box(80, 74, 30, 10, 'bar weak', 2)],
+    [['Gooi de piepkleine kansjes weg en kies uit de rest.', 'Throw away the tiny chances and choose from the rest.'],
+      Array.from({ length: 10 }, (_, i) => box(14 + i * 22, 100 - [70, 40, 20, 8, 4, 3, 2, 2, 1, 1][i], 16, [70, 40, 20, 8, 4, 3, 2, 2, 1, 1][i], i < 3 ? 'bar strong' : 'bar weak', 2)).join('') + line('M80 10V104', 'sig hot')],
+  ],
+  'ai-een-antwoord-woord-voor-woord': [
+    [['Het bewaarde werk blijft, alleen het nieuwe stukje wordt gerekend.', 'The stored work stays, only the new piece is calculated.'],
+      Array.from({ length: 6 }, (_, i) => box(14 + i * 30, 46, 26, 26, 'paper', 3)).join('') + box(194, 46, 30, 26, 'code', 3) + tx(209, 64, L('nieuw', 'new'), 'mid tiny codetx')],
+    [['Tussenstappen opschrijven geeft extra rekenrondes.', 'Writing down intermediate steps gives extra calculation rounds.'],
+      tag(10, 14, 220, '17 × 23 = ?') + tag(10, 46, 220, '17 × 20 = 340') + tag(10, 78, 220, '340 + 51 = 391', 'code')],
+  ],
+  'ai-geheugen-en-verzinnen': [
+    [['128.000 stukjes: een boek van zo’n 300 bladzijden.', '128,000 pieces: a book of about 300 pages.'],
+      box(60, 14, 120, 90, 'paper', 4) + line('M120 14V104', 'w') + Array.from({ length: 5 }, (_, i) => line('M70 ' + (30 + i * 14) + 'H112M128 ' + (30 + i * 14) + 'H170', 'w fine')).join('')],
+    [['Zes zaken met namen en citaten, geen enkele bestond.', 'Six cases with names and quotes, not one existed.'],
+      Array.from({ length: 6 }, (_, i) => box(14 + (i % 3) * 74, 18 + Math.floor(i / 3) * 46, 66, 38, 'paper', 3) + line('M' + (20 + (i % 3) * 74) + ' ' + (22 + Math.floor(i / 3) * 46) + 'L' + (74 + (i % 3) * 74) + ' ' + (52 + Math.floor(i / 3) * 46), 'sig hot')).join('')],
+  ],
+  'ai-een-antwoord-controleren': [
+    [['32 kilometer klopt, 1932 klopt, de langste klopt niet.', '32 kilometres is right, 1932 is right, the longest is not.'],
+      tag(14, 14, 150, '32 km') + tx(190, 30, '✓', 'mid') + tag(14, 48, 150, '1932') + tx(190, 64, '✓', 'mid') + tag(14, 82, 150, L('langste?', 'longest?')) + tx(190, 98, '✗', 'mid bad')],
+    [['Kijk opzij: wie zit er achter de site?', 'Look sideways: who is behind the site?'],
+      box(14, 20, 100, 80, 'screen', 4) + box(126, 20, 100, 80, 'paper', 4) + arrow(114, 60, 126, 60) + tx(176, 64, '?', 'mid big')],
+  ],
+  'ai-zo-wordt-een-chatbot-gemaakt': [
+    [['Het trainen duurt maanden op tienduizenden videokaarten.', 'Training takes months on tens of thousands of graphics cards.'],
+      Array.from({ length: 40 }, (_, i) => box(14 + (i % 10) * 22, 14 + Math.floor(i / 10) * 24, 18, 18, 'chip', 2)).join('')],
+    [['Eerst de regels in gewone taal, dan oefenen.', 'First the rules in plain language, then practice.'],
+      box(30, 14, 90, 92, 'paper', 4) + Array.from({ length: 5 }, (_, i) => line('M40 ' + (32 + i * 14) + 'H110', 'w fine')).join('') + arrow(124, 60, 150, 60) + box(156, 36, 60, 48, 'chip', 6)],
+  ],
 };
