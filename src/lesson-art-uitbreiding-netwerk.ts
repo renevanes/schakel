@@ -7,6 +7,7 @@ import { tx } from './term-art';
 
 const pc = (x: number, y: number): string => box(x, y, 40, 28, 'part', 3) + line('M' + (x + 12) + ' ' + (y + 34) + 'h16', 'w');
 const srv = (x: number, y: number): string => box(x, y, 34, 50, 'chip', 3) + line('M' + (x + 6) + ' ' + (y + 12) + 'h22M' + (x + 6) + ' ' + (y + 24) + 'h22M' + (x + 6) + ' ' + (y + 36) + 'h22', 'w fine');
+const srvArt = (x: number, y: number): string => box(x, y, 34, 50, 'chip', 3);
 const env = (x: number, y: number, cls = 'part'): string => box(x, y, 40, 26, cls, 2) + line('M' + x + ' ' + y + 'L' + (x + 20) + ' ' + (y + 14) + 'L' + (x + 40) + ' ' + y, 'w fine');
 
 export const UITBREIDING_NETWERK: Record<string, Art[]> = {
@@ -183,5 +184,61 @@ export const UITBREIDING_NETWERK: Record<string, Art[]> = {
       [0, 6, 18, 42, 90].map((x) => box(20 + x * 2, 50, 10, 24, 'chip', 2)).join('') + line('M20 90H220', 'w fine')],
     [['De server bepaalt de volgorde.', 'The server decides the order.'],
       box(10, 20, 40, 30, 'part', 4) + box(10, 70, 40, 30, 'part', 4) + arrow(54, 35, 100, 55) + arrow(54, 85, 100, 65, 'arrow hot') + box(104, 40, 34, 40, 'chip', 3) + tag(150, 34, 80, '1', 'part') + tag(150, 62, 80, '2', 'hot')],
+  ],
+  'net-dubbel-bewaren': [
+    [['Tien stukjes plus vier extra: elke tien zijn genoeg.', 'Ten pieces plus four extra: any ten are enough.'],
+      Array.from({ length: 14 }, (_, i) => box(12 + i * 16, 46, 12, 28, i < 10 ? 'part' : 'hot', 2)).join('') + tx(84, 96, '10', 'mid small') + tx(196, 96, '+4', 'mid small')],
+    [['Een vingerafdruk per blok verraadt een omgevallen bit.', 'A fingerprint per block reveals a flipped bit.'],
+      ['1', '0', '1', '1', '0', '0', '1', '0'].map((b, i) => bit(14 + i * 22, 50, b, i === 3 ? 'hot' : 'part')).join('') + box(196, 48, 34, 24, 'chip', 3) + tx(213, 64, '#', 'mid small chiptx')],
+  ],
+  'net-een-kopie-dichtbij': [
+    [['Hetzelfde nummer op veel plekken; je komt bij de dichtstbijzijnde.', 'The same number in many places; you reach the nearest.'],
+      [30, 120, 210].map((x) => box(x - 18, 20, 36, 26, 'chip', 3)).join('') + dot(140, 96, 'hot', 6) + arrow(136, 90, 124, 50, 'sig') + line('M30 46L130 92M210 46L146 92', 'w fine')],
+    [['Elke kopie een houdbaarheid; daarna vraagt hij het origineel.', 'Every copy a shelf life; then it asks the original.'],
+      box(14, 36, 70, 50, 'paper', 4) + tx(49, 66, L('1 u', '1 h'), 'mid small') + arrow(90, 61, 150, 61) + srvArt(160, 30)],
+  ],
+  'net-hoeveel-procent-altijd-aan': [
+    [['Even vaak stuk: één lange of veel korte storingen.', 'Down just as much: one long or many short outages.'],
+      line('M10 40H230M10 90H230', 'w fine') + box(100, 30, 40, 20, 'hot', 2) + Array.from({ length: 20 }, (_, i) => box(14 + i * 11, 80, 2, 20, 'hot', 0)).join('')],
+    [['Zolang er budget over is, mag je iets nieuws proberen.', 'While budget is left, you may try something new.'],
+      box(20, 46, 200, 24, 'part', 4) + box(20, 46, 130, 24, 'hot', 4) + tx(120, 96, '43 min', 'mid small')],
+  ],
+  'net-verdelen-over-veel-servers': [
+    [['Servers als punten op een cirkel; een nieuwe neemt een stukje over.', 'Servers as points on a circle; a new one takes over a slice.'],
+      '<circle cx="120" cy="60" r="44" class="w"/>' + [[120, 16], [164, 60], [120, 104], [76, 60]].map(([x, y]) => dot(x, y, 'part', 6)).join('') + dot(151, 29, 'hot', 6)],
+    [['Willekeurig wachten: ze komen verspreid terug.', 'Waiting randomly: they come back spread out.'],
+      line('M10 90H230', 'w fine') + [14, 40, 52, 88, 120, 134, 170, 204].map((x, i) => box(x, 90 - (10 + (i * 7) % 30), 10, 10 + (i * 7) % 30, 'chip', 2)).join('')],
+  ],
+  'net-vak-kanalen-en-storing': [
+    [['Breder kanaal: meer bits, maar zwakker per stukje.', 'Wider channel: more bits, but weaker per slice.'],
+      box(20, 30, 40, 60, 'hot', 3) + box(90, 60, 130, 30, 'chip', 3) + tx(40, 108, '20 MHz', 'mid tiny') + tx(155, 108, '160 MHz', 'mid tiny')],
+  ],
+  'net-vak-om-de-beurt': [
+    [['Eén keer wachten, veel pakketjes, één bevestiging.', 'Wait once, many packets, one acknowledgement.'],
+      box(10, 46, 30, 26, 'paper', 3) + Array.from({ length: 8 }, (_, i) => box(46 + i * 18, 46, 16, 26, 'chip', 2)).join('') + box(196, 46, 34, 26, 'on', 3) + tx(213, 63, 'ack', 'mid tiny chiptx')],
+  ],
+  'net-vak-signaalsterkte': [
+    [['20 erin, 60 eraf, 10 eraf: min 50.', '20 in, 60 off, 10 off: minus 50.'],
+      bars([[L('zender', 'sender'), 100, '20 dBm', 'on'], [L('na lucht', 'after air'), 50, '-40 dBm'], [L('na muur', 'after wall'), 40, '-50 dBm', 'hot']], 14, 32)],
+  ],
+  'net-vak-snelheid-kiezen': [
+    [['Van 1200 op de doos blijft in de kamer zo’n zestig procent over.', 'Of 1200 on the box about sixty percent is left in the room.'],
+      bars([[L('doos', 'box'), 110, '1200', 'part'], [L('echt', 'real'), 66, '~700', 'hot']], 34, 36)],
+  ],
+  'net-vak-blokken-adressen': [
+    [['Vier blokken naast elkaar worden één /22.', 'Four blocks side by side become one /22.'],
+      [0, 1, 2, 3].map((i) => box(14 + i * 54, 20, 50, 24, 'part', 3) + tx(39 + i * 54, 36, '.' + i + '.0/24', 'mid tiny')).join('') + line('M14 56H226', 'sig') + box(14, 66, 212, 26, 'chip', 3) + tx(120, 83, '10.1.0.0/22', 'mid small chiptx')],
+  ],
+  'net-vak-kortste-weg': [
+    [['Op een knooppunt wisselen netwerken verkeer uit.', 'At a hub networks exchange traffic.'],
+      [[30, 24], [30, 96], [210, 24], [210, 96], [120, 108]].map(([x, y]) => line('M120 60L' + x + ' ' + y, 'w fine') + dot(x, y, 'part', 9)).join('') + box(96, 42, 48, 36, 'chip', 6)],
+  ],
+  'net-vak-pakket-in-lagen': [
+    [['Wie heeft dit adres? De router antwoordt.', 'Who has this address? The router answers.'],
+      box(14, 40, 44, 30, 'part', 3) + [16, 28, 40].map((r) => '<path d="M' + (58 + r) + ' 40a' + r + ' ' + r + ' 0 0 1 0 30" class="w fine"/>').join('') + box(180, 40, 50, 30, 'chip', 4) + tx(205, 90, '192.168.1.1', 'mid tiny')],
+  ],
+  'net-vak-tcp-raakt-niets-kwijt': [
+    [['Elke kant zegt apart dat hij klaar is.', 'Each side says separately that it is done.'],
+      line('M30 14V106M210 14V106', 'w') + arrow(30, 30, 210, 44) + arrow(210, 50, 30, 64, 'arrow hot') + arrow(210, 70, 30, 84) + arrow(30, 90, 210, 104, 'arrow hot')],
   ],
 };
