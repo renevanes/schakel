@@ -790,4 +790,49 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
     [['Kort snel, daarna zakt het vermogen tot het past.', 'Fast for a short while, then the power drops until it fits.'],
       line('M20 104H226M20 104V10', 'w fine') + line('M20 30H80C100 30 110 70 130 70H226', 'sig') + line('M20 70H226', 'w dash') + tx(50, 24, L('kort', 'short'), 'mid tiny') + tx(180, 62, L('lang', 'long'), 'mid tiny')],
   ],
+  'ai-een-app-krijgt-geheugen': [
+    [['Een lek groeit steeds verder, tot de app sluit.', 'A leak keeps growing, until the app closes.'],
+      line('M20 104H226M20 104V10', 'w fine') + line('M20 96L160 24', 'sig hot') + line('M160 24V104', 'w dash') + line('M160 102H226', 'sig') + tx(160, 116, L('sluiten', 'close'), 'mid tiny') + tx(80, 40, L('geheugen', 'memory'), 'mid tiny')],
+  ],
+  'ai-het-besturingssysteem': [
+    [['Honderd programma’s, bijna allemaal op nul procent.', 'A hundred programs, almost all at zero percent.'],
+      box(20, 8, 200, 104, 'screen', 6) + bars([[L('browser', 'browser'), 60, '12%'], [L('muziek', 'music'), 6, '1%'], [L('wachten', 'waiting'), 1, '0%'], [L('wachten', 'waiting'), 1, '0%']], 16, 22)],
+  ],
+  'ai-hoe-een-spel-een-wereld-tekent': [
+    [['Twee driehoekjes met een plaatje van bakstenen erop.', 'Two triangles with a picture of bricks on them.'],
+      box(40, 16, 160, 88, 'part', 2) + Array.from({ length: 5 }, (_, r) => (r % 2 ? [[40, 16], [56, 32], [88, 32], [120, 32], [152, 32], [184, 16]] : [[40, 32], [72, 32], [104, 32], [136, 32], [168, 32]]).map(([x, w]) => box(x, 16 + r * 17.6, w, 17.6, 'code', 0)).join('')).join('') + line('M40 16L200 104', 'sig hot')],
+  ],
+  'ai-van-woorden-naar-getallen': [
+    [['Vooraf vertalen als een boek, onderweg als een tolk.', 'Translate beforehand like a book, on the way like an interpreter.'],
+      tag(10, 20, 80, L('woorden', 'words')) + arrow(92, 31, 140, 31) + tag(142, 20, 88, L('getallen', 'numbers'), 'code') + tx(116, 22, L('vooraf', 'before'), 'mid tiny') +
+      tag(10, 72, 80, L('regel', 'line')) + arrow(92, 83, 140, 83) + tag(142, 72, 88, L('doen', 'do'), 'chip') + tx(116, 74, L('onderweg', 'on the way'), 'mid tiny')],
+  ],
+  'ai-wat-een-bestand-is': [
+    [['foto.jpg.exe lijkt een foto, maar is een programma.', 'photo.jpg.exe looks like a photo, but is a program.'],
+      box(30, 20, 70, 80, 'paper', 4) + tx(65, 116, 'foto.jpg', 'mid tiny') + line('M38 80L56 56L70 70L84 50L94 80Z', 'w') + arrow(108, 60, 132, 60) + box(140, 20, 70, 80, 'chip', 4) + tx(175, 64, '.exe', 'mid small chiptx')],
+  ],
+  'ai-os-apps-vragen-het-systeem': [
+    [['De app stelt het systeem drie vragen: openen, schrijven en sluiten.', 'The app asks the system three questions: open, write and close.'],
+      [L('open', 'open'), L('schrijf', 'write'), L('sluit', 'close')].map((s, i) => tag(14, 14 + i * 34, 80, s) + arrow(96, 25 + i * 34, 140, 25 + i * 34)).join('') + box(146, 14, 80, 90, 'chip', 6) + tx(186, 64, L('systeem', 'system'), 'mid tiny chiptx')],
+  ],
+  'ai-os-bestanden-op-een-schijf': [
+    [['Een map is een lijstje: naam en nummer.', 'A folder is a list: name and number.'],
+      box(20, 14, 110, 92, 'paper', 4) + tx(30, 36, 'foto.jpg  → 812', 'tiny') + tx(30, 60, 'brief.txt → 17', 'tiny') + tx(30, 84, 'film.mp4  → 230', 'tiny') + arrow(134, 56, 160, 56) + rek(170, 30, 5)],
+  ],
+  'ai-os-geheugen-in-paginas': [
+    [['16 gigabyte in stukjes van 4 kilobyte: ruim 4 miljoen pagina’s.', '16 gigabytes in pieces of 4 kilobytes: over 4 million pages.'],
+      Array.from({ length: 48 }, (_, i) => box(16 + (i % 12) * 18, 14 + Math.floor(i / 12) * 18, 15, 15, i % 5 === 0 ? 'bar strong' : 'code', 2)).join('') + tx(120, 106, L('4 miljoen × 4 KB', '4 million × 4 KB'), 'mid tiny')],
+  ],
+  'ai-os-onderdelen-aansturen': [
+    [['Een stuurprogramma zonder muur: één fout, alles stil.', 'A driver without a wall: one fault, everything stops.'],
+      box(20, 14, 200, 92, 'part', 6) + tag(32, 26, 80, L('systeem', 'system'), 'chip') + tag(128, 26, 80, L('stuurpr.', 'driver')) + line('M150 30L186 44M186 30L150 44', 'sig hot') + tag(32, 70, 80, 'app') + tag(128, 70, 80, 'app') + tx(120, 64, L('alles vast', 'all stuck'), 'mid tiny')],
+  ],
+  'ai-os-programmas-in-hun-eigen-hok': [
+    [['Elke website een eigen hok; de bank zit apart.', 'Every website its own pen; the bank sits apart.'],
+      box(14, 14, 212, 92, 'screen', 6) + [L('nieuws', 'news'), L('spel', 'game'), L('bank', 'bank')].map((s, i) => box(24 + i * 68, 36, 58, 52, i === 2 ? 'chip' : 'part', 4) + tx(53 + i * 68, 66, s, 'mid tiny' + (i === 2 ? ' chiptx' : ''))).join('')],
+  ],
+  'ai-os-wie-is-er-aan-de-beurt': [
+    [['Snelle kernen voor wat je ziet, zuinige voor de achtergrond.', 'Fast cores for what you see, thrifty ones for the background.'],
+      box(20, 14, 200, 92, 'part', 6) + Array.from({ length: 4 }, (_, i) => box(30 + i * 44, 24, 38, 38, 'chip', 4)).join('') + Array.from({ length: 8 }, (_, i) => box(30 + i * 22, 72, 18, 18, 'code', 3)).join('')],
+  ],
 };
