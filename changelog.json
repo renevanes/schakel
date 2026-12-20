@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.4",
+    "date": "2026-12-20",
+    "changes": [
+      "Iedereen kan nu een les insturen voor de bibliotheek, via GitHub. Na nalezen staat hij op Lessen, met de naam van de maker op het voorblad en de licentie CC BY-SA 4.0.",
+      "Op Start staan de negen onderwerpen op een groot scherm in drie rijen van drie, en Alle paden opent meteen de tab Paden."
+    ]
+  },
+  {
     "version": "1.3",
     "date": "2026-12-20",
     "changes": [
