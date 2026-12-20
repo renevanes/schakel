@@ -8,11 +8,11 @@ import { PATHS, PC_AFTER, currentPath, pathItems } from '../src/paths';
 import { BOOT_START, BOOT_STEPS, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick } from '../src/pc-core';
 
 describe('Van jouw computer naar je laptop', () => {
-  it('heeft negen lessen met een vaste naam, uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(PC_LESSONS).toHaveLength(9);
-    expect(new Set(PC_LESSONS.map((l) => l.slug)).size).toBe(9);
+  it('heeft tien lessen met een vaste naam, uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(PC_LESSONS).toHaveLength(10);
+    expect(new Set(PC_LESSONS.map((l) => l.slug)).size).toBe(10);
     const widgets = new Set(PC_LESSONS.map((l) => l.widget.w));
-    expect(widgets.size).toBe(9);
+    expect(widgets.size).toBe(10);
     for (const l of PC_LESSONS) {
       expect(l.slug).toMatch(/^pc-[a-z0-9-]+$/);
       expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(3);
@@ -61,6 +61,17 @@ describe('de proefjes', () => {
     expect(valueOf(x.map(readBit))).toBe(181);
     for (let i = 0; i < 10; i++) x = leak(x);
     expect(valueOf(x.map(readBit))).toBe(0);
+  });
+  it('rekent het grootste getal en het aan te wijzen werkgeheugen per aantal bits uit', async () => {
+    const { BITS_DOEL, addressable, biggest } = await import('../src/pc-core');
+    expect(biggest(8)).toBe(255n);
+    expect(biggest(32)).toBe(4294967295n);
+    expect(biggest(64)).toBe(18446744073709551615n);
+    expect(addressable(4)).toEqual({ n: 16, unit: 0 });
+    expect(addressable(32)).toEqual({ n: 4, unit: 3 });
+    expect(addressable(BITS_DOEL)).toEqual({ n: 16, unit: 3 });
+    expect(addressable(64)).toEqual({ n: 17179869184, unit: 3 });
+    expect(addressable(BITS_DOEL - 1).n).toBeLessThan(16);
   });
   it('schudt de opstartstappen door elkaar en herkent de goede volgorde', () => {
     expect([...BOOT_START].sort()).toEqual(BOOT_STEPS.map((_, i) => i));

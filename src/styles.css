@@ -1276,6 +1276,10 @@ body.lesmodus .les-bar.cover-start > .cover-action { flex: 1 1 auto; min-width: 
 body.lesmodus { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 /* Alleen met Je was bij en Begin opnieuw is de balk van het voorblad hoger. */
 body.lesmodus:has(.les-bar.cover-start .resume-at:not([hidden] *)) { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
+/* Alleen lezen staat naast Start de les; op een smal scherm eronder, en dan is de balk ook hoger. */
+body.lesmodus:has(.les-bar.cover-start .read-only) { padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
+body.lesmodus:has(.les-bar.cover-start .read-only):has(.les-bar.cover-start .resume-at:not([hidden] *)) { padding-bottom: calc(200px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 600px) { body.lesmodus:has(.les-bar.cover-start .read-only):not(:has(.les-bar.cover-start .resume-at:not([hidden] *))) { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); } }
 body.lesmodus #card .card .row:has(> .btn.primary) { position: static; padding: 0; margin: 0; background: none; }
 body.lesmodus .buddy { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 /* Werk je met echte onderdelen of op het scherm: een kleine schakelaar, geen twee grote knoppen. */
@@ -1303,6 +1307,8 @@ main.les #lesson-modes > .note { display: none; }
 .cover-action { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .cover-action > .primary { flex: 1 1 auto; min-height: 44px; }
 .cover-action > .restart { min-height: 40px; }
+.cover-action > .read-only { flex: 1 1 auto; min-height: 44px; }
+@media (min-width: 600px) { .cover-action > .read-only { flex: 0 1 auto; } }
 .cover-media:empty { display: none; }
 .cover-parts { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .cover-parts b { display: flex; align-items: center; gap: 6px; }

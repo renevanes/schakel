@@ -1,5 +1,33 @@
 [
   {
+    "version": "1.9",
+    "date": "2026-12-20",
+    "changes": [
+      "Zes lessen zijn uitgebreid met elk drie extra stappen, met rekenvoorbeelden en een eigen tekening: Stappenmotor en servo, Watt en kilowattuur, Als een server uitvalt, Een schakeling in tekst, Delen en Meten of het werkt."
+    ]
+  },
+  {
+    "version": "1.8",
+    "date": "2026-12-20",
+    "changes": [
+      "In elke les kun je met Alleen lezen de uitleg stap voor stap lezen, zonder proefje en vragen eromheen."
+    ]
+  },
+  {
+    "version": "1.7",
+    "date": "2026-12-20",
+    "changes": [
+      "Nieuw in Computer bouwen, Verdieping: Quantumcomputers van binnen, zeven lessen op Technisch niveau over qubits, poorten, verstrengeling, zoeken met Grover, ontbinden met Shor, fouten verbeteren en soorten qubits."
+    ]
+  },
+  {
+    "version": "1.6",
+    "date": "2026-12-20",
+    "changes": [
+      "Nieuwe les 32-bit en 64-bit in Computer bouwen: wat bitbreedte is, waarom een oude computer niet meer dan 4 gigabyte werkgeheugen kon gebruiken en waarom programma's 32- of 64-bit zijn."
+    ]
+  },
+  {
     "version": "1.5",
     "date": "2026-12-20",
     "changes": [
