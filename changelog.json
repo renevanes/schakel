@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.379",
+    "date": "2026-12-20",
+    "changes": [
+      "Kleine fouten in lessen van Beveiliging zijn verbeterd, zoals een te grote vergelijking bij de Enigma en de tijd om een pincode te raden."
+    ]
+  },
+  {
     "version": "0.378",
     "date": "2026-12-20",
     "changes": [
