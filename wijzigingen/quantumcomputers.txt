@@ -1,1 +1,0 @@
-Nieuw in Computer bouwen, Verdieping: Quantumcomputers van binnen, zeven lessen op Technisch niveau over qubits, poorten, verstrengeling, zoeken met Grover, ontbinden met Shor, fouten verbeteren en soorten qubits.

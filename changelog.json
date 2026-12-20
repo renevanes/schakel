@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.7",
+    "date": "2026-12-20",
+    "changes": [
+      "Nieuw in Computer bouwen, Verdieping: Quantumcomputers van binnen, zeven lessen op Technisch niveau over qubits, poorten, verstrengeling, zoeken met Grover, ontbinden met Shor, fouten verbeteren en soorten qubits."
+    ]
+  },
+  {
     "version": "1.6",
     "date": "2026-12-20",
     "changes": [
