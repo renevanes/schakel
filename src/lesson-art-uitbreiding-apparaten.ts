@@ -260,4 +260,100 @@ export const UITBREIDING_APPARATEN: Record<string, Art[]> = {
     [['Sneller dan het eigen geluid: de golven stapelen tot een kegel.', 'Faster than its own sound: the waves pile up into a cone.'],
       [[56, 44], [96, 30], [136, 16], [176, 4]].map(([x, r]) => '<circle cx="' + x + '" cy="60" r="' + r + '" class="part"/>').join('') + line('M190 60L14 18M190 60L14 102', 'sig hot') + dot(190, 60, 'hot', 5)],
   ],
+  'app-beeld-over-een-draad': [
+    [['Kastje en tv bewijzen eerst dat ze erkend zijn; daarna gaat het beeld versleuteld.', 'Box and TV first prove they are approved; then the picture travels encrypted.'],
+      box(10, 40, 60, 40, 'part', 4) + box(170, 30, 60, 60, 'part', 4) + tag(80, 24, 80, L('bewijs?', 'proof?'), 'code') + line('M70 60H170', 'sig') + tag(84, 70, 72, '••••', 'chip')],
+    [['Eén stekker: stroom, bestanden en beeld door dezelfde kabel.', 'One plug: power, files and picture through the same cable.'],
+      box(10, 46, 40, 28, 'chip', 12) + line('M50 52H120M50 60H120M50 68H120', 'sig') + tag(124, 14, 100, L('stroom', 'power'), 'code') + tag(124, 49, 100, L('bestanden', 'files')) + tag(124, 84, 100, L('beeld', 'picture'), 'chip')],
+  ],
+  'app-het-aanraakscherm': [
+    [['De penpunt zendt zelf een signaal; harder drukken geeft een dikkere lijn.', 'The pen tip sends its own signal; pressing harder gives a thicker line.'],
+      line('M150 20L100 90', 'w thick') + dot(98, 93, 'hot', 4) + line('M20 100q30 -10 60 -4', 'sig') + line('M100 100q40 -8 110 -2', 'w thick')],
+    [['Een camera onder het glas ziet de ribbels van je vingerafdruk.', 'A camera under the glass sees the ridges of your fingerprint.'],
+      line('M20 60H220', 'w') + '<ellipse cx="120" cy="36" rx="40" ry="22" class="part"/>' + [24, 30, 36, 42].map((y) => line('M' + (92) + ' ' + y + 'q28 -8 56 0', 'w fine')).join('') + box(104, 80, 32, 24, 'chip', 3) + arrow(120, 78, 120, 62)],
+  ],
+  'app-het-beeldsignaal': [
+    [['In de pauze tussen beelden reist tekst mee.', 'Text travels along in the pause between pictures.'],
+      Array.from({ length: 6 }, (_, i) => line('M20 ' + (14 + i * 8) + 'H220', 'w fine')).join('') + box(20, 62, 200, 14, 'code', 2) + tx(120, 73, 'P888', 'mid tiny codetx') + Array.from({ length: 4 }, (_, i) => line('M20 ' + (84 + i * 8) + 'H220', 'w fine')).join('')],
+    [['Het ritme van het stopcontact werd de maat van de tv.', 'The rhythm of the socket became the beat of the TV.'],
+      bars([['Europa', 100, '50 Hz'], [L('Amerika', 'America'), 120, '60 Hz', 'soft']], 30, 36)],
+  ],
+  'app-lcd': [
+    [['Achter een donker deel gaat de lamp bijna uit.', 'Behind a dark part the lamp almost switches off.'],
+      Array.from({ length: 24 }, (_, i) => box(20 + (i % 8) * 25, 20 + Math.floor(i / 8) * 28, 22, 24, (i % 8 > 4 && Math.floor(i / 8) === 1) ? 'paper' : 'chip', 2)).join('')],
+    [['Kleine bolletjes geven groen, grotere rood.', 'Small spheres give green, bigger ones red.'],
+      dot(40, 60, 'on', 6) + dot(80, 60, 'on', 8) + dot(150, 60, 'hot', 14) + dot(200, 60, 'hot', 18) + tx(60, 100, L('groen', 'green'), 'mid tiny') + tx(175, 100, L('rood', 'red'), 'mid tiny')],
+  ],
+  'app-lijn-voor-lijn': [
+    [['Waar jarenlang hetzelfde stond, blijft een schim achter.', 'Where the same thing stood for years, a ghost remains.'],
+      box(20, 14, 200, 92, 'code', 6) + tx(120, 50, '12:04 Utrecht', 'mid small codetx') + tx(120, 80, '12:19 Zwolle', 'mid small codetx')],
+    [['Het pistool ziet wit waar de eend staat.', 'The gun sees white where the duck is.'],
+      box(100, 14, 130, 92, 'code', 4) + box(170, 40, 24, 20, 'paper', 2) + line('M10 90L60 70L70 80L30 100Z', 'w') + line('M60 72L180 50', 'sig hot')],
+  ],
+  'app-oled-en-led': [
+    [['Blauwe lampjes worden groter gemaakt, omdat ze het snelst slijten.', 'Blue lamps are made bigger, because they wear fastest.'],
+      box(40, 30, 30, 60, 'hot', 3) + box(80, 30, 30, 60, 'on', 3) + box(120, 30, 60, 60, 'chip', 3) + tx(150, 104, L('blauw', 'blue'), 'mid tiny')],
+    [['Elk pixel drie losse ledjes, dunner dan een haar.', 'Every pixel three separate LEDs, thinner than a hair.'],
+      Array.from({ length: 12 }, (_, i) => dot(40 + (i % 4) * 50, 30 + Math.floor(i / 4) * 30, ['hot', 'on', 'part'][i % 3], 5)).join('')],
+  ],
+  'app-van-uitzending-tot-stream': [
+    [['De film komt van de dichtstbijzijnde kopie.', 'The film comes from the nearest copy.'],
+      box(100, 10, 40, 30, 'chip', 4) + [[30, 70], [110, 70], [190, 70]].map(([x, y]) => line('M120 40L' + x + ' ' + y, 'w fine') + box(x - 16, y - 10, 32, 20, 'part', 3)).join('') + line('M190 80L190 84', 'sig hot') + box(178, 84, 24, 32, 'part', 4)],
+    [['Een meetkastje herkent het verstopte codetje in het geluid.', 'A meter box recognises the hidden code in the sound.'],
+      box(14, 30, 100, 60, 'part', 4) + wave(30, 60, 70, 8, 4) + arrow(116, 60, 150, 60) + box(152, 44, 76, 32, 'chip', 4) + tx(190, 64, 'NPO 1', 'mid tiny chiptx')],
+  ],
+  'app-bits-per-meting': [
+    [['Een zacht ruisje maakt het afronden gelijkmatiger.', 'A soft noise makes the rounding more even.'],
+      line('M14 50h30v-16h30v16h30v-16h30v16h30v-16h30', 'sig hot') + line('M14 96q20 -18 40 0t40 0t40 0t40 0t40 0', 'sig')],
+    [['Meer bits laten ruimte voor uitschieters en zachte stukken.', 'More bits leave room for peaks and soft parts.'],
+      bars([['16 bit', 70, '96 dB', 'soft'], ['24 bit', 104, '144 dB']], 30, 36)],
+  ],
+  'app-getallen-terug-naar-geluid': [
+    [['Een getal dat een tikje te laat komt, staat even verkeerd.', 'A number that comes slightly late is briefly wrong.'],
+      line('M14 90H226', 'w') + [30, 70, 116, 150, 190].map((x, i) => line('M' + x + ' 90V' + (60 - (i % 2) * 20), i === 2 ? 'sig hot' : 'sig')).join('') + dot(110, 40, 'hot', 4)],
+    [['De telefoon pakt in, het oortje pakt uit en maakt er geluid van.', 'The phone packs, the earbud unpacks and turns it into sound.'],
+      tel(14, 30) + arrow(52, 60, 120, 60) + tag(60, 34, 56, L('inpakken', 'pack'), 'code') + '<circle cx="160" cy="60" r="22" class="part"/>' + tag(186, 49, 46, 'DAC', 'chip')],
+  ],
+  'app-meten-op-vaste-tijden': [
+    [['Eerst een filter, dan meten.', 'First a filter, then measure.'],
+      wave(10, 60, 50, 10, 6) + box(64, 40, 50, 40, 'chip', 4) + tx(89, 64, 'filter', 'mid tiny chiptx') + wave(118, 60, 40, 10, 2) + box(164, 40, 60, 40, 'part', 4) + tx(194, 64, L('meten', 'measure'), 'mid tiny')],
+    [['Drie metingen per lijn van een videobeeld.', 'Three measurements per line of a video picture.'],
+      box(20, 14, 200, 92, 'code', 4) + Array.from({ length: 7 }, (_, i) => [0, 1, 2].map((j) => box(40 + j * 60, 22 + i * 11, 40, 6, (i + j) % 2 ? 'paper' : 'code', 1)).join('')).join('')],
+  ],
+  'app-muziek-streamen': [
+    [['Luide liedjes worden zachter gezet, zodat alles even hard speelt.', 'Loud songs are turned down, so everything plays equally loud.'],
+      bars([[L('luid', 'loud'), 110, '−6', 'hot'], [L('na', 'after'), 70, '−14'], [L('rustig', 'calm'), 70, '−14', 'soft']], 20, 32)],
+    [['Gedownload, maar op slot met een sleutel van de app.', 'Downloaded, but locked with a key of the app.'],
+      tel(40, 30) + box(100, 40, 60, 40, 'code', 4) + tx(130, 64, '♪ ••', 'mid tiny codetx') + line('M170 50h20v-8a10 10 0 0 1 20 0v8', 'w') + box(166, 50, 48, 30, 'chip', 3)],
+  ],
+  'app-weglaten-wat-je-niet-hoort': [
+    [['Vlak voor de klap hoor je een zacht ruisje.', 'Just before the hit you hear a soft noise.'],
+      line('M14 60H120', 'w') + wave(60, 60, 60, 4, 8, 'sig hot') + line('M120 60L124 20L128 100L132 40L136 80L140 60H226', 'sig')],
+    [['Geen golf, maar een korte beschrijving van de stem.', 'No wave, but a short description of the voice.'],
+      wave(10, 60, 60, 16, 4) + arrow(74, 60, 100, 60) + tag(102, 22, 70, L('hoogte', 'pitch'), 'code') + tag(102, 49, 70, L('hard', 'loud'), 'code') + tag(102, 76, 70, L('klinker', 'vowel'), 'code') + arrow(174, 60, 196, 60) + dot(212, 60, 'on', 10)],
+  ],
+  'app-vak-beeld-in-blokjes': [
+    [['In een zigzag door het blokje: de nullen komen achteraan.', 'In a zigzag through the block: the zeros come last.'],
+      Array.from({ length: 16 }, (_, i) => box(60 + (i % 4) * 30, 6 + Math.floor(i / 4) * 27, 26, 24, (i % 4) + Math.floor(i / 4) < 2 ? 'chip' : 'paper', 2)).join('') + line('M73 18H103L73 45V72L103 45L133 18H163L133 45L103 72L73 99', 'sig hot')],
+  ],
+  'app-vak-decibel-en-gehoor': [
+    [['Lage tonen tellen bij decibel A minder mee.', 'Low tones count less in decibel A.'],
+      line('M14 100H226', 'w') + line('M14 96C50 70 80 30 120 24S200 26 226 40', 'sig') + tx(30, 112, '50', 'mid tiny') + tx(120, 112, '1000', 'mid tiny') + tx(210, 112, '10 000', 'mid tiny')],
+  ],
+  'app-vak-filters-uitgerekend': [
+    [['Elk extra stapje maakt de helling steiler.', 'Every extra step makes the slope steeper.'],
+      line('M14 30H100L226 70', 'sig') + line('M14 30H100L180 110', 'sig hot') + tx(200, 64, '1', 'mid tiny') + tx(186, 104, '3', 'mid tiny')],
+  ],
+  'app-vak-golven-uit-elkaar-halen': [
+    [['Steeds in tweeën splitsen: even en oneven.', 'Keep splitting in two: even and odd.'],
+      tag(80, 10, 80, '8', 'chip') + tag(30, 46, 70, L('4 even', '4 even')) + tag(140, 46, 70, L('4 oneven', '4 odd')) + [10, 60, 120, 170].map((x) => tag(x, 84, 50, '2', 'code')).join('') + line('M120 32L65 46M120 32L175 46', 'w fine')],
+  ],
+  'app-vak-hoeveel-bits-erdoor-passen': [
+    [['Vier antennes aan elke kant: vier wegen tegelijk.', 'Four antennas on each side: four paths at once.'],
+      [24, 48, 72, 96].map((y) => line('M20 ' + y + 'h12', 'w') + line('M208 ' + y + 'h12', 'w')).join('') + [24, 48, 72, 96].map((y, i) => line('M32 ' + y + 'L208 ' + [96, 24, 72, 48][i], 'sig')).join('')],
+  ],
+  'app-vak-modulatie-uitgerekend': [
+    [['Honderden smalle draaggolfjes naast elkaar.', 'Hundreds of narrow carriers side by side.'],
+      line('M10 100H230', 'w') + Array.from({ length: 11 }, (_, i) => line('M' + (14 + i * 20) + ' 100q10 -70 20 0', i === 6 ? 'sig hot' : 'sig')).join('')],
+  ],
 };
