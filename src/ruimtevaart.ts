@@ -14,6 +14,7 @@ import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widg
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { REKEN_WIDGETS } from './ruimtevaart-reken';
+import { OGEN, OGEN_RIJEN, PUIN_KEUZES, PUIN_RONDES, TERUG, TERUG_START, WEER_RIJEN, WEER_SATS } from './content/ruimtevaart-aarde';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
@@ -39,11 +40,16 @@ const WIDGETS: Record<string, Widget> = {
   'ruimte-waar': matchWidget(WAAR_RIJEN, () => WAAR_LABELS.map(w)),
   'ruimte-overgang': keuzeRondes(OVERGANG_RONDES.length, (i) => w(OVERGANG_RONDES[i].vraag), (i) => OVERGANG_RONDES[i].goed, OVERGANG_KEUZES.map((_, i) => i), (v) => w(OVERGANG_KEUZES[v]),
     t('Jupiter geeft bij de zon een dip van 1 procent, de aarde een honderd keer zo kleine. En één dip is nog geen planeet.'), () => t('Goed.'), t('Klaar: de diepte zegt hoe groot de planeet is, de tijd ertussen hoe lang zijn jaar duurt.')),
+  'ruimte-weer': matchWidget(WEER_RIJEN, () => WEER_SATS.map(w)),
+  'ruimte-meten': matchWidget(OGEN_RIJEN, () => OGEN.map(w)),
+  'ruimte-puin': keuzeRondes(PUIN_RONDES.length, (i) => t('Puin op {km} kilometer hoogte. Hoe lang blijft het ongeveer hangen?').replace('{km}', num(PUIN_RONDES[i].km)), (i) => PUIN_RONDES[i].goed, PUIN_KEUZES.map((_, i) => i), (v) => w(PUIN_KEUZES[v]),
+    t('Hoe hoger, hoe dunner de lucht die het afremt.'), () => t('Goed.'), t('Klaar: laag ruimt de lucht het puin op, hoog blijft het eeuwen hangen.')),
+  'ruimte-terug': orderWidget(TERUG, TERUG_START, () => t('Goed: eerst remmen met de motor, dan remt de lucht, en parachutes doen het laatste stuk.')),
 };
 
 const RUIMTE_SET: KijkSet = {
   lessons: RUIMTE_LESSONS, chapter: RUIMTE_CHAPTER, home: '#pad-ruimtevaart', widgets: WIDGETS,
   cover: () => '',
-  end: t('Je weet nu hoe een raket omhoog komt, waarom een baan vallen is, hoe satellieten je plek bepalen en hoe een rover zelf op Mars landt. En je weet hoe telescopen uit zwak licht halen wat er ver weg in het heelal is.'),
+  end: t('Je weet nu hoe een raket omhoog komt, waarom een baan vallen is, hoe satellieten je plek bepalen en hoe een rover zelf op Mars landt. Je weet hoe satellieten het weer en de aarde meten, waarom ruimtepuin gevaarlijk is en hoe een capsule terugkomt. En je weet hoe telescopen uit zwak licht halen wat er ver weg in het heelal is.'),
 };
 export const renderRuimteLesson = (slug: string): void => renderKijkLesson(RUIMTE_SET, slug);

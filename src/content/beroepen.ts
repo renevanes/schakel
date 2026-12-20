@@ -44,10 +44,10 @@ export const BEROEP_PER_DEEL: Record<string, Record<string, BeroepKey[]>> = {
     '*': ['elektronica'], 28: ['elektronica', 'media'], '29-1': ['media', 'elektronica'], '29-2': ['media', 'elektronica'], '29-3': ['elektronica', 'ict'],
     '29-4': ['media', 'elektronica'], '29-5': ['media', 'elektronica'],
     '29-8': ['installatie'], '29-9': ['elektronica', 'ruimtevaart'], '29-10': ['ict', 'elektronica'], '29-11': ['media', 'elektronica'],
-    '29-15': ['zorg'],
+    '29-15': ['zorg'], '29-16': ['elektronica'],
   },
   energie: { '*': ['energie', 'installatie'], '42-3': ['energie', 'elektronica'], '42-6': ['energie', 'installatie', 'elektronica'] },
-  beveiliging: { '*': ['cyber'], '35-4': ['cyber', 'ict'], '35-5': ['cyber', 'ict'], '35-7': ['cyber', 'ict'] },
+  beveiliging: { '*': ['cyber'], '35-4': ['cyber', 'ict'], '35-5': ['cyber', 'ict'], '35-7': ['cyber', 'ict'], '35-8': ['cyber', 'ict'] },
   ruimtevaart: { '*': ['ruimtevaart'], 37: [] },
 };
 
@@ -71,4 +71,5 @@ export const BEROEP_EXTRA: Record<string, BeroepKey[]> = {
   'app-de-elektrische-fiets-en-auto': ['energie'],
   'app-koelkast-en-warmtepomp': ['energie'],
   'app-inductiekoken': ['energie'],
+  'app-een-netwerk-in-je-auto': ['cyber', 'ict'],
 };

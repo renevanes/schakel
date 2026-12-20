@@ -4,7 +4,7 @@ export const UI_ENERGIE: Record<string, string> = {
   "Wat energie is, warmte, batterijen, het stroomnet en motoren": "What energy is, heat, batteries, the grid and motors",
   "Wat energie is en hoe ze van vorm verandert, hoe warmte reist, hoe een batterij werkt, hoe stroom van de windmolen in je stopcontact komt en hoe een motor draait.": "What energy is and how it changes form, how heat travels, how a battery works, how electricity gets from the wind turbine into your socket and how a motor turns.",
   "De Centrale": "The Power Station",
-  "Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien, hoe apparaten in huis werken en wat er in je telefoon zit.": "You now know how sound and pictures become numbers, how a screen shows them, how appliances at home work and what is inside your phone.",
+  "Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien, hoe apparaten in huis werken, wat er in je telefoon zit en hoe een auto van binnen werkt.": "You now know how sound and pictures become numbers, how a screen shows them, how appliances at home work, what is inside your phone and how a car works inside.",
   "Je weet nu wat energie is, hoe warmte reist, hoe een batterij werkt, hoe stroom je huis in komt en hoe een motor draait.": "You now know what energy is, how heat travels, how a battery works, how electricity gets into your home and how a motor turns.",
   "Goed: steeds dezelfde energie, telkens in een andere vorm.": "Right: the same energy all along, each time in a different form.",
   "Reken kilo maal 10 maal meter.": "Work out kilos times 10 times metres.",

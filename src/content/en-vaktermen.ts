@@ -19,6 +19,7 @@ import { MICRO_VAKTERMEN_EN } from './vaktermen/microcontroller';
 import { DRAADLOOS_VAKTERMEN_EN } from './vaktermen/draadloos';
 import { ENERGIE_VAK_VAKTERMEN_EN } from './vaktermen/energie-vak';
 import { ENERGIE_VAKTERMEN_EN } from './vaktermen/energie';
+import { GATEN_VAKTERMEN_EN } from './vaktermen/gaten';
 import { AI_SCHAAL_VAKTERMEN_EN } from './vaktermen/ai-schaal';
 import { AI_DIEP_VAKTERMEN_EN } from './vaktermen/ai-diep';
 
@@ -42,6 +43,7 @@ export const vaktermenEn: Record<string, VaktermText> = {
   ...DRAADLOOS_VAKTERMEN_EN,
   ...ENERGIE_VAK_VAKTERMEN_EN,
   ...ENERGIE_VAKTERMEN_EN,
+  ...GATEN_VAKTERMEN_EN,
   ...AI_SCHAAL_VAKTERMEN_EN,
   ...AI_DIEP_VAKTERMEN_EN,
   /* ---------- Units ---------- */
