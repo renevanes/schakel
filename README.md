@@ -41,6 +41,7 @@ npm run build:organisatie   # pakket voor organisaties: zip in dist-pakketten/ (
 | --- | --- |
 | `src/core.ts` | Het prikbord, de onderdelen, de simulatie, het stroompad en de controles. Geen DOM, geen 3D. |
 | `src/content/nl.ts` | Alle Nederlandse inhoud: begrippen, onderdelen en hoofdstukken, en de lessen bij elkaar. |
+| `src/lessen/<pad>/<deel>/<les>.ts` | Elke les in één bestand: titel, doel, uitlegkaarten met drie niveaus, proefje, vragen en kernpunten, in het Nederlands en het Engels (`les()` in `src/lessen/les.ts`, uitleg in `docs/lesformaat.md`). Theoriemodules gebruiken `theorie()`, codelessen `codeles()` (in `src/lessen/maken/code-*`). `scripts/lijsten.mjs` maakt er bij install, dev, test en build de lijsten van (`*.gen.ts`, niet in git). |
 | `src/lessen/computer/bouw/<les>.ts` | De geschreven bouwlessen, elk in één bestand: schakeling, stappen, uitleg, Engelse tekst en kernpunten (`bouwles()` in `src/lessen/bouwles.ts`). `nl-bouw.ts` en `en-bouw.ts` maken er de lessen van. |
 | `src/content/rekenmachine.ts` | De lessen van de grote rekenmachine over meer borden, in beide talen, met de logica waartegen de bedrading wordt nagerekend. |
 | `src/content/types.ts` | De vorm van de inhoud. |
@@ -52,7 +53,7 @@ npm run build:organisatie   # pakket voor organisaties: zip in dist-pakketten/ (
 | `src/main.ts` | De lessen, het woordenboek en de navigatie. |
 | `src/paths.ts` | De leerpaden, hun hoofdstukken (Kern en Verdieping), de routes en de status van een les. |
 | `src/code.ts`, `src/code-core.ts` | De blokkeneditor, het bordje en de robotauto op het scherm, en de vertaling naar Python. |
-| `src/content/code-lessen.ts`, `robot-lessen.ts`, `sensor-lessen.ts`, `pico-lessen.ts` | De programmeerlessen per pad. |
+| `src/content/code-lessen.ts`, `robot-lessen.ts`, `sensor-lessen.ts`, `pico-lessen.ts` | Zetten de codelessen uit `src/lessen/maken/code-*` per bordje op een rij. |
 | `src/pages.ts` | Start, leerpad, bestellen, voortgang, meer, over en wat is er nieuw. |
 | `src/order.ts` | Rekent de bestellijst uit voor een keuze van lessen. |
 | `src/transfer.ts` | De overzetcode voor voortgang. |
