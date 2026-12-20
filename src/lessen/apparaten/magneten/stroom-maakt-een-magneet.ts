@@ -26,7 +26,7 @@ export default les({
     },
     {
       kop: ["Overal in huis", "Everywhere in the home"],
-      tekst: ["Elektromagneten zitten op veel plekken: in een deurbel die tegen een belletje slaat, in een slot dat opengaat met een knop, in een luidspreker, en in een schakelaar die met een klein stroompje een grote stroom aan en uit zet.", "Electromagnets are in many places: in a doorbell that strikes a little bell, in a lock that opens with a button, in a loudspeaker, and in a switch that turns a large current on and off with a small current."],
+      tekst: ["Elektromagneten zitten op veel plekken. In een deurbel die tegen een belletje slaat, in een slot dat opengaat met een knop en in een luidspreker. En in een schakelaar die met een klein stroompje een grote stroom aan en uit zet.", "Electromagnets are in many places. In a doorbell that strikes a little bell, in a lock that opens with a button and in a loudspeaker. And in a switch that turns a large current on and off with a small current."],
       bouwer: ["Die schakelaar heet een relais. Een klein stroompje door de spoel trekt een metalen lipje aan, en dat lipje maakt een tweede kring dicht. Zo kan een zwak signaal een zware machine bedienen.", "That switch is called a relay. A small current through the coil pulls a metal tab, and that tab closes a second circuit. That way a weak signal can operate a heavy machine."],
       maker: ["Een sloopkraan tilt auto’s met een elektromagneet, en een MRI-scanner in het ziekenhuis gebruikt spoelen met zo’n sterk veld dat ze extra koud gehouden moeten worden.", "A scrapyard crane lifts cars with an electromagnet, and an MRI scanner in the hospital uses coils with such a strong field that they have to be kept extra cold."]
     },

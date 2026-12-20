@@ -26,7 +26,7 @@ export default les({
     },
     {
       kop: ["Kleine onderdelen", "Small parts"],
-      tekst: ["Er zitten ook nog een trilmotortje, twee of drie microfoons, een luidspreker, een lichtmeter die het scherm feller of zachter zet, en een nabijheidsmeter die het scherm uitzet als je hem tegen je oor houdt.", "There is also a little vibration motor, two or three microphones, a loudspeaker, a light meter that makes the screen brighter or dimmer, and a proximity meter that switches the screen off when you hold it to your ear."],
+      tekst: ["Er zitten ook nog een trilmotortje, twee of drie microfoons, een luidspreker, een lichtmeter die het scherm feller of zachter zet, en een nabijheidsmeter die het scherm uitzet als je hem tegen je oor houdt.", "There is also a little vibration motor, two or three microphones and a loudspeaker. A light meter makes the screen brighter or dimmer, and a proximity meter switches the screen off when you hold it to your ear."],
       bouwer: ["Met twee microfoons kan de telefoon het geluid om je heen eruit rekenen: wat beide microfoons even hard horen is achtergrond, wat dichter bij de onderste klinkt is je stem.", "With two microphones the phone can filter out the sound around you: what both microphones hear equally loud is background, what sounds closer to the bottom one is your voice."],
       maker: ["Het trilmotortje is vaak geen draaiend gewichtje meer, maar een gewichtje dat heen en weer veert op een spoel. Zo kan de telefoon korte tikjes geven die als een klik voelen.", "The vibration motor is often no longer a spinning weight, but a weight that springs back and forth on a coil. That way the phone can give short taps that feel like a click."]
     },
