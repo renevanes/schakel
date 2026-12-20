@@ -2,28 +2,10 @@
  * Tekeningen bij de kaarten waarmee lessen zijn uitgebreid (wens Rene, 20 dec 2026: meer stappen en uitgebreidere tekst).
  * Ze komen achter de tekeningen die de les al had, net als de kaarten zelf. Zelfgetekende SVG, viewBox 240 × 120.
  */
+import { L, arrow, bars, bit, box, dot, line, rek, tag, wave, type Art } from './lesson-art-uitbreiding-hulp';
 import { tx } from './term-art';
-import { lang } from './i18n';
-
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part', r = 5): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number, cls = 'arrow'): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="' + cls + '"/>';
-const dot = (x: number, y: number, cls = 'hot', r = 5): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const line = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '"/>';
-const tag = (x: number, y: number, w: number, s: string, cls = 'part'): string => box(x, y, w, 22, cls, 4) + tx(x + w / 2, y + 15, s, 'mid tiny' + (cls === 'code' ? ' codetx' : cls === 'chip' ? ' chiptx' : ''));
-const bars = (rows: [label: string, w: number, value: string, cls?: string][], y0 = 14, gap = 32): string =>
-  rows.map(([label, w, value, cls], i) => tx(8, y0 + i * gap + 11, label, 'tiny') + box(84, y0 + i * gap, w, 14, 'bar ' + (cls ?? 'strong'), 3) + tx(90 + w, y0 + i * gap + 11, value, 'tiny')).join('');
-const rek = (x: number, y: number, n = 4): string => box(x, y, 36, n * 12 + 6, 'part', 3) + Array.from({ length: n }, (_, i) => line('M' + (x + 6) + ' ' + (y + 9 + i * 12) + 'H' + (x + 30), 'w fine')).join('');
-const wave = (x: number, y: number, w: number, a: number, n: number, cls = 'sig'): string => {
-  let d = 'M' + x + ' ' + y;
-  for (let i = 0; i < n; i++) { const st = w / n; d += 'q' + st / 4 + ' ' + -a + ' ' + st / 2 + ' 0t' + st / 2 + ' 0'; }
-  return line(d, cls);
-};
-const bit = (x: number, y: number, s: string, cls = 'part'): string => box(x, y, 18, 20, cls, 3) + tx(x + 9, y + 14, s, 'mid small' + (cls === 'code' ? ' codetx' : ''));
-
-export const UITBREIDING_ART: Record<string, Art[]> = {
+import { UITBREIDING_ART_2 } from './lesson-art-uitbreiding-2';
+const EERSTE: Record<string, Art[]> = {
   'app-stappenmotor-en-servo': [
     [['Eén rondje schuift de kop 40 mm: 200 stappen van 0,2 mm.', 'One turn moves the head 40 mm: 200 steps of 0.2 mm.'],
       line('M30 80H210', 'w thick') + dot(30, 80, 'paper', 14) + dot(30, 80, 'hot', 3) + dot(210, 80, 'paper', 14) + box(100, 50, 40, 22, 'chip', 4) + tx(120, 65, L('kop', 'head'), 'mid tiny chiptx') +
@@ -1125,3 +1107,6 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
       '<circle cx="80" cy="60" r="34" class="w"/>' + line('M80 60V36M80 60L96 70', 'w') + box(140, 40, 80, 40, 'chip', 4) + tx(180, 64, 'reset', 'mid tiny chiptx') + arrow(116, 60, 138, 60)],
   ],
 };
+
+/** Alle tekeningen bij uitgebreide lessen; deel 2 staat apart om onder 150 kB per bestand te blijven. */
+export const UITBREIDING_ART: Record<string, Art[]> = { ...EERSTE, ...UITBREIDING_ART_2 };
