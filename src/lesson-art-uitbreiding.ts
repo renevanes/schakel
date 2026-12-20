@@ -439,4 +439,64 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
     [['1120 gigabyte past pas op 14 kaarten van 80.', '1120 gigabytes only fits on 14 cards of 80.'],
       Array.from({ length: 14 }, (_, i) => box(14 + (i % 7) * 31, 24 + Math.floor(i / 7) * 40, 26, 32, 'chip', 3)).join('') + tx(120, 112, '14 × 80 GB', 'mid tiny')],
   ],
+  'ai-aandacht': [
+    [['Elk woord kijkt alleen naar zichzelf en de woorden ervoor.', 'Each word only looks at itself and the words before it.'],
+      Array.from({ length: 36 }, (_, i) => { const r = Math.floor(i / 6), c = i % 6; return box(60 + c * 20, 6 + r * 18, 16, 14, c <= r ? 'code' : 'paper', 2); }).join('')],
+    [['32 lagen met elk 32 koppen geven 1024 manieren van kijken.', '32 layers with 32 heads each give 1024 ways of looking.'],
+      Array.from({ length: 64 }, (_, i) => box(24 + (i % 16) * 12, 14 + Math.floor(i / 16) * 22, 9, 18, i % 5 === 0 ? 'code' : 'paper', 2)).join('') + tx(120, 112, '32 × 32 = 1024', 'mid tiny')],
+  ],
+  'ai-het-transformerblok': [
+    [['Twee derde van de gewichten zit in de gewone laag.', 'Two thirds of the weights are in the ordinary layer.'],
+      bars([[L('aandacht', 'attention'), 55, '67 mln'], [L('gewone laag', 'ordinary'), 110, '134 mln']], 30, 40)],
+    [['Voor elk deel wordt de rij eerst op maat gebracht.', 'Before each part the row is first brought to size.'],
+      Array.from({ length: 6 }, (_, i) => box(14 + i * 14, 60 - [30, 8, 40, 14, 24, 4][i], 10, [30, 8, 40, 14, 24, 4][i] * 2, 'bar strong', 1)).join('') + arrow(104, 60, 130, 60) + Array.from({ length: 6 }, (_, i) => box(140 + i * 14, 60 - [12, 4, 16, 6, 10, 2][i], 10, [12, 4, 16, 6, 10, 2][i] * 2, 'bar strong', 1)).join('')],
+  ],
+  'ai-hoe-groot-is-een-model': [
+    [['Van 1,5 miljard in 2019 naar 405 miljard in 2024.', 'From 1.5 billion in 2019 to 405 billion in 2024.'],
+      bars([['2019', 1, '1,5 mld'], ['2020', 48, '175 mld'], ['2024', 110, '405 mld']], 14, 32)],
+    [['Per woord kiest de kiezer twee van de acht experts.', 'For each word the chooser picks two of the eight experts.'],
+      box(14, 46, 40, 28, 'code', 4) + Array.from({ length: 8 }, (_, i) => box(90 + (i % 4) * 34, 24 + Math.floor(i / 4) * 44, 28, 28, i === 1 || i === 6 ? 'chip' : 'paper', 4) + (i === 1 || i === 6 ? arrow(56, 60, 90 + (i % 4) * 34, 38 + Math.floor(i / 4) * 44) : '')).join('')],
+  ],
+  'ai-leren-met-beloning': [
+    [['De waarde van de batterij sijpelt een vakje terug.', 'The value of the battery trickles back one square.'],
+      box(14, 40, 60, 40, 'paper', 4) + tx(44, 64, '2,2', 'mid') + box(90, 40, 60, 40, 'paper', 4) + tx(120, 64, '5', 'mid') + box(166, 40, 60, 40, 'code', 4) + tx(196, 64, '+10', 'mid codetx') + arrow(74, 60, 90, 60) + arrow(150, 60, 166, 60)],
+    [['Rondjes rijden langs de bonussen in plaats van finishen.', 'Driving circles past the bonuses instead of finishing.'],
+      '<circle cx="90" cy="60" r="36" class="sig hot" fill="none"/>' + dot(90, 24, 'on', 5) + dot(126, 60, 'on', 5) + dot(54, 60, 'on', 5) + line('M180 20V100', 'w') + tx(206, 64, L('finish', 'finish'), 'mid tiny')],
+  ],
+  'ai-plaatjes-maken-uit-ruis': [
+    [['Ontruisen op een raster dat 48 keer kleiner is.', 'Denoising on a grid that is 48 times smaller.'],
+      box(14, 14, 92, 92, 'paper', 4) + arrow(110, 60, 130, 60) + box(136, 44, 32, 32, 'code', 3) + arrow(172, 60, 190, 60) + box(194, 30, 32, 60, 'paper', 3)],
+    [['Bij een filmpje moeten de beeldjes bij elkaar passen.', 'In a video the frames have to fit together.'],
+      Array.from({ length: 4 }, (_, i) => box(14 + i * 54, 30, 48, 60, 'paper', 4) + dot(26 + i * 54 + i * 6, 74 - i * 10, 'hot', 6)).join('')],
+  ],
+  'ai-rekenen-met-woorden': [
+    [['Kat en hond wijzen bijna dezelfde kant op, auto niet.', 'Cat and dog point almost the same way, car does not.'],
+      line('M30 104H220M30 104V10', 'w fine') + arrow(30, 104, 180, 54) + arrow(30, 104, 180, 14) + arrow(30, 104, 30, 20) + tx(196, 58, L('kat', 'cat'), 'mid tiny') + tx(196, 18, L('hond', 'dog'), 'mid tiny') + tx(56, 22, 'auto', 'mid tiny')],
+    [['De stukjes die het dichtst bij je vraag liggen, leest de chatbot mee.', 'The chatbot reads along the pieces that lie closest to your question.'],
+      Array.from({ length: 12 }, (_, i) => box(14 + (i % 6) * 26, 20 + Math.floor(i / 6) * 40, 20, 28, i === 2 || i === 9 ? 'code' : 'paper', 2)).join('') + arrow(174, 60, 196, 60) + box(200, 40, 26, 40, 'chip', 4)],
+  ],
+  'ai-vak-aandacht-uitgerekend': [
+    [['Een rij van 4096 wordt 32 koppen van 128.', 'A row of 4096 becomes 32 heads of 128.'],
+      box(14, 20, 212, 20, 'paper', 3) + Array.from({ length: 32 }, (_, i) => box(14 + i * 6.65, 70, 5, 20, i % 2 ? 'code' : 'paper', 1)).join('') + arrow(120, 44, 120, 66)],
+  ],
+  'ai-vak-filters-uitgerekend': [
+    [['Met sprongen van 2 wordt 28 breed 13 breed.', 'With jumps of 2, 28 wide becomes 13 wide.'],
+      Array.from({ length: 14 }, (_, i) => box(14 + i * 15, 30, 13, 20, 'paper', 2)).join('') + Array.from({ length: 6 }, (_, i) => line('M' + (15 + i * 30) + ' ' + (26 - (i % 2) * 6) + 'V' + (20 - (i % 2) * 6) + 'H' + (56 + i * 30) + 'V' + (26 - (i % 2) * 6), 'sig hot')).join('') + Array.from({ length: 7 }, (_, i) => box(50 + i * 20, 80, 16, 20, 'chip', 2)).join('')],
+  ],
+  'ai-vak-helling-en-leren': [
+    [['Van (3, 0) in één stap naar (2, 1), de fout van 8 naar 2.', 'From (3, 0) in one step to (2, 1), the error from 8 to 2.'],
+      Array.from({ length: 3 }, (_, i) => '<circle cx="80" cy="60" r="' + (20 + i * 22) + '" class="w fine" fill="none"/>').join('') + dot(80, 60, 'on', 4) + dot(160, 100, 'hot', 5) + arrow(160, 100, 122, 80) + dot(120, 80, 'hot', 5)],
+  ],
+  'ai-vak-kansen-en-verlies': [
+    [['Het doel wordt 0,9 en 0,05 in plaats van 1 en 0.', 'The target becomes 0.9 and 0.05 instead of 1 and 0.'],
+      bars([[L('kat', 'cat'), 108, '0,9'], [L('hond', 'dog'), 6, '0,05'], [L('vogel', 'bird'), 6, '0,05']], 14, 32)],
+  ],
+  'ai-vak-rekenen-met-rijen-en-tabellen': [
+    [['De uitkomst van laag één gaat laag twee in.', 'The output of layer one goes into layer two.'],
+      tag(14, 48, 60, '(7, 0)') + arrow(78, 59, 98, 59) + box(102, 34, 56, 50, 'chip', 4) + arrow(162, 59, 178, 59) + tag(180, 48, 46, '(7, 14)', 'code')],
+  ],
+  'ai-vak-terugrekenen-door-lagen': [
+    [['Een duwtje van 0,001 geeft 0,008 meer fout: helling 8.', 'A nudge of 0.001 gives 0.008 more error: slope 8.'],
+      line('M20 104H220M20 104V10', 'w fine') + line('M30 96L210 20', 'sig') + line('M120 58H150V45', 'sig hot') + tx(135, 70, '0,001', 'mid tiny') + tx(176, 52, '0,008', 'mid tiny')],
+  ],
 };
