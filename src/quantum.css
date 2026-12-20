@@ -1,0 +1,18 @@
+/* Quantumcomputers van binnen: balkjes voor de hoeveelheden van qubits. Naar rechts is plus, naar links is min. */
+.qn-staaf { display: grid; gap: 6px; margin: 8px 0; max-width: 520px; }
+.qn-rij { display: grid; grid-template-columns: 2em 1fr; gap: 2px 8px; align-items: center; border-radius: 6px; }
+.qn-rij b { font: 700 1rem var(--mono); }
+.qn-rij small { grid-column: 2; color: var(--muted); }
+.qn-rij.fel { background: var(--hl-soft); }
+.qn-balk { position: relative; height: 18px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); }
+.qn-balk::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 2px solid var(--ink); }
+.qn-balk i { position: absolute; top: 0; bottom: 0; border-radius: 5px; transition: width .2s; }
+.qn-balk i.pos { left: 50%; background: var(--brand); }
+.qn-balk i.neg { right: 50%; background: #e0a43a; }
+.qn-twee { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.qn-kop { margin: 0; font-weight: 700; }
+.qn-acht { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; max-width: 640px; }
+.qn-acht .qn-rij { grid-template-columns: 1.2em 1fr; }
+.qn-acht .qn-balk { height: 14px; }
+@media (min-width: 900px) { .qn-acht { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .qn-balk i { transition: none; } }

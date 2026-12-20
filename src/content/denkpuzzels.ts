@@ -162,6 +162,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Elke rij heeft twee mogelijkheden: 0 of 1.', 'Each row has two options: 0 or 1.'], ['Dat is 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2.', 'That is 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2.']],
     uitwerking: ['8 rijen met elk 2 mogelijkheden geeft 2⁸ = 256 schakelingen. EN, OF, ANDERS en nog 253 andere passen allemaal in hetzelfde blokje. Met 4 ingangen zijn het er al 65.536.', '8 rows with 2 options each gives 2⁸ = 256 circuits. AND, OR, XOR and 253 others all fit in the same block. With 4 inputs there are already 65,536.'],
   },
+  'computer/18-6': {
+    titel: ['De delers van 21', 'The divisors of 21'],
+    vraag: ['Vermenigvuldig je steeds met 2 en houd je de rest na delen door 21, dan krijg je 2, 4, 8, 16, 11, 1. Het ritme is 6 lang. De helft is 3, en 2 × 2 × 2 = 8. Neem één eronder: 7. Welk getal groter dan 1 deelt zowel 7 als 21?', 'If you keep multiplying by 2 and keep the remainder after dividing by 21, you get 2, 4, 8, 16, 11, 1. The rhythm is 6 long. Half of it is 3, and 2 × 2 × 2 = 8. Take one below: 7. Which number bigger than 1 divides both 7 and 21?'],
+    antwoord: 7,
+    hints: [['Alleen 1 en 7 delen 7 precies.', 'Only 1 and 7 divide 7 exactly.'], ['Past 7 precies in 21?', 'Does 7 fit exactly into 21?']],
+    uitwerking: ['21 ÷ 7 = 3, dus 7 deelt allebei. Neem je één erboven, 9, dan deelt 3 zowel 9 als 21. Zo vind je 21 = 3 × 7. Een quantumcomputer doet alleen het ritme vinden; de rest is gewoon rekenwerk.', '21 ÷ 7 = 3, so 7 divides both. Take one above, 9, and 3 divides both 9 and 21. That is how you find 21 = 3 × 7. A quantum computer only does the finding of the rhythm; the rest is ordinary arithmetic.'],
+  },
   'computer/26-1': {
     titel: ['Rekenen met tandwielen', 'Calculating with gears'],
     vraag: ['Oude rekenmachines rekenden met tandwielen. Elk wiel had 10 standen, voor de cijfers 0 tot en met 9. Hoeveel wielen heb je nodig om elk getal tot en met 999999 te kunnen laten zien?', 'Old calculating machines worked with gears. Every wheel had 10 positions, for the digits 0 to 9. How many wheels do you need to show every number up to 999999?'],

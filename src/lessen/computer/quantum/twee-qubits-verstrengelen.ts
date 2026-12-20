@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "vak-quantum-twee-qubits-verstrengelen",
+  titel: ["Twee qubits verstrengelen", "Entangling two qubits"],
+  doel: ["Maak twee qubits die altijd hetzelfde antwoord geven, en ontdek waarom je daarmee toch geen bericht sneller dan licht stuurt.", "Make two qubits that always give the same answer, and discover why you still cannot send a message faster than light with them."],
+  leer: ["Twee qubits hebben vier hoeveelheden, voor 00, 01, 10 en 11. Met de poort A stuurt B maak je een paar dat altijd hetzelfde antwoord geeft, terwijl elk apart puur toeval is. Dat heet verstrengeling. Je kunt er geen bericht mee sturen, maar wel een qubit naar een andere plek overbrengen.", "Two qubits have four amounts, for 00, 01, 10 and 11. With the gate A controls B you make a pair that always gives the same answer, while each on its own is pure chance. That is called entanglement. You cannot send a message with it, but you can move a qubit to another place."],
+  kaarten: [
+    {
+      kop: ["Vier standen tegelijk", "Four states at once"],
+      tekst: ["Eén qubit heeft twee hoeveelheden. Twee qubits hebben er vier: voor 00, 01, 10 en 11. Elke qubit erbij verdubbelt het aantal. Bij 300 qubits zijn het meer hoeveelheden dan er atomen in het hele heelal zijn. Zoveel getallen kan geen gewone computer bijhouden.", "One qubit has two amounts. Two qubits have four: for 00, 01, 10 and 11. Every extra qubit doubles the number. With 300 qubits there are more amounts than there are atoms in the whole universe. No ordinary computer can keep track of that many numbers."],
+      bouwer: ["Bij n qubits zijn er 2ⁿ hoeveelheden. 2 tot de macht 300 is ongeveer een 1 met 90 nullen; het heelal heeft naar schatting een 1 met 80 nullen aan atomen.", "With n qubits there are 2ⁿ amounts. 2 to the power 300 is about a 1 with 90 zeros; the universe has an estimated 1 with 80 zeros of atoms."],
+      maker: ["Een gewone computer die qubits nabootst, bewaart elke hoeveelheid als een complex getal van 16 bytes. 30 qubits kosten dan 16 gigabyte werkgeheugen, 50 qubits al 16 petabyte. Daarom wordt nabootsen boven de 50 qubits bijna onmogelijk.", "An ordinary computer that simulates qubits stores each amount as a complex number of 16 bytes. 30 qubits then cost 16 gigabytes of working memory, 50 qubits already 16 petabytes. That is why simulating above 50 qubits becomes almost impossible."]
+    },
+    {
+      kop: ["A stuurt B", "A controls B"],
+      tekst: ["Voor twee qubits is er een poort die de een de ander laat sturen: A stuurt B, ook wel CNOT. Is qubit A 1, dan draait qubit B om. Is A 0, dan blijft B zoals hij was. Met zekere bits is dat gewoon een NIET (NOT) met een voorwaarde. Is A een mengsel, dan gebeurt er iets bijzonders.", "For two qubits there is a gate that lets one control the other: A controls B, also called CNOT. If qubit A is 1, qubit B flips. If A is 0, B stays as it was. With certain bits that is just a NOT with a condition. If A is a mixture, something special happens."],
+      bouwer: ["CNOT komt van controlled NOT: een gestuurde NIET. A heet de stuurqubit, B de doelqubit.", "CNOT is short for controlled NOT. A is called the control qubit, B the target qubit."],
+      maker: ["CNOT verwisselt de hoeveelheden bij 10 en 11 en laat 00 en 01 met rust. Met CNOT en poorten op één qubit kun je elke berekening op elk aantal qubits maken. Zo’n groepje poorten heet universeel.", "CNOT swaps the amounts at 10 and 11 and leaves 00 and 01 alone. With CNOT and gates on one qubit you can build any calculation on any number of qubits. Such a group of gates is called universal."]
+    },
+    {
+      kop: ["Een verstrengeld paar", "An entangled pair"],
+      tekst: ["Zet eerst H op A: A wordt een gelijk mengsel, B blijft 0. Laat dan A B sturen. Het deel waarin A 1 is, draait B om. Je houdt over: half 00 en half 11. Meet je A, dan is het toeval. Maar B geeft daarna altijd hetzelfde antwoord als A. Dat heet verstrengeling.", "First apply H to A: A becomes an equal mixture, B stays 0. Then let A control B. The part in which A is 1 flips B. You are left with: half 00 and half 11. If you measure A, it is chance. But B then always gives the same answer as A. That is called entanglement."],
+      bouwer: ["Dit paar heet een Bell-toestand. De qubits hebben samen een vaste samenhang, maar geen van beide heeft zelf een vast antwoord.", "This pair is called a Bell state. The qubits together have a fixed link, but neither of them has a fixed answer of its own."],
+      maker: ["Hoeveelheden 0,71 bij 00 en 0,71 bij 11 kun je niet schrijven als een stand van A keer een stand van B. Probeer het: dan zou er ook iets bij 01 of 10 moeten staan. Juist dat je het niet kunt splitsen, maakt het verstrengeld.", "Amounts of 0.71 at 00 and 0.71 at 11 cannot be written as a state of A times a state of B. Try it: then there would have to be something at 01 or 10 too. Precisely because you cannot split it, it is entangled."]
+    },
+    {
+      kop: ["Geen bericht sneller dan licht", "No message faster than light"],
+      tekst: ["Breng de twee qubits ver uit elkaar en meet ze allebei: ze geven hetzelfde antwoord. Toch kun je zo geen bericht sturen. Wie A meet, ziet alleen toeval, en wie B meet ook. Pas als je de uitkomsten op een gewone manier naast elkaar legt, zie je dat ze gelijk zijn.", "Take the two qubits far apart and measure them both: they give the same answer. Still you cannot send a message this way. Whoever measures A sees only chance, and so does whoever measures B. Only when you put the results side by side in an ordinary way do you see that they match."],
+      bouwer: ["Dit heet de geen-signaal-regel. Verstrengeling geeft samenhang, geen verbinding om informatie over te sturen.", "This is called the no-signalling rule. Entanglement gives a link, not a connection to send information over."],
+      maker: ["Zou het antwoord al vooraf vastliggen, als twee briefjes in een envelop? Proeven met de Bell-ongelijkheid zeggen nee. In 2015 deed een groep in Delft die proef met qubits 1,3 kilometer uit elkaar, zonder achterdeurtjes. In 2022 ging de Nobelprijs voor natuurkunde naar zulke proeven.", "Could the answer be fixed in advance, like two notes in an envelope? Tests with the Bell inequality say no. In 2015 a group in Delft did that test with qubits 1.3 kilometres apart, without loopholes. In 2022 the Nobel Prize in physics went to such experiments."]
+    },
+    {
+      kop: ["Een qubit overbrengen", "Moving a qubit"],
+      tekst: ["Een qubit kun je niet kopiëren, maar wel verhuizen (quantumteleportatie). Twee plekken delen eerst een verstrengeld paar. Op de eerste plek meet je de qubit die weg moet samen met je helft van het paar. Die uitkomst stuur je als twee gewone bits. Op de tweede plek draai je je helft daarmee bij, en dan is hij de oude qubit.", "You cannot copy a qubit, but you can move it (quantum teleportation). Two places first share an entangled pair. At the first place you measure the qubit that has to go together with your half of the pair. You send that result as two ordinary bits. At the second place you adjust your half with them, and then it is the old qubit."],
+      bouwer: ["Het origineel valt bij het meten uit elkaar, dus er is nooit een kopie. En zonder de twee gewone bits heb je aan de andere kant niets.", "The original falls apart when measured, so there is never a copy. And without the two ordinary bits you have nothing at the other end."],
+      maker: ["De meting op de eerste plek heeft vier uitkomsten. Op de tweede plek zet je daarom niets, X, Z of X en Z op je qubit. QuTech in Delft teleporteerde in 2022 een qubit tussen twee knooppunten die niet direct met elkaar verbonden waren: een stap naar een quantuminternet.", "The measurement at the first place has four outcomes. So at the second place you apply nothing, X, Z or X and Z to your qubit. In 2022 QuTech in Delft teleported a qubit between two nodes that were not directly connected to each other: a step towards a quantum internet."]
+    }
+  ],
+  proef: {
+    w: "verstrengel",
+    kop: ["Maak een verstrengeld paar", "Make an entangled pair"],
+    tekst: ["Je hebt twee qubits, A en B, allebei zeker 0. De balkjes tonen de vier hoeveelheden. Maak een stand waarin alleen 00 en 11 overblijven, en meet dan.", "You have two qubits, A and B, both certainly 0. The bars show the four amounts. Make a state in which only 00 and 11 are left, and then measure."],
+    opdracht: ["Verstrengel de twee qubits en meet het paar.", "Entangle the two qubits and measure the pair."]
+  },
+  vragen: [
+    {
+      q: ["Hoeveel hoeveelheden heb je nodig om drie qubits te beschrijven?", "How many amounts do you need to describe three qubits?"],
+      opts: [
+        ["8", "8"],
+        ["6", "6"],
+        ["3", "3"],
+        ["9", "9"]
+      ],
+      a: 0,
+      why: ["Elke qubit erbij verdubbelt het aantal: 2 × 2 × 2 = 8, voor 000 tot en met 111.", "Every extra qubit doubles the number: 2 × 2 × 2 = 8, for 000 up to 111."]
+    },
+    {
+      q: ["Je zet H op A en laat A dan B sturen. Je meet A en krijgt 1. Wat geeft B?", "You apply H to A and then let A control B. You measure A and get 1. What does B give?"],
+      opts: [
+        ["Zeker 1", "Certainly 1"],
+        ["Zeker 0", "Certainly 0"],
+        ["Half kans op 0, half op 1", "Half a chance of 0, half of 1"],
+        ["Niets, B is weg", "Nothing, B is gone"]
+      ],
+      a: 0,
+      why: ["Er bleven alleen 00 en 11 over. Is A 1, dan is het 11 geworden, dus B is ook 1.", "Only 00 and 11 were left. If A is 1, it has become 11, so B is 1 as well."]
+    },
+    {
+      q: ["Waarom kun je met een verstrengeld paar geen bericht sneller dan licht sturen?", "Why can you not send a message faster than light with an entangled pair?"],
+      opts: [
+        ["Elke kant ziet alleen toeval, de samenhang zie je pas bij vergelijken", "Each side sees only chance, you only see the link when comparing"],
+        ["Het paar valt uit elkaar zodra je het meer dan een meter verplaatst", "The pair falls apart as soon as you move it more than a metre"],
+        ["Licht is altijd sneller dan een qubit die je meet", "Light is always faster than a qubit you measure"],
+        ["Je mag een verstrengeld paar maar één keer per dag meten", "You may measure an entangled pair only once a day"]
+      ],
+      a: 0,
+      why: ["Wie meet, kan niet kiezen wat eruit komt. Pas als je de uitkomsten op een gewone manier uitwisselt, zie je dat ze gelijk zijn.", "Whoever measures cannot choose what comes out. Only when you exchange the results in an ordinary way do you see that they match."]
+    }
+  ],
+  kern: [
+    ["Twee qubits hebben vier hoeveelheden; elke qubit erbij verdubbelt het aantal.", "Two qubits have four amounts; every extra qubit doubles the number."],
+    ["H op A en dan A stuurt B geeft een verstrengeld paar: half 00, half 11.", "H on A and then A controls B gives an entangled pair: half 00, half 11."],
+    ["Verstrengeling geeft samenhang, geen bericht; met twee gewone bits erbij kun je wel een qubit verhuizen.", "Entanglement gives a link, not a message; with two ordinary bits added you can move a qubit."]
+  ]
+});

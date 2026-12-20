@@ -12,6 +12,7 @@ import { UI_VERDIEPING } from './en-ui-verdieping';
 import { UI_AI_SCHAAL } from './en-ui-ai-schaal';
 import { UI_AI_DIEP } from './en-ui-ai-diep';
 import { UI_BIBLIOTHEEK } from './en-ui-bibliotheek';
+import { UI_QUANTUM } from './en-ui-quantum';
 import { UI_INSTUREN } from './en-ui-insturen';
 import { UI_BITBREEDTE } from './en-ui-bitbreedte';
 export const ui: Record<string, string> = {
@@ -28,6 +29,7 @@ export const ui: Record<string, string> = {
   ...UI_AI_SCHAAL,
   ...UI_AI_DIEP,
   ...UI_BIBLIOTHEEK,
+  ...UI_QUANTUM,
   ...UI_INSTUREN,
   ...UI_BITBREEDTE,
   "Uitdagingen en je eigen programma delen met een link of QR-code": "Challenges and sharing your own program with a link or QR code",

@@ -8,7 +8,7 @@ import { bitsToCode, charge, flipflopsFor, halfTime, lockStep, rcOk, tau, traceO
 describe('vakroute Computer bouwen', () => {
   it('heeft lessen met genoeg uitleg, een eigen proefje en vragen', () => {
     expect(new Set(VAK_LESSONS.map((l) => l.widget.w)).size).toBe(VAK_LESSONS.length);
-    const src = readFileSync('src/vak.ts', 'utf8') + readFileSync('src/analoog.ts', 'utf8') + readFileSync('src/fpga.ts', 'utf8');
+    const src = readFileSync('src/vak.ts', 'utf8') + readFileSync('src/analoog.ts', 'utf8') + readFileSync('src/fpga.ts', 'utf8') + readFileSync('src/quantum.ts', 'utf8');
     for (const l of VAK_LESSONS) {
       expect(l.slug).toMatch(/^vak-/);
       expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(5);

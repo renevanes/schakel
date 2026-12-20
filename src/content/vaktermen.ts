@@ -31,6 +31,7 @@ import { LICHAAM_VAKTERMEN } from './vaktermen/lichaam';
 import { HEELAL_VAKTERMEN } from './vaktermen/heelal';
 import { RUIMTE_REKEN_VAKTERMEN } from './vaktermen/ruimte-reken';
 import { FPGA_VAKTERMEN } from './vaktermen/fpga';
+import { QUANTUM_VAKTERMEN } from './vaktermen/quantum';
 import { OS_VAKTERMEN } from './vaktermen/os';
 import { AI_PRAKTIJK_VAKTERMEN } from './vaktermen/ai-praktijk';
 import { AI_DENKEN_VAKTERMEN } from './vaktermen/ai-denken';
@@ -383,6 +384,7 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   ...HEELAL_VAKTERMEN,
   ...RUIMTE_REKEN_VAKTERMEN,
   ...FPGA_VAKTERMEN,
+  ...QUANTUM_VAKTERMEN,
   ...OS_VAKTERMEN,
   ...AI_PRAKTIJK_VAKTERMEN,
   ...AI_DENKEN_VAKTERMEN,
