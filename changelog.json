@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.33",
+    "date": "2026-12-20",
+    "changes": [
+      "De Beveiliging-hoofdstukken over schijven, wifi en tunnels hebben elk twee nieuwe uitlegkaarten met tekening, en de lessen van Aanvallen van dichtbij elk één, bijvoorbeeld over KRACK, WireGuard en storingen in chips."
+    ]
+  },
+  {
     "version": "1.32",
     "date": "2026-12-20",
     "changes": [

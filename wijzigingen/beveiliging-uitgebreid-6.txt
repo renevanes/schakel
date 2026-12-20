@@ -1,1 +1,0 @@
-De Beveiliging-hoofdstukken over schijven, wifi en tunnels hebben elk twee nieuwe uitlegkaarten met tekening, en de lessen van Aanvallen van dichtbij elk één, bijvoorbeeld over KRACK, WireGuard en storingen in chips.
