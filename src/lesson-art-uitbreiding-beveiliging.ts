@@ -1,5 +1,5 @@
 /**
- * Tekeningen bij uitgebreide lessen, deel 2 (Beveiliging en de paden daarna). Zelfgetekende SVG, viewBox 240 × 120.
+ * Tekeningen bij uitgebreide lessen van Beveiliging. Zelfgetekende SVG, viewBox 240 × 120.
  * Deel 1 staat in lesson-art-uitbreiding.ts, dat beide delen samenvoegt.
  */
 import { L, arrow, bars, bit, box, dot, line, tag, type Art } from './lesson-art-uitbreiding-hulp';
@@ -8,7 +8,7 @@ import { tx } from './term-art';
 const tel = (x: number, y: number): string => box(x, y, 34, 60, 'part', 6) + line('M' + (x + 12) + ' ' + (y + 54) + 'h10', 'w fine');
 const doos = (x: number, y: number): string => box(x, y, 40, 50, 'paper', 3) + line('M' + (x + 8) + ' ' + (y + 14) + 'h24M' + (x + 8) + ' ' + (y + 24) + 'h24M' + (x + 8) + ' ' + (y + 34) + 'h16', 'w fine');
 
-export const UITBREIDING_ART_2: Record<string, Art[]> = {
+export const UITBREIDING_BEVEILIGING: Record<string, Art[]> = {
   'net-account-terug': [
     [['In het lijstje zie je elk apparaat waarop je bent ingelogd.', 'The list shows every device where you are logged in.'],
       tag(20, 14, 140, L('jouw telefoon', 'your phone')) + tag(20, 44, 140, L('jouw laptop', 'your laptop')) + tag(20, 74, 140, L('onbekend apparaat', 'unknown device'), 'chip') + tag(170, 74, 60, L('uitloggen', 'log out'), 'code') + dot(150, 85, 'hot', 4)],
@@ -164,5 +164,89 @@ export const UITBREIDING_ART_2: Record<string, Art[]> = {
       Array.from({ length: 16 }, (_, i) => box(40 + (i % 4) * 22, 14 + Math.floor(i / 4) * 22, 20, 20, i === 5 ? 'bar strong' : 'part', 2)).join('') + tx(180, 56, '4 / 256', 'mid small')],
     [['Twee bouwplannen: helften omwisselen, of steeds het hele blok.', 'Two building plans: swapping halves, or always the whole block.'],
       box(14, 24, 40, 30, 'part', 2) + box(58, 24, 40, 30, 'chip', 2) + line('M34 54L78 86M78 54L34 86', 'w') + box(14, 86, 40, 24, 'part', 2) + box(58, 86, 40, 24, 'part', 2) + tx(56, 16, 'DES', 'mid tiny') + box(140, 24, 84, 30, 'chip', 2) + arrow(182, 56, 182, 84) + box(140, 86, 84, 24, 'part', 2) + tx(182, 16, 'AES', 'mid tiny')],
+  ],
+  'bev-een-goede-vingerafdruk': [
+    [['Elke versie houdt de vingerafdruk van de vorige vast, als een ketting.', 'Each version holds the fingerprint of the previous one, like a chain.'],
+      [0, 1, 2, 3].map((i) => tag(8 + i * 58, 48, 50, ['a1f3', '7c2e', 'e90b', '44d1'][i], i === 3 ? 'chip' : 'code')).join('') + [0, 1, 2].map((i) => arrow(58 + i * 58, 59, 66 + i * 58, 59)).join('')],
+    [['Een spons zuigt het bestand op en wordt daarna uitgeknepen.', 'A sponge soaks up the file and is then squeezed out.'],
+      box(70, 30, 100, 60, 'part', 8) + line('M70 50H170', 'w fine') + tx(120, 44, 'r', 'mid tiny') + tx(120, 74, 'c', 'mid tiny') + arrow(20, 40, 66, 40) + arrow(174, 40, 220, 40) + tx(36, 30, 'in', 'mid tiny') + tx(206, 30, L('uit', 'out'), 'mid tiny')],
+  ],
+  'bev-een-stempel-met-een-sleutel': [
+    [['Wie de vingerafdruk kent, kan verder rekenen; twee rondes verbergen de tussenstand.', 'Whoever knows the fingerprint can keep calculating; two rounds hide the intermediate state.'],
+      tag(8, 20, 56, L('sleutel', 'key'), 'chip') + tag(70, 20, 56, L('bericht', 'message')) + arrow(128, 31, 150, 31) + tag(152, 20, 80, L('ronde 1', 'round 1'), 'code') + tag(8, 72, 56, L('sleutel', 'key'), 'chip') + arrow(192, 44, 150, 78) + tag(70, 72, 56, '…') + tag(152, 72, 80, L('stempel', 'stamp'), 'chip')],
+    [['Vergelijk altijd alle letters, zodat elke vergelijking even lang duurt.', 'Always compare all letters, so every comparison takes equally long.'],
+      ['7', 'f', '3', 'a', '9', 'c'].map((s, i) => bit(30 + i * 22, 30, s)).join('') + ['7', 'f', '0', 'a', '9', 'c'].map((s, i) => bit(30 + i * 22, 66, s, i === 2 ? 'code' : 'part')).join('') + line('M170 40h20M170 76h20', 'w') + tx(204, 62, '= ?', 'mid small')],
+  ],
+  'bev-quantumcomputers-en-sleutels': [
+    [['De schatting voor het kraken van RSA-2048 daalde sterk.', 'The estimate for cracking RSA-2048 dropped sharply.'],
+      bars([['2019', 84, L('20 miljoen', '20 million'), 'hot'], ['2025', 12, L('< 1 miljoen', '< 1 million')]], 30, 40)],
+    [['Nieuwe handtekeningen zijn veel groter dan de oude.', 'New signatures are much bigger than the old ones.'],
+      bars([['Ed25519', 6, '64 B'], ['ML-DSA', 40, '2420 B'], ['SLH-DSA', 90, L('tot 50 kB', 'to 50 kB'), 'hot']], 14, 32)],
+  ],
+  'bev-rekenen-op-een-klok': [
+    [['Steeds kwadrateren: 3, 3², 3⁴, 3⁸, en dan alleen nemen wat je nodig hebt.', 'Keep squaring: 3, 3², 3⁴, 3⁸, and then take only what you need.'],
+      ['3', '3²', '3⁴', '3⁸'].map((s, i) => tag(10 + i * 56, 30, 46, s, i === 1 ? 'part' : 'chip')).join('') + [0, 1, 2].map((i) => arrow(56 + i * 56, 41, 66 + i * 56, 41)).join('') + tx(120, 90, '3¹³ = 3⁸ × 3⁴ × 3', 'mid small')],
+    [['Ieder doet stiekem een eigen kleur bij; samen houden ze dezelfde eindkleur over.', 'Each secretly adds their own colour; together they end up with the same final colour.'],
+      dot(120, 20, 'on', 10) + arrow(110, 28, 50, 56) + arrow(130, 28, 190, 56) + dot(40, 64, 'hot', 10) + dot(200, 64, 'bar', 10) + arrow(50, 74, 110, 100) + arrow(190, 74, 130, 100) + box(100, 96, 40, 18, 'chip', 4)],
+  ],
+  'bev-rekenen-op-een-kromme': [
+    [['Twee handtekeningen met hetzelfde toevalsgetal verraden de geheime sleutel.', 'Two signatures with the same random number give away the secret key.'],
+      tag(10, 24, 84, L('handtek. 1', 'sig. 1')) + tag(10, 74, 84, L('handtek. 2', 'sig. 2')) + tag(110, 49, 40, 'k', 'code') + arrow(96, 35, 108, 54) + arrow(96, 85, 108, 66) + arrow(152, 60, 172, 60) + tag(174, 49, 58, L('sleutel', 'key'), 'chip')],
+    [['Krommen zitten in je browser, berichtenapp, bankpas en wifi.', 'Curves are in your browser, messaging app, bank card and wifi.'],
+      '<path d="M20 100C60 20 100 20 120 60S180 100 220 20" class="w"/>' + tag(14, 10, 60, 'browser', 'code') + tag(164, 84, 60, 'wifi', 'code') + tag(80, 84, 70, L('bankpas', 'bank card'), 'code')],
+  ],
+  'bev-rsa-een-sleutelpaar-maken': [
+    [['Zonder toeval geeft hetzelfde bericht steeds dezelfde geheimtekst.', 'Without chance the same message always gives the same ciphertext.'],
+      tag(10, 20, 50, 'ja') + arrow(62, 31, 100, 31) + tag(102, 20, 60, '4c91', 'chip') + tag(10, 70, 50, 'ja') + tag(66, 70, 40, '+ ?', 'code') + arrow(108, 81, 120, 81) + tag(122, 70, 60, 'e07b', 'chip') + tx(206, 35, L('altijd', 'always'), 'mid tiny') + tx(206, 85, L('anders', 'new'), 'mid tiny')],
+    [['1973 in het geheim, 1977 openbaar, 1997 bekendgemaakt.', '1973 in secret, 1977 public, 1997 revealed.'],
+      line('M20 60H220', 'w') + dot(40, 60, 'hot', 6) + dot(120, 60, 'on', 6) + dot(200, 60, 'on', 6) + tx(40, 44, '1973', 'mid tiny') + tx(120, 44, '1977', 'mid tiny') + tx(200, 44, '1997', 'mid tiny') + tx(40, 84, 'Cocks', 'mid tiny') + tx(120, 84, 'RSA', 'mid tiny') + tx(200, 84, L('bekend', 'revealed'), 'mid tiny')],
+  ],
+  'bev-samen-sterk': [
+    [['Elk bestand een eigen sleutel; die sleutels zitten weer dicht met één hoofdsleutel.', 'Each file its own key; those keys are locked again with one master key.'],
+      [0, 1, 2].map((i) => box(14 + i * 44, 60, 36, 44, 'paper', 3) + dot(32 + i * 44, 52, 'on', 5)).join('') + arrow(76, 44, 150, 30) + box(152, 14, 74, 40, 'chip', 6) + dot(189, 34, 'hot', 6)],
+    [['Je groepssleutel gaat één keer naar ieder lid.', 'Your group key goes to each member once.'],
+      dot(40, 60, 'hot', 10) + [0, 1, 2, 3].map((i) => arrow(52, 60, 170, 18 + i * 28) + dot(182, 18 + i * 28, 'on', 7)).join('')],
+  ],
+  'bev-wachtwoorden-bewaren': [
+    [['Een snelle vingerafdruk raadt een videokaart miljoenen keren sneller.', 'A graphics card guesses a fast fingerprint millions of times faster.'],
+      bars([[L('snel', 'fast'), 70, L('100 miljard/s', '100 billion/s'), 'hot'], [L('traag', 'slow'), 6, L('100 000/s', '100,000/s')]], 30, 40)],
+    [['Telefoon en website rekenen samen een sleutel uit; het wachtwoord reist niet mee.', 'Phone and website work out a key together; the password does not travel.'],
+      tel(20, 30) + box(180, 30, 40, 60, 'part', 4) + line('M58 50H178', 'sig') + line('M58 70H178', 'sig') + dot(118, 60, 'hot', 7) + tag(80, 92, 76, L('geen wachtwoord', 'no password'), 'code')],
+  ],
+  'bev-als-een-certificaat-misgaat': [
+    [['Je browser krijgt een samengeperste lijst met ingetrokken certificaten.', 'Your browser receives a compressed list of revoked certificates.'],
+      box(20, 30, 70, 60, 'paper', 3) + line('M30 46h50M30 58h50M30 70h30', 'w fine') + arrow(92, 60, 140, 60) + box(142, 24, 84, 72, 'part', 6) + line('M142 40H226', 'w') + box(170, 54, 28, 28, 'chip', 3)],
+    [['De vraag zegt vierenzestigduizend letters, maar stuurt er drie.', 'The request says sixty-four thousand letters, but sends three.'],
+      tag(10, 24, 90, 'HOI · 64000', 'code') + arrow(102, 35, 140, 35) + box(140, 18, 90, 34, 'part', 4) + arrow(140, 74, 102, 74) + tag(10, 63, 90, 'HOI + ...', 'chip') + dot(196, 35, 'hot', 5)],
+  ],
+  'bev-de-keten-van-vertrouwen': [
+    [['Ongeveer honderdvijftig wortels, en elk kan voor elke naam tekenen.', 'About a hundred and fifty roots, and each can sign for any name.'],
+      Array.from({ length: 30 }, (_, i) => dot(24 + (i % 10) * 20, 30 + Math.floor(i / 10) * 24, i === 17 ? 'hot' : 'on', 5)).join('') + tx(120, 112, '≈ 150', 'mid small')],
+    [['Verliep de oude wortel, dan werkten oude apparaten niet meer.', 'When the old root expired, old devices stopped working.'],
+      tag(10, 20, 90, L('oude wortel', 'old root'), 'chip') + tag(10, 74, 90, L('nieuwe wortel', 'new root'), 'chip') + tag(150, 47, 80, L('tussen', 'intermediate')) + arrow(102, 31, 148, 54) + arrow(102, 85, 148, 66) + line('M112 30l14 12M126 30l-14 12', 'sig hot') + tx(56, 60, '30-9-2021', 'mid tiny')],
+  ],
+  'bev-de-man-in-het-midden': [
+    [['Met een eigen wortel op de laptop kan de werkgever meekijken.', 'With its own root on the laptop the employer can look along.'],
+      box(10, 40, 50, 40, 'part', 4) + box(96, 40, 50, 40, 'chip', 4) + box(182, 40, 50, 40, 'part', 4) + line('M60 60H96M146 60H182', 'sig') + dot(35, 32, 'hot', 5) + tx(121, 98, L('werk', 'work'), 'mid tiny')],
+    [['De app kent de sleutel al en weigert elke andere.', 'The app already knows the key and refuses any other.'],
+      tel(20, 30) + dot(37, 48, 'hot', 5) + arrow(58, 46, 140, 30) + arrow(58, 74, 140, 90) + tag(142, 19, 88, L('echte sleutel', 'real key'), 'chip') + tag(142, 79, 88, L('andere', 'other'), 'code') + line('M96 74l12 12M108 74l-12 12', 'sig hot')],
+  ],
+  'bev-een-certificaat-krijgen': [
+    [['Het woord van de uitgever staat in het adresboek van internet.', 'The issuer’s word is in the internet’s address book.'],
+      box(14, 20, 120, 80, 'paper', 3) + line('M24 40h100M24 56h100', 'w fine') + tag(24, 66, 100, 'k7Qm2vR', 'code') + arrow(136, 60, 170, 60) + tag(172, 49, 60, L('uitgever', 'issuer'), 'chip')],
+    [['Alleen de uitgever in de regel mag een certificaat maken.', 'Only the issuer in the line may make a certificate.'],
+      tag(20, 20, 100, 'CAA: letsencrypt') + tag(150, 20, 80, 'Let’s Encrypt', 'chip') + tag(150, 70, 80, L('andere', 'other'), 'code') + arrow(122, 31, 148, 31) + line('M134 76l12 12M146 76l-12 12', 'sig hot')],
+  ],
+  'bev-een-certificaat-van-binnen': [
+    [['Het sterretje geldt voor één stukje van de naam.', 'The star counts for one part of the name.'],
+      tag(10, 14, 120, '*.bakkerij.nl', 'chip') + tag(10, 50, 120, 'www.bakkerij.nl') + tag(10, 86, 150, 'oud.winkel.bakkerij.nl', 'code') + dot(146, 61, 'on', 6) + line('M168 90l12 12M180 90l-12 12', 'sig hot')],
+    [['Het certificaat als gewone letters tussen BEGIN en END.', 'The certificate as ordinary letters between BEGIN and END.'],
+      box(20, 14, 200, 92, 'code', 4) + tx(120, 30, 'BEGIN CERTIFICATE', 'mid tiny codetx') + tx(120, 54, 'MIIFazCCA1Og…', 'mid tiny codetx') + tx(120, 70, 'AwIBAgIUb3…', 'mid tiny codetx') + tx(120, 94, 'END CERTIFICATE', 'mid tiny codetx')],
+  ],
+  'bev-iedereen-kijkt-mee': [
+    [['In het certificaat zitten bonnetjes van verschillende logboeken.', 'The certificate contains receipts from different logbooks.'],
+      box(60, 20, 120, 80, 'paper', 4) + line('M72 36h96M72 48h70', 'w fine') + tag(72, 64, 44, 'log 1', 'chip') + tag(124, 64, 44, 'log 2', 'chip')],
+    [['Een nieuwe naam staat binnen minuten in de logboeken, en wordt meteen bekeken.', 'A new name appears in the logbooks within minutes and is looked at at once.'],
+      tag(10, 48, 90, 'test.bedrijf.nl', 'code') + arrow(102, 59, 132, 59) + box(134, 34, 40, 50, 'part', 4) + Array.from({ length: 3 }, (_, i) => arrow(176, 59, 214, 30 + i * 29) + dot(222, 30 + i * 29, 'hot', 5)).join('')],
   ],
 };
