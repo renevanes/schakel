@@ -1,5 +1,0 @@
-Start heeft nu drie ingangen: onderwerpen, paden met routes en Zoek een les. De routes voor het werk staan bij de andere routes.
-Lessen is korter: je pad nu, de routes en alle paden. Waar begin ik? en de Samenhangskaart zijn opgegaan in de onderwerpen op Start.
-Mijn voortgang is de ene plek voor wat je gedaan hebt: je pad nu, Herhalen, de puzzel van de dag, Schakelstad en je bouwpas. Mijn werkplaats is daarin opgegaan.
-Groepen delen alleen nog lessen of een route met een link. Hoe ver je bent blijft op je eigen toestel; niemand ziet meer een overzicht van anderen.
-Oude links naar de keuzehulp, de Samenhangskaart, Mijn werkplaats en groepsstanden sturen door naar de nieuwe plek.
