@@ -9,6 +9,7 @@ import { NET_LESSEN } from '../lessen/netwerk';
 import { BEV_LESSEN, VEILIG_LESSEN } from '../lessen/beveiliging';
 import { APP_LESSEN } from '../lessen/apparaten';
 import { ENERGIE_LESSEN } from '../lessen/energie';
+import { WISKUNDE_LESSEN } from '../lessen/wiskunde';
 import { AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
 import { DIEP_LESSEN, GESCHIEDENIS_LESSEN, IDEEEN_LESSEN, PC_LESSEN, REKEN_LESSEN, SOFTWARE_LESSEN, TOEKOMST_LESSEN, VAK_LESSEN, VERHAAL_LESSEN } from '../lessen/computer';
 import { kernVan } from '../lessen/les';
@@ -31,6 +32,7 @@ import { LESSEN as VERHAAL_APPARATEN } from '../lessen/apparaten/verhaal';
 import { LESSEN as VERHAAL_BEVEILIGING } from '../lessen/beveiliging/verhaal';
 import { LESSEN as VERHAAL_RUIMTEVAART } from '../lessen/ruimtevaart/verhaal';
 import { LESSEN as VERHAAL_ENERGIE } from '../lessen/energie/verhaal';
+import { LESSEN as VERHAAL_WISKUNDE } from '../lessen/wiskunde/verhaal';
 import { AI_PROGRAMMEREN, BINNEN, DATA, SOFTWARE, UITLEG } from '../lessen/maken';
 
 export type Point = [nl: string, en: string];
@@ -43,6 +45,7 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...kernVan(BEV_LESSEN),
   ...kernVan(APP_LESSEN),
   ...kernVan(ENERGIE_LESSEN),
+  ...kernVan(WISKUNDE_LESSEN),
   ...kernVan(AI_LESSEN),
   ...kernVan(AI_TECH_LESSEN),
   ...kernVan(VERHAAL_LESSEN),
@@ -70,6 +73,7 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...kernVan(VERHAAL_BEVEILIGING),
   ...kernVan(VERHAAL_RUIMTEVAART),
   ...kernVan(VERHAAL_ENERGIE),
+  ...kernVan(VERHAAL_WISKUNDE),
   ...kernVan(THEORIE_DELEN.flatMap((d) => d.modules)),
   ...kernVan(BOUWLESSEN.map((l) => ({ slug: bouwSlug(l.nl.title), kern: l.kern }))),
   ...kernVan([...CODE_MICROBIT, ...CODE_ROBOTS, ...CODE_SENSOREN, ...CODE_PICO, ...CODE_ESP32]),

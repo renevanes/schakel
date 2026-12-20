@@ -1,7 +1,8 @@
 /**
- * Onderwerpen van de bibliotheek (plan Lessen als bibliotheek, keuze Rene 17 dec 2026): negen onderwerpen over de paden heen.
+ * Onderwerpen van de bibliotheek (plan Lessen als bibliotheek, keuze Rene 17 dec 2026): tien onderwerpen over de paden heen.
  * Natuurkunde kwam er als achtste bij (keuze Rene 17 dec 2026, plan inhoud-uitbreiding); die lessen staan verspreid over de paden, dus vooral in EXTRA.
  * Energie kwam er als negende bij met het pad Energie en elektriciteit (keuze Rene 20 dec 2026); de natuurkunde in dat pad staat ook in EXTRA.
+ * Wiskunde kwam er als tiende bij met het pad Wiskunde achter techniek (keuze Rene, 20 dec 2026); de rekenlessen die al in andere paden staan, blijven daar en staan ook in EXTRA.
  * Een les hoort bij de onderwerpen van zijn hoofdstuk (PER_HOOFDSTUK, per pad), plus wat EXTRA per les toevoegt.
  * tests/bibliotheek.test.ts keurt een les zonder onderwerp af, en een onderwerp zonder les.
  * Teksten in het Nederlands met de Engelse vertaling erbij, zoals in leerroutes.ts.
@@ -9,7 +10,7 @@
 import type { PathKey } from '../paths';
 
 type Words = readonly [nl: string, en: string];
-export type OnderwerpKey = 'rekenen' | 'ai' | 'netwerk' | 'software' | 'apparaten' | 'geschiedenis' | 'data' | 'natuurkunde' | 'energie';
+export type OnderwerpKey = 'rekenen' | 'ai' | 'netwerk' | 'software' | 'apparaten' | 'geschiedenis' | 'data' | 'natuurkunde' | 'energie' | 'wiskunde';
 
 export interface Onderwerp { key: OnderwerpKey; icon: string; title: Words; sub: Words }
 
@@ -22,6 +23,7 @@ export const ONDERWERPEN: Onderwerp[] = [
   { key: 'geschiedenis', icon: 'clock', title: ['Geschiedenis', 'History'], sub: ['Hoe de computer ontstond, en waar hij heen gaat', 'How the computer came about, and where it is going'] },
   { key: 'data', icon: 'grid', title: ['Data', 'Data'], sub: ['Hoe tekst, beeld en metingen getallen worden, en wat je eruit haalt', 'How text, pictures and measurements become numbers, and what you get out of them'] },
   { key: 'energie', icon: 'bolt', title: ['Energie', 'Energy'], sub: ['Wat energie is, warmte, batterijen en hoe stroom je huis in komt', 'What energy is, heat, batteries and how electricity gets into your home'] },
+  { key: 'wiskunde', icon: 'scales', title: ['Wiskunde', 'Maths'], sub: ['Verhoudingen, machten, grafieken en de sommen achter techniek', 'Ratios, powers, graphs and the sums behind technology'] },
   { key: 'natuurkunde', icon: 'atom', title: ['Natuurkunde', 'Physics'], sub: ['Hoe stroom, magneten, golven, licht en warmte apparaten laten werken', 'How current, magnets, waves, light and heat make devices work'] },
 ];
 
@@ -36,6 +38,7 @@ export const PER_HOOFDSTUK: Record<PathKey, Record<string, OnderwerpKey[]>> = {
   beveiliging: { '*': ['netwerk'] },
   ruimtevaart: { '*': ['apparaten', 'netwerk'] },
   energie: { '*': ['energie'] },
+  wiskunde: { '*': ['wiskunde'] },
 };
 
 /** Lessen die ook bij een ander onderwerp horen dan hun hoofdstuk. */
@@ -47,7 +50,7 @@ export const EXTRA: Record<string, OnderwerpKey[]> = {
   'verhaal-energie-van-vuur-tot-stopcontact': ['geschiedenis'],
   'toekomst-chips-voor-ai': ['ai'],
   'geheimtaal-van-lampjes': ['data'],
-  'reken-lampjes-zijn-getallen': ['data'],
+  'reken-lampjes-zijn-getallen': ['data', 'wiskunde'],
   'idee-inpakken-zonder-verlies': ['data'],
   'idee-sorteren': ['data'],
   'idee-fouten-zelf-herstellen': ['data'],
@@ -110,8 +113,14 @@ export const EXTRA: Record<string, OnderwerpKey[]> = {
   'app-koelkast-en-warmtepomp': ['natuurkunde', 'energie'],
   'app-echo-sonar-en-radar': ['natuurkunde'],
   'app-kompas-en-bewegingsmeter': ['natuurkunde'],
-  'app-vak-decibel-en-gehoor': ['natuurkunde'],
+  'app-vak-decibel-en-gehoor': ['natuurkunde', 'wiskunde'],
   'app-vak-golven-uit-elkaar-halen': ['natuurkunde'],
+  'ruimte-ruimtepuin': ['natuurkunde'],
+  'ai-vak-data-tekst-van-het-internet': ['data'], 'ai-vak-data-mensen-die-labelen': ['data'], 'ai-vak-data-als-de-data-opraakt': ['data'],
+  'app-de-verbrandingsmotor': ['natuurkunde', 'energie'],
+  'app-remmen-en-abs': ['natuurkunde'],
+  'app-gordel-en-airbag': ['natuurkunde'],
+  'ruimte-terug-door-de-dampkring': ['natuurkunde'],
   'energie-vormen-van-energie': ['natuurkunde'],
   'energie-de-joule': ['natuurkunde'],
   'energie-vermogen': ['natuurkunde'],
@@ -122,4 +131,22 @@ export const EXTRA: Record<string, OnderwerpKey[]> = {
   'energie-stroming-en-straling': ['natuurkunde'],
   'energie-isoleren': ['natuurkunde'],
   'energie-de-warmtepomp': ['natuurkunde'],
+  /* Wiskunde: rekenlessen die in een ander pad staan. */
+  'ai-vak-kansen-en-verlies': ['wiskunde'],
+  'ai-vak-filters-uitgerekend': ['wiskunde'],
+  'ai-vak-aandacht-uitgerekend': ['wiskunde'],
+  'ai-vak-terugrekenen-door-lagen': ['wiskunde'],
+  'ai-vak-helling-en-leren': ['wiskunde'],
+  'ai-vak-rekenen-met-rijen-en-tabellen': ['wiskunde'],
+  'reken-schakelaar-en-lampje': ['wiskunde'],
+  'reken-optellen': ['wiskunde'],
+  'reken-aftrekken': ['wiskunde'],
+  'reken-keer': ['wiskunde'],
+  'reken-delen': ['wiskunde'],
+  'ruimte-reken-het-snelheidsbudget': ['wiskunde'],
+  'ruimte-reken-stroom-ver-van-de-zon': ['wiskunde'],
+  'ruimte-reken-een-zwak-signaal': ['wiskunde'],
+  'ruimte-reken-de-overstap-naar-mars': ['wiskunde'],
+  'ruimte-reken-banen-uitrekenen': ['wiskunde'],
+  'idee-raad-het-getal': ['wiskunde'],
 };

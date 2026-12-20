@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.5",
+    "date": "2026-12-20",
+    "changes": [
+      "Ruimtevaart heeft een nieuw hoofdstuk De aarde van boven: weersatellieten, de aarde opmeten, rommel rond de aarde en terug door de dampkring.",
+      "Hoe apparaten werken heeft een nieuw hoofdstuk De auto van binnen: de verbrandingsmotor, remmen en ABS, gordel en airbag, radar en camera’s, en het netwerk in je auto.",
+      "Beveiliging heeft een nieuw hoofdstuk Kwaadaardige software: virus, worm en trojaans paard, hoe het binnenkomt, hoe een virusscanner werkt en botnets.",
+      "Hoe AI werkt heeft in Verdieping een nieuw hoofdstuk Data voor AI: tekst van het hele internet, mensen die labelen, wat het auteursrecht zegt en wat er gebeurt als de tekst opraakt.",
+      "In de kop staat nu Versie in plaats van Bèta: Schakel is sinds versie 1 geen bèta meer.",
+      "Je stuurt eigen lessen uit de lesmaker met de knop Insturen naar de bibliotheek, zonder GitHub: met een Schakel-account, en wij lezen ze eerst na.",
+      "Nieuw pad Wiskunde achter techniek: een kort verhaal over waar techniek rekent en drie hoofdstukken, Verhoudingen en procenten, Machten en grote getallen en Grafieken lezen, met vijftien lessen, proefjes op het scherm en een denkpuzzel per hoofdstuk.",
+      "Nieuw onderwerp Wiskunde in de bibliotheek en op Start, met de startvraag Hoe lees je een grafiek zonder je te laten foppen?; de rekenlessen uit AI, Rekenen met lampjes en Ruimtevaart staan er ook bij.",
+      "Nieuwe begrippen: verhouding, procentpunt, evenredig, macht, voorvoegsel, wetenschappelijke notatie, exponentiële groei, wet van Moore, logaritme, mediaan en uitschieter.",
+      "Op een breed scherm staan de onderwerpen op Start nu in twee rijen van vijf."
+    ]
+  },
+  {
     "version": "1.4",
     "date": "2026-12-20",
     "changes": [

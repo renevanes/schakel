@@ -26,6 +26,7 @@ export const BEV_PARTS: { title: Words; sub: Words; first: string; nr?: number }
   { title: ['Inloggen en toegang', 'Logging in and access'], sub: ['Wie je bent en wat je mag, sessies, codes, rollen, het adresboek van een organisatie en Kerberos', 'Who you are and what you may do, sessions, codes, roles, the address book of an organisation and Kerberos'], first: 'bev-wie-ben-je-wat-mag-je' },
   { title: ['Eén keer inloggen', 'Logging in once'], sub: ['Eén keer inloggen voor alles, SAML, OAuth, inloggen met Google of Apple, webtokens en komen, wisselen en gaan', 'Single sign-on, SAML, OAuth, logging in with Google or Apple, web tokens and joining, moving and leaving'], first: 'bev-een-keer-inloggen-voor-alles', nr: 7 },
   { title: ['Schijven, wifi en tunnels', 'Disks, wifi and tunnels'], sub: ['Versleutelde schijven, de TPM, veilig opstarten, je telefoon op slot, wifi van WEP tot WPA3, wifi op het werk, VPN en WireGuard', 'Encrypted disks, the TPM, secure boot, your phone locked, wifi from WEP to WPA3, wifi at work, VPN and WireGuard'], first: 'bev-een-versleutelde-schijf' },
+  { title: ['Kwaadaardige software', 'Malicious software'], sub: ['Virus, worm en trojaans paard, hoe het binnenkomt, hoe een virusscanner werkt en botnets', 'Virus, worm and trojan horse, how it gets in, how a virus scanner works and botnets'], first: 'bev-soorten-kwaadaardige-software', nr: 8 },
 ];
 
 /* ---------- De gegevens van de proefjes ---------- */

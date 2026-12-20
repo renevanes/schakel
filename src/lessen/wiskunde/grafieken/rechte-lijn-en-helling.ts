@@ -1,0 +1,77 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "wis-rechte-lijn-en-helling",
+  titel: ["Rechte lijn en helling", "Straight line and slope"],
+  doel: ["Ontdek wat een rechte lijn in een grafiek betekent, hoe je de helling uitrekent en wat het beginpunt zegt.", "Discover what a straight line in a graph means, how you work out the slope and what the starting point tells you."],
+  leer: ["Een rechte lijn groeit bij elke gelijke stap evenveel. De helling zegt hoeveel er per stap bijkomt, zoals kilometer per uur of euro per kilowattuur. Waar de lijn de staande as raakt, staat wat je al had voordat je begon.", "A straight line grows by the same amount with every equal step. The slope says how much is added per step, like kilometres per hour or euros per kilowatt-hour. Where the line meets the vertical axis shows what you already had before you started."],
+  kaarten: [
+    {
+      kop: ["Elke stap evenveel", "The same every step"],
+      tekst: ["Een fietser die steeds 15 kilometer per uur rijdt, is na één uur 15 kilometer ver, na twee uur 30 en na drie uur 45. Teken je dat in een grafiek met de tijd liggend en de afstand staand, dan liggen de punten op een rechte lijn.", "A cyclist who keeps riding at 15 kilometres per hour is 15 kilometres away after one hour, 30 after two hours and 45 after three hours. If you draw that in a graph with time horizontal and distance vertical, the points lie on a straight line."],
+      bouwer: ["Een lijn is recht als er bij elke gelijke stap naar rechts evenveel bijkomt. Hier is dat elk uur 15 kilometer.", "A line is straight if the same amount is added with every equal step to the right. Here that is 15 kilometres every hour."],
+      maker: ["Een rechte lijn schrijf je als y = a × x + b. Voor de fietser is a = 15 en b = 0, dus y = 15 × x.", "You write a straight line as y = a × x + b. For the cyclist a = 15 and b = 0, so y = 15 × x."]
+    },
+    {
+      kop: ["Hoe steil: de helling", "How steep: the slope"],
+      tekst: ["Hoe steil de lijn loopt, heet de helling. Je vindt hem door te kijken hoeveel de lijn stijgt als je één stap naar rechts gaat. Bij de fietser is de helling 15 kilometer per uur. Een snellere fietser geeft een steilere lijn.", "How steeply the line runs is called the slope. You find it by looking at how much the line rises when you go one step to the right. For the cyclist the slope is 15 kilometres per hour. A faster cyclist gives a steeper line."],
+      bouwer: ["Helling is hoeveel omhoog gedeeld door hoeveel opzij. Stijgt de lijn 45 kilometer over 3 uur, dan is de helling 45 ÷ 3 = 15 kilometer per uur. De eenheid is die van omhoog per die van opzij.", "Slope is how much up divided by how much across. If the line rises 45 kilometres over 3 hours, the slope is 45 ÷ 3 = 15 kilometres per hour. The unit is that of up per that of across."],
+      maker: ["Een helling kan ook negatief zijn: dan daalt de lijn. Een accu die elk uur 8 procent leegloopt, heeft een helling van min 8 procent per uur.", "A slope can also be negative: then the line falls. A battery that runs down 8 percent every hour has a slope of minus 8 percent per hour."]
+    },
+    {
+      kop: ["Waar de lijn begint", "Where the line starts"],
+      tekst: ["Niet elke lijn begint bij nul. Je energierekening heeft vaste kosten van bijvoorbeeld 10 euro per maand, ook als je niets gebruikt. Daarna komt er per kilowattuur een bedrag bij. De lijn is recht, maar begint bij 10 euro in plaats van bij nul.", "Not every line starts at zero. Your energy bill has fixed costs of, say, 10 euros a month, even if you use nothing. After that an amount is added per kilowatt-hour. The line is straight, but starts at 10 euros instead of at zero."],
+      bouwer: ["Het punt waar de lijn de staande as raakt, heet het beginpunt. In y = a × x + b is dat b. Bij de energierekening is b de vaste kosten en a de prijs per kilowattuur.", "The point where the line meets the vertical axis is called the starting point. In y = a × x + b that is b. For the energy bill, b is the fixed costs and a the price per kilowatt-hour."],
+      maker: ["Twee contracten vergelijk je door hun lijnen te tekenen. Waar ze elkaar snijden, kosten ze evenveel; aan de ene kant is het ene goedkoper, aan de andere kant het andere.", "You compare two contracts by drawing their lines. Where they cross, they cost the same; on one side one is cheaper, on the other side the other."]
+    },
+    {
+      kop: ["Helling als prijs", "Slope as a price"],
+      tekst: ["Bij kosten is de helling een prijs. Kost een kilowattuur 0,30 euro, dan stijgt de lijn 30 cent voor elk kilowattuur naar rechts. Bij 0,40 euro is de lijn steiler. Een steilere lijn betekent: elk extra kilowattuur kost meer.", "With costs, the slope is a price. If a kilowatt-hour costs 0.30 euros, the line rises 30 cents for every kilowatt-hour to the right. At 0.40 euros the line is steeper. A steeper line means: every extra kilowatt-hour costs more."],
+      bouwer: ["Kijk naar 100 kilowattuur: bij 0,30 euro kost dat 30 euro, bij 0,40 euro 40 euro. Het verschil wordt groter naarmate je meer gebruikt, omdat de lijnen uit elkaar lopen.", "Look at 100 kilowatt-hours: at 0.30 euros that costs 30 euros, at 0.40 euros 40 euros. The difference grows the more you use, because the lines spread apart."],
+      maker: ["Bij een contract waarbij de prijs elk uur verandert, is de lijn van je kosten niet meer recht. Hij is steil op dure uren en vlak op goedkope uren.", "With a contract where the price changes every hour, the line of your costs is no longer straight. It is steep during expensive hours and flat during cheap hours."]
+    },
+    {
+      kop: ["De helling uit een grafiek halen", "Getting the slope from a graph"],
+      tekst: ["Heb je alleen de grafiek, dan haal je de helling er zelf uit. Kies twee punten ver uit elkaar op de lijn. Kijk hoeveel ze in hoogte verschillen en hoeveel opzij, en deel die twee door elkaar. Hoe verder de punten uit elkaar, hoe preciezer.", "If you only have the graph, you get the slope from it yourself. Choose two points far apart on the line. Look at how much they differ in height and how much across, and divide one by the other. The further apart the points, the more precise."],
+      bouwer: ["Een auto staat na een kwartier op 20 kilometer en na een uur en een kwartier op 50 kilometer. De helling is 30 kilometer in één uur, dus 30 kilometer per uur.", "A car is at 20 kilometres after a quarter of an hour and at 50 kilometres after an hour and a quarter. The slope is 30 kilometres in one hour, so 30 kilometres per hour."],
+      maker: ["Bij een kromme lijn heeft elk punt zijn eigen helling. Die vind je door een rechte lijn te tekenen die de kromme daar net raakt. Dat is het idee achter de afgeleide.", "On a curved line every point has its own slope. You find it by drawing a straight line that just touches the curve there. That is the idea behind the derivative."]
+    }
+  ],
+  proef: {
+    w: "wisHelling",
+    kop: ["Leg de lijn over de stippellijn", "Lay the line over the dotted line"],
+    tekst: ["De grafiek laat de kosten van stroom zien, met kilowattuur liggend en euro staand. Schuif de vaste kosten en de prijs per kilowattuur tot jouw lijn precies over de stippellijn ligt.", "The graph shows the cost of electricity, with kilowatt-hours horizontal and euros vertical. Slide the fixed costs and the price per kilowatt-hour until your line lies exactly over the dotted line."],
+    opdracht: ["Leg je lijn bij alle drie de rondes precies goed.", "Get your line exactly right in all three rounds."]
+  },
+  vragen: [
+    {
+      q: ["Een lijn stijgt 60 kilometer in 4 uur. Wat is de helling?", "A line rises 60 kilometres in 4 hours. What is the slope?"],
+      opts: [["4 kilometer per uur", "4 kilometres per hour"], ["15 kilometer per uur", "15 kilometres per hour"], ["60 kilometer per uur", "60 kilometres per hour"], ["240 kilometer per uur", "240 kilometres per hour"]],
+      a: 1,
+      why: ["Helling is omhoog gedeeld door opzij: 60 ÷ 4 = 15 kilometer per uur.", "Slope is up divided by across: 60 ÷ 4 = 15 kilometres per hour."]
+    },
+    {
+      q: ["Contract A kost 5 euro vast per maand plus 0,40 euro per kilowattuur. Contract B kost 15 euro vast plus 0,30 euro per kilowattuur. Bij hoeveel kilowattuur per maand kosten ze evenveel?", "Contract A costs 5 euros fixed per month plus 0.40 euros per kilowatt-hour. Contract B costs 15 euros fixed plus 0.30 euros per kilowatt-hour. At how many kilowatt-hours a month do they cost the same?"],
+      opts: [["10", "10"], ["50", "50"], ["100", "100"], ["150", "150"]],
+      a: 2,
+      why: ["B begint 10 euro hoger, maar elk kilowattuur kost bij B 0,10 euro minder. Na 100 kilowattuur is dat ingehaald: allebei 45 euro.", "B starts 10 euros higher, but every kilowatt-hour costs 0.10 euros less with B. After 100 kilowatt-hours that has been made up: both 45 euros."]
+    },
+    {
+      q: ["Welke zinnen over een rechte lijn kloppen?", "Which sentences about a straight line are true?"],
+      opts: [
+        ["Bij elke stap opzij komt er evenveel bij", "Every step across adds the same amount"],
+        ["Een steilere lijn heeft een grotere helling", "A steeper line has a bigger slope"],
+        ["Een rechte lijn begint altijd bij nul", "A straight line always starts at zero"],
+        ["Een rechte lijn wordt steeds steiler", "A straight line keeps getting steeper"]
+      ],
+      a: [0, 1],
+      why: ["Een rechte lijn heeft overal dezelfde helling. Waar hij begint, hangt af van het vaste deel, zoals vaste kosten.", "A straight line has the same slope everywhere. Where it starts depends on the fixed part, like fixed costs."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Een rechte lijn groeit bij elke gelijke stap opzij evenveel.", "A straight line grows by the same amount with every equal step across."],
+    ["De helling is hoeveel omhoog gedeeld door hoeveel opzij, zoals kilometer per uur of euro per kilowattuur.", "The slope is how much up divided by how much across, like kilometres per hour or euros per kilowatt-hour."],
+    ["Waar de lijn de staande as raakt, staat wat je al had, zoals vaste kosten.", "Where the line meets the vertical axis shows what you already had, like fixed costs."]
+  ]
+});

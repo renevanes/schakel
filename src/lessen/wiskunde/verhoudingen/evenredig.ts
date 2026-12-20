@@ -1,0 +1,82 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "wis-evenredig",
+  titel: ["Twee keer zoveel: evenredig", "Twice as much: proportional"],
+  doel: ["Ontdek wanneer twee dingen evenredig zijn, welk vast getal erbij hoort en hoe je het herkent in een tabel en een grafiek.", "Discover when two things are proportional, which fixed number goes with them and how you recognise it in a table and a graph."],
+  leer: ["Twee dingen zijn evenredig als het ene twee keer zo groot wordt wanneer het andere twee keer zo groot wordt. Er hoort één vast getal bij, zoals de prijs per kilowattuur, en in een grafiek vormen ze een rechte lijn door nul.", "Two things are proportional if one becomes twice as big when the other becomes twice as big. One fixed number goes with them, like the price per kilowatt-hour, and in a graph they form a straight line through zero."],
+  kaarten: [
+    {
+      kop: ["Twee keer zo lang, twee keer zoveel", "Twice as long, twice as much"],
+      tekst: ["Laad je een elektrische auto twee keer zo lang aan dezelfde laadpaal, dan krijgt hij twee keer zoveel energie. Drie keer zo lang geeft drie keer zoveel. Als twee dingen zo samen groeien, heten ze evenredig.", "If you charge an electric car twice as long at the same charging point, it gets twice as much energy. Three times as long gives three times as much. When two things grow together like that, they are called proportional."],
+      bouwer: ["Evenredig (proportional) betekent: de verhouding tussen de twee blijft altijd gelijk. Bij een laadpaal van 11 kilowatt is dat elk uur 11 kilowattuur, hoe lang je ook laadt.", "Proportional means: the ratio between the two always stays the same. With an 11 kilowatt charging point that is 11 kilowatt-hours every hour, however long you charge."],
+      maker: ["Je schrijft het als y = a × x, met a het vaste getal. Bij de laadpaal is x de tijd in uren, y de energie in kilowattuur en a = 11.", "You write it as y = a × x, with a the fixed number. For the charging point, x is the time in hours, y the energy in kilowatt-hours and a = 11."]
+    },
+    {
+      kop: ["Het vaste getal", "The fixed number"],
+      tekst: ["Bij evenredig hoort één vast getal. Kost een kilowattuur 30 cent, dan kost 10 kilowattuur 3 euro en 100 kilowattuur 30 euro. Dat vaste getal is de prijs per kilowattuur. Ken je het, dan kun je elke hoeveelheid uitrekenen.", "One fixed number goes with proportional. If a kilowatt-hour costs 30 cents, then 10 kilowatt-hours cost 3 euros and 100 kilowatt-hours 30 euros. That fixed number is the price per kilowatt-hour. If you know it, you can work out any amount."],
+      bouwer: ["Het vaste getal vind je door te delen: kosten gedeeld door kilowattuur. Bij 6 euro voor 20 kilowattuur is dat 0,30 euro per kilowattuur.", "You find the fixed number by dividing: cost divided by kilowatt-hours. With 6 euros for 20 kilowatt-hours that is 0.30 euros per kilowatt-hour."],
+      maker: ["Ook een download bij een vaste snelheid is evenredig. Bij 5 megabyte per seconde komt er in een minuut 300 megabyte binnen, in tien minuten 3000.", "A download at a fixed speed is proportional too. At 5 megabytes per second, 300 megabytes come in within a minute, and 3000 in ten minutes."]
+    },
+    {
+      kop: ["Een tabel en een lijn", "A table and a line"],
+      tekst: ["Zet je evenredige getallen in een tabel, dan deel je in elke kolom het ene getal door het andere en krijg je steeds hetzelfde. Teken je ze in een grafiek, dan liggen alle punten op een rechte lijn die precies bij nul begint. Nul uur laden geeft nul energie.", "If you put proportional numbers in a table, you divide one number by the other in every column and get the same each time. If you draw them in a graph, all the points lie on a straight line that starts exactly at zero. Zero hours of charging gives zero energy."],
+      bouwer: ["Zo herken je evenredig: een rechte lijn, en door het nulpunt. Een rechte lijn die ergens anders begint, is niet evenredig, ook al is hij recht.", "That is how you recognise proportional: a straight line, and through zero. A straight line that starts somewhere else is not proportional, even though it is straight."],
+      maker: ["In zo’n tabel mag je elke kolom met hetzelfde getal vermenigvuldigen. Zo reken je zonder rekenmachine van 1 uur naar 3 uur, of van 100 gram naar 250 gram.", "In such a table you may multiply every column by the same number. That way you go from 1 hour to 3 hours, or from 100 grams to 250 grams, without a calculator."]
+    },
+    {
+      kop: ["Niet alles is evenredig", "Not everything is proportional"],
+      tekst: ["Een taxi rekent een vast instapbedrag plus een prijs per kilometer. Twee keer zo ver kost dan niet twee keer zoveel. Ook je energierekening heeft vaste kosten per maand, hoeveel je ook gebruikt. De lijn is recht, maar begint niet bij nul. Zo’n verband heet lineair.", "A taxi charges a fixed starting fee plus a price per kilometre. Twice as far then does not cost twice as much. Your energy bill also has fixed costs per month, however much you use. The line is straight, but does not start at zero. Such a relation is called linear."],
+      bouwer: ["Een lineair verband schrijf je als y = a × x + b, met b het vaste deel. Alleen als b nul is, is het evenredig.", "You write a linear relation as y = a × x + b, with b the fixed part. Only if b is zero is it proportional."],
+      maker: ["Een remweg groeit met het kwadraat van de snelheid: twee keer zo hard rijden geeft een vier keer zo lange remweg. Daarom is 50 in plaats van 30 kilometer per uur in een woonwijk zo’n groot verschil.", "A braking distance grows with the square of the speed: driving twice as fast gives a braking distance four times as long. That is why 50 instead of 30 kilometres per hour in a residential area makes such a big difference."]
+    },
+    {
+      kop: ["Rekenen met evenredig", "Calculating with proportional"],
+      tekst: ["Eén zonnepaneel geeft op een zonnige dag zo’n 2 kilowattuur. Hoeveel geven 12 panelen? Evenredig, dus 12 maal 2: 24 kilowattuur. Zo reken je uit hoeveel panelen je nodig hebt voor wat je huis gebruikt.", "One solar panel gives about 2 kilowatt-hours on a sunny day. How much do 12 panels give? Proportional, so 12 times 2: 24 kilowatt-hours. That is how you work out how many panels you need for what your house uses."],
+      bouwer: ["Je kunt ook terugrekenen. Gebruikt je huis 10 kilowattuur per dag, dan heb je op zo’n zonnige dag 10 ÷ 2 = 5 panelen nodig.", "You can also work backwards. If your house uses 10 kilowatt-hours a day, you need 10 ÷ 2 = 5 panels on such a sunny day."],
+      maker: ["Evenredig rekenen gaat mis als er een grens is. Op je dak passen misschien maar 12 panelen, en de omvormer kan niet meer dan een bepaald vermogen aan. Daar stopt de rechte lijn.", "Calculating proportionally goes wrong when there is a limit. Perhaps only 12 panels fit on your roof, and the inverter cannot handle more than a certain power. That is where the straight line stops."]
+    }
+  ],
+  proef: {
+    w: "wisEvenredig",
+    kop: ["Evenredig of niet?", "Proportional or not?"],
+    tekst: ["Hier staan zes paren van dingen die samen veranderen. Kies bij elk paar of het evenredig is: twee keer zoveel van het ene geeft twee keer zoveel van het andere.", "Here are six pairs of things that change together. For each pair, choose whether it is proportional: twice as much of one gives twice as much of the other."],
+    opdracht: ["Zet alle zes goed.", "Get all six right."]
+  },
+  vragen: [
+    {
+      q: ["Een kilowattuur kost 0,30 euro. Wat kost 40 kilowattuur?", "A kilowatt-hour costs 0.30 euros. What do 40 kilowatt-hours cost?"],
+      opts: [["1,20 euro", "1.20 euros"], ["12 euro", "12 euros"], ["30 euro", "30 euros"], ["120 euro", "120 euros"]],
+      a: 1,
+      why: ["40 × 0,30 = 12 euro. Twee keer zoveel kilowattuur kost twee keer zoveel.", "40 × 0.30 = 12 euros. Twice as many kilowatt-hours cost twice as much."]
+    },
+    {
+      q: ["Welke grafiek hoort bij twee dingen die evenredig zijn?", "Which graph goes with two things that are proportional?"],
+      opts: [
+        ["Een rechte lijn door nul", "A straight line through zero"],
+        ["Een rechte lijn die hoger begint", "A straight line that starts higher"],
+        ["Een kromme die steeds steiler wordt", "A curve that gets steeper and steeper"],
+        ["Een lijn die op en neer gaat", "A line that goes up and down"]
+      ],
+      a: 0,
+      why: ["Bij evenredig hoort bij nul ook nul, en elke stap geeft evenveel erbij. Dat is een rechte lijn door het nulpunt.", "With proportional, zero goes with zero, and every step adds the same. That is a straight line through zero."]
+    },
+    {
+      q: ["Welke zijn evenredig?", "Which are proportional?"],
+      opts: [
+        ["De prijs van benzine en het aantal liter", "The price of petrol and the number of litres"],
+        ["De data van een download en de tijd, bij een vaste snelheid", "The data of a download and the time, at a fixed speed"],
+        ["De remweg en de snelheid van een auto", "The braking distance and the speed of a car"],
+        ["Wat een taxi kost en de afstand", "What a taxi costs and the distance"]
+      ],
+      a: [0, 1],
+      why: ["Benzine en data groeien met een vast getal mee. De remweg groeit met het kwadraat, en de taxi heeft een vast instapbedrag.", "Petrol and data grow along with a fixed number. The braking distance grows with the square, and the taxi has a fixed starting fee."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Evenredig: twee keer zoveel van het ene geeft twee keer zoveel van het andere.", "Proportional: twice as much of one gives twice as much of the other."],
+    ["Bij evenredig hoort één vast getal, zoals de prijs per kilowattuur.", "One fixed number goes with proportional, like the price per kilowatt-hour."],
+    ["In een grafiek is evenredig een rechte lijn door nul.", "In a graph, proportional is a straight line through zero."]
+  ]
+});

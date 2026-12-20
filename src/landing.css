@@ -548,18 +548,18 @@ a.series-link { color: var(--brand); min-height: 32px; }
 .dp-say.bad { color: #a33; font-weight: 700; }
 .dp-uit { border-left: 4px solid var(--brand); }
 
-/* Start: zeven onderwerpen als ingang (keuze Rene, 18 dec 2026). Op een telefoon twee naast elkaar, breed vier. */
+/* Start: de onderwerpen als ingang (keuze Rene, 18 dec 2026). */
 .ow-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ow-grid > li { min-width: 0; }
-/* Negen onderwerpen: op een telefoon twee naast elkaar en de laatste breed, op een groot scherm drie rijen van drie. */
+/* Tien onderwerpen: op een telefoon vijf rijen van twee (een oneven laatste tegel wordt breed), op een breder scherm twee rijen van vijf. */
 @media (max-width: 759px) { .ow-grid > li:last-child:nth-child(odd) { grid-column: span 2; } }
-@media (min-width: 760px) { .ow-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+@media (min-width: 760px) { .ow-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } }
 .ow-tile { display: flex; flex-direction: column; height: 100%; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); overflow: hidden; }
 .ow-tile:focus-visible { outline-offset: -4px; }
 .ow-tile:is(:hover, :focus-visible) { border-color: var(--pad); }
 .ow-art { display: grid; place-items: center; padding: 4px; background: color-mix(in srgb, var(--pad) 14%, var(--surface)); }
 .ow-art .sq-art { height: 76px; }
-@media (min-width: 760px) { .ow-art .sq-art { height: 104px; } }
+@media (min-width: 1100px) { .ow-art .sq-art { height: 96px; } }
 .ow-copy { display: flex; flex-direction: column; flex: 1; gap: 4px; padding: 10px 12px; min-width: 0; }
 .ow-copy small { color: color-mix(in srgb, var(--pad) 80%, var(--ink)); font-size: .85rem; font-weight: 700; }
 .ow-copy b { font: 700 1rem/1.25 var(--display); overflow-wrap: break-word; }

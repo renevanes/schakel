@@ -1,0 +1,77 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "wis-procenten-en-rendement",
+  titel: ["Procenten en rendement", "Percentages and efficiency"],
+  doel: ["Ontdek hoe je met procenten rekent, wat er gebeurt als er iets bij of af gaat, en hoe je het rendement van een apparaat uitrekent.", "Discover how you calculate with percentages, what happens when something is added or taken off, and how you work out the efficiency of a device."],
+  leer: ["Procent betekent per honderd. Je rekent ermee uit hoe groot een deel is, wat er bij of af gaat, en welk deel van de energie nuttig wordt: het rendement. Een procentpunt is het verschil tussen twee procenten.", "Percent means per hundred. You use it to work out how big a part is, what is added or taken off, and which part of the energy becomes useful: the efficiency. A percentage point is the difference between two percentages."],
+  kaarten: [
+    {
+      kop: ["Per honderd", "Per hundred"],
+      tekst: ["Procent betekent per honderd. Staat je accu op 80 procent, dan is hij voor 80 van de 100 delen vol. Met procenten vergelijk je makkelijk dingen die verschillend groot zijn: 80 procent van een kleine accu en 80 procent van een grote zijn allebei vier vijfde vol.", "Percent means per hundred. If your battery is at 80 percent, it is full for 80 of the 100 parts. With percentages you can easily compare things of different sizes: 80 percent of a small battery and 80 percent of a big one are both four fifths full."],
+      bouwer: ["Een procent is een honderdste. 80 procent is dus 0,8 als gewoon getal. Wil je 80 procent van iets weten, dan vermenigvuldig je met 0,8.", "One percent is a hundredth. 80 percent is therefore 0.8 as an ordinary number. If you want to know 80 percent of something, you multiply by 0.8."],
+      maker: ["Rekenen met procenten is rekenen met breuken met 100 onder de streep. 80 procent is 80 honderdste, en dat is hetzelfde als vier vijfde.", "Calculating with percentages is calculating with fractions with 100 at the bottom. 80 percent is 80 hundredths, and that is the same as four fifths."]
+    },
+    {
+      kop: ["Van procent naar getal", "From percentage to number"],
+      tekst: ["Hoeveel is 20 procent van een accu van 4000 milliampère-uur? Reken 4000 maal 20 en deel door 100: dat is 800. Of korter: 10 procent is 400, dus 20 procent is het dubbele, 800. Die tweede manier kun je vaak uit je hoofd.", "How much is 20 percent of a 4000 milliamp-hour battery? Work out 4000 times 20 and divide by 100: that is 800. Or shorter: 10 percent is 400, so 20 percent is double that, 800. You can often do that second way in your head."],
+      bouwer: ["Uit je hoofd werkt 10 procent het snelst: schuif de komma één plek naar links. 10 procent van 4000 is 400, en 5 procent is de helft daarvan, 200.", "In your head, 10 percent is quickest: move the decimal point one place to the left. 10 percent of 4000 is 400, and 5 percent is half of that, 200."],
+      maker: ["Andersom gaat het ook, van deel naar procent. 800 van 4000 is 800 ÷ 4000 = 0,2, en maal 100 is dat 20 procent. Deel altijd door het geheel, niet door het deel.", "It works the other way round too, from part to percentage. 800 out of 4000 is 800 ÷ 4000 = 0.2, and times 100 that is 20 percent. Always divide by the whole, not by the part."]
+    },
+    {
+      kop: ["Erbij en eraf", "Added and taken off"],
+      tekst: ["Bij een groothandel staat een prijs vaak zonder btw. Er komt dan 21 procent bij: een onderdeel van 100 euro kost 121 euro. Bij 25 procent korting op 80 euro betaal je 60 euro, want er gaat een kwart af.", "At a wholesaler a price is often shown before tax. Then 21 percent is added: a part of 100 euros costs 121 euros. With 25 percent off 80 euros you pay 60 euros, because a quarter comes off."],
+      bouwer: ["21 procent erbij is vermenigvuldigen met 1,21. 25 procent eraf is vermenigvuldigen met 0,75. Zo doe je het in één stap.", "Adding 21 percent is multiplying by 1.21. Taking off 25 percent is multiplying by 0.75. That way you do it in one step."],
+      maker: ["Erbij en eraf heffen elkaar niet op. 20 procent erbij en daarna 20 procent eraf geeft 1,2 × 0,8 = 0,96: je houdt 96 procent over, niet 100.", "Adding and taking off do not cancel out. Adding 20 percent and then taking 20 percent off gives 1.2 × 0.8 = 0.96: you keep 96 percent, not 100."]
+    },
+    {
+      kop: ["Rendement", "Efficiency"],
+      tekst: ["Geen apparaat zet alle energie om in wat je wilt. Een lader neemt 25 watt uit het stopcontact en geeft 20 watt aan je telefoon. De rest wordt warmte. Het deel dat nuttig is, heet het rendement: hier 20 van de 25, dus 80 procent.", "No device turns all its energy into what you want. A charger takes 25 watts from the socket and gives 20 watts to your phone. The rest becomes heat. The part that is useful is called the efficiency: here 20 out of 25, so 80 percent."],
+      bouwer: ["Rendement is wat er nuttig uitkomt gedeeld door wat erin gaat, maal 100. Een ledlamp haalt zo’n 40 procent, een elektromotor zo’n 90 procent en een zonnepaneel rond de 20 procent.", "Efficiency is what comes out usefully divided by what goes in, times 100. An LED lamp reaches about 40 percent, an electric motor about 90 percent and a solar panel around 20 percent."],
+      maker: ["Rendementen achter elkaar vermenigvuldig je. Een zonnepaneel van 20 procent met een omvormer van 95 procent en een thuisbatterij van 90 procent geeft samen 0,2 × 0,95 × 0,9, ongeveer 17 procent.", "Efficiencies one after another are multiplied. A 20 percent solar panel with a 95 percent inverter and a 90 percent home battery gives 0.2 × 0.95 × 0.9 together, about 17 percent."]
+    },
+    {
+      kop: ["Procent en procentpunt", "Percent and percentage point"],
+      tekst: ["Je accu gaat van 50 naar 60 procent. Is dat 10 procent meer? Nee: het is 10 procentpunt meer, maar wel 20 procent meer lading, want 10 is een vijfde van 50. Kijk bij een bericht over procenten dus altijd of het om procentpunten of om procenten gaat.", "Your battery goes from 50 to 60 percent. Is that 10 percent more? No: it is 10 percentage points more, but 20 percent more charge, because 10 is a fifth of 50. So with any message about percentages, always check whether it is about percentage points or percentages."],
+      bouwer: ["Een procentpunt is het verschil tussen twee procenten. Procent erbij zegt hoeveel keer zo groot iets wordt. Het zijn twee verschillende vragen.", "A percentage point is the difference between two percentages. Percent more says how many times as big something becomes. They are two different questions."],
+      maker: ["Gaat het rendement van een paneel van 20 naar 22 procent, dan noemt een fabrikant dat graag 10 procent beter. Het is 2 procentpunt meer, en het paneel geeft 10 procent meer stroom. Allebei klopt; ze zeggen iets anders.", "If a panel’s efficiency goes from 20 to 22 percent, a manufacturer likes to call that 10 percent better. It is 2 percentage points more, and the panel gives 10 percent more electricity. Both are true; they say something different."]
+    }
+  ],
+  proef: {
+    w: "wisProcent",
+    kop: ["Reken met procenten", "Calculate with percentages"],
+    tekst: ["Bij elke ronde staat een vraag over een accu, een zonnepaneel, een lader of een prijs. Kies het goede getal.", "In each round there is a question about a battery, a solar panel, a charger or a price. Choose the right number."],
+    opdracht: ["Reken alle vier de rondes goed uit.", "Work out all four rounds correctly."]
+  },
+  vragen: [
+    {
+      q: ["Hoeveel is 15 procent van 2000?", "How much is 15 percent of 2000?"],
+      opts: [["150", "150"], ["200", "200"], ["300", "300"], ["1500", "1500"]],
+      a: 2,
+      why: ["10 procent is 200 en 5 procent is 100: samen 300.", "10 percent is 200 and 5 percent is 100: together 300."]
+    },
+    {
+      q: ["Een lader krijgt 50 watt en geeft 40 watt aan het apparaat. Wat is het rendement?", "A charger gets 50 watts and gives 40 watts to the device. What is the efficiency?"],
+      opts: [["40 procent", "40 percent"], ["60 procent", "60 percent"], ["80 procent", "80 percent"], ["125 procent", "125 percent"]],
+      a: 2,
+      why: ["40 ÷ 50 = 0,8, dus 80 procent. De andere 10 watt wordt warmte in de lader.", "40 ÷ 50 = 0.8, so 80 percent. The other 10 watts becomes heat in the charger."]
+    },
+    {
+      q: ["Je accu gaat van 40 naar 60 procent. Welke zinnen kloppen?", "Your battery goes from 40 to 60 percent. Which sentences are true?"],
+      opts: [
+        ["Hij staat 20 procentpunt hoger", "It is 20 percentage points higher"],
+        ["Er zit de helft meer lading in", "It holds half as much charge again"],
+        ["Er zit 20 procent meer lading in", "It holds 20 percent more charge"],
+        ["Hij is nu twee keer zo vol", "It is now twice as full"]
+      ],
+      a: [0, 1],
+      why: ["60 − 40 = 20 procentpunt. 20 is de helft van 40, dus er zit 50 procent meer lading in.", "60 − 40 = 20 percentage points. 20 is half of 40, so it holds 50 percent more charge."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Procent betekent per honderd: 20 procent is 0,2 keer het geheel.", "Percent means per hundred: 20 percent is 0.2 times the whole."],
+    ["Rendement is het deel van de energie dat nuttig wordt: wat eruit komt gedeeld door wat erin gaat.", "Efficiency is the part of the energy that becomes useful: what comes out divided by what goes in."],
+    ["Een procentpunt is het verschil tussen twee procenten, geen procent van het getal.", "A percentage point is the difference between two percentages, not a percentage of the number."]
+  ]
+});

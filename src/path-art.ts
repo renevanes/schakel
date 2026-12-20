@@ -115,6 +115,13 @@ const ART: Record<Exclude<PadKleur, 'maken'>, string> = {
     '<g transform="rotate(-20 150 62)"><rect x="142" y="56" width="16" height="12" rx="2" fill="#c9ccd1"/><rect x="124" y="58" width="16" height="8" fill="#e8a10c"/><rect x="160" y="58" width="16" height="8" fill="#e8a10c"/></g>' +
     '<path d="M72 30c7 6 10 16 10 28v14H62V58c0-12 3-22 10-28z" fill="#f2f2f2"/><circle cx="72" cy="50" r="4" fill="#7fb8ef"/>' +
     '<path d="M62 62l-8 12v6l8-4zM82 62l8 12v6l-8-4z" fill="#c4501b"/><path d="M65 72q7 22 14 0z" fill="#ffc23a"/><path d="M68 72q4 12 8 0z" fill="#fff6d0"/>',
+  /* Een grafiek met een kromme die stijgt, de verhouding van een scherm, een macht en een procentteken. */
+  wiskunde:
+    '<rect x="10" y="10" width="112" height="94" rx="6" fill="#f4f6e6"/><path d="M24 22v68h90" stroke="#2b3640" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+    [[32, 14], [50, 24], [68, 36], [86, 52]].map(([x, h]) => '<rect x="' + x + '" y="' + (90 - h) + '" width="12" height="' + h + '" rx="2" fill="#c9d86a"/>').join('') +
+    '<path d="M28 84q40-6 58-30t26-34" fill="none" stroke="#5c6b00" stroke-width="3" stroke-linecap="round"/>' +
+    '<rect x="134" y="16" width="56" height="32" rx="3" fill="#2b3640"/><rect x="137" y="19" width="50" height="26" rx="1" fill="#7fb8ef"/>' +
+    '<g font-family="sans-serif" font-weight="700"><text x="162" y="36" font-size="11" fill="#14202b" text-anchor="middle">16:9</text><text x="140" y="82" font-size="22" fill="#5c6b00">2</text><text x="153" y="70" font-size="13" fill="#5c6b00">10</text><text x="176" y="96" font-size="18" fill="#2b3640">%</text></g>' + leds([112], 20, ['#ffc23a']),
 };
 
 /** Het plaatje van een pad, als losse SVG. Het is versiering: de naam van het pad staat er altijd naast. */

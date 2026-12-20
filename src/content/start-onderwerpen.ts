@@ -1,5 +1,5 @@
 /**
- * Start als ingang tot alle inhoud (plan startscherm, keuze Rene 18 dec 2026): de negen onderwerpen van de bibliotheek
+ * Start als ingang tot alle inhoud (plan startscherm, keuze Rene 18 dec 2026): de tien onderwerpen van de bibliotheek
  * (onderwerpen.ts), elk met één startvraag op de tegel, de paden en routes die erbij horen en de andere vragen.
  * Elk pad, elke route en elke startvraag hoort bij precies één onderwerp; tests/start-onderwerpen.test.ts kijkt dat na.
  * hoofdstukken: losse hoofdstukken uit een pad dat bij een ander onderwerp hoort ('pad/hoofdstuk', zoals op de padpagina).
@@ -31,6 +31,7 @@ export const START_ONDERWERPEN: StartOnderwerp[] = [
   { key: 'apparaten', kleur: 'apparaten', vraag: 'robot', vragen: ['plant', 'pc'],
     paden: ['apparaten', 'maken', 'samenstellen', 'ruimtevaart'], begin: 'apparaten', routes: [], hoofdstukken: [] },
   { key: 'energie', kleur: 'energie', vraag: 'stroom', vragen: [], paden: ['energie'], begin: 'energie', routes: ['energie-en-slim-wonen'], hoofdstukken: [] },
+  { key: 'wiskunde', kleur: 'wiskunde', vraag: 'grafiek', vragen: [], paden: ['wiskunde'], begin: 'wiskunde', routes: [], hoofdstukken: ['ai/17-3', 'ruimtevaart/38-3'] },
   { key: 'geschiedenis', kleur: 'samenstellen', vraag: 'telraam', vragen: [], paden: [], routes: [],
     hoofdstukken: ['computer/26-1', 'computer/26-2', 'computer/26-3', 'computer/27'] },
   { key: 'data', kleur: 'sensoren', vraag: 'video', vragen: [], paden: [], routes: ['data-begrijpen'], hoofdstukken: ['maken/data'] },

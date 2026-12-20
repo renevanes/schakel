@@ -9,6 +9,9 @@ import type { Words } from './pc-lessen';
 export interface Uitstapje { from: string; card: number; to: string; p: Words }
 
 export const UITSTAPJES: Uitstapje[] = [
+  /* De auto van binnen naar AI (20 dec 2026). */
+  { from: 'app-radar-en-cameras-in-de-auto', card: 1, to: 'ai-plaatjes-herkennen',
+    p: ['Een camera in de auto herkent borden en lijnen met een neuraal netwerk. Dat leerde van miljoenen foto’s van wegen, elk met het goede antwoord erbij.', 'A camera in the car recognises signs and lines with a neural network. It learned from millions of photos of roads, each with the right answer attached.'] },
   /* Datacenter naar Energie uitgerekend (18 dec 2026). */
   { from: 'net-koelen-en-stroom', card: 0, to: 'app-vak-verlies-in-de-draad',
     p: ['Ook de kabels naar een datacenter worden warm: het verlies in een draad groeit met de stroom in het kwadraat. Daarom komt de stroom met een hoge spanning binnen en wordt hij pas vlak bij de rekken omgezet.', 'The cables to a data centre get warm too: the loss in a wire grows with the current squared. That is why the power comes in at a high voltage and is only converted right next to the racks.'] },

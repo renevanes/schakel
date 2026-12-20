@@ -3,9 +3,9 @@
  * prijzen komen uit nl.ts. Hier staat alleen de Engelse tekst, die eroverheen wordt gelegd.
  * Ontbreekt er iets of klopt een aantal niet, dan geeft het bouwen van `en` een fout.
  */
-import { APP_CHAPTER_ID, BEV_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, RUIMTE_CHAPTER_ID, ENERGIE_CHAPTER_ID, TOEKOMST_CHAPTER_ID } from './kijk-index.gen';
+import { APP_CHAPTER_ID, BEV_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, RUIMTE_CHAPTER_ID, ENERGIE_CHAPTER_ID, WISKUNDE_CHAPTER_ID, TOEKOMST_CHAPTER_ID } from './kijk-index.gen';
 const kijkChapter = (id: number) => KIJK_DATA.find((k) => k.id === id)!.chapter;
-const GESCHIEDENIS_CHAPTER = kijkChapter(GESCHIEDENIS_CHAPTER_ID), TOEKOMST_CHAPTER = kijkChapter(TOEKOMST_CHAPTER_ID), IDEEEN_CHAPTER = kijkChapter(IDEEEN_CHAPTER_ID), APP_CHAPTER = kijkChapter(APP_CHAPTER_ID), BEV_CHAPTER = kijkChapter(BEV_CHAPTER_ID), RUIMTE_CHAPTER = kijkChapter(RUIMTE_CHAPTER_ID), ENERGIE_CHAPTER = kijkChapter(ENERGIE_CHAPTER_ID);
+const GESCHIEDENIS_CHAPTER = kijkChapter(GESCHIEDENIS_CHAPTER_ID), TOEKOMST_CHAPTER = kijkChapter(TOEKOMST_CHAPTER_ID), IDEEEN_CHAPTER = kijkChapter(IDEEEN_CHAPTER_ID), APP_CHAPTER = kijkChapter(APP_CHAPTER_ID), BEV_CHAPTER = kijkChapter(BEV_CHAPTER_ID), RUIMTE_CHAPTER = kijkChapter(RUIMTE_CHAPTER_ID), ENERGIE_CHAPTER = kijkChapter(ENERGIE_CHAPTER_ID), WISKUNDE_CHAPTER = kijkChapter(WISKUNDE_CHAPTER_ID);
 const PAD_VERHALEN = KIJK_DATA.filter((k) => k.mod === 'verhalen').map((k) => ({ id: k.id, titel: k.chapter.title, sub: k.chapter.sub }));
 import type { Leds, State } from '../core';
 import { nl } from './nl';
@@ -169,6 +169,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   [BEV_CHAPTER_ID]: [BEV_CHAPTER.title[1], BEV_CHAPTER.sub[1]],
   [RUIMTE_CHAPTER_ID]: [RUIMTE_CHAPTER.title[1], RUIMTE_CHAPTER.sub[1]],
   [ENERGIE_CHAPTER_ID]: [ENERGIE_CHAPTER.title[1], ENERGIE_CHAPTER.sub[1]],
+  [WISKUNDE_CHAPTER_ID]: [WISKUNDE_CHAPTER.title[1], WISKUNDE_CHAPTER.sub[1]],
   ...Object.fromEntries(PAD_VERHALEN.map((v): [number, [string, string]] => [v.id, [v.titel[1], v.sub[1]]])),
 };
 

@@ -11,7 +11,7 @@ import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import type { PcLesson, Words } from './content/pc-lessen';
-import { MAAK_CHAPTER_ID, AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, ENERGIE_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
+import { MAAK_CHAPTER_ID, AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, ENERGIE_CHAPTER_ID, WISKUNDE_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
 import { KIJK_LOAD } from './content/kijk-index';
 import { lang, t } from './i18n';
 import { lessonHref, readLessonAddress } from './lesson-links';
@@ -19,7 +19,7 @@ import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './conten
 
 /** Kleur van een tegel of route: een pad, of de kleur van een oud bordjespad (styles.css --pad-*). */
 export type PadKleur = PathKey | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32';
-export type PathKey = 'computer' | 'maken' | 'ai' | 'samenstellen' | 'netwerk' | 'apparaten' | 'beveiliging' | 'ruimtevaart' | 'energie';
+export type PathKey = 'computer' | 'maken' | 'ai' | 'samenstellen' | 'netwerk' | 'apparaten' | 'beveiliging' | 'ruimtevaart' | 'energie' | 'wiskunde';
 
 export interface PathDef {
   key: PathKey;
@@ -102,6 +102,12 @@ export const PATHS: PathDef[] = [
     chapters: [PV.ruimtevaart, RUIMTE_CHAPTER_ID], extraParts: ['38-3'], planned: [],
     needs: t('Alles kan op het scherm. Je hebt geen spullen nodig.'),
     learn: t('Hoe een raket omhoog komt, waarom een satelliet om de aarde blijft vallen, hoe je telefoon met satellieten je plek vindt en hoe een rover zelf op Mars landt.'), after: [],
+  },
+  {
+    key: 'wiskunde', title: t('Wiskunde achter techniek'), sub: t('Hoe verhoudingen, machten en grafieken in techniek werken'), icon: 'scales',
+    chapters: [PV.wiskunde, WISKUNDE_CHAPTER_ID], planned: [],
+    needs: t('Alles kan op het scherm. Je hebt geen spullen nodig.'),
+    learn: t('Hoe je met verhoudingen en procenten rekent, hoe je met machten grote en kleine getallen de baas blijft en hoe je een grafiek goed leest, ook als hij je wil misleiden.'), after: [],
   },
 
 ];

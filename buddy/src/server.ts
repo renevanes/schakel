@@ -12,6 +12,7 @@ import { createAccounts } from './accounts.ts';
 import { createStats, statsReady, type StatsConfig } from './bezoek.ts';
 import { PROGRAM_SCHEMA, programMessage, programPrompt, readProgramAnswer, readProgramRequest } from './program.ts';
 import { MODERATION_PROMPT, MODERATION_SCHEMA, createGallery, readVerdict, type Moderate } from './gallery.ts';
+import { createLessons } from './lessen.ts';
 
 /** Alles wat de kern van een database nodig heeft. SQLite-dialect: Cloudflare D1 en node:sqlite spreken het allebei. */
 export interface Db {
@@ -128,6 +129,10 @@ export function createServer(p: Platform) {
     return createGallery({ db, allowed, moderate, session: a.session, builderOf: a.builderOf, json: (data, status) => json(data, status, origin) });
   };
 
+  /** Lessen voor de bibliotheek, ingestuurd vanuit de lesmaker (lessen.ts). */
+  const lessons = (origin: string | null) =>
+    createLessons({ db, allowed, session: accounts(origin).session, json: (data, status) => json(data, status, origin) });
+
   async function chat(req: Request, origin: string | null, sender: string): Promise<Response> {
     if (!origin) return json({ fout: 'herkomst' }, 403, null);
     if (!config.apiKey) return json({ fout: 'niet-ingesteld' }, 503, origin);
@@ -242,6 +247,14 @@ export function createServer(p: Platform) {
       const ok = await gallery(origin).decide(pick[1], pick[2] === 'publiceren', typeof b.reden === 'string' ? b.reden : '');
       return json(ok ? { ok } : { fout: 'onbekend' }, ok ? 200 : 404, origin);
     }
+    /* Ingestuurde lessen: de workflow Ingestuurde lessen haalt de nieuwe op en zet ze daarna op 'pr'. */
+    if (url.pathname === '/beheer/lessen' && req.method === 'GET') return json({ inzendingen: await lessons(origin).list(url.searchParams.get('status')) }, 200, origin);
+    const les = url.pathname.match(/^\/beheer\/lessen\/([0-9a-f-]{36})\/status$/);
+    if (les && req.method === 'POST') {
+      const b = await req.json().catch(() => ({}));
+      const r = await lessons(origin).setStatus(les[1], b && typeof b === 'object' ? b as Record<string, unknown> : {});
+      return typeof r === 'string' ? json({ fout: r }, r === 'onbekend' ? 404 : 400, origin) : json(r, 200, origin);
+    }
     return json({ fout: 'onbekend' }, 404, origin);
   }
 
@@ -270,6 +283,10 @@ export function createServer(p: Platform) {
         if (url.pathname === '/account' || url.pathname.startsWith('/account/')) {
           if (!origin) return json({ fout: 'herkomst' }, 403, null);
           return await accounts(origin).handle(req, url, sender);
+        }
+        if (url.pathname === '/lessen' || url.pathname.startsWith('/lessen/')) {
+          if (!origin) return json({ fout: 'herkomst' }, 403, null);
+          return await lessons(origin).handle(req, url, sender);
         }
         if (url.pathname === '/galerij' || url.pathname.startsWith('/galerij/')) {
           if (!origin) return json({ fout: 'herkomst' }, 403, null);
