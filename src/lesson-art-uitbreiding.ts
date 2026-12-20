@@ -543,4 +543,64 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
     [['Het eerste paartje draait snel, het laatste heel langzaam.', 'The first pair rotates fast, the last very slowly.'],
       '<circle cx="64" cy="60" r="40" class="w fine" fill="none"/>' + line('M64 60L96 36', 'sig hot') + '<circle cx="176" cy="60" r="40" class="w fine" fill="none"/>' + line('M176 60L178 22', 'sig') + tx(64, 116, L('snel', 'fast'), 'mid tiny') + tx(176, 116, L('langzaam', 'slow'), 'mid tiny')],
   ],
+  'ai-vak-als-de-beloning-misgaat': [
+    [['Een tv met sneeuw blijft altijd verrassend.', 'A TV with static always stays surprising.'],
+      box(60, 20, 120, 80, 'screen', 6) + Array.from({ length: 40 }, (_, i) => dot(70 + ((i * 37) % 100), 30 + ((i * 53) % 60), i % 2 ? 'on' : 'hot', 2)).join('') + tx(200, 30, '!', 'mid big')],
+  ],
+  'ai-vak-een-beleid-leren': [
+    [['Een onzekere goede keuze krijgt het grootste duwtje.', 'An uncertain good choice gets the biggest push.'],
+      bars([['p = 0,5', 100, '+0,1'], ['p = 0,9', 20, '+0,02']], 30, 40)],
+  ],
+  'ai-vak-verkennen-of-benutten': [
+    [['Blijven gokken kost 20 van de 600 punten.', 'Continuing to gamble costs 20 of the 600 points.'],
+      bars([[L('altijd beste', 'always best'), 108, '600'], [L('10% gokken', '10% gamble'), 104, '580', 'weak']], 30, 40)],
+  ],
+  'ai-vak-vooruitdenken-en-zelfspel': [
+    [['Elke zet vooruit maakt de boom 35 keer breder.', 'Every move ahead makes the tree 35 times wider.'],
+      dot(120, 14, 'on', 5) + Array.from({ length: 5 }, (_, i) => line('M120 18L' + (40 + i * 40) + ' 54', 'w fine') + dot(40 + i * 40, 56, 'on', 4) + Array.from({ length: 5 }, (_, j) => line('M' + (40 + i * 40) + ' 60L' + (24 + i * 40 + j * 8) + ' 98', 'w fine')).join('')).join('')],
+  ],
+  'ai-vak-waarde-van-een-plek': [
+    [['Na 10 stappen telt een beloning nog 35 of 90 procent.', 'After 10 steps a reward still counts 35 or 90 per cent.'],
+      bars([['0,9', 39, '0,35'], ['0,99', 99, '0,90']], 30, 40)],
+  ],
+  'ai-vak-beeld-en-tekst-koppelen': [
+    [['De goede paren staan op de diagonaal.', 'The right pairs are on the diagonal.'],
+      Array.from({ length: 16 }, (_, i) => box(70 + (i % 4) * 26, 10 + Math.floor(i / 4) * 26, 22, 22, i % 4 === Math.floor(i / 4) ? 'code' : 'paper', 3)).join('')],
+  ],
+  'ai-vak-een-plaatje-in-stukjes': [
+    [['Vier vakken voor het detail en een klein overzicht.', 'Four blocks for detail and a small overview.'],
+      Array.from({ length: 4 }, (_, i) => box(14 + (i % 2) * 64, 10 + Math.floor(i / 2) * 50, 60, 46, 'paper', 3)).join('') + arrow(146, 60, 168, 60) + box(174, 40, 52, 40, 'code', 3)],
+  ],
+  'ai-vak-geluid-als-plaatje': [
+    [['De codec maakt het geluid 64 keer kleiner.', 'The codec makes the sound 64 times smaller.'],
+      bars([[L('gewoon', 'plain'), 112, '384.000'], ['codec', 2, '6000']], 30, 40).replace('384.000', L('384.000', '384,000'))],
+  ],
+  'ai-vak-ruis-toevoegen-uitgerekend': [
+    [['0,8 keer het beeld plus 0,6 keer de ruis.', '0.8 times the image plus 0.6 times the noise.'],
+      tag(14, 48, 50, '1') + tx(74, 64, '+', 'mid') + tag(86, 48, 50, '0,5') + tx(146, 64, '→', 'mid') + tag(160, 48, 66, '1,1', 'code') + tx(39, 40, '× 0,8', 'mid tiny') + tx(111, 40, '× 0,6', 'mid tiny')],
+  ],
+  'ai-vak-van-ruis-naar-plaatje': [
+    [['Weinig sneeuw verandert weinig, veel sneeuw verandert veel.', 'Little static changes little, lots of static changes a lot.'],
+      box(14, 30, 60, 60, 'paper', 4) + arrow(78, 60, 96, 60) + box(100, 30, 60, 60, 'paper', 4) + Array.from({ length: 20 }, (_, i) => dot(106 + ((i * 29) % 50), 36 + ((i * 41) % 50), 'hot', 2)).join('') + arrow(164, 60, 182, 60) + box(186, 30, 40, 60, 'code', 4)],
+  ],
+  'ai-vak-aanvallen-en-verdedigen': [
+    [['Zo’n 250 vergiftigde pagina’s tussen miljoenen gewone.', 'About 250 poisoned pages among millions of ordinary ones.'],
+      Array.from({ length: 60 }, (_, i) => box(14 + (i % 15) * 14, 14 + Math.floor(i / 15) * 24, 10, 18, i === 17 || i === 44 ? 'code' : 'paper', 1)).join('')],
+  ],
+  'ai-vak-in-het-model-kijken': [
+    [['Eén begrip uit miljoenen, hoog gezet, verandert het gedrag.', 'One concept out of millions, turned up high, changes the behaviour.'],
+      Array.from({ length: 12 }, (_, i) => box(14 + i * 18, 70 - (i === 7 ? 50 : 6 + (i * 7) % 14), 12, i === 7 ? 50 : 6 + (i * 7) % 14, i === 7 ? 'bar strong' : 'bar weak', 2)).join('') + line('M14 74H226', 'w fine')],
+  ],
+  'ai-vak-leren-van-voorkeuren': [
+    [['Twee beoordelaars kiezen in 73 van de 100 gevallen hetzelfde.', 'Two raters choose the same in 73 out of 100 cases.'],
+      bars([[L('eens', 'agree'), 88, '73'], [L('oneens', 'disagree'), 32, '27', 'weak']], 30, 40)],
+  ],
+  'ai-vak-regels-en-weigeren': [
+    [['Een eng klinkende maar onschuldige vraag hoort een antwoord te krijgen.', 'A scary sounding but harmless question should get an answer.'],
+      tag(14, 48, 120, 'kill process', 'code') + arrow(138, 59, 160, 59) + tx(190, 64, '✓', 'mid')],
+  ],
+  'ai-vak-te-ver-bijgeschaafd': [
+    [['Na het strafje wint het antwoord dat dicht bij het begin blijft.', 'After the penalty the answer that stays close to the start wins.'],
+      bars([['A', 40, '5 − 3 = 2', 'weak'], ['B', 70, '4 − 0,5 = 3,5']], 30, 40)],
+  ],
 };
