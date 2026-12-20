@@ -9,7 +9,7 @@ import { lang, t } from './i18n';
 import { icon as btnIcon } from './icons';
 import { PATHS, pathItems, pathTabs, type PathDef } from './paths';
 import { EXTRA, ONDERWERPEN, PER_HOOFDSTUK, type OnderwerpKey } from './content/onderwerpen';
-import { START_ONDERWERPEN, WERK_ROUTES, type StartOnderwerp } from './content/start-onderwerpen';
+import { START_ONDERWERPEN, type StartOnderwerp } from './content/start-onderwerpen';
 import { LEER_ROUTES, routeOf } from './content/leerroutes';
 import { questionByKey } from './question-series';
 import { questionArt } from './start-art';
@@ -50,15 +50,8 @@ export function onderwerpTegels(): string {
     '<ul class="ow-grid">' + START_ONDERWERPEN.map(tegel).join('') + '</ul>' +
     '<div class="row learn-tools"><a class="series-all" href="#vragen">' + btnIcon('question') + t('Alle vragen') + btnIcon('next') + '</a>' +
     '<a class="series-all" href="#leren">' + btnIcon('map') + t('Alle paden') + btnIcon('next') + '</a>' +
-    '<a class="series-all" href="#routes">' + btnIcon('list') + t('Alle routes') + btnIcon('next') + '</a></div></section>';
-}
-
-/** Leer je voor je werk? De routes voor zelf leren op het werk, op Start. */
-export function werkRij(): string {
-  const rij = WERK_ROUTES.map(routeOf).filter((r) => !!r).map((r) => '<li><a class="ow-werk" href="#route-' + r!.key + '"><span>' + wd(r!.title) + '</span>' + btnIcon('next') + '</a></li>').join('');
-  return '<section class="stack card ow-werk-card" aria-labelledby="werk-title"><h2 class="sec-title" id="werk-title">' + t('Leer je voor je werk?') + '</h2>' +
-    '<p class="sec-lead">' + t('Routes rond AI, inloggen en veilig werken, met lessen uit meerdere paden.') + '</p>' +
-    '<ul class="ow-werk-list">' + rij + '</ul></section>';
+    '<a class="series-all" href="#routes">' + btnIcon('list') + t('Alle routes') + btnIcon('next') + '</a>' +
+    '<a class="series-all" href="#zoeken">' + btnIcon('search') + t('Zoek een les') + btnIcon('next') + '</a></div></section>';
 }
 
 /** #onderwerp-<key>: de vragen, paden, hoofdstukken en routes van één onderwerp. */

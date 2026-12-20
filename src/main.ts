@@ -63,7 +63,7 @@ import { renderGroups } from './groep';
 import { easierButton, levelPill, levelSwitch } from './levels';
 import { renderPuzzle } from './puzzle';
 import { renderOnderwerp, renderRoutes } from './onderwerp-page';
-import { boardExplorer, computerSim, renderAbout, renderCity, renderLearned, renderWorkshop, renderHome, renderQuestions, renderQuestion, renderLearn, renderPath, renderPathInfo, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
+import { boardExplorer, computerSim, renderAbout, renderCity, renderLearned, renderHome, renderQuestions, renderQuestion, renderLearn, renderPath, renderPathInfo, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { stepArts } from './step-art';
 import { termArt } from './term-art';
 import { wireTips } from './tips';
@@ -807,11 +807,13 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   onderwerp: { tab: 'start', render: () => renderOnderwerp(location.hash.replace(/^#onderwerp-/, '')) },
   routes: { tab: 'leren', render: renderRoutes },
   leren: { tab: 'leren', render: renderLearn },
-  kaart: { tab: 'leren', render: () => { import('./samenhang').then((m) => { if (location.hash === '#kaart') { m.renderKaart(); document.title = t('Samenhangskaart') + t(' · Schakel'); } }); } },
-  keuze: { tab: 'leren', render: () => { import('./samenhang').then((m) => { if (location.hash === '#keuze') { m.renderKeuze(); document.title = t('Waar begin ik?') + t(' · Schakel'); } }); } },
+  /* Opgeruimd in fase 2 van plan Schakel 1.0 (keuze Rene 20 dec 2026); oude adressen sturen door. De keuzehulp en de
+     Samenhangskaart zijn opgegaan in de onderwerpen op Start, Mijn werkplaats in Mijn voortgang. */
+  kaart: { tab: 'start', render: () => location.replace('#start') },
+  keuze: { tab: 'start', render: () => location.replace('#start') },
   stad: { tab: 'leren', render: renderCity },
   puzzel: { tab: 'leren', render: renderPuzzle },
-  werkplaats: { tab: 'meer', render: renderWorkshop, sub: true },
+  werkplaats: { tab: 'meer', render: () => location.replace('#voortgang'), sub: true },
   geleerd: { tab: 'leren', render: () => renderLearned(location.hash.replace(/^#(geleerd|diploma)-/, '')) },
   niveau: { tab: 'leren', render: renderLevel },
   theorie: { tab: 'leren', render: () => location.replace('#leren') },
