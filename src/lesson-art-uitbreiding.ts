@@ -141,4 +141,77 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
     [['Vijf stapels, elke stapel een keer de toets.', 'Five piles, every pile the test once.'],
       Array.from({ length: 5 }, (_, r) => Array.from({ length: 5 }, (_, c) => box(40 + c * 34, 8 + r * 21, 30, 16, r === c ? 'code' : 'part', 3)).join('')).join('')],
   ],
+
+  'ai-dichtstbijzijnde-buur': [
+    [['Eerst alles op dezelfde schaal, van 0 tot 1.', 'First everything on the same scale, from 0 to 1.'],
+      tx(10, 30, L('gram', 'grams'), 'tiny') + line('M60 26H228', 'w fine') + tx(60, 44, '100', 'tiny') + tx(208, 44, '250', 'tiny') + dot(144, 26, 'hot', 4) +
+      tx(10, 84, L('schaal', 'scale'), 'tiny') + line('M60 80H228', 'w fine') + tx(60, 98, '0', 'tiny') + tx(222, 98, '1', 'tiny') + dot(144, 80, 'hot', 4) + tx(144, 70, '0,5', 'mid tiny')],
+    [['Zoek eerst alleen in je eigen vak en de vakken ernaast.', 'First search only in your own square and the squares next to it.'],
+      Array.from({ length: 4 }, (_, r) => Array.from({ length: 6 }, (_, c) => box(12 + c * 36, 8 + r * 26, 36, 26, (r === 1 || r === 2) && c >= 2 && c <= 4 ? 'paper' : 'part', 0)).join('')).join('') + dot(122, 46, 'hot', 5) +
+      [[30, 20], [70, 90], [100, 30], [150, 70], [190, 40], [200, 100]].map(([x, y]) => dot(x, y, 'code', 3)).join('')],
+  ],
+  'ai-een-beslisboom': [
+    [['Elke stap van de boom is te volgen en na te kijken.', 'Every step of the tree can be followed and checked.'],
+      tag(70, 6, 100, '> € 2500?') + line('M100 28L50 46M140 28L190 46', 'w') + tag(10, 46, 90, L('lening?', 'loan?')) + tag(140, 46, 90, L('vast werk?', 'steady job?')) +
+      line('M40 68L30 88M70 68L80 88M170 68L160 88M200 68L210 88', 'w') + tag(10, 88, 40, L('nee', 'no')) + tag(60, 88, 40, 'ja') + tag(140, 88, 40, 'ja') + tag(190, 88, 40, L('nee', 'no'))],
+    [['De computer test een grens tussen elke twee buren.', 'The computer tests a limit between every two neighbours.'],
+      line('M14 60H226', 'w') + [30, 60, 84, 120, 150, 172, 200].map((x, i) => dot(x, 60, i < 3 ? 'code' : 'hot', 5)).join('') +
+      [45, 72, 102, 135, 161, 186].map((x) => line('M' + x + ' 40V80', x === 102 ? 'sig' : 'w dash')).join('') + tx(102, 100, '170 g', 'mid tiny')],
+  ],
+  'ai-waarom-neuronen': [
+    [['Een tabel met kolommen: daar winnen bomen vaak.', 'A table with columns: trees often win there.'],
+      Array.from({ length: 4 }, (_, r) => Array.from({ length: 3 }, (_, c) => box(14 + c * 40, 16 + r * 22, 38, 20, r === 0 ? 'code' : 'paper', 2)).join('')).join('') +
+      tag(150, 20, 76, L('bomen', 'trees'), 'code') + tag(150, 70, 76, L('netwerk', 'network'))],
+    [['Dezelfde bouwsteen voor beeld, geluid, tekst en eiwitten.', 'The same building block for images, sound, text and proteins.'],
+      box(96, 40, 48, 40, 'chip', 6) + tag(8, 8, 70, L('beeld', 'image')) + tag(162, 8, 70, L('geluid', 'sound')) + tag(8, 90, 70, L('tekst', 'text')) + tag(162, 90, 70, L('eiwit', 'protein')) +
+      line('M78 19L96 46M162 19L144 46M78 101L96 74M162 101L144 74', 'w')],
+  ],
+  'ai-wat-is-een-gewicht': [
+    [['De gewichten van een 1-herkenner: een streep in het midden.', 'The weights of a 1 detector: a stripe in the middle.'],
+      Array.from({ length: 25 }, (_, i) => box(70 + (i % 5) * 20, 10 + Math.floor(i / 5) * 20, 18, 18, i % 5 === 2 ? 'chip' : i % 5 === 0 || i % 5 === 4 ? 'hot' : 'paper', 2)).join('')],
+    [['Grote gewichten krimpen een beetje bij elke stap.', 'Big weights shrink a little at every step.'],
+      bars([[L('eerst', 'before'), 120, '12'], [L('daarna', 'after'), 40, '4']], 30, 40)],
+  ],
+  'ai-een-neuron': [
+    [['Rook 3, hitte 2, knop 4: alarm vanaf 4.', 'Smoke 3, heat 2, button 4: alarm from 4.'],
+      tag(8, 14, 70, L('rook 3', 'smoke 3')) + tag(8, 48, 70, L('hitte 2', 'heat 2')) + tag(8, 82, 70, L('knop 4', 'button 4')) +
+      dot(140, 60, 'part', 22) + tx(140, 64, '≥ 4', 'mid small') + arrow(78, 25, 120, 50) + arrow(78, 59, 118, 60) + arrow(78, 93, 120, 70) + arrow(162, 60, 196, 60) + dot(212, 60, 'hot', 10)],
+    [['Stroomremmen tellen de ingangen, een chip vergelijkt.', 'Brakes add up the inputs, a chip compares.'],
+      [20, 50, 80].map((y) => box(30, y - 6, 40, 12, 'part', 2) + line('M10 ' + y + 'H30M70 ' + y + 'H100V60', 'w')).join('') + line('M100 60H130', 'w') +
+      '<path d="M130 36V84L180 60Z" class="chip"/>' + line('M180 60H206', 'w') + dot(216, 60, 'hot', 9) + '<circle cx="150" cy="104" r="8" class="paper"/>' + line('M150 96V76', 'w')],
+  ],
+  'ai-reken-een-neuron-na': [
+    [['0,8 × 3 − 0,5 − 0,4 = 1,5: net onder de drempel.', '0.8 × 3 − 0.5 − 0.4 = 1.5: just below the threshold.'],
+      line('M20 70H228', 'w fine') + box(20, 60, 135, 20, 'bar strong', 3) + line('M200 46V94', 'sig hot') + tx(200, 40, '2', 'mid small') + tx(155, 104, '1,5', 'mid small')],
+    [['Een vierde ingang die altijd aan staat: de bias.', 'A fourth input that is always on: the bias.'],
+      tag(8, 6, 76, L('grappig 3', 'funny 3')) + tag(8, 34, 76, L('lang −1', 'long −1')) + tag(8, 62, 76, L('eng −2', 'scary −2')) + tag(8, 90, 76, '1 · −2', 'code') +
+      dot(150, 60, 'part', 22) + tx(150, 64, '≥ 0', 'mid small') + [17, 45, 73, 101].map((y) => arrow(84, y, 128, 60)).join('')],
+  ],
+  'ai-leren-van-voorbeelden': [
+    [['Te grote stappen schieten heen en weer, te kleine duren lang.', 'Steps that are too big swing back and forth, too small ones take long.'],
+      line('M20 20Q120 140 220 20', 'w') + line('M36 40L200 46L50 70L180 76L80 92', 'sig hot') + line('M210 28L204 36L198 44L192 52', 'sig')],
+    [['Twee gelijke dagen, twee antwoorden: geen gewichten passen.', 'Two identical days, two answers: no weights fit.'],
+      tag(20, 30, 90, L('zon, warm', 'sun, warm')) + tag(130, 30, 90, L('zon, warm', 'sun, warm')) + tag(40, 70, 50, 'ja', 'code') + tag(150, 70, 50, L('nee', 'no'))],
+  ],
+  'ai-een-leerstap-van-dichtbij': [
+    [['Na de regendag: zon 1, warm 0, regen −1, drempel 1.', 'After the rainy day: sun 1, warm 0, rain −1, threshold 1.'],
+      bars([[L('zon', 'sun'), 40, '1'], [L('warm', 'warm'), 2, '0'], [L('regen', 'rain'), 2, '−1', 'weak'], [L('drempel', 'threshold'), 40, '1']], 8, 28)],
+    [['Een groepje van 32 voorbeelden, één gemiddelde stap.', 'A group of 32 examples, one average step.'],
+      Array.from({ length: 32 }, (_, i) => box(14 + (i % 8) * 16, 18 + Math.floor(i / 8) * 20, 12, 14, 'paper', 2)).join('') + arrow(150, 54, 190, 54) + dot(206, 54, 'hot', 8)],
+  ],
+  'ai-lagen-van-neuronen': [
+    [['Eén neuron let op een streepje boven, een ander op een rondje onder.', 'One neuron looks at a stroke at the top, another at a circle at the bottom.'],
+      box(20, 14, 60, 90, 'paper', 4) + line('M30 28H70', 'sig hot') + '<circle cx="50" cy="80" r="16" class="w"/>' + tx(140, 34, '7 · 5', 'mid small') + tx(140, 86, '6 · 8 · 0', 'mid small') +
+      arrow(84, 28, 110, 30) + arrow(84, 80, 110, 82)],
+    [['Elke laag geeft zijn invoer ook ongewijzigd door.', 'Every layer also passes on its input unchanged.'],
+      [20, 80, 140].map((x) => box(x, 50, 40, 26, 'chip', 4)).join('') + line('M60 63H80M120 63H140M180 63H220', 'w') + line('M10 63H20', 'w') +
+      line('M14 63C14 20 90 20 96 50M74 63C74 20 150 20 156 50', 'sig dash')],
+  ],
+  'ai-een-netwerk-narekenen': [
+    [['Alle vier de gevallen: nee, ja, ja, nee.', 'All four cases: no, yes, yes, no.'],
+      ['00', '10', '01', '11'].map((k, i) => tag(14 + i * 56, 30, 48, k) + tag(14 + i * 56, 70, 48, i === 1 || i === 2 ? 'ja' : L('nee', 'no'), i === 1 || i === 2 ? 'code' : 'part')).join('')],
+    [['Twee neuronen, met A en B ook rechtstreeks naar de uitgang.', 'Two neurons, with A and B also straight to the output.'],
+      tag(8, 20, 30, 'A') + tag(8, 78, 30, 'B') + dot(100, 60, 'part', 16) + tx(100, 64, L('EN', 'AND'), 'mid tiny') + dot(190, 60, 'part', 16) +
+      arrow(38, 31, 84, 54) + arrow(38, 89, 84, 66) + arrow(116, 60, 174, 60) + line('M38 28C120 4 160 20 180 46M38 92C120 116 160 100 180 74', 'sig dash')],
+  ],
 };
