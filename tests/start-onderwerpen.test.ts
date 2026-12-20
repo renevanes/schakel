@@ -8,7 +8,7 @@ import { PATHS, pathTabs } from '../src/paths';
 import { LEER_ROUTES } from '../src/content/leerroutes';
 import { START_QUESTIONS } from '../src/content/startvragen';
 import { ONDERWERPEN } from '../src/content/onderwerpen';
-import { START_ONDERWERPEN, WERK_ROUTES } from '../src/content/start-onderwerpen';
+import { START_ONDERWERPEN } from '../src/content/start-onderwerpen';
 
 const eenKeer = (lijst: string[], alles: string[]) => {
   const tel = new Map<string, number>();
@@ -35,8 +35,5 @@ describe('de onderwerpen op Start', () => {
       }
       expect(o.paden.length + o.hoofdstukken.length, o.key).toBeGreaterThan(0);
     }
-  });
-  it('noemt in de rij voor het werk alleen routes die bestaan', () => {
-    for (const k of WERK_ROUTES) expect(LEER_ROUTES.some((r) => r.key === k), k).toBe(true);
   });
 });

@@ -12,19 +12,16 @@ import { rewardPanel } from './rewards';
 import { dailyGoal, reviewCard } from './practice';
 /** De schermen rond de lessen: start, leerpad, voortgang, bestellen, meer en over. */
 import { thumb } from './art';
-import { badgeLegend, lessonThumb, metaBadges, screenBadges } from './visuals';
+import { badgeLegend, metaBadges, screenBadges } from './visuals';
 import { buildThumb, codeThumb, kijkThumb } from './item-art';
 import { icon as btnIcon } from './icons';
 import { REKEN_CHAPTER_ID } from './content/kijk-index.gen';
 import { cpu8Sim } from './cpu8';
 import { city, cityLegend, district, districtSvg } from './stad';
 import { pathStamps, STAMP_ICONS, STAMP_NAMES } from './stempels';
-import { allItems, decodeShowcase, encodeShowcase, photo, setPhoto, showcase, shrink, stampRow, type Showcase } from './werkplaats';
-import { linkTo, sharePanel, wireShare } from './share';
 import { scoped as scopedKey } from './profiles';
 import { solvedToday } from './puzzle';
 import { puzzleBlock } from './denkpuzzel-blok';
-import { monthCard } from './samen';
 import { chapterKits, kits, mergedKit } from './kits';
 import { dateText, shops } from './content/catalogus';
 import { PAD_PROGRAMMA } from './content/pad-programma';
@@ -33,7 +30,7 @@ import { bouwKlaar } from './bouw-laden';
 import { loadBouwLessen, setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 import { startQuestions, wireQuestions } from './start-questions';
-import { onderwerpTegels, werkRij } from './onderwerp-page';
+import { onderwerpTegels } from './onderwerp-page';
 import { recentQuestion } from './lesson-links';
 import { kruimelTekst, thuisVan } from './les-plek';
 import { questionArt, signalLamp } from './start-art';
@@ -92,7 +89,6 @@ export function renderHome(): void {
           <span id="lamp-result" aria-live="polite"></span></figcaption>
       </figure>
     </section>` +
-    werkRij() +
     '<p class="parents-line">' + btnIcon('user') + '<span>' + t('Voor iedereen die zelf wil leren: thuis, in een club en op het werk. Je begint als gast, zonder account.') + ' <a href="#over">' + t('Over Schakel') + '</a></span></p>';
   enableConceptZoom(view);
   wireQuestions(view);
@@ -207,24 +203,24 @@ export function statusChip(slug: string): string {
 }
 const progressLine = (p: PathProgress): string => p.done + t(' van ') + p.total + t(' lessen klaar') + (p.built ? ' · ' + p.built + ' ' + t('echt gebouwd') : '');
 
-export function renderLearn(): void {
+/** Je pad nu: hoe ver je bent en de volgende les. Staat bovenaan Lessen en Mijn voortgang. */
+function pathNowCard(): string {
   const now = currentPath(C, store), np = pathProgress(C, store, now), next = np.next ?? { href: '#les-' + nextLesson().id, title: nextLesson().title };
+  return '<section class="card stack path-now pad-' + now.key + '"><p class="kicker">' + t('Je pad nu') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
+    nextUp(next.title) + '<div class="row">' + goOn(next.href, np.done || np.started ? t('Ga verder') : t('Begin')) + '<a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen') + '</a></div></section>';
+}
+
+/**
+ * Lessen: je pad nu, de routes en alle paden (plan Schakel 1.0 fase 2, keuze Rene 20 dec 2026). Herhalen, de puzzel van de dag
+ * en je bouwpas staan in Mijn voortgang; Waar begin ik? en de Samenhangskaart zijn opgegaan in de onderwerpen op Start.
+ */
+export function renderLearn(): void {
   view.innerHTML =
-    '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een route rond één vraag, of een pad dat bij het begin begint. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p>' +
-    '<div class="row learn-tools"><a class="series-all" href="#keuze">' + btnIcon('target') + t('Waar begin ik?') + btnIcon('next') + '</a>' +
-    '<a class="series-all" href="#kaart">' + btnIcon('map') + t('Samenhangskaart') + btnIcon('next') + '</a>' +
-    '<a class="series-all" href="#vragen">' + btnIcon('question') + t('Alle vragen') + btnIcon('next') + '</a></div></section>' +
-    '<a class="level-row" href="#niveau">' + btnIcon(LEVELS.find((x) => x.key === levelOf(store.level))!.icon) + '<span>' + t('Uitleg: ') + '<b>' + levelName(levelOf(store.level)) + '</b> · ' + t('wissel in elke les') + '</span><span class="level-change">' + t('Wijzig') + '</span></a>' +
-    '<section class="card stack path-now pad-' + now.key + '"><p class="kicker">' + t('Je pad nu') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
-    nextUp(next.title) + '<div class="row">' + goOn(next.href, np.done || np.started ? t('Ga verder') : t('Begin')) + '<a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen') + '</a></div></section>' +
-    reviewCard() + routeSection('h2') + '<section class="stack"><h2>' + t('Alle paden') + '</h2>' + pathGroups('h3', 'leren') + '</section>' +
-    monthCard('leren') +
+    '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een route rond één vraag, of een pad dat bij het begin begint. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p></section>' +
+    pathNowCard() + routeSection('h2') + '<section class="stack"><h2>' + t('Alle paden') + '</h2>' + pathGroups('h3', 'leren') + '</section>' +
     '<section class="stack"><h2>' + t('Oefenen en proberen') + '</h2><ul class="tiles">' +
-    '<li><a href="#herhalen">' + uiIcon('leren') + '<span><b>' + t('Herhalen') + '</b><small>' + t('Elke dag vijf vragen uit lessen die je deed') + ' · ' + dailyGoal() + '</small></span></a></li>' +
-    '<li><a href="#puzzel">' + uiIcon('begrippen') + '<span><b>' + t('Puzzel van de dag') + '</b><small>' + (solvedToday() ? t('Vandaag opgelost. Morgen staat er een nieuwe klaar.') : t('Een korte denkpuzzel met poortwachters, elke dag een nieuwe')) + '</small></span></a></li>' +
     '<li><a href="#proefbord">' + uiIcon('bouwen') + '<span><b>' + t('Proefbord') + '</b><small>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</small></span></a></li>' +
-    '<li><a href="#samen">' + uiIcon('profiel') + '<span><b>' + t('Samen maken') + '</b><small>' + (ZONDER_DIENSTEN ? t('Uitdagingen en je eigen programma delen met een link of QR-code') : t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code')) + '</small></span></a></li></ul></section>' +
-    rewardPanel();
+    '<li><a href="#samen">' + uiIcon('profiel') + '<span><b>' + t('Samen maken') + '</b><small>' + (ZONDER_DIENSTEN ? t('Uitdagingen en je eigen programma delen met een link of QR-code') : t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code')) + '</small></span></a></li></ul></section>';
 }
 
 /** Je stempels in een pad, met wat je nog moet doen voor de volgende. */
@@ -254,64 +250,13 @@ export function renderLearned(key: string): void {
     (pr.built ? ', ' + pr.built + ' ' + t('echt gebouwd') : '') + '.</p></section>' +
     '<section class="card stack pad-' + p.key + '"><h2>' + t('Per hoofdstuk') + '</h2><ul class="learned">' + chapters.map(row).join('') + '</ul>' +
     '<p class="note">' + t('Een vinkje staat bij een hoofdstuk als je alle lessen ervan klaar hebt. Daaronder staat wat je dan kunt.') + '</p></section>' +
-    '<div class="row"><a class="btn" href="#werkplaats">' + btnIcon('bouwen') + t('Mijn werkplaats') + '</a></div>';
-}
-
-/** Mijn werkplaats, of met een code erachter de werkplaats die iemand anders deelde. */
-export function renderWorkshop(): void {
-  const code = /^#werkplaats-(.+)$/.exec(location.hash)?.[1], items = allItems(C);
-  const shared = code ? decodeShowcase(code, C) : null;
-  if (code && !shared) { view.innerHTML = '<section class="stack"><h1>' + t('Mijn werkplaats') + '</h1><p>' + t('Deze link klopt niet. Vraag of iemand hem opnieuw stuurt.') + '</p></section>'; return; }
-  const x: Showcase = shared ?? showcase(C, store), own = !shared;
-  const inApp = !!(window as unknown as { SchakelApp?: unknown }).SchakelApp;
-  const card = (slug: string): string => {
-    const it = items.get(slug)!, L = C.lessons.find((l) => l.slug === slug);
-    return '<li class="card shelf-item pad-' + it.path + '"><figure data-photo="' + slug + '">' + (L ? lessonThumb(L) : '<span class="lthumb" aria-hidden="true">' + icon('board') + '</span>') + '</figure>' +
-      '<div class="stack"><a href="' + it.item.href + '"><b>' + it.item.title + '</b></a><small>' + it.item.chapter.title + '</small>' +
-      (own ? (inApp ? '' : '<div class="row"><label class="btn small">' + btnIcon('plus') + '<span data-photo-label="' + slug + '">' + t('Foto') + '</span><input type="file" accept="image/*" capture="environment" data-photo-file="' + slug + '" hidden></label><button type="button" class="btn small" data-photo-off="' + slug + '" hidden>' + btnIcon('trash') + t('Weg') + '</button></div>') : '') + '</div></li>';
-  };
-  const boards = own ? (() => { try { const v = JSON.parse(localStorage.getItem(scopedKey('schakel.proefbord') + '.mijn') ?? '[]') as { name: string; at: string }[]; return Array.isArray(v) ? v : []; } catch { return []; } })() : [];
-  view.innerHTML = '<section class="stack"><h1>' + (own ? t('Mijn werkplaats') : t('De werkplaats van een bouwer')) + '</h1><p class="lead">' +
-    (own ? t('Wat je echt gebouwd hebt, met onderdelen op je tafel of op je eigen bordje. Zet er een foto bij; die blijft op dit toestel.') : t('Iemand deelde een werkplaats met je. Dit is wat deze bouwer echt gebouwd heeft.')) + '</p>' +
-    '<p><b>' + x.built.length + ' ' + t('echt gebouwd') + '</b> · ' + x.done + t(' lessen klaar') + '</p></section>' +
-    '<section class="card stack"><h2>' + t('Stempels') + '</h2>' + stampRow(x.stamps, C) + '</section>' +
-    '<section class="stack"><h2>' + t('Echt gebouwd') + '</h2>' + (x.built.length ? '<ul class="shelf">' + x.built.map(card).join('') + '</ul>' :
-      '<p class="note">' + (own ? t('Nog niets. Bouw je een les echt na en werkt hij bij de test, dan komt hij hier te staan.') : t('Nog niets echt gebouwd.')) + '</p>') +
-    (own && inApp && x.built.length ? '<p class="note">' + t('Een foto toevoegen kan in de browser, niet in de app.') + '</p>' : '') + '</section>' +
-    (boards.length ? '<section class="card stack"><h2>' + t('Je eigen schakelingen') + '</h2><ul class="plain">' + boards.map((b) => '<li><b>' + b.name.replace(/[<&]/g, '') + '</b> <small>' + b.at + '</small></li>').join('') + '</ul><a class="btn" href="#proefbord">' + btnIcon('folder') + t('Open het proefbord') + '</a></section>' : '') +
-    (own ? '<section class="card stack"><h2>' + t('Deel je werkplaats') + '</h2><p class="note">' + t('In de link zit alleen welke lessen je echt bouwde en je stempels. Je naam en je foto’s gaan niet mee.') + '</p><div class="row"><button type="button" class="btn" data-ws-share>' + btnIcon('share') + t('Maak een link') + '</button></div><div id="ws-share"></div></section>' :
-      '<div class="row"><a class="btn primary" href="#start">' + btnIcon('play') + t('Begin zelf met Schakel') + '</a></div>');
-  if (!own) return;
-  const urls: string[] = [];
-  const show = async (slug: string): Promise<void> => {
-    const blob = await photo(scopedKey('foto.' + slug)), fig = view.querySelector<HTMLElement>('[data-photo="' + slug + '"]');
-    if (!fig) return;
-    const off = view.querySelector<HTMLElement>('[data-photo-off="' + slug + '"]'), label = view.querySelector<HTMLElement>('[data-photo-label="' + slug + '"]');
-    if (off) off.hidden = !blob;
-    if (label) label.textContent = blob ? t('Andere foto') : t('Foto');
-    const old = fig.querySelector('img'); if (old) old.remove();
-    if (blob) { const u = URL.createObjectURL(blob); urls.push(u); fig.insertAdjacentHTML('afterbegin', '<img alt="' + t('Foto van je gebouwde schakeling') + '" src="' + u + '">'); }
-    fig.classList.toggle('has-photo', !!blob);
-  };
-  x.built.forEach((slug) => void show(slug));
-  view.onchange = async (e) => {
-    const input = (e.target as HTMLElement).closest<HTMLInputElement>('[data-photo-file]'), file = input?.files?.[0];
-    if (!input || !file) return;
-    try { await setPhoto(scopedKey('foto.' + input.dataset.photoFile), await shrink(file)); } catch { /* geen foto */ }
-    await show(input.dataset.photoFile!);
-  };
-  view.onclick = async (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
-    if (!b) return;
-    if (b.dataset.photoOff) { await setPhoto(scopedKey('foto.' + b.dataset.photoOff), null); await show(b.dataset.photoOff); }
-    else if ('wsShare' in b.dataset) { const box = $('#ws-share'); box.innerHTML = sharePanel(linkTo('werkplaats-' + encodeShowcase(x)), t('Mijn werkplaats in Schakel')); wireShare(box); }
-  };
+    '<div class="row"><a class="btn" href="#voortgang">' + btnIcon('flag') + t('Mijn voortgang') + '</a></div>';
 }
 
 /** Schakelstad: alle paden als wijken van één stad. */
 export function renderCity(): void {
   const ds = city(C, store), done = ds.reduce((n, d) => n + d.done, 0), built = ds.reduce((n, d) => n + d.built, 0), total = ds.reduce((n, d) => n + d.total, 0);
-  view.innerHTML = '<a class="back" href="#leren">' + t('← Lessen') + '</a>' +
+  view.innerHTML = '<a class="back" href="#voortgang">' + t('← ') + t('Mijn voortgang') + '</a>' +
     '<section class="stack"><h1>' + t('Schakelstad') + '</h1><p class="lead">' + t('Je voortgang als kaart. Elk pad is een wijk en elke les een gebouw. Rond je een les af, dan krijgt het gebouw kleur. Bouw je hem echt, met onderdelen op je tafel, dan brandt er een lamp op het dak.') + '</p>' +
     '<p><b>' + done + t(' van ') + total + t(' lessen klaar') + '</b>' + (built ? ' · ' + built + ' ' + t('echt gebouwd') : '') + '</p>' + cityLegend() + '</section>' +
     '<ul class="city">' + ds.map((d) => '<li class="card stack pad-' + d.key + '"><div class="city-head"><span><b>' + d.name + '</b><small>' + d.title + '</small>' + stampLine(pathOf(d.key)!) + '</span><span class="pill' + (d.done === d.total ? ' ok' : '') + '">' + d.done + t(' van ') + d.total + '</span></div>' +
@@ -436,7 +381,7 @@ export function renderPath(arg: string, selected?: number): void {
     '<div class="route-panel stack" id="route-panel" aria-live="polite">' + panel(first) + '</div>';
   const extraLink = (href: string, ic: string, text: string) => '<a class="pill" href="' + href + '">' + btnIcon(ic) + text + '</a>';
   const extras = '<nav class="path-extras" aria-label="' + t('Meer bij dit pad') + '">' + stampLine(p) +
-    (p.key === 'computer' ? extraLink('#stad', 'grid', t('Schakelstad')) : p.key === 'ai' ? extraLink('#hoofdstuk-16', 'computer', t('Van computer tot software')) : '') +
+    (p.key === 'ai' ? extraLink('#hoofdstuk-16', 'computer', t('Van computer tot software')) : '') +
     (p.key === 'maken' ? extraLink('#code', 'pencil', t('Programmeerlab')) + extraLink('#robotlab', 'pencil', t('Robotlab')) : '') + '</nav>';
   view.innerHTML = back + hero + '<section class="path-route pad-' + p.key + '" id="hoofdstukken">' + route + '</section>' + extras;
   const box = view.querySelector<HTMLElement>('#route-panel')!, buttons = [...view.querySelectorAll<HTMLButtonElement>('[data-chapter]')];
@@ -592,14 +537,16 @@ export function renderProgress(reset = false): void {
   const words = [...new Set(done.flatMap((l) => l.names))];
   view.innerHTML =
     '<section class="stack"><h1>' + t('Mijn voortgang') + '</h1><p class="lead">' + t('Hier zie je wat je met dit profiel hebt gebouwd en geoefend.') + '</p><a href="#account">' + t('Mijn bouwprofiel') + '</a></section>' +
-    rewardPanel(true) +
+    /* De ene plek voor wat je gedaan hebt (plan Schakel 1.0 fase 2): je pad nu, herhalen, de puzzel, Schakelstad en je bouwpas. */
+    pathNowCard() + reviewCard() +
+    '<section class="stack"><h2>' + t('Oefenen en proberen') + '</h2><ul class="tiles">' +
+    '<li><a href="#herhalen">' + uiIcon('leren') + '<span><b>' + t('Herhalen') + '</b><small>' + t('Elke dag vijf vragen uit lessen die je deed') + ' · ' + dailyGoal() + '</small></span></a></li>' +
+    '<li><a href="#puzzel">' + uiIcon('begrippen') + '<span><b>' + t('Puzzel van de dag') + '</b><small>' + (solvedToday() ? t('Vandaag opgelost. Morgen staat er een nieuwe klaar.') : t('Een korte denkpuzzel met poortwachters, elke dag een nieuwe')) + '</small></span></a></li>' +
+    '<li><a href="#stad">' + uiIcon('leren') + '<span><b>' + t('Schakelstad') + '</b><small>' + t('Je voortgang als kaart: elk pad een wijk, elke les een gebouw') + '</small></span></a></li></ul></section>' +
     '<section class="stack"><h2>' + t('Mijn paden') + '</h2><ul class="paths">' + PATHS.map((p) => {
       const pr = pathProgress(C, store, p);
       return '<li><a href="#pad-' + p.key + '" class="pad-' + p.key + (pr.total ? '' : ' soon') + '">' + icon(p.icon) + '<span><b>' + p.title + '</b>' + (pr.total ? '<small class="path-count">' + progressLine(pr) + '</small>' : '<span class="pill">' + t('Komt eraan') + '</span>') + '</span>' + (pr.total ? ring(pr.share, progressLine(pr), p.key) : '') + '</a></li>';
-    }).join('') + '</ul></section>' + lookedSection() +
-    '<section class="card stack"><p class="total"><span>' + done.length + t(' van ') + C.lessons.length + t(' lessen klaar') + '</span></p><div class="bar"><i style="width:' + (done.length / C.lessons.length) * 100 + '%"></i></div>' +
-    '<ul class="plain">' + C.chapters.filter((c) => chapterLessons(c.id).length).map((ch) => { const ls = chapterLessons(ch.id); return '<li>' + ch.title + ': ' + ls.filter((l) => store.done[l.slug]).length + t(' van ') + ls.length + '</li>'; }).join('') + '</ul>' +
-    nextUp(nextLesson().title) + '<div class="row">' + goOn('#les-' + nextLesson().id, done.length ? t('Ga verder') : t('Begin')) + '</div></section>' +
+    }).join('') + '</ul></section>' + rewardPanel(true) + lookedSection() +
     '<section class="card stack"><h2>' + t('Dit heb je gedaan') + '</h2>' + (done.length ? '<ul class="plain">' + done.map((l) => '<li><a href="#les-' + l.id + '">' + l.title + '</a></li>').join('') + '</ul>' : '<p class="note">' + t('Nog niets. Na je eerste les staat hier wat je gemaakt hebt.') + '</p>') + '</section>' +
     '<section class="card stack"><h2>' + t('Woorden die je kent') + '</h2>' + (words.length ? '<div class="row">' + words.map((w) => '<button class="term" type="button" data-term="' + w + '">' + C.glossary[w].t + '</button>').join('') + '</div>' : '<p class="note">' + t('Na elke les komen hier de woorden bij die je geleerd hebt.') + '</p>') + '</section>' +
     '<section class="card stack"><h2>' + t('Meenemen naar een ander toestel') + '</h2><p class="note">' + t('Maak hier een code en vul die in op je andere toestel. Je voortgang, je bestellijst en wat je al in huis hebt gaan mee.') + '</p>' +
@@ -830,12 +777,10 @@ export function renderMore(): void {
     item('#weergave', t('Weergave en leesbaarheid'), t('Licht of donker, meer contrast, grotere tekst en minder beweging'), 'over') +
     item('#sam', t('Sam en voorlezen'), t('Hoe Sam eruitziet, en tempo en stem bij voorlezen'), 'profiel') +
     item('#voortgang', t('Mijn voortgang'), t('Wat je gedaan hebt, en meenemen naar een ander toestel'), 'voortgang') +
-    item('#werkplaats', t('Mijn werkplaats'), t('Wat je echt gebouwd hebt, met foto, en je stempels. Te delen met een link.'), 'bouwen') +
-    item('#stad', t('Schakelstad'), t('Je voortgang als kaart: elk pad een wijk, elke les een gebouw'), 'leren') +
     '</ul><h2 class="more-head">' + t('Zelf maken en samen doen') + '</h2><ul class="tiles">' +
     item('#proefbord', t('Proefbord'), t('Bouw zelf een schakeling op je scherm, met opdrachten'), 'bouwen') +
     item('#samen', t('Samen maken'), (ZONDER_DIENSTEN ? t('Uitdagingen en je eigen programma delen met een link of QR-code') : t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code')), 'profiel') +
-    item('#groep', t('Groepen'), t('Voor een club of gezin: volg samen de voortgang, zonder accounts'), 'voortgang') +
+    item('#groep', t('Groepen'), t('Voor een club of gezin: deel lessen of een route, zonder accounts'), 'voortgang') +
     reactionsTile(item) +
     '</ul><h2 class="more-head">' + t('Hulp en informatie') + '</h2><ul class="tiles">' +
     '<li><button type="button" class="help-tile" data-lesson-help aria-haspopup="dialog" aria-controls="buddy">' + uiIcon('begrippen') +

@@ -5,12 +5,13 @@ const src = (f: string) => readFileSync('src/' + f, 'utf8');
 const home = src('pages.ts').split('export function renderHome')[1].split('\nexport function ')[0];
 
 describe('Start volgens het advies (Rene, 17 dec 2026)', () => {
-  /* Sinds 18 dec 2026 (plan startscherm): de carrousel blijft (Rene), daarna zeven onderwerpen, de seinlamp en de routes voor het werk. */
-  it('heeft de carrousel, dan de onderwerpen, de seinlamp en de rij voor het werk, en geen uitdaging of lijst met routes', () => {
-    const order = ['startQuestions(C)', 'onderwerpTegels()', 'class="try-now"', 'werkRij()', 'parents-line'].map((x) => home.indexOf(x));
+  /* Sinds 18 dec 2026 (plan startscherm): de carrousel blijft (Rene), daarna de onderwerpen en de seinlamp. Sinds 20 dec 2026
+     (plan Schakel 1.0 fase 2) staan de routes voor het werk bij de andere routes, niet in een eigen rij op Start. */
+  it('heeft de carrousel, dan de onderwerpen en de seinlamp, en geen uitdaging, rij voor het werk of lijst met routes', () => {
+    const order = ['startQuestions(C)', 'onderwerpTegels()', 'class="try-now"', 'parents-line'].map((x) => home.indexOf(x));
     expect(order.every((x) => x > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(home).not.toMatch(/routeSection|how2|grid2|monthCard|pathGroups/);
+    expect(home).not.toMatch(/routeSection|how2|grid2|monthCard|pathGroups|werkRij/);
   });
   it('zet nergens een leeftijd bij de veiligheidsregel', () => {
     for (const f of ['pages.ts', 'content/en-ui.ts', ...readdirSync('src/lessen/computer/bouw').map((b) => 'lessen/computer/bouw/' + b)]) expect(src(f)).not.toMatch(/jonger dan 1[0-9]\?/);

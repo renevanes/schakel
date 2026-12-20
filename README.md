@@ -10,14 +10,14 @@ Een leerplatform waarmee je snapt hoe techniek werkt: hoe een computer rekent (v
 
 - **Acht leerpaden**, elk met dezelfde opbouw: eerst een kort verhaal, dan de praktische introductie, dan hoofdstukken in **Kern** (telt voor je voortgang) en **Verdieping** (tot op Technisch niveau). De paden: Computer bouwen, Hoe AI werkt, Zelf apparaten maken (micro:bit, robotauto, Pico, ESP32), Hoe apparaten werken, Beveiliging, Netwerk en internet, Pc samenstellen en Ruimtevaart. Samen ruim 600 lessen.
 - **Routes over paden heen**, zoals AI van chip tot chatbot, Datacenters en AI op het werk, in de maten Kennismaken, Volledig en Technisch. Een les heeft één thuis (een pad) en kan in meer routes voorkomen.
-- **Een korte startpagina**: de carrousel met vragen, zeven onderwerpen als ingang, de seinlamp om zelf te proberen, en Leer je voor je werk?
+- **Een korte startpagina met drie ingangen**: onderwerpen, paden (met routes) en zoeken, plus de carrousel met vragen, Ga verder en de seinlamp om zelf te proberen. Alles wat je gedaan hebt staat op één plek: Mijn voortgang, met herhalen, de puzzel van de dag, Schakelstad en je bouwpas.
 - **Elke les in vijf fasen**: Uitleg, Proberen, Bouwen (of Programmeren of Maken), Testen en Klaar. Een kort voorblad, uitlegschermen met een eigen tekening, proefjes op het scherm, vragen over de inhoud en op het eind drie kernpunten.
 - **Drie niveaus per les**: Gewone woorden, Met vakwoorden en Technisch. Je wisselt per les, zonder leeftijden.
 - **Uitleg bij alles**: elk begrip, vakwoord, elke afkorting en elke chip wordt uitgelegd vóór of bij het eerste gebruik en is aan te tikken. De begrippenlijst rekent Schakel uit de lessen zelf uit.
 - **Een draaibaar prikbord in 3D** voor de bouwlessen, met nakijken per stap. Elke schakeling wordt nagerekend door de tests.
 - **Bestellen**: kies lessen en krijg één bestellijst met aantallen, prijzen en links per winkel.
 - **Herhalen en denkpuzzels**: korte herhaalvragen met gespreide herhaling, en een denkpuzzel per hoofdstuk.
-- **Sam, het chatmaatje**, voorlezen, reacties per les (giscus, pas na een tik), een account om voortgang te bewaren (optioneel), en groepen via een link.
+- **Sam, het chatmaatje**, voorlezen, reacties per les (giscus, pas na een tik), een account om voortgang te bewaren (optioneel), en groepen via een link (zonder overzicht van anderen).
 - **Vindbaar**: bij elke build een gewone pagina per pad, les, begrip en route, plus `sitemap.xml` (`src/vindbaar.ts`).
 - **Te installeren en offline te gebruiken**, ook als Android-app. De site haalt niets op bij andere bedrijven, met twee vastgelegde uitzonderingen (zie AGENTS.md).
 - **Nederlands en Engels**: alle lessen en schermen in twee talen.

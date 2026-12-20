@@ -36,5 +36,3 @@ export const START_ONDERWERPEN: StartOnderwerp[] = [
   { key: 'natuurkunde', kleur: 'ruimtevaart', vraag: 'geluid', vragen: [], paden: [], routes: ['natuurkunde'], hoofdstukken: ['apparaten/29-1', 'apparaten/29-7', 'apparaten/29-14'] },
 ];
 
-/** Routes die vooral voor zelf leren op het werk zijn: in de rij Leer je voor je werk? op Start. */
-export const WERK_ROUTES = ['ai-op-het-werk', 'inloggen-op-het-werk', 'digitaal-veilig'];
