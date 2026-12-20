@@ -982,4 +982,50 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
     [['Energie per som: processor, videokaart, FPGA, eigen chip.', 'Energy per sum: processor, video card, FPGA, own chip.'],
       bars([[L('processor', 'processor'), 96, L('1 miljoen', '1 million'), 'weak'], [L('videokaart', 'video card'), 80, '100 000'], ['FPGA', 50, '10 000'], ['ASIC', 4, '20']], 6, 28)],
   ],
+  'vak-quantum-een-qubit-als-pijl': [
+    [['Op de evenaar dezelfde kansen, maar een andere richting: de fase.', 'On the equator the same chances, but a different direction: the phase.'],
+      '<ellipse cx="120" cy="60" rx="70" ry="50" class="w"/>' + '<ellipse cx="120" cy="60" rx="70" ry="16" class="w dash"/>' + dot(120, 60, 'part', 3) + arrow(120, 60, 190, 60) + arrow(120, 60, 80, 73, 'arrow hot') + tx(120, 8, '0', 'mid tiny') + tx(120, 118, '1', 'mid tiny')],
+  ],
+  'vak-quantum-fouten-verbeteren': [
+    [['Eén fout op duizend per poort: na duizend poorten nog 37 procent kans dat alles goed is.', 'One error in a thousand per gate: after a thousand gates a 37 percent chance that all is right.'],
+      line('M20 104H226M20 104V10', 'w fine') + line('M20 14C60 40 100 70 140 80S200 98 226 102', 'sig') + line('M100 104V60', 'w dash') + tx(100, 116, '1000', 'mid tiny') + tx(126, 56, '37%', 'mid tiny') + tx(20, 8, '100%', 'tiny')],
+  ],
+  'vak-quantum-ontbinden-met-een-ritme': [
+    [['2, 4, 8, 16, 11, 1: na zes stappen terug bij 1.', '2, 4, 8, 16, 11, 1: back at 1 after six steps.'],
+      ['2', '4', '8', '16', '11', '1'].map((n, i) => { const a = (i / 6) * 2 * Math.PI - Math.PI / 2; const x = 120 + 44 * Math.cos(a); const y = 60 + 44 * Math.sin(a); return dot(x, y, i === 5 ? 'hot' : 'part', 12) + tx(x, y + 4, n, 'mid tiny'); }).join('')],
+  ],
+  'vak-quantum-poorten-voor-qubits': [
+    [['H en nog eens H: het deel bij 1 dooft uit, de 0 komt terug.', 'H and H again: the part at 1 cancels, the 0 comes back.'],
+      line('M14 60H226', 'w') + tx(10, 64, '0', 'end small') + tag(60, 49, 30, 'H', 'chip') + tag(150, 49, 30, 'H', 'chip') + tx(120, 40, '½ · ½', 'mid tiny') + tx(234, 64, '0', 'end small') + tx(120, 96, L('+½ en −½ bij 1: weg', '+½ and −½ at 1: gone'), 'mid tiny')],
+  ],
+  'vak-quantum-soorten-qubits': [
+    [['Stroomkringetjes zijn snel, ionen houden het langer vol.', 'Circuits are fast, ions last longer.'],
+      tx(70, 16, L('poortduur', 'gate time'), 'mid tiny') + tx(180, 16, L('levensduur', 'lifetime'), 'mid tiny') +
+      tx(10, 48, L('kring', 'circuit'), 'tiny') + box(50, 38, 8, 14, 'bar strong', 2) + box(150, 38, 30, 14, 'bar strong', 2) +
+      tx(10, 88, L('ion', 'ion'), 'tiny') + box(50, 78, 60, 14, 'bar weak', 2) + box(150, 78, 80, 14, 'bar strong', 2)],
+  ],
+  'vak-quantum-twee-qubits-verstrengelen': [
+    [['Geheugen om qubits na te doen: 30 past op een laptop, 50 nergens.', 'Memory to imitate qubits: 30 fits on a laptop, 50 nowhere.'],
+      bars([['30', 3, '16 GB'], ['40', 30, '16 TB'], ['50', 110, '18 PB', 'weak']], 14, 32)],
+  ],
+  'vak-quantum-zoeken-door-versterken': [
+    [['Grover maakt een sleutel van 128 bits zo zwak als 64; 256 bits blijft sterk.', 'Grover makes a 128-bit key as weak as 64; 256 bits stays strong.'],
+      bars([['128', 50, '→ 64'], ['256', 100, '→ 128']], 30, 40)],
+  ],
+  'toekomst-chips-voor-ai': [
+    [['Spanning keer geleiding in elk vakje, en de draad telt op.', 'Voltage times conductance in each cell, and the wire adds up.'],
+      Array.from({ length: 3 }, (_, r) => line('M30 ' + (26 + r * 28) + 'H190', 'w') + tx(20, 30 + r * 28, 'U', 'mid tiny')).join('') + Array.from({ length: 4 }, (_, c) => line('M' + (60 + c * 36) + ' 16V100', 'w') + Array.from({ length: 3 }, (_, r) => box(54 + c * 36, 20 + r * 28, 12, 12, 'chip', 2)).join('') + tx(60 + c * 36, 114, 'Σ', 'mid tiny')).join('')],
+  ],
+  'toekomst-de-grens-van-kleiner': [
+    [['Een paar kleine stukjes in één behuizing werken als één chip.', 'A few small pieces in one package work as one chip.'],
+      box(14, 14, 212, 92, 'part', 8) + box(28, 26, 80, 68, 'chip', 4) + box(118, 26, 44, 30, 'chip', 4) + box(118, 64, 44, 30, 'chip', 4) + box(172, 26, 40, 68, 'code', 4) + tx(68, 64, L('rekenen', 'compute'), 'mid tiny chiptx') + tx(192, 64, 'I/O', 'mid tiny codetx')],
+  ],
+  'toekomst-de-quantumcomputer': [
+    [['Een groter raster gaf minder fouten: foutverbetering werkt.', 'A bigger grid gave fewer errors: error correction works.'],
+      bars([['3 × 3', 100, '1×'], ['5 × 5', 50, '½'], ['7 × 7', 25, '¼']], 14, 32)],
+  ],
+  'toekomst-open-en-zuinig': [
+    [['80 procent van de uitstoot ontstaat bij het maken.', '80 percent of the emissions come from manufacturing.'],
+      bars([[L('maken', 'making'), 100, '80%'], [L('gebruiken', 'using'), 20, '15%'], [L('afvoer', 'disposal'), 5, '5%']], 14, 32)],
+  ],
 };
