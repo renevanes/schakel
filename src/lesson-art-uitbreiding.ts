@@ -942,4 +942,44 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
       dot(40, 60, 'part', 16) + tx(40, 64, L('begin', 'start'), 'mid tiny') + dot(120, 30, 'part', 14) + dot(120, 90, 'part', 14) + arrow(56, 54, 104, 34) + arrow(120, 46, 120, 74) + arrow(104, 86, 56, 66) +
       dot(200, 60, 'paper', 16) + tx(200, 64, '?', 'mid small') + line('M190 74C170 122 60 122 44 76', 'sig hot')],
   ],
+  'vak-de-opamp': [
+    [['10 millivolt erin, 1 volt eruit: honderd keer groter.', '10 millivolts in, 1 volt out: a hundred times bigger.'],
+      '<path d="M90 30L90 90L150 60Z" class="part"/>' + tx(98, 48, '+', 'tiny') + tx(98, 80, '−', 'tiny') + wave(20, 46, 60, 3, 3) + wave(160, 60, 70, 24, 3) + line('M150 60V100H120M100 100H80V78H90', 'w') + box(100, 95, 20, 10, 'part', 2) + tx(120, 116, '1 + 100k/1k', 'mid tiny')],
+  ],
+  'vak-de-transistor-als-versterker': [
+    [['Klasse A laat altijd stroom lopen, een balansversterker alleen als er geluid is.', 'Class A always lets current flow, a push-pull amplifier only when there is sound.'],
+      bars([[L('klasse A', 'class A'), 25, '25%', 'weak'], [L('klasse AB', 'class AB'), 70, '70%'], [L('klasse D', 'class D'), 92, '90%+']], 14, 32)],
+  ],
+  'vak-meten-met-een-oscilloscoop': [
+    [['Eén opname: de knop stuitert voordat hij laag blijft.', 'One capture: the button bounces before it stays low.'],
+      box(14, 10, 212, 100, 'screen', 4) + line('M24 30H90V90H96V30H102V90H106V40H110V90H216', 'sig') + line('M90 14V106', 'w dash') + tx(150, 24, L('trigger', 'trigger'), 'mid tiny')],
+  ],
+  'vak-spanning-regelen': [
+    [['Een spoel en een snel deurtje zetten 3,7 volt om in 5 volt.', 'A coil and a fast switch turn 3.7 volts into 5 volts.'],
+      tag(8, 46, 44, '3,7 V') + line('M52 57H70', 'w') + Array.from({ length: 4 }, (_, i) => '<path d="M' + (70 + i * 12) + ' 57a6 6 0 0 1 12 0" class="w"/>').join('') + line('M118 57H150', 'w') + box(126, 70, 16, 20, 'chip', 2) + line('M134 57V70M134 90V100', 'w') + '<path d="M150 49L166 57L150 65Z" class="part"/>' + line('M166 57H186', 'w') + tag(188, 46, 44, '5 V', 'code')],
+  ],
+  'vak-storing-tegengaan': [
+    [['Storing komt op beide draden gelijk binnen en valt weg.', 'Interference arrives equally on both wires and cancels out.'],
+      line('M20 50C40 30 60 70 80 50S120 30 140 50S180 70 200 50', 'sig') + line('M20 50C40 70 60 30 80 50S120 70 140 50S180 30 200 50', 'sig hot') + Array.from({ length: 5 }, (_, i) => arrow(40 + i * 36, 96, 40 + i * 36, 76)).join('') + tx(110, 114, L('storing', 'interference'), 'mid tiny')],
+  ],
+  'vak-van-getal-naar-spanning': [
+    [['Met meer bits worden de trapjes kleiner en de ruis zachter.', 'With more bits the steps get smaller and the noise quieter.'],
+      line('M14 96' + Array.from({ length: 6 }, () => 'h16v-12').join('') + 'h16', 'sig') + tx(64, 114, '3 bits', 'mid tiny') + line('M130 96' + Array.from({ length: 24 }, () => 'h4v-3').join('') + 'h4', 'sig') + tx(180, 114, '5 bits', 'mid tiny')],
+  ],
+  'vak-een-chip-die-je-zelf-bedraadt': [
+    [['Een hele processor als tabellen en draden in de FPGA.', 'A whole processor as tables and wires in the FPGA.'],
+      box(14, 10, 212, 100, 'part', 6) + Array.from({ length: 40 }, (_, i) => box(22 + (i % 10) * 20, 18 + Math.floor(i / 10) * 22, 16, 16, (i % 10) < 5 && Math.floor(i / 10) < 3 ? 'chip' : 'code', 2)).join('') + tx(70, 104, L('processor', 'processor'), 'mid tiny')],
+  ],
+  'vak-een-poort-als-tabel': [
+    [['16 rijen van 0 of 1: 65.536 mogelijke schakelingen.', '16 rows of 0 or 1: 65,536 possible circuits.'],
+      Array.from({ length: 16 }, (_, i) => box(14 + i * 13.5, 40, 12, 20, (0x6996 >> i) & 1 ? 'code' : 'part', 2) + tx(20 + i * 13.5, 54, String((0x6996 >> i) & 1), 'mid tiny' + ((0x6996 >> i) & 1 ? ' codetx' : ''))).join('') + tx(120, 96, '2 × 2 × … × 2 = 65 536', 'mid tiny')],
+  ],
+  'vak-van-tekst-naar-chip': [
+    [['Een meekijker in de chip stuurt de bits naar je computer.', 'A watcher in the chip sends the bits to your computer.'],
+      box(14, 20, 110, 80, 'part', 6) + box(26, 32, 50, 56, 'chip', 4) + box(84, 50, 30, 30, 'code', 3) + line('M76 60H84', 'w') + line('M114 65H150', 'w') + box(150, 30, 76, 60, 'screen', 6) + line('M158 46h10v8h10v-8h10v8h10v-8h10', 'sig') + line('M158 70h20v8h30v-8h10', 'sig hot')],
+  ],
+  'vak-wanneer-een-eigen-chip': [
+    [['Energie per som: processor, videokaart, FPGA, eigen chip.', 'Energy per sum: processor, video card, FPGA, own chip.'],
+      bars([[L('processor', 'processor'), 96, L('1 miljoen', '1 million'), 'weak'], [L('videokaart', 'video card'), 80, '100 000'], ['FPGA', 50, '10 000'], ['ASIC', 4, '20']], 6, 28)],
+  ],
 };
