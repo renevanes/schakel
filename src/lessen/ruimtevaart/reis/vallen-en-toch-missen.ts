@@ -32,8 +32,8 @@ export default les({
     },
     {
       kop: ["Reken het na: hoe snel gaat het ruimtestation?", "Work it out: how fast does the space station go?"],
-      tekst: ["Het ruimtestation draait op 400 kilometer hoogte een rondje van ongeveer 42 700 kilometer. Dat doet hij in 92 minuten. 42 700 ÷ 92 is ongeveer 464 kilometer per minuut: bijna 8 kilometer per seconde. Van Amsterdam naar Parijs in ruim een minuut.", "The space station orbits at 400 kilometres up, making a loop of about 42,700 kilometres. It does that in 92 minutes. 42,700 ÷ 92 is about 464 kilometres per minute: almost 8 kilometres per second. Amsterdam to Paris in just over a minute."],
-      bouwer: ["Dat is ruim twintig keer zo snel als een kogel uit een geweer. Toch voelen de astronauten er niets van, want er is geen lucht om tegen aan te botsen.", "That is more than twenty times as fast as a bullet from a gun. Yet the astronauts feel nothing of it, because there is no air to bump into."],
+      tekst: ["Het ruimtestation draait op 400 kilometer hoogte een rondje van ongeveer 42 500 kilometer. Dat doet hij in 92 minuten. 42 500 ÷ 92 is ongeveer 460 kilometer per minuut: bijna 8 kilometer per seconde. Van Amsterdam naar Parijs in ruim een minuut.", "The space station orbits at 400 kilometres up, making a loop of about 42,500 kilometres. It does that in 92 minutes. 42,500 ÷ 92 is about 460 kilometres per minute: almost 8 kilometres per second. Amsterdam to Paris in just over a minute."],
+      bouwer: ["Dat is ruim acht keer zo snel als een kogel uit een geweer. Toch voelen de astronauten er niets van, want er is geen lucht om tegen aan te botsen.", "That is more than eight times as fast as a bullet from a gun. Yet the astronauts feel nothing of it, because there is no air to bump into."],
       maker: ["De snelheid voor een cirkelbaan is √(GM ÷ r), met r gemeten vanaf het midden van de aarde: 6371 + 400 = 6771 kilometer. Dat geeft 7,67 kilometer per seconde.", "The speed for a circular orbit is √(GM ÷ r), with r measured from the centre of the Earth: 6371 + 400 = 6771 kilometres. That gives 7.67 kilometres per second."]
     }
   ],
