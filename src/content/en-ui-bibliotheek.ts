@@ -10,7 +10,6 @@ export const UI_BIBLIOTHEEK: Record<string, string> = {
   "Lang, meer dan 20 min": "Long, over 20 min",
   "Kijken en proberen": "Watch and try",
   "Lezen en doen": "Read and do",
-  "Van ": "By ",
   "Alle lessen op één plek. Zoek een les of kies wat je wilt leren. Liever een vaste volgorde? Kies een pad of een route.": "All lessons in one place. Search for a lesson or choose what you want to learn. Prefer a set order? Choose a path or a route.",
   "Sluit deze keuzes. Wat je gekozen hebt blijft staan.": "Close these choices. What you picked stays on.",
   "Geen lessen met deze keuze. Haal een filter weg of zoek op een ander woord.": "No lessons with this choice. Remove a filter or search for another word.",
@@ -18,4 +17,6 @@ export const UI_BIBLIOTHEEK: Record<string, string> = {
   "Zoek, bijvoorbeeld wifi": "Search, for example wifi",
   "Gekozen filters": "Chosen filters",
   "Alle lessen hierover": "All lessons on this",
+  "Gemaakt door ": "Made by ",
+  "Nagelezen door Schakel": "Checked by Schakel",
 };

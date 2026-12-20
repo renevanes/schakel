@@ -1,0 +1,1 @@
+Iedereen kan nu een les insturen voor de bibliotheek, via GitHub. Na nalezen staat hij op Lessen, met de naam van de maker op het voorblad en de licentie CC BY-SA 4.0.

@@ -34,3 +34,7 @@ Reageren werkt zodra deze drie dingen klaarstaan. Tot die tijd laat de site het 
 3. **Categorieën**: de site gebruikt voor lessen de categorie Reacties op lessen (soort Announcement) en anders Announcements; voor ideeën de categorie Ideeën en anders Ideas. Die laatste twee maakt GitHub zelf aan.
 
 De workflow Publiceren zoekt bij elke publicatie de id's van die categorieën op (`vite.config.ts`, functie `giscus`). `giscus.json` zorgt dat het reactievak alleen op de eigen site werkt.
+
+## Een les insturen
+
+Wil je een les delen in de bibliotheek van Schakel? Zet hem in een eigen map in `bibliotheek/` en open een pull request. Hoe dat gaat staat in [docs/insturen.md](docs/insturen.md). Ingestuurde lessen staan onder CC BY-SA 4.0 (`bibliotheek/LICENTIE.md`).

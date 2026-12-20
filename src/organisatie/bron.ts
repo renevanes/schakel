@@ -13,8 +13,9 @@ import { lang, t } from '../i18n';
 import { lessonHref } from '../lesson-links';
 import { homeOf } from '../paths';
 import { leesInhoud, type Bestanden, type EigenInhoud, type EigenLes } from './lezen';
+import { bibInhoud } from '../bibliotheek-bron';
 
-export type BronNaam = 'organisatie' | 'lesmaker';
+export type BronNaam = 'organisatie' | 'lesmaker' | 'bibliotheek';
 export interface Bron {
   naam: BronNaam;
   inhoud: () => EigenInhoud | undefined;
@@ -61,6 +62,10 @@ export const BRONNEN: Record<BronNaam, Bron> = {
       return lesmakerCache.inhoud;
     },
     pagina: '#lesmaker-bekijk', les: (slug) => '#lesmaker-les-' + slug, sleutel: (slug) => 'lesmaker-les-' + slug,
+  },
+  /* Ingestuurde lessen in de bibliotheek (bibliotheek/<maker>/, docs/insturen.md): losse lessen zonder indeling. */
+  bibliotheek: {
+    naam: 'bibliotheek', inhoud: bibInhoud, pagina: '#leren', les: (slug) => '#bib-' + slug, sleutel: (slug) => 'bib-' + slug,
   },
 };
 
