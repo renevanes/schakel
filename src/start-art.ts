@@ -73,6 +73,12 @@ const scenes = {
     <circle cx="50" cy="34" r="4" fill="${gold}"/></g>
     <rect x="128" y="30" width="50" height="50" rx="10" fill="${ink}"/><rect x="132" y="26" width="50" height="50" rx="10" fill="${gold}"/>
     <circle cx="157" cy="51" r="16" fill="#fff"/><circle cx="151" cy="51" r="3" fill="${ink}"/><circle cx="163" cy="51" r="3" fill="${ink}"/>`,
+  grafiek: `<rect x="34" y="14" width="104" height="76" rx="8" fill="${ink}"/><rect x="38" y="10" width="104" height="76" rx="8" fill="#fff"/>
+    <path d="M52 22v54h80" stroke-width="3"/>
+    ${[[60,12,aqua],[76,20,aqua],[92,30,blue],[108,42,blue]].map(([x,h,c]) => `<rect x="${x}" y="${76-+h}" width="11" height="${h}" rx="2" fill="${c}" stroke="none"/>`).join('')}
+    <path d="M58 70q30-4 44-20t26-28" stroke="${coral}" stroke-width="3.5"/>${dots(66,30,3,12)}
+    <circle cx="166" cy="34" r="18" fill="${gold}"/><path d="M158 42l16-16" stroke-width="3"/><circle cx="160" cy="28" r="3"/><circle cx="172" cy="40" r="3"/>
+    <rect x="152" y="60" width="30" height="22" rx="5" fill="${lilac}"/><path d="M159 71h16" stroke="#fff" stroke-width="3"/>`,
 };
 
 export type QuestionArt = keyof typeof scenes;

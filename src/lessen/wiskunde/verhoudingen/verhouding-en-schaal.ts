@@ -1,0 +1,72 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "wis-verhouding-en-schaal",
+  titel: ["Verhouding en schaal", "Ratio and scale"],
+  doel: ["Ontdek wat een verhouding is, hoe je hem vereenvoudigt en hoe een schaal een tekening en het echte ding verbindt.", "Discover what a ratio is, how you simplify it and how a scale links a drawing and the real thing."],
+  leer: ["Een verhouding vergelijkt twee hoeveelheden, zoals 16:9 bij een scherm. Vermenigvuldig of deel je beide getallen met hetzelfde, dan blijft de verhouding gelijk. Een schaal is een verhouding tussen tekening en werkelijkheid: op 1:100 is 1 centimeter op papier 1 meter in het echt.", "A ratio compares two amounts, like 16:9 for a screen. If you multiply or divide both numbers by the same amount, the ratio stays the same. A scale is a ratio between drawing and reality: at 1:100, 1 centimetre on paper is 1 metre in real life."],
+  kaarten: [
+    {
+      kop: ["Hoeveel van het een bij het ander", "How much of one per the other"],
+      tekst: ["Een verhouding vergelijkt twee hoeveelheden. Een breedbeeldscherm is 16 bij 9: voor elke 16 stukjes breedte zijn er 9 stukjes hoogte. Je schrijft dat als 16:9. Of het scherm nu op je telefoon zit of in de bioscoop, de vorm blijft dezelfde.", "A ratio compares two amounts. A widescreen is 16 by 9: for every 16 pieces of width there are 9 pieces of height. You write that as 16:9. Whether the screen is on your phone or in the cinema, the shape stays the same."],
+      bouwer: ["Een verhouding (ratio) schrijf je met een dubbele punt. 16:9 en 32:18 zijn dezelfde verhouding: je vermenigvuldigt allebei de getallen met hetzelfde. Daarom past een film van 16:9 op elk scherm van 16:9 zonder zwarte balken.", "You write a ratio with a colon. 16:9 and 32:18 are the same ratio: you multiply both numbers by the same amount. That is why a 16:9 film fits on every 16:9 screen without black bars."],
+      maker: ["Een verhouding is eigenlijk een deling: 16:9 is 16 ÷ 9, ongeveer 1,78. Oude televisies waren 4:3, dat is 1,33. Een film die breder is dan het scherm krijgt zwarte balken boven en onder.", "A ratio is really a division: 16:9 is 16 ÷ 9, about 1.78. Old televisions were 4:3, which is 1.33. A film that is wider than the screen gets black bars above and below."]
+    },
+    {
+      kop: ["Vereenvoudigen", "Simplifying"],
+      tekst: ["Een scherm van 1920 bij 1080 pixels heeft ook de verhouding 16:9. Deel je beide getallen door 120, dan houd je 16 en 9 over. Zo zie je snel of twee schermen dezelfde vorm hebben, ook als ze heel verschillend veel pixels hebben.", "A screen of 1920 by 1080 pixels also has the ratio 16:9. If you divide both numbers by 120, you are left with 16 and 9. That way you quickly see whether two screens have the same shape, even if they have very different numbers of pixels."],
+      bouwer: ["Vereenvoudigen is delen door het grootste getal dat in beide past. Voor 1920 en 1080 is dat 120. Bij 3840 bij 2160 is het 240, en ook daar komt 16:9 uit.", "Simplifying is dividing by the biggest number that fits into both. For 1920 and 1080 that is 120. For 3840 by 2160 it is 240, and 16:9 comes out there too."],
+      maker: ["Dat grootste getal vind je door steeds het grote getal door het kleine te delen en met de rest verder te gaan. 1920 en 1080 geven rest 840, dan 240, dan 120, en dan gaat het precies op.", "You find that biggest number by repeatedly dividing the big number by the small one and carrying on with the remainder. 1920 and 1080 give remainder 840, then 240, then 120, and then it divides exactly."]
+    },
+    {
+      kop: ["Schaal op een tekening", "Scale on a drawing"],
+      tekst: ["Een bouwtekening van een huis staat vaak op schaal 1:100. Elke centimeter op het papier is 100 centimeter, dus 1 meter, in het echt. Een muur van 4 centimeter op de tekening is in het echt 4 meter lang. Zo past een heel huis op één vel.", "A building plan of a house is often at a scale of 1:100. Every centimetre on the paper is 100 centimetres, so 1 metre, in real life. A wall of 4 centimetres on the drawing is 4 metres long in real life. That way a whole house fits on one sheet."],
+      bouwer: ["Bij schaal 1:100 deel je echte maten door 100 om te tekenen, en vermenigvuldig je getekende maten met 100 om de echte te vinden. Op een wandelkaart van 1:25 000 is 4 centimeter in het echt 1 kilometer.", "At a scale of 1:100 you divide real sizes by 100 to draw, and multiply drawn sizes by 100 to find the real ones. On a walking map of 1:25,000, 4 centimetres is 1 kilometre in real life."],
+      maker: ["Oppervlakken schalen met het kwadraat. Een kamer van 4 bij 5 meter is op 1:100 een rechthoek van 4 bij 5 centimeter: 20 vierkante centimeter tegen 20 vierkante meter, en dat is 10 000 keer zoveel.", "Areas scale with the square. A room of 4 by 5 metres is a rectangle of 4 by 5 centimetres at 1:100: 20 square centimetres against 20 square metres, and that is 10,000 times as much."]
+    },
+    {
+      kop: ["Vergroten en verkleinen", "Enlarging and reducing"],
+      tekst: ["Een schaal kan ook vergroten. Een tekening van een klein onderdeel staat soms op 100:1: wat op het onderdeel 1 millimeter is, is op het papier 10 centimeter. Zo kun je de piepkleine pootjes van een chip toch goed zien en opmeten.", "A scale can also enlarge. A drawing of a small part is sometimes at 100:1: what is 1 millimetre on the part is 10 centimetres on the paper. That way you can still see and measure the tiny legs of a chip properly."],
+      bouwer: ["Staat het grote getal links, dan vergroot de tekening; staat het rechts, dan verkleint hij. 100:1 is honderd keer vergroot, 1:100 is honderd keer verkleind.", "If the big number is on the left, the drawing enlarges; if it is on the right, it reduces. 100:1 is enlarged a hundred times, 1:100 is reduced a hundred times."],
+      maker: ["Een vergrootglas vergroot zo’n 3 keer, een gewone microscoop tot ongeveer 1000 keer. Nog kleinere dingen zie je met licht niet meer, omdat de golven van licht daarvoor te groot zijn.", "A magnifying glass enlarges about 3 times, an ordinary microscope up to about 1000 times. Even smaller things you can no longer see with light, because the waves of light are too big for that."]
+    },
+    {
+      kop: ["Mengen in een vaste verhouding", "Mixing in a fixed ratio"],
+      tekst: ["Ook bij mengen telt de verhouding. Beton maak je bijvoorbeeld van 1 emmer cement, 2 emmers zand en 3 emmers grind. Heb je meer nodig, dan neem je van alles twee keer zoveel. Neem je alleen meer zand, dan klopt de verhouding niet meer en wordt het beton zwakker.", "The ratio matters when mixing too. You make concrete, for example, from 1 bucket of cement, 2 buckets of sand and 3 buckets of gravel. If you need more, you take twice as much of everything. If you only take more sand, the ratio is no longer right and the concrete gets weaker."],
+      bouwer: ["Je schrijft zo’n mengsel als 1:2:3. Samen zijn dat 6 delen, dus cement is een zesde van het geheel, zand een derde en grind de helft.", "You write such a mixture as 1:2:3. Together that is 6 parts, so cement is a sixth of the whole, sand a third and gravel half."],
+      maker: ["Een pixel op je scherm mengt rood, groen en blauw licht in een verhouding. Twee keer zoveel van alle drie geeft dezelfde kleur, alleen feller. Alleen meer rood verandert de kleur zelf.", "A pixel on your screen mixes red, green and blue light in a ratio. Twice as much of all three gives the same colour, just brighter. Only more red changes the colour itself."]
+    }
+  ],
+  proef: {
+    w: "wisVerhouding",
+    kop: ["Maak het scherm in de goede vorm", "Give the screen the right shape"],
+    tekst: ["Het scherm heeft al een breedte. Schuif de hoogte tot de verhouding klopt. Bij elke ronde krijgt het scherm een andere breedte of een andere verhouding.", "The screen already has a width. Slide the height until the ratio is right. In each round the screen gets a different width or a different ratio."],
+    opdracht: ["Geef alle drie de schermen de goede verhouding.", "Give all three screens the right ratio."]
+  },
+  vragen: [
+    {
+      q: ["Een scherm heeft 1920 bij 1080 pixels. Welke verhouding heeft het?", "A screen has 1920 by 1080 pixels. Which ratio does it have?"],
+      opts: [["4:3", "4:3"], ["16:9", "16:9"], ["16:10", "16:10"], ["21:9", "21:9"]],
+      a: 1,
+      why: ["Deel beide getallen door 120: dan blijft 16:9 over.", "Divide both numbers by 120: 16:9 is left."]
+    },
+    {
+      q: ["Op een bouwtekening van schaal 1:50 is een muur 8 centimeter. Hoe lang is hij in het echt?", "On a building plan at a scale of 1:50 a wall is 8 centimetres. How long is it in real life?"],
+      opts: [["40 centimeter", "40 centimetres"], ["4 meter", "4 metres"], ["8 meter", "8 metres"], ["50 meter", "50 metres"]],
+      a: 1,
+      why: ["8 × 50 = 400 centimeter, en dat is 4 meter.", "8 × 50 = 400 centimetres, and that is 4 metres."]
+    },
+    {
+      q: ["Welke verhoudingen zijn hetzelfde als 16:9?", "Which ratios are the same as 16:9?"],
+      opts: [["32:18", "32:18"], ["1920:1080", "1920:1080"], ["16:12", "16:12"], ["9:16", "9:16"]],
+      a: [0, 1],
+      why: ["32:18 en 1920:1080 zijn 16:9 met hetzelfde getal vermenigvuldigd. 16:12 is 4:3, en 9:16 is een staand scherm.", "32:18 and 1920:1080 are 16:9 multiplied by the same number. 16:12 is 4:3, and 9:16 is an upright screen."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Een verhouding vergelijkt twee hoeveelheden, zoals 16:9 bij een scherm.", "A ratio compares two amounts, like 16:9 for a screen."],
+    ["Vermenigvuldig of deel je beide getallen met hetzelfde, dan blijft de verhouding gelijk.", "If you multiply or divide both numbers by the same amount, the ratio stays the same."],
+    ["Op schaal 1:100 is 1 centimeter op de tekening 1 meter in het echt.", "At a scale of 1:100, 1 centimetre on the drawing is 1 metre in real life."]
+  ]
+});

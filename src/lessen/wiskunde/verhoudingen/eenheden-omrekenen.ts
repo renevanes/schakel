@@ -1,0 +1,76 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "wis-eenheden-omrekenen",
+  titel: ["Eenheden omrekenen", "Converting units"],
+  doel: ["Ontdek waarom een getal zonder eenheid gevaarlijk is, en hoe je met een vaste factor van de ene eenheid naar de andere rekent.", "Discover why a number without a unit is dangerous, and how you go from one unit to another with a fixed factor."],
+  leer: ["Een getal in de techniek heeft altijd een eenheid. Omrekenen doe je met een vaste factor, zoals 3,6 tussen kilometer per uur en meter per seconde of 8 tussen bits en bytes. Eenheden reken je mee als gewone woorden.", "A number in technology always has a unit. You convert with a fixed factor, like 3.6 between kilometres per hour and metres per second or 8 between bits and bytes. You carry units through the sum like ordinary words."],
+  kaarten: [
+    {
+      kop: ["Een getal zonder eenheid", "A number without a unit"],
+      tekst: ["In 1999 ging een ruimtesonde naar Mars verloren. Het ene team rekende in Amerikaanse eenheden, het andere in meters en newtons. Niemand had de getallen omgerekend, en de sonde kwam veel te dicht bij Mars. Een getal zonder eenheid is in de techniek een gok.", "In 1999 a space probe to Mars was lost. One team calculated in American units, the other in metres and newtons. Nobody had converted the numbers, and the probe came much too close to Mars. In technology, a number without a unit is a guess."],
+      bouwer: ["Daarom schrijf je bij elk getal de eenheid erbij, en reken je eenheden mee als gewone woorden: meter gedeeld door seconde geeft meter per seconde.", "That is why you write the unit with every number, and carry units through the sum like ordinary words: metres divided by seconds gives metres per second."],
+      maker: ["Het verschil tussen de twee eenheden was een factor van ongeveer 4,5. Daardoor kwam de sonde op zo’n 57 kilometer van Mars in plaats van ruim 140, en verbrandde hij in de lucht rond de planeet.", "The difference between the two units was a factor of about 4.5. Because of that the probe came within about 57 kilometres of Mars instead of over 140, and burned up in the air around the planet."]
+    },
+    {
+      kop: ["Omrekenen met een factor", "Converting with a factor"],
+      tekst: ["Een kilometer is 1000 meter en een uur is 3600 seconden. Dus 36 kilometer per uur is 36 000 meter in 3600 seconden: 10 meter per seconde. Van kilometer per uur naar meter per seconde deel je altijd door 3,6.", "A kilometre is 1000 metres and an hour is 3600 seconds. So 36 kilometres per hour is 36,000 metres in 3600 seconds: 10 metres per second. To go from kilometres per hour to metres per second you always divide by 3.6."],
+      bouwer: ["Schrijf de factor als een breuk die 1 is: 1000 meter per kilometer en 1 uur per 3600 seconden. Vermenigvuldig ermee, en de eenheden die je kwijt wilt vallen tegen elkaar weg.", "Write the factor as a fraction that equals 1: 1000 metres per kilometre and 1 hour per 3600 seconds. Multiply by it, and the units you want to lose cancel each other out."],
+      maker: ["Een fietser van 18 kilometer per uur gaat 5 meter per seconde. Een auto van 108 kilometer per uur gaat 30 meter per seconde: wie één seconde niet oplet, rijdt 30 meter blind.", "A cyclist at 18 kilometres per hour goes 5 metres per second. A car at 108 kilometres per hour goes 30 metres per second: anyone who is not paying attention for one second drives 30 metres blind."]
+    },
+    {
+      kop: ["Bits en bytes", "Bits and bytes"],
+      tekst: ["Internetsnelheid staat in megabit per seconde, een bestand in megabyte. Een byte is 8 bits. Een verbinding van 100 megabit per seconde haalt dus hooguit 12,5 megabyte per seconde. Daarom lijkt een download vaak acht keer trager dan je abonnement belooft.", "Internet speed is given in megabits per second, a file in megabytes. A byte is 8 bits. A connection of 100 megabits per second therefore manages at most 12.5 megabytes per second. That is why a download often seems eight times slower than your subscription promises."],
+      bouwer: ["Let op de letters: een kleine b is bit, een grote B is byte. 100 Mbit/s is 12,5 MB/s.", "Watch the letters: a small b is bit, a capital B is byte. 100 Mbit/s is 12.5 MB/s."],
+      maker: ["In de praktijk haal je nog wat minder, omdat elk pakketje ook een adres en een controle meestuurt. Bij 100 megabit per seconde blijft er meestal zo’n 11 tot 12 megabyte per seconde over voor je bestand.", "In practice you get a bit less still, because every packet also carries an address and a check. At 100 megabits per second there is usually about 11 to 12 megabytes per second left for your file."]
+    },
+    {
+      kop: ["Tijd omrekenen", "Converting time"],
+      tekst: ["Een uur heeft 60 minuten van 60 seconden: 3600 seconden. Een dag heeft 86 400 seconden. Een computer die elke seconde een miljard stappen zet, doet er in een dag dus 86 400 miljard. Voor een mens is een dag kort, voor een chip is het een eeuwigheid.", "An hour has 60 minutes of 60 seconds: 3600 seconds. A day has 86,400 seconds. A computer that takes a billion steps every second therefore does 86,400 billion of them in a day. For a person a day is short, for a chip it is an eternity."],
+      bouwer: ["Tijden reken je om met 60 en 24, niet met 10. Daarom is anderhalf uur 90 minuten en geen 150.", "You convert times with 60 and 24, not with 10. That is why an hour and a half is 90 minutes and not 150."],
+      maker: ["Een milliseconde is een duizendste seconde. Een netwerkvertraging van 20 milliseconden lijkt kort, maar een processor van 3 GHz tikt in die tijd 60 miljoen keer.", "A millisecond is a thousandth of a second. A network delay of 20 milliseconds seems short, but a 3 GHz processor ticks 60 million times in that time."]
+    },
+    {
+      kop: ["Eenheden vermenigvuldigen", "Multiplying units"],
+      tekst: ["Op een powerbank staat 10 000 milliampère-uur bij 3,7 volt. Hoeveel energie is dat? Reken om naar 10 ampère-uur en vermenigvuldig met 3,7 volt: 37 wattuur. Zo vergelijk je accu’s met een verschillende spanning eerlijk met elkaar.", "A power bank says 10,000 milliamp-hours at 3.7 volts. How much energy is that? Convert to 10 amp-hours and multiply by 3.7 volts: 37 watt-hours. That way you compare batteries with a different voltage fairly."],
+      bouwer: ["Ampère maal volt is watt, en ampère-uur maal volt is wattuur. De eenheden vermenigvuldig je net zo mee als de getallen.", "Amps times volts is watts, and amp-hours times volts is watt-hours. You multiply the units along just like the numbers."],
+      maker: ["Een kilowattuur is 1000 watt maal 3600 seconden, dus 3,6 miljoen joule. Op voedsel staat kilojoule en op je energierekening kilowattuur: het is allebei energie, in een andere maat.", "A kilowatt-hour is 1000 watts times 3600 seconds, so 3.6 million joules. Food shows kilojoules and your energy bill kilowatt-hours: both are energy, in a different measure."]
+    }
+  ],
+  proef: {
+    w: "wisEenheden",
+    kop: ["Reken om", "Convert"],
+    tekst: ["Bij elke ronde staat een getal met een eenheid. Kies wat het is in de andere eenheid.", "In each round there is a number with a unit. Choose what it is in the other unit."],
+    opdracht: ["Reken alle vier de rondes goed om.", "Convert all four rounds correctly."]
+  },
+  vragen: [
+    {
+      q: ["Een fietser rijdt 18 kilometer per uur. Hoeveel meter per seconde is dat?", "A cyclist rides at 18 kilometres per hour. How many metres per second is that?"],
+      opts: [["3 meter per seconde", "3 metres per second"], ["5 meter per seconde", "5 metres per second"], ["18 meter per seconde", "18 metres per second"], ["65 meter per seconde", "65 metres per second"]],
+      a: 1,
+      why: ["18 ÷ 3,6 = 5 meter per seconde.", "18 ÷ 3.6 = 5 metres per second."]
+    },
+    {
+      q: ["Je abonnement belooft 200 megabit per seconde. Hoeveel megabyte per seconde haal je hooguit?", "Your subscription promises 200 megabits per second. How many megabytes per second do you get at most?"],
+      opts: [["8", "8"], ["25", "25"], ["200", "200"], ["1600", "1600"]],
+      a: 1,
+      why: ["Een byte is 8 bits: 200 ÷ 8 = 25 megabyte per seconde.", "A byte is 8 bits: 200 ÷ 8 = 25 megabytes per second."]
+    },
+    {
+      q: ["Zet op volgorde, van langzaam naar snel.", "Put in order, from slow to fast."],
+      opts: [
+        ["5 meter per seconde", "5 metres per second"],
+        ["36 kilometer per uur", "36 kilometres per hour"],
+        ["50 kilometer per uur", "50 kilometres per hour"],
+        ["20 meter per seconde", "20 metres per second"]
+      ],
+      why: ["Reken alles om naar meter per seconde: 5, 10, bijna 14 en 20.", "Convert everything to metres per second: 5, 10, almost 14 and 20."],
+      kind: "order"
+    }
+  ],
+  kern: [
+    ["Een getal in de techniek is niets waard zonder eenheid.", "A number in technology is worth nothing without a unit."],
+    ["Van kilometer per uur naar meter per seconde deel je door 3,6; van bits naar bytes door 8.", "From kilometres per hour to metres per second you divide by 3.6; from bits to bytes by 8."],
+    ["Eenheden reken je mee als woorden: ampère-uur maal volt is wattuur.", "You carry units through like words: amp-hours times volts is watt-hours."]
+  ]
+});

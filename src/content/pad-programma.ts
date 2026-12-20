@@ -465,5 +465,38 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '42-6': ['Hoe laat stroom iets bewegen, en hoe maakt beweging stroom?', 'How does current make something move, and how does movement make current?'],
       '42-7': ['Hoe reken je uit hoeveel energie een accu, een kabel, een motor en een zonnepaneel leveren of kwijtraken?', 'How do you work out how much energy a battery, a cable, a motor and a solar panel deliver or lose?'],
     },
+  },  wiskunde: {
+    intro: [
+      'Een scherm van 16 bij 9, een accu op 20 procent, een geheugenkaart van 128 gigabyte en een grafiek in de weerapp: achter techniek zit overal een beetje wiskunde. In dit pad leer je die wiskunde, zonder formules uit je hoofd te leren. Je begint met het verhaal: waar techniek rekent, hoe mensen van streepjes op een bot tot de spreadsheet kwamen en waarom je eerst schat. Daarna reken je met verhoudingen en procenten, met machten van 2 en van 10 en met getallen die steeds verdubbelen. Tot slot leer je een grafiek goed lezen, ook als hij je wil misleiden.',
+      'A 16 by 9 screen, a battery at 20 percent, a 128 gigabyte memory card and a graph in the weather app: there is a bit of maths behind technology everywhere. In this path you learn that maths, without learning formulas by heart. You start with the story: where technology calculates, how people went from marks on a bone to the spreadsheet and why you estimate first. Then you calculate with ratios and percentages, with powers of 2 and of 10 and with numbers that keep doubling. Finally you learn to read a graph properly, even when it is trying to mislead you.',
+    ],
+    kun: [
+      ['Een verhouding vereenvoudigen en met een schaal rekenen.', 'Simplify a ratio and calculate with a scale.'],
+      ['Met procenten en rendement rekenen, en het verschil zien tussen procent en procentpunt.', 'Calculate with percentages and efficiency, and see the difference between percent and percentage point.'],
+      ['Zien of een verband evenredig of omgekeerd evenredig is, en eenheden omrekenen.', 'See whether a relationship is proportional or inversely proportional, and convert units.'],
+      ['Rekenen met machten van 2 en van 10, voorvoegsels als kilo en mega, en wetenschappelijke notatie.', 'Calculate with powers of 2 and of 10, prefixes such as kilo and mega, and scientific notation.'],
+      ['Uitleggen waarom verdubbelen zo snel gaat, en wat een logaritme telt.', 'Explain why doubling goes so fast, and what a logarithm counts.'],
+      ['Een grafiek aflezen, een helling bepalen, gemiddelde en mediaan kiezen en een misleidende grafiek herkennen.', 'Read a graph, find a slope, choose between average and median and recognise a misleading graph.'],
+    ],
+    zo: [
+      'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je schuift een scherm op de goede hoogte, kiest het goede voorvoegsel, ziet verdubbelen de gewone groei inhalen, maakt een lijn na met begin en helling en laat een grafiek liegen door de as te verschuiven. Je hebt geen spullen nodig.',
+      'Every lesson has a short explanation at three levels and an experiment on the screen: you slide a screen to the right height, choose the right prefix, watch doubling overtake ordinary growth, copy a line using its start and slope and make a graph lie by moving the axis. You need no parts.',
+    ],
+    voorkennis: ['Gewoon rekenen met de vier hoofdbewerkingen is genoeg. Je begint bij het verhaal van waar techniek rekent.', 'Ordinary sums with adding, subtracting, multiplying and dividing are enough. You start with the story of where technology calculates.'],
+    verder: ['energie', 'computer', 'ai'],
+    doel: ['Je begrijpt de wiskunde achter techniek: verhoudingen en procenten, machten en grote getallen, en grafieken.', 'You understand the maths behind technology: ratios and percentages, powers and big numbers, and graphs.'],
+    kort: ['Je begint met waar techniek rekent en waarom je eerst schat. Daarna reken je met verhoudingen, procenten en machten en leer je een grafiek goed lezen.', 'You start with where technology calculates and why you estimate first. Then you calculate with ratios, percentages and powers and learn to read a graph properly.'],
+    reis: [
+      { titel: ['Je weet waar techniek rekent en schat een antwoord voor je het uitrekent', 'You know where technology calculates and estimate an answer before working it out'], hoofdstuk: '45', les: 'verhaal-wiskunde-schatten-voor-je-rekent' },
+      { titel: ['Je rekent met verhoudingen, procenten en eenheden zoals een technicus', 'You calculate with ratios, percentages and units like a technician'], hoofdstuk: '46-1', les: 'wis-eenheden-omrekenen' },
+      { titel: ['Je rekent met bits, voorvoegsels en getallen die steeds verdubbelen', 'You calculate with bits, prefixes and numbers that keep doubling'], hoofdstuk: '46-2', les: 'wis-logaritmen' },
+      { titel: ['Je leest een grafiek goed en ziet wanneer hij je misleidt', 'You read a graph properly and see when it misleads you'], hoofdstuk: '46-3', les: 'wis-misleidende-grafieken' },
+    ],
+    vragen: {
+      '45': ['Waar rekent de techniek om je heen, en hoe weet je snel of een antwoord ongeveer klopt?', 'Where does the technology around you calculate, and how do you quickly know whether an answer is roughly right?'],
+      '46-1': ['Hoe reken je met verhoudingen, procenten en eenheden, en wanneer gaat twee keer zoveel samen met twee keer zoveel?', 'How do you calculate with ratios, percentages and units, and when does twice as much go together with twice as much?'],
+      '46-2': ['Hoe blijf je heel grote en heel kleine getallen de baas, en waarom gaat verdubbelen zo snel?', 'How do you keep control of very big and very small numbers, and why does doubling go so fast?'],
+      '46-3': ['Hoe lees je een grafiek goed, en hoe zie je dat hij je misleidt?', 'How do you read a graph properly, and how do you see that it misleads you?'],
+    },
   },
 };

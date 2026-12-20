@@ -704,4 +704,25 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel wattuur zit er in de accu?', 'How many watt-hours are in the battery?'], ['36 × 14 = 504 wattuur. Deel dat door het vermogen van de motor.', '36 × 14 = 504 watt-hours. Divide that by the power of the motor.']],
     uitwerking: ['In de accu zit 36 × 14 = 504 wattuur. Bij 126 watt is dat 504 ÷ 126 = 4 uur. In de praktijk iets minder: de regelaar en de motor kosten samen een paar procent, en een koude accu levert minder.', 'The battery holds 36 × 14 = 504 watt-hours. At 126 watts that is 504 ÷ 126 = 4 hours. In practice a bit less: the controller and the motor together cost a few percent, and a cold battery delivers less.'],
   },
+  'wiskunde/46-1': {
+    titel: ['Een film downloaden', 'Downloading a film'],
+    vraag: ['Je downloadt een film van 3 gigabyte met een verbinding van 40 megabit per seconde. Hoeveel seconden duurt dat?', 'You download a 3 gigabyte film over a 40 megabits per second connection. How many seconds does that take?'],
+    antwoord: 600, eenheid: ['seconden', 'seconds'],
+    hints: [['Reken eerst de gigabyte om naar megabyte, en dan naar megabit: een byte is 8 bits.', 'First convert the gigabytes to megabytes, and then to megabits: a byte is 8 bits.'], ['3 gigabyte is 3000 megabyte, en dat is 24000 megabit.', '3 gigabytes is 3000 megabytes, and that is 24000 megabits.']],
+    uitwerking: ['3 gigabyte is 3000 megabyte, en maal 8 is dat 24000 megabit. Bij 40 megabit per seconde duurt het 24000 ÷ 40 = 600 seconden, dus 10 minuten. Wie vergeet dat een byte 8 bits is, komt acht keer te laag uit.', '3 gigabytes is 3000 megabytes, and times 8 that is 24000 megabits. At 40 megabits per second it takes 24000 ÷ 40 = 600 seconds, so 10 minutes. Anyone who forgets that a byte is 8 bits ends up eight times too low.'],
+  },
+  'wiskunde/46-2': {
+    titel: ['Een foto zonder inpakken', 'A photo without compression'],
+    vraag: ['Een camera maakt foto’s van 4000 bij 3000 pixels. Elke pixel krijgt 24 bits kleur. Hoeveel megabyte is één foto als je hem niet inpakt?', 'A camera takes photos of 4000 by 3000 pixels. Every pixel gets 24 bits of colour. How many megabytes is one photo if you do not compress it?'],
+    antwoord: 36, eenheid: ['megabyte', 'megabytes'],
+    hints: [['Hoeveel pixels zijn het samen? En 24 bits is hoeveel bytes?', 'How many pixels is that in total? And 24 bits is how many bytes?'], ['4000 × 3000 = 12 miljoen pixels, elk 3 bytes.', '4000 × 3000 = 12 million pixels, each 3 bytes.']],
+    uitwerking: ['4000 × 3000 = 12 miljoen pixels. 24 bits is 3 bytes, dus 12 miljoen × 3 = 36 miljoen bytes: 36 megabyte. Een foto op je telefoon is meestal maar een paar megabyte, omdat hij slim wordt ingepakt.', '4000 × 3000 = 12 million pixels. 24 bits is 3 bytes, so 12 million × 3 = 36 million bytes: 36 megabytes. A photo on your phone is usually only a few megabytes, because it is cleverly compressed.'],
+  },
+  'wiskunde/46-3': {
+    titel: ['Gemiddeld fietsen', 'Cycling on average'],
+    vraag: ['Je fietst een half uur met 20 kilometer per uur en daarna een half uur met 10 kilometer per uur tegen de wind in. Wat is je gemiddelde snelheid in kilometer per uur?', 'You cycle for half an hour at 20 kilometres per hour and then for half an hour at 10 kilometres per hour into the wind. What is your average speed in kilometres per hour?'],
+    antwoord: 15, eenheid: ['kilometer per uur', 'kilometres per hour'],
+    hints: [['Hoeveel kilometer fiets je in elk half uur?', 'How many kilometres do you cycle in each half hour?'], ['Samen 10 + 5 kilometer, in één uur.', 'Together 10 + 5 kilometres, in one hour.']],
+    uitwerking: ['In het eerste half uur fiets je 10 kilometer, in het tweede 5 kilometer. Samen 15 kilometer in één uur: gemiddeld 15 kilometer per uur. Pas op: rijd je dezelfde afstand heen en terug, dan ben je langer met de lage snelheid bezig en is het gemiddelde lager.', 'In the first half hour you cycle 10 kilometres, in the second 5 kilometres. Together 15 kilometres in one hour: on average 15 kilometres per hour. Watch out: if you ride the same distance there and back, you spend longer at the low speed and the average is lower.'],
+  },
 };

@@ -1,0 +1,77 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "wis-gemiddelde-en-uitschieters",
+  titel: ["Gemiddelde en uitschieters", "Average and outliers"],
+  doel: ["Ontdek hoe je metingen samenvat in één getal, wat een uitschieter met het gemiddelde doet en wanneer de mediaan beter is.", "Discover how you sum up measurements in one number, what an outlier does to the average and when the median is better."],
+  leer: ["Het gemiddelde tel je op en deel je door hoeveel het er zijn. Eén uitschieter trekt het gemiddelde flink mee; de mediaan, het middelste getal, heeft daar veel minder last van. Kijk ook hoe ver de metingen uit elkaar liggen.", "For the average you add up and divide by how many there are. One outlier pulls the average along a lot; the median, the middle number, is much less affected. Also look at how far apart the measurements are."],
+  kaarten: [
+    {
+      kop: ["Het gemiddelde", "The average"],
+      tekst: ["Je meet vijf keer hoe snel je internet reageert: 20, 24, 21, 23 en 22 milliseconden. Tel je ze op, dan krijg je 110. Gedeeld door 5 is dat 22: het gemiddelde. Eén getal dat zegt hoe het meestal ging.", "You measure five times how quickly your internet responds: 20, 24, 21, 23 and 22 milliseconds. Add them up and you get 110. Divided by 5 that is 22: the average. One number that says how it usually went."],
+      bouwer: ["Gemiddelde is de som gedeeld door het aantal. Het hoeft zelf geen meting te zijn: het gemiddelde van 20 en 23 is 21,5, ook al kwam dat nooit voor.", "Average is the sum divided by the count. It does not have to be a measurement itself: the average of 20 and 23 is 21.5, even though that never occurred."],
+      maker: ["Een meter die elke seconde meet, laat vaak het gemiddelde van een minuut zien, zodat de getallen niet zo springen. In een spreadsheet is daar een vaste functie voor.", "A meter that measures every second often shows the average of a minute, so the numbers do not jump around so much. A spreadsheet has a ready-made function for it."]
+    },
+    {
+      kop: ["Een uitschieter", "An outlier"],
+      tekst: ["Je meet nog eens: 20, 24, 21, 23 en 212 milliseconden. Bij die laatste meting ging even iets mis. Het gemiddelde is nu 300 ÷ 5 = 60, bijna drie keer zo hoog, terwijl vier van de vijf metingen gewoon goed waren. Zo’n getal ver buiten de rest heet een uitschieter.", "You measure again: 20, 24, 21, 23 and 212 milliseconds. During that last measurement something briefly went wrong. The average is now 300 ÷ 5 = 60, almost three times as high, while four of the five measurements were simply fine. Such a number far outside the rest is called an outlier."],
+      bouwer: ["Een uitschieter kan een meetfout zijn, zoals een sensor die even hapert, maar hij kan ook echt zijn: een keer dat de wifi wegviel. Kijk eerst wat er gebeurde voordat je hem weglaat.", "An outlier can be a measuring error, like a sensor that falters for a moment, but it can also be real: a time when the wifi dropped out. First look at what happened before you leave it out."],
+      maker: ["Wie een uitschieter weglaat, moet dat erbij zeggen. Zonder die meting is het gemiddelde hier 88 ÷ 4 = 22, met is het 60. Allebei zijn eerlijke getallen, als je zegt welke je gebruikt.", "Anyone who leaves out an outlier must say so. Without that measurement the average here is 88 ÷ 4 = 22, with it it is 60. Both are honest numbers, as long as you say which one you use."]
+    },
+    {
+      kop: ["De mediaan", "The median"],
+      tekst: ["Zet de metingen op volgorde: 20, 21, 23, 24 en 212. Het middelste getal is 23. Dat heet de mediaan. De uitschieter van 212 verandert hem nauwelijks: ook als die meting 2000 was geweest, bleef de mediaan 23.", "Put the measurements in order: 20, 21, 23, 24 and 212. The middle number is 23. That is called the median. The outlier of 212 hardly changes it: even if that measurement had been 2000, the median would have stayed 23."],
+      bouwer: ["Bij een even aantal metingen neem je het gemiddelde van de middelste twee. Bij 20, 21, 23 en 24 is de mediaan dus 22.", "With an even number of measurements you take the average of the middle two. For 20, 21, 23 and 24 the median is therefore 22."],
+      maker: ["Daarom geeft een test van je verbinding vaak de mediaan. Een paar trage metingen trekken het gemiddelde omlaag, terwijl je verbinding meestal gewoon snel is.", "That is why a test of your connection often gives the median. A few slow measurements pull the average down, while your connection is usually just fast."]
+    },
+    {
+      kop: ["Hoe ver uit elkaar", "How far apart"],
+      tekst: ["Twee rijen getallen kunnen hetzelfde gemiddelde hebben en toch heel anders zijn. 22, 22, 22, 22 en 22 is rustig; 2, 42, 12, 32 en 22 springt alle kanten op. Kijk daarom ook naar het kleinste en het grootste getal: hoe ver liggen de metingen uit elkaar?", "Two rows of numbers can have the same average and still be very different. 22, 22, 22, 22 and 22 is calm; 2, 42, 12, 32 and 22 jumps all over the place. So also look at the smallest and the biggest number: how far apart are the measurements?"],
+      bouwer: ["Het verschil tussen het grootste en het kleinste getal zegt hoe wijd de metingen liggen. Bij de rustige rij is dat 0, bij de tweede rij 40.", "The difference between the biggest and the smallest number says how widely the measurements are spread. For the calm row that is 0, for the second row 40."],
+      maker: ["Bij een videogesprek is een rustige verbinding vaak belangrijker dan een snelle gemiddelde. Een reactietijd die steeds springt, geeft haperend beeld en geluid.", "In a video call a steady connection often matters more than a fast average. A response time that keeps jumping gives stuttering picture and sound."]
+    },
+    {
+      kop: ["Welk getal kies je?", "Which number do you choose?"],
+      tekst: ["Het gemiddelde is goed als de metingen dicht bij elkaar liggen. Zijn er uitschieters, neem dan de mediaan of noem ze apart. En zeg bij een getal altijd hoeveel metingen erachter zitten: het gemiddelde van drie metingen zegt minder dan dat van driehonderd.", "The average is good when the measurements are close together. If there are outliers, take the median or mention them separately. And always say how many measurements are behind a number: the average of three measurements says less than that of three hundred."],
+      bouwer: ["Een batterijtest die bij drie telefoons 10, 11 en 12 uur meet, zegt weinig over een nieuwe telefoon. Bij honderd telefoons weet je veel beter wat je mag verwachten.", "A battery test that measures 10, 11 and 12 hours on three phones says little about a new phone. With a hundred phones you know much better what to expect."],
+      maker: ["Hoe meer metingen, hoe minder het gemiddelde springt. Vier keer zoveel metingen maakt de onzekerheid ongeveer half zo groot.", "The more measurements, the less the average jumps. Four times as many measurements makes the uncertainty about half as big."]
+    }
+  ],
+  proef: {
+    w: "wisGemiddelde",
+    kop: ["Vijf metingen", "Five measurements"],
+    tekst: ["Je meet vijf keer hoe snel je verbinding reageert: 20, 24, 21, 23 en 212 milliseconden. Reken het gemiddelde uit, de mediaan en het gemiddelde zonder de uitschieter.", "You measure five times how quickly your connection responds: 20, 24, 21, 23 and 212 milliseconds. Work out the average, the median and the average without the outlier."],
+    opdracht: ["Reken alle drie goed uit.", "Work out all three correctly."]
+  },
+  vragen: [
+    {
+      q: ["Wat is het gemiddelde van 4, 6 en 11?", "What is the average of 4, 6 and 11?"],
+      opts: [["6", "6"], ["7", "7"], ["11", "11"], ["21", "21"]],
+      a: 1,
+      why: ["4 + 6 + 11 = 21, en 21 ÷ 3 = 7.", "4 + 6 + 11 = 21, and 21 ÷ 3 = 7."]
+    },
+    {
+      q: ["Welk getal verandert het minst door één uitschieter?", "Which number changes least because of one outlier?"],
+      opts: [["Het gemiddelde", "The average"], ["De som", "The sum"], ["De mediaan", "The median"], ["Het grootste getal", "The biggest number"]],
+      a: 2,
+      why: ["De mediaan is het middelste getal. Een uitschieter staat aan de rand van de rij en schuift het midden nauwelijks op.", "The median is the middle number. An outlier is at the edge of the row and hardly moves the middle."]
+    },
+    {
+      q: ["Metingen: 10, 12, 11, 13 en 94. Welke zinnen kloppen?", "Measurements: 10, 12, 11, 13 and 94. Which sentences are true?"],
+      opts: [
+        ["De mediaan is 12", "The median is 12"],
+        ["Het gemiddelde is 28", "The average is 28"],
+        ["Het gemiddelde is 12", "The average is 12"],
+        ["94 is geen uitschieter", "94 is not an outlier"]
+      ],
+      a: [0, 1],
+      why: ["Op volgorde: 10, 11, 12, 13, 94, dus de mediaan is 12. De som is 140, en 140 ÷ 5 = 28. De 94 trekt het gemiddelde ver omhoog.", "In order: 10, 11, 12, 13, 94, so the median is 12. The sum is 140, and 140 ÷ 5 = 28. The 94 pulls the average far up."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Het gemiddelde is de som gedeeld door het aantal metingen.", "The average is the sum divided by the number of measurements."],
+    ["Een uitschieter trekt het gemiddelde flink mee; de mediaan, het middelste getal, nauwelijks.", "An outlier pulls the average along a lot; the median, the middle number, hardly at all."],
+    ["Kijk ook hoe ver de metingen uit elkaar liggen en hoeveel het er zijn.", "Also look at how far apart the measurements are and how many there are."]
+  ]
+});

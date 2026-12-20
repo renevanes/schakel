@@ -1,0 +1,82 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "wis-kromme-en-piek",
+  titel: ["Kromme en piek", "Curve and peak"],
+  doel: ["Ontdek hoe je een kromme leest, zoals de zonnestroom over een dag, wat de piek zegt en wat het oppervlak eronder betekent.", "Discover how you read a curve, like solar power over a day, what the peak tells you and what the area under it means."],
+  leer: ["Veel grafieken zijn krom. Zonnestroom over een dag stijgt in de ochtend, piekt rond het middaguur en daalt weer. De piek zegt hoe hoog het even wordt, het oppervlak onder de kromme hoeveel energie er in totaal is.", "Many graphs are curved. Solar power over a day rises in the morning, peaks around midday and falls again. The peak says how high it gets for a moment, the area under the curve how much energy there is in total."],
+  kaarten: [
+    {
+      kop: ["Niet elke lijn is recht", "Not every line is straight"],
+      tekst: ["Zet de stroom van zonnepanelen op een zonnige dag in een grafiek, en je krijgt een bergje. ’s Ochtends begint het bij nul, rond het middaguur is het het hoogst, en ’s avonds is het weer nul. Zo’n gebogen lijn heet een kromme.", "Put the power from solar panels on a sunny day in a graph, and you get a little hill. In the morning it starts at zero, around midday it is highest, and in the evening it is zero again. Such a bent line is called a curve."],
+      bouwer: ["Een kromme heeft op elk punt een andere helling. ’s Ochtends stijgt hij steil, rond de top is hij bijna vlak en ’s middags daalt hij weer.", "A curve has a different slope at every point. In the morning it rises steeply, around the top it is almost flat and in the afternoon it falls again."],
+      maker: ["Een zonnekromme lijkt op de bovenste helft van een golf, omdat de zon zo over de lucht gaat. Wolken geven er deuken in.", "A solar curve looks like the top half of a wave, because that is how the Sun moves across the sky. Clouds put dents in it."]
+    },
+    {
+      kop: ["De piek", "The peak"],
+      tekst: ["Het hoogste punt van de kromme heet de piek. Bij een dak met zonnepanelen in Nederland ligt die rond een uur of half twee, als de zon het hoogst staat. De piek zegt hoeveel vermogen de panelen op hun best geven, bijvoorbeeld 4 kilowatt.", "The highest point of the curve is called the peak. For a roof with solar panels in the Netherlands it is around one or half past one, when the Sun is highest. The peak says how much power the panels give at their best, for example 4 kilowatts."],
+      bouwer: ["De piek is belangrijk voor het net: de kabels in de straat moeten de hoogste stroom aankunnen, ook al duurt die maar even. Ook de omvormer kies je op de piek.", "The peak matters for the grid: the cables in the street must be able to handle the highest current, even if it only lasts a moment. You also choose the inverter by the peak."],
+      maker: ["Het laagste punt heet een dal. Bij het stroomverbruik van een huis ligt het dal ’s nachts en de piek rond etenstijd, als de zon al bijna onder is.", "The lowest point is called a trough. For the electricity use of a house the trough is at night and the peak around dinner time, when the Sun has almost set."]
+    },
+    {
+      kop: ["Het oppervlak onder de kromme", "The area under the curve"],
+      tekst: ["De piek zegt hoe hoog het wordt, maar niet hoeveel energie je op een dag krijgt. Dat is het oppervlak onder de kromme: alle uren samen. Een dag met een lage piek maar veel uren zon kan meer opleveren dan een korte dag met een hoge piek.", "The peak says how high it gets, but not how much energy you get in a day. That is the area under the curve: all the hours together. A day with a low peak but many hours of sun can yield more than a short day with a high peak."],
+      bouwer: ["Kilowatt maal uur is kilowattuur. Een uur lang 2 kilowatt is 2 kilowattuur: een rechthoekje van 2 hoog en 1 breed. Tel je alle rechthoekjes onder de kromme op, dan heb je de energie van de dag.", "Kilowatts times hours is kilowatt-hours. 2 kilowatts for an hour is 2 kilowatt-hours: a little rectangle 2 high and 1 wide. Add up all the rectangles under the curve, and you have the energy of the day."],
+      maker: ["Een kromme met een piek van 4 kilowatt die 14 uur duurt en op een halve golf lijkt, geeft ongeveer 4 × 14 × 0,64, zo’n 36 kilowattuur.", "A curve with a peak of 4 kilowatts that lasts 14 hours and looks like half a wave gives about 4 × 14 × 0.64, roughly 36 kilowatt-hours."]
+    },
+    {
+      kop: ["Lezen wat er gebeurt", "Reading what happens"],
+      tekst: ["Een kromme vertelt een verhaal. Waar hij steil omhoog gaat, verandert er snel veel. Waar hij vlak is, blijft het gelijk. Een plotselinge deuk midden op de dag is een wolk. Een kromme die ’s winters maar half zo hoog en veel korter is, laat zien dat de zon laag staat.", "A curve tells a story. Where it goes up steeply, a lot changes quickly. Where it is flat, things stay the same. A sudden dent in the middle of the day is a cloud. A curve that is only half as high and much shorter in winter shows that the Sun is low."],
+      bouwer: ["Vergelijk twee dagen door hun krommen over elkaar te leggen. Zo zie je in één keer of het verschil in de piek zit, in de lengte van de dag of in de wolken.", "Compare two days by laying their curves over each other. That way you see at once whether the difference is in the peak, in the length of the day or in the clouds."],
+      maker: ["Veel krommen in de techniek hebben een vorm die steeds terugkomt, zoals een bergje, een golf of een lijn die afvlakt. Wie de vorm herkent, kan uit een paar punten de rest schatten.", "Many curves in technology have a shape that keeps coming back, like a little hill, a wave or a line that flattens out. Anyone who recognises the shape can estimate the rest from a few points."]
+    },
+    {
+      kop: ["Spiegelen", "Mirroring"],
+      tekst: ["Een zonnekromme is bijna symmetrisch: de ochtend is het spiegelbeeld van de middag. Ligt de piek om één uur en geeft het paneel om tien uur ’s ochtends 3,9 kilowatt, dan geeft het om vier uur ’s middags ongeveer hetzelfde. Hoe de kromme door het jaar verandert, zie je in Zonnestroom over de dag en het jaar.", "A solar curve is almost symmetrical: the morning is the mirror image of the afternoon. If the peak is at one o’clock and the panel gives 3.9 kilowatts at ten in the morning, it gives about the same at four in the afternoon. How the curve changes through the year you see in Solar power over the day and the year."],
+      bouwer: ["Symmetrie scheelt rekenwerk: ken je de ochtend, dan ken je de middag. Maar een dak op het oosten of het westen verschuift de piek, en dan klopt de spiegel niet meer.", "Symmetry saves calculating: if you know the morning, you know the afternoon. But a roof facing east or west shifts the peak, and then the mirror no longer works."],
+      maker: ["Om tien uur zit je drie uur voor de piek, om vier uur drie uur erna. Bij een symmetrische kromme hoort bij dezelfde afstand tot de piek dezelfde hoogte.", "At ten o’clock you are three hours before the peak, at four o’clock three hours after it. On a symmetrical curve the same distance from the peak goes with the same height."]
+    }
+  ],
+  proef: {
+    w: "wisPiek",
+    kop: ["Zonnestroom over de dag", "Solar power over the day"],
+    tekst: ["De kromme laat zien hoeveel kilowatt de panelen op een zonnige dag geven, van 6 uur ’s ochtends tot 8 uur ’s avonds. Schuif de tijd en lees af wat de panelen op dat moment geven.", "The curve shows how many kilowatts the panels give on a sunny day, from 6 in the morning to 8 in the evening. Slide the time and read what the panels give at that moment."],
+    opdracht: ["Zoek bij alle drie de vragen het goede uur.", "Find the right hour for all three questions."]
+  },
+  vragen: [
+    {
+      q: ["Wat zegt het oppervlak onder een kromme van zonnestroom in kilowatt over de dag?", "What does the area under a curve of solar power in kilowatts over the day tell you?"],
+      opts: [
+        ["Hoe hoog de zon om twaalf uur stond", "How high the Sun was at twelve o’clock"],
+        ["Hoeveel panelen er op het dak liggen", "How many panels are on the roof"],
+        ["Hoeveel energie de panelen die dag gaven", "How much energy the panels gave that day"],
+        ["Wanneer de panelen het meest gaven", "When the panels gave the most"]
+      ],
+      a: 2,
+      why: ["Kilowatt maal uur is kilowattuur. Het oppervlak telt alle uren samen en is dus de energie van die dag.", "Kilowatts times hours is kilowatt-hours. The area adds up all the hours and is therefore the energy of that day."]
+    },
+    {
+      q: ["Een paneel geeft 2 kilowatt, drie uur lang. Hoeveel energie is dat?", "A panel gives 2 kilowatts for three hours. How much energy is that?"],
+      opts: [["2 kilowattuur", "2 kilowatt-hours"], ["5 kilowattuur", "5 kilowatt-hours"], ["6 kilowattuur", "6 kilowatt-hours"], ["6 kilowatt", "6 kilowatts"]],
+      a: 2,
+      why: ["2 kilowatt maal 3 uur is 6 kilowattuur. Kilowatt zonder uur is vermogen, geen energie.", "2 kilowatts times 3 hours is 6 kilowatt-hours. Kilowatts without hours is power, not energy."]
+    },
+    {
+      q: ["Welke zinnen over een zonnekromme kloppen?", "Which sentences about a solar curve are true?"],
+      opts: [
+        ["Rond de piek is de kromme bijna vlak", "Around the peak the curve is almost flat"],
+        ["Een wolk geeft een deuk in de kromme", "A cloud puts a dent in the curve"],
+        ["De piek zegt hoeveel energie je die dag kreeg", "The peak says how much energy you got that day"],
+        ["Een kromme heeft overal dezelfde helling", "A curve has the same slope everywhere"]
+      ],
+      a: [0, 1],
+      why: ["Bij de top verandert het vermogen even nauwelijks, en een wolk haalt er tijdelijk een stuk af. De energie van de dag is het oppervlak, niet de piek.", "At the top the power hardly changes for a while, and a cloud temporarily takes a piece off. The energy of the day is the area, not the peak."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Een kromme heeft op elk punt een andere helling: steil waar veel verandert, vlak bij de piek.", "A curve has a different slope at every point: steep where a lot changes, flat near the peak."],
+    ["De piek is het hoogste punt: het meeste vermogen op één moment.", "The peak is the highest point: the most power at one moment."],
+    ["Het oppervlak onder een kromme van vermogen is de energie: kilowatt maal uur is kilowattuur.", "The area under a curve of power is the energy: kilowatts times hours is kilowatt-hours."]
+  ]
+});
