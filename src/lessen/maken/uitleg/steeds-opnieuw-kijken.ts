@@ -26,7 +26,7 @@ export default les({
     },
     {
       kop: ["Wachten zonder stroom", "Waiting without power"],
-      tekst: ["Een bordje dat met onderbrekingen werkt, hoeft niet steeds te kijken. Het kan in de tussentijd bijna slapen en wordt wakker van een druk op de knop. Zo gaan de batterijen veel langer mee.", "A board that works with interruptions does not have to keep checking. In the meantime it can almost sleep and wakes up from a press of the button. That way the batteries last much longer."],
+      tekst: ["Een bordje dat met onderbrekingen werkt, hoeft niet steeds te kijken. Het kan in de tussentijd bijna slapen en wordt wakker van een druk op de knop. Zo gaan de batterijen veel langer mee.", "A board that works with interrupts does not have to keep checking. In the meantime it can almost sleep and wakes up from a press of the button. That way the batteries last much longer."],
       bouwer: ["Een afstandsbediening of draadloze deurbel werkt zo: hij slaapt maanden of jaren, en een druk op de knop maakt hem wakker om één bericht te sturen.", "A remote control or wireless doorbell works this way: it sleeps for months or years, and a press of the button wakes it to send one message."],
       maker: ["In slaapstand staan de klok en de meeste onderdelen van de processor uit; alleen de logica die op de pin let blijft aan. Het stroomverbruik gaat van een paar milliampère naar een paar microampère, zo’n duizend keer minder.", "In sleep mode the clock and most parts of the processor are off; only the logic watching the pin stays on. The power use goes from a few milliamps to a few microamps, about a thousand times less."]
     },
