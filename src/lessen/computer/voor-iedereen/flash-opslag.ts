@@ -32,7 +32,7 @@ export default les({
     },
     {
       kop: ["Niet eindeloos wissen", "Erasing has a limit"],
-      tekst: ["Een blok kan niet eindeloos opnieuw worden gewist. Daarom kan het slim zijn liever een ander blok te kiezen als je telkens nieuwe gegevens toevoegt. Een SSD verdeelt het schrijven daarom zelf over alle blokken, zodat ze ongeveer even snel slijten.", "A block cannot be erased forever. It can therefore be wise to use a different block when adding new data repeatedly. An SSD therefore spreads the writing over all blocks itself, so that they wear out at about the same rate."],
+      tekst: ["Een blok kan niet eindeloos opnieuw worden gewist. Het kan dus slim zijn liever een ander blok te kiezen als je telkens nieuwe gegevens toevoegt. Een SSD verdeelt het schrijven daarom zelf over alle blokken, zodat ze ongeveer even snel slijten.", "A block cannot be erased over and over without end. So it can be wise to use a different block when adding new data repeatedly. An SSD therefore spreads the writing over all blocks itself, so that they wear out at about the same rate."],
       bouwer: ["De besturingschip spreidt het werk over het geheugen zodat niet steeds hetzelfde blok slijt.", "The controller spreads work across memory so the same block does not keep wearing out."],
       maker: ["Extra vrije ruimte geeft de besturing meer plekken om gegevens tijdelijk neer te zetten. Dat kan het werk bij veel wijzigingen verlichten.", "Extra free space gives the controller more places to hold data temporarily. That can make the work easier when changes are frequent."]
     }
