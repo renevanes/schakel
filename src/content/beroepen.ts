@@ -42,11 +42,11 @@ export const BEROEP_PER_DEEL: Record<string, Record<string, BeroepKey[]>> = {
   netwerk: { '*': ['ict'], '13-8': ['ict', 'cyber'], '13-11': ['ict', 'software'] },
   apparaten: {
     '*': ['elektronica'], 28: ['elektronica', 'media'], '29-1': ['media', 'elektronica'], '29-2': ['media', 'elektronica'], '29-3': ['elektronica', 'ict'],
-    '29-4': ['media', 'elektronica'], '29-5': ['media', 'elektronica'], '29-6': ['elektronica', 'energie'], '29-7': ['installatie', 'elektronica'],
+    '29-4': ['media', 'elektronica'], '29-5': ['media', 'elektronica'],
     '29-8': ['installatie'], '29-9': ['elektronica', 'ruimtevaart'], '29-10': ['ict', 'elektronica'], '29-11': ['media', 'elektronica'],
-    '29-12': ['energie', 'installatie'], '29-13': ['installatie', 'energie'], '29-14': ['energie', 'installatie'], '29-15': ['zorg'],
+    '29-15': ['zorg'],
   },
-  energie: { '*': ['energie', 'installatie'] },
+  energie: { '*': ['energie', 'installatie'], '42-3': ['energie', 'elektronica'], '42-6': ['energie', 'installatie', 'elektronica'] },
   beveiliging: { '*': ['cyber'], '35-4': ['cyber', 'ict'], '35-5': ['cyber', 'ict'], '35-7': ['cyber', 'ict'] },
   ruimtevaart: { '*': ['ruimtevaart'], 37: [] },
 };
