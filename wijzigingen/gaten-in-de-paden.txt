@@ -1,4 +1,0 @@
-Ruimtevaart heeft een nieuw hoofdstuk De aarde van boven: weersatellieten, de aarde opmeten, rommel rond de aarde en terug door de dampkring.
-Hoe apparaten werken heeft een nieuw hoofdstuk De auto van binnen: de verbrandingsmotor, remmen en ABS, gordel en airbag, radar en camera’s, en het netwerk in je auto.
-Beveiliging heeft een nieuw hoofdstuk Kwaadaardige software: virus, worm en trojaans paard, hoe het binnenkomt, hoe een virusscanner werkt en botnets.
-Hoe AI werkt heeft in Verdieping een nieuw hoofdstuk Data voor AI: tekst van het hele internet, mensen die labelen, wat het auteursrecht zegt en wat er gebeurt als de tekst opraakt.
