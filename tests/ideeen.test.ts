@@ -7,12 +7,12 @@ import { en } from '../src/content/en';
 import { pathOf } from '../src/paths';
 
 describe('Ideeën achter de computer', () => {
-  it('heeft negen lessen met vijf kaarten, een proefje en drie vragen, in het Nederlands en het Engels', () => {
+  it('heeft negen lessen met minstens vijf kaarten, een proefje en drie vragen, in het Nederlands en het Engels', () => {
     expect(IDEEEN_LESSONS).toHaveLength(9);
     expect(new Set(IDEEEN_LESSONS.map((l) => l.widget.w)).size).toBe(9);
     for (const l of IDEEEN_LESSONS) {
       expect(l.slug).toMatch(/^idee-[a-z0-9-]+$/);
-      expect(l.cards).toHaveLength(5);
+      expect(l.cards.length).toBeGreaterThanOrEqual(5);
       expect(l.quiz).toHaveLength(3);
       for (const x of [l.title, l.goal, l.learn, ...l.cards.flatMap((c) => [c.h, c.p])]) expect(x[0] && x[1], l.slug).toBeTruthy();
     }

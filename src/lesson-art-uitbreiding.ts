@@ -1088,4 +1088,40 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
     [['De eerste usb-stick had 8 megabyte; nu passen er terabytes in een laptop.', 'The first USB stick had 8 megabytes; now terabytes fit in a laptop.'],
       box(20, 46, 56, 24, 'part', 4) + box(76, 50, 14, 16, 'code', 2) + tx(48, 90, '8 MB', 'mid tiny') + tx(48, 104, '2000', 'mid tiny') + arrow(104, 58, 136, 58) + box(150, 40, 70, 36, 'chip', 4) + tx(185, 90, '2 TB', 'mid tiny') + tx(185, 104, L('nu', 'now'), 'mid tiny')],
   ],
+  'idee-wat-een-algoritme-is': [
+    [['Euclides deelt steeds met rest, tot de rest nul is.', 'Euclid keeps dividing with remainder, until the remainder is zero.'],
+      tag(16, 16, 64, '48 : 18', 'code') + tag(88, 16, 64, '18 : 12', 'code') + tag(160, 16, 64, '12 : 6', 'code') + tx(48, 58, L('rest 12', 'rem. 12'), 'mid tiny') + tx(120, 58, L('rest 6', 'rem. 6'), 'mid tiny') + tx(192, 58, L('rest 0', 'rem. 0'), 'mid tiny') + arrow(80, 27, 88, 27) + arrow(152, 27, 160, 27) + tag(150, 78, 84, L('antwoord 6', 'answer 6'), 'part')],
+  ],
+  'idee-raad-het-getal': [
+    [['Een rekensom maakt van elke naam een lanummer.', 'A sum turns each name into a drawer number.'],
+      tag(10, 46, 60, 'Sanne', 'code') + arrow(72, 57, 96, 57) + Array.from({ length: 5 }, (_, i) => box(100, 8 + i * 21, 120, 18, i === 2 ? 'bar strong' : 'part', 3) + tx(112, 21 + i * 21, String(i + 1), 'mid tiny')).join('') + tx(170, 63, 'Sanne', 'mid tiny')],
+  ],
+  'idee-sorteren': [
+    [['Per cijfer in tien bakjes, dan weer op volgorde oppakken.', 'Per digit into ten trays, then pick them up in order.'],
+      Array.from({ length: 10 }, (_, i) => box(12 + i * 22, 66, 18, 30, 'part', 2) + tx(21 + i * 22, 110, String(i), 'mid tiny')).join('') + tag(84, 14, 72, '3 5 1 7', 'code') + arrow(120, 38, 43, 62)],
+  ],
+  'idee-de-kortste-route': [
+    [['Met een schatting zoekt de navigatie vooral de goede kant op.', 'With an estimate the navigation searches mostly in the right direction.'],
+      '<ellipse cx="120" cy="60" rx="82" ry="30" class="w"/>' + dot(48, 60, 'hot', 6) + dot(192, 60, 'on', 6) + line('M48 60H192', 'w fine') + tx(48, 106, 'start', 'mid tiny') + tx(192, 106, L('doel', 'goal'), 'mid tiny')],
+  ],
+  'idee-een-opdracht-die-zichzelf-aanroept': [
+    [['Elke wachtende vraag komt bovenop de stapel.', 'Each waiting question goes on top of the stack.'],
+      [L('tel 1', 'count 1'), L('tel 2', 'count 2'), L('tel 3', 'count 3')].map((s, i) => tag(80, 18 + i * 26, 80, s, i === 0 ? 'chip' : 'part')).join('') + line('M70 96H170', 'w') + arrow(190, 40, 190, 20)],
+  ],
+  'idee-fouten-zelf-herstellen': [
+    [['Het laatste cijfer is uitgerekend uit alle andere.', 'The last digit is calculated from all the others.'],
+      box(30, 24, 180, 72, 'part', 8) + box(46, 38, 30, 20, 'chip', 3) + tx(116, 80, '1234 5678 9012 345', 'mid small') + box(184, 67, 16, 18, 'bar strong', 3) + tx(192, 80, '2', 'mid small chiptx') + tx(192, 112, L('controle', 'check'), 'mid tiny')],
+  ],
+  'idee-hoe-snel-groeit-het-werk': [
+    [['Nakijken gaat snel, de oplossing vinden duurt lang.', 'Checking is fast, finding the solution takes long.'],
+      bars([[L('nakijken', 'checking'), 24, L('snel', 'fast')], [L('vinden', 'finding'), 100, L('traag', 'slow'), 'hot']], 30, 40)],
+  ],
+  'idee-inpakken-zonder-verlies': [
+    [['Wat al eerder stond, wordt een verwijzing terug.', 'What appeared before becomes a reference back.'],
+      tag(12, 30, 64, L('de kat', 'the cat'), 'part') + tag(84, 30, 48, L('zag', 'saw'), 'part') + tag(140, 30, 90, L('kijk terug', 'look back'), 'code') + '<path d="M185 54C185 100 44 100 44 56" class="arrow"/>'],
+  ],
+  'idee-wat-een-computer-nooit-kan': [
+    [['Zet het programma de wekker niet op tijd terug, dan start het apparaat opnieuw.', 'If the program does not reset the alarm in time, the device restarts.'],
+      '<circle cx="80" cy="60" r="34" class="w"/>' + line('M80 60V36M80 60L96 70', 'w') + box(140, 40, 80, 40, 'chip', 4) + tx(180, 64, 'reset', 'mid tiny chiptx') + arrow(116, 60, 138, 60)],
+  ],
 };
