@@ -289,7 +289,7 @@ export const GEWOON: string[] = [
  */
 export const NAMEN: string[] = [
   /* Kwaadaardige software (gaten in de paden) */
-  'WannaCry', 'FineWeb', 'Common', 'Crawl', 'Brain', 'Emotet', 'Melissa', 'Mirai', 'Netflix', 'Twitter', 'Stuxnet',
+  'WannaCry', 'FineWeb', 'Common', 'Crawl', 'Brain', 'Emotet', 'Melissa', 'Mirai', 'Netflix', 'YouTube', 'Twitter', 'Stuxnet',
   /* De naam van de licentie van de bibliotheek, CC BY-SA 4.0: het scherm Insturen legt hem in gewone woorden uit (20 dec 2026). */
   'CC', 'SA',
   /* Ruimtevaart uitgerekend */

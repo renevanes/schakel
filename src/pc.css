@@ -65,3 +65,4 @@
 .pc-micro .btn[aria-pressed="true"] { background: var(--hl-soft); }
 .pc-micro-led { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; flex: none; opacity: .5; }
 .pc-micro-led.on { background: #e8a10c; border-color: #e8a10c; opacity: 1; box-shadow: 0 0 6px #e8a10c; }
+.pc-bits-num { font-variant-numeric: tabular-nums; }
