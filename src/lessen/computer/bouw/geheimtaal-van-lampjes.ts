@@ -2,6 +2,8 @@ import { bouwles } from '../../bouwles';
 
 
 export default bouwles({
+  /** Vast nummer: het adres #les-10 en opgeslagen voortgang hangen eraan. */
+  id: 10,
   nl: {
     chapter: 3, title: 'Geheimtaal van lampjes', tech: 'Binair tellen', play: 'bits',
     goal: 'Leer tellen zoals een computer: met alleen aan en uit.',

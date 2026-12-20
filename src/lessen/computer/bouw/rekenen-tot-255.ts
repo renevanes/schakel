@@ -3,6 +3,8 @@ import { CHIP, LED, PWR, R, TG, W, num, numState, type State } from '../../../co
 import { HELP_POWER, POWER, SOMMEN, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-27 en opgeslagen voortgang hangen eraan. */
+  id: 27,
   nl: {
     chapter: 7, title: 'Rekenen tot 255', tech: 'De 8-bit opteller en aftrekker', rows: 60,
     goal: 'Bouw het rekenhart van je grote rekenmachine: het telt op en trekt af met getallen tot 255.',

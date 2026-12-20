@@ -3,6 +3,8 @@ import { BTN, LED, NPN, PWR, R, W } from '../../../core';
 import { HELP_BUTTON, HELP_POWER, POWER, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-24 en opgeslagen voortgang hangen eraan. */
+  id: 24,
   nl: {
     chapter: 6, title: 'De omkeerder', tech: 'De NOT-poort',
     goal: 'Bouw een lampje dat uitgaat als je drukt, en aangaat als je loslaat.',

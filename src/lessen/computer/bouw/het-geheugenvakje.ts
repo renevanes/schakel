@@ -3,6 +3,8 @@ import { BTN, CHIP, LED, PWR, R, TG, W } from '../../../core';
 import { BLOCK_POWER, BLOKJE_STROOM, HELP_BLOCK_10, HELP_POWER, LOOSE_BOX, LOS_VAKJE, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-15 en opgeslagen voortgang hangen eraan. */
+  id: 15,
   nl: {
     chapter: 4, title: 'Het geheugenvakje', tech: 'De D-flipflop',
     goal: 'Bewaar een 0 of een 1 met één druk op de knop.',

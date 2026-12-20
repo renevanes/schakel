@@ -3,6 +3,8 @@ import { BTN, CHIP, LED, PWR, R, TG, W, num, type State } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-16 en opgeslagen voortgang hangen eraan. */
+  id: 16,
   nl: {
     chapter: 5, title: 'Het getal dat blijft staan', tech: 'Het register',
     goal: 'Bewaar een heel getal met één druk op de knop.',

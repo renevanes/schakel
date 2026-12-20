@@ -3,6 +3,8 @@ import { BTN, CHIP, LED, PWR, R, TG, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-50 en opgeslagen voortgang hangen eraan. */
+  id: 50,
   nl: {
     chapter: 6, title: 'Het geheugenvakje zonder chip', tech: 'Een D-flipflop uit acht NEN-poorten',
     goal: 'Bouw de 74HC74 na: een geheugenvakje uit acht NEN-poorten, verdeeld over twee blokjes 74HC00.',

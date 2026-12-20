@@ -3,6 +3,8 @@ import { CHIP, LED, PWR, R, TG, W, num, type State } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-17 en opgeslagen voortgang hangen eraan. */
+  id: 17,
   nl: {
     chapter: 5, title: 'Plus en min', tech: 'Optellen en aftrekken met één schakeling',
     goal: 'Bouw een rekenmachine die ook kan aftrekken.',

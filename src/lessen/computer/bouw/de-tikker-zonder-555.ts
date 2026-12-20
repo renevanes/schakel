@@ -3,6 +3,8 @@ import { CAP, CHIP, LED, PWR, R, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-62 en opgeslagen voortgang hangen eraan. */
+  id: 62,
   nl: {
     chapter: 6, title: 'De tikker zonder 555', tech: 'Een klok uit één omkeerder met drempel, een emmertje en een stroomrem',
     goal: 'Maak een tikker zonder NE555: een omkeerder met drempel die steeds omklapt terwijl een emmertje vol- en leegloopt.',

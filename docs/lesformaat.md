@@ -35,12 +35,7 @@ export default les({
 
 ## Lijsten zonder gegenereerde bestanden
 
-Een Vite-plugin (`lessen()` in `vite.config.ts`) leest bij het bouwen alle `src/lessen/**` en maakt twee virtuele modules:
-
-- `virtual:lessen-index`: per pad en hoofdstuk de lichte gegevens (titel, doel, aantal kaarten en vragen, begrippen per niveau) voor Start, padpagina's, Lessen en zoeken.
-- `virtual:les/<pad>`: de lessen van één pad, die pas laden als je een les uit dat pad opent. Zo wordt elk pad vanzelf een eigen pakket.
-
-De tests gebruiken dezelfde functie als de plugin, dus wat de tests nakijken is wat de site toont. `SCHRIJF=1` voor `kijk-index` en `bouw-index` vervalt na de omzetting.
+Het eerste ontwerp was een Vite-plugin met virtuele modules (`virtual:lessen-index`, `virtual:les/<pad>`). Zo is het gebouwd (stap 6, keuze Rene 20 dec 2026): de lijsten heten nog `src/content/*.gen.ts`, maar staan niet meer in git. `scripts/lijsten.mjs` maakt ze in drie fasen met de module runner van Vite (eerst de kijklessen, dan de bouwlessen, dan de begrippen per kijkles), bij `npm install`, `dev`, `test`, `typecheck` en `build`, en alleen als een bronbestand veranderd is. Een plugin met virtuele modules bleek niet te kunnen, omdat `vite.config.ts` zelf de lesinhoud gebruikt voor de vindbare pagina's. `SCHRIJF=1` vervalt.
 
 ## Vangnet
 
@@ -61,6 +56,6 @@ Daarnaast per omgezet pad: Playwright langs elke les op 390 en 1366 breed (nl-NL
 3. Verhalen en theoriemodules in hetzelfde formaat (kaarten + vragen). Omgezet: verhalen in de map `verhaal` van elk pad, theorie in `src/lessen/computer/theorie/<deel>/<module>.ts` met `theorie()`.
 4. Codelessen: de les wordt het formaat, het programma en `check()` blijven code.  Omgezet: `src/lessen/maken/code-<bordje>/<les>.ts` met `codeles()`; hulpjes die meer lessen delen staan in `hulp.ts` in dezelfde map.
 5. Bouwlessen als laatste: de schakeling blijft in de rekenkern (`core.ts`, `checkCircuit`), de tekst, stappen-uitleg, theorie en kernpunten gaan naar het formaat. Omgezet: de 47 geschreven bouwlessen in `src/lessen/computer/bouw/<les>.ts` met `bouwles()` (nl, uitleg, en, kern); de uitgerekende lessen (werkplaats, rekenmachine, computer) blijven code.
-6. Oude bestanden, `*.gen.ts` en `NEW_IDS` weg; AGENTS.md beschrijft alleen nog het nieuwe formaat.
+6. Oude bestanden, `*.gen.ts` en `NEW_IDS` weg; AGENTS.md beschrijft alleen nog het nieuwe formaat. Gedaan: de lijsten staan niet meer in git en elke bouwles heeft zijn nummer in zijn eigen bestand.
 
 Tot en met stap 6 komen er geen nieuwe paden of hoofdstukken bij (keuze Rene, 19 dec 2026); fouten herstellen gaat door, in het formaat waarin de les op dat moment staat.

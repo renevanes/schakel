@@ -4,6 +4,8 @@ import { CHIP, LED, PWR, R, TG, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-44 en opgeslagen voortgang hangen eraan. */
+  id: 44,
   nl: {
     chapter: AI_CHAPTER_ID, title: 'Het neuron', tech: 'Een meerderheidspoort, het bouwsteentje van AI',
     goal: 'Bouw een neuron dat ja zegt als minstens twee van de drie ingangen aan staan.',

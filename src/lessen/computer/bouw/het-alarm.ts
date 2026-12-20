@@ -3,6 +3,8 @@ import { BTN, LED, NPN, PWR, R, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-7 en opgeslagen voortgang hangen eraan. */
+  id: 7,
   nl: {
     chapter: 2, title: 'Het alarm', tech: 'Je eigen NEN-poort (NAND)', own: true,
     goal: 'Maak een alarm dat afgaat zodra de deur of het raam opengaat.',

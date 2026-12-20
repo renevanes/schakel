@@ -3,6 +3,8 @@ import { BTN, CHIP, LED, PWR, R, W } from '../../../core';
 import { BLOCK_POWER, BLOKJE_STROOM, HELP_POWER, LOOSE, LOS, POWER, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-8 en opgeslagen voortgang hangen eraan. */
+  id: 8,
   nl: {
     chapter: 2, title: 'Het geheime slot', tech: 'De EN-poort (AND) uit een chip',
     goal: 'Maak een slot dat alleen opengaat als twee mensen tegelijk hun knop indrukken.',

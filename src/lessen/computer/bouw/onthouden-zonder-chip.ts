@@ -3,6 +3,8 @@ import { BTN, LED, NPN, PWR, R, W } from '../../../core';
 import { HELP_BUTTON, HELP_POWER, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-49 en opgeslagen voortgang hangen eraan. */
+  id: 49,
   nl: {
     chapter: 6, title: 'Onthouden zonder chip', tech: 'Een latch uit twee stroomdeurtjes',
     goal: 'Bouw het lampje dat onthoudt opnieuw, maar zonder blokje: twee stroomdeurtjes die elkaar vasthouden.',

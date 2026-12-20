@@ -2,7 +2,7 @@
  * Eén lesformaat voor de bouwlessen (docs/lesformaat.md, plan Schakel 1.0). Een bouwles staat in één bestand:
  * de Nederlandse les met schakeling, stappen, hulp en verdieping (nl), de uitleg rond de les en per stap (uitleg),
  * de Engelse tekst (en) en de kernpunten. De schakeling blijft code en wordt nagerekend door checkCircuit in core.ts.
- * nl-bouw.ts en en-bouw.ts maken er de lessen van die de site kent; nummers en adressen blijven daar gelijk.
+ * nl-bouw.ts en en-bouw.ts maken er de lessen van die de site kent. Het nummer (id) staat in het lesbestand zelf.
  * Geen DOM.
  */
 import type { Intro, Lesson, Step } from '../content/types';
@@ -15,6 +15,8 @@ export type RawLesson = Omit<Lesson, 'id' | 'slug' | 'estimate' | 'intro' | 'ste
 export interface Uitleg { intro: Intro; steps: [why: string, without: string][] }
 
 export interface Bouwles {
+  /** Vast nummer van de les (adres #les-N, voortgang). Een nieuwe les krijgt het eerste vrije nummer. */
+  id: number;
   nl: RawLesson;
   uitleg: Uitleg;
   en: LessonText;

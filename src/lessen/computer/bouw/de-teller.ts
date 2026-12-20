@@ -3,6 +3,8 @@ import { CAP, CHIP, LED, PWR, R, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-22 en opgeslagen voortgang hangen eraan. */
+  id: 22,
   nl: {
     chapter: 5, title: 'De teller', tech: 'De binaire teller',
     goal: 'Bouw een teller die de tikken van een klok bijhoudt.',

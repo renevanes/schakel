@@ -3,6 +3,8 @@ import { LED, PWR, R, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-3 en opgeslagen voortgang hangen eraan. */
+  id: 3,
   nl: {
     chapter: 1, title: 'Je eerste lampje', tech: 'De stroomkring',
     goal: 'Laat een lampje branden op je eigen prikbord.',

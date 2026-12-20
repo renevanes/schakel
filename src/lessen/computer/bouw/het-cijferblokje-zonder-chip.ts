@@ -3,6 +3,8 @@ import { CHIP, DIGITS, PWR, R, SEG, SEGMENTS, TG, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-58 en opgeslagen voortgang hangen eraan. */
+  id: 58,
   nl: {
     chapter: 6, title: 'Het cijferblokje zonder chip', tech: 'Een cijfervertaler voor 0 tot 3, uit omkeerders, OF-poorten en draadjes',
     goal: 'Bouw de 74HC4511 na in het klein: een getal van twee bits wordt een cijfer van 0 tot 3 op het schermpje.',

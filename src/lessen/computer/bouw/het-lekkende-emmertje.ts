@@ -3,6 +3,8 @@ import { BTN, BUCKET_TICKS, CAP, LED, NPN, PWR, R, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, knopHulp, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-40 en opgeslagen voortgang hangen eraan. */
+  id: 40,
   nl: {
     chapter: 9, title: 'Het lekkende emmertje', tech: 'Dynamisch geheugen (DRAM)',
     goal: 'Bewaar een 1 in een emmertje en kijk hoe hij langzaam weglekt, net als in het werkgeheugen van een laptop.',

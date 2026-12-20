@@ -2,6 +2,8 @@ import { bouwles } from '../../bouwles';
 
 
 export default bouwles({
+  /** Vast nummer: het adres #les-23 en opgeslagen voortgang hangen eraan. */
+  id: 23,
   nl: {
     chapter: 5, title: 'De computer op je scherm', tech: 'De programmeerbare computer', play: 'computer',
     goal: 'Schrijf een programma en kijk hoe de computer het stap voor stap uitvoert.',

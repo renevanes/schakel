@@ -3,6 +3,8 @@ import { CHIP, LED, PWR, R, TG, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-47 en opgeslagen voortgang hangen eraan. */
+  id: 47,
   nl: {
     chapter: 6, title: 'De traplamp uit vier NEN-poorten', tech: 'Een ANDERS-poort (XOR) uit vier NEN-poorten (NAND)',
     goal: 'Maak de traplamp met het blokje 74HC00, waar alleen NEN-poorten (NAND) in zitten. Je ziet dat je met één soort poort ook ANDERS (XOR) kunt maken.',

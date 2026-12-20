@@ -3,6 +3,8 @@ import { LED, NPN, PWR, R, TG, W } from '../../../core';
 import { HELP_POWER, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-46 en opgeslagen voortgang hangen eraan. */
+  id: 46,
   nl: {
     chapter: 6, title: 'De traplamp zonder chip', tech: 'Een ANDERS-poort (XOR) uit losse stroomdeurtjes',
     goal: 'Bouw de traplamp opnieuw, maar nu zonder het blokje 74HC86. Je maakt de ANDERS-poort (XOR) zelf uit vijf stroomdeurtjes.',

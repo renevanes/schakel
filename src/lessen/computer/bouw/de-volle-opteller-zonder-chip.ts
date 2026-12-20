@@ -3,6 +3,8 @@ import { CHIP, LED, PWR, R, TG, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-61 en opgeslagen voortgang hangen eraan. */
+  id: 61,
   nl: {
     chapter: 6, title: 'De volle opteller zonder chip', tech: 'Eén bit van de 74HC283: ANDERS, EN en OF met een binnenkomende 1',
     goal: 'Bouw één bit van de 74HC283 na: een opteller die ook de 1 meeneemt die van rechts binnenkomt.',

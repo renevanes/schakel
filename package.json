@@ -9,12 +9,17 @@
     "node": ">=22"
   },
   "scripts": {
+    "lijsten": "node scripts/lijsten.mjs",
+    "postinstall": "node scripts/lijsten.mjs",
+    "predev": "node scripts/lijsten.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/lijsten.mjs",
     "build": "tsc --noEmit && vite build",
-    "build:organisatie": "tsc --noEmit && vite build --mode organisatie && node scripts/pakket.mjs organisatie",
+    "build:organisatie": "node scripts/lijsten.mjs && tsc --noEmit && vite build --mode organisatie && node scripts/pakket.mjs organisatie",
     "preview": "vite preview",
+    "pretest": "node scripts/lijsten.mjs",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "node scripts/lijsten.mjs && tsc --noEmit"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",

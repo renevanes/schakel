@@ -3,6 +3,8 @@ import { CAP, CHIP, LED, PWR, R, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-14 en opgeslagen voortgang hangen eraan. */
+  id: 14,
   nl: {
     chapter: 4, title: 'De tikker', tech: 'De klok met een NE555',
     goal: 'Maak een lampje dat vanzelf blijft knipperen, zonder dat iemand drukt.',

@@ -3,6 +3,8 @@ import { BTN, LED, PWR, R, W } from '../../../core';
 import { HELP_BUTTON, HELP_POWER, POWER, VOEDING, bit, knopHulp, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-4 en opgeslagen voortgang hangen eraan. */
+  id: 4,
   nl: {
     chapter: 1, title: 'De seinlamp', tech: 'De schakelaar',
     goal: 'Maak een lamp waarmee je geheime berichten kunt seinen.',

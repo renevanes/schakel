@@ -4,6 +4,8 @@ import { BTN, CHIP, LED, PWR, R, TG, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-60 en opgeslagen voortgang hangen eraan. */
+  id: 60,
   nl: {
     chapter: NET_CHAPTER_ID, title: 'Het berichtje over de draad', tech: 'Het schuifregister: van na elkaar naar naast elkaar',
     goal: 'Stuur vier bits over één draad, na elkaar, en zie ze aan de andere kant naast elkaar verschijnen.',

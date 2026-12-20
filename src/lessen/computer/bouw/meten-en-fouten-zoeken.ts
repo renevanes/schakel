@@ -3,6 +3,8 @@ import { LED, PWR, R, W } from '../../../core';
 import { HELP_POWER, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-65 en opgeslagen voortgang hangen eraan. */
+  id: 65,
   nl: {
     chapter: 1, title: 'Meten en fouten zoeken', tech: 'De multimeter',
     goal: 'Meet met een meetapparaat waar de stroom komt, en vind zo een fout.',
