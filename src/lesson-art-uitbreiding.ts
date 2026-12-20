@@ -7,6 +7,7 @@ import { tx } from './term-art';
 import { UITBREIDING_BEVEILIGING } from './lesson-art-uitbreiding-beveiliging';
 import { UITBREIDING_APPARATEN } from './lesson-art-uitbreiding-apparaten';
 import { UITBREIDING_NETWERK } from './lesson-art-uitbreiding-netwerk';
+import { UITBREIDING_PC } from './lesson-art-uitbreiding-pc';
 const EERSTE: Record<string, Art[]> = {
   'app-stappenmotor-en-servo': [
     [['Eén rondje schuift de kop 40 mm: 200 stappen van 0,2 mm.', 'One turn moves the head 40 mm: 200 steps of 0.2 mm.'],
@@ -1111,4 +1112,4 @@ const EERSTE: Record<string, Art[]> = {
 };
 
 /** Alle tekeningen bij uitgebreide lessen; Beveiliging en latere paden staan in eigen bestanden, om onder 150 kB per bestand te blijven. */
-export const UITBREIDING_ART: Record<string, Art[]> = { ...EERSTE, ...UITBREIDING_BEVEILIGING, ...UITBREIDING_APPARATEN, ...UITBREIDING_NETWERK };
+export const UITBREIDING_ART: Record<string, Art[]> = { ...EERSTE, ...UITBREIDING_BEVEILIGING, ...UITBREIDING_APPARATEN, ...UITBREIDING_NETWERK, ...UITBREIDING_PC };
