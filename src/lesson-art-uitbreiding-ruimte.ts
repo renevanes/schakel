@@ -2,7 +2,7 @@
  * Tekeningen bij uitgebreide lessen van Ruimtevaart. Zelfgetekende SVG, viewBox 240 × 120.
  * lesson-art-uitbreiding.ts voegt dit samen met de andere delen.
  */
-import { L, arrow, bars, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp';
+import { L, arrow, bars, bit, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp';
 import { tx } from './term-art';
 
 const aarde = (x: number, y: number, r = 26): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="part"/>';
@@ -57,5 +57,79 @@ export const UITBREIDING_RUIMTE: Record<string, Art[]> = {
       line('M10 104H230', 'w') + [40, 70, 100].map((x) => dot(x, 100, 'part', 6)).join('') + dot(170, 30, 'paper', 8) + arrow(170, 40, 190, 92, 'arrow hot') + box(176, 96, 30, 6, 'on', 2)],
     [['Op de Maan alles met raketten, op Mars eerst de lucht.', 'On the Moon all with rockets, on Mars the air first.'],
       bars([[L('Maan', 'Moon'), 110, L('motor', 'engine'), 'hot'], [L('Mars', 'Mars'), 30, L('motor', 'engine'), 'hot'], [L('Mars', 'Mars'), 80, L('lucht', 'air')]])],
+  ],
+  'ruimte-hoe-een-telescoop-werkt': [
+    [['Zeshoekige stukken vormen samen één grote spiegel.', 'Hexagonal pieces together form one big mirror.'],
+      [[0, 0], [1, 0], [2, 0], [0.5, 1], [1.5, 1], [-0.5, 1], [2.5, 1], [0, 2], [1, 2], [2, 2]].map(([c, r], i) => '<path d="M' + (78 + c * 34) + ' ' + (22 + r * 30) + 'l14 -8l14 8v16l-14 8l-14 -8z" class="' + (i === 4 ? 'hot' : 'part') + '"/>').join('')],
+    [['Een laser maakt een nepster; een buigzame spiegel trilt terug.', 'A laser makes a fake star; a bendable mirror shakes back.'],
+      line('M120 104L120 20', 'hot') + dot(120, 16, 'hot', 5) + line('M70 104Q95 96 120 104T170 104', 'w') + Array.from({ length: 7 }, (_, i) => line('M' + (76 + i * 15) + ' 106v10', 'w fine')).join('')],
+  ],
+  'ruimte-terugkijken-in-de-tijd': [
+    [['Een half jaar later lijkt de ster een stukje verschoven.', 'Half a year later the star seems to have moved a bit.'],
+      dot(120, 70, 'hot', 9) + dot(60, 70, 'part', 6) + dot(180, 70, 'part', 6) + line('M60 70L120 14L180 70', 'w fine') + dot(120, 14, 'paper', 5)],
+    [['Terugrekenen: hoe verder, hoe sneller weg, ooit op één plek.', 'Counting back: the further, the faster away, once in one place.'],
+      dot(30, 60, 'hot', 5) + [[80, 40], [120, 80], [170, 30], [210, 90]].map(([x, y]) => arrow(30, 60, x, y) + dot(x, y, 'part', 5)).join('')],
+  ],
+  'ruimte-wat-sterlicht-vertelt': [
+    [['Zware sterren leven kort, lichte sterren heel lang.', 'Heavy stars live briefly, light stars very long.'],
+      bars([[L('zwaar', 'heavy'), 10, L('miljoenen j', 'millions yr'), 'hot'], [L('zon', 'sun'), 60, L('10 mld j', '10 bn yr')], [L('licht', 'light'), 100, L('langer', 'longer')]])],
+    [['Van lange radiogolven tot korte röntgenstraling.', 'From long radio waves to short X-rays.'],
+      wave(14, 60, 60, 12, 1) + wave(74, 60, 40, 10, 2) + wave(114, 60, 30, 8, 3, 'hot') + wave(144, 60, 40, 6, 6) + wave(184, 60, 42, 5, 10)],
+  ],
+  'ruimte-telescopen-boven-de-lucht': [
+    [['Vijf lagen scherm houden de zon weg; de spiegel blijft koud.', 'Five layers of shield keep the sun away; the mirror stays cold.'],
+      dot(24, 60, 'hot', 14) + [0, 1, 2, 3, 4].map((i) => line('M' + (90 + i * 6) + ' 20L' + (100 + i * 6) + ' 100', 'w')).join('') + line('M150 30Q170 60 150 90', 'w') + box(160, 50, 30, 20, 'chip', 3)],
+    [['Schotels over de hele wereld werken als één reuzenschotel.', 'Dishes all over the world work as one giant dish.'],
+      '<circle cx="120" cy="64" r="46" class="part"/>' + [[90, 30], [160, 50], [100, 100], [150, 96], [78, 64]].map(([x, y]) => dot(x, y, 'hot', 5)).join('') + line('M90 30L160 50L150 96L100 100L78 64Z', 'w fine')],
+  ],
+  'ruimte-planeten-bij-andere-sterren': [
+    [['Een schijfje houdt de ster tegen; de planeet blijft over.', 'A disc blocks the star; the planet remains.'],
+      '<circle cx="110" cy="60" r="40" class="paper"/>' + dot(110, 60, 'chip', 18) + dot(186, 40, 'hot', 5)],
+    [['Vooral grote planeten dicht bij hun ster worden gevonden.', 'Mostly big planets close to their star are found.'],
+      bars([[L('groot, dichtbij', 'big, close'), 110, L('veel', 'many'), 'hot'], [L('klein, ver', 'small, far'), 20, L('weinig', 'few')]], 34, 40)],
+  ],
+  'ruimte-het-weer-van-boven': [
+    [['Hoe ver een wolk opschuift tussen twee beelden: de wind.', 'How far a cloud moves between two images: the wind.'],
+      '<ellipse cx="70" cy="60" rx="34" ry="18" class="paper"/>' + '<ellipse cx="160" cy="60" rx="34" ry="18" class="part"/>' + arrow(80, 92, 160, 92, 'arrow hot')],
+    [['De camera telt alleen wat plotseling oplicht.', 'The camera only counts what suddenly lights up.'],
+      box(20, 30, 80, 60, 'paper', 4) + box(140, 30, 80, 60, 'paper', 4) + line('M176 40L166 60H178L168 82', 'hot') + tx(60, 104, L('vorige', 'before'), 'mid tiny') + tx(180, 104, L('nu', 'now'), 'mid tiny')],
+  ],
+  'ruimte-de-aarde-opmeten': [
+    [['Twee radarbeelden: de golf schuift als de grond zakt.', 'Two radar images: the wave shifts when the ground sinks.'],
+      wave(20, 40, 200, 10, 5) + wave(20, 84, 200, 10, 5, 'hot') + line('M20 104H220', 'w fine')],
+    [['De voorste satelliet wordt naar een berg toe getrokken.', 'The front satellite gets pulled towards a mountain.'],
+      line('M10 104L90 104L120 70L150 104H230', 'w') + dot(80, 40, 'part', 6) + dot(150, 40, 'hot', 6) + line('M86 40H144', 'w fine') + arrow(150, 48, 132, 62, 'arrow hot')],
+  ],
+  'ruimte-ruimtepuin': [
+    [['Twee banen komen te dicht bij elkaar: uitwijken.', 'Two orbits come too close: move aside.'],
+      line('M10 80Q120 20 230 80', 'w') + line('M10 40Q120 100 230 40', 'w fine') + dot(120, 52, 'hot', 9) + arrow(120, 40, 120, 18)],
+    [['Een opruimer grijpt een oude satelliet en duwt hem omlaag.', 'A cleaner grabs an old satellite and pushes it down.'],
+      box(40, 40, 40, 30, 'paper', 3) + line('M80 55H118', 'w') + box(118, 42, 34, 26, 'chip', 3) + arrow(100, 80, 100, 110, 'arrow hot')],
+  ],
+  'ruimte-terug-door-de-dampkring': [
+    [['Voor de capsule gloeit de lucht; naar boven komt het signaal er wel door.', 'In front of the capsule the air glows; upwards the signal gets through.'],
+      line('M90 90Q120 50 150 90', 'hot') + box(106, 60, 28, 22, 'paper', 4) + arrow(120, 56, 160, 16) + dot(166, 12, 'part', 5)],
+    [['Een scheef zwaartepunt geeft lift; door te draaien kies je de kant.', 'An off-centre balance point gives lift; by rolling you pick the side.'],
+      '<circle cx="110" cy="60" r="30" class="paper"/>' + dot(118, 66, 'hot', 5) + arrow(110, 60, 150, 30) + arrow(30, 80, 70, 70)],
+  ],
+  'ruimte-reken-banen-uitrekenen': [
+    [['Aarde, Maan en zon trekken allemaal aan de satelliet.', 'Earth, Moon and sun all pull at the satellite.'],
+      dot(40, 60, 'hot', 16) + '<circle cx="140" cy="60" r="16" class="part"/>' + dot(200, 40, 'part', 6) + dot(170, 90, 'paper', 5) + line('M170 90L44 64M170 90L140 60M170 90L200 40', 'w fine')],
+  ],
+  'ruimte-reken-de-overstap-naar-mars': [
+    [['Sneller kost brandstof bij vertrek en bij aankomst.', 'Faster costs fuel at departure and at arrival.'],
+      dot(120, 60, 'hot', 8) + '<circle cx="120" cy="60" r="30" class="w fine"/>' + '<circle cx="120" cy="60" r="50" class="w fine"/>' + line('M90 60Q100 0 166 46', 'w') + line('M90 60Q96 20 150 16', 'arrow hot')],
+  ],
+  'ruimte-reken-een-zwak-signaal': [
+    [['Extra bits zetten een fout bit weer terug.', 'Extra bits set a wrong bit back.'],
+      ['1', '0', '0', '1'].map((s, i) => bit(20 + i * 22, 40, s, i === 2 ? 'code' : 'part')).join('') + ['0', '1'].map((s, i) => bit(116 + i * 22, 40, s, 'paper')).join('') + arrow(110, 80, 150, 80) + bit(160, 70, '1', 'code')],
+  ],
+  'ruimte-reken-het-snelheidsbudget': [
+    [['Zacht duwen, maar jaren lang: veel snelheid per kilo.', 'Gentle push, but for years: lots of speed per kilo.'],
+      bars([[L('raket', 'rocket'), 30, '3 km/s'], [L('ionen', 'ion'), 110, '30 km/s', 'hot']], 30, 40)],
+  ],
+  'ruimte-reken-stroom-ver-van-de-zon': [
+    [['Elke 88 jaar de helft van de warmte.', 'Half the heat every 88 years.'],
+      bars([[L('start', 'start'), 110, '100 %'], [L('88 jaar', '88 years'), 55, '50 %'], [L('176 jaar', '176 years'), 28, '25 %', 'hot']])],
   ],
 };
