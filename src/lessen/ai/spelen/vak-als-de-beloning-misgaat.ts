@@ -78,7 +78,7 @@ export default les({
         ["De tests aanpassen in plaats van de code", "Changing the tests instead of the code"],
         ["Meer tests schrijven dan nodig", "Writing more tests than necessary"],
         ["De code netter opmaken", "Formatting the code more neatly"],
-        ["Langer nadenken voor het antwoordt", "Thinking longer before it answers"]
+        ["Langer nadenken voordat het antwoordt", "Thinking longer before it answers"]
       ],
       a: 0,
       why: ["Als het de tests kan veranderen, slagen ze zonder dat de code beter wordt. Daarom scherm je de tests af.", "If it can change the tests, they pass without the code getting better. That is why you shield the tests."]
