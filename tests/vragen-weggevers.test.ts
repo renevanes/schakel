@@ -7,6 +7,7 @@ import { theoryModules } from '../src/content/theorie';
 import { theoryEn } from '../src/content/en-theorie';
 import { lessonQuestions } from '../src/content/lesson-questions';
 import { extraLessonQuestions } from '../src/content/lesson-questions-extra';
+import { verraadt } from '../src/vragen-regels';
 
 /**
  * Een vraag mag het antwoord niet verraden. Als het goede antwoord veel langer is dan elk fout antwoord,
@@ -14,12 +15,6 @@ import { extraLessonQuestions } from '../src/content/lesson-questions-extra';
  * ongeveer even lang en even geloofwaardig als het goede, in het Nederlands en in het Engels.
  * Te lang: minstens 30% en minstens 5 tekens langer dan het langste foute antwoord (zo telt 16 tegen 8 niet).
  */
-export function verraadt(opts: readonly string[], a: number): boolean {
-  const len = opts.map((o) => o.length);
-  const fout = Math.max(...len.filter((_, i) => i !== a));
-  return len[a] >= 1.3 * fout && len[a] - fout >= 5;
-}
-
 type Fout = { pad: string; waar: string };
 function weggevers(): Fout[] {
   const out: Fout[] = [];

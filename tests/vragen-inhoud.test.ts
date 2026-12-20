@@ -10,21 +10,13 @@ import { theoryModules } from '../src/content/theorie';
 import { GENERATORS, makeExercise } from '../src/exercises-core';
 import { KIJK } from '../src/paths';
 import { DENKPUZZELS } from '../src/content/denkpuzzels';
+import { META } from '../src/vragen-regels';
 
 /**
  * Vragen gaan altijd over de inhoud: hoe iets werkt, waarom, en voorbeelden (vaste regel van Rene, 14 dec 2026).
  * Nooit over de les of de cursus zelf, zoals "Wat leer je in les 8?", "Waarmee begin je in dit pad?" of de volgorde van de fasen.
  * Deze test keurt zulke vragen af, in het Nederlands en in het Engels, in vraag én antwoorden.
  */
-const META: RegExp[] = [
-  /\b(dit|dat|welk|elk|ieder) pad\b/i, /\bin (deze|dit|de) (les|hoofdstuk|route|module|fase)\b/i,
-  /\b(volgende|vorige|laatste|eerste) (les|hoofdstuk)\b/i, /\b(les|hoofdstuk) \d+\b/i,
-  /\b(lessen|fasen?|mijlpaal|mijlpalen|eindproject|lesstructuur|lesvolgorde|lesdoel)\b/i, /\bleer je\b/i, /\b(in|van|met) Schakel\b|\bSchakel (rekent|onthoudt|laat|kijkt|toont|checks|remembers|shows)\b/,
-  /\b(this|that|which|every|each) path\b/i, /\bin (this|the) (lesson|chapter|route|module|phase)\b/i,
-  /\b(next|previous|last|first) (lesson|chapter)\b/i, /\b(lesson|chapter) \d+\b/i,
-  /\b(lessons|phases?|milestones?|final project|learning goal)\b/i, /\bdo you learn\b/i,
-];
-
 type Item = { where: string; text: string };
 function allQuestions(): Item[] {
   const out: Item[] = [];
