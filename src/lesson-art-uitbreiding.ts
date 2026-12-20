@@ -16,6 +16,11 @@ const tag = (x: number, y: number, w: number, s: string, cls = 'part'): string =
 const bars = (rows: [label: string, w: number, value: string, cls?: string][], y0 = 14, gap = 32): string =>
   rows.map(([label, w, value, cls], i) => tx(8, y0 + i * gap + 11, label, 'tiny') + box(84, y0 + i * gap, w, 14, 'bar ' + (cls ?? 'strong'), 3) + tx(90 + w, y0 + i * gap + 11, value, 'tiny')).join('');
 const rek = (x: number, y: number, n = 4): string => box(x, y, 36, n * 12 + 6, 'part', 3) + Array.from({ length: n }, (_, i) => line('M' + (x + 6) + ' ' + (y + 9 + i * 12) + 'H' + (x + 30), 'w fine')).join('');
+const wave = (x: number, y: number, w: number, a: number, n: number, cls = 'sig'): string => {
+  let d = 'M' + x + ' ' + y;
+  for (let i = 0; i < n; i++) { const st = w / n; d += 'q' + st / 4 + ' ' + -a + ' ' + st / 2 + ' 0t' + st / 2 + ' 0'; }
+  return line(d, cls);
+};
 const bit = (x: number, y: number, s: string, cls = 'part'): string => box(x, y, 18, 20, cls, 3) + tx(x + 9, y + 14, s, 'mid small' + (cls === 'code' ? ' codetx' : ''));
 
 export const UITBREIDING_ART: Record<string, Art[]> = {
@@ -75,5 +80,64 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
       bars([[L('niet gevonden', 'not found'), 80, '6'], [L('feit fout', 'wrong fact'), 40, '3'], [L('geweigerd', 'refused'), 13, '1']], 14, 32)],
     [['Mensen halen 80, de toepassing 82: al een hulp.', 'People get 80, the application 82: already a help.'],
       bars([[L('kaal model', 'bare model'), 70, '58%', 'weak'], [L('mensen', 'people'), 96, '80%'], [L('toepassing', 'application'), 98, '82%']], 14, 32)],
+  ],
+
+  /* ---------- Hoe AI werkt (keuze Rene 20 dec: dit pad helemaal uitbreiden) ---------- */
+  'ai-verhaal-overal': [
+    [['Een model rekent mee bij je bank, je route, je mail en je camera.', 'A model calculates along with your bank, your route, your email and your camera.'],
+      tag(8, 14, 104, L('betaling', 'payment')) + tag(128, 14, 104, L('route', 'route')) + tag(8, 62, 104, 'mail') + tag(128, 62, 104, 'camera') +
+      dot(60, 48, 'hot', 4) + dot(180, 48, 'hot', 4) + dot(60, 96, 'hot', 4) + dot(180, 96, 'hot', 4)],
+    [['Eerst het geluid in stukjes, dan klanken, woorden en leestekens.', 'First the sound in pieces, then sounds, words and punctuation.'],
+      wave(10, 30, 220, 12, 8) + Array.from({ length: 7 }, (_, i) => line('M' + (36 + i * 28) + ' 14V46', 'w dash')).join('') + arrow(120, 52, 120, 66) + tag(40, 72, 160, L('goede morgen.', 'good morning.'), 'code')],
+  ],
+  'ai-verhaal-van-schakelaar-tot-neuron': [
+    [['Een zenuwcel krijgt seintjes van duizenden andere.', 'A nerve cell gets signals from thousands of others.'],
+      dot(120, 60, 'part', 16) + [[30, 20], [24, 60], [30, 100], [70, 10], [70, 110]].map(([x, y]) => line('M' + x + ' ' + y + 'L108 60', 'w')).join('') + line('M136 60H220', 'sig') + dot(220, 60, 'hot', 4)],
+    [['Geen harde stap, maar een zachte kromme.', 'Not a hard step, but a soft curve.'],
+      line('M20 104H228M20 104V12', 'w fine') + line('M20 96H124V24H228', 'w dash') + line('M20 95C100 95 100 26 124 25S200 24 228 24', 'sig') + tx(150, 70, '0,7', 'small')],
+  ],
+  'ai-verhaal-van-schaakcomputer-tot-chatbot': [
+    [['Na 2022: kijken, luisteren, nadenken en zelf iets doen.', 'After 2022: looking, listening, thinking and doing things.'],
+      tag(8, 20, 104, L('tekst', 'text'), 'code') + tag(128, 20, 104, L('plaatjes', 'pictures')) + tag(8, 60, 104, L('geluid', 'sound')) + tag(128, 60, 104, L('nadenken', 'thinking'))],
+    [['Go werd tien jaar eerder gehaald dan verwacht.', 'Go was reached ten years earlier than expected.'],
+      line('M20 80H228', 'w') + [2015, 2016, 2025].map((j, i) => line('M' + [40, 70, 200][i] + ' 74V86', 'w') + tx([40, 70, 200][i], 104, String(j), 'mid tiny')).join('') +
+      tag(150, 30, 80, L('verwacht', 'expected')) + tag(30, 30, 80, L('gehaald', 'reached'), 'code') + arrow(70, 52, 70, 72) + arrow(190, 52, 200, 72)],
+  ],
+  'ai-leer-een-cijfer': [
+    [['Zeventigduizend cijfers van 28 bij 28 vakjes.', 'Seventy thousand digits of 28 by 28 squares.'],
+      Array.from({ length: 10 }, (_, i) => box(8 + i * 23, 30, 20, 26, 'paper', 3) + tx(18 + i * 23, 48, String(i), 'mid small')).join('') + tx(120, 90, '28 × 28 = 784', 'mid small')],
+    [['Een netwerk las de bedragen op cheques.', 'A network read the amounts on cheques.'],
+      box(20, 24, 200, 70, 'paper', 4) + line('M34 80H150', 'w fine') + box(156, 60, 52, 24, 'code', 3) + tx(182, 77, '€ 75', 'mid small codetx') + line('M34 44H110', 'w fine')],
+    [['Ver van alle voorbeelden: zeg liever weet ik niet.', 'Far from all examples: better say I do not know.'],
+      dot(50, 40, 'part', 6) + dot(70, 70, 'part', 6) + tx(60, 104, '0', 'mid small') + dot(170, 40, 'part', 6) + dot(190, 66, 'part', 6) + tx(180, 104, '1', 'mid small') +
+      line('M120 20l-14 14h6v14h16v-14h6z', 'w') + tx(120, 70, '?', 'mid big')],
+  ],
+  'ai-wat-is-ai': [
+    [['AI, daarin machinaal leren, daarin deep learning.', 'AI, inside it machine learning, inside that deep learning.'],
+      '<ellipse cx="120" cy="60" rx="110" ry="54" class="paper"/><ellipse cx="140" cy="66" rx="76" ry="38" class="part"/><ellipse cx="160" cy="72" rx="40" ry="20" class="code"/>' +
+      tx(42, 30, 'AI', 'mid small') + tx(100, 56, L('leren', 'learning'), 'mid tiny') + tx(160, 76, 'deep', 'mid tiny codetx')],
+    [['Een vaste regel, of een regel geleerd uit dagen thuis.', 'A fixed rule, or a rule learned from days at home.'],
+      box(20, 30, 80, 60, 'part', 8) + tx(60, 66, '20°', 'mid') + box(140, 30, 80, 60, 'part', 8) + line('M150 76L168 60L186 70L210 44', 'sig')],
+    [['Heeft het iets geleerd, en waaruit?', 'Has it learned something, and from what?'],
+      box(30, 30, 110, 60, 'part', 8) + tag(60, 48, 50, 'AI', 'code') + tx(190, 70, '?', 'mid big')],
+  ],
+  'ai-wat-is-een-model': [
+    [['Wind is geen ingang, dus het model weet er niets van.', 'Wind is not an input, so the model knows nothing about it.'],
+      tag(8, 14, 60, L('zon', 'sun')) + tag(8, 44, 60, L('warm', 'warm')) + tag(8, 74, 60, L('regen', 'rain')) + box(110, 36, 50, 48, 'chip', 6) +
+      arrow(68, 25, 108, 50) + arrow(68, 55, 108, 60) + arrow(68, 85, 108, 70) + wave(176, 30, 50, 6, 3, 'w dash') + wave(176, 44, 50, 6, 3, 'w dash')],
+    [['Van vier getallen tot honderden miljarden.', 'From four numbers to hundreds of billions.'],
+      bars([[L('fiets', 'cycling'), 2, '4'], [L('cijfers', 'digits'), 30, '100.000'], [L('telefoon', 'phone'), 60, L('miljoenen', 'millions')], [L('taalmodel', 'LLM'), 96, L('miljarden', 'billions')]], 8, 28)],
+    [['Vaste getallen, en dan een trekking uit de kansen.', 'Fixed numbers, and then a draw from the probabilities.'],
+      box(14, 40, 60, 40, 'chip', 6) + arrow(74, 60, 96, 60) + box(100, 30, 60, 10, 'bar strong', 2) + box(100, 50, 36, 10, 'bar strong', 2) + box(100, 70, 16, 10, 'bar strong', 2) +
+      box(186, 44, 32, 32, 'paper', 6) + dot(196, 54, 'part', 3) + dot(208, 66, 'part', 3)],
+  ],
+  'ai-oefenen-en-toetsen': [
+    [['Dezelfde patiënt in beide stapels: het model herkent de patiënt.', 'The same patient in both piles: the model recognises the patient.'],
+      box(20, 20, 80, 80, 'part', 6) + tx(60, 112, L('oefenen', 'practice'), 'mid tiny') + box(140, 20, 80, 80, 'part', 6) + tx(180, 112, L('toets', 'test'), 'mid tiny') +
+      box(70, 40, 20, 20, 'hot', 3) + box(150, 40, 20, 20, 'hot', 3) + line('M90 50H150', 'sig dash')],
+    [['Met meer toetsvoorbeelden wordt de marge kleiner.', 'With more test examples the margin gets smaller.'],
+      tx(40, 36, 'n = 100', 'mid tiny') + line('M84 30H216', 'w fine') + box(102, 24, 96, 12, 'bar weak', 3) + tx(40, 80, 'n = 1000', 'mid tiny') + line('M84 74H216', 'w fine') + box(136, 68, 30, 12, 'bar strong', 3) + line('M150 16V96', 'w dash') + tx(150, 112, '90%', 'mid tiny')],
+    [['Vijf stapels, elke stapel een keer de toets.', 'Five piles, every pile the test once.'],
+      Array.from({ length: 5 }, (_, r) => Array.from({ length: 5 }, (_, c) => box(40 + c * 34, 8 + r * 21, 30, 16, r === c ? 'code' : 'part', 3)).join('')).join('')],
   ],
 };
