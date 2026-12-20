@@ -1821,7 +1821,7 @@ export const ui: Record<string, string> = {
   'je bouwt op je prikbord': "you build on your board",
   'je doet het op je scherm': "you do it on your screen",
   'Bouw je eigen computer': "Build your own computer",
-  'Bèta': "Beta",
+  'Versie': "Version",
   'Lees meer bij Leren': "Read more under Learn",
   'bord': "board",
   'Op de site': "On the site",
