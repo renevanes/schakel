@@ -889,4 +889,57 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
     [['Elk puntje is drie vakjes: rood, groen en blauw.', 'Every dot is three cells: red, green and blue.'],
       Array.from({ length: 3 }, (_, p) => ['#d33', '#3a3', '#36d'].map((c, i) => '<rect x="' + (40 + p * 56 + i * 16) + '" y="30" width="14" height="50" rx="2" fill="' + c + '"/>').join('')).join('') + tx(120, 104, L('pixel = 3 subpixels', 'pixel = 3 subpixels'), 'mid tiny')],
   ],
+  'vak-de-wetten-van-stroom': [
+    [['Elk lampje zijn eigen stroomrem, dan krijgt elk zijn deel.', 'Each light its own resistor, then each gets its share.'],
+      line('M30 20H210M30 20V100M210 20V100', 'w') + [70, 170].map((x) => box(x - 8, 34, 16, 26, 'part', 2) + line('M' + x + ' 20V34M' + x + ' 60V72', 'w') + dot(x, 82, 'hot', 9) + line('M' + x + ' 92V100', 'w')).join('') + line('M30 100H210', 'w') + tx(120, 116, L('twee remmen', 'two resistors'), 'mid tiny')],
+  ],
+  'vak-hoe-snel-kan-een-schakeling': [
+    [['Een poort is trager als hij heet is of de spanning laag.', 'A gate is slower when it is hot or the voltage is low.'],
+      bars([[L('koel', 'cool'), 30, '7 ns'], [L('warm', 'warm'), 64, '15 ns'], [L('heet', 'hot'), 100, '23 ns', 'weak']], 14, 32)],
+  ],
+  'vak-poorten-van-binnen': [
+    [['De helft van de spanning kost een kwart van de energie.', 'Half the voltage costs a quarter of the energy.'],
+      bars([['5 V', 100, '100%'], ['2,5 V', 25, '25%'], ['1 V', 4, '4%']], 14, 32)],
+  ],
+  'vak-rekenen-met-poorten': [
+    [['Met alleen NEN maak je NIET, EN en OF.', 'With only NAND you make NOT, AND and OR.'],
+      tag(10, 14, 64, L('NEN', 'NAND'), 'chip') + tx(96, 29, '→', 'mid') + tag(118, 14, 50, L('NIET', 'NOT')) + tag(118, 48, 50, L('EN', 'AND')) + tag(118, 82, 50, L('OF', 'OR')) + tx(200, 29, '1×', 'mid tiny') + tx(200, 63, '2×', 'mid tiny') + tx(200, 97, '3×', 'mid tiny')],
+  ],
+  'vak-spanning-aan-het-eind': [
+    [['Een dunne lange kabel: van 5 volt blijft 3,8 over.', 'A thin long cable: of 5 volts 3.8 remain.'],
+      box(14, 44, 40, 32, 'chip', 4) + tx(34, 64, '5 V', 'mid tiny chiptx') + line('M54 54H186M54 66H186', 'w fine') + box(186, 34, 34, 52, 'screen', 6) + tx(203, 104, '3,8 V', 'mid tiny') + tx(120, 46, L('2 m dun draadje', '2 m thin wire'), 'mid tiny')],
+  ],
+  'vak-condensatoren-en-tijd': [
+    [['Een blokje mag beide kanten op, een buisje heeft een streep voor de min.', 'A block can go either way, a tube has a stripe for the minus.'],
+      box(40, 40, 40, 30, 'code', 4) + line('M50 70V96M70 70V96', 'w') + box(150, 20, 46, 60, 'part', 8) + box(150, 20, 12, 60, 'bar strong', 4) + line('M160 80V100M186 80V96', 'w') + tx(156, 114, '−', 'mid small') + tx(186, 114, '+', 'mid small')],
+  ],
+  'vak-geheugen-en-bussen': [
+    [['Eerst het adres, dan aan de beurt en uitgang aan: het getal komt op de bus.', 'First the address, then enable and output on: the number appears on the bus.'],
+      tx(8, 24, L('adres', 'address'), 'tiny') + line('M60 22H90L96 14H226M60 14H90L96 22', 'sig') + tx(8, 54, 'CE', 'tiny') + line('M60 46H110V54H226', 'sig') + tx(8, 84, 'OE', 'tiny') + line('M60 76H130V84H226', 'sig') + tx(8, 112, L('getal', 'data'), 'tiny') + line('M60 108H180L186 100H226M180 100L186 108', 'sig hot')],
+  ],
+  'vak-het-lampje-dimmen': [
+    [['Snel aan en uit: de motor krijgt gemiddeld minder kracht.', 'Fast on and off: the motor gets less force on average.'],
+      line('M20 90H40V40H60V90H80V40H100V90H120V40H140V90H160V40H180V90H200', 'sig') + line('M20 66H200', 'w dash') + tx(214, 70, L('gem.', 'avg.'), 'mid tiny')],
+  ],
+  'vak-lading-als-buffer': [
+    [['Een supercondensator vangt de remenergie op en geeft hem terug.', 'A supercapacitor catches the braking energy and gives it back.'],
+      box(20, 50, 90, 40, 'part', 8) + dot(40, 92, 'paper', 8) + dot(90, 92, 'paper', 8) + arrow(114, 64, 150, 64) + arrow(150, 76, 114, 76) + Array.from({ length: 3 }, (_, i) => box(160 + i * 22, 44, 18, 40, 'chip', 6)).join('') + tx(120, 30, L('remmen · optrekken', 'brake · accelerate'), 'mid tiny')],
+  ],
+  'vak-van-woorden-naar-opdrachtgetallen': [
+    [['Het vertaalprogramma vult zelf het adres van begin in.', 'The translator fills in the address of start by itself.'],
+      tag(14, 14, 100, L('begin: Laad 14', 'start: Load 14'), 'code') + tag(14, 44, 100, L('Toon', 'Show'), 'code') + tag(14, 74, 100, L('Spring begin', 'Jump start'), 'code') + arrow(120, 85, 150, 85) + tag(156, 74, 70, '6 · 16 + 0', 'chip') + line('M118 85C140 85 140 25 118 25', 'w dash')],
+  ],
+  'vak-chips-die-met-elkaar-praten': [
+    [['Let op, nummer 48 lezen, ik ben er, twee bytes, klaar.', 'Attention, read number 48, I am here, two bytes, done.'],
+      ['S', '0x91', 'A', 'MSB', 'A', 'LSB', 'P'].map((s, i) => tag(8 + i * 32, 46, 30, s, i === 0 || i === 6 ? 'chip' : s === 'A' ? 'part' : 'code')).join('') + tx(120, 100, L('één gesprek op twee draden', 'one conversation on two wires'), 'mid tiny')],
+  ],
+  'vak-printplaten': [
+    [['Per laag een tekening en een lijst met gaatjes: de fabriek doet de rest.', 'A drawing per layer and a list of holes: the factory does the rest.'],
+      [0, 1, 2].map((i) => box(20 + i * 12, 20 + i * 12, 80, 60, i === 2 ? 'code' : 'paper', 4)).join('') + arrow(132, 70, 166, 70) + box(172, 40, 50, 60, 'part', 6) + tx(197, 74, '5×', 'mid small')],
+  ],
+  'vak-toestandsmachines': [
+    [['Ook een vergeten toestand krijgt een pijl terug naar het begin.', 'A forgotten state also gets an arrow back to the start.'],
+      dot(40, 60, 'part', 16) + tx(40, 64, L('begin', 'start'), 'mid tiny') + dot(120, 30, 'part', 14) + dot(120, 90, 'part', 14) + arrow(56, 54, 104, 34) + arrow(120, 46, 120, 74) + arrow(104, 86, 56, 66) +
+      dot(200, 60, 'paper', 16) + tx(200, 64, '?', 'mid small') + line('M190 74C170 122 60 122 44 76', 'sig hot')],
+  ],
 };

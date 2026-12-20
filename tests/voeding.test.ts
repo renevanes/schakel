@@ -3,6 +3,7 @@ import { APP_LESSONS } from '../src/content/apparaten-lessen';
 import { VAK_LESSONS } from '../src/content/vak-lessen';
 import { VOEDING_PROEVEN, uitkomstVoeding, type ProefNaam } from '../src/content/voeding-lessen';
 import { VAK_ART } from '../src/lesson-art-vak';
+import { UITBREIDING_ART } from '../src/lesson-art-uitbreiding';
 
 const VOEDING = ['vak-spanning-aan-het-eind', 'vak-lading-als-buffer', 'vak-het-lampje-dimmen'];
 const VOEDING_LESSEN = VAK_LESSONS.filter((l) => VOEDING.includes(l.slug));
@@ -15,7 +16,7 @@ describe('Voeding van een schakeling', () => {
     expect(VOEDING_LESSEN).toHaveLength(3);
     for (const lesson of VOEDING_LESSEN) {
       expect(APP_LESSONS.some((l) => l.slug === lesson.slug)).toBe(false);
-      expect(VAK_ART[lesson.slug]).toHaveLength(lesson.cards.length);
+      expect(VAK_ART[lesson.slug].length + (UITBREIDING_ART[lesson.slug]?.length ?? 0)).toBe(lesson.cards.length);
       expect(lesson.quiz[0].opts).toHaveLength(4);
       expect(VOEDING_PROEVEN[lesson.widget.w as ProefNaam].standen.filter(s => uitkomstVoeding(lesson.widget.w as ProefNaam, s.value).gelukt)).toHaveLength(1);
     }
