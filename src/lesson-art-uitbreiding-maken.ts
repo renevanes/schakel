@@ -50,4 +50,46 @@ export const UITBREIDING_MAKEN: Record<string, Art[]> = {
     [['Warmer is sneller.', 'Warmer is faster.'],
       bars([['0 °C', 66, '331 m/s'], ['20 °C', 86, '343 m/s', 'hot'], ['40 °C', 106, '355 m/s']], 14, 32)],
   ],
+  'maak-hoe-een-robot-een-lijn-ziet': [
+    [['Wit meten, zwart meten, de grens in het midden.', 'Measure white, measure black, the limit in the middle.'],
+      bars([[L('wit', 'white'), 110, '900', 'part'], [L('grens', 'limit'), 62, '500', 'hot'], [L('zwart', 'black'), 14, '100', 'chip']], 14, 32)],
+    [['Een beetje bijsturen bij een beetje afwijken.', 'Steer a little for a little drift.'],
+      box(110, 10, 20, 100, 'chip', 2) + line('M60 110Q80 60 116 40Q124 30 120 10', 'sig') + line('M190 110Q150 80 118 60Q140 40 100 10', 'w fine')],
+  ],
+  'data-grafiek-lezen': [
+    [['Het schuivende gemiddelde is rustiger, maar loopt iets achter.', 'The moving average is calmer, but lags a little.'],
+      line('M10 80L30 60L50 90L70 50L90 70L110 40L130 60L150 30L170 50L190 20L210 40L230 15', 'w fine') + line('M10 80C60 72 110 56 150 44S210 28 230 24', 'sig hot')],
+    [['Een lijn voor tijd, staafjes om te vergelijken.', 'A line for time, bars to compare.'],
+      line('M14 90L40 70L66 76L92 40', 'sig') + line('M14 100H100', 'w fine') + [0, 1, 2].map((i) => box(130 + i * 34, 100 - [50, 70, 30][i], 24, [50, 70, 30][i], ['on', 'hot', 'part'][i], 2)).join('') + line('M124 100H230', 'w fine')],
+  ],
+  'data-hoe-een-database-zoekt': [
+    [['Elk register moet bij elke nieuwe regel bijgewerkt worden.', 'Every index must be updated with every new line.'],
+      box(14, 30, 70, 70, 'paper', 3) + [40, 52, 64, 76, 88].map((y) => line('M20 ' + y + 'H78', 'w fine')).join('') + [0, 1, 2].map((i) => box(120 + i * 38, 40, 30, 50, 'chip', 3)).join('') + arrow(88, 64, 116, 64, 'arrow hot')],
+    [['Bestellingen wijzen met een nummer naar de klant.', 'Orders point to the customer with a number.'],
+      box(14, 20, 90, 80, 'paper', 3) + [36, 56, 76].map((y) => tag(20, y - 10, 78, '#17', 'part')).join('') + box(146, 40, 80, 40, 'chip', 4) + tx(186, 64, L('klant 17', 'customer 17'), 'mid tiny chiptx') + arrow(100, 47, 142, 58)],
+  ],
+  'data-tabellen-en-valkuilen': [
+    [['Twee keer zoveel: van 1 naar 2 op de tienduizend.', 'Twice as much: from 1 to 2 in ten thousand.'],
+      Array.from({ length: 200 }, (_, i) => box(14 + (i % 25) * 8.6, 14 + Math.floor(i / 25) * 11, 6, 8, i === 0 || i === 101 ? 'hot' : 'part', 1)).join('')],
+    [['33 plus 33 plus 33 is 99.', '33 plus 33 plus 33 is 99.'],
+      [0, 1, 2].map((i) => box(20 + i * 60, 40, 54, 36, 'paper', 3) + tx(47 + i * 60, 63, '33', 'mid small')).join('') + tx(214, 63, '99', 'mid small')],
+  ],
+  'data-tekens-en-emojis': [
+    [['Drie figuurtjes met onzichtbare lijm ertussen worden één plaatje.', 'Three figures with invisible glue in between become one picture.'],
+      [30, 80, 130].map((x, i) => dot(x, 44, 'part', 12) + box(x - 10, 58, 20, 26, 'part', 4) + (i < 2 ? tx(x + 25, 60, '+', 'mid small') : '')).join('') + arrow(150, 60, 180, 60) + box(186, 36, 44, 48, 'chip', 6)],
+    [['Twee bytes van de é, gelezen als twee losse tekens.', 'Two bytes of é, read as two separate characters.'],
+      bit(40, 30, 'C3', 'code') + bit(62, 30, 'A9', 'code') + arrow(90, 40, 130, 40) + tag(140, 28, 80, 'Ã ©', 'part') + tag(40, 76, 60, 'é', 'part')],
+  ],
+  'maak-waarom-een-motor-een-schakelaar-nodig-heeft': [
+    [['Vier schakelaars als een H, de motor in het midden.', 'Four switches like an H, the motor in the middle.'],
+      line('M60 14V106M180 14V106M60 60H100M140 60H180', 'w') + '<circle cx="120" cy="60" r="20" class="part"/>' + tx(120, 64, 'M', 'mid small') + [[60, 34], [180, 34], [60, 86], [180, 86]].map(([x, y], i) => box(x - 10, y - 10, 20, 20, i === 0 || i === 3 ? 'hot' : 'paper', 3)).join('')],
+    [['Een spoeltje trekt het schakelaartje aan: klik.', 'A coil pulls the switch: click.'],
+      box(30, 40, 50, 40, 'chip', 4) + [0, 1, 2, 3].map((i) => line('M' + (36 + i * 10) + ' 40V80', 'w fine')).join('') + line('M100 70L150 50M150 50h40M100 70h-10', 'w') + dot(190, 50, 'hot', 4) + tx(130, 30, L('klik', 'click'), 'mid tiny')],
+  ],
+  'maak-een-servo-draait-tot-een-hoek': [
+    [['Twee keer zo lang armpje: de helft tillen.', 'Arm twice as long: lift half.'],
+      box(20, 50, 40, 30, 'chip', 4) + line('M40 64H120', 'w') + box(110, 72, 20, 20, 'hot', 2) + line('M40 64H210', 'w fine') + box(200, 72, 14, 14, 'hot', 2) + tx(120, 110, '1 cm', 'mid tiny') + tx(207, 110, '2 cm', 'mid tiny')],
+    [['Een wiebelend pulsje laat de servo trillen.', 'A wobbly pulse makes the servo jitter.'],
+      line('M14 90H40V50H70V90H110V50H144V90H180V50H206V90H226', 'sig') + line('M70 44V96M144 44V96M206 44V96', 'w fine')],
+  ],
 };
