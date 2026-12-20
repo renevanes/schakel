@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.3",
+    "date": "2026-12-20",
+    "changes": [
+      "Lessen is nu een bibliotheek met alle lessen op één plek: zoek een les op naam, doel, hoofdstuk, pad of begrip.",
+      "In Lessen filter je op onderwerp, niveau (Kennismaken, Kern of Verdieping), duur, lesvorm en beroep, en zie je bij elke keuze hoeveel lessen erbij horen.",
+      "Een lijst met filters heeft een eigen adres, zodat je hem kunt delen.",
+      "De paden en routes staan in Lessen nu onder de tabs Paden en Routes.",
+      "Op het scherm van een onderwerp brengt Alle lessen hierover je naar de bibliotheek met dat onderwerp gekozen.",
+      "Nieuw pad Energie en elektriciteit: van waar energie vandaan komt tot het stroomnet en de elektromotor.",
+      "Nieuw hoofdstuk Wat energie is: vormen van energie, de joule, vermogen in watt, rendement en waar het verlies heen gaat.",
+      "Nieuw hoofdstuk Warmte: warmte en temperatuur, geleiding, stroming en straling, isoleren en de warmtepomp.",
+      "Batterijen, Stroom in huis, Zon en wind, Magneten en motoren en Energie uitgerekend staan nu in het pad Energie en elektriciteit; je voortgang blijft bewaard.",
+      "Op Start staat het nieuwe onderwerp Energie, met de vraag hoe stroom van de windmolen in je stopcontact komt."
+    ]
+  },
+  {
     "version": "1.2",
     "date": "2026-12-20",
     "changes": [
