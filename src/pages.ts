@@ -36,7 +36,6 @@ import { recentQuestion } from './lesson-links';
 import { kruimelTekst, thuisVan } from './les-plek';
 import { questionArt, signalLamp } from './start-art';
 import { questionByKey, questionSeries, seriesProgress } from './question-series';
-import { routeSection } from './route-page';
 import { LEVELS, levelName, levelOf } from './levels';
 import { lookedOpen } from './lesson-progress';
 import { KIJK, OUDE_HOOFDSTUKKEN, OUDE_PADEN, PATHS, type PathDef, STATUS_ORDER, isExtra, sectionKey, aboutHours, itemMinutes, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths';
@@ -221,13 +220,12 @@ function pathNowCard(): string {
 }
 
 /**
- * Lessen: je pad nu, de routes en alle paden (plan Schakel 1.0 fase 2, keuze Rene 20 dec 2026). Herhalen, de puzzel van de dag
+ * De tab Paden op Lessen: je pad nu, alle paden en Oefenen en proberen (plan Schakel 1.0 fase 2, keuze Rene 20 dec 2026).
+ * Lessen zelf is de bibliotheek (src/bibliotheek.ts); de routes staan in de tab Routes. Herhalen, de puzzel van de dag
  * en je bouwpas staan in Mijn voortgang; Waar begin ik? en de Samenhangskaart zijn opgegaan in de onderwerpen op Start.
  */
-export function renderLearn(): void {
-  view.innerHTML =
-    '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een route rond één vraag, of een pad dat bij het begin begint. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p></section>' +
-    pathNowCard() + routeSection('h2') + '<section class="stack"><h2>' + t('Alle paden') + '</h2>' + pathGroups('h3', 'leren') + '</section>' +
+export function learnPaths(): string {
+  return pathNowCard() + '<section class="stack"><h2>' + t('Alle paden') + '</h2>' + pathGroups('h3', 'leren') + '</section>' +
     '<section class="stack"><h2>' + t('Oefenen en proberen') + '</h2><ul class="tiles">' +
     '<li><a href="#proefbord">' + uiIcon('bouwen') + '<span><b>' + t('Proefbord') + '</b><small>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</small></span></a></li>' +
     '<li><a href="#samen">' + uiIcon('profiel') + '<span><b>' + t('Samen maken') + '</b><small>' + (ZONDER_DIENSTEN ? t('Uitdagingen en je eigen programma delen met een link of QR-code') : t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code')) + '</small></span></a></li></ul></section>';
@@ -307,7 +305,7 @@ export function renderPath(arg: string, selected?: number): void {
   /* Rekenen met lampjes was eerst een eigen pad; het is nu een extra route in Computer bouwen. */
   if (key === 'rekenen') { location.replace('#hoofdstuk-' + REKEN_CHAPTER_ID); return; }
   /* De veiligheidsdelen van Netwerk staan sinds 18 dec 2026 in het pad Beveiliging (hoofdstuk Jezelf beschermen). Grote hoofdstukken zijn toen in delen gesplitst. */
-  const verhuisd: Record<string, string> = { 'netwerk/13-2': 'beveiliging/39-1', 'netwerk/13-3': 'beveiliging/39-2', 'netwerk/13-6': 'beveiliging/39-4', 'samenstellen/11-2': 'samenstellen/11-1', 'computer/9': 'computer/9-1', 'computer/16': 'computer/16-1', 'computer/18': 'computer/18-1', 'computer/26': 'computer/26-1', 'computer/30': 'computer/30-1', 'ruimtevaart/38': 'ruimtevaart/38-1' };
+  const verhuisd: Record<string, string> = { 'netwerk/13-2': 'beveiliging/39-1', 'netwerk/13-3': 'beveiliging/39-2', 'netwerk/13-6': 'beveiliging/39-4', 'samenstellen/11-2': 'samenstellen/11-1', 'computer/9': 'computer/9-1', 'computer/16': 'computer/16-1', 'computer/18': 'computer/18-1', 'computer/26': 'computer/26-1', 'computer/30': 'computer/30-1', 'ruimtevaart/38': 'ruimtevaart/38-1', 'apparaten/29-6': 'energie/42-3', 'apparaten/29-13': 'energie/42-4', 'apparaten/29-14': 'energie/42-5', 'apparaten/29-7': 'energie/42-6', 'apparaten/29-12': 'energie/42-7' };
   if (verhuisd[arg]) { location.replace('#pad-' + verhuisd[arg]); return; }
   /* De vijf bordjespaden (Programmeren, Robots, Sensoren, Pico, ESP32) zijn sinds 18 dec 2026 samen het pad Zelf apparaten maken. */
   if (OUDE_PADEN.includes(key)) { const ch = sub0 && OUDE_HOOFDSTUKKEN[key + '/' + sub0]; location.replace('#pad-maken' + (ch ? '/' + ch : '')); return; }

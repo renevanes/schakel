@@ -4,20 +4,24 @@ import { UI_RUIMTEVAART } from './en-ui-ruimtevaart';
 import { UI_ORGANISATIE } from './en-ui-organisatie';
 import { UI_DRAADLOOS } from './en-ui-draadloos';
 import { UI_ENERGIE_VAK } from './en-ui-energie-vak';
+import { UI_ENERGIE } from './en-ui-energie';
 import { UI_WEB } from './en-ui-web';
 import { UI_VERDIEPING } from './en-ui-verdieping';
 import { UI_AI_SCHAAL } from './en-ui-ai-schaal';
 import { UI_AI_DIEP } from './en-ui-ai-diep';
+import { UI_BIBLIOTHEEK } from './en-ui-bibliotheek';
 export const ui: Record<string, string> = {
   ...UI_BEVEILIGING,
   ...UI_RUIMTEVAART,
   ...UI_ORGANISATIE,
   ...UI_DRAADLOOS,
   ...UI_ENERGIE_VAK,
+  ...UI_ENERGIE,
   ...UI_WEB,
   ...UI_VERDIEPING,
   ...UI_AI_SCHAAL,
   ...UI_AI_DIEP,
+  ...UI_BIBLIOTHEEK,
   "Uitdagingen en je eigen programma delen met een link of QR-code": "Challenges and sharing your own program with a link or QR code",
   "Dit is Schakel als pakket voor organisaties. De site staat helemaal in deze map en je voortgang alleen in deze browser. Schakel haalt niets op bij andere adressen en stuurt niets weg: geen statistiek, geen reacties, geen chatmaatje en geen accounts.": "This is Schakel as a package for organisations. The whole site is in this folder and your progress only in this browser. Schakel fetches nothing from other addresses and sends nothing away: no statistics, no comments, no chat buddy and no accounts.",
   "De code en alle lessen zijn openbaar onder de MIT-licentie, copyright ESAPE Holding BV.": "The code and all lessons are public under the MIT license, copyright ESAPE Holding BV.",
@@ -159,7 +163,6 @@ export const ui: Record<string, string> = {
   "Een heel rondje is 360 graden en 200 stappen.": "A whole turn is 360 degrees and 200 steps.",
   " stappen van 1,8 graad is ": " steps of 1.8 degrees is ",
   "Tel de pulsjes, en je weet precies waar hij staat.": "Count the pulses, and you know exactly where it is.",
-  "Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien, waar de stroom vandaan komt, hoe een motor draait, hoe apparaten in huis werken en wat er in je telefoon zit.": "You now know how sound and pictures become numbers, how a screen shows them, where electricity comes from, how a motor turns, how appliances at home work and what is inside your phone.",
   " ml water op ": " ml of water at ",
   " watt: hoe lang?": " watts: how long?",
   " seconden": " seconds",

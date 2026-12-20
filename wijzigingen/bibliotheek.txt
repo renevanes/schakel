@@ -1,0 +1,5 @@
+Lessen is nu een bibliotheek met alle lessen op één plek: zoek een les op naam, doel, hoofdstuk, pad of begrip.
+In Lessen filter je op onderwerp, niveau (Kennismaken, Kern of Verdieping), duur, lesvorm en beroep, en zie je bij elke keuze hoeveel lessen erbij horen.
+Een lijst met filters heeft een eigen adres, zodat je hem kunt delen.
+De paden en routes staan in Lessen nu onder de tabs Paden en Routes.
+Op het scherm van een onderwerp brengt Alle lessen hierover je naar de bibliotheek met dat onderwerp gekozen.

@@ -67,6 +67,12 @@ const scenes = {
     <rect x="54" y="14" width="90" height="62" rx="8" fill="${ink}"/><path d="M90 27l23 13-23 13Z" fill="#fff"/>
     <path d="M66 64h65" stroke="#748c9a" stroke-width="4"/><path class="sq-progress" d="M66 64h48" stroke="${aqua}" stroke-width="4"/>
     <path d="M148 58c-14-14-29 3-17 15l17 15 17-15c12-12-3-29-17-15Z" fill="${coral}"/>`,
+  stroom: `<path d="M46 88l3-54h2l3 54Z" fill="#fff"/><path d="M54 80H131" stroke-width="3"/>${dots(66,80,5,14)}
+    <g class="sq-fan"><circle cx="50" cy="34" r="27" stroke="none"/>
+    ${[0,120,240].map((a) => `<path transform="rotate(${a} 50 34)" d="M50 34q6-13 0-27q-6 15 0 27Z" fill="${blue}"/>`).join('')}
+    <circle cx="50" cy="34" r="4" fill="${gold}"/></g>
+    <rect x="128" y="30" width="50" height="50" rx="10" fill="${ink}"/><rect x="132" y="26" width="50" height="50" rx="10" fill="${gold}"/>
+    <circle cx="157" cy="51" r="16" fill="#fff"/><circle cx="151" cy="51" r="3" fill="${ink}"/><circle cx="163" cy="51" r="3" fill="${ink}"/>`,
 };
 
 export type QuestionArt = keyof typeof scenes;

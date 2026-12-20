@@ -561,7 +561,7 @@ export const LEER_ROUTES: LeerRoute[] = [
     ],
   },
   {
-    key: 'energie-en-slim-wonen', icon: 'plant', kleur: 'apparaten',
+    key: 'energie-en-slim-wonen', icon: 'plant', kleur: 'energie',
     title: ['Energie en slim wonen', 'Energy and smart living'],
     vraag: ['Waar komt de stroom in huis vandaan, en hoe stuur je apparaten slim aan zonder cloud?', 'Where does power at home come from, and how do you steer appliances smartly without a cloud?'],
     doel: ['Je begrijpt batterijen, zonnepanelen, het stroomnet, de slimme meter en apparaten in huis, en je ziet hoe je met sensoren en wifi zelf slim regelt.', 'You understand batteries, solar panels, the power grid, the smart meter and home appliances, and see how to steer them smartly with sensors and wifi.'],

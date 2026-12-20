@@ -11,7 +11,7 @@ import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import type { PcLesson, Words } from './content/pc-lessen';
-import { MAAK_CHAPTER_ID, AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
+import { MAAK_CHAPTER_ID, AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, ENERGIE_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
 import { KIJK_LOAD } from './content/kijk-index';
 import { lang, t } from './i18n';
 import { lessonHref, readLessonAddress } from './lesson-links';
@@ -19,7 +19,7 @@ import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './conten
 
 /** Kleur van een tegel of route: een pad, of de kleur van een oud bordjespad (styles.css --pad-*). */
 export type PadKleur = PathKey | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32';
-export type PathKey = 'computer' | 'maken' | 'ai' | 'samenstellen' | 'netwerk' | 'apparaten' | 'beveiliging' | 'ruimtevaart';
+export type PathKey = 'computer' | 'maken' | 'ai' | 'samenstellen' | 'netwerk' | 'apparaten' | 'beveiliging' | 'ruimtevaart' | 'energie';
 
 export interface PathDef {
   key: PathKey;
@@ -81,9 +81,15 @@ export const PATHS: PathDef[] = [
     learn: t('Hoe bits over één draad gaan, hoe pakketjes hun weg vinden en hoe het internet via kabels, masten en datacenters altijd aan blijft.'), after: [],
   },  {
     key: 'apparaten', title: t('Hoe apparaten werken'), sub: t('Geluid, radio, beeld en de apparaten om je heen, van trilling tot scherm'), icon: 'sound',
-    chapters: [PV.apparaten, APP_CHAPTER_ID], extraParts: ['29-11', '29-12'], planned: [],
+    chapters: [PV.apparaten, APP_CHAPTER_ID], extraParts: ['29-11'], planned: [],
     needs: t('Alles kan op het scherm. Zet het geluid aan: bij een paar proefjes hoor je de toon die je maakt. Voor de bouwles De toonzoemer gebruik je een prikbord, het tikkerblokje (NE555), een draaiknop, een toonzoemer, een plat emmertje en twee stroomremmen.'),
     learn: t('Hoe een apparaat een trilling, een golf of licht omzet in een signaal, het verstuurt en er weer geluid of beeld van maakt.'), after: [],
+  },
+  {
+    key: 'energie', title: t('Energie en elektriciteit'), sub: t('Wat energie is, warmte, batterijen, het stroomnet en motoren'), icon: 'bolt',
+    chapters: [PV.energie, ENERGIE_CHAPTER_ID], extraParts: ['42-7'], planned: [],
+    needs: t('Alles kan op het scherm. Je hebt geen spullen nodig.'),
+    learn: t('Wat energie is en hoe ze van vorm verandert, hoe warmte reist, hoe een batterij werkt, hoe stroom van de windmolen in je stopcontact komt en hoe een motor draait.'), after: [],
   },
   {
     key: 'beveiliging', title: t('Beveiliging'), sub: t('Jezelf beschermen, geheimschrift, sleutels, certificaten en inloggen'), icon: 'shield',
@@ -304,6 +310,12 @@ export function sectionKey(item: PathItem): string {
     }
   }
   return partIndex.get(item.slug) ?? item.chapter.key;
+}
+/** De titel van het deel waar een les in staat (zoals op de padpagina), anders de titel van zijn hoofdstuk. */
+export function sectionTitle(item: PathItem): string {
+  const k = kijkOf(item.slug), key = sectionKey(item);
+  if (k?.parts) { let n = 0; for (const x of k.parts) { const nr = x.nr ?? ++n; if (k.id + '-' + nr === key) return w(x.title); } }
+  return item.chapter.title;
 }
 export const isExtra = (p: PathDef, item: PathItem): boolean => !!p.extra?.includes(+item.chapter.key) || !!p.extraParts?.includes(sectionKey(item));
 /**
