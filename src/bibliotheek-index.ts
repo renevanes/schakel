@@ -6,7 +6,7 @@
  * Lessen van organisaties komen er later bij via registerLibItems.
  */
 import type { Content } from './content/types';
-import { PATHS, codeSet, pathItems, isExtra, kijkCounts, kijkEstimate, kijkLesson, sectionKey, type PathDef, type PathItem } from './paths';
+import { PATHS, codeSet, pathItems, isExtra, kijkCounts, kijkEstimate, kijkLesson, sectionKey, sectionTitle, type PathDef, type PathItem } from './paths';
 import { EXTRA, ONDERWERPEN, PER_HOOFDSTUK, type Onderwerp, type OnderwerpKey } from './content/onderwerpen';
 import { BEROEPEN, BEROEP_EXTRA, BEROEP_PER_DEEL, type BeroepKey } from './content/beroepen';
 
@@ -86,7 +86,7 @@ function toItem(p: PathDef, it: PathItem, first: string, order: number): LibItem
   const soort: Soort = it.lesson ? 'bouwen' : code ? 'programmeren' : kijkCounts(it.slug)[2] >= 0 ? 'bouwen' : 'kijken';
   const [min, max] = it.lesson ? it.lesson.estimate : code ? (code.steps.length > 4 ? [15, 30] : [10, 20]) : kijk ? kijkEstimate(kijk) : [10, 10];
   return {
-    slug: it.slug, href: it.href, title: it.title, goal: it.goal, path: p, item: it, pathTitle: p.title, chapterKey: it.chapter.key, chapter: it.chapter.title,
+    slug: it.slug, href: it.href, title: it.title, goal: it.goal, path: p, item: it, pathTitle: p.title, chapterKey: it.chapter.key, chapter: sectionTitle(it),
     extra: isExtra(p, it), order, soort, min, max, niveau: niveauVan(p, it, first), duur: duurVan(min, max),
     onderwerpen: onderwerpenVan(p, it.chapter.key, it.slug), beroepen: beroepenVan(p, it), maker: SCHAKEL, terms: [],
   };

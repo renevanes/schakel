@@ -58,7 +58,7 @@ function tile(i: LibItem): string {
   const time = (i.min === i.max ? String(i.min) : i.min + '–' + i.max) + t(' min');
   return '<li><a href="' + i.href + '" class="lesson-row has-thumb lib-tile' + (store.done[i.slug] ? ' done' : '') + (i.path ? ' pad-' + i.path.key : '') + '">' + thumb +
     '<span class="lr-t"><b>' + i.title + '</b><small>' + i.goal + '</small>' +
-    '<span class="lib-where">' + (i.maker !== SCHAKEL ? t('Van ') + esc(i.maker) + ' · ' : '') + i.pathTitle + (i.chapter ? ' · ' + i.chapter : '') + '</span>' +
+    '<span class="lib-where">' + (i.maker !== SCHAKEL ? t('Van ') + esc(i.maker) + ' · ' : '') + i.pathTitle + (i.chapter && i.chapter !== i.pathTitle ? ' · ' + i.chapter : '') + '</span>' +
     '<span class="lib-meta">' + btnIcon('clock') + '<span>' + time + '</span><span>' + valueName('vorm', i.soort) + '</span>' + (i.niveau !== 'kern' ? '<span>' + valueName('niveau', i.niveau) + '</span>' : '') + '</span>' +
     statusChip(i.slug) + '</span></a></li>';
 }

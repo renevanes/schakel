@@ -311,6 +311,12 @@ export function sectionKey(item: PathItem): string {
   }
   return partIndex.get(item.slug) ?? item.chapter.key;
 }
+/** De titel van het deel waar een les in staat (zoals op de padpagina), anders de titel van zijn hoofdstuk. */
+export function sectionTitle(item: PathItem): string {
+  const k = kijkOf(item.slug), key = sectionKey(item);
+  if (k?.parts) { let n = 0; for (const x of k.parts) { const nr = x.nr ?? ++n; if (k.id + '-' + nr === key) return w(x.title); } }
+  return item.chapter.title;
+}
 export const isExtra = (p: PathDef, item: PathItem): boolean => !!p.extra?.includes(+item.chapter.key) || !!p.extraParts?.includes(sectionKey(item));
 /**
  * Hoe ver je bent in een pad: klaar telt gebouwd mee. Alleen de hoofdroute telt; extra routes staan apart in extra.
