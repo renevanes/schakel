@@ -1760,4 +1760,12 @@ a.next-up.is-next:hover { background: color-mix(in srgb, var(--brand) 14%, var(-
 .lesmaker-meldingen .is-fout .ic { color: #b3261e; }
 .lesmaker-meldingen .is-letop .ic { color: #8a5a00; }
 .lesmaker-ok { display: flex; gap: 6px; align-items: center; color: var(--ok); }
+/* Insturen voor de bibliotheek (src/organisatie/insturen.ts) */
+.insturen label.field > span { font-weight: 700; font-size: 0.9375rem; }
+.insturen label.field :is(input, select) { min-height: 44px; font: inherit; font-weight: 400; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); width: 100%; box-sizing: border-box; min-width: 0; }
+.insturen-les { margin: 0; min-width: 0; }
+.insturen-velden { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 14px; }
+.insturen-les:has([name=mee]:not(:checked)) .insturen-velden { display: none; }
+.insturen-klaar h2 { display: flex; gap: 8px; align-items: center; }
+.insturen-klaar h2 .ic { color: var(--ok); }
 .org-start { max-width: 56rem; }

@@ -1,0 +1,99 @@
+# Lessen die in de lesmaker zijn ingestuurd (buddy/src/lessen.ts) als pull request klaarzetten. Zie docs/insturen.md.
+# Elke ochtend, en met de hand via Run workflow. Per nieuwe inzending: de bestanden in bibliotheek/<maker>/, een regel in
+# wijzigingen/, de controle npm test -- bibliotheek-insturen, en een pull request (als concept als de controle faalt).
+# Daarna staat de inzending op de server op 'pr'. Een gemergde pull request wordt 'gepubliceerd', een gesloten 'afgewezen'.
+# Zonder het geheim MAATJE_BEHEER_SLEUTEL doet hij niets.
+name: Ingestuurde lessen
+
+on:
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: inzendingen
+  cancel-in-progress: false
+
+jobs:
+  klaarzetten:
+    name: Inzendingen naar pull requests
+    runs-on: ubuntu-latest
+    env:
+      BEHEER_SLEUTEL: ${{ secrets.MAATJE_BEHEER_SLEUTEL }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Klaar?
+        id: klaar
+        run: |
+          if [ -z "$BEHEER_SLEUTEL" ]; then
+            echo "::warning::Geheim MAATJE_BEHEER_SLEUTEL ontbreekt: geen inzendingen opgehaald."; exit 0
+          fi
+          echo "ja=ja" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        if: steps.klaar.outputs.ja == 'ja'
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        if: steps.klaar.outputs.ja == 'ja'
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Inzendingen ophalen
+        if: steps.klaar.outputs.ja == 'ja'
+        id: ophalen
+        run: |
+          echo "nieuw=$(node scripts/inzendingen.mjs ophalen nieuw "$RUNNER_TEMP/nieuw.json")" >> "$GITHUB_OUTPUT"
+          node scripts/inzendingen.mjs ophalen pr "$RUNNER_TEMP/pr.json" > /dev/null
+      - name: Status van eerdere pull requests bijwerken
+        if: steps.klaar.outputs.ja == 'ja'
+        run: |
+          jq -r '.[] | select(.pr != "") | [.id, .pr] | @tsv' "$RUNNER_TEMP/pr.json" | while IFS=$'\t' read -r id pr; do
+            staat=$(gh pr view "$pr" --json state --jq .state 2>/dev/null || echo "")
+            if [ "$staat" = "MERGED" ]; then node scripts/inzendingen.mjs status "$id" gepubliceerd > /dev/null
+            elif [ "$staat" = "CLOSED" ]; then node scripts/inzendingen.mjs status "$id" afgewezen > /dev/null; fi
+          done
+      - run: npm ci --no-audit --no-fund
+        if: steps.klaar.outputs.ja == 'ja' && steps.ophalen.outputs.nieuw != '0'
+      - name: Pull requests maken
+        if: steps.klaar.outputs.ja == 'ja' && steps.ophalen.outputs.nieuw != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          fout=0
+          for i in $(seq 0 $(( ${{ steps.ophalen.outputs.nieuw }} - 1 ))); do
+            git checkout -q -f main && git reset -q --hard origin/main && git clean -qfd -e node_modules
+            if ! node scripts/inzendingen.mjs uitpakken "$RUNNER_TEMP/nieuw.json" "$i" > "$RUNNER_TEMP/uit.txt"; then
+              echo "::warning::Inzending $i kon niet worden uitgepakt."; fout=1; continue
+            fi
+            tak=$(sed -n 's/^tak=//p' "$RUNNER_TEMP/uit.txt"); titel=$(sed -n 's/^titel=//p' "$RUNNER_TEMP/uit.txt"); id=$(sed -n 's/^id=//p' "$RUNNER_TEMP/uit.txt")
+            mv pr-tekst.md "$RUNNER_TEMP/pr-tekst.md"
+            # Al eerder klaargezet (bijvoorbeeld als de status daarna niet lukte)? Dan alleen de pull request zoeken of maken.
+            if ! git ls-remote --exit-code --heads origin "$tak" > /dev/null; then
+              concept=""
+              if npm test -- bibliotheek-insturen > "$RUNNER_TEMP/test.txt" 2>&1; then
+                printf '\nDe controle `npm test -- bibliotheek-insturen` is geslaagd.\n' >> "$RUNNER_TEMP/pr-tekst.md"
+              else
+                concept="--draft"
+                { printf '\n**De controle `npm test -- bibliotheek-insturen` is mislukt.** Herstel de les of sluit deze pull request.\n\n<details><summary>Uitvoer</summary>\n\n```\n'; tail -n 60 "$RUNNER_TEMP/test.txt"; printf '```\n</details>\n'; } >> "$RUNNER_TEMP/pr-tekst.md"
+              fi
+              git switch -q -c "$tak"
+              git add bibliotheek wijzigingen
+              git commit -q -m "$titel" -m "Ingestuurd via de lesmaker (inzending $id)."
+              git push -q origin "$tak"
+            else
+              concept=""
+            fi
+            pr=$(gh pr list --head "$tak" --state all --json url --jq '.[0].url')
+            if [ -z "$pr" ]; then
+              if ! pr=$(gh pr create --base main --head "$tak" --title "$titel" --body-file "$RUNNER_TEMP/pr-tekst.md" $concept); then
+                echo "::warning::Pull request voor $tak lukte niet. Staat Settings → Actions → General → Allow GitHub Actions to create and approve pull requests aan?"; fout=1; continue
+              fi
+            fi
+            node scripts/inzendingen.mjs status "$id" pr "$pr" > /dev/null || { echo "::warning::Status van $id niet bijgewerkt."; fout=1; }
+            echo "Klaargezet: $pr" >> "$GITHUB_STEP_SUMMARY"
+          done
+          exit $fout

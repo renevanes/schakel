@@ -281,6 +281,8 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  /* De naam van de licentie van de bibliotheek, CC BY-SA 4.0: het scherm Insturen legt hem in gewone woorden uit (20 dec 2026). */
+  'CC', 'SA',
   /* Ruimtevaart uitgerekend */
   'Dipping', 'Huygens', 'Juno', 'Uranus', 'Venus',
   /* Pc instellen en storingen */
