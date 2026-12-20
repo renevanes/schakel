@@ -1,1 +1,0 @@
-Kleine fouten in lessen van Netwerk en internet en Beveiliging zijn verbeterd, zoals het aantal servers bij het opzoeken van een naam en de brede wifi-kanalen in Europa.

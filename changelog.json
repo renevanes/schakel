@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.380",
+    "date": "2026-12-20",
+    "changes": [
+      "Kleine fouten in lessen van Netwerk en internet en Beveiliging zijn verbeterd, zoals het aantal servers bij het opzoeken van een naam en de brede wifi-kanalen in Europa."
+    ]
+  },
+  {
     "version": "0.379",
     "date": "2026-12-20",
     "changes": [
