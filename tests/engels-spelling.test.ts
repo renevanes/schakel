@@ -42,8 +42,8 @@ describe('Engelse spelling', () => {
       for (const [re, goed] of REGELS) if (re.test(s)) fout.push(`${f}: ${goed}: ${s.slice(0, 80)}`);
     };
     for (const dir of ['src/content', 'src/lessen']) for (const f of readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((x) => x.endsWith('.ts'))) {
-      const en = f.startsWith('en');
-      if (!en && f.startsWith('nl')) continue;
+      const en = /^en[.-]/.test(f);
+      if (!en && /^nl[.-]/.test(f)) continue;
       const walk = (n: unknown): void => {
         if (!n || typeof n !== 'object') return;
         if (Array.isArray(n)) { n.forEach(walk); return; }

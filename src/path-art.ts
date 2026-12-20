@@ -97,6 +97,15 @@ const ART: Record<Exclude<PadKleur, 'maken'>, string> = {
     '<circle cx="60" cy="60" r="18" fill="#c9ccd1"/><circle cx="60" cy="60" r="6" fill="#4a5a6e"/>' + [0, 60, 120, 180, 240, 300].map((d) => '<path d="M60 44v5" stroke="#4a5a6e" stroke-width="2" transform="rotate(' + d + ' 60 60)"/>').join('') +
     '<circle cx="132" cy="36" r="10" fill="none" stroke="#e8a10c" stroke-width="5"/><path d="M142 36h40M170 36v9M178 36v7" stroke="#e8a10c" stroke-width="5" stroke-linecap="round"/>' +
     '<g font-family="monospace" font-size="13" font-weight="700"><text x="118" y="72" fill="#2b3640">HALLO</text><text x="118" y="92" fill="#4a5a6e">KDOOR</text></g>' + leds([186], 100, ['#2fb457']),
+  /* Een zon, een windmolen en een zonnepaneel, een draad naar een huisje en een batterij die vol raakt. */
+  energie:
+    '<circle cx="30" cy="26" r="12" fill="#ffc23a"/>' + [0, 45, 90, 135, 180, 225, 270, 315].map((d) => '<path d="M30 8v-4" stroke="#e8a10c" stroke-width="3" stroke-linecap="round" transform="rotate(' + d + ' 30 26)"/>').join('') +
+    '<path d="M8 104h184" stroke="#2b3640" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M66 104l3-62h4l3 62z" fill="#e6e8eb"/><circle cx="71" cy="40" r="4" fill="#2b3640"/>' + [0, 120, 240].map((d) => '<path d="M71 40q7-14 0-30q-7 16 0 30z" fill="#c9ccd1" transform="rotate(' + d + ' 71 40)"/>').join('') +
+    '<path d="M92 92l12-22h34l-12 22z" fill="#2f5d8f"/><path d="M98 81h34M110 70l-6 22M122 70l-6 22" stroke="#7fb8ef" stroke-width="1.5"/><path d="M114 92v12" stroke="#2b3640" stroke-width="3"/>' +
+    '<path d="M144 104V72l20-16 20 16v32z" fill="#b03a2e"/><rect x="157" y="82" width="14" height="22" rx="2" fill="#2b3640"/>' +
+    '<rect x="150" y="18" width="34" height="18" rx="3" fill="#2b3640"/><rect x="184" y="23" width="4" height="8" rx="1" fill="#2b3640"/><rect x="153" y="21" width="22" height="12" rx="1" fill="#2fb457"/>' +
+    '<path d="M76 100h68" stroke="#e8a10c" stroke-width="2" stroke-dasharray="4 4"/>' + leds([164], 66, ['#ffc23a']),
   /* Een raket die opstijgt boven de bolle aarde, met een satelliet in een baan en de Maan. */
   ruimtevaart:
     '<rect x="8" y="8" width="184" height="104" rx="10" fill="#1d2140"/>' + [[24, 22], [60, 14], [150, 20], [176, 46], [36, 58], [112, 12]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="1.6" fill="#fff6d0"/>').join('') +

@@ -23,15 +23,15 @@ describe('Startvragen in beeld', () => {
     }
   });
 
-  it('toont alle twaalf reeksen op Start en in het overzicht, met de opgetelde tijd van de lessen', () => {
-    expect(START_QUESTIONS).toHaveLength(12);
-    expect(new Set(START_QUESTIONS.map((q) => q.art)).size).toBe(12);
+  it('toont alle dertien reeksen op Start en in het overzicht, met de opgetelde tijd van de lessen', () => {
+    expect(START_QUESTIONS).toHaveLength(13);
+    expect(new Set(START_QUESTIONS.map((q) => q.art)).size).toBe(13);
     const grid = startQuestions(content, true);
     expect(html).toContain('id="sq-next"');
     expect(grid).not.toContain('id="sq-next"');
     const cards = (s: string) => s.match(/<a class="start-q [^]*?<\/a>/g) ?? [];
     const links = cards(html);
-    expect(links).toHaveLength(12);
+    expect(links).toHaveLength(13);
     expect(cards(grid)).toEqual(links);
     START_QUESTIONS.forEach(({ slug, art, q, topic, lessons }, i) => {
       expect(lessons).toContain(slug);

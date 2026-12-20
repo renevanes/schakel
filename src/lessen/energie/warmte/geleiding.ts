@@ -1,0 +1,87 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "energie-geleiding",
+  titel: ["Warmte door aanraking", "Heat through touch"],
+  doel: ["Ontdek hoe warmte door een stof heen kruipt, en waarom metaal kouder aanvoelt dan hout.", "Discover how heat creeps through a material, and why metal feels colder than wood."],
+  leer: ["Warmte kan op drie manieren reizen. De eerste is geleiding: snelle deeltjes stoten tegen hun buren en geven zo hun beweging door. Metalen geleiden warmte goed, lucht, hout en kunststof slecht. Stoffen die slecht geleiden, gebruik je om warmte tegen te houden.", "Heat can travel in three ways. The first is conduction: fast particles bump into their neighbours and pass on their movement. Metals conduct heat well, air, wood and plastic poorly. Materials that conduct poorly are used to hold heat back."],
+  kaarten: [
+    {
+      kop: ["Doorgeven van buur tot buur", "Passing it on from neighbour to neighbour"],
+      tekst: ["Zet een metalen lepel in hete thee en na een tijdje is ook het handvat warm. De deeltjes onderin gaan sneller trillen en stoten tegen hun buren, die stoten weer tegen hun buren. Zo kruipt de warmte door de lepel omhoog. Dat heet geleiding.", "Put a metal spoon in hot tea and after a while the handle is warm too. The particles at the bottom start to jiggle faster and bump into their neighbours, which bump into their neighbours again. That way the heat creeps up through the spoon. That is called conduction."],
+      bouwer: ["Bij geleiding verhuizen de deeltjes zelf niet. Alleen hun beweging gaat verder, zoals bij een rij dominostenen. Geleiding werkt vooral in vaste stoffen, waar de deeltjes dicht op elkaar zitten.", "In conduction the particles themselves do not move house. Only their movement passes on, like in a row of dominoes. Conduction works mostly in solids, where the particles sit close together."],
+      maker: ["Hoeveel warmte er door een plaat gaat, hangt af van vier dingen: de stof, de dikte, het oppervlak en het temperatuurverschil. Twee keer zo dik geeft half zoveel warmte; twee keer zoveel verschil geeft twee keer zoveel.", "How much heat goes through a sheet depends on four things: the material, the thickness, the area and the temperature difference. Twice as thick gives half the heat; twice the difference gives twice as much."]
+    },
+    {
+      kop: ["Metaal geleidt goed", "Metal conducts well"],
+      tekst: ["Metalen geleiden warmte heel goed. In een metaal zwerven losse elektronen rond, piepkleine deeltjes die ook stroom vervoeren. Die nemen de warmte snel mee. Daarom zijn pannen van metaal: de warmte van het vuur gaat snel en gelijk naar het eten. Hoe goed een stof dat doet, heet de warmtegeleiding.", "Metals conduct heat very well. In a metal loose electrons wander around, tiny particles that also carry current. They take the heat along quickly. That is why pans are made of metal: the heat of the stove goes quickly and evenly to the food. How well a material does that is called its thermal conductivity."],
+      bouwer: ["Koper geleidt warmte ongeveer acht keer beter dan staal. Daarom hebben goede pannen soms een koperen bodem, en zit er koper in de koeler van een computerchip.", "Copper conducts heat about eight times better than steel. That is why good pans sometimes have a copper base, and why there is copper in the cooler of a computer chip."],
+      maker: ["Warmtegeleiding meet je in watt per meter per kelvin. Koper haalt ongeveer 400, aluminium 240, staal 50, glas 1, hout 0,15 en stilstaande lucht 0,025. Tussen koper en lucht zit dus een factor van zestienduizend.", "Thermal conductivity is measured in watts per metre per kelvin. Copper reaches about 400, aluminium 240, steel 50, glass 1, wood 0.15 and still air 0.025. Between copper and air there is a factor of sixteen thousand."]
+    },
+    {
+      kop: ["Waarom metaal koud aanvoelt", "Why metal feels cold"],
+      tekst: ["Pak in een koude kamer een metalen deurklink en een houten plank. Ze zijn allebei even koud als de kamer, toch voelt het metaal veel kouder. Het metaal voert de warmte van je hand snel weg, het hout nauwelijks. Je huid voelt dus niet de temperatuur, maar hoe snel je warmte verliest.", "In a cold room, touch a metal door handle and a wooden plank. Both are as cold as the room, yet the metal feels much colder. The metal carries the heat away from your hand quickly, the wood hardly at all. So your skin does not feel the temperature, but how fast you lose heat."],
+      bouwer: ["Je kunt het zelf proberen met twee ijsblokjes: leg er een op een metalen pan en een op een houten plank. Het blokje op het metaal smelt veel sneller, omdat het metaal warmte uit de kamer naar het ijs voert.", "You can try it yourself with two ice cubes: put one on a metal pan and one on a wooden board. The cube on the metal melts much faster, because the metal carries heat from the room to the ice."],
+      maker: ["Hetzelfde geldt andersom: in een sauna van 90 graden kun je op hout zitten, maar een metalen spijker zou je verbranden. Het hout geeft zijn warmte zo langzaam af dat je huid niet heet wordt.", "The same holds the other way round: in a 90 degree sauna you can sit on wood, but a metal nail would burn you. The wood gives off its heat so slowly that your skin does not get hot."]
+    },
+    {
+      kop: ["Lucht houdt warmte tegen", "Air holds heat back"],
+      tekst: ["Stilstaande lucht geleidt warmte heel slecht. Daarom houdt een dikke trui je warm: tussen de vezels zitten duizenden kleine luchtzakjes. Ook dons, wol, piepschuim en het isolatiemateriaal in een muur werken zo. Ze vangen lucht en zorgen dat die niet kan bewegen.", "Still air conducts heat very poorly. That is why a thick jumper keeps you warm: between the fibres there are thousands of small air pockets. Down, wool, polystyrene foam and the insulation in a wall work the same way. They trap air and make sure it cannot move."],
+      bouwer: ["Belangrijk is dat de lucht stilstaat. Zodra lucht gaat stromen, neemt hij de warmte mee. Daarom voelt wind zo koud en helpt een trui minder als het waait.", "What matters is that the air stands still. As soon as air starts to flow, it takes the heat along. That is why wind feels so cold and a jumper helps less when it is windy."],
+      maker: ["Een nat kledingstuk isoleert slecht, omdat water de luchtzakjes vult en warmte zo’n 25 keer beter geleidt dan lucht. Daarom is droog blijven bij kou belangrijker dan een extra laag.", "A wet garment insulates poorly, because water fills the air pockets and conducts heat about 25 times better than air. That is why staying dry in the cold matters more than an extra layer."]
+    },
+    {
+      kop: ["Een voorbeeld: een pan met een handvat", "An example: a pan with a handle"],
+      tekst: ["Een goede pan gebruikt beide soorten stoffen. De bodem is van metaal, zodat de warmte snel van het vuur naar het eten gaat. Het handvat is van hout of kunststof, zodat de warmte niet naar je hand kruipt. Zo werkt één ding met goede en slechte geleiders samen.", "A good pan uses both kinds of material. The base is made of metal, so the heat goes quickly from the stove to the food. The handle is made of wood or plastic, so the heat does not creep to your hand. That way one thing works with good and poor conductors together."],
+      bouwer: ["Een ovenwant werkt net zo: dikke stof met veel lucht ertussen. Zolang hij droog is, kun je er een hete schaal mee pakken. Is hij nat, dan voel je de hitte meteen.", "An oven glove works the same way: thick fabric with lots of air in it. As long as it is dry, you can pick up a hot dish with it. If it is wet, you feel the heat straight away."],
+      maker: ["In een computer is het andersom: daar wil je de warmte juist zo snel mogelijk weg. Tussen chip en koeler zit warmtepasta, die de kleine luchtspleetjes opvult, want lucht zou de warmte tegenhouden.", "In a computer it is the other way round: there you want the heat away as fast as possible. Between chip and cooler there is thermal paste, which fills the tiny air gaps, because air would hold the heat back."]
+    }
+  ],
+  proef: {
+    w: "geleiders",
+    kop: ["Goed of slecht?", "Good or poor?"],
+    tekst: ["Sommige stoffen voeren warmte snel weg, andere houden hem tegen. Zet elk ding bij de goede kant: geleidt het warmte goed of slecht?", "Some materials carry heat away quickly, others hold it back. Put each thing on the right side: does it conduct heat well or poorly?"],
+    opdracht: ["Zet alle zes de dingen goed.", "Sort all six things correctly."]
+  },
+  vragen: [
+    {
+      q: ["Waarom voelt een metalen deurklink kouder dan een houten deur in dezelfde kamer?", "Why does a metal door handle feel colder than a wooden door in the same room?"],
+      opts: [
+        ["Metaal voert de warmte van je hand sneller weg", "Metal carries the heat away from your hand faster"],
+        ["Metaal is echt een paar graden kouder dan hout", "Metal really is a few degrees colder than wood"],
+        ["Hout maakt zelf een beetje warmte, net als je hand", "Wood makes a little heat itself, just like your hand"],
+        ["Metaal trekt de kou uit de lucht in de kamer aan", "Metal attracts the cold from the air in the room"]
+      ],
+      a: 0,
+      why: ["Beide zijn even koud als de kamer. Je huid voelt hoe snel je warmte verliest, en dat gaat bij metaal veel sneller.", "Both are as cold as the room. Your skin feels how fast you lose heat, and that goes much faster with metal."]
+    },
+    {
+      q: ["Waarom houdt een droge wollen trui je warm?", "Why does a dry woollen jumper keep you warm?"],
+      opts: [
+        ["Er zit veel stilstaande lucht in", "There is a lot of still air in it"],
+        ["Wol maakt zelf warmte", "Wool makes heat itself"],
+        ["Wol geleidt warmte beter dan je huid", "Wool conducts heat better than your skin"],
+        ["De trui kaatst kou terug", "The jumper reflects cold back"]
+      ],
+      a: 0,
+      why: ["Stilstaande lucht geleidt warmte heel slecht. De trui maakt zelf niets warm, hij houdt jouw warmte vast.", "Still air conducts heat very poorly. The jumper does not warm anything itself, it holds on to your heat."]
+    },
+    {
+      q: ["Welke stoffen geleiden warmte goed?", "Which materials conduct heat well?"],
+      opts: [
+        ["Koper", "Copper"],
+        ["Aluminium", "Aluminium"],
+        ["Piepschuim", "Polystyrene foam"],
+        ["Stilstaande lucht", "Still air"]
+      ],
+      a: [0, 1],
+      why: ["Metalen als koper en aluminium geleiden goed. Piepschuim en stilstaande lucht houden warmte juist tegen.", "Metals like copper and aluminium conduct well. Polystyrene foam and still air actually hold heat back."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Bij geleiding geven deeltjes hun beweging door aan hun buren.", "In conduction particles pass their movement on to their neighbours."],
+    ["Metalen geleiden warmte goed; stilstaande lucht, hout en kunststof slecht.", "Metals conduct heat well; still air, wood and plastic poorly."],
+    ["Je huid voelt niet de temperatuur, maar hoe snel je warmte verliest.", "Your skin does not feel the temperature, but how fast you lose heat."]
+  ]
+});

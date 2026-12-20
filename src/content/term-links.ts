@@ -186,6 +186,7 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  vermogen: 'energie-vermogen', kilowattuur: 'energie-vermogen', kelvin: 'energie-warmte-en-temperatuur', soortelijkewarmte: 'energie-warmte-en-temperatuur', convectie: 'energie-stroming-en-straling', uwaarde: 'energie-isoleren', prestatiefactor: 'energie-de-warmtepomp',
   schaalwet: 'ai-vak-schaal-rekenwerk', checkpoint: 'ai-vak-schaal-verdelen', proefuitrol: 'ai-vak-schaal-bewaken', datadrift: 'ai-vak-schaal-bewaken',
   transformer: 'ai-het-transformerblok', aandacht: 'ai-aandacht', token: 'ai-tekst-in-stukjes', tokenizer: 'ai-tekst-in-stukjes',
   verliesfunctie: 'ai-hoe-fout-is-fout', afgeleide: 'ai-bergafwaarts-lopen', gradient: 'ai-bergafwaarts-lopen', hyperparameter: 'ai-hoe-groot-zijn-je-stapjes',
