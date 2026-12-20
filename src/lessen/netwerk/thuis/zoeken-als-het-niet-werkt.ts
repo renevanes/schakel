@@ -2,7 +2,7 @@ import { les } from '../../les';
 
 export default les({
   slug: "net-zoeken-als-het-niet-werkt",
-  titel: ["Zoeken als het niet werkt", "Searching when it does not work"],
+  titel: ["Zoeken als het niet werkt", "Finding out what is wrong"],
   doel: ["Leer stap voor stap uitzoeken waar het internet thuis stokt: bij de lijn, de router, je apparaat of het opzoeken van namen.", "Learn to find out step by step where the internet stalls at home: at the line, the router, your device or looking up names."],
   leer: ["Doet het internet het niet, dan helpt het om van buiten naar binnen te zoeken. Kijk eerst naar de lampjes van het kastje van de provider, herstart dan kastje en router, kijk of je apparaat verbinding heeft met de router, ping een vast adres op internet en probeer daarna een website met zijn naam. Bij elke stap weet je meer: ligt het aan de lijn, de router, je apparaat of aan het opzoeken van namen?", "If the internet does not work, it helps to search from outside in. First look at the lights on the provider’s box, then restart box and router, check whether your device is connected to the router, ping a fixed address on the internet and then try a website by its name. With each step you know more: is it the line, the router, your device or the lookup of names?"],
   kaarten: [
