@@ -1,0 +1,1 @@
+Kleine fouten in lessen van Beveiliging zijn verbeterd, zoals een te grote vergelijking bij de Enigma en de tijd om een pincode te raden.
