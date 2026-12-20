@@ -130,4 +130,58 @@ export const UITBREIDING_NETWERK: Record<string, Art[]> = {
     [['Na elk bericht een nieuwe sleutel, de oude weg.', 'After every message a new key, the old one gone.'],
       [0, 1, 2, 3, 4].map((i) => dot(30 + i * 44, 60, i < 4 ? 'part' : 'hot', 10) + (i < 4 ? arrow(42 + i * 44, 60, 62 + i * 44, 60) : '')).join('')],
   ],
+  'net-koper-en-glasvezel': [
+    [['Dichtbij komen de snelle trillingen nog aan, verder weg niet.', 'Close by the fast vibrations still arrive, further away they do not.'],
+      wave(14, 40, 100, 10, 8) + wave(126, 40, 100, 3, 8) + wave(14, 84, 100, 10, 2, 'sig hot') + wave(126, 84, 100, 8, 2, 'sig hot') + line('M120 20V104', 'w fine') + tx(60, 112, L('dichtbij', 'close'), 'mid tiny') + tx(176, 112, L('ver', 'far'), 'mid tiny')],
+    [['Het licht kaatst steeds terug naar de kern.', 'The light keeps bouncing back into the core.'],
+      box(10, 40, 220, 40, 'paper', 4) + line('M10 40H230M10 80H230', 'w') + line('M10 60L50 42L100 78L150 42L200 78L230 64', 'sig hot')],
+  ],
+  'net-kabels-onder-de-zee': [
+    [['Stroom van de kust door alle versterkers, terug door de zee.', 'Power from the coast through all amplifiers, back through the sea.'],
+      box(4, 30, 30, 40, 'chip', 3) + line('M34 50H206', 'w') + [70, 120, 170].map((x) => box(x - 8, 42, 16, 16, 'hot', 3)).join('') + box(206, 30, 30, 40, 'part', 3) + wave(20, 96, 200, 4, 10)],
+    [['De meeste schade komt van ankers.', 'Most damage comes from anchors.'],
+      line('M10 100H230', 'w') + line('M120 14V70M104 60Q120 84 136 60M112 26h16', 'w') + line('M60 100L180 100', 'sig hot') + box(116, 94, 8, 12, 'hot', 1)],
+  ],
+  'net-zendmasten-en-cellen': [
+    [['Lange golf komt ver, korte golf draagt meer.', 'Long wave goes far, short wave carries more.'],
+      line('M20 20V100M12 30L20 20L28 30', 'w') + [40, 80, 120].map((r) => '<path d="M' + (20 + r * 1.6) + ' 30a50 50 0 0 1 0 60" class="w fine"/>').join('') + [24, 36, 48].map((r) => '<path d="M' + (20 + r) + ' 44a24 24 0 0 1 0 32" class="sig"/>').join('')],
+    [['Het netwerk kent je groep cellen; 112 krijgt je precieze plek.', 'The network knows your group of cells; 112 gets your exact spot.'],
+      [0, 1, 2, 3, 4, 5].map((i) => '<path d="M' + (40 + (i % 3) * 60) + ' ' + (30 + Math.floor(i / 3) * 52) + 'l26 0l13 22l-13 22l-26 0l-13 -22z" class="' + (i === 4 ? 'paper' : 'part') + '"/>').join('') + dot(113, 94, 'hot', 5)],
+  ],
+  'net-wat-er-gebeurt-als-je-belt': [
+    [['Je stem in stukjes van twintig milliseconden.', 'Your voice in pieces of twenty milliseconds.'],
+      wave(14, 40, 212, 12, 6) + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => box(16 + i * 27, 74, 22, 18, i % 2 ? 'part' : 'chip', 3)).join('') + tx(120, 110, '20 ms', 'mid tiny')],
+    [['Een kort gat wordt opgevuld met het vorige stukje.', 'A short gap is filled with the previous piece.'],
+      [0, 1, 2, 3, 4].map((i) => box(20 + i * 42, 46, 34, 26, i === 2 ? 'paper' : 'chip', 3)).join('') + line('M86 40Q105 22 122 40', 'sig hot') + tx(122, 92, L('kopie', 'copy'), 'mid tiny')],
+  ],
+  'net-internet-via-satellieten': [
+    [['Van satelliet naar satelliet met laserlicht.', 'From satellite to satellite with laser light.'],
+      [30, 90, 150, 210].map((x) => box(x - 10, 24, 20, 12, 'chip', 2)).join('') + line('M40 30H80M100 30H140M160 30H200', 'sig hot') + line('M30 36L20 96M210 36L220 96', 'w fine') + box(6, 96, 30, 16, 'part', 3) + box(206, 96, 30, 16, 'part', 3)],
+    [['Plat paneel, de bundel draait zonder te bewegen.', 'Flat panel, the beam turns without moving.'],
+      box(50, 84, 140, 14, 'part', 3) + Array.from({ length: 12 }, (_, i) => dot(58 + i * 11.5, 91, 'on', 2)).join('') + line('M120 84L170 20', 'sig') + line('M120 84L80 20', 'w fine')],
+  ],
+  'net-wat-er-in-een-datacenter-staat': [
+    [['Een AI-rek gebruikt tien keer zoveel stroom.', 'An AI rack uses ten times as much power.'],
+      bars([[L('gewoon rek', 'normal rack'), 12, '12 kW'], [L('AI-rek', 'AI rack'), 112, '120 kW', 'hot']], 34, 36)],
+    [['Schijf wisselen terwijl de server doordraait.', 'Swapping a disk while the server keeps running.'],
+      box(40, 14, 90, 96, 'chip', 4) + [0, 1, 2, 3, 4, 5].map((i) => box(50, 22 + i * 14, 70, 10, i === 3 ? 'hot' : 'part', 2)).join('') + arrow(126, 69, 170, 69) + box(174, 62, 50, 14, 'paper', 2)],
+  ],
+  'net-koelen-en-stroom': [
+    [['Ongeveer anderhalf procent van alle stroom.', 'About one and a half percent of all electricity.'],
+      Array.from({ length: 100 }, (_, i) => box(30 + (i % 20) * 9, 14 + Math.floor(i / 20) * 18, 7, 14, i < 2 ? 'hot' : 'part', 1)).join('')],
+    [['Verdampen kost water; rondpompen kost stroom.', 'Evaporating costs water; circulating costs power.'],
+      box(14, 40, 80, 50, 'part', 6) + [30, 50, 70].map((x) => line('M' + x + ' 36q-6 -8 0 -16', 'sig fine')).join('') + box(146, 40, 80, 50, 'part', 6) + line('M160 65h52M212 65v-14h-52v14', 'sig')],
+  ],
+  'net-de-cloud': [
+    [['Draait alleen als er een vraag komt.', 'Runs only when a request arrives.'],
+      line('M10 90H230', 'w fine') + [30, 90, 100, 110, 180].map((x) => box(x, 50, 8, 40, 'hot', 2)).join('')],
+    [['De server staat in een land met eigen wetten.', 'The server stands in a country with its own laws.'],
+      box(20, 30, 80, 60, 'part', 6) + box(46, 44, 28, 34, 'chip', 3) + box(140, 30, 80, 60, 'paper', 6) + arrow(104, 60, 136, 60, 'sig hot') + box(170, 48, 20, 22, 'chip', 3)],
+  ],
+  'net-een-tik-op-verstuur': [
+    [['Steeds langere pauzes tussen de pogingen.', 'Longer and longer pauses between attempts.'],
+      [0, 6, 18, 42, 90].map((x) => box(20 + x * 2, 50, 10, 24, 'chip', 2)).join('') + line('M20 90H220', 'w fine')],
+    [['De server bepaalt de volgorde.', 'The server decides the order.'],
+      box(10, 20, 40, 30, 'part', 4) + box(10, 70, 40, 30, 'part', 4) + arrow(54, 35, 100, 55) + arrow(54, 85, 100, 65, 'arrow hot') + box(104, 40, 34, 40, 'chip', 3) + tag(150, 34, 80, '1', 'part') + tag(150, 62, 80, '2', 'hot')],
+  ],
 };
