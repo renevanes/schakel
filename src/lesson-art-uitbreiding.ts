@@ -723,4 +723,71 @@ export const UITBREIDING_ART: Record<string, Art[]> = {
     [['Twee pagina’s met bijna dezelfde vingerafdruk zijn bijna dubbel.', 'Two pages with almost the same fingerprint are almost duplicates.'],
       box(20, 20, 80, 80, 'paper', 4) + box(140, 20, 80, 80, 'paper', 4) + Array.from({ length: 5 }, (_, i) => line('M30 ' + (36 + i * 12) + 'H90', 'w fine') + line('M150 ' + (36 + i * 12) + 'H' + (i === 3 ? 180 : 210), 'w fine')).join('') + tx(120, 64, '≈', 'mid')],
   ],
+
+
+
+  'pc-32-en-64-bit': [
+    [['In 2038 is de teller van 32 bits vol en springt hij terug.', 'In 2038 the 32-bit counter is full and jumps back.'],
+      line('M20 90L180 20', 'sig') + line('M180 20V100', 'w dash') + line('M180 100L220 84', 'sig hot') + tx(20, 112, '1970', 'tiny') + tx(180, 116, '2038', 'mid tiny') + tx(206, 74, '1901?', 'mid tiny')],
+    [['Telefoons gingen van 32 naar alleen nog 64 bits.', 'Phones went from 32 to only 64 bits.'],
+      box(30, 14, 54, 92, 'screen', 8) + tx(57, 64, '32', 'mid') + arrow(96, 60, 140, 60) + box(156, 14, 54, 92, 'screen', 8) + tx(183, 64, '64', 'mid') + tx(120, 48, '2017', 'mid tiny')],
+  ],
+  'pc-microcode': [
+    [['3 keer 4 als vier keer optellen: 3, 6, 9, 12.', '3 times 4 as adding four times: 3, 6, 9, 12.'],
+      bars([['1', 25, '3'], ['2', 50, '6'], ['3', 75, '9'], ['4', 100, '12']], 6, 28)],
+    [['Draadjes zijn snel en vast, een tabel is te veranderen.', 'Wires are fast and fixed, a table can be changed.'],
+      box(14, 20, 96, 70, 'chip', 6) + line('M24 36H100M24 52H100M24 68H100', 'w') + tx(62, 108, L('draadjes', 'wires'), 'mid tiny') +
+      box(130, 20, 96, 70, 'part', 6) + Array.from({ length: 3 }, (_, r) => Array.from({ length: 4 }, (_, c) => box(138 + c * 22, 28 + r * 20, 18, 14, 'code', 2)).join('')).join('') + tx(178, 108, L('tabel', 'table'), 'mid tiny')],
+  ],
+  'pc-opslag': [
+    [['De SSD verdeelt het schrijven over alle vakjes.', 'The SSD spreads the writing over all cells.'],
+      Array.from({ length: 24 }, (_, i) => box(24 + (i % 8) * 24, 20 + Math.floor(i / 8) * 24, 20, 20, i % 3 === 0 ? 'bar strong' : 'code', 3)).join('') + tx(120, 108, L('niet steeds hetzelfde vakje', 'not the same cell every time'), 'mid tiny')],
+    [['1 terabyte in de winkel is 931 gigabyte op je laptop.', '1 terabyte in the shop is 931 gigabytes on your laptop.'],
+      bars([[L('winkel', 'shop'), 107, '1000 GB'], [L('laptop', 'laptop'), 100, '931 GB']], 30, 40)],
+  ],
+  'pc-processor': [
+    [['Hoe verder weg, hoe langer de processor wacht.', 'The further away, the longer the processor waits.'],
+      bars([['L1', 2, '4'], ['L2', 6, '12'], ['L3', 20, '40'], [L('werkgeheugen', 'memory'), 100, '200+', 'weak']], 6, 28)],
+    [['Drie opdrachten tegelijk, elk in een andere stap.', 'Three instructions at once, each in a different step.'],
+      ['1', '2', '3'].map((n, r) => Array.from({ length: 3 }, (_, c) => box(30 + (c + r) * 44, 14 + r * 30, 40, 22, c === 2 - r ? 'chip' : 'part', 3)).join('') + tx(16, 29 + r * 30, n, 'mid tiny')).join('') +
+      tx(52, 112, L('halen', 'fetch'), 'mid tiny') + tx(96, 112, L('lezen', 'read'), 'mid tiny') + tx(140, 112, L('doen', 'do'), 'mid tiny')],
+  ],
+  'pc-werkgeheugen': [
+    [['Is het werkgeheugen vol, dan schuift een deel naar de SSD.', 'When working memory is full, part of it moves to the SSD.'],
+      box(20, 20, 90, 70, 'chip', 6) + Array.from({ length: 6 }, (_, i) => box(28 + (i % 3) * 26, 30 + Math.floor(i / 3) * 26, 22, 20, 'bar strong', 2)).join('') + tx(65, 106, L('werkgeheugen', 'memory'), 'mid tiny') +
+      arrow(116, 46, 144, 46) + arrow(144, 64, 116, 64) + box(150, 30, 70, 50, 'part', 6) + tx(185, 60, 'SSD', 'mid small')],
+    [['5600 miljoen keer 8 bytes: bijna 45 gigabyte per seconde.', '5600 million times 8 bytes: almost 45 gigabytes per second.'],
+      box(20, 30, 200, 40, 'part', 4) + Array.from({ length: 8 }, (_, i) => box(30 + i * 24, 38, 18, 24, 'chip', 2)).join('') + tx(120, 94, '5600 MT/s × 8 B', 'mid tiny') + tx(120, 112, '≈ 45 GB/s', 'mid small')],
+  ],
+  'pc-moederbord': [
+    [['Het kortste lijntje krijgt bochtjes, zodat alle bits tegelijk aankomen.', 'The shortest line gets bends, so all bits arrive at the same time.'],
+      box(14, 20, 40, 80, 'chip', 4) + box(186, 20, 40, 80, 'chip', 4) + line('M54 36H186', 'w') + line('M54 60H90l6-10 8 20 8-20 8 20 8-20 6 10H186', 'w') + line('M54 84H186', 'w') + tx(120, 112, L('even lang', 'equal length'), 'mid tiny')],
+    [['Elke aansluiting is een bus naar buiten.', 'Every connection is a bus to the outside.'],
+      box(14, 20, 212, 76, 'part', 6) + tag(26, 32, 52, 'USB') + tag(26, 62, 52, 'USB-C', 'chip') + tag(94, 32, 56, L('netwerk', 'network')) + tag(94, 62, 56, L('beeld', 'video')) + dot(178, 43, 'paper', 8) + dot(204, 43, 'paper', 8) + tx(191, 80, L('geluid', 'sound'), 'mid tiny')],
+  ],
+  'pc-opstarten': [
+    [['Elke schakel controleert de handtekening van de volgende.', 'Each link checks the signature of the next one.'],
+      tag(8, 48, 60, L('chip', 'chip'), 'chip') + arrow(70, 59, 88, 59) + tag(90, 48, 60, L('start', 'start')) + arrow(152, 59, 170, 59) + tag(172, 48, 60, L('systeem', 'system')) +
+      tx(79, 40, '✓', 'mid small') + tx(161, 40, '✓', 'mid small')],
+    [['Slapen houdt het werkgeheugen bij, uit maakt het leeg.', 'Sleep keeps the working memory alive, off empties it.'],
+      bars([[L('slapen', 'sleep'), 8, L('seconden', 'seconds')], [L('sluimeren', 'hibernate'), 40, L('beetje langer', 'a bit longer')], [L('uit', 'off'), 80, L('hele ketting', 'whole chain'), 'weak']], 14, 32)],
+  ],
+  'pc-samenstellen': [
+    [['Eerst op tafel: processor, geheugen, SSD en koeler.', 'First on the table: processor, memory, SSD and cooler.'],
+      box(40, 10, 160, 100, 'part', 6) + box(60, 26, 44, 44, 'chip', 4) + tx(82, 52, '1', 'mid small chiptx') + box(124, 20, 8, 60, 'bar strong', 2) + box(138, 20, 8, 60, 'bar strong', 2) + tx(135, 94, '2', 'mid small') + box(60, 84, 50, 12, 'code', 2) + tx(118, 94, '3', 'mid small') + tx(176, 52, L('4 koeler', '4 cooler'), 'mid tiny')],
+    [['Vier lampjes wijzen aan waar het vastloopt.', 'Four lights point out where it gets stuck.'],
+      [['CPU', 'part'], ['DRAM', 'hot'], ['VGA', 'part'], ['BOOT', 'part']].map(([s, c], i) => dot(40 + i * 53, 50, c, 8) + tx(40 + i * 53, 80, s, 'mid tiny')).join('') + tx(120, 108, L('hier zit het geheugen los', 'the memory is loose here'), 'mid tiny')],
+  ],
+  'pc-scherm-en-videokaart': [
+    [['Bij 60 hertz 17 duizendste seconde per beeld, bij 144 nog geen 7.', 'At 60 hertz 17 thousandths of a second per image, at 144 not even 7.'],
+      bars([['60 Hz', 100, '16,7 ms'], ['144 Hz', 42, '6,9 ms']], 30, 40)],
+    [['Videogeheugen haalt tien keer zoveel per seconde als werkgeheugen.', 'Video memory delivers ten times as much per second as working memory.'],
+      bars([[L('werkgeheugen', 'memory'), 10, '90 GB/s'], [L('videokaart', 'video card'), 100, '1000 GB/s']], 30, 40)],
+  ],
+  'pc-voeding-en-warmte': [
+    [['500 watt erin, 450 eruit: 50 watt wordt warmte.', '500 watts in, 450 out: 50 watts become heat.'],
+      bars([[L('stopcontact', 'socket'), 100, '500 W'], [L('naar de pc', 'to the PC'), 90, '450 W'], [L('warmte', 'heat'), 10, '50 W', 'weak']], 14, 32)],
+    [['Kort snel, daarna zakt het vermogen tot het past.', 'Fast for a short while, then the power drops until it fits.'],
+      line('M20 104H226M20 104V10', 'w fine') + line('M20 30H80C100 30 110 70 130 70H226', 'sig') + line('M20 70H226', 'w dash') + tx(50, 24, L('kort', 'short'), 'mid tiny') + tx(180, 62, L('lang', 'long'), 'mid tiny')],
+  ],
 };
