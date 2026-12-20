@@ -5,6 +5,7 @@
  * Alles blijft in deze browser (localStorage) tot je het opslaat als zip.
  * - #lesmaker: de bestanden, met per bestand hoeveel er nog mis is; Nieuwe les, Bekijk, Opslaan, Open.
  * - #lesmaker/<bestand>: één bestand bewerken, met de meldingen eronder.
+ * - #lesmaker-insturen: de eigen lessen insturen voor de bibliotheek (insturen.ts).
  */
 import { C, view } from '../shared';
 import { t } from '../i18n';
@@ -15,6 +16,8 @@ import { schakelLessen } from './schakel';
 import { bewaarLesmaker, lesmakerBestanden } from './bron';
 import { opHunPlek, type Bestanden, type Melding } from './lezen';
 import { leesZip, maakZip } from './zip';
+import { insturenKan } from './insturen';
+import { eigenLessen } from './naar-bibliotheek';
 
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** In de app kan de WebView geen bestanden kiezen of downloaden (android/LEESMIJ.md). */
@@ -132,7 +135,9 @@ export function renderLesmaker(sub?: string): void {
       : '<p class="lesmaker-stand">' + telling(alles) + (fouten ? ' <span class="note">' + t('Herstel de fouten voordat je het pakket bouwt.') + '</span>' : '') + '</p>' +
         '<ol class="lesson-rows lesmaker-bestanden">' + paden.map(rij).join('') + '</ol>' +
         '<div class="row"><button class="btn" type="button" data-nieuw>' + btnIcon('plus') + t('Nieuwe les') + '</button>' +
-        (map['organisatie.md'] ? '<a class="btn" href="#lesmaker-bekijk">' + btnIcon('eye') + t('Bekijk') + '</a>' : '') + '</div>' +
+        (map['organisatie.md'] ? '<a class="btn" href="#lesmaker-bekijk">' + btnIcon('eye') + t('Bekijk') + '</a>' : '') +
+        /* Insturen voor de bibliotheek (src/organisatie/insturen.ts): niet in het organisatiepakket en niet zonder server. */
+        (insturenKan() && eigenLessen(map).length ? '<a class="btn" href="#lesmaker-insturen">' + btnIcon('send') + t('Insturen') + '</a>' : '') + '</div>' +
         (inApp ? '<p class="note">' + t('Opslaan en openen gaat in een browser, niet in de app.') + '</p>'
           : '<section class="card stack"><h2>' + t('Bewaren') + '</h2><p>' + t('Alles staat nu alleen in deze browser. Sla het op als zip: die map zet je in organisatie/ om het pakket te bouwen, of open je hier later weer.') + '</p>' +
             '<div class="row"><button class="btn primary" type="button" data-opslaan>' + btnIcon('save') + t('Opslaan als zip') + '</button>' + openKnop + '</div>' +

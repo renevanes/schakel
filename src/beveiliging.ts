@@ -7,12 +7,13 @@ import { ADRES_RONDES, ADRESBOEK, BEWERING_RIJEN, DRIEA_KEUZES, DRIEA_RONDES, JW
 import { ACME_START, ACME_STAPPEN, CERT_BEWERINGEN, CERT_VELDEN, CT_RIJEN, HANDDRUK_START, HANDDRUK_STAPPEN, INTREK_RIJEN, KETENS, MIDDEN_RIJEN, THUIS_RIJEN, TLS_START, TLS_VERSIES, VOORWAARTS_RIJEN, WAARBIJ_KEUZES, WAARBIJ_RONDES } from './content/beveiliging/pad';
 import { BEV_CHAPTER, BEV_LESSONS, BEWAARWIJZEN, CRIB, FEISTEL, HYBRIDE_START, HYBRIDE_STAPPEN, KLADBLOK, KLOK_KEUZES, KLOK_SOMMEN, LAWINE_BEGIN, LENGTE_KEUZES, LENGTE_RONDES, QUANTUM_RIJEN, RASTER, RSA_KEUZES, RSA_KLEIN, SLEUTELWOORD, STEMPEL, TOEVAL_RONDES } from './content/beveiliging/pad';
 import { DOT1X_KEUZES, DOT1X_RONDES, OPSTART_START, OPSTART_STAPPEN, PIN_KEUZES, PIN_RONDES, SCHIJF_RIJEN, TPM_KEUZES, TPM_RONDES, VPN_RIJEN, WIFI_START, WIFI_TIJD, WIREGUARD_RIJEN } from './content/beveiliging/pad';
+import { BOTNET_KEUZES, BOTNET_RONDES, KWAAD_MANIEREN, KWAAD_SCANNER_RIJEN, KWAAD_SOORT_RIJEN, KWAAD_SOORTEN, KWAAD_WEGEN, botnetGbit } from './content/beveiliging/kwaadaardig';
 import { base64url, miniCode, tijdstap } from './beveiliging-core';
 import { ABC, HART, bitsVerschil, blokken, cbc, cribPast, ecb, feistelHeen, feistelTerug, klein, machtMod, nibble, omgekeerde, rijGoed, stempel, verjaardagKans, schuifRij, slechtToeval, toevalsRij, vigenere, xorTekst } from './beveiliging-core';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { keuzeRondes, orderWidget, twoWayWidget } from './kijk-widgets';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import './beveiliging.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -347,6 +348,10 @@ const WIDGETS: Record<string, Widget> = {
   telefoon: keuzeRondes(PIN_RONDES.length, (i) => w(PIN_RONDES[i].vraag), (i) => PIN_RONDES[i].goed, PIN_KEUZES, (v) => num(v), t('Elk cijfer erbij geeft tien keer zoveel codes. Deel daarna door het aantal pogingen.'), (i) => t('Goed: ') + num(PIN_RONDES[i].goed) + '.', t('Klaar: twee cijfers erbij maken raden honderd keer moeilijker.')),
   wifitijd: orderWidget(WIFI_TIJD, WIFI_START, () => t('Goed: van WEP uit 1999 tot Wi-Fi 7, dat alleen nog WPA3 kent.')),
   dot1x: keuzeRondes(DOT1X_RONDES.length, (i) => w(DOT1X_RONDES[i].vraag), (i) => DOT1X_RONDES[i].goed, DOT1X_KEUZES.map((_, i) => i), (v) => w(DOT1X_KEUZES[v]), t('Het toegangspunt bewaakt de deur maar beslist niets.'), () => t('Goed.'), t('Klaar: de laptop vraagt, het toegangspunt wacht, de server beslist.')),
+  kwaadSoorten: matchWidget(KWAAD_SOORT_RIJEN, () => KWAAD_SOORTEN.map(w)),
+  kwaadWegen: twoWayWidget(KWAAD_WEGEN, ['check', () => t('Veilig')], ['x', () => t('Gevaarlijk')], () => t('Alles goed. Kwaadaardige software komt binnen via wat jij opent of installeert, en via lekken zonder update.')),
+  kwaadScanner: matchWidget(KWAAD_SCANNER_RIJEN, () => KWAAD_MANIEREN.map(w)),
+  kwaadBotnet: keuzeRondes(BOTNET_RONDES.length, (i) => num(BOTNET_RONDES[i].apparaten) + t(' apparaten sturen elk ') + BOTNET_RONDES[i].mbit + t(' megabit per seconde. Hoeveel gigabit per seconde is dat samen?'), botnetGbit, BOTNET_KEUZES, (v) => num(v) + t(' gigabit'), t('Vermenigvuldig het aantal apparaten met het verkeer per apparaat, en deel door 1000.'), (i) => t('Goed: ') + num(botnetGbit(i)) + t(' gigabit per seconde.'), t('Klaar: een gewone glasvezelaansluiting haalt 1 gigabit. Zo’n botnet is honderden keren meer.')),
   vpn: twoWayWidget(VPN_RIJEN, ['check', () => t('Helpt')], ['x', () => t('Helpt niet')], () => t('Alles goed. Een VPN beschermt de weg, niet de bestemming.')),
   wireguard: twoWayWidget(WIREGUARD_RIJEN, ['check', () => t('Erdoor')], ['x', () => t('Geweigerd')], () => t('Alles goed. Sleutel en afzender moeten bij elkaar horen; al het andere verdwijnt zonder antwoord.')),
   thuis: twoWayWidget(THUIS_RIJEN, ['x', () => t('Waarschuwt')], ['lock', () => t('Slotje')], () => t('Alles goed. Je browser waarschuwt als hij de uitgever niet kent of het certificaat verlopen is.')),

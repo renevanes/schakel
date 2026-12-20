@@ -12,7 +12,9 @@ describe('Versie en informatie in de navigatie', () => {
     const dock = html.match(/<div class="dock">([\s\S]*?)<\/div>/)?.[1];
     expect(header).toContain('id="head-display"');
     expect(header).toContain('id="lang"');
-    expect(header).toMatch(/href="#nieuw"><span data-t>Bèta<\/span> <span id="head-version">/);
+    /* Sinds versie 1 (20 dec 2026) heet Schakel geen bèta meer: de kop zegt Versie. */
+    expect(header).toMatch(/href="#nieuw"><span data-t>Versie<\/span> <span id="head-version">/);
+    expect(html).not.toMatch(/[Bb]èta/);
     expect(app).toContain("$('#head-version').textContent = VERSION");
     expect(app).toContain("$('#head-display').innerHTML = displaySwitch()");
     /* Het menu Weergave is alleen voor het beeld: geen taal, versie, Sam of voorlezen (Rene, 14 dec 2026). */

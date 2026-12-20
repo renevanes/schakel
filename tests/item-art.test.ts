@@ -16,6 +16,7 @@ import { VERHAAL_LESSONS } from '../src/content/verhaal-lessen';
 import { PAD_VERHALEN } from '../src/content/pad-verhaal';
 import { APP_LESSONS } from '../src/content/apparaten-lessen';
 import { ENERGIE_LESSONS } from '../src/content/energie-lessen';
+import { WISKUNDE_LESSONS } from '../src/content/wiskunde-lessen';
 import { BEV_LESSONS } from '../src/content/beveiliging/pad';
 import { RUIMTE_LESSONS } from '../src/content/ruimtevaart-lessen';
 import { codeSet } from '../src/paths';
@@ -34,7 +35,7 @@ describe('het plaatje van elke les in de lesoverzichten', () => {
   });
   it('geeft elke kijkles de tekening van zijn eerste uitlegkaart', async () => {
     await loadLessonArt();
-    for (const L of [...DIEP_LESSONS, ...VAK_LESSONS, ...GESCHIEDENIS_LESSONS, ...TOEKOMST_LESSONS, ...IDEEEN_LESSONS, ...SOFT_LESSONS, ...AIP_LESSONS, ...NET_LESSONS, ...AI_LESSONS, ...PC_LESSONS, ...PCB_LESSONS, ...REKEN_LESSONS, ...VERHAAL_LESSONS, ...APP_LESSONS, ...ENERGIE_LESSONS, ...BEV_LESSONS, ...RUIMTE_LESSONS, ...PAD_VERHALEN.flatMap((v) => v.lessons)]) expect(kijkThumb(L.slug), L.slug).toContain('ta-thumb');
+    for (const L of [...DIEP_LESSONS, ...VAK_LESSONS, ...GESCHIEDENIS_LESSONS, ...TOEKOMST_LESSONS, ...IDEEEN_LESSONS, ...SOFT_LESSONS, ...AIP_LESSONS, ...NET_LESSONS, ...AI_LESSONS, ...PC_LESSONS, ...PCB_LESSONS, ...REKEN_LESSONS, ...VERHAAL_LESSONS, ...APP_LESSONS, ...ENERGIE_LESSONS, ...WISKUNDE_LESSONS, ...BEV_LESSONS, ...RUIMTE_LESSONS, ...PAD_VERHALEN.flatMap((v) => v.lessons)]) expect(kijkThumb(L.slug), L.slug).toContain('ta-thumb');
   });
   it('geeft elke programmeerles een plaatje van wat het programma doet', () => {
     for (const key of ['programmeren', 'robots', 'sensoren', 'pico', 'esp32']) for (const L of codeSet(key).lessons) {

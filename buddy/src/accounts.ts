@@ -220,7 +220,9 @@ export function createAccounts({ db, allowed, json, rounds = ROUNDS }: AccountDe
     const acc = await one<AccountRow>('SELECT naam, gemaakt, gezien, jong FROM accounts WHERE id = ?', [s.account]);
     const list = await db.all<BuilderRow>('SELECT bijnaam, voortgang, versie, bijgewerkt FROM bouwers WHERE account = ? ORDER BY rowid', [s.account]);
     const sessions = await db.all<{ bouwer: string | null; gemaakt: number; gezien: number }>('SELECT bouwer, gemaakt, gezien FROM sessies WHERE account = ?', [s.account]);
-    return json({ account: acc, bouwers: list, ingelogd: sessions.length, uitleg: 'Dit is alles wat Schakel over dit account bewaart. Wachtwoord, herstelcode en kindcodes staan er alleen als onleesbare hash in en zijn hier weggelaten.' }, 200);
+    const lessen = await db.all<{ map: string; naam: string; lessen: number; status: string; gemaakt: number }>(
+      'SELECT map, naam, lessen, status, gemaakt FROM lessen_inzendingen WHERE account = ? ORDER BY gemaakt', [s.account]).catch(() => []);
+    return json({ account: acc, bouwers: list, ingestuurde_lessen: lessen, ingelogd: sessions.length, uitleg: 'Dit is alles wat Schakel over dit account bewaart. Wachtwoord, herstelcode en kindcodes staan er alleen als onleesbare hash in en zijn hier weggelaten.' }, 200);
   }
 
   async function removeAccount(s: Session): Promise<void> {
@@ -228,6 +230,9 @@ export function createAccounts({ db, allowed, json, rounds = ROUNDS }: AccountDe
     await db.run('DELETE FROM sessies WHERE account = ?', [s.account]);
     /* Wie zijn account weghaalt, haalt ook zijn inzendingen uit de galerij weg. */
     await db.run('DELETE FROM inzendingen WHERE account = ?', [s.account]).catch(() => undefined);
+    /* En de lessen die nog niet in een pull request staan. Wat al in een pull request staat, is openbaar onder CC BY-SA 4.0. */
+    await db.run("DELETE FROM lessen_inzendingen WHERE account = ? AND status = 'nieuw'", [s.account]).catch(() => undefined);
+    await db.run("UPDATE lessen_inzendingen SET account = '' WHERE account = ?", [s.account]).catch(() => undefined);
     await db.run('DELETE FROM accounts WHERE id = ?', [s.account]);
   }
 

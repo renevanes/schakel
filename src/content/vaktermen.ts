@@ -16,6 +16,8 @@ import { GEHEIMSCHRIFT_VAKTERMEN } from './vaktermen/geheimschrift';
 import { DRAADLOOS_VAKTERMEN } from './vaktermen/draadloos';
 import { ENERGIE_VAK_VAKTERMEN } from './vaktermen/energie-vak';
 import { ENERGIE_VAKTERMEN } from './vaktermen/energie';
+import { WISKUNDE_VAKTERMEN } from './vaktermen/wiskunde';
+import { GATEN_VAKTERMEN } from './vaktermen/gaten';
 import { AI_SCHAAL_VAKTERMEN } from './vaktermen/ai-schaal';
 import { AI_DIEP_VAKTERMEN } from './vaktermen/ai-diep';
 import { SLEUTEL_VAKTERMEN } from './vaktermen/sleutels';
@@ -366,6 +368,8 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   ...DRAADLOOS_VAKTERMEN,
   ...ENERGIE_VAK_VAKTERMEN,
   ...ENERGIE_VAKTERMEN,
+  ...WISKUNDE_VAKTERMEN,
+  ...GATEN_VAKTERMEN,
   ...AI_SCHAAL_VAKTERMEN,
   ...AI_DIEP_VAKTERMEN,
   ...SLEUTEL_VAKTERMEN,

@@ -273,8 +273,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
   },
   apparaten: {
     intro: [
-      'Een radio, een telefoon en een tv lijken heel verschillend, maar ze doen hetzelfde: ze zetten een trilling, een golf of licht om in een signaal, sturen het verder en maken er weer geluid of beeld van. In dit pad volg je die weg stap voor stap. Je begint bij geluid: wat het is, hoe je oor het hoort en hoe een luidspreker, een toon en een versterker werken. Daarna zie je hoe geluid getallen wordt, hoe een liedje via het internet in je oor komt, hoe radio, wifi en 5G door de lucht reizen en hoe een camera en een scherm beeld maken. Je ziet hoe de magnetron, de koelkast en de wasmachine werken, hoe GPS je plek uitrekent en wat er allemaal in je telefoon zit. In Signalen uitgerekend reken je signalen na, met de sommen erbij.',
-      'A radio, a phone and a TV look very different, but they do the same thing: they turn a vibration, a wave or light into a signal, send it on and turn it back into sound or pictures. In this path you follow that route step by step. You start with sound: what it is, how your ear hears it and how a loudspeaker, a tone and an amplifier work. Then you see how sound becomes numbers, how a song reaches your ear over the internet, how radio, wifi and 5G travel through the air and how a camera and a screen make pictures. You see how the microwave, the fridge and the washing machine work, how GPS works out where you are and what is inside your phone. In Signals worked out you work out signals, with the sums.',
+      'Een radio, een telefoon en een tv lijken heel verschillend, maar ze doen hetzelfde: ze zetten een trilling, een golf of licht om in een signaal, sturen het verder en maken er weer geluid of beeld van. In dit pad volg je die weg stap voor stap. Je begint bij geluid: wat het is, hoe je oor het hoort en hoe een luidspreker, een toon en een versterker werken. Daarna zie je hoe geluid getallen wordt, hoe een liedje via het internet in je oor komt, hoe radio, wifi en 5G door de lucht reizen en hoe een camera en een scherm beeld maken. Je ziet hoe de magnetron, de koelkast en de wasmachine werken, hoe GPS je plek uitrekent, wat er allemaal in je telefoon zit en hoe een auto van binnen werkt. In Signalen uitgerekend reken je signalen na, met de sommen erbij.',
+      'A radio, a phone and a TV look very different, but they do the same thing: they turn a vibration, a wave or light into a signal, send it on and turn it back into sound or pictures. In this path you follow that route step by step. You start with sound: what it is, how your ear hears it and how a loudspeaker, a tone and an amplifier work. Then you see how sound becomes numbers, how a song reaches your ear over the internet, how radio, wifi and 5G travel through the air and how a camera and a screen make pictures. You see how the microwave, the fridge and the washing machine work, how GPS works out where you are, what is inside your phone and how a car works inside. In Signals worked out you work out signals, with the sums.',
     ],
     kun: [
       ['Uitleggen wat een signaal is en waarom apparaten golven omzetten in getallen.', 'Explain what a signal is and why devices turn waves into numbers.'],
@@ -287,6 +287,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Uitleggen hoe een tv lijn voor lijn tekent, hoe een LCD- en een OLED-scherm licht maken en hoe een aanraakscherm je vinger vindt.', 'Explain how a TV draws line by line, how an LCD and an OLED screen make light and how a touchscreen finds your finger.'],
       ['Uitleggen hoe een magnetron, een inductieplaat, een koelkast, een wasmachine en een afstandsbediening werken.', 'Explain how a microwave, an induction hob, a fridge, a washing machine and a remote control work.'],
       ['Uitleggen hoe GPS, sonar en radar afstanden meten, en wat er in je telefoon zit.', 'Explain how GPS, sonar and radar measure distances, and what is inside your phone.'],
+      ['Uitleggen hoe een verbrandingsmotor, remmen met ABS, een airbag, rijhulp en het netwerk in een auto werken.', 'Explain how a combustion engine, brakes with ABS, an airbag, driver assistance and the network in a car work.'],
     ],
     zo: [
       'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je rekent uit hoe ver het onweer is, maakt een golf na, laat een luidspreker trillen, bouwt een klank uit boventonen en hoort hoe te weinig bits gaan sissen. Bij een paar proefjes hoor je de toon die je maakt. Wil je echt bouwen, maak dan De toonzoemer op een prikbord: een tikker die een toon speelt, die je met een draaiknop hoger of lager draait.',
@@ -307,6 +308,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je legt uit hoe je telefoon weet waar hij is en hoe hij staat', 'You explain how your phone knows where it is and how it sits'], hoofdstuk: '29-9', les: 'app-kompas-en-bewegingsmeter' },
       { titel: ['Je legt uit wat er in je telefoon zit, hoe een foto in je galerij komt en hoe je ermee betaalt', 'You explain what is inside your phone, how a photo gets into your gallery and how you pay with it'], hoofdstuk: '29-10', les: 'app-betalen-met-pas-en-telefoon' },
       { titel: ['Je legt uit hoe röntgen, echo, MRI, een hartmeter en een gehoorapparaat in je lichaam kijken of luisteren', 'You explain how X-rays, ultrasound, MRI, a heart monitor and a hearing aid look or listen inside your body'], hoofdstuk: '29-15', les: 'app-het-gehoorapparaat' },
+      { titel: ['Je legt uit hoe een auto rijdt, remt, je beschermt bij een botsing en zijn computers laat praten', 'You explain how a car drives, brakes, protects you in a crash and lets its computers talk'], hoofdstuk: '29-16', les: 'app-een-netwerk-in-je-auto' },
       { titel: ['Je rekent met decibel, spectrum, filters, bandbreedte en de grens van Shannon', 'You calculate with decibels, spectrum, filters, bandwidth and Shannon’s limit'], hoofdstuk: '29-11', les: 'app-vak-beeld-in-blokjes' },
     ],
     vragen: {
@@ -320,6 +322,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '29-9': ['Hoe weet een apparaat waar het is en hoe het staat?', 'How does a device know where it is and how it sits?'],
       '29-10': ['Wat zit er allemaal in je telefoon, en hoe werkt het samen?', 'What is inside your phone, and how does it work together?'],
       '29-11': ['Hoe reken je uit wat een signaal doet, en hoeveel er door een verbinding kan?', 'How do you work out what a signal does, and how much a connection can carry?'],
+      '29-16': ['Hoe rijdt, remt en beschermt een auto, en hoe praten zijn computers met elkaar?', 'How does a car drive, brake and protect you, and how do its computers talk to each other?'],
       '29-15': ['Hoe kijkt een ziekenhuis in je lichaam zonder te opereren, en hoe helpt techniek je oor en hart?', 'How does a hospital look inside your body without operating, and how does technology help your ear and heart?'],
     },
   },
@@ -350,6 +353,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Een inlog met SAML, OAuth en OpenID Connect volgen en een bewering of webtoken nakijken.', 'Follow a login with SAML, OAuth and OpenID Connect and check an assertion or web token.'],
       ['Uitleggen hoe een versleutelde schijf, de TPM en veilig opstarten samen een gestolen laptop dichthouden.', 'Explain how an encrypted disk, the TPM and secure boot together keep a stolen laptop shut.'],
       ['Wifi van WEP tot WPA3 en wifi op het werk uitleggen, en zeggen wanneer een VPN wel en niet helpt.', 'Explain wifi from WEP to WPA3 and wifi at work, and say when a VPN does and does not help.'],
+      ['Een virus, een computerworm en een trojaans paard uit elkaar houden, en uitleggen hoe een virusscanner en een botnet werken.', 'Tell a virus, a computer worm and a trojan horse apart, and explain how a virus scanner and a botnet work.'],
     ],
     zo: [
       'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je zoekt een sleutelwoord, schuift een bekend woord langs een Enigma-bericht, laat één geheimtekst twee woorden zeggen, voorspelt een slechte toevalsmaker, rekent een mini-DES terug, ziet het lawine-effect en ontdekt waarom een versleuteld plaatje je kan verraden. Je hebt geen spullen nodig.',
@@ -358,7 +362,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     voorkennis: ['Niets. Je begint bij het verhaal van wat beveiligen is, en daarna bij veilig online.', 'Nothing. You start with the story of what securing means, and then with staying safe online.'],
     verder: ['netwerk', 'ai', 'computer'],
     doel: ['Je begrijpt hoe je jezelf online beschermt, hoe versleuteling echt werkt, van geheimschrift tot AES, en waarom een goed geheim in de sleutel zit.', 'You understand how you protect yourself online, how encryption really works, from secret writing to AES, and why a good secret lives in the key.'],
-    kort: ['Je begint met drie vragen bij elk bericht en waarom het geheim in de sleutel zit. Dan leer je jezelf en je apparaten beschermen. Daarna volg je geheimschrift van Caesar en de Enigma tot DES en AES, en zie je hoe je blokken veilig aan elkaar rijgt. Daarna ontdek je vingerafdrukken, stempels en sleutelparen: je maakt zelf een klein RSA-sleutelpaar en ziet waarom krommen kortere sleutels hebben. Dan ontdek je hoe certificaten en het slotje werken: van de man in het midden tot de handdruk van TLS 1.3. Daarna volg je hoe inloggen op het werk gaat: van sessies, rollen en Kerberos tot één keer inloggen met SAML, OAuth en OpenID Connect. Tot slot zie je hoe een versleutelde schijf, de TPM en veilig opstarten je laptop beschermen, en hoe wifi en een VPN je verkeer onderweg dichthouden.', 'You start with three questions about every message and why the secret is in the key. Then you learn to protect yourself and your devices. Then you follow secret writing from Caesar and the Enigma to DES and AES, and see how to chain blocks together safely. Then you discover fingerprints, stamps and key pairs: you make a small RSA key pair yourself and see why curves have shorter keys. Then you discover how certificates and the padlock work: from the man in the middle to the TLS 1.3 handshake. Then you follow how logging in at work goes: from sessions, roles and Kerberos to single sign-on with SAML, OAuth and OpenID Connect. Finally you see how an encrypted disk, the TPM and secure boot protect your laptop, and how wifi and a VPN keep your traffic shut on the way.'],
+    kort: ['Je begint met drie vragen bij elk bericht en waarom het geheim in de sleutel zit. Dan leer je jezelf en je apparaten beschermen. Daarna volg je geheimschrift van Caesar en de Enigma tot DES en AES, en zie je hoe je blokken veilig aan elkaar rijgt. Daarna ontdek je vingerafdrukken, stempels en sleutelparen: je maakt zelf een klein RSA-sleutelpaar en ziet waarom krommen kortere sleutels hebben. Dan ontdek je hoe certificaten en het slotje werken: van de man in het midden tot de handdruk van TLS 1.3. Daarna volg je hoe inloggen op het werk gaat: van sessies, rollen en Kerberos tot één keer inloggen met SAML, OAuth en OpenID Connect. Tot slot zie je hoe een versleutelde schijf, de TPM en veilig opstarten je laptop beschermen, en hoe wifi en een VPN je verkeer onderweg dichthouden. Als laatste ontdek je hoe kwaadaardige software binnenkomt, hoe een virusscanner hem vangt en hoe een botnet duizenden apparaten tegelijk inzet.', 'You start with three questions about every message and why the secret is in the key. Then you learn to protect yourself and your devices. Then you follow secret writing from Caesar and the Enigma to DES and AES, and see how to chain blocks together safely. Then you discover fingerprints, stamps and key pairs: you make a small RSA key pair yourself and see why curves have shorter keys. Then you discover how certificates and the padlock work: from the man in the middle to the TLS 1.3 handshake. Then you follow how logging in at work goes: from sessions, roles and Kerberos to single sign-on with SAML, OAuth and OpenID Connect. Finally you see how an encrypted disk, the TPM and secure boot protect your laptop, and how wifi and a VPN keep your traffic shut on the way. Last of all you discover how malicious software gets in, how a virus scanner catches it and how a botnet uses thousands of devices at once.'],
     reis: [
       { titel: ['Je weet welke drie vragen je bij elk bericht stelt', 'You know which three questions to ask about every message'], hoofdstuk: '36', les: 'verhaal-beveiliging-wie-ben-jij' },
       { titel: ['Je herkent een nepbericht en kiest een sterk wachtwoord', 'You spot a fake message and pick a strong password'], hoofdstuk: '39-1', les: 'net-echt-of-nep' },
@@ -372,6 +376,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je legt uit hoe een organisatie bijhoudt wie je bent en wat je mag', 'You explain how an organisation keeps track of who you are and what you may do'], hoofdstuk: '35-4', les: 'bev-kerberos' },
       { titel: ['Je volgt een inlog met SAML en met OpenID Connect van begin tot eind, en leest wat er in de bewering en het webtoken staat', 'You follow a login with SAML and with OpenID Connect from start to finish, and read what the assertion and the web token say'], hoofdstuk: '35-7', les: 'bev-een-webtoken-ontleden' },
       { titel: ['Je rekent na hoe sterk een pincode is en zegt van elk wifi- en VPN-pakketje of het erdoor mag', 'You work out how strong a PIN is and say of each wifi and VPN packet whether it may pass'], hoofdstuk: '35-5', les: 'bev-wireguard-van-binnen' },
+      { titel: ['Je herkent een virus, een computerworm en een trojaans paard en weet hoe een scanner en een botnet werken', 'You recognise a virus, a computer worm and a trojan horse and know how a scanner and a botnet work'], hoofdstuk: '35-8', les: 'bev-een-leger-van-apparaten' },
     ],
     vragen: {
       '36': ['Wat wil je eigenlijk beschermen als je een bericht beveiligt?', 'What do you actually want to protect when you secure a message?'],
@@ -386,6 +391,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '35-4': ['Hoe weet een organisatie wie je bent en wat je mag?', 'How does an organisation know who you are and what you may do?'],
       '35-7': ['Hoe log je één keer in voor alles, zonder dat elke dienst je wachtwoord kent?', 'How do you log in once for everything, without every service knowing your password?'],
       '35-5': ['Hoe blijven je gegevens veilig als je laptop gestolen wordt of je op een vreemd netwerk zit?', 'How do your data stay safe if your laptop is stolen or you are on a strange network?'],
+      '35-8': ['Hoe komt kwaadaardige software op je computer, en hoe houd je hem eruit?', 'How does malicious software get onto your computer, and how do you keep it out?'],
     },
   },
   ruimtevaart: {
@@ -402,6 +408,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['De stappen van een landing op Mars op volgorde zetten en zeggen waarom de rover het zelf doet.', 'Put the steps of a landing on Mars in order and say why the rover does it by itself.'],
       ['Uit het licht van een ster halen hoe heet hij is, waar hij van gemaakt is en of hij beweegt.', 'Get from the light of a star how hot it is, what it is made of and whether it moves.'],
       ['Uitleggen hoe je een planeet bij een andere ster vindt zonder hem te zien.', 'Explain how you find a planet around another star without seeing it.'],
+      ['Uitleggen hoe satellieten het weer en de aarde meten, waarom ruimtepuin gevaarlijk is en hoe een capsule terugkomt.', 'Explain how satellites measure the weather and the Earth, why space debris is dangerous and how a capsule comes back.'],
     ],
     zo: [
       'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je zet een lancering op volgorde, kiest wat elk deel van een raket doet, voorspelt of iets om de aarde blijft, rekent uit hoe ver een satelliet is en zet een landing op Mars in elkaar. Je hebt geen spullen nodig.',
@@ -410,17 +417,19 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     voorkennis: ['Niets. Je begint bij het verhaal van waar de ruimte begint. Heb je het pad Hoe apparaten werken gedaan, dan ken je radiogolven al.', 'Nothing. You start with the story of where space begins. If you did the path How devices work, you already know radio waves.'],
     verder: ['apparaten', 'netwerk', 'maken'],
     doel: ['Je begrijpt hoe een raket de ruimte in komt, waarom een satelliet om de aarde blijft en hoe ruimtevaart jou elke dag helpt.', 'You understand how a rocket gets into space, why a satellite stays around the Earth and how space travel helps you every day.'],
-    kort: ['Je begint met waar de ruimte begint, de race naar de Maan en wat satellieten jou brengen. Daarna zie je hoe een raket omhoog komt, waarom een baan vallen is, hoe je telefoon met satellieten je plek vindt, hoe mensen in het ruimtestation leven en hoe een rover zelf op Mars landt. Tot slot kijk je met telescopen het heelal in, tot planeten bij andere sterren.', 'You start with where space begins, the race to the Moon and what satellites bring you. Then you see how a rocket gets up, why an orbit is falling, how your phone finds your place with satellites, how people live in the space station and how a rover lands on Mars by itself. Finally you look into the universe with telescopes, as far as planets around other stars.'],
+    kort: ['Je begint met waar de ruimte begint, de race naar de Maan en wat satellieten jou brengen. Daarna zie je hoe een raket omhoog komt, waarom een baan vallen is, hoe je telefoon met satellieten je plek vindt, hoe mensen in het ruimtestation leven en hoe een rover zelf op Mars landt. Daarna kijk je met telescopen het heelal in, tot planeten bij andere sterren, en zie je hoe satellieten de aarde meten en hoe een capsule terugkomt.', 'You start with where space begins, the race to the Moon and what satellites bring you. Then you see how a rocket gets up, why an orbit is falling, how your phone finds your place with satellites, how people live in the space station and how a rover lands on Mars by itself. Then you look into the universe with telescopes, as far as planets around other stars, and see how satellites measure the Earth and how a capsule comes back.'],
     reis: [
       { titel: ['Je weet waar de ruimte begint en hoe vaak je zelf een satelliet gebruikt', 'You know where space begins and how often you use a satellite yourself'], hoofdstuk: '37', les: 'verhaal-ruimtevaart-nut' },
       { titel: ['Je rekent uit hoe ver een satelliet is en zet een landing op Mars op volgorde', 'You work out how far away a satellite is and put a landing on Mars in order'], hoofdstuk: '38-1', les: 'ruimte-landen-op-mars' },
       { titel: ['Je leest uit sterlicht hoe heet een ster is en vindt een planeet aan een klein schaduwtje', 'You read from starlight how hot a star is and find a planet from a small shadow'], hoofdstuk: '38-2', les: 'ruimte-planeten-bij-andere-sterren' },
+      { titel: ['Je kiest de goede satelliet voor het weer en weet hoe een capsule heelhuids terugkomt', 'You choose the right satellite for the weather and know how a capsule comes back in one piece'], hoofdstuk: '38-4', les: 'ruimte-terug-door-de-dampkring' },
       { titel: ['Je rekent uit wat een reis naar Mars kost aan snelheid, tijd en stroom', 'You work out what a journey to Mars costs in speed, time and power'], hoofdstuk: '38-3', les: 'ruimte-reken-stroom-ver-van-de-zon' },
     ],
     vragen: {
       '37': ['Waarom is de ruimte zo dichtbij en toch zo moeilijk te bereiken?', 'Why is space so close by and yet so hard to reach?'],
       '38-1': ['Hoe komt iets de ruimte in, blijft het daar, en hoe praten we ermee?', 'How does something get into space, stay there, and how do we talk to it?'],
       '38-2': ['Hoe zie je wat er ver weg in het heelal is, als je er nooit kunt komen?', 'How do you see what is far away in the universe, if you can never get there?'],
+      '38-4': ['Wat zie je van boven van de aarde, en hoe kom je er weer veilig op terug?', 'What do you see of the Earth from above, and how do you get back onto it safely?'],
       '38-3': ['Hoeveel snelheid, tijd en stroom kost een reis door de ruimte, en hoe reken je dat uit?', 'How much speed, time and power does a journey through space cost, and how do you work it out?'],
     },
   },
@@ -464,6 +473,39 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '42-5': ['Waar komt de stroom uit het stopcontact vandaan, en hoe blijft het net in balans?', 'Where does the electricity from the socket come from, and how does the grid stay in balance?'],
       '42-6': ['Hoe laat stroom iets bewegen, en hoe maakt beweging stroom?', 'How does current make something move, and how does movement make current?'],
       '42-7': ['Hoe reken je uit hoeveel energie een accu, een kabel, een motor en een zonnepaneel leveren of kwijtraken?', 'How do you work out how much energy a battery, a cable, a motor and a solar panel deliver or lose?'],
+    },
+  },  wiskunde: {
+    intro: [
+      'Een scherm van 16 bij 9, een accu op 20 procent, een geheugenkaart van 128 gigabyte en een grafiek in de weerapp: achter techniek zit overal een beetje wiskunde. In dit pad leer je die wiskunde, zonder formules uit je hoofd te leren. Je begint met het verhaal: waar techniek rekent, hoe mensen van streepjes op een bot tot de spreadsheet kwamen en waarom je eerst schat. Daarna reken je met verhoudingen en procenten, met machten van 2 en van 10 en met getallen die steeds verdubbelen. Tot slot leer je een grafiek goed lezen, ook als hij je wil misleiden.',
+      'A 16 by 9 screen, a battery at 20 percent, a 128 gigabyte memory card and a graph in the weather app: there is a bit of maths behind technology everywhere. In this path you learn that maths, without learning formulas by heart. You start with the story: where technology calculates, how people went from marks on a bone to the spreadsheet and why you estimate first. Then you calculate with ratios and percentages, with powers of 2 and of 10 and with numbers that keep doubling. Finally you learn to read a graph properly, even when it is trying to mislead you.',
+    ],
+    kun: [
+      ['Een verhouding vereenvoudigen en met een schaal rekenen.', 'Simplify a ratio and calculate with a scale.'],
+      ['Met procenten en rendement rekenen, en het verschil zien tussen procent en procentpunt.', 'Calculate with percentages and efficiency, and see the difference between percent and percentage point.'],
+      ['Zien of een verband evenredig of omgekeerd evenredig is, en eenheden omrekenen.', 'See whether a relationship is proportional or inversely proportional, and convert units.'],
+      ['Rekenen met machten van 2 en van 10, voorvoegsels als kilo en mega, en wetenschappelijke notatie.', 'Calculate with powers of 2 and of 10, prefixes such as kilo and mega, and scientific notation.'],
+      ['Uitleggen waarom verdubbelen zo snel gaat, en wat een logaritme telt.', 'Explain why doubling goes so fast, and what a logarithm counts.'],
+      ['Een grafiek aflezen, een helling bepalen, gemiddelde en mediaan kiezen en een misleidende grafiek herkennen.', 'Read a graph, find a slope, choose between average and median and recognise a misleading graph.'],
+    ],
+    zo: [
+      'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je schuift een scherm op de goede hoogte, kiest het goede voorvoegsel, ziet verdubbelen de gewone groei inhalen, maakt een lijn na met begin en helling en laat een grafiek liegen door de as te verschuiven. Je hebt geen spullen nodig.',
+      'Every lesson has a short explanation at three levels and an experiment on the screen: you slide a screen to the right height, choose the right prefix, watch doubling overtake ordinary growth, copy a line using its start and slope and make a graph lie by moving the axis. You need no parts.',
+    ],
+    voorkennis: ['Gewoon rekenen met de vier hoofdbewerkingen is genoeg. Je begint bij het verhaal van waar techniek rekent.', 'Ordinary sums with adding, subtracting, multiplying and dividing are enough. You start with the story of where technology calculates.'],
+    verder: ['energie', 'computer', 'ai'],
+    doel: ['Je begrijpt de wiskunde achter techniek: verhoudingen en procenten, machten en grote getallen, en grafieken.', 'You understand the maths behind technology: ratios and percentages, powers and big numbers, and graphs.'],
+    kort: ['Je begint met waar techniek rekent en waarom je eerst schat. Daarna reken je met verhoudingen, procenten en machten en leer je een grafiek goed lezen.', 'You start with where technology calculates and why you estimate first. Then you calculate with ratios, percentages and powers and learn to read a graph properly.'],
+    reis: [
+      { titel: ['Je weet waar techniek rekent en schat een antwoord voor je het uitrekent', 'You know where technology calculates and estimate an answer before working it out'], hoofdstuk: '45', les: 'verhaal-wiskunde-schatten-voor-je-rekent' },
+      { titel: ['Je rekent met verhoudingen, procenten en eenheden zoals een technicus', 'You calculate with ratios, percentages and units like a technician'], hoofdstuk: '46-1', les: 'wis-eenheden-omrekenen' },
+      { titel: ['Je rekent met bits, voorvoegsels en getallen die steeds verdubbelen', 'You calculate with bits, prefixes and numbers that keep doubling'], hoofdstuk: '46-2', les: 'wis-logaritmen' },
+      { titel: ['Je leest een grafiek goed en ziet wanneer hij je misleidt', 'You read a graph properly and see when it misleads you'], hoofdstuk: '46-3', les: 'wis-misleidende-grafieken' },
+    ],
+    vragen: {
+      '45': ['Waar rekent de techniek om je heen, en hoe weet je snel of een antwoord ongeveer klopt?', 'Where does the technology around you calculate, and how do you quickly know whether an answer is roughly right?'],
+      '46-1': ['Hoe reken je met verhoudingen, procenten en eenheden, en wanneer gaat twee keer zoveel samen met twee keer zoveel?', 'How do you calculate with ratios, percentages and units, and when does twice as much go together with twice as much?'],
+      '46-2': ['Hoe blijf je heel grote en heel kleine getallen de baas, en waarom gaat verdubbelen zo snel?', 'How do you keep control of very big and very small numbers, and why does doubling go so fast?'],
+      '46-3': ['Hoe lees je een grafiek goed, en hoe zie je dat hij je misleidt?', 'How do you read a graph properly, and how do you see that it misleads you?'],
     },
   },
 };

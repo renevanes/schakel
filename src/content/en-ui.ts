@@ -5,11 +5,14 @@ import { UI_ORGANISATIE } from './en-ui-organisatie';
 import { UI_DRAADLOOS } from './en-ui-draadloos';
 import { UI_ENERGIE_VAK } from './en-ui-energie-vak';
 import { UI_ENERGIE } from './en-ui-energie';
+import { UI_WISKUNDE } from './en-ui-wiskunde';
+import { UI_GATEN } from './en-ui-gaten';
 import { UI_WEB } from './en-ui-web';
 import { UI_VERDIEPING } from './en-ui-verdieping';
 import { UI_AI_SCHAAL } from './en-ui-ai-schaal';
 import { UI_AI_DIEP } from './en-ui-ai-diep';
 import { UI_BIBLIOTHEEK } from './en-ui-bibliotheek';
+import { UI_INSTUREN } from './en-ui-insturen';
 export const ui: Record<string, string> = {
   ...UI_BEVEILIGING,
   ...UI_RUIMTEVAART,
@@ -17,11 +20,14 @@ export const ui: Record<string, string> = {
   ...UI_DRAADLOOS,
   ...UI_ENERGIE_VAK,
   ...UI_ENERGIE,
+  ...UI_WISKUNDE,
+  ...UI_GATEN,
   ...UI_WEB,
   ...UI_VERDIEPING,
   ...UI_AI_SCHAAL,
   ...UI_AI_DIEP,
   ...UI_BIBLIOTHEEK,
+  ...UI_INSTUREN,
   "Uitdagingen en je eigen programma delen met een link of QR-code": "Challenges and sharing your own program with a link or QR code",
   "Dit is Schakel als pakket voor organisaties. De site staat helemaal in deze map en je voortgang alleen in deze browser. Schakel haalt niets op bij andere adressen en stuurt niets weg: geen statistiek, geen reacties, geen chatmaatje en geen accounts.": "This is Schakel as a package for organisations. The whole site is in this folder and your progress only in this browser. Schakel fetches nothing from other addresses and sends nothing away: no statistics, no comments, no chat buddy and no accounts.",
   "De code en alle lessen zijn openbaar onder de MIT-licentie, copyright ESAPE Holding BV.": "The code and all lessons are public under the MIT license, copyright ESAPE Holding BV.",
@@ -1815,7 +1821,7 @@ export const ui: Record<string, string> = {
   'je bouwt op je prikbord': "you build on your board",
   'je doet het op je scherm': "you do it on your screen",
   'Bouw je eigen computer': "Build your own computer",
-  'Bèta': "Beta",
+  'Versie': "Version",
   'Lees meer bij Leren': "Read more under Learn",
   'bord': "board",
   'Op de site': "On the site",

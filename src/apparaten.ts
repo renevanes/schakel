@@ -6,7 +6,8 @@ import { BETAAL_STAPPEN, BAND_KEUZES, BAND_RONDES, BLOK_KEUZES, BLOK_RONDES, DB_
 import { bandbreedte, blokSterkte, dbErbij, kantelHz, shannonMax, echoAfstand, gpsKm, bitsNaarPauzes, magnetronSec, pauzesNaarBits, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
 import { VIDEO_KETEN_STAPPEN, VIDEO_KETEN_START } from './content/keten-lessen';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { keuzeRondes, orderWidget, twoWayWidget } from './kijk-widgets';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
+import { AUTO_SENSOREN, AUTO_SENSOR_RIJEN, BOTSING, BOTSING_START, REMWEG_KEUZES, REMWEG_RONDES, VIERTAKT, VIERTAKT_START, VOORRANG, VOORRANG_START } from './content/apparaten/de-auto-van-binnen';
 import { icon } from './icons';
 import { geluidskaart, speel } from './geluid';
 import { lang, t } from './i18n';
@@ -727,9 +728,17 @@ const shannonRekenen = keuzeRondes(SHANNON_RONDES.length, (i) => (SHANNON_RONDES
 const blokjesKleiner = keuzeRondes(DCT_RONDES.length, (i) => t('Er blijven ') + DCT_RONDES[i] + t(' getallen over.'), (i) => 64 / DCT_RONDES[i], DCT_KEUZES, (v) => v + t(' keer'), t('Deel de 64 door wat er overblijft.'), (i) => t('Goed: ') + 64 / DCT_RONDES[i] + t(' keer kleiner.'), t('Hoe minder getallen overblijven, hoe kleiner de foto, en hoe meer je ziet dat hij kleiner is.'));
 const videoketen = orderWidget(VIDEO_KETEN_STAPPEN, VIDEO_KETEN_START, () => t('Goed: beeld en geluid gaan ingepakt, versleuteld en razendsnel naar de andere kant.'));
 
+/** De auto van binnen (29-16). */
+const autoViertakt = orderWidget(VIERTAKT, VIERTAKT_START, () => t('Goed: aanzuigen, samenpersen, ontbranden, uitblazen, en dan begint het weer.'));
+const autoRemweg = keuzeRondes(REMWEG_RONDES.length, (i) => t('Je remt hard op een droge weg vanaf ') + REMWEG_RONDES[i].kmu + t(' kilometer per uur. Hoe lang is de remweg?'), (i) => REMWEG_RONDES[i].m, REMWEG_KEUZES, (v) => v + ' m',
+  t('Vanaf 50 is het 12 meter. Reken uit hoeveel keer zo snel, en neem dat getal keer zichzelf.'), (i) => t('Goed: ') + REMWEG_RONDES[i].m + t(' meter.'), t('Klaar: twee keer zo snel is vier keer zo ver.'));
+const autoBotsing = orderWidget(BOTSING, BOTSING_START, () => t('Goed: alles tot de airbag vol is, gebeurt in drie honderdste seconde.'));
+const autoSensoren = matchWidget(AUTO_SENSOR_RIJEN, () => AUTO_SENSOREN.map(w));
+const autoVoorrang = orderWidget(VOORRANG, VOORRANG_START, () => t('Goed: het laagste nummer wint, dus de airbags en de remmen gaan altijd voor.'));
+
 const APP_SET: KijkSet = {
-  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { rontgenSchaduw, echoDiepte, mriStappen, hartslagTellen, gehoorHulp, onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, magnetronTijd, panTest, koelRondje, wasStanden, irCode, gpsAfstand, echoAfstand: echoAfstandW, welkeSensor, telefoonDelen, fotoKeten, decibelRekenen, blokTonen, kantelRekenen, bandbreedte: bandbreedteW, shannonRekenen, blokjesKleiner, betaalKeten, videoketen },
+  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { autoViertakt, autoRemweg, autoBotsing, autoSensoren, autoVoorrang, rontgenSchaduw, echoDiepte, mriStappen, hartslagTellen, gehoorHulp, onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, magnetronTijd, panTest, koelRondje, wasStanden, irCode, gpsAfstand, echoAfstand: echoAfstandW, welkeSensor, telefoonDelen, fotoKeten, decibelRekenen, blokTonen, kantelRekenen, bandbreedte: bandbreedteW, shannonRekenen, blokjesKleiner, betaalKeten, videoketen },
   cover: () => '',
-  end: t('Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien, hoe apparaten in huis werken en wat er in je telefoon zit.'),
+  end: t('Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien, hoe apparaten in huis werken, wat er in je telefoon zit en hoe een auto van binnen werkt.'),
 };
 export const renderAppLesson = (slug: string): void => renderKijkLesson(APP_SET, slug);
