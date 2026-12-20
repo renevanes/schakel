@@ -47,7 +47,7 @@ export default les({
     {
       q: ["Waarom gebruikt een organisatie geen gedeeld wifi-wachtwoord?", "Why does an organisation not use a shared wifi password?"],
       opts: [
-        ["Bij vertrek van één persoon moet iedereen een nieuw", "When one person leaves, everyone needs a new one"],
+        ["Bij vertrek moet iedereen een nieuw wachtwoord", "When someone leaves, everyone needs a new password"],
         ["Gedeelde wachtwoorden werken niet op laptops", "Shared passwords do not work on laptops"],
         ["Een gedeeld wachtwoord maakt de wifi trager", "A shared password makes the wifi slower"],
         ["Het is verboden om wachtwoorden te delen", "It is forbidden to share passwords"]
