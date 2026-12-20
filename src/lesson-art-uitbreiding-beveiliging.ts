@@ -2,7 +2,7 @@
  * Tekeningen bij uitgebreide lessen van Beveiliging. Zelfgetekende SVG, viewBox 240 × 120.
  * Deel 1 staat in lesson-art-uitbreiding.ts, dat beide delen samenvoegt.
  */
-import { L, arrow, bars, bit, box, dot, line, tag, type Art } from './lesson-art-uitbreiding-hulp';
+import { L, arrow, bars, bit, box, dot, line, rek, tag, type Art } from './lesson-art-uitbreiding-hulp';
 import { tx } from './term-art';
 
 const tel = (x: number, y: number): string => box(x, y, 34, 60, 'part', 6) + line('M' + (x + 12) + ' ' + (y + 54) + 'h10', 'w fine');
@@ -314,5 +314,71 @@ export const UITBREIDING_BEVEILIGING: Record<string, Art[]> = {
       tag(8, 10, 70, L('wie', 'who')) + tag(8, 36, 70, L('wat', 'what')) + tag(8, 62, 70, L('waar', 'where')) + tag(8, 88, 70, L('wanneer', 'when')) + arrow(80, 60, 130, 60) + tag(132, 49, 50, L('regel', 'rule'), 'chip') + arrow(184, 60, 204, 60) + dot(216, 60, 'on', 8)],
     [['De telefoon leest de paspoortchip en vergelijkt de foto met je gezicht.', 'The phone reads the passport chip and compares the photo with your face.'],
       box(14, 30, 60, 76, 'part', 4) + box(30, 70, 28, 22, 'chip', 3) + arrow(76, 60, 104, 60) + tel(106, 30) + arrow(142, 60, 170, 60) + '<circle cx="200" cy="52" r="18" class="part"/>' + line('M176 100q24 -26 48 0', 'w')],
+  ],
+  'bev-een-keer-inloggen-voor-alles': [
+    [['Uitloggen bij de centrale dienst stuurt een bericht naar elk programma.', 'Logging out at the central service sends a message to every program.'],
+      tag(10, 49, 70, L('centraal', 'central'), 'chip') + [20, 49, 78].map((y, i) => arrow(82, 60, 150, y + 11) + tag(152, y, 78, L('programma ', 'program ') + (i + 1))).join('') + line('M122 74l10 10M132 74l-10 10', 'sig hot')],
+    [['Eén stevig slot in plaats van twintig zwakke.', 'One sturdy lock instead of twenty weak ones.'],
+      Array.from({ length: 10 }, (_, i) => box(10 + (i % 5) * 18, 28 + Math.floor(i / 5) * 34, 12, 16, 'paper', 2)).join('') + arrow(106, 60, 140, 60) + box(150, 30, 60, 60, 'chip', 8) + line('M164 30v-10a16 16 0 0 1 32 0v10', 'w')],
+  ],
+  'bev-een-saml-bewering-lezen': [
+    [['Het programma kijkt vier dingen na voordat het de bewering gelooft.', 'The program checks four things before it believes the assertion.'],
+      tag(10, 12, 150, L('voor mij?', 'for me?')) + tag(10, 38, 150, L('nog geldig?', 'still valid?')) + tag(10, 64, 150, L('mijn vraag?', 'my question?')) + tag(10, 90, 150, L('nieuw nummer?', 'new number?')) + [23, 49, 75, 101].map((y) => dot(190, y, 'on', 6)).join('')],
+    [['Op slot voor het programma, getekend door de uitgever.', 'Locked for the program, signed by the issuer.'],
+      box(60, 20, 120, 80, 'code', 6) + tx(120, 52, '••••••••', 'mid small codetx') + tag(84, 66, 72, L('getekend', 'signed'), 'chip') + line('M180 44h20v-8a10 10 0 0 1 20 0v8', 'w') + box(196, 44, 28, 24, 'part', 3)],
+  ],
+  'bev-een-webtoken-ontleden': [
+    [['De kop zegt: gedeeld geheim. Het programma pakt de openbare sleutel.', 'The header says: shared secret. The program takes the public key.'],
+      tag(10, 20, 90, 'alg: HS256', 'code') + tag(10, 78, 90, L('openbaar', 'public'), 'chip') + arrow(102, 31, 150, 56) + arrow(102, 89, 150, 64) + box(152, 44, 76, 32, 'part', 4) + tx(190, 64, L('klopt?!', 'valid?!'), 'mid tiny') + dot(220, 40, 'hot', 5)],
+    [['Een script leest het opslagvakje wel, maar het cookie niet.', 'A script can read the storage box, but not the cookie.'],
+      tag(10, 49, 60, 'script', 'code') + arrow(72, 54, 120, 30) + arrow(72, 66, 120, 90) + tag(122, 19, 100, L('opslag', 'storage')) + tag(122, 79, 100, 'HttpOnly', 'chip') + dot(232, 30, 'hot', 5) + line('M100 74l10 10M110 74l-10 10', 'sig hot')],
+  ],
+  'bev-inloggen-met-google-of-apple': [
+    [['Elke winkel krijgt een eigen adres, dat doorstuurt naar het jouwe.', 'Every shop gets its own address, which forwards to yours.'],
+      [14, 49, 84].map((y, i) => tag(10, y, 80, 'x' + (7 + i * 3) + 'q@…', 'code') + arrow(92, y + 11, 150, 60)).join('') + tag(152, 49, 80, L('jouw mail', 'your mail'), 'chip')],
+    [['Je laat alleen zien wat nodig is: 18 of ouder.', 'You show only what is needed: 18 or older.'],
+      tel(20, 30) + arrow(58, 60, 120, 60) + tag(122, 49, 106, L('18+ · ja', '18+ · yes'), 'chip') + tx(175, 92, L('geen naam', 'no name'), 'mid tiny')],
+  ],
+  'bev-komen-wisselen-en-gaan': [
+    [['Een programma buiten het adresboek houdt het oude account.', 'A program outside the address book keeps the old account.'],
+      rek(20, 34, 4) + Array.from({ length: 3 }, (_, i) => arrow(58, 60, 120, 24 + i * 36) + box(122, 14 + i * 36, 50, 22, 'part', 4)).join('') + box(190, 50, 40, 22, 'paper', 4) + dot(210, 61, 'hot', 5)],
+    [['Updates, slot op de schijf en scanner: dan pas naar binnen.', 'Updates, disk lock and scanner: only then inside.'],
+      box(14, 30, 70, 50, 'part', 4) + line('M8 86h82', 'w') + tag(110, 14, 120, 'updates', 'chip') + tag(110, 49, 120, L('schijf op slot', 'disk locked'), 'chip') + tag(110, 84, 120, L('scanner aan', 'scanner on'), 'chip')],
+  ],
+  'bev-oauth-toestemming-zonder-wachtwoord': [
+    [['Een nette naam vraagt om je mail te lezen en te versturen.', 'A neat name asks to read and send your mail.'],
+      box(40, 14, 160, 92, 'part', 6) + tx(120, 34, 'PDF Viewer', 'mid tiny') + tag(56, 44, 128, L('mail lezen', 'read mail')) + tag(56, 70, 128, L('mail versturen', 'send mail')) + dot(196, 18, 'hot', 6)],
+    [['Eerst een vingerafdruk, later het geheim zelf.', 'First a fingerprint, later the secret itself.'],
+      tel(14, 30) + arrow(50, 44, 170, 44) + arrow(50, 76, 170, 76) + tag(66, 22, 90, L('afdruk', 'print'), 'chip') + tag(66, 84, 90, L('geheim', 'secret'), 'code') + box(172, 30, 56, 60, 'part', 4)],
+  ],
+  'bev-saml-stap-voor-stap': [
+    [['Het briefje gaat mee en komt ongeopend terug.', 'The note goes along and comes back unopened.'],
+      box(10, 40, 50, 40, 'part', 4) + box(180, 40, 50, 40, 'chip', 4) + arrow(62, 50, 178, 50) + arrow(178, 70, 62, 70) + box(104, 24, 32, 20, 'paper', 2) + box(104, 76, 32, 20, 'paper', 2)],
+    [['Visitekaartjes met naam, adres en sleutel; de nieuwe sleutel staat er al naast.', 'Business cards with name, address and key; the new key is already next to it.'],
+      box(20, 24, 90, 72, 'paper', 4) + line('M30 40h70M30 52h50', 'w fine') + tag(30, 66, 34, L('oud', 'old'), 'chip') + tag(68, 66, 34, L('nieuw', 'new'), 'code') + arrow(112, 60, 140, 60) + box(142, 24, 90, 72, 'paper', 4) + line('M152 40h70M152 52h50', 'w fine')],
+  ],
+  'bev-een-leger-van-apparaten': [
+    [['Elke dag andere adressen; de baas koopt er maar één.', 'Different addresses every day; the boss buys only one.'],
+      Array.from({ length: 8 }, (_, i) => tag(10 + (i % 4) * 56, 24 + Math.floor(i / 4) * 40, 50, 'k' + (31 + i * 7) + '.net', i === 5 ? 'chip' : 'code')).join('')],
+    [['Honderdduizenden camera’s tegelijk naar één adresboek.', 'Hundreds of thousands of cameras at once to one address book.'],
+      Array.from({ length: 12 }, (_, i) => dot(18 + (i % 3) * 18, 20 + Math.floor(i / 3) * 26, 'on', 5)).join('') + arrow(70, 60, 150, 60) + box(152, 36, 76, 48, 'part', 4) + dot(190, 60, 'hot', 8)],
+  ],
+  'bev-hoe-een-virusscanner-werkt': [
+    [['Eerst draaien in een afgesloten proeftuin.', 'First run in a closed test garden.'],
+      box(14, 20, 120, 80, 'code', 6) + box(46, 44, 56, 32, 'paper', 4) + line('M134 60h40', 'sig') + line('M150 50l12 20M162 50l-12 20', 'sig hot') + box(180, 40, 50, 40, 'part', 4)],
+    [['De recorder houdt bij wat er start, wat het opent en met wie het praat.', 'The recorder keeps track of what starts, what it opens and who it talks to.'],
+      line('M14 90H226', 'w') + [30, 70, 110, 150, 190].map((x, i) => dot(x, 90, i === 3 ? 'hot' : 'on', 5) + line('M' + x + ' 84V' + (60 - (i % 2) * 20), 'w fine')).join('')],
+  ],
+  'bev-hoe-kwaadaardige-software-binnenkomt': [
+    [['De verstopte code gaat mee in een ondertekende update.', 'The hidden code goes along in a signed update.'],
+      box(14, 30, 60, 60, 'part', 4) + dot(44, 60, 'hot', 6) + Array.from({ length: 4 }, (_, i) => arrow(76, 60, 170, 20 + i * 27) + box(172, 12 + i * 27, 50, 18, 'paper', 3)).join('')],
+    [['Een document met een knop die een programma start.', 'A document with a button that starts a program.'],
+      box(20, 14, 110, 92, 'paper', 4) + line('M32 30h86M32 42h70', 'w fine') + tag(32, 60, 86, L('inschakelen', 'enable'), 'chip') + arrow(132, 71, 176, 71) + box(178, 56, 50, 30, 'code', 4) + dot(203, 71, 'hot', 5)],
+  ],
+  'bev-soorten-kwaadaardige-software': [
+    [['Niets op de schijf, alles in het werkgeheugen.', 'Nothing on disk, everything in working memory.'],
+      box(14, 30, 90, 60, 'part', 4) + tx(59, 64, L('schijf', 'disk'), 'mid tiny') + box(136, 30, 90, 60, 'chip', 4) + tx(181, 50, L('geheugen', 'memory'), 'mid tiny chiptx') + dot(181, 70, 'hot', 6)],
+    [['De lijst van de scanner mist precies het verstopte bestand.', 'The scanner’s list misses exactly the hidden file.'],
+      box(30, 14, 120, 92, 'paper', 4) + [30, 46, 62, 78].map((y, i) => (i === 2 ? line('M44 ' + y + 'h90', 'sig hot') : line('M44 ' + y + 'h90', 'w fine'))).join('') + box(170, 46, 50, 30, 'code', 4) + dot(195, 61, 'hot', 5)],
   ],
 };
