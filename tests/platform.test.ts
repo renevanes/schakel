@@ -186,7 +186,9 @@ describe('de Engelse versie', () => {
   });
   it('heeft een Engelse tekst voor elke schermtekst in de code', () => {
     const keys = new Set<string>();
-    for (const f of readdirSync('src').filter((x) => x.endsWith('.ts'))) for (const m of readFileSync('src/' + f, 'utf8').matchAll(/\bt\('((?:[^'\\]|\\.)*)'\)/g)) keys.add(m[1].replace(/\\n/g, '\n'));
+    /* Ook in de mappen onder src (zoals src/organisatie en src/lessen), niet alleen bovenin. */
+    const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(d + '/' + e.name) : e.name.endsWith('.ts') ? [d + '/' + e.name] : []);
+    for (const f of walk('src')) for (const m of readFileSync(f, 'utf8').matchAll(/\bt\('((?:[^'\\]|\\.)*)'\)/g)) keys.add(m[1].replace(/\\n/g, '\n'));
     for (const m of readFileSync('index.html', 'utf8').matchAll(/data-t>([^<]+)</g)) keys.add(m[1]);
     expect(keys.size).toBeGreaterThan(200);
     const known = new Set(Object.keys(ui).map((k) => k.replace(/\\n/g, '\n')));

@@ -1739,3 +1739,25 @@ a.next-up.is-next:hover { background: color-mix(in srgb, var(--brand) 14%, var(-
 .also-list a > span { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .also-list small { color: var(--muted); }
 .prior.also-in { max-width: 40rem; }
+
+/* Lesmaker en eigen inhoud van een organisatie (src/organisatie/, docs/organisaties.md) */
+.st-fout { color: #b3261e; border-color: #b3261e; }
+.st-letop { color: #8a5a00; border-color: #c9922a; border-style: dashed; }
+:root[data-theme="dark"] :is(.st-fout, .lesmaker-meldingen .is-fout .ic) { color: #ffb4ab; border-color: #ffb4ab; }
+:root[data-theme="dark"] :is(.st-letop, .lesmaker-meldingen .is-letop .ic) { color: #f3c46a; border-color: #f3c46a; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.st-fout, .lesmaker-meldingen .is-fout .ic) { color: #ffb4ab; border-color: #ffb4ab; }
+  :root:not([data-theme="light"]) :is(.st-letop, .lesmaker-meldingen .is-letop .ic) { color: #f3c46a; border-color: #f3c46a; }
+}
+.lesmaker .lesson-row { min-height: 0; }
+.lesmaker-stand { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.lesmaker-veld { display: block; }
+.lesmaker-veld textarea { width: 100%; box-sizing: border-box; min-height: 50vh; font: 0.9375rem/1.5 var(--mono); padding: 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); resize: vertical; tab-size: 2; }
+.lesmaker-meldingen { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lesmaker-meldingen li { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); }
+.lesmaker-meldingen li .ic { flex: none; margin-top: 2px; }
+.lesmaker-meldingen .is-fout { border-color: #b3261e; }
+.lesmaker-meldingen .is-fout .ic { color: #b3261e; }
+.lesmaker-meldingen .is-letop .ic { color: #8a5a00; }
+.lesmaker-ok { display: flex; gap: 6px; align-items: center; color: var(--ok); }
+.org-start { max-width: 56rem; }

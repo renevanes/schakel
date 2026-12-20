@@ -280,3 +280,17 @@ export function leesInhoud(map: Bestanden): EigenInhoud {
   const begrippen = a.map((x, i) => ({ woord: zelfde(x.woord, b?.[i]?.woord), uitleg: zelfde(x.uitleg, b?.[i]?.uitleg) }));
   return { ...(organisatie ? { organisatie } : {}), lessen, begrippen, meldingen };
 }
+
+/**
+ * Losse bestanden (uit een zip of gekozen in de browser) op hun plek in de map: organisatie.md en begrippen.md bovenin,
+ * elke andere .md in lessen/. Een map eromheen (zoals organisatie/ in de zip) valt weg.
+ */
+export function opHunPlek(bestanden: readonly { naam: string; tekst: string }[]): Bestanden {
+  const uit: Bestanden = {};
+  for (const b of bestanden) {
+    const delen = b.naam.split(/[\\/]/).filter(Boolean), naam = delen[delen.length - 1] ?? '';
+    if (!/\.md$/i.test(naam) || /^(readme|leesmij)\.md$/i.test(naam)) continue;
+    uit[/^(organisatie|begrippen)(\.en)?\.md$/.test(naam) && delen[delen.length - 2] !== 'lessen' ? naam : 'lessen/' + naam] = b.tekst;
+  }
+  return uit;
+}

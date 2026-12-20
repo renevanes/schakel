@@ -11,9 +11,10 @@ import { chapterOf, homeOf, isExtra, nextInPath, routeItems, routeMaat, type Pat
 import { questionByKey, questionSeries } from './question-series';
 import { lessonHref, readLessonAddress } from './lesson-links';
 import { lang, t } from './i18n';
+import { BRONNEN, orgItems } from './organisatie/bron';
 
 export interface Thuis { pad: PathDef; hoofdstuk: string; extra: boolean; padHref: string; href: string; n: number; van: number }
-export type ViaSoort = 'vraag' | 'route' | 'les';
+export type ViaSoort = 'vraag' | 'route' | 'les' | 'organisatie';
 export interface Volgende { slug: string; title: string; href: string }
 export interface Via { soort: ViaSoort; waarde: string; titel: string; href: string; n?: number; van?: number; volgende?: Volgende }
 
@@ -73,6 +74,13 @@ export function viaVan(c: Content, slug: string, waarde?: string): Via | undefin
     const next = list[i + 1];
     return { soort: 'route', waarde, titel: wd(r.title), href: '#route-' + r.key, n: i + 1, van: list.length, ...(next ? { volgende: { slug: next.slug, title: next.title, href: next.href } } : {}) };
   }
+  /* De eigen indeling van een organisatie (src/organisatie/bron.ts), of wat iemand in de lesmaker bekijkt. */
+  if (waarde === 'organisatie' || waarde === 'lesmaker') {
+    const bron = BRONNEN[waarde], org = bron.inhoud()?.organisatie, list = orgItems(c, bron), i = list.findIndex((x) => x.slug === slug);
+    if (!org || i < 0) return undefined;
+    const next = list[i + 1];
+    return { soort: 'organisatie', waarde, titel: wd(org.naam), href: bron.pagina, n: i + 1, van: list.length, ...(next ? { volgende: { slug: next.slug, title: next.title, href: next.href } } : {}) };
+  }
   if (waarde.startsWith('les-')) {
     const [from, step, outer] = waarde.slice(4).split('.');
     const base = baseOf(c, from), home = homeOf(c, from);
@@ -82,7 +90,7 @@ export function viaVan(c: Content, slug: string, waarde?: string): Via | undefin
   return undefined;
 }
 
-export const VIA_KNOP: Record<ViaSoort, () => string> = { vraag: () => t('Terug naar de vraag'), route: () => t('Terug naar de route'), les: () => t('Terug naar je les') };
+export const VIA_KNOP: Record<ViaSoort, () => string> = { vraag: () => t('Terug naar de vraag'), route: () => t('Terug naar de route'), les: () => t('Terug naar je les'), organisatie: () => t('Naar het overzicht') };
 
 /**
  * De padpagina of het hoofdstukscherm waarvandaan je een les opende. Geen ingang: dan blijft Verder het pad volgen,
@@ -116,7 +124,7 @@ export function lesPlek(c: Content, slug: string, waarde?: string, fallback = '#
   const volgende = via ? via.volgende : fromPath && { slug: fromPath.slug, title: fromPath.title, href: fromPath.href };
   const eindKnop = via ? VIA_KNOP[via.soort]() : t('Naar het hoofdstuk');
   let eindNoot = '';
-  if (!volgende) eindNoot = via?.soort === 'vraag' ? t('Dit was de laatste les bij deze vraag.') : via?.soort === 'route' ? t('Dit was de laatste les van deze route.') :
+  if (!volgende) eindNoot = via?.soort === 'vraag' ? t('Dit was de laatste les bij deze vraag.') : via?.soort === 'route' ? t('Dit was de laatste les van deze route.') : via?.soort === 'organisatie' ? t('Dit was de laatste les van ') + via.titel + '.' :
     via ? t('Ga terug naar je les: ') + via.titel + '.' : thuis?.extra ? t('Dit was de laatste les van dit hoofdstuk.') : t('Dit was de laatste les van dit pad.');
   else if (!via && thuis && fromPath && thuisVan(c, fromPath.slug)?.href !== thuis.href) eindNoot = t('Dit was de laatste les van ') + thuis.hoofdstuk + '.';
   return { thuis, via, sluit, volgende, eindKnop, eindNoot };

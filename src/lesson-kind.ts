@@ -169,7 +169,8 @@ export function lessonCover(o: {
   const facts = o.facts ? o.facts.replace(/<\/ul>$/, parts + '</ul>') : '<ul class="badges cover-facts">' + parts + '</ul>';
   return '<div class="les-cover"><div class="cover-intro stack">' + (o.plek ?? '') + (o.pills ? '<div class="row pills">' + o.pills + '</div>' : '') +
     '<h1>' + o.title + '</h1>' + facts + (o.technical ?? '') + '<p class="lead">' + o.goal + '</p>' +
-    '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + o.learn + '</p></div>' +
+    /* Zegt Dit leer je hetzelfde als het doel (een eigen les zonder Je leert:), dan staat het er één keer. */
+    (o.learn && o.learn !== o.goal ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + o.learn + '</p>' : '') + '</div>' +
     '<div class="cover-media">' + o.media + '</div>' +
     (o.description?.length ? '<div class="cover-description">' + o.description.map(p => '<p>' + p + '</p>').join('') + '</div>' : '') +
     '<div class="row les-bar cover-start"><div class="pace-slot">' + o.pace + '</div><div class="cover-action">' + o.start + '</div></div></div>' +

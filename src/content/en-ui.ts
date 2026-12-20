@@ -1,6 +1,7 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 import { UI_BEVEILIGING } from './en-ui-beveiliging';
 import { UI_RUIMTEVAART } from './en-ui-ruimtevaart';
+import { UI_ORGANISATIE } from './en-ui-organisatie';
 import { UI_DRAADLOOS } from './en-ui-draadloos';
 import { UI_ENERGIE_VAK } from './en-ui-energie-vak';
 import { UI_WEB } from './en-ui-web';
@@ -10,6 +11,7 @@ import { UI_AI_DIEP } from './en-ui-ai-diep';
 export const ui: Record<string, string> = {
   ...UI_BEVEILIGING,
   ...UI_RUIMTEVAART,
+  ...UI_ORGANISATIE,
   ...UI_DRAADLOOS,
   ...UI_ENERGIE_VAK,
   ...UI_WEB,

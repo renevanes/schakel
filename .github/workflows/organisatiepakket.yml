@@ -1,0 +1,31 @@
+# Organisatiepakket bouwen (docs/organisaties.md): voor een organisatie met een eigen kopie van Schakel en eigen lessen
+# in de map organisatie/. Run workflow kijkt de lessen na en bouwt het pakket; de zip staat daarna bij de run om te
+# downloaden. Zo is geen eigen computer met Node nodig. Zonder map organisatie/ bouwt hij het gewone organisatiepakket.
+name: Organisatiepakket bouwen
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pakket:
+    name: Nakijken en bouwen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Eigen lessen nakijken
+        run: if [ -d organisatie ]; then npm run organisatie:controle; else echo "Geen map organisatie/: het gewone pakket."; fi
+      - name: Pakket bouwen
+        run: npm run build:organisatie
+      - uses: actions/upload-artifact@v7
+        with:
+          name: organisatiepakket
+          path: dist-pakketten/*.zip
+          if-no-files-found: error

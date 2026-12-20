@@ -12,7 +12,7 @@ npm run organisatie:controle     # kijkt organisatie/ na
 npm run build:organisatie        # bouwt het pakket in dist-pakketten/
 ```
 
-Het voorbeeld staat in [`docs/organisatie-voorbeeld/`](organisatie-voorbeeld/): een werkplaats die niet bestaat, met twee hoofdstukken, drie eigen lessen in het Nederlands en Engels, en vier begrippen. De tests houden het voorbeeld foutloos, dus het is altijd een goed beginpunt.
+Of schrijf de lessen in de lesmaker in de browser (zie onder). Het voorbeeld staat in [`docs/organisatie-voorbeeld/`](organisatie-voorbeeld/): een werkplaats die niet bestaat, met twee hoofdstukken, drie eigen lessen in het Nederlands en Engels, en vier begrippen. De tests houden het voorbeeld foutloos, dus het is altijd een goed beginpunt.
 
 ## De map
 
@@ -112,12 +112,25 @@ Een begrip legt een woord uit dat in een eigen les voorkomt. In de les is het wo
 
 De controle zegt ook wanneer een les van Schakel na een nieuwe versie verhuisd of verdwenen is, zodat je eigen indeling blijft kloppen.
 
-## Hoe het verder gaat
+## De lesmaker
 
-Plan en keuzes: Schakel voor organisaties (20 dec 2026, keuze Rene: Markdown plus lesmaker).
+Wie liever niet met bestanden werkt, schrijft in de lesmaker (Meer › Lesmaker, adres `#lesmaker`). Hij gebruikt dezelfde tekst en dezelfde controle:
 
-1. Klaar: de lezer, de controle, het voorbeeld en `organisatie:nieuw` en `organisatie:controle`.
-2. De eigen ingang in het organisatiepakket, met de eigen lessen in de lesspeler van Schakel.
-3. Een lesmaker in de browser: lessen schrijven, direct nakijken en bekijken, en de map opslaan.
-4. Een workflow die op GitHub nakijkt en het pakket bouwt, zodat een organisatie zonder eigen computer met Node kan werken.
-5. Na versie 1.0: de koppeling met het eigen leerplatform (LMS) van de organisatie, alleen afgerond en tijd.
+- Begin met het voorbeeld, begin leeg of open bestanden (losse `.md` of een zip).
+- Elk bestand heeft een eigen scherm met de tekst en eronder wat er mis is, per regel. Een vertaling open je vanuit het Nederlandse bestand.
+- Bekijk toont de indeling en de lessen precies zoals ze in het pakket komen (`#lesmaker-bekijk`).
+- Alles blijft in de browser tot je Opslaan als zip kiest. Die zip pak je uit in `organisatie/`.
+
+In de Android-app kan de lesmaker niets openen of opslaan; daar staat hij niet in Meer.
+
+## In het pakket
+
+Met een map `organisatie/` staat bovenaan Start een blok Voor jouw organisatie. Dat leidt naar `#organisatie`: de indeling met hoofdstukken, net als een route. Eigen lessen hebben het adres `#eigen-<bestandsnaam>` en gebruiken de lesspeler van Schakel: Uitleg, Opdracht, Vragen en Klaar met de kernpunten. Een les van Schakel die je vanuit de indeling opent, gaat met Volgende les verder in de indeling. Eigen begrippen zijn in de lessen aan te tikken.
+
+## Zonder eigen computer
+
+Maak op GitHub een kopie (fork) van Schakel, zet je map `organisatie/` erin (uploaden of bewerken in de browser) en start bij Actions de workflow **Organisatiepakket bouwen** met Run workflow. Die kijkt de lessen na en zet de zip bij de run klaar om te downloaden. Een nieuwe versie van Schakel haal je op met Sync fork; je map blijft dan staan, en de controle meldt het als een les van Schakel verhuisd is.
+
+## Wat er nog komt
+
+De koppeling met het eigen leerplatform (LMS) van de organisatie: alleen of een hoofdstuk afgerond is en hoeveel tijd eraan besteed is, nooit antwoorden of scores.

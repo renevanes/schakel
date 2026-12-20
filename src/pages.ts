@@ -29,6 +29,7 @@ import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCo
 import { bouwKlaar } from './bouw-laden';
 import { loadBouwLessen, setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
+import { BRONNEN, heeftOrganisatie } from './organisatie/bron';
 import { startQuestions, wireQuestions } from './start-questions';
 import { onderwerpTegels } from './onderwerp-page';
 import { recentQuestion } from './lesson-links';
@@ -59,6 +60,14 @@ const copy = (text: string, msg: HTMLElement, box: HTMLTextAreaElement, ok: stri
 export const nextUp = (title: string, extra = '', thumb = ''): string => '<p class="next-up">' + thumb + '<span><small>' + t('Volgende les') + '</small><b>' + title + '</b>' + extra + '</span></p>';
 export const goOn = (href: string, label: string): string => '<a class="btn primary" href="' + href + '">' + btnIcon('play') + label + '</a>';
 
+/** Heeft dit pakket eigen inhoud van een organisatie (docs/organisaties.md), dan staat die bovenaan Start. */
+function orgBlok(): string {
+  if (!heeftOrganisatie()) return '';
+  const org = BRONNEN.organisatie.inhoud()!.organisatie!, wd = (x: readonly [string, string]) => x[lang === 'en' ? 1 : 0];
+  return '<section class="card stack org-start"><p class="cs-kicker">' + t('Voor jouw organisatie') + '</p><h2>' + wd(org.naam) + '</h2>' + (wd(org.intro) ? '<p>' + wd(org.intro) + '</p>' : '') +
+    '<div class="row"><a class="btn primary" href="#organisatie">' + btnIcon('play') + t('Naar de lessen') + '</a></div></section>';
+}
+
 export function renderHome(): void {
   const lamp = C.lessons.find(l => l.slug === 'de-seinlamp')!;
   const busy = Object.keys(store.started ?? {}).length > 0 || doneCount() > 0;
@@ -77,6 +86,7 @@ export function renderHome(): void {
       ${startQuestions(C)}
       <ul class="facts">${[t('Gratis'), t('Zonder account'), t('Ook offline')].map((x) => '<li>' + btnIcon('check') + x + '</li>').join('')}</ul>
     </section>
+    ${orgBlok()}
     ${onderwerpTegels()}
     <section class="try-now" aria-labelledby="try-title">
       <div class="try-text"><h2 class="sec-title" id="try-title">${t('Probeer het meteen')}</h2>
@@ -781,6 +791,7 @@ export function renderMore(): void {
     item('#proefbord', t('Proefbord'), t('Bouw zelf een schakeling op je scherm, met opdrachten'), 'bouwen') +
     item('#samen', t('Samen maken'), (ZONDER_DIENSTEN ? t('Uitdagingen en je eigen programma delen met een link of QR-code') : t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code')), 'profiel') +
     item('#groep', t('Groepen'), t('Voor een club of gezin: deel lessen of een route, zonder accounts'), 'voortgang') +
+    (inApp ? '' : item('#lesmaker', t('Lesmaker'), t('Schrijf lessen voor je eigen organisatie en kijk ze meteen na'), 'bouwen')) +
     reactionsTile(item) +
     '</ul><h2 class="more-head">' + t('Hulp en informatie') + '</h2><ul class="tiles">' +
     '<li><button type="button" class="help-tile" data-lesson-help aria-haspopup="dialog" aria-controls="buddy">' + uiIcon('begrippen') +
