@@ -26,9 +26,9 @@ export default les({
     },
     {
       kop: ["Teken de aan-tijd", "Draw the on-time"],
-      tekst: ["Teken vier gelijke vakjes. Kleur er één. Teken ernaast vier nieuwe vakjes en kleur er twee. Bij welke rij brandt het lampje langer per ronde? Twee van de vier gekleurd is de helft van de tijd aan. Dat lampje lijkt ongeveer twee keer zo fel.", "Draw four equal slots. Colour one. Next to it, draw four more slots and colour two. In which row does the light shine for longer per cycle? Two out of four coloured means on half the time. That light looks about twice as bright."],
+      tekst: ["Teken vier gelijke vakjes. Kleur er één. Teken ernaast vier nieuwe vakjes en kleur er twee. Bij welke rij brandt het lampje langer per ronde? Twee van de vier gekleurd is de helft van de tijd aan. Dat lampje geeft twee keer zoveel licht.", "Draw four equal slots. Colour one. Next to it, draw four more slots and colour two. In which row does the light shine for longer per cycle? Two out of four coloured means on half the time. That light gives twice as much light."],
       bouwer: ["De hoogte van elk gekleurd vakje blijft gelijk. Je verandert het aantal vakjes met kleur, niet hoeveel stroom er tijdens zo’n vakje loopt.", "The height of each coloured slot stays the same. You change how many slots are coloured, not how much current flows during them."],
-      maker: ["Bij gelijke stroom tijdens aan en frequentie verdubbelt de energie per ronde als de aan-tijd verdubbelt, zolang spanning en stroom in de puls gelijk blijven.", "At fixed pulse current and frequency, doubling on-time doubles energy per cycle as long as voltage and current stay constant during the pulse."]
+      maker: ["Blijven de stroom en de spanning tijdens de puls en de frequentie gelijk, dan verdubbelt de energie per ronde als de aan-tijd verdubbelt.", "If the current and voltage during the pulse and the frequency stay the same, doubling the on-time doubles the energy per round."]
     },
     {
       kop: ["Reken een gedimd lampje na", "Work out a dimmed light"],
