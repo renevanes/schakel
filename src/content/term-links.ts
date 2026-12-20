@@ -191,6 +191,7 @@ export const TERM_LESSON: Record<string, string> = {
   viertakt: 'app-de-verbrandingsmotor', abs: 'app-remmen-en-abs', kreukelzone: 'app-gordel-en-airbag', cruisecontrol: 'app-radar-en-cameras-in-de-auto', rijhulp: 'app-radar-en-cameras-in-de-auto', canbus: 'app-een-netwerk-in-je-auto', obd: 'app-een-netwerk-in-je-auto',
   computerworm: 'bev-soorten-kwaadaardige-software', botnet: 'bev-een-leger-van-apparaten',
   webcrawler: 'ai-vak-data-tekst-van-het-internet', modelinstorting: 'ai-vak-data-als-de-data-opraakt',
+  energielabel: 'energie-wat-een-apparaat-kost', hrketel: 'energie-verwarmen-met-gas', oppervlaktewater: 'energie-drinkwater-maken', actievekool: 'energie-drinkwater-maken', watervoetafdruk: 'energie-hoeveel-water', rwzi: 'energie-riool-en-zuivering', gemaal: 'energie-riool-en-zuivering', biogas: 'energie-riool-en-zuivering',
   vermogen: 'energie-vermogen', kilowattuur: 'energie-vermogen', kelvin: 'energie-warmte-en-temperatuur', soortelijkewarmte: 'energie-warmte-en-temperatuur', convectie: 'energie-stroming-en-straling', uwaarde: 'energie-isoleren', prestatiefactor: 'energie-de-warmtepomp',
   schaalwet: 'ai-vak-schaal-rekenwerk', checkpoint: 'ai-vak-schaal-verdelen', proefuitrol: 'ai-vak-schaal-bewaken', datadrift: 'ai-vak-schaal-bewaken',
   transformer: 'ai-het-transformerblok', aandacht: 'ai-aandacht', token: 'ai-tekst-in-stukjes', tokenizer: 'ai-tekst-in-stukjes',

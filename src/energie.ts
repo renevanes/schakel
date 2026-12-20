@@ -6,6 +6,7 @@
 import { ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, BEVEILIGINGEN, BEVEILIG_RONDES, CEL_VOLT, CLIP_DOELEN, DYNAMO_DOEL, KWH_APPARATEN, KWH_KEUZES, MOTOR_HALVE_SLAGEN, NET_RONDES, NET_STAPPEN, OPLADEN_MAG, OPSLAG_DUUR, POWERBANKS, POWERBANK_KEUZES, POWERBANK_MAX, RIT_MOMENTEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, THUIS_ACCU, THUIS_DAGEN, THUIS_KEUZES, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, ENERGIE_CHAPTER, ENERGIE_LESSONS, ENERGIE_KETEN, ENERGIE_KETEN_START, TIL_RONDES, TIL_KEUZES, JOULE_RONDES, JOULE_KEUZES, RENDEMENT_RONDES, RENDEMENT_KEUZES, WARMTE_GEWILD, WATER_KJ, WATER_RONDES, WATER_KEUZES, GELEIDERS, WARMTE_WEGEN, WARMTE_WEG_RIJEN, RAAM_M2, RAAM_VERSCHIL, RAAM_RONDES, RAAM_KEUZES, COP_RONDES, COP_KEUZES } from './content/energie-lessen';
 import { motorRichting, paperclips, stappenVoor, accuUren, wattuur, vanHetNet, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, accuVak, draadVerlies, motorStroom, paneelWatt, pwmVolt, stroomBij, bestePunt } from './apparaten-core';
 import { PANEEL_KEUZES, PANEEL_PUNTEN, VAK_ACCU_KEUZES, VAK_ACCU_RONDES, VAK_MOTOR_KEUZES, VAK_MOTOR_OHM, VAK_MOTOR_RONDES, VAK_MOTOR_VOLT, VERLIES_KEUZES, VERLIES_OHM, VERLIES_RONDES, VERLIES_WATT } from './content/apparaten/vakroute-energie';
+import { DOUCHE_KEUZES, DOUCHE_RONDES, DRUK_KEUZES, DRUK_RONDES, GAS_KEUZES, GAS_KWH, GAS_RONDES, JAAR_UUR, KOSTEN_KEUZES, KOSTEN_RONDES, KWH_PRIJS, RIOOL_MAG, SLUIP_KEUZES, SLUIP_RONDES, VERBRUIK_POSTEN, VERBRUIK_START, WARM_KEUZES, WARM_KWH_PER_LITER, WARM_RONDES, WATER_POSTEN, WATER_START, ZUIVER_STAPPEN, ZUIVER_START } from './content/energie-thuis';
 import { METER_KEUZES } from './content/keten-lessen';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
@@ -313,9 +314,35 @@ const paneelPunt = keuzeRondes(PANEEL_PUNTEN.length, (i) => num(PANEEL_PUNTEN[i]
 (i) => paneelWatt(PANEEL_PUNTEN[i]), PANEEL_KEUZES, (v) => num(v) + ' W', t('Vermogen is spanning maal stroom.'), () => t('Goed.'), t('Klaar: het beste punt is ') + bestePunt(PANEEL_PUNTEN)[0] + t(' volt, met ') + paneelWatt(bestePunt(PANEEL_PUNTEN)) + t(' watt.'));
 
 
+/* ---------------------------------------------------------------- Energie thuis (42-8) en Water in huis (42-9) */
+
+/** Waar de energie in huis blijft: van de meeste energie naar de minste. */
+const verbruikVolgorde = orderWidget(VERBRUIK_POSTEN, VERBRUIK_START, () => t('Goed: het verwarmen is veruit de grootste post, de telefoon de kleinste.'));
+/** Stroom die stiekem wegloopt: watt maal 8760 uur. */
+const sluipKwh = (i: number): number => Math.round((SLUIP_RONDES[i].w * JAAR_UUR) / 1000);
+const sluipJaar = keuzeRondes(SLUIP_RONDES.length, (i) => w(SLUIP_RONDES[i].what) + t(', dag en nacht.'), sluipKwh, SLUIP_KEUZES, (v) => num(v) + ' kWh', t('Reken watt maal 8,76.'), (i) => t('Goed: ') + num(sluipKwh(i)) + t(' kilowattuur per jaar.'), t('Klaar: elke watt die altijd doorloopt, is bijna 9 kilowattuur per jaar.'));
+/** Wat een apparaat kost: kilowattuur maal 0,30 euro. */
+const kostenEuro = (i: number): number => Math.round(KOSTEN_RONDES[i].kwh * KWH_PRIJS);
+const kostenJaar = keuzeRondes(KOSTEN_RONDES.length, (i) => w(KOSTEN_RONDES[i].what) + '.', kostenEuro, KOSTEN_KEUZES, (v) => '€ ' + num(v), t('Reken kilowattuur maal 0,30.'), (i) => t('Goed: ') + num(KOSTEN_RONDES[i].kwh) + ' × 0,30 = € ' + num(kostenEuro(i)) + '.', t('Klaar: de oude vriezer kost acht keer zoveel als de wasmachine.'));
+/** Verwarmen met gas: kuub maal 10. */
+const gasKwh = keuzeRondes(GAS_RONDES.length, (i) => num(GAS_RONDES[i]) + t(' kuub gas. Hoeveel kilowattuur warmte?'), (i) => GAS_RONDES[i] * GAS_KWH, GAS_KEUZES, (v) => num(v) + ' kWh', t('Reken kuub maal 10.'), (i) => t('Goed: ') + num(GAS_RONDES[i] * GAS_KWH) + t(' kilowattuur.'), t('Klaar: een gewoon huis stookt zo’n 9000 kilowattuur aan gas per jaar.'));
+/** Warm water en douchen: minuten maal liter per minuut. */
+const douchLiters = keuzeRondes(DOUCHE_RONDES.length, (i) => w(DOUCHE_RONDES[i].what) + '.', (i) => DOUCHE_RONDES[i].min * DOUCHE_RONDES[i].lpm, DOUCHE_KEUZES, (v) => num(v) + ' l', t('Reken minuten maal liter per minuut.'), (i) => t('Goed: ') + num(DOUCHE_RONDES[i].min * DOUCHE_RONDES[i].lpm) + t(' liter.'), t('Klaar: elke liter douchewater opwarmen kost zo’n 0,035 kilowattuur.'));
+/** Van regen tot kraanwater: de stappen in volgorde. */
+const zuiverStappen = orderWidget(ZUIVER_STAPPEN, ZUIVER_START, () => t('Goed: zo wordt rivierwater stap voor stap drinkwater.'));
+/** Waarom water uit de kraan spuit: elke 10 meter is 1 bar. */
+const waterDruk = keuzeRondes(DRUK_RONDES.length, (i) => t('Het water staat ') + num(DRUK_RONDES[i]) + t(' meter boven de kraan.'), (i) => DRUK_RONDES[i] / 10, DRUK_KEUZES, (v) => num(v, v % 1 ? 1 : 0) + ' bar', t('Deel de meters door 10.'), (i) => t('Goed: ') + num(DRUK_RONDES[i] / 10, DRUK_RONDES[i] % 10 ? 1 : 0) + ' bar.', t('Klaar: hoe hoger het water staat, hoe harder het duwt.'));
+/** Hoeveel water je gebruikt: van de meeste liter naar de minste. */
+const waterVolgorde = orderWidget(WATER_POSTEN, WATER_START, () => t('Goed: douche en toilet samen zijn meer dan de helft, drinken en koken maar 3 liter.'));
+/** Waar het water daarna heen gaat: mag het door de wc? */
+const rioolMag = twoWayWidget(RIOOL_MAG.map((x) => ({ what: x.what, yes: x.mag })), ['check', () => t('Mag erin')], ['x', () => t('Niet erin')], () => t('Alles goed. Alleen plas, poep en wc-papier horen in de wc.'));
+/** Water kost energie: liter maal 0,035. */
+const warmKwh = (i: number): number => Math.round(WARM_RONDES[i] * WARM_KWH_PER_LITER * 10) / 10;
+const waterWarm = keuzeRondes(WARM_RONDES.length, (i) => num(WARM_RONDES[i]) + t(' liter water 30 graden warmer maken.'), warmKwh, WARM_KEUZES, (v) => num(v, v % 1 ? 1 : 0) + ' kWh', t('Reken liter maal 0,035.'), (i) => t('Goed: ') + num(warmKwh(i), warmKwh(i) % 1 ? 1 : 0) + t(' kilowattuur.'), t('Klaar: een kuub warm water kost zeventig keer zoveel energie als het maken en pompen ervan.'));
+
 const ENERGIE_SET: KijkSet = {
-  lessons: ENERGIE_LESSONS, chapter: ENERGIE_CHAPTER, home: '#pad-energie', widgets: { energieKeten, tillen, jouleRekenen, rendementRekenen, warmteGewild, waterOpwarmen, geleiders, warmteWegen, raamVerlies, warmtepompCop, batterijSerie, accuDuur, opladenMag, powerbank, kwhRekenen, wisselspanning, trafo, beveiliging, netKeten, zonHoek, thuisbatterij, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen, terugwinnen, slimmemeter, accuRekenen, draadVerlies: draadVerliesW, motorRegelen, paneelPunt },
+  lessons: ENERGIE_LESSONS, chapter: ENERGIE_CHAPTER, home: '#pad-energie', widgets: { energieKeten, tillen, jouleRekenen, rendementRekenen, warmteGewild, waterOpwarmen, geleiders, warmteWegen, raamVerlies, warmtepompCop, batterijSerie, accuDuur, opladenMag, powerbank, kwhRekenen, wisselspanning, trafo, beveiliging, netKeten, zonHoek, thuisbatterij, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen, terugwinnen, slimmemeter, accuRekenen, draadVerlies: draadVerliesW, motorRegelen, paneelPunt, verbruikVolgorde, sluipJaar, kostenJaar, gasKwh, douchLiters, zuiverStappen, waterDruk, waterVolgorde, rioolMag, waterWarm },
   cover: () => '',
-  end: t('Je weet nu wat energie is, hoe warmte reist, hoe een batterij werkt, hoe stroom je huis in komt en hoe een motor draait.'),
+  end: t('Je weet nu wat energie is, hoe warmte reist, hoe een batterij werkt, hoe stroom je huis in komt, hoe een motor draait en hoe je huis energie en water gebruikt.'),
 };
 export const renderEnergieLesson = (slug: string): void => renderKijkLesson(ENERGIE_SET, slug);
