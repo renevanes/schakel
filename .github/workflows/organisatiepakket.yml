@@ -21,7 +21,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Eigen lessen nakijken
-        run: if [ -d organisatie ]; then npm run organisatie:controle; else echo "Geen map organisatie/: het gewone pakket."; fi
+        run: |
+          if [ -d organisatie ]; then npm run organisatie:controle; else echo "Geen map organisatie/, dus het gewone pakket."; fi
       - name: Pakket bouwen
         run: npm run build:organisatie
       - uses: actions/upload-artifact@v7
