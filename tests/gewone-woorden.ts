@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Energie en elektriciteit: Energie thuis (42-8) en Water in huis (42-9), 20 dec 2026 */
+  'Stook', 'aanschaf', 'achieved', 'achterblijven', 'afgekoeld', 'afgekoelde', 'afvoerbuis', 'aims', 'basement', 'basislast', 'bekken', 'bubbles', 'bureau', 'consume', 'counterflow', 'dagboekjes', 'diaries', 'digestion', 'douchekoppen', 'douchet', 'douchetimer', 'drinkwaterleiding', 'duinen', 'duinwater', 'dune', 'dunes', 'energiebelasting', 'energiefabriek', 'erfelijk', 'etmaal', 'fertiliser', 'gasnet', 'geconcentreerd', 'gecontroleerde', 'gedroogd', 'genetic', 'gesproeid', 'graaddagen', 'groothandelsmarkt', 'haven', 'hourglass', 'inname', 'koeltoren', 'koolstofatoom', 'kunstmest', 'leftovers', 'leidingnet', 'levy', 'luchtbelletjes', 'meadow', 'medicijnresten', 'mild', 'monsters', 'monument', 'monuments', 'nutrients', 'oever', 'oevergrondwater', 'onbeperkt', 'opstartstand', 'osmose', 'osmosis', 'pascals', 'permitted', 'pijp', 'pijpleidingen', 'pluim', 'plume', 'productendatabank', 'purchase', 'restafval', 'riverbank', 'ruimere', 'salts', 'spraakopdracht', 'spurts', 'stand-byverbruik', 'stank', 'streken', 'suck', 'tegenstroomwisselaar', 'ten-storey', 'terugkomende', 'terugslagklep', 'toevoerwater', 'toilets', 'toiletten', 'trench', 'trog', 'uitdrogen', 'uitstand', 'unlimited', 'valversnelling', 'verdiepingen', 'verdroogt', 'verfresten', 'vergisten', 'veruit', 'verwarmd', 'vlokjes', 'voedingsstoffen', 'voorgezuiverd', 'wachtstanden', 'warmtewisselaar', 'waterfall', 'waterleiding', 'watermeter', 'waterrekening', 'waterschap', 'waterstofatomen', 'waterval', 'weiland', 'wholesale', 'zandfilter', 'zandloper', 'zouten', 'zuiveringsheffing',
   /* Quantumcomputers van binnen (18-6) */
   'achterdeurtjes', 'atoomkernen', 'bell-ongelijkheid', 'besturingselektronica', 'briefjes', 'considerable', 'continued', 'controlled', 'cubed', 'dataqubits', 'diffusiestap', 'dilution', 'doelqubit', 'draairichting', 'energietrappen', 'exponentiële', 'fasedraaiingen', 'herhalend', 'herhalingscode', 'hulpqubit', 'ineenstorting', 'inequality', 'josephsonjunctie', 'kettingbreuk', 'kickback', 'koelvermogen', 'kopieermachine', 'loopholes', 'meetrichtingen', 'microgolven', 'nabootst', 'no-cloning', 'omrekent', 'omvallende', 'opgeblazen', 'overhead', 'pariteitscontrole', 'petabyte', 'physicist', 'pincet', 'puffed-up', 'quantumaanpak', 'quantumcircuit', 'quantumdot', 'quantumnetwerk', 'quantumwereld', 'rekentrucs', 'rydberg-toestand', 'simulates', 'standaardbasis', 'stuurqubit', 'teleported', 'teleporteerde', 'terugslag', 'tweezers', 'unitair', 'unitary', 'verdunningskoelkast', 'zoekraakt',
   /* Lessen uitgebreid met meer stappen (20 dec 2026) */
@@ -292,6 +294,8 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  /* Energie thuis en Water in huis */
+  'Haag', 'Hague', 'IJsselmeer',
   /* Quantumcomputers van binnen (18-6) */
   'Bloch', 'Felix', 'Josephson', 'Lov', 'Pauli', 'Wolfgang', 'Rydberg',
   'Pentium',

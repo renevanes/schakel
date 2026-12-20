@@ -726,6 +726,20 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Vermogen is spanning keer stroom.', 'Power is voltage times current.'], ['12 keer 2.', '12 times 2.']],
     uitwerking: ['12 × 2 = 24 watt. Niet alles wordt beweging: een deel wordt warmte in de draadjes. Zit de motor vast, dan loopt de stroom flink op en wordt hij heet.', '12 × 2 = 24 watts. Not all of it becomes movement: part becomes heat in the wires. If the motor is stuck, the current rises a lot and it gets hot.'],
   },
+  'energie/42-8': {
+    titel: ['De stille stroom van een huis', 'The silent electricity of a home'],
+    vraag: ['Om drie uur ’s nachts wijst de slimme meter 50 watt aan. Dat loopt het hele jaar door, en een kilowattuur kost 30 cent. Hoeveel hele euro’s kost die stille stroom per jaar?', 'At three in the morning the smart meter shows 50 watts. That runs all year round, and a kilowatt-hour costs 30 cents. How many whole euros does that silent electricity cost per year?'],
+    antwoord: 131, eenheid: ['euro', 'euros'],
+    hints: [['Een jaar heeft 8760 uur. Reken eerst uit hoeveel kilowattuur het is.', 'A year has 8760 hours. First work out how many kilowatt-hours it is.'], ['50 × 8760 = 438.000 wattuur, dat is 438 kilowattuur. Maal 0,30.', '50 × 8760 = 438,000 watt-hours, which is 438 kilowatt-hours. Times 0.30.']],
+    uitwerking: ['50 × 8760 = 438.000 wattuur, dat is 438 kilowattuur. Maal 0,30 euro is 131,40 euro, afgerond 131 euro. Een deel daarvan is nodig, zoals de koelkast en de router. Maar elke 10 watt sluipverbruik die je wegneemt, scheelt al 26 euro per jaar.', '50 × 8760 = 438,000 watt-hours, which is 438 kilowatt-hours. Times 0.30 euros is 131.40 euros, rounded 131 euros. Part of it is needed, such as the fridge and the router. But every 10 watts of standby use you remove already saves 26 euros a year.'],
+  },
+  'energie/42-9': {
+    titel: ['Een bad warm water', 'A bath of hot water'],
+    vraag: ['Je laat een bad vollopen met 120 liter water. Het kraanwater is 10 graden, het bad wordt 40 graden. Een liter één graad warmer maken kost 4,2 kilojoule. Een kilowattuur is 3600 kilojoule. Hoeveel hele kilowattuur kost het opwarmen?', 'You fill a bath with 120 litres of water. The tap water is 10 degrees, the bath gets to 40 degrees. Making a litre one degree warmer takes 4.2 kilojoules. A kilowatt-hour is 3600 kilojoules. How many whole kilowatt-hours does the heating take?'],
+    antwoord: 4, eenheid: ['kilowattuur', 'kilowatt-hours'],
+    hints: [['Het water wordt 30 graden warmer. Reken liter maal 4,2 maal graden.', 'The water gets 30 degrees warmer. Work out litres times 4.2 times degrees.'], ['120 × 4,2 × 30 = 15.120 kilojoule. Deel door 3600.', '120 × 4.2 × 30 = 15,120 kilojoules. Divide by 3600.']],
+    uitwerking: ['120 × 4,2 × 30 = 15.120 kilojoule, en 15.120 ÷ 3600 = 4,2 kilowattuur, afgerond 4. Het water zelf, 120 liter, kost om te zuiveren en te pompen maar 0,06 kilowattuur. Bijna alle energie van een bad zit dus in de warmte.', '120 × 4.2 × 30 = 15,120 kilojoules, and 15,120 ÷ 3600 = 4.2 kilowatt-hours, rounded 4. The water itself, 120 litres, takes only 0.06 kilowatt-hours to clean and pump. So almost all the energy of a bath is in the heat.'],
+  },
   'energie/42-7': {
     titel: ['De fietsaccu op een tocht', 'The bike battery on a ride'],
     vraag: ['Een fietsaccu heeft 36 volt en 14 ampère-uur. De motor helpt gemiddeld met 126 watt. Hoeveel uur kun je met hulp fietsen?', 'A bike battery has 36 volts and 14 amp-hours. The motor helps with 126 watts on average. How many hours can you ride with help?'],

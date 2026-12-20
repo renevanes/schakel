@@ -8,6 +8,7 @@ import { COP_KEUZES, COP_RONDES, ENERGIE_CHAPTER_ID, ENERGIE_KETEN, ENERGIE_KETE
 import { APP_LESSONS, APP_PARTS } from '../src/content/apparaten-lessen';
 import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
 import { PATHS } from '../src/paths';
+import * as T from '../src/content/energie-thuis';
 
 describe('pad Energie en elektriciteit', () => {
   it('staat als pad met verhaal en hoofdstuk, met Energie uitgerekend bij Verdieping', () => {
@@ -29,7 +30,7 @@ describe('pad Energie en elektriciteit', () => {
 
   it('heeft nieuwe lessen met vijf kaarten, niveaus, vragen en kernpunten', () => {
     const nieuw = ENERGIE_LESSONS.filter((L) => L.slug.startsWith('energie-'));
-    expect(nieuw.length).toBe(10);
+    expect(nieuw.length).toBe(20);
     for (const L of nieuw) {
       expect(L.cards.length, L.slug).toBeGreaterThanOrEqual(5);
       for (const c of L.cards) expect(c.levels?.bouwer && c.levels?.maker, L.slug).toBeTruthy();
@@ -72,5 +73,23 @@ describe('pad Energie en elektriciteit', () => {
     const src = readFileSync('src/pages.ts', 'utf8');
     for (const [oud, nieuw] of [['29-6', '42-3'], ['29-13', '42-4'], ['29-14', '42-5'], ['29-7', '42-6'], ['29-12', '42-7']])
       expect(src, oud).toContain("'apparaten/" + oud + "': 'energie/" + nieuw + "'");
+  });
+
+  it('heeft de delen Energie thuis en Water in huis met elk vijf lessen, en rekent hun proefjes goed uit', () => {
+    for (const nr of [8, 9]) {
+      const d = ENERGIE_PARTS.find((x) => x.nr === nr);
+      expect(d, String(nr)).toBeTruthy();
+      expect(ENERGIE_LESSONS.some((L) => L.slug === d!.first)).toBe(true);
+    }
+    expect([...T.VERBRUIK_START].sort()).toEqual(T.VERBRUIK_POSTEN.map((_, i) => i));
+    expect([...T.ZUIVER_START].sort()).toEqual(T.ZUIVER_STAPPEN.map((_, i) => i));
+    expect([...T.WATER_START].sort()).toEqual(T.WATER_POSTEN.map((_, i) => i));
+    for (const r of T.SLUIP_RONDES) expect(T.SLUIP_KEUZES).toContain(Math.round((r.w * T.JAAR_UUR) / 1000));
+    for (const r of T.KOSTEN_RONDES) expect(T.KOSTEN_KEUZES).toContain(Math.round(r.kwh * T.KWH_PRIJS));
+    for (const r of T.GAS_RONDES) expect(T.GAS_KEUZES).toContain(r * T.GAS_KWH);
+    for (const r of T.DOUCHE_RONDES) expect(T.DOUCHE_KEUZES).toContain(r.min * r.lpm);
+    for (const r of T.DRUK_RONDES) expect(T.DRUK_KEUZES).toContain(r / 10);
+    for (const r of T.WARM_RONDES) expect(T.WARM_KEUZES).toContain(Math.round(r * T.WARM_KWH_PER_LITER * 10) / 10);
+    expect(T.RIOOL_MAG.some((x) => x.mag) && T.RIOOL_MAG.some((x) => !x.mag)).toBe(true);
   });
 });

@@ -1,0 +1,87 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "energie-warm-water",
+  titel: ["Warm water en douchen", "Hot water and showering"],
+  doel: ["Ontdek hoeveel energie het kost om water warm te maken, hoeveel een douchebeurt gebruikt en hoe je dat verkleint.", "Discover how much energy it takes to heat water, how much a shower uses and how you make that smaller."],
+  leer: ["Water opwarmen kost veel energie: 4,2 kilojoule per liter per graad. Een gewone douchebeurt duurt in Nederland zo’n 7 minuten en gebruikt bijna 60 liter. Die opwarmen kost ongeveer 2 kilowattuur, evenveel als een ledlamp die anderhalve maand elke avond brandt. Korter douchen en een zuinige douchekop schelen dus flink.", "Heating water takes a lot of energy: 4.2 kilojoules per litre per degree. An ordinary shower in the Netherlands lasts about 7 minutes and uses almost 60 litres. Heating that takes about 2 kilowatt-hours, as much as an LED lamp that is on every evening for a month and a half. Shorter showers and an efficient shower head therefore save a lot."],
+  kaarten: [
+    {
+      kop: ["Water is moeilijk warm te krijgen", "Water is hard to warm up"],
+      tekst: ["Water kan heel veel warmte opnemen. Om één liter water één graad warmer te maken, heb je 4,2 kilojoule nodig. Dat lijkt weinig, maar een douche gebruikt tientallen liters die je zo’n 30 graden warmer maakt. Daarom is warm water in een gewoon huis de tweede energiepost, na het verwarmen.", "Water can take up a great deal of heat. To make one litre of water one degree warmer, you need 4.2 kilojoules. That seems little, but a shower uses tens of litres that you make about 30 degrees warmer. That is why hot water is the second energy item in an ordinary home, after heating."],
+      bouwer: ["Kraanwater komt binnen met zo’n 10 graden in de winter en 15 in de zomer. Voor een douche van 38 graden moet het dus 23 tot 28 graden warmer. Hoe warmer je douchet, hoe meer energie het kost.", "Tap water comes in at about 10 degrees in winter and 15 in summer. For a shower of 38 degrees it must therefore get 23 to 28 degrees warmer. The warmer you shower, the more energy it takes."],
+      maker: ["Energie is massa maal soortelijke warmte maal temperatuurverschil. Een liter water is een kilo, dus 1 × 4,19 × 28 = 117 kilojoule per liter douchewater. Duizend liter zo opwarmen kost 117 megajoule: ruim 32 kilowattuur.", "Energy is mass times specific heat times temperature difference. A litre of water is a kilo, so 1 × 4.19 × 28 = 117 kilojoules per litre of shower water. Heating a thousand litres like that takes 117 megajoules: over 32 kilowatt-hours."]
+    },
+    {
+      kop: ["Een douchebeurt doorgerekend", "A shower worked out"],
+      tekst: ["Uit onderzoek van het Centraal Bureau voor de Statistiek blijkt dat een douchebeurt in Nederland gemiddeld 7,4 minuten duurt. De douchekop geeft zo’n 7,7 liter per minuut. Samen is dat 57 liter. Die 28 graden warmer maken kost zo’n 6700 kilojoule: bijna 2 kilowattuur, of een vijfde kuub gas.", "Research by Statistics Netherlands shows that a shower in the Netherlands lasts 7.4 minutes on average. The shower head gives about 7.7 litres per minute. Together that is 57 litres. Making that 28 degrees warmer takes about 6700 kilojoules: almost 2 kilowatt-hours, or a fifth of a cubic metre of gas."],
+      bouwer: ["Wie elke dag doucht, gebruikt zo per jaar ongeveer 700 kilowattuur aan warm water, alleen voor zichzelf. Voor een gezin van vier is dat 2800 kilowattuur: meer dan alle stroom die een gemiddeld huishouden van het net haalt.", "Anyone who showers every day thus uses about 700 kilowatt-hours of hot water a year, just for themselves. For a family of four that is 2800 kilowatt-hours: more than all the electricity an average household takes from the grid."],
+      maker: ["Een regendouche geeft vaak 12 liter per minuut of meer. Een waterbesparende douchekop mengt lucht door het water en geeft 6 liter, terwijl het net zo nat voelt. Over een jaar scheelt dat bij elke dag douchen honderden kilowattuur.", "A rain shower often gives 12 litres per minute or more. A water-saving shower head mixes air into the water and gives 6 litres, while it feels just as wet. Over a year, showering every day, that saves hundreds of kilowatt-hours."]
+    },
+    {
+      kop: ["Een ketel of een boiler", "A boiler or a hot water tank"],
+      tekst: ["Warm water komt meestal uit dezelfde ketel als de verwarming. Die combiketel maakt het water warm op het moment dat je de kraan opendraait. Andere huizen hebben een boiler: een groot vat waarin het water van tevoren wordt opgewarmd en warm blijft tot je het gebruikt.", "Hot water usually comes from the same boiler as the heating. That combi boiler heats the water at the moment you turn on the tap. Other homes have a hot water tank: a large vessel in which the water is heated beforehand and stays warm until you use it."],
+      bouwer: ["Een combiketel heeft even nodig: eerst komt het koude water uit de leiding, pas daarna het warme. Bij een warmtepomp hoort vaak een boiler, omdat een warmtepomp rustig verwarmt en niet in één keer veel vermogen kan leveren.", "A combi boiler needs a moment: first the cold water in the pipe comes out, only then the warm water. A heat pump often comes with a hot water tank, because a heat pump heats steadily and cannot deliver a lot of power all at once."],
+      maker: ["Een boiler moet af en toe tot 60 graden of meer worden verwarmd. In lauw water van 25 tot 50 graden kan de bacterie legionella groeien, die via kleine druppels in de longen komt. Een warm vat verliest bovendien steeds wat warmte, ook als niemand water gebruikt.", "A hot water tank must now and then be heated to 60 degrees or more. In lukewarm water of 25 to 50 degrees the bacterium legionella can grow, which reaches the lungs through small droplets. A warm tank also keeps losing some heat, even when nobody uses water."]
+    },
+    {
+      kop: ["Warmte uit het afvoerwater", "Heat from the drain water"],
+      tekst: ["Het douchewater gaat met zo’n 35 graden het putje in. Daar zit nog veel warmte in. Een douchewarmtewisselaar laat het warme afvoerwater langs de koude toevoer stromen, zonder dat ze mengen. Het koude water komt dan al voorverwarmd bij de ketel, en die hoeft minder te doen.", "The shower water goes down the drain at about 35 degrees. There is still a lot of heat in it. A shower heat exchanger lets the warm drain water flow past the cold supply, without them mixing. The cold water then reaches the boiler already preheated, and the boiler has less to do."],
+      bouwer: ["Zo’n warmtewisselaar is een lange koperen buis om de afvoerbuis heen, of een plaat in de vloer van de douche. Hij haalt een derde tot de helft van de warmte terug. Hij werkt alleen als je doucht, want dan stromen beide tegelijk.", "Such a heat exchanger is a long copper pipe around the drain pipe, or a plate in the floor of the shower. It recovers a third to half of the heat. It only works while you shower, because then both flow at the same time."],
+      maker: ["Hoe beter de warmtewisselaar, hoe kleiner het verschil tussen het afvoerwater dat erin gaat en het toevoerwater dat eruit komt. Bij een tegenstroomwisselaar stromen ze tegen elkaar in; zo blijft er over de hele lengte een verschil om warmte over te dragen.", "The better the heat exchanger, the smaller the difference between the drain water going in and the supply water coming out. In a counterflow exchanger they flow against each other; that way there is a difference along the whole length to transfer heat."]
+    },
+    {
+      kop: ["Een voorbeeld: twee minuten korter", "An example: two minutes shorter"],
+      tekst: ["Stel dat je elke dag 2 minuten korter doucht met een kop van 8 liter per minuut. Dan scheelt dat 16 liter per dag, bijna 6000 liter per jaar. Die liters 28 graden warmer maken kost samen zo’n 190 kilowattuur, ongeveer 20 kuub gas. Voor een heel gezin is het vier keer zoveel.", "Suppose you shower 2 minutes shorter every day with a head of 8 litres per minute. That saves 16 litres per day, almost 6000 litres per year. Heating those litres 28 degrees costs about 190 kilowatt-hours together, about 20 cubic metres of gas. For a whole family it is four times as much."],
+      bouwer: ["Een douchetimer of een zandloper aan de muur helpt om te zien hoe lang je al staat. Koud douchen is niet nodig: een graad of twee minder warm scheelt ook al een paar procent.", "A shower timer or an hourglass on the wall helps you see how long you have been standing there. A cold shower is not necessary: a degree or two less warm already saves a few percent."],
+      maker: ["Water opwarmen met een warmtepomp met prestatiefactor 3 kost een derde van de stroom van een elektrische boiler. Zo maakt de manier van opwarmen soms meer uit dan een minuut langer of korter douchen.", "Heating water with a heat pump with a coefficient of performance of 3 costs a third of the electricity of an electric water heater. So the way of heating sometimes matters more than showering a minute longer or shorter."]
+    }
+  ],
+  proef: {
+    w: "douchLiters",
+    kop: ["Hoeveel liter onder de douche?", "How many litres in the shower?"],
+    tekst: ["Een douchekop geeft elke minuut een vast aantal liter. Reken uit hoeveel liter warm water een douchebeurt gebruikt.", "A shower head gives a fixed number of litres every minute. Work out how many litres of hot water a shower uses."],
+    opdracht: ["Kies bij elke douchebeurt het aantal liter.", "For each shower choose the number of litres."]
+  },
+  vragen: [
+    {
+      q: ["Waarom kost warm water zoveel energie?", "Why does hot water take so much energy?"],
+      opts: [
+        ["Water neemt veel warmte op per graad", "Water takes up a lot of heat per degree"],
+        ["De leidingen naar de douche zijn erg lang", "The pipes to the shower are very long"],
+        ["Water verdampt meteen als het warm wordt", "Water evaporates straight away when it gets warm"],
+        ["De kraan laat altijd veel te veel water door", "The tap always lets through far too much water"]
+      ],
+      a: 0,
+      why: ["Een liter water vraagt 4,2 kilojoule voor elke graad. Dat is veel meer dan bijvoorbeeld lucht of metaal.", "A litre of water needs 4.2 kilojoules for every degree. That is far more than air or metal, for example."]
+    },
+    {
+      q: ["Wat scheelt energie bij het douchen?", "What saves energy when showering?"],
+      opts: [
+        ["Korter douchen", "Showering shorter"],
+        ["Een waterbesparende douchekop", "A water-saving shower head"],
+        ["Een regendouche met een grote kop", "A rain shower with a big head"],
+        ["Het water warmer zetten", "Setting the water warmer"]
+      ],
+      a: [0, 1],
+      kind: "multiple",
+      why: ["Minder liter warm water betekent minder energie. Een regendouche geeft juist meer liter per minuut, en warmer water kost meer.", "Fewer litres of hot water means less energy. A rain shower actually gives more litres per minute, and warmer water costs more."]
+    },
+    {
+      q: ["Waarom moet een boiler af en toe 60 graden of heter worden?", "Why must a hot water tank sometimes get to 60 degrees or hotter?"],
+      opts: [
+        ["Om de bacterie legionella te doden", "To kill the bacterium legionella"],
+        ["Om kalk uit het water te laten zakken", "To make lime settle out of the water"],
+        ["Om de druk in het vat te verhogen", "To raise the pressure in the tank"],
+        ["Om het water sneller door de buis te laten gaan", "To make the water go through the pipe faster"]
+      ],
+      a: 0,
+      why: ["In lauw water kan legionella groeien. Bij 60 graden of meer gaat die bacterie dood.", "Legionella can grow in lukewarm water. At 60 degrees or more that bacterium dies."]
+    }
+  ],
+  kern: [
+    ["Een liter water één graad warmer maken kost 4,2 kilojoule; een douchebeurt kost zo bijna 2 kilowattuur.", "Making a litre of water one degree warmer takes 4.2 kilojoules; a shower thus takes almost 2 kilowatt-hours."],
+    ["Minder liter warm water, door korter douchen of een zuinige kop, scheelt het meest.", "Fewer litres of hot water, through shorter showers or an efficient head, saves the most."],
+    ["Een douchewarmtewisselaar haalt warmte terug uit het afvoerwater.", "A shower heat exchanger recovers heat from the drain water."]
+  ]
+});

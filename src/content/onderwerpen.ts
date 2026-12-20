@@ -131,6 +131,8 @@ export const EXTRA: Record<string, OnderwerpKey[]> = {
   'energie-stroming-en-straling': ['natuurkunde'],
   'energie-isoleren': ['natuurkunde'],
   'energie-de-warmtepomp': ['natuurkunde'],
+  'energie-water-onder-druk': ['natuurkunde'],
+  'energie-warm-water': ['natuurkunde'],
   /* Wiskunde: rekenlessen die in een ander pad staan. */
   'ai-vak-kansen-en-verlies': ['wiskunde'],
   'ai-vak-filters-uitgerekend': ['wiskunde'],

@@ -14,7 +14,7 @@ export const ENERGIE_CHAPTER_ID = 42;
 export const ENERGIE_CHAPTER = {
   key: String(ENERGIE_CHAPTER_ID),
   title: ['Energie en elektriciteit', 'Energy and electricity'] as Words,
-  sub: ['Wat energie is, warmte, batterijen, stroom in huis, het stroomnet en motoren', 'What energy is, heat, batteries, power at home, the grid and motors'] as Words,
+  sub: ['Wat energie is, warmte, batterijen, stroom in huis, het stroomnet, motoren, energie thuis en water', 'What energy is, heat, batteries, power at home, the grid, motors, energy at home and water'] as Words,
   icon: 'bolt',
 };
 
@@ -26,6 +26,8 @@ export const ENERGIE_PARTS: { title: Words; sub: Words; first: string; nr?: numb
   { title: ['Stroom in huis', 'Power at home'], sub: ['Watt en kilowattuur, het stopcontact, veilig met stroom en de oplader', 'Watts and kilowatt-hours, the socket, safety with electricity and the charger'], first: 'app-watt-en-kilowattuur', nr: 4 },
   { title: ['Zon, wind en het stroomnet', 'Sun, wind and the power grid'], sub: ['Het stroomnet, zonnepanelen, windmolens, energie opslaan, het net in balans en de slimme meter', 'The power grid, solar panels, wind turbines, storing energy, a balanced grid and the smart meter'], first: 'app-het-stroomnet', nr: 5 },
   { title: ['Magneten en motoren', 'Magnets and motors'], sub: ['Hoe stroom een magneet maakt, hoe een motor draait, hoe een dynamo stroom maakt, hoe een motor precies naar een stand gaat en hoe een elektrische fiets en auto rijden', 'How current makes a magnet, how a motor turns, how a dynamo makes electricity, how a motor goes exactly to a position and how an e-bike and an electric car run'], first: 'app-stroom-maakt-een-magneet', nr: 6 },
+  { title: ['Energie thuis', 'Energy at home'], sub: ['Waar de energie in huis blijft, stroom die stiekem wegloopt, wat een apparaat kost, verwarmen met gas en warm water', 'Where the energy at home goes, electricity that quietly slips away, what an appliance costs, heating with gas and hot water'], first: 'energie-energie-in-huis', nr: 8 },
+  { title: ['Water in huis', 'Water at home'], sub: ['Waar kraanwater vandaan komt, waarom het uit de kraan spuit, hoeveel water je gebruikt, waar het daarna heen gaat en hoeveel energie water kost', 'Where tap water comes from, why it gushes from the tap, how much water you use, where it goes afterwards and how much energy water costs'], first: 'energie-drinkwater-maken', nr: 9 },
   { title: ['Energie uitgerekend', 'Energy worked out'], sub: ['Een accu doorgerekend, verlies in de draad, een motor regelen en het beste punt van een zonnepaneel, met de sommen erbij', 'A battery worked out, loss in the wire, controlling a motor and the best point of a solar panel, with the sums included'], first: 'app-vak-accu-doorgerekend', nr: 7 },
 ];
 
