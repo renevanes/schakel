@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.45",
+    "date": "2026-12-21",
+    "changes": [
+      "De lessen over de robot, gegevens en schakelen bij Zelf apparaten maken hebben elk twee nieuwe uitlegkaarten met tekening, bijvoorbeeld over soepel bijsturen, een schuivend gemiddelde en een motor vooruit en achteruit."
+    ]
+  },
+  {
     "version": "1.44",
     "date": "2026-12-21",
     "changes": [
