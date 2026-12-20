@@ -23,6 +23,10 @@ import { HEELAL_ART } from './lesson-art-heelal';
 import { RUIMTE_REKEN_ART } from './lesson-art-ruimte-reken';
 import { MAAK_UITLEG_ART } from './lesson-art-maken-uitleg';
 import { RUIMTEVAART_ART } from './lesson-art-ruimtevaart';
+import { AARDE_ART } from './lesson-art-aarde';
+import { AUTO_ART } from './lesson-art-auto';
+import { MALWARE_ART } from './lesson-art-malware';
+import { AI_DATA_ART } from './lesson-art-ai-data';
 import { IDEEEN_ART } from './lesson-art-ideeen';
 import { SOFTWARE_ART } from './lesson-art-software';
 import { PRIVACY_ART } from './lesson-art-privacy';
@@ -1288,6 +1292,10 @@ Object.assign(CARDS, AI_DENKEN_ART);
 Object.assign(CARDS, AI_ZIEN_ART);
 Object.assign(CARDS, MAAK_BINNEN_ART);
 Object.assign(CARDS, NEPSTEM_ART);
+Object.assign(CARDS, AARDE_ART);
+Object.assign(CARDS, AUTO_ART);
+Object.assign(CARDS, MALWARE_ART);
+Object.assign(CARDS, AI_DATA_ART);
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
 for (const [slug, extra] of [...Object.entries(AI_VERDIEPING_ART), ...Object.entries(NIVEAU_ART), ...Object.entries(MEER_ART)]) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {

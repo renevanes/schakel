@@ -20,6 +20,7 @@ import { DRAADLOOS_VAKTERMEN_EN } from './vaktermen/draadloos';
 import { ENERGIE_VAK_VAKTERMEN_EN } from './vaktermen/energie-vak';
 import { ENERGIE_VAKTERMEN_EN } from './vaktermen/energie';
 import { WISKUNDE_VAKTERMEN_EN } from './vaktermen/wiskunde';
+import { GATEN_VAKTERMEN_EN } from './vaktermen/gaten';
 import { AI_SCHAAL_VAKTERMEN_EN } from './vaktermen/ai-schaal';
 import { AI_DIEP_VAKTERMEN_EN } from './vaktermen/ai-diep';
 
@@ -44,6 +45,7 @@ export const vaktermenEn: Record<string, VaktermText> = {
   ...ENERGIE_VAK_VAKTERMEN_EN,
   ...ENERGIE_VAKTERMEN_EN,
   ...WISKUNDE_VAKTERMEN_EN,
+  ...GATEN_VAKTERMEN_EN,
   ...AI_SCHAAL_VAKTERMEN_EN,
   ...AI_DIEP_VAKTERMEN_EN,
   /* ---------- Units ---------- */

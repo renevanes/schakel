@@ -187,6 +187,10 @@ export const TERM_RELATED: Record<string, string[]> = {
  */
 export const TERM_LESSON: Record<string, string> = {
   verhouding: 'wis-verhouding-en-schaal', procentpunt: 'wis-procenten-en-rendement', evenredig: 'wis-evenredig', macht: 'wis-machten-van-twee', voorvoegsel: 'wis-machten-van-tien', wetenschappelijkenotatie: 'wis-wetenschappelijke-notatie', exponentieel: 'wis-groeien-met-een-vast-getal', wetvanmoore: 'wis-groeien-met-een-vast-getal', logaritme: 'wis-logaritmen', mediaan: 'wis-gemiddelde-en-uitschieters', uitschieter: 'wis-gemiddelde-en-uitschieters',
+  poolbaan: 'ruimte-het-weer-van-boven', aardobservatie: 'ruimte-de-aarde-opmeten', ruimtepuin: 'ruimte-ruimtepuin', kessler: 'ruimte-ruimtepuin', hitteschild: 'ruimte-terug-door-de-dampkring',
+  viertakt: 'app-de-verbrandingsmotor', abs: 'app-remmen-en-abs', kreukelzone: 'app-gordel-en-airbag', cruisecontrol: 'app-radar-en-cameras-in-de-auto', rijhulp: 'app-radar-en-cameras-in-de-auto', canbus: 'app-een-netwerk-in-je-auto', obd: 'app-een-netwerk-in-je-auto',
+  computerworm: 'bev-soorten-kwaadaardige-software', botnet: 'bev-een-leger-van-apparaten',
+  webcrawler: 'ai-vak-data-tekst-van-het-internet', modelinstorting: 'ai-vak-data-als-de-data-opraakt',
   vermogen: 'energie-vermogen', kilowattuur: 'energie-vermogen', kelvin: 'energie-warmte-en-temperatuur', soortelijkewarmte: 'energie-warmte-en-temperatuur', convectie: 'energie-stroming-en-straling', uwaarde: 'energie-isoleren', prestatiefactor: 'energie-de-warmtepomp',
   schaalwet: 'ai-vak-schaal-rekenwerk', checkpoint: 'ai-vak-schaal-verdelen', proefuitrol: 'ai-vak-schaal-bewaken', datadrift: 'ai-vak-schaal-bewaken',
   transformer: 'ai-het-transformerblok', aandacht: 'ai-aandacht', token: 'ai-tekst-in-stukjes', tokenizer: 'ai-tekst-in-stukjes',

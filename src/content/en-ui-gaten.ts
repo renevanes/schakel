@@ -1,0 +1,41 @@
+/** Engelse schermteksten van de nieuwe delen van 20 dec 2026 (gaten in de paden). De sleutel is de Nederlandse brontekst; en-ui.ts neemt ze over. */
+export const UI_GATEN: Record<string, string> = {
+  /* Ruimtevaart: De aarde van boven */
+  "Puin op {km} kilometer hoogte. Hoe lang blijft het ongeveer hangen?": "Debris at {km} kilometres up. Roughly how long does it stay there?",
+  "Hoe hoger, hoe dunner de lucht die het afremt.": "The higher, the thinner the air that slows it down.",
+  "Klaar: laag ruimt de lucht het puin op, hoog blijft het eeuwen hangen.": "Done: low down the air clears the debris, high up it stays for centuries.",
+  "Goed: eerst remmen met de motor, dan remt de lucht, en parachutes doen het laatste stuk.": "Right: first braking with the engine, then the air brakes, and parachutes do the last part.",
+  /* Hoe apparaten werken: De auto van binnen */
+  "Goed: aanzuigen, samenpersen, ontbranden, uitblazen, en dan begint het weer.": "Right: draw in, squeeze, ignite, blow out, and then it starts again.",
+  "Je remt hard op een droge weg vanaf ": "You brake hard on a dry road from ",
+  " kilometer per uur. Hoe lang is de remweg?": " kilometres per hour. How long is the braking distance?",
+  "Vanaf 50 is het 12 meter. Reken uit hoeveel keer zo snel, en neem dat getal keer zichzelf.": "From 50 it is 12 metres. Work out how many times as fast, and multiply that number by itself.",
+  "Klaar: twee keer zo snel is vier keer zo ver.": "Done: twice as fast is four times as far.",
+  "Goed: alles tot de airbag vol is, gebeurt in drie honderdste seconde.": "Right: everything until the airbag is full happens in three hundredths of a second.",
+  "Goed: het laagste nummer wint, dus de airbags en de remmen gaan altijd voor.": "Right: the lowest number wins, so the airbags and the brakes always go first.",
+  // Beveiliging: kwaadaardige software
+  "Alles goed. Kwaadaardige software komt binnen via wat jij opent of installeert, en via lekken zonder update.": "All correct. Malicious software gets in through what you open or install, and through holes without an update.",
+  " apparaten sturen elk ": " devices each send ",
+  " megabit per seconde. Hoeveel gigabit per seconde is dat samen?": " megabits per second. How many gigabits per second is that together?",
+  " gigabit": " gigabits",
+  "Vermenigvuldig het aantal apparaten met het verkeer per apparaat, en deel door 1000.": "Multiply the number of devices by the traffic per device, and divide by 1000.",
+  " gigabit per seconde.": " gigabits per second.",
+  "Klaar: een gewone glasvezelaansluiting haalt 1 gigabit. Zo’n botnet is honderden keren meer.": "Done: an ordinary fibre connection reaches 1 gigabit. A botnet like that is hundreds of times more.",
+  // Hoe AI werkt: data voor AI
+  "Zo wordt een berg webpagina’s een nette stapel woordstukjes om van te leren.": "That is how a mountain of web pages becomes a tidy pile of tokens to learn from.",
+  "Vijf mensen kozen: ": "Five people chose: ",
+  ". Welk label telt?": ". Which label counts?",
+  "Tel hoe vaak elk label voorkomt.": "Count how often each label occurs.",
+  " kreeg de meeste stemmen.": " got the most votes.",
+  "Klaar: zo valt de vergissing van één moe iemand weg.": "Done: that way one tired person’s slip drops out.",
+  "Niet zomaar": "Not just like that",
+  "Alles goed. Openbare tekst mag, tenzij de maker nee zegt; illegale kopieën en letterlijk teruggeven niet.": "All correct. Public text is allowed, unless the maker says no; illegal copies and giving text back word for word are not.",
+  "Een model leest nu ": "A model now reads ",
+  " biljoen woordstukjes, en elk jaar ": " trillion tokens, and every year ",
+  " keer zoveel. Na hoeveel jaar is het meer dan ": " times as many. After how many years is it more than ",
+  " biljoen?": " trillion?",
+  "Vermenigvuldig jaar na jaar en tel tot je boven de 300 komt.": "Multiply year after year and count until you get above 300.",
+  "Goed: na ": "Right: after ",
+  " jaar.": " years.",
+  "Klaar: zelfs met een grote voorraad duurt groeien zo maar een paar jaar.": "Done: even with a large supply, growing like that lasts only a few years.",
+};

@@ -632,6 +632,21 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     uitwerking: ['26 × 26 × 26 = 17576. Een computer probeert dat in een flits. Daarom tel je bij een moderne sleutel in bits: AES met 128 bits heeft 2 tot de macht 128 sleutels, een getal van 39 cijfers.', '26 × 26 × 26 = 17576. A computer tries that in a flash. That is why a modern key is counted in bits: AES with 128 bits has 2 to the power 128 keys, a number with 39 digits.'],
   },
 
+  'beveiliging/35-8': {
+    titel: ['Een worm die verdubbelt', 'A worm that doubles'],
+    vraag: ['Om middernacht is één computer besmet met een computerworm. Elk uur besmet elke besmette computer precies één nieuwe. Na hoeveel uur zijn er voor het eerst meer dan 1000 computers besmet?', 'At midnight one computer is infected with a computer worm. Every hour each infected computer infects exactly one new one. After how many hours are more than 1000 computers infected for the first time?'],
+    antwoord: 10, eenheid: ['uur', 'hours'],
+    hints: [['Elk uur verdubbelt het aantal: 1, 2, 4, 8, …', 'Every hour the number doubles: 1, 2, 4, 8, …'], ['Hoe vaak moet je 1 verdubbelen om boven 1000 te komen?', 'How many times must you double 1 to get above 1000?']],
+    uitwerking: ['Na 9 uur zijn er 512, na 10 uur 1024 besmet. Na 20 uur zou het al ruim een miljoen zijn. Zo snel verspreidde WannaCry zich ook: wie pas ’s ochtends een update installeert, is te laat.', 'After 9 hours there are 512, after 10 hours 1024 infected. After 20 hours it would already be over a million. WannaCry spread just as fast: anyone who only installs an update in the morning is too late.'],
+  },
+
+  'apparaten/29-16': {
+    titel: ['Remmen op de snelweg', 'Braking on the motorway'],
+    vraag: ['Op een droge weg sta je vanaf 50 kilometer per uur na 12 meter stil. De remweg groeit met de snelheid keer de snelheid. Hoeveel meter remweg heb je vanaf 150 kilometer per uur?', 'On a dry road you stop from 50 kilometres per hour after 12 metres. The braking distance grows with the speed times the speed. How many metres of braking distance do you need from 150 kilometres per hour?'],
+    antwoord: 108, eenheid: ['meter', 'metres'],
+    hints: [['150 is drie keer zo snel als 50.', '150 is three times as fast as 50.'], ['Drie keer zo snel is 3 × 3 = 9 keer zo ver.', 'Three times as fast is 3 × 3 = 9 times as far.']],
+    uitwerking: ['Drie keer zo snel geeft 3 × 3 = 9 keer zo’n lange remweg: 9 × 12 = 108 meter. Daar komt nog de seconde schrikken bij, en dan rijd je al ruim 40 meter door voordat je remt.', 'Three times as fast gives a braking distance 3 × 3 = 9 times as long: 9 × 12 = 108 metres. On top of that comes the second of reacting, in which you already drive on over 40 metres before you brake.'],
+  },
   /* ---------- Ruimtevaart ---------- */
   'ruimtevaart/38-1': {
     titel: ['Een bericht naar Mars', 'A message to Mars'],
@@ -653,6 +668,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     antwoord: 14000, eenheid: ['kilometer', 'kilometres'],
     hints: [['0,04 procent is 0,0004. Welk getal maal zichzelf is 0,0004?', '0.04 percent is 0.0004. Which number times itself is 0.0004?'], ['0,02 × 0,02 = 0,0004. De planeet is dus 0,02 keer zo breed als de ster.', '0.02 × 0.02 = 0.0004. So the planet is 0.02 times as wide as the star.']],
     uitwerking: ['De wortel van 0,0004 is 0,02, en 0,02 × 700000 = 14000 kilometer. Dat is ruim twee keer de straal van de aarde (6.400 km): een grote rotsplaneet of een kleine gasplaneet. Of het rots of gas is, zegt het wiebelen van de ster.', 'The square root of 0.0004 is 0.02, and 0.02 × 700000 = 14000 kilometres. That is over twice the radius of the Earth (6,400 km): a large rocky planet or a small gas planet. Whether it is rock or gas is told by the wobbling of the star.'],
+  },
+  'ruimtevaart/38-4': {
+    titel: ['Een bolletje van een centimeter', 'A ball of one centimetre'],
+    vraag: ['Een bolletje aluminium van 1,4 gram raakt een satelliet met 10 kilometer per seconde. Bewegingsenergie is ½ × massa in kilo × snelheid in meter per seconde in het kwadraat. Hoeveel kilojoule energie heeft het bolletje?', 'A ball of aluminium weighing 1.4 grams hits a satellite at 10 kilometres per second. Kinetic energy is ½ × mass in kilos × speed in metres per second squared. How many kilojoules of energy does the ball have?'],
+    antwoord: 70, eenheid: ['kilojoule', 'kilojoules'],
+    hints: [['1,4 gram is 0,0014 kilo en 10 kilometer per seconde is 10000 meter per seconde.', '1.4 grams is 0.0014 kilos and 10 kilometres per second is 10000 metres per second.'], ['10000 in het kwadraat is 100 miljoen. Neem daar de helft van en maal 0,0014.', '10000 squared is 100 million. Take half of that and times 0.0014.']],
+    uitwerking: ['½ × 0,0014 × 100000000 = 70000 joule, dus 70 kilojoule. Dat is meer dan een auto van 1000 kilo die 40 kilometer per uur rijdt. Daarom is een stukje puin van een centimeter al genoeg om een satelliet kapot te maken.', '½ × 0.0014 × 100000000 = 70000 joules, so 70 kilojoules. That is more than a 1000 kilo car driving at 40 kilometres per hour. That is why a piece of debris of one centimetre is enough to destroy a satellite.'],
   },
   /* ---------- Energie en elektriciteit ---------- */
   'energie/42-1': {

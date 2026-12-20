@@ -20,6 +20,7 @@ import { SOFTWARE_WIDGETS } from './ai-software';
 import { OS_WIDGETS } from './os';
 import { AI_PRAKTIJK_WIDGETS } from './ai-praktijk';
 import { AI_DENKEN_WIDGETS } from './ai-denken';
+import { AI_DATA_WIDGETS } from './ai-data';
 import { OMJEHEEN_WIDGETS, VERHAAL_AI_WIDGETS } from './ai-verhaal';
 import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { TOEZICHT_TAKEN } from './content/ai-mens-toezicht';
@@ -38,6 +39,7 @@ const WIDGETS: Record<string, Widget> = {
   ...OS_WIDGETS,
   ...AI_PRAKTIJK_WIDGETS,
   ...AI_DENKEN_WIDGETS,
+  ...AI_DATA_WIDGETS,
   ...MOTOR_WIDGETS,
   ...TAAL_WIDGETS,
   ...STAP_WIDGETS,

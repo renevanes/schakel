@@ -6,6 +6,7 @@ import { UI_DRAADLOOS } from './en-ui-draadloos';
 import { UI_ENERGIE_VAK } from './en-ui-energie-vak';
 import { UI_ENERGIE } from './en-ui-energie';
 import { UI_WISKUNDE } from './en-ui-wiskunde';
+import { UI_GATEN } from './en-ui-gaten';
 import { UI_WEB } from './en-ui-web';
 import { UI_VERDIEPING } from './en-ui-verdieping';
 import { UI_AI_SCHAAL } from './en-ui-ai-schaal';
@@ -19,6 +20,7 @@ export const ui: Record<string, string> = {
   ...UI_ENERGIE_VAK,
   ...UI_ENERGIE,
   ...UI_WISKUNDE,
+  ...UI_GATEN,
   ...UI_WEB,
   ...UI_VERDIEPING,
   ...UI_AI_SCHAAL,

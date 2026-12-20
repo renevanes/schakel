@@ -15,10 +15,11 @@ export const RUIMTE_CHAPTER = {
   sub: ['Raketten, banen, satellieten, landen op Mars en kijken naar het heelal', 'Rockets, orbits, satellites, landing on Mars and looking at the universe'] as Words,
   icon: 'rocket',
 };
-/** Twee delen (plan verdieping, 18 dec 2026): de reis zelf, en kijken naar het heelal. */
+/** De delen (plan verdieping, 18 dec 2026): de reis zelf, kijken naar het heelal, de aarde van boven (20 dec 2026) en Ruimtevaart uitgerekend (Verdieping). */
 export const RUIMTE_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
   { title: ['Naar de ruimte en terug', 'To space and back'], sub: ['Raketten, banen, satellieten, plaatsbepaling, het ruimtestation en landen op Mars', 'Rockets, orbits, satellites, positioning, the space station and landing on Mars'], first: 'ruimte-hoe-een-raket-omhoog-komt', nr: 1 },
   { title: ['Kijken naar het heelal', 'Looking at the universe'], sub: ['Telescopen, licht dat lang onderweg is, wat sterlicht vertelt, telescopen boven de lucht en planeten bij andere sterren', 'Telescopes, light that has travelled a long time, what starlight tells, telescopes above the air and planets around other stars'], first: 'ruimte-hoe-een-telescoop-werkt', nr: 2 },
+  { title: ['De aarde van boven', 'The Earth from above'], sub: ['Weersatellieten, de aarde opmeten met camera, infrarood en radar, ruimtepuin en terug door de dampkring', 'Weather satellites, measuring the Earth with camera, infrared and radar, space debris and back through the atmosphere'], first: 'ruimte-het-weer-van-boven', nr: 4 },
   { title: ['Ruimtevaart uitgerekend', 'Space travel worked out'], sub: ['Het snelheidsbudget, banen uitrekenen, de overstap naar Mars, een zwak signaal en stroom ver van de zon', 'The speed budget, working out orbits, the transfer to Mars, a weak signal and power far from the Sun'], first: 'ruimte-reken-het-snelheidsbudget', nr: 3 },
 ];
 
