@@ -3,6 +3,8 @@ import { LDR, LED, NPN, PWR, R, W } from '../../../core';
 import { HELP_FLAT, HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-6 en opgeslagen voortgang hangen eraan. */
+  id: 6,
   nl: {
     chapter: 1, title: 'Het nachtlampje', tech: 'De lichtsensor als stuurstroom',
     goal: 'Maak een lampje dat vanzelf aangaat als het donker wordt.',

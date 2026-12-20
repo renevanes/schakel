@@ -3,6 +3,8 @@ import { BTN, CHIP, LED, PWR, R, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-52 en opgeslagen voortgang hangen eraan. */
+  id: 52,
   nl: {
     chapter: 6, title: 'De teller zonder chip', tech: 'Een teller van twee bits uit geheugenvakjes en een ANDERS-poort',
     goal: 'Bouw de 74HC161 na in het klein: twee geheugenvakjes die bij elke tik samen één verder tellen.',

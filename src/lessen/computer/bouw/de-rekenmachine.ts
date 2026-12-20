@@ -3,6 +3,8 @@ import { CHIP, LED, PWR, R, TG, W, num, type State } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-12 en opgeslagen voortgang hangen eraan. */
+  id: 12,
   nl: {
     chapter: 3, title: 'De rekenmachine', tech: 'De 4-bit opteller',
     goal: 'Bouw een rekenmachine die twee getallen tot 15 bij elkaar optelt.',

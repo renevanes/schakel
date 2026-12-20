@@ -3,6 +3,8 @@ import { CHIP, DIGITS, PWR, R, SEG, SEGMENTS, TG, W, num, type State } from '../
 import { HELP_POWER, POWER, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-21 en opgeslagen voortgang hangen eraan. */
+  id: 21,
   nl: {
     chapter: 3, title: 'Cijfers op een schermpje', tech: 'De 7-segmentdecoder',
     goal: 'Laat een getal zien als echt cijfer, zoals op een wekker.',

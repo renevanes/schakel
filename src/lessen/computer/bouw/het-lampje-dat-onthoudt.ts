@@ -3,6 +3,8 @@ import { BTN, CHIP, LED, PWR, R, W } from '../../../core';
 import { BLOCK_POWER, BLOKJE_STROOM, HELP_BLOCK_10, HELP_POWER, LOOSE, LOS, POWER, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-13 en opgeslagen voortgang hangen eraan. */
+  id: 13,
   nl: {
     chapter: 4, title: 'Het lampje dat onthoudt', tech: 'De latch',
     goal: 'Maak een lampje dat blijft branden nadat je de knop hebt losgelaten.',

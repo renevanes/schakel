@@ -4,6 +4,8 @@ import { CHIP, LED, POT, POT_HIGH, POT_LOW, PWR, R, TG, W } from '../../../core'
 import { HELP_POWER, POWER, VOEDING, neuronSum, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-63 en opgeslagen voortgang hangen eraan. */
+  id: 63,
   nl: {
     chapter: AI_CHAPTER_ID, title: 'Het neuron met stroomremmen', tech: 'Gewichten als stroomremmen, een drempel met een vergelijker',
     goal: 'Bouw een neuron zonder rekenblok: drie ingangen met elk een gewicht (een stroomrem), opgeteld tot één spanning, en een vergelijker die ja zegt boven de drempel die jij met een draaiknop kiest.',

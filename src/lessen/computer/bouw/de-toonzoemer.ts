@@ -4,6 +4,8 @@ import { BUZ, CAP, CHIP, POT, PWR, R, W, ne555Hz, potTop } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, bit, voedingHulp, zoemerHz } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-66 en opgeslagen voortgang hangen eraan. */
+  id: 66,
   nl: {
     chapter: APP_CHAPTER_ID, title: 'De toonzoemer', tech: 'Een toon met de NE555 en een draaiknop',
     goal: 'Bouw een zoemer die een toon speelt, en maak die toon hoger of lager met een draaiknop.',

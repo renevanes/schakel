@@ -3,6 +3,8 @@ import { BTN, LED, NPN, PWR, R, W } from '../../../core';
 import { HELP_BUTTON, HELP_FLAT, HELP_POWER, POWER, VOEDING, bit, knopHulp, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-5 en opgeslagen voortgang hangen eraan. */
+  id: 5,
   nl: {
     chapter: 1, title: 'De onzichtbare vinger', tech: 'De transistor',
     goal: 'Bouw een schakelaar die niet op je vinger reageert, maar op een heel klein beetje stroom.',

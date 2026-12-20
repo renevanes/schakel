@@ -3,6 +3,8 @@ import { CHIP, LED, PWR, R, TG, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-55 en opgeslagen voortgang hangen eraan. */
+  id: 55,
   nl: {
     chapter: 6, title: 'De kiezer zonder chip', tech: 'Een kiezer (multiplexer) uit vier NEN-poorten',
     goal: 'Bouw één kiezer uit de 74HC157 na: met één draadje kies je of A of B naar het lampje gaat.',

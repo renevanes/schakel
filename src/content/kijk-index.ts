@@ -1,7 +1,7 @@
 /**
  * Laden per pad (keuze Rene, 17 dec 2026). De kijklessen zijn groot: uitlegkaarten, vragen en proefjes in twee talen.
  * Op de padpagina's, Start en in Lessen is alleen de lijst nodig: titel, doel en hoeveel kaarten en vragen er zijn.
- * Die lijst staat in kijk-index.gen.ts (gemaakt door tests/kijk-index.test.ts). De lessen zelf laadt Schakel pas
+ * Die lijst staat in kijk-index.gen.ts (gemaakt door scripts/lijsten.mjs bij dev, test en build). De lessen zelf laadt Schakel pas
  * als je een les, Herhalen of de begrippen opent, per hoofdstuk, met de loaders hieronder.
  * Geen DOM.
  */

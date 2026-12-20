@@ -3,6 +3,8 @@ import { CHIP, LED, PWR, R, TG, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-56 en opgeslagen voortgang hangen eraan. */
+  id: 56,
   nl: {
     chapter: 6, title: 'De vertaler zonder chip', tech: 'Een vertaler (decoder) van twee naar vier, uit omkeerders en EN-poorten',
     goal: 'Bouw de 74HC138 na in het klein: van een getal van twee bits maak je één draadje per getal.',

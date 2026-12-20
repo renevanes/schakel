@@ -1,0 +1,34 @@
+/** Maakt de begrippen per kijkles (src/content/kijk-begrippen*.gen.ts). Heeft kijk-index.gen.ts al nodig. Staat niet in git. */
+import { KIJK_LOAD } from '../../src/content/kijk-index';
+import { collect } from '../../src/begrippen-plekken';
+import { findTerms } from '../../src/begrippen-core';
+import { nl } from '../../src/content/nl';
+import { en } from '../../src/content/en';
+import { DEEL, KOP } from './kijk';
+
+export const TERMS = 'src/content/kijk-begrippen.gen.ts';
+
+/** Per kijkles de begrippen in de gewone tekst, Met vakwoorden en Technisch, in het Nederlands en het Engels; verdeeld over kijk-begrippen-<n>.gen.ts. */
+export async function buildTerms(): Promise<Record<string, string>> {
+  const out: Record<string, string[]> = {};
+  for (const mod of Object.keys(KIJK_LOAD)) for (const l of await KIJK_LOAD[mod]()) {
+    out[l.slug] = (['nl', 'en'] as const).flatMap((lang) => {
+      const t = collect(l, lang, { main: [], bouwer: [], maker: [] }), g = (lang === 'en' ? en : nl).glossary;
+      return (['main', 'bouwer', 'maker'] as const).map((k) => [...findTerms(t[k].join('\n'), g, lang)].sort().join(' '));
+    });
+  }
+  const delen: string[][] = [[]];
+  let maat = 0;
+  for (const [slug, terms] of Object.entries(out)) {
+    const j = JSON.stringify(slug) + ':' + JSON.stringify(terms);
+    if (maat + j.length > DEEL && delen[delen.length - 1].length) { delen.push([]); maat = 0; }
+    delen[delen.length - 1].push(j); maat += j.length;
+  }
+  const files: Record<string, string> = {};
+  delen.forEach((d, i) => { files['src/content/kijk-begrippen-' + (i + 1) + '.gen.ts'] = KOP + 'export const KIJK_TERMS_' + (i + 1) + ': Record<string, string[]> = {' + d.join(',') + '};\n'; });
+  files[TERMS] = KOP + delen.map((_, i) => 'import { KIJK_TERMS_' + (i + 1) + " } from './kijk-begrippen-" + (i + 1) + ".gen';\n").join('') +
+    '/** Per kijkles de begrippen: [nl gewoon, nl vakwoorden, nl technisch, en gewoon, en vakwoorden, en technisch]. */\n' +
+    'export const KIJK_TERMS: Record<string, string[]> = { ' + delen.map((_, i) => '...KIJK_TERMS_' + (i + 1)).join(', ') + ' };\n';
+  return files;
+}
+

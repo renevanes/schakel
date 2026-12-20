@@ -3,6 +3,8 @@ import { CHIP, LED, PWR, R, TG, W } from '../../../core';
 import { BLOCK_POWER, BLOKJE_STROOM, HELP_POWER, LOOSE, LOOSE_WIRE, LOS, POWER, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-9 en opgeslagen voortgang hangen eraan. */
+  id: 9,
   nl: {
     chapter: 2, title: 'De traplamp', tech: 'De ANDERS-poort (XOR)',
     goal: 'Maak een lamp die je boven én beneden aan de trap kunt aan- en uitzetten.',

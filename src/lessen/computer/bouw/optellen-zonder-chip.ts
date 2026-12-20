@@ -3,6 +3,8 @@ import { LED, NPN, PWR, R, TG, W } from '../../../core';
 import { HELP_POWER, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-48 en opgeslagen voortgang hangen eraan. */
+  id: 48,
   nl: {
     chapter: 6, title: 'Optellen zonder chip', tech: 'Een half adder uit losse stroomdeurtjes',
     goal: 'Bouw optellen met lampjes opnieuw, maar zonder de blokjes 74HC86 en 74HC08. Je eigen ANDERS-poort (XOR) en EN-poort (AND) rekenen samen 1 + 1 uit.',

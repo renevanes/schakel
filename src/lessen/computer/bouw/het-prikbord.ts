@@ -2,6 +2,8 @@ import { bouwles } from '../../bouwles';
 
 
 export default bouwles({
+  /** Vast nummer: het adres #les-2 en opgeslagen voortgang hangen eraan. */
+  id: 2,
   nl: {
     chapter: 0, title: 'Het prikbord', tech: 'Het breadboard', play: 'board',
     goal: 'Ontdek welke gaatjes van het prikbord aan elkaar vastzitten.',

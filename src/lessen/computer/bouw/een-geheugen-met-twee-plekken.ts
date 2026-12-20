@@ -3,6 +3,8 @@ import { BTN, CHIP, LED, PWR, R, TG, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-51 en opgeslagen voortgang hangen eraan. */
+  id: 51,
   nl: {
     chapter: 6, title: 'Een geheugen met twee plekken', tech: 'Zo werkt de geheugenchip (SRAM) van binnen',
     goal: 'Bouw een heel klein werkgeheugen: twee plekken van één bit, met een adres om de plek te kiezen.',

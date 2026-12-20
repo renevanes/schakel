@@ -3,6 +3,8 @@ import { BTN, CHIP, LED, PWR, R, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-54 en opgeslagen voortgang hangen eraan. */
+  id: 54,
   nl: {
     chapter: 6, title: 'De stappenteller zonder chip', tech: 'Een ringteller met vier stappen, uit geheugenvakjes en EN-poorten',
     goal: 'Bouw de 74HC4017 na in het klein: bij elke tik schuift het lichtje één stap op, langs vier lampjes.',

@@ -3,6 +3,8 @@ import { BTN, LED, NPN, PWR, R, W } from '../../../core';
 import { HELP_POWER, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-45 en opgeslagen voortgang hangen eraan. */
+  id: 45,
   nl: {
     chapter: 6, title: 'De bel voor en achter', tech: 'Een OF-poort (OR) uit losse stroomdeurtjes',
     goal: 'Maak een lampje dat aangaat als iemand aanbelt bij de voordeur, bij de achterdeur of bij allebei. Zonder blokje, alleen met stroomdeurtjes.',

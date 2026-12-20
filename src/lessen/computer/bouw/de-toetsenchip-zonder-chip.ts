@@ -3,6 +3,8 @@ import { BTN, CHIP, LED, PWR, R, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-57 en opgeslagen voortgang hangen eraan. */
+  id: 57,
   nl: {
     chapter: 6, title: 'De toetsenchip zonder chip', tech: 'Een toetsenvertaler met voorrang (priority encoder), uit NEN- en OF-poorten',
     goal: 'Bouw de 74HC148 na in het klein: drie toetsen worden één getal van twee bits, en de hoogste toets wint.',

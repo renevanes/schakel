@@ -3,6 +3,8 @@ import { CHIP, LED, NPN, PWR, R, TG, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-59 en opgeslagen voortgang hangen eraan. */
+  id: 59,
   nl: {
     chapter: 6, title: 'Het poortje zonder chip', tech: 'Twee zenders op één draadje (een bus), met stroomdeurtjes die loslaten',
     goal: 'Bouw na wat de 74HC245 doet: zenders die om de beurt op hetzelfde draadje praten, en loslaten als ze niets te zeggen hebben.',

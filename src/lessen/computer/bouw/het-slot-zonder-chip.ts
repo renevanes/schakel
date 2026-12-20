@@ -3,6 +3,8 @@ import { BTN, LED, NPN, PWR, R, W } from '../../../core';
 import { HELP_POWER, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-26 en opgeslagen voortgang hangen eraan. */
+  id: 26,
   nl: {
     chapter: 6, title: 'Het slot zonder chip', tech: 'Een AND-poort uit losse stroomdeurtjes',
     goal: 'Bouw het geheime slot opnieuw, maar nu met je eigen stroomdeurtjes in plaats van een blokje.',

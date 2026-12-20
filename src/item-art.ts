@@ -23,7 +23,7 @@ export function lessonArtId(L: Lesson): string | undefined {
   /* Laden per pad: het plaatje van een bouwles staat al in de lijst (bouw-index.gen.ts), ook als de les zelf er nog niet is. */
   return L.slug in BOUW_ART ? BOUW_ART[L.slug] : rekenArtId(L);
 }
-/** Rekent het plaatje van een bouwles uit de les zelf uit. tests/bouw-index.test.ts zet het zo in de lijst. */
+/** Rekent het plaatje van een bouwles uit de les zelf uit. scripts/lijsten/bouw.ts zet het zo in de lijst. */
 export function rekenArtId(L: Lesson): string | undefined {
   if (L.tour) return 'led';
   if (L.play === 'board') return 'breadboard';

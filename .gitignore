@@ -6,3 +6,5 @@ keys/
 build/
 site-nakijken.md
 dist-*
+# Lessenlijsten: gemaakt door scripts/lijsten.mjs (npm run lijsten), niet in git
+src/content/*.gen.ts

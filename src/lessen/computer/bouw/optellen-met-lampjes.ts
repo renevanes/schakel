@@ -3,6 +3,8 @@ import { CHIP, LED, PWR, R, TG, W } from '../../../core';
 import { HELP_POWER, LOOSE, LOS, POWER, VOEDING, bit, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-11 en opgeslagen voortgang hangen eraan. */
+  id: 11,
   nl: {
     chapter: 3, title: 'Optellen met lampjes', tech: 'De half adder',
     goal: 'Laat twee blokjes samen een som uitrekenen.',

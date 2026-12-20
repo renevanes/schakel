@@ -2,6 +2,8 @@ import { bouwles } from '../../bouwles';
 import { BTN, CAP, CHIP, LDR, LED, NPN, PWR, R, W } from '../../../core';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-1 en opgeslagen voortgang hangen eraan. */
+  id: 1,
   nl: {
     chapter: 0, title: 'Je spullen', tech: 'De onderdelen', tour: true,
     goal: 'Leer de onderdelen kennen waarmee je alles gaat bouwen.',

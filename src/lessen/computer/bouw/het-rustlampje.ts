@@ -3,6 +3,8 @@ import { BTN, LED, NPN, PWR, R, W } from '../../../core';
 import { HELP_POWER, POWER, VOEDING, voedingHulp } from './hulp';
 
 export default bouwles({
+  /** Vast nummer: het adres #les-25 en opgeslagen voortgang hangen eraan. */
+  id: 25,
   nl: {
     chapter: 6, title: 'Het rustlampje', tech: 'De NOR-poort',
     goal: 'Maak een lampje dat alleen brandt als niemand op een knop drukt.',
