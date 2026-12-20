@@ -42,6 +42,7 @@ import { AI_SCHAAL_ART } from './lesson-art-ai-schaal';
 import { NEPSTEM_ART } from './lesson-art-nepstem';
 import { NIVEAU_ART } from './lesson-art-niveaus';
 import { MEER_ART } from './lesson-art-meer';
+import { UITBREIDING_ART } from './lesson-art-uitbreiding';
 import { ANALOOG_ART } from './lesson-art-analoog';
 import { QUANTUM_ART } from './lesson-art-quantum';
 import { FPGA_ART } from './lesson-art-fpga';
@@ -1301,7 +1302,7 @@ Object.assign(CARDS, AUTO_ART);
 Object.assign(CARDS, MALWARE_ART);
 Object.assign(CARDS, AI_DATA_ART);
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
-for (const [slug, extra] of [...Object.entries(AI_VERDIEPING_ART), ...Object.entries(NIVEAU_ART), ...Object.entries(MEER_ART)]) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
+for (const [slug, extra] of [...Object.entries(AI_VERDIEPING_ART), ...Object.entries(NIVEAU_ART), ...Object.entries(MEER_ART), ...Object.entries(UITBREIDING_ART)]) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {
   const a = CARDS[slug]?.[n];
   return a ? artFigure(lang === 'en' ? a[0][1] : a[0][0], a[1]) : '';

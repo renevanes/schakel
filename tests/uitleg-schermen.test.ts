@@ -10,6 +10,11 @@ import { KIJK_LOAD } from '../src/content/kijk-index';
 const MIN = 5;
 /** Engels is van zichzelf wat korter dan Nederlands. */
 const MIN_TEKENS = { nl: 150, en: 130 };
+/**
+ * Ook leesbaar op een telefoon (wens Rene, 20 dec 2026): meer uitleg komt in meer kaarten, niet in één lange lap.
+ * Een kaart is in elk niveau hooguit zoveel tekens, zodat hij met zijn tekening op een klein scherm te overzien blijft.
+ */
+const MAX_TEKENS = 600;
 
 describe('uitleg vóór de vragen', () => {
   const lessons = KIJK_DATA.flatMap((c) => c.lessons);
@@ -23,5 +28,12 @@ describe('uitleg vóór de vragen', () => {
       for (const [taal, p] of [['nl', c.p[0]], ['en', c.p[1]]] as const) if (p.length < MIN_TEKENS[taal]) kort.push(l.slug + ':' + i + ' ' + taal + ' ' + p.length);
     });
     expect([...new Set(kort)]).toEqual([]);
+  });
+  it('houdt elke uitlegkaart kort genoeg voor een klein scherm, in elk niveau', async () => {
+    const lang: string[] = [];
+    for (const load of Object.values(KIJK_LOAD)) for (const l of await load()) l.cards.forEach((c, i) => {
+      for (const p of [c.p, c.levels?.bouwer, c.levels?.maker]) for (const s of p ?? []) if (s.length > MAX_TEKENS) lang.push(l.slug + ':' + i + ' ' + s.length);
+    });
+    expect([...new Set(lang)]).toEqual([]);
   });
 });
