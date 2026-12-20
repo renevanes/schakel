@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.382",
+    "date": "2026-12-20",
+    "changes": [
+      "Fouten in lessen van Ruimtevaart zijn verbeterd, zoals hoe zwak het signaal van Voyager op aarde aankomt, hoe snel het ruimtestation gaat vergeleken met een kogel en het jaar waarin Galilei de manen van Jupiter zag."
+    ]
+  },
+  {
     "version": "0.381",
     "date": "2026-12-20",
     "changes": [
