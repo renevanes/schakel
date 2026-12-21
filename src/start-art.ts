@@ -1,4 +1,10 @@
-/** Elke startvraag krijgt een eigen tekening. Alleen het relevante onderdeel beweegt. */
+/**
+ * Elke startvraag krijgt een eigen tekening, in drie beeldstijlen (beeld.ts). Hier staat Speels, voor Gewone woorden;
+ * Helder en Schema staan in start-art-helder.ts en start-art-schema.ts. Alleen het relevante onderdeel beweegt.
+ */
+import { huidigBeeld, type Beeld } from './beeld';
+import { HELDER } from './start-art-helder';
+import { PAPIER, SCHEMA } from './start-art-schema';
 const ink = '#183347', aqua = '#52dec5', gold = '#ffbf40', coral = '#ff795d', blue = '#65bafa', lilac = '#b39bff';
 const phone = (x: number, colour: string, screen: string) => `<g transform="translate(${x} 12)">
   <rect x="2" y="3" width="43" height="76" rx="9" fill="${ink}"/>
@@ -82,7 +88,11 @@ const scenes = {
 };
 
 export type QuestionArt = keyof typeof scenes;
-export function questionArt(key: QuestionArt): string {
+/** Alle drie de stijlen tekenen dezelfde vragen. */
+export const QUESTION_ARTS = Object.keys(scenes) as QuestionArt[];
+export function questionArt(key: QuestionArt, beeld: Beeld = huidigBeeld()): string {
+  if (beeld === 'helder') return `<svg class="sq-art beeld-helder" viewBox="0 0 200 100" fill="none" stroke="#183347" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" font-family="sans-serif" aria-hidden="true">${HELDER[key]()}</svg>`;
+  if (beeld === 'schema') return `<svg class="sq-art beeld-schema" viewBox="0 0 200 100" fill="none" stroke="#2a3946" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" font-family="monospace" aria-hidden="true">${PAPIER}${SCHEMA[key]()}</svg>`;
   return `<svg class="sq-art" viewBox="0 0 200 100" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <ellipse cx="100" cy="88" rx="72" ry="5" fill="${ink}" opacity=".13" stroke="none"/>${scenes[key]}</svg>`;
 }
