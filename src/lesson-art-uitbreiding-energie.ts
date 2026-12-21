@@ -210,4 +210,46 @@ export const UITBREIDING_ENERGIE: Record<string, Art[]> = {
     [['Per paneel een eigen kastje dat het beste punt zoekt.', 'Per panel its own box that finds the best point.'],
       [0, 1, 2, 3].map((i) => box(20 + i * 52, 24, 44, 56, i === 1 ? 'on' : 'chip', 3) + box(32 + i * 52, 86, 20, 14, 'hot', 2)).join('')],
   ],
+  'app-de-slimme-meter': [
+    [['Elk uur een andere prijs: draai op de goedkope uren.', 'A different price every hour: run in the cheap hours.'],
+      [5, 4, 4, 4, 5, 7, 9, 8, 6, 4, 2, 1, 1, 2, 3, 5, 8, 10, 10, 9, 8, 7, 6, 5].map((h, i) => box(14 + i * 9, 104 - h * 8, 7, h * 8, h < 3 ? 'hot' : 'part', 1)).join('')],
+    [['Het poortje geeft gegevens alleen naar buiten, niet naar binnen.', 'The port only gives data out, not in.'],
+      box(30, 24, 70, 76, 'paper', 4) + box(46, 40, 38, 16, 'chip', 2) + box(96, 70, 8, 12, 'hot', 1) + arrow(108, 76, 170, 76, 'arrow hot') + box(174, 60, 46, 32, 'part', 4)],
+  ],
+  'app-de-windmolen': [
+    [['Op zee: grote molens op palen, een kabel naar het land.', 'At sea: big turbines on piles, a cable to land.'],
+      wave(10, 70, 160, 3, 8) + [40, 100].map((x) => line('M' + x + ' 104V30M' + x + ' 30l-16 -14M' + x + ' 30l20 -6M' + x + ' 30l-2 22', 'w')).join('') + line('M100 104H230', 'hot') + box(200, 60, 30, 44, 'paper', 2)],
+    [['Achter een molen waait het minder: het zog.', 'Behind a turbine the wind is weaker: the wake.'],
+      line('M50 30V100M50 30l-12 -12M50 30l16 -4', 'w') + '<path d="M56 40L200 20V100L56 80Z" class="paper"/>' + line('M170 40V100M170 40l-12 -12M170 40l16 -4', 'w') + [30, 60, 90].map((y) => arrow(10, y, 40, y)).join('')],
+  ],
+  'app-energie-opslaan': [
+    [['Vermogen is hoe hard, energie is hoeveel: samen de duur.', 'Power is how hard, energy is how much: together the duration.'],
+      box(40, 30, 160, 60, 'paper', 4) + line('M40 104H200', 'w') + line('M30 30V90', 'hot') + tx(120, 64, L('2 uur', '2 hours'), 'mid small') + tx(30, 22, '100 MW', 'tiny')],
+    [['Accu bijna alles terug, waterstof ongeveer een derde.', 'Battery almost all back, hydrogen about a third.'],
+      bars([[L('accu', 'battery'), 99, '90 %'], [L('pompen', 'pumped'), 83, '75 %'], [L('waterstof', 'hydrogen'), 38, '35 %', 'hot']])],
+  ],
+  'app-het-stroomnet': [
+    [['Landelijk net, regionaal net, en de leverancier zonder kabels.', 'National grid, regional grid, and the supplier without cables.'],
+      line('M20 30H220', 'w') + line('M60 30V70H180V30', 'w fine') + [80, 120, 160].map((x) => box(x - 10, 80, 20, 20, 'paper', 2) + line('M' + x + ' 70V80', 'w fine')).join('') + tag(160, 2, 70, L('leverancier', 'supplier'), 'hot')],
+    [['Eerst een klein eiland onder spanning, dan steeds meer.', 'First a small island energised, then more and more.'],
+      dot(120, 60, 'hot', 10) + '<circle cx="120" cy="60" r="28" class="w fine"/>' + '<circle cx="120" cy="60" r="48" class="w fine"/>' + [[92, 40], [150, 70], [80, 96], [168, 30]].map(([x, y]) => dot(x, y, 'part', 5)).join('')],
+  ],
+  'app-het-zonnepaneel': [
+    [['In het lab 430 watt, op het dak meestal minder.', 'In the lab 430 watts, on the roof usually less.'],
+      bars([[L('lab', 'lab'), 110, '430 W'], [L('zomerdag', 'summer day'), 78, '300 W', 'hot']], 30, 40)],
+    [['Elk jaar een halve procent minder.', 'Half a percent less every year.'],
+      line('M20 104H226M20 104V14', 'w fine') + line('M20 24L220 38', 'sig') + tx(220, 30, '88 %', 'end tiny') + tx(220, 116, L('25 jaar', '25 years'), 'end tiny')],
+  ],
+  'app-vraag-en-aanbod': [
+    [['Bij te veel zon en wind zakt de prijs onder nul.', 'With too much sun and wind the price drops below zero.'],
+      line('M14 60H226', 'w fine') + line('M14 40Q60 30 90 50T130 90T170 50T226 30', 'sig') + box(104, 60, 50, 36, 'hot', 2)],
+    [['Een dag vooraf schatten, vandaag bijsturen.', 'Estimate a day ahead, adjust today.'],
+      tag(20, 48, 80, L('morgen', 'tomorrow'), 'paper') + arrow(104, 59, 136, 59) + tag(140, 48, 80, L('vandaag', 'today'), 'hot')],
+  ],
+  'app-zonnestroom-over-dag-en-jaar': [
+    [['Per wattpiek ongeveer 0,9 kilowattuur per jaar.', 'Per watt-peak about 0.9 kilowatt-hours per year.'],
+      tag(20, 48, 70, '400 Wp', 'paper') + arrow(94, 59, 126, 59) + tag(130, 48, 90, '360 kWh', 'part')],
+    [['Te hoge spanning in de straat: de omvormer stopt even.', 'Too high voltage in the street: the inverter stops for a moment.'],
+      line('M14 30H226', 'hot') + line('M14 100Q80 90 120 50Q150 20 170 34', 'sig') + line('M170 34L180 100', 'sig') + tx(226, 24, '253 V', 'end tiny')],
+  ],
 };

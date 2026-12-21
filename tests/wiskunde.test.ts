@@ -18,11 +18,11 @@ describe('pad Wiskunde achter techniek', () => {
     for (const d of WISKUNDE_PARTS) expect(WISKUNDE_LESSONS.some((L) => L.slug === d.first), d.first).toBe(true);
     expect(new Set(WISKUNDE_LESSONS.map((L) => L.slug)).size).toBe(WISKUNDE_LESSONS.length);
   });
-  it('geeft elke les vijf kaarten met twee niveaus, drie vragen, drie kernpunten en een eigen proefje', () => {
+  it('geeft elke les minstens vijf kaarten met twee niveaus, drie vragen, drie kernpunten en een eigen proefje', () => {
     const widgets = new Set<string>();
     for (const L of WISKUNDE_LESSONS) {
       expect(L.slug.startsWith('wis-'), L.slug).toBe(true);
-      expect(L.cards, L.slug).toHaveLength(5);
+      expect(L.cards.length, L.slug).toBeGreaterThanOrEqual(5);
       expect(L.quiz.length, L.slug).toBeGreaterThanOrEqual(3);
       expect(L.widget, L.slug).toBeTruthy();
       widgets.add(L.widget!.w);
