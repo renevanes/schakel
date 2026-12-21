@@ -128,4 +128,46 @@ export const UITBREIDING_ENERGIE: Record<string, Art[]> = {
     [['Snel dicht: het water botst en een drukgolf loopt terug.', 'Closed fast: the water crashes and a pressure wave runs back.'],
       line('M14 50H190M14 74H190', 'w') + box(190, 40, 14, 44, 'chip', 2) + arrow(40, 62, 90, 62) + wave(110, 62, 70, 8, 4, 'hot')],
   ],
+  'app-de-accu': [
+    [['Milliampère-uur maal volt: de wattuur.', 'Milliamp-hours times volts: the watt-hours.'],
+      tag(14, 48, 70, '10 000 mAh', 'paper') + tx(96, 63, '×', 'mid small') + tag(108, 48, 50, L('3,7 V', '3.7 V'), 'paper') + tx(170, 63, '=', 'mid small') + tag(180, 48, 50, '37 Wh', 'part')],
+    [['Eerst veel stroom, aan het eind een rustige spanning.', 'Lots of current first, a steady voltage at the end.'],
+      line('M14 104H226', 'w fine') + line('M20 30H120Q160 40 220 96', 'arrow hot') + line('M20 90Q70 50 120 34H220', 'sig') + tx(60, 24, L('stroom', 'current'), 'mid tiny') + tx(180, 28, L('spanning', 'voltage'), 'mid tiny')],
+  ],
+  'app-soorten-batterijen': [
+    [['Bij veel stroom zakt de spanning even in.', 'With lots of current the voltage sags for a moment.'],
+      line('M14 40H90V80H130V40H226', 'sig') + line('M14 104H226', 'w fine') + tx(110, 96, L('flits', 'flash'), 'mid tiny')],
+    [['Sorteren, en dan komen de metalen er weer uit.', 'Sorting, and then the metals come out again.'],
+      box(14, 40, 60, 50, 'paper', 4) + Array.from({ length: 6 }, (_, i) => box(20 + (i % 3) * 16, 50 + Math.floor(i / 3) * 18, 10, 14, 'part', 2)).join('') + arrow(78, 65, 110, 65) + [0, 1, 2].map((i) => dot(140 + i * 30, 65, i === 1 ? 'hot' : 'part', 10)).join('')],
+  ],
+  'app-waarom-een-accu-slijt': [
+    [['Gezondheid: hoeveel hij nog bevat vergeleken met nieuw.', 'Health: how much it still holds compared with new.'],
+      box(40, 40, 150, 40, 'paper', 6) + box(46, 46, 110, 28, 'hot', 3) + box(190, 52, 8, 16, 'paper', 2) + tx(101, 64, '80 %', 'mid small')],
+    [['IJzerfosfaat: minder per kilo, maar veel meer keren laden.', 'Iron phosphate: less per kilo, but many more charges.'],
+      bars([[L('NMC', 'NMC'), 28, L('1000 ×', '1000 ×')], [L('LFP', 'LFP'), 110, L('4000 ×', '4000 ×'), 'hot']], 30, 40)],
+  ],
+  'app-wat-er-in-een-batterij-gebeurt': [
+    [['Naast elkaar: dezelfde spanning, maar langer.', 'Side by side: the same voltage, but longer.'],
+      [0, 1, 2].map((i) => box(60 + i * 44, 30, 24, 60, 'part', 3)).join('') + line('M72 24H182M72 96H182', 'w') + tx(120, 116, L('1,5 V', '1.5 V'), 'mid tiny')],
+    [['Ook in de la loopt een batterij langzaam leeg.', 'Even in the drawer a battery slowly runs down.'],
+      bars([[L('wegwerp', 'disposable'), 107, '97 %'], [L('oud oplaadbaar', 'old rechargeable'), 40, '35 %', 'hot']], 30, 40)],
+  ],
+  'app-stroom-uit-het-stopcontact': [
+    [['Drie draden die om de beurt het hardst duwen.', 'Three wires that take turns pushing hardest.'],
+      wave(14, 60, 210, 30, 2, 'sig') + '<path d="M14 60' + Array.from({ length: 43 }, (_, i) => 'L' + (14 + i * 5) + ' ' + (60 - 30 * Math.sin((i * 5 / 105) * 2 * Math.PI + 2.09)).toFixed(1)).join('') + '" class="arrow hot"/>' + '<path d="M14 60' + Array.from({ length: 43 }, (_, i) => 'L' + (14 + i * 5) + ' ' + (60 - 30 * Math.sin((i * 5 / 105) * 2 * Math.PI + 4.19)).toFixed(1)).join('') + '" class="w fine"/>'],
+    [['De toppen zijn ruim 320 volt, het gemiddelde 230.', 'The peaks are over 320 volts, the average 230.'],
+      wave(14, 60, 210, 44, 2, 'sig') + line('M14 30H226', 'hot') + line('M14 16H226', 'w fine') + tx(226, 28, '230', 'tiny') + tx(226, 14, '325', 'tiny')],
+  ],
+  'app-transformator-en-oplader': [
+    [['Eerst afspreken: dan 5, 9 of 20 volt over dezelfde kabel.', 'Agree first: then 5, 9 or 20 volts over the same cable.'],
+      box(14, 40, 50, 40, 'part', 6) + line('M64 60H170', 'w') + box(170, 44, 50, 32, 'chip', 4) + ['5 V', '9 V', '20 V'].map((s, i) => tag(74 + i * 32, 28, 28, s, i === 2 ? 'hot' : 'paper')).join('')],
+    [['Twee spoelen met lucht ertussen: draadloos laden.', 'Two coils with air in between: wireless charging.'],
+      box(60, 76, 120, 16, 'part', 6) + box(70, 30, 100, 28, 'chip', 6) + wave(80, 67, 80, 3, 6, 'hot')],
+  ],
+  'app-veilig-met-stroom-thuis': [
+    [['Kriebel, niet meer loslaten, gevaar voor het hart.', 'Tingle, cannot let go, danger for the heart.'],
+      bars([[L('voelen', 'feel'), 2, L('0,5 mA', '0.5 mA')], [L('vastzitten', 'cannot let go'), 22, '10 mA'], [L('aardlek', 'RCD'), 66, '30 mA', 'hot'], [L('hart', 'heart'), 110, '50 mA']], 10, 27)],
+    [['Door een klein contactpuntje moet alle stroom: daar wordt het heet.', 'All current has to pass a tiny contact point: it gets hot there.'],
+      line('M14 60H110', 'w') + line('M130 60H226', 'w') + dot(120, 60, 'hot', 8) + line('M110 60L120 60L130 60', 'w fine')],
+  ],
 };
