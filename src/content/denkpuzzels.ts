@@ -546,6 +546,27 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['30 procent van 40, en 60 procent van 40.', '30 per cent of 40, and 60 per cent of 40.'], ['24 min 12.', '24 minus 12.']],
     uitwerking: ['Herlezen: 30% van 40 = 12 begrippen. Overhoren: 60% van 40 = 24 begrippen. Dat is 12 begrippen meer, twee keer zoveel. De getallen zijn een voorbeeld, maar in onderzoek wint overhoren het steeds van herlezen.', 'Rereading: 30% of 40 = 12 terms. Quizzing: 60% of 40 = 24 terms. That is 12 terms more, twice as many. The numbers are an example, but in research quizzing keeps beating rereading.'],
   },
+  'ai-bouwen/60-1': {
+    titel: ['Loont een hulp?', 'Does a helper pay off?'],
+    vraag: ['Een club krijgt 40 vragen per week. Elke vraag kost de secretaris 3 minuten. Een AI-hulp beantwoordt driekwart van de vragen zelf, en het nakijken en bijhouden kost 20 minuten per week. Hoeveel minuten per week bespaart de secretaris?', 'A club gets 40 questions a week. Each question costs the secretary 3 minutes. An AI helper answers three quarters of the questions itself, and checking and maintaining costs 20 minutes a week. How many minutes a week does the secretary save?'],
+    antwoord: 70, eenheid: ['minuten', 'minutes'],
+    hints: [['Hoeveel vragen beantwoordt de hulp zelf?', 'How many questions does the helper answer itself?'], ['30 vragen keer 3 minuten, en dan het bijhouden eraf.', '30 questions times 3 minutes, and then subtract the maintaining.']],
+    uitwerking: ['Driekwart van 40 is 30 vragen. 30 × 3 = 90 minuten. Min 20 minuten nakijken en bijhouden geeft 70 minuten per week.', 'Three quarters of 40 is 30 questions. 30 × 3 = 90 minutes. Minus 20 minutes of checking and maintaining gives 70 minutes a week.'],
+  },
+  'ai-bouwen/60-2': {
+    titel: ['Het passende stuk', 'The fitting piece'],
+    vraag: ['Het clubhandboek heeft 12 000 woorden. De hulp knipt het in stukken van 300 woorden en geeft bij elke vraag de 4 best passende stukken mee. Hoeveel stukken zijn er in totaal?', 'The club handbook has 12,000 words. The helper cuts it into pieces of 300 words and gives the 4 best fitting pieces with every question. How many pieces are there in total?'],
+    antwoord: 40, eenheid: ['stukken', 'pieces'],
+    hints: [['Deel het aantal woorden door de grootte van een stuk.', 'Divide the number of words by the size of a piece.'], ['12 000 gedeeld door 300.', '12,000 divided by 300.']],
+    uitwerking: ['12 000 / 300 = 40 stukken. Bij een vraag leest het model er maar 4, samen 1 200 woorden: een tiende van het handboek.', '12,000 / 300 = 40 pieces. With a question the model reads only 4 of them, 1,200 words together: a tenth of the handbook.'],
+  },
+  'ai-bouwen/60-3': {
+    titel: ['Beter of toeval?', 'Better or chance?'],
+    vraag: ['Je testset heeft 30 vragen. Versie A haalt 24 goed, versie B haalt 27 goed. Hoeveel procentpunt scoort B hoger dan A?', 'Your test set has 30 questions. Version A gets 24 right, version B gets 27 right. How many percentage points does B score higher than A?'],
+    antwoord: 10, eenheid: ['procentpunt', 'percentage points'],
+    hints: [['Reken beide scores om naar procenten.', 'Convert both scores to percentages.'], ['24 van 30 is 80 procent.', '24 out of 30 is 80 per cent.']],
+    uitwerking: ['A: 24/30 = 80 procent. B: 27/30 = 90 procent. Dat is 10 procentpunt hoger. Drie vragen verschil is meer dan toeval, maar draai de set liefst nog een keer.', 'A: 24/30 = 80 per cent. B: 27/30 = 90 per cent. That is 10 percentage points higher. Three questions of difference is more than chance, but preferably run the set once more.'],
+  },
   'ai-bouwen/60-4': {
     titel: ['Een model kleiner maken', 'Making a model smaller'],
     vraag: ['Een model heeft 7 miljard getallen. Je slaat elk getal op in 4 bits, een halve byte. Hoeveel gigabyte is het model dan?', 'A model has 7 billion numbers. You store each number in 4 bits, half a byte. How many gigabytes is the model then?'],

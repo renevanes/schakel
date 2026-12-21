@@ -10,6 +10,7 @@ import { AI_BOUW_LESSEN, AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
 import { AI_GEBRUIK_LESSEN } from '../lessen/ai/gebruiken';
 import { AI_WERELD_LESSEN } from '../lessen/ai/wereld';
 import { AI_WERK_LESSEN } from '../lessen/ai/werk';
+import { AI_BOUW_KERN_LESSEN } from '../lessen/ai/bouwen';
 import { naarKijkles } from '../lessen/les';
 import { SOFTWARE_LESSEN } from '../lessen/computer';
 export { AI_START };
@@ -24,7 +25,7 @@ export const AI_TECH_CHAPTER_ID = 17;
 export const AI_TECH_CHAPTER = { key: String(AI_TECH_CHAPTER_ID), title: ['AI van binnen', 'AI from the inside'] as Words, sub: ['Van rekenen met fouten tot aandacht in een taalmodel, denkmodellen en de wiskunde onder AI', 'From measuring mistakes to attention in a language model, reasoning models and the maths under AI'] as Words, icon: 'brain' };
 /** Pad AI bouwen en inzetten (keuze Rene, 21 dec 2026): de delen over meten, trainen, inzetten en bouwen, met hun vaste nummer. */
 export const AI_BOUW_CHAPTER_ID = 60;
-export const AI_BOUW_CHAPTER = { key: String(AI_BOUW_CHAPTER_ID), title: ['AI bouwen en inzetten', 'Building and deploying AI'] as Words, sub: ['Een model meten, trainen en bewaken, er een hulp mee bouwen, en het klein of in het groot laten draaien', 'Measuring, training and watching a model, building an assistant with it, and running it small or at scale'] as Words, icon: 'brain' };
+export const AI_BOUW_CHAPTER = { key: String(AI_BOUW_CHAPTER_ID), title: ['AI bouwen en inzetten', 'Building and deploying AI'] as Words, sub: ['Zelf een AI-hulp bedenken, maken en testen, en daarna hoe modellen gemeten, getraind en ingezet worden', 'Designing, making and testing an AI helper yourself, and then how models are measured, trained and deployed'] as Words, icon: 'brain' };
 
 /** Pad AI goed gebruiken (keuze Rene, 21 dec 2026): Kern in gewone woorden over vragen, nakijken, veilig gebruiken en leren en maken. */
 export const AI_GEBRUIK_CHAPTER_ID = 61;
@@ -45,7 +46,7 @@ export const AI_FIRST = 'ai-leer-een-cijfer';
 /** De lessen zelf staan in src/lessen/ai/, elk in één bestand: Kern (hoofdstuk 10) en Verdieping (hoofdstuk 17). */
 export const AI_MAIN_LESSONS: PcLesson[] = AI_LESSEN.map(naarKijkles);
 export const AI_TECH_LESSONS: PcLesson[] = AI_TECH_LESSEN.map(naarKijkles);
-export const AI_BOUW_LESSONS: PcLesson[] = AI_BOUW_LESSEN.map(naarKijkles);
+export const AI_BOUW_LESSONS: PcLesson[] = [...AI_BOUW_KERN_LESSEN, ...AI_BOUW_LESSEN].map(naarKijkles);
 export const AI_GEBRUIK_LESSONS: PcLesson[] = AI_GEBRUIK_LESSEN.map(naarKijkles);
 export const AI_WERELD_LESSONS: PcLesson[] = AI_WERELD_LESSEN.map(naarKijkles);
 export const AI_WERK_LESSONS: PcLesson[] = AI_WERK_LESSEN.map(naarKijkles);
@@ -80,6 +81,10 @@ export const AI_TECH_PARTS: typeof AI_PARTS = [
 
 /** De delen van AI bouwen en inzetten: ze houden hun nummer, dus de sleutels worden '60-4', '60-5', '60-11' enzovoort. */
 export const AI_BOUW_PARTS: typeof AI_PARTS = [
+  /* Kern in gewone woorden (Rene, 21 dec 2026): een eigen AI-hulp bedenken, maken en testen. */
+  { title: ['Van idee tot plan', 'From idea to plan'], sub: ['Een klus kiezen, weten voor wie je hulp is, en kiezen tussen kant-en-klaar, zelf maken of laten bouwen', 'Choosing a job, knowing who your helper is for, and choosing between ready-made, making it yourself or having it built'], first: 'ai-bouw-een-klus-kiezen', nr: 1 },
+  { title: ['Je hulp in elkaar zetten', 'Putting your helper together'], sub: ['Instructies schrijven, je eigen kennis erbij doen en je hulp iets laten doen', 'Writing instructions, adding your own knowledge and letting your helper do things'], first: 'ai-bouw-instructies-schrijven', nr: 2 },
+  { title: ['Testen en veilig delen', 'Testing and sharing safely'], sub: ['Een vaste set testvragen, fouten vinden en verbeteren, en je hulp veilig in gebruik nemen', 'A fixed set of test questions, finding and fixing mistakes, and putting your helper into use safely'], first: 'ai-bouw-testvragen-maken', nr: 3 },
   { title: ['Modellen meten en bijschaven', 'Measuring and fine-tuning models'], sub: ['Op Technisch niveau: een model eerlijk meten, bijschaven en zuinig rekenen', 'At Technical level: measuring a model fairly, fine-tuning it and computing frugally'], first: 'ai-vak-evalueren', nr: 4 },
   { title: ['Grote modellen trainen en bewaken', 'Training and watching large models'], sub: ['Op Technisch niveau: rekenwerk en stroom, verdelen over kaarten, inzetten voor veel gebruikers en bewaken na de uitrol', 'At Technical level: compute and power, splitting over cards, serving many users and watching after the rollout'], first: 'ai-vak-schaal-rekenwerk', nr: 5 },
   { title: ['AI in de praktijk bouwen', 'Building AI in practice'], sub: ['Op Technisch niveau: een model aanroepen, opzoeken voor je antwoordt, gereedschap, een agent in een lus, meten of het werkt, en kosten en zelf draaien', 'At Technical level: calling a model, looking up before you answer, tools, an agent in a loop, measuring whether it works, and costs and running it yourself'], first: 'ai-vak-praktijk-een-model-aanroepen', nr: 11 },
