@@ -112,12 +112,14 @@ export const AI_WERELD_PARTS: typeof AI_PARTS = [
   { title: ['Regels en macht', 'Rules and power'], sub: ['De Europese AI-regels, makers en auteursrecht, en nep rond verkiezingen', 'The European AI rules, makers and copyright, and fakes around elections'], first: 'ai-wereld-de-europese-regels' },
 ];
 
-/** De vier delen van AI in je werk: sleutels '63-1' tot en met '63-4'. */
+/** De zes delen van AI in je werk: sleutels '63-1' tot en met '63-6'. */
 export const AI_WERK_PARTS: typeof AI_PARTS = [
   { title: ['Slim inzetten', 'Using it smartly'], sub: ['Welke taken bij AI passen, een vaste werkwijze en meten of het echt helpt', 'Which tasks suit AI, a fixed way of working and measuring whether it really helps'], first: 'ai-werk-taken-kiezen' },
   { title: ['Veilig en volgens de regels', 'Safely and by the rules'], sub: ['Wat je niet in een chatbot zet, regels op het werk en wie verantwoordelijk is', 'What you do not put in a chatbot, rules at work and who is responsible'], first: 'ai-werk-wat-je-niet-deelt' },
   { title: ['AI in je vak', 'AI in your trade'], sub: ['Zorg en welzijn, kantoor en klantcontact, techniek en productie', 'Care and welfare, office and customer contact, engineering and production'], first: 'ai-werk-zorg-en-welzijn' },
   { title: ['Samen veranderen', 'Changing together'], sub: ['Een proef met je team, je eigen kennis doorzoekbaar maken, en je rol en loopbaan', 'A trial with your team, making your own knowledge searchable, and your role and career'], first: 'ai-werk-een-proef-met-je-team' },
+  { title: ['Nog meer vakken', 'More trades'], sub: ['Opleiden en begeleiden, overheid en juridisch werk, creatief werk en marketing', 'Training and coaching, government and legal work, creative work and marketing'], first: 'ai-werk-opleiden-en-begeleiden' },
+  { title: ['Werk slim laten lopen', 'Letting work run smartly'], sub: ['Herhalend werk in een werkstroom, vergaderen met AI, en AI als zelfstandige of klein bedrijf', 'Repetitive work in a workflow, meeting with AI, and AI as a freelancer or small business'], first: 'ai-werk-herhalend-werk' },
 ];
 
 export const findAiLesson = (slug: string): PcLesson | undefined => AI_LESSONS.find((l) => l.slug === slug);
