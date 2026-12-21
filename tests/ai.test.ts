@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
-import { AI_CHAPTER_ID, AI_START, AI_LESSONS, AI_MAIN_LESSONS, AI_TECH_CHAPTER_ID, AI_TECH_LESSONS, AI_TECH_PARTS, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from '../src/content/ai-lessen';
+import { AI_BOUW_LESSONS, AI_BOUW_PARTS, AI_CHAPTER_ID, AI_START, AI_LESSONS, AI_MAIN_LESSONS, AI_TECH_CHAPTER_ID, AI_TECH_LESSONS, AI_TECH_PARTS, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from '../src/content/ai-lessen';
 import { currentPath, isExtra, kijkOf, pathItems, pathOf, pathProgress } from '../src/paths';
 import { START_TRAIN, START_TEST, startGuess } from '../src/ai-start';
 import { BAD_WRITE, FILE_BYTES, TARGET_TRIANGLES, TRIANGLE_STEPS, asPixels, asText, fps, gameGoal, ownerOf, writeAs } from '../src/ai-software-core';
@@ -27,12 +27,13 @@ describe('Hoe AI werkt', () => {
   });
   it('is een eigen pad met hoofdstuk 10, in beide talen', () => {
     const p = pathOf('ai')!;
-    expect(p.chapters).toEqual([AI_CHAPTER_ID, AI_TECH_CHAPTER_ID]);
+    expect(p.chapters).toEqual([AI_CHAPTER_ID]);
+    expect(pathOf('ai-binnen')!.chapters).toContain(AI_TECH_CHAPTER_ID);
     for (const c of [nl, en]) expect(c.chapters.some((x) => x.id === AI_CHAPTER_ID)).toBe(true);
     const items = pathItems(nl, p);
-    expect(items.filter((i) => !i.lesson).map((i) => i.href)).toEqual([...AI_MAIN_LESSONS, ...AI_TECH_LESSONS].map((l) => '#' + l.slug));
+    expect(items.filter((i) => !i.lesson).map((i) => i.href)).toEqual(AI_MAIN_LESSONS.map((l) => '#' + l.slug));
     expect(pathProgress(nl, { done: {} }, p).next?.slug).toBe(AI_START);
-    expect(pathProgress(nl, { done: {} }, p).extra.total).toBe(AI_TECH_LESSONS.length);
+    expect(pathProgress(nl, { done: {} }, p).extra.total).toBe(0);
     for (const ai of AI_LESSONS.filter((l) => l.bouw && nl.lessons.some((x) => x.slug === l.bouw))) {
       const at = items.findIndex((i) => i.slug === ai.slug);
       expect(items[at + 1].slug, ai.slug).toBe(ai.bouw);
@@ -48,7 +49,7 @@ describe('Hoe AI werkt', () => {
     for (const slug of slugs) expect(kijkOf(slug)?.id).toBe(SOFTWARE_CHAPTER_ID);
     expect(chapters.every((l) => isExtra(p, l))).toBe(true);
     expect(pathProgress(nl, { done: { [slugs[0]]: true } }, p).extra.done).toBe(1);
-    expect([...AI_MAIN_LESSONS, ...AI_TECH_LESSONS, ...SOFTWARE_LESSONS].map((l) => l.slug).sort()).toEqual(AI_LESSONS.map((l) => l.slug).sort());
+    expect([...AI_MAIN_LESSONS, ...AI_TECH_LESSONS, ...AI_BOUW_LESSONS, ...SOFTWARE_LESSONS].map((l) => l.slug).sort()).toEqual(AI_LESSONS.map((l) => l.slug).sort());
   });
   it('de proefjes van Van computer tot software kloppen: één rij bytes, een muur om elke app, en alleen de videokaart haalt het doel', () => {
     expect(asText(FILE_BYTES)).toBe('Robot!');
@@ -282,8 +283,9 @@ describe('AI onder de motorkap: opleiding en eindproject', () => {
   it('heeft zeven hoofddelen (Het verhaal voorop) en twee verdiepingsdelen die elk bij een les beginnen, in volgorde', async () => {
     const { AI_PARTS } = await import('../src/content/ai-lessen');
     expect(AI_PARTS).toHaveLength(9);
-    expect(AI_TECH_PARTS).toHaveLength(16);
-    for (const [parts, lessons] of [[AI_PARTS, AI_MAIN_LESSONS], [AI_TECH_PARTS, AI_TECH_LESSONS]] as const) {
+    expect(AI_TECH_PARTS).toHaveLength(10);
+    expect(AI_BOUW_PARTS).toHaveLength(6);
+    for (const [parts, lessons] of [[AI_PARTS, AI_MAIN_LESSONS], [AI_TECH_PARTS, AI_TECH_LESSONS], [AI_BOUW_PARTS, AI_BOUW_LESSONS]] as const) {
       const at = parts.map((x) => lessons.findIndex((l) => l.slug === x.first));
       expect(at[0]).toBe(0);
       for (let i = 1; i < at.length; i++) expect(at[i]).toBeGreaterThan(at[i - 1]);

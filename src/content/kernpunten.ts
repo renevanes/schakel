@@ -10,7 +10,9 @@ import { BEV_LESSEN, VEILIG_LESSEN } from '../lessen/beveiliging';
 import { APP_LESSEN } from '../lessen/apparaten';
 import { ENERGIE_LESSEN } from '../lessen/energie';
 import { WISKUNDE_LESSEN } from '../lessen/wiskunde';
-import { AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
+import { AI_BOUW_LESSEN, AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
+import { LESSEN as VERHAAL_AI_BINNEN } from '../lessen/ai/verhaal-binnen';
+import { LESSEN as VERHAAL_AI_BOUWEN } from '../lessen/ai/verhaal-bouwen';
 import { DIEP_LESSEN, GESCHIEDENIS_LESSEN, IDEEEN_LESSEN, PC_LESSEN, REKEN_LESSEN, SOFTWARE_LESSEN, TOEKOMST_LESSEN, VAK_LESSEN, VERHAAL_LESSEN } from '../lessen/computer';
 import { kernVan } from '../lessen/les';
 import { LESSEN as BOUWLESSEN } from '../lessen/computer/bouw';
@@ -48,6 +50,9 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...kernVan(WISKUNDE_LESSEN),
   ...kernVan(AI_LESSEN),
   ...kernVan(AI_TECH_LESSEN),
+  ...kernVan(AI_BOUW_LESSEN),
+  ...kernVan(VERHAAL_AI_BINNEN),
+  ...kernVan(VERHAAL_AI_BOUWEN),
   ...kernVan(VERHAAL_LESSEN),
   ...kernVan(PC_LESSEN),
   ...kernVan(SOFTWARE_LESSEN),

@@ -5,10 +5,10 @@ import { PATHS, pathTabs } from '../src/paths';
 import { routeOf } from '../src/content/leerroutes';
 import { ICON_NAMES } from '../src/icons';
 
-/** Alles over AI op Start (keuze Rene, 21 dec 2026): vijf ingangen die elk naar bestaande lessen wijzen. */
+/** Alles over AI op Start (keuze Rene, 21 dec 2026): zes ingangen die elk naar bestaande lessen wijzen. */
 describe('Alles over AI', () => {
-  it('heeft vijf ingangen met een bestaand doel en lessen erachter', () => {
-    expect(AI_INGANGEN).toHaveLength(5);
+  it('heeft zes ingangen met een bestaand doel en lessen erachter', () => {
+    expect(AI_INGANGEN).toHaveLength(6);
     for (const i of AI_INGANGEN) {
       if ('route' in i.bron) {
         expect(routeOf(i.bron.route), i.key).toBeDefined();

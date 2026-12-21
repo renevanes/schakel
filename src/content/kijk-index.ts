@@ -12,6 +12,7 @@ export const KIJK_LOAD: Record<string, () => Promise<PcLesson[]>> = {
   pc: () => import('./pc-lessen').then((m) => m.PC_LESSONS),
   ai: () => import('./ai-lessen').then((m) => m.AI_MAIN_LESSONS),
   'ai-tech': () => import('./ai-lessen').then((m) => m.AI_TECH_LESSONS),
+  'ai-bouw': () => import('./ai-lessen').then((m) => m.AI_BOUW_LESSONS),
   software: () => import('./ai-lessen').then((m) => m.SOFTWARE_LESSONS),
   pcb: () => import('./pcbouw-lessen').then((m) => m.PCB_LESSONS),
   net: () => import('./netwerk-lessen').then((m) => m.NET_LESSONS),

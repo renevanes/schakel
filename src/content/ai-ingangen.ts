@@ -1,5 +1,5 @@
 /**
- * Alles over AI (keuze Rene, 21 dec 2026): vijf ingangen, één per soort bezoeker, op Start direct onder de kop en
+ * Alles over AI (keuze Rene, 21 dec 2026): zes ingangen, één per soort bezoeker, op Start direct onder de kop en
  * bovenaan het onderwerpscherm AI. Elke ingang wijst naar het pad, de hoofdstukken of de route die er nu het best bij past.
  * bron telt de lessen: een pad met (een begin van) hoofdstuksleutels, of een route.
  */
@@ -8,7 +8,7 @@ import type { PathKey } from '../paths';
 type Words = readonly [nl: string, en: string];
 
 export interface AiIngang {
-  key: 'gebruiken' | 'begrijpen' | 'werk' | 'wereld' | 'techniek';
+  key: 'gebruiken' | 'begrijpen' | 'werk' | 'wereld' | 'bouwen' | 'techniek';
   /** Een icoon uit src/icons.ts. */
   icon: string;
   titel: Words;
@@ -24,13 +24,16 @@ export const AI_INGANGEN: AiIngang[] = [
   { key: 'begrijpen', icon: 'bulb', titel: ['Snap hoe het werkt', 'See how it works'],
     voorWie: ['Van één neuron tot een chatbot, in gewone woorden.', 'From one neuron to a chatbot, in plain words.'],
     href: '#pad-ai', bron: { pad: 'ai', hoofdstukken: ['10-'] } },
-  { key: 'werk', icon: 'wrench', titel: ['AI in je werk', 'AI at work'],
+  { key: 'werk', icon: 'user', titel: ['AI in je werk', 'AI at work'],
     voorWie: ['Wat AI in je vak verandert en hoe je het veilig inzet.', 'What AI changes in your job and how to use it safely.'],
     href: '#route-ai-op-het-werk', bron: { route: 'ai-op-het-werk' } },
   { key: 'wereld', icon: 'scales', titel: ['AI en de wereld', 'AI and the world'],
     voorWie: ['Wat AI met werk, privacy en eerlijkheid doet, en wie er beslist.', 'What AI does to work, privacy and fairness, and who decides.'],
     href: '#pad-ai/10-9', bron: { pad: 'ai', hoofdstukken: ['10-9'] } },
+  { key: 'bouwen', icon: 'wrench', titel: ['Zelf met AI bouwen', 'Build with AI'],
+    voorWie: ['Hoe je een AI-hulp maakt, meet en veilig inzet.', 'How to make, measure and safely deploy an AI helper.'],
+    href: '#pad-ai-bouwen', bron: { pad: 'ai-bouwen', hoofdstukken: [''] } },
   { key: 'techniek', icon: 'chip', titel: ['Tot op de bodem', 'All the way down'],
-    voorWie: ['De wiskunde, grote taalmodellen, agents en hoe je ze traint.', 'The maths, large language models, agents and how to train them.'],
-    href: '#pad-ai/17-1', bron: { pad: 'ai', hoofdstukken: ['17-'] } },
+    voorWie: ['De wiskunde, aandacht, denkmodellen en hoe een model leert.', 'The maths, attention, reasoning models and how a model learns.'],
+    href: '#pad-ai-binnen', bron: { pad: 'ai-binnen', hoofdstukken: [''] } },
 ];

@@ -30,7 +30,7 @@ describe('de plek van een les', () => {
   it('sluit zonder ingang naar het hoofdstuk, niet naar de bovenkant van het pad', () => {
     for (const { item } of all) {
       const plek = lesPlek(nl, item.slug);
-      expect(plek.sluit, item.slug).toMatch(/^#pad-[a-z0-9]+\/[a-z0-9-]+$/);
+      expect(plek.sluit, item.slug).toMatch(/^#pad-[a-z0-9-]+\/[a-z0-9-]+$/);
       expect(plek.eindKnop).toBe(t('Naar het hoofdstuk'));
     }
   });

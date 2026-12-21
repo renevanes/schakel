@@ -29,5 +29,7 @@ import type { Les } from '../les';
 export { WAT_AI_DOET, MODEL, NEURONEN, LEREN, PLAATJES, TAALMODEL, CHATBOTS, OM_JE_HEEN, VERANTWOORD, VAN_DICHTBIJ, GROTE_MODELLEN, WISKUNDE, METEN, TRAINEN, LEREN_BETER, TAALMODEL_VAN_BINNEN, SPELEN, BEELD_EN_GELUID, VEILIG, PRAKTIJK, NADENKEN, HARNAS, ZIEN_EN_HOREN, KLEIN, DATA };
 /** Kern. */
 export const AI_LESSEN: Les[] = [...WAT_AI_DOET, ...MODEL, ...NEURONEN, ...LEREN, ...PLAATJES, ...TAALMODEL, ...CHATBOTS, ...OM_JE_HEEN, ...VERANTWOORD];
-/** Verdieping. */
-export const AI_TECH_LESSEN: Les[] = [...VAN_DICHTBIJ, ...GROTE_MODELLEN, ...WISKUNDE, ...METEN, ...TRAINEN, ...LEREN_BETER, ...TAALMODEL_VAN_BINNEN, ...SPELEN, ...BEELD_EN_GELUID, ...VEILIG, ...PRAKTIJK, ...NADENKEN, ...HARNAS, ...ZIEN_EN_HOREN, ...KLEIN, ...DATA];
+/** Pad AI van binnen (keuze Rene, 21 dec 2026): hoe modellen van binnen werken. */
+export const AI_TECH_LESSEN: Les[] = [...VAN_DICHTBIJ, ...GROTE_MODELLEN, ...WISKUNDE, ...LEREN_BETER, ...TAALMODEL_VAN_BINNEN, ...SPELEN, ...BEELD_EN_GELUID, ...VEILIG, ...NADENKEN, ...ZIEN_EN_HOREN];
+/** Pad AI bouwen en inzetten (keuze Rene, 21 dec 2026): modellen meten, trainen, inzetten en er zelf mee bouwen. */
+export const AI_BOUW_LESSEN: Les[] = [...METEN, ...TRAINEN, ...PRAKTIJK, ...HARNAS, ...KLEIN, ...DATA];

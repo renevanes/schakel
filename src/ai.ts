@@ -2,7 +2,7 @@
  * Hoe AI werkt: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten staan in content/ai-lessen.ts, de rekenregels in ai-core.ts.
  */
-import { AI_CHAPTER, AI_FIRST, AI_MAIN_LESSONS, AI_TECH_CHAPTER, AI_TECH_LESSONS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from './content/ai-lessen';
+import { AI_BOUW_CHAPTER, AI_BOUW_LESSONS, AI_CHAPTER, AI_FIRST, AI_MAIN_LESSONS, AI_TECH_CHAPTER, AI_TECH_LESSONS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from './content/ai-lessen';
 import type { Words } from './content/pc-lessen';
 import { BIKE, CHATBOT_START, CHATBOT_STEPS, CORPUS, FIT_TEST, FIT_TRAIN, INPUTS2, INPUTS3, LAYER_MAX, LAYER_MIN, LAYER_START, PIXEL_THRESHOLD, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, layerNet, pixelFires, pixelSum, pixelWeights, xor, type Shape, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, fires, followers, learnStep, learnedRight, majority, neuronSum, osStats, runLines, schedule, type Bin, type Op, type Task } from './ai-core';
 import { digitCard } from './ai-start';
@@ -279,8 +279,10 @@ const AI_SET: KijkSet = {
   cover: () => '',
   end: t('Je hebt de kern gedaan. Vergelijk je model met nieuwe tekeningen of kies een hoofdstuk bij Verdieping.'),
 };
-const AI_TECH_SET: KijkSet = { ...AI_SET, lessons: AI_TECH_LESSONS, chapter: AI_TECH_CHAPTER, tryFirst: undefined,
-  end: t('Technische verdieping klaar. Je kunt terug naar de kern.') };
+const AI_TECH_SET: KijkSet = { ...AI_SET, lessons: AI_TECH_LESSONS, chapter: AI_TECH_CHAPTER, home: '#pad-ai-binnen', tryFirst: undefined,
+  end: t('Je hebt AI van binnen bekeken. Kies een ander hoofdstuk of ga verder met AI bouwen en inzetten.') };
+const AI_BOUW_SET: KijkSet = { ...AI_SET, lessons: AI_BOUW_LESSONS, chapter: AI_BOUW_CHAPTER, home: '#pad-ai-bouwen', tryFirst: undefined,
+  end: t('Je weet nu hoe AI gebouwd, gemeten en ingezet wordt. Kies een ander hoofdstuk of kijk in AI van binnen.') };
 const SOFTWARE_SET: KijkSet = { ...AI_SET, lessons: SOFTWARE_LESSONS, chapter: SOFTWARE_CHAPTER,
   home: '#hoofdstuk-' + SOFTWARE_CHAPTER_ID, tryFirst: undefined, end: t('Je weet nu hoe een programma vertaald wordt, hoe apps de processor en het geheugen delen en hoe een spel een wereld tekent.') };
 
@@ -288,6 +290,6 @@ const SOFTWARE_SET: KijkSet = { ...AI_SET, lessons: SOFTWARE_LESSONS, chapter: S
 export function renderAiLesson(slug: string): void {
   const shared = slug.match(/^(ai-eindproject)-deel-(.+)$/);
   if (shared) { importProject(shared[2]); history.replaceState(null, '', '#' + shared[1]); slug = shared[1]; }
-  const set = SOFTWARE_LESSONS.some((l) => l.slug === slug) ? SOFTWARE_SET : AI_TECH_LESSONS.some((l) => l.slug === slug) ? AI_TECH_SET : AI_SET;
+  const set = SOFTWARE_LESSONS.some((l) => l.slug === slug) ? SOFTWARE_SET : AI_TECH_LESSONS.some((l) => l.slug === slug) ? AI_TECH_SET : AI_BOUW_LESSONS.some((l) => l.slug === slug) ? AI_BOUW_SET : AI_SET;
   renderKijkLesson(set, slug);
 }
