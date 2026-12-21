@@ -6,7 +6,7 @@
 import type { PcLesson, Words } from './pc-lessen';
 import { AI_START } from './ai-verhaal';
 import { AI_DIEP_PARTS } from './ai-diep/index';
-import { AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
+import { AI_BOUW_LESSEN, AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
 import { naarKijkles } from '../lessen/les';
 import { SOFTWARE_LESSEN } from '../lessen/computer';
 export { AI_START };
@@ -18,7 +18,10 @@ export const AI_CHAPTER = { key: String(AI_CHAPTER_ID), title: ['Hoe AI werkt', 
 export const SOFTWARE_CHAPTER_ID = 16;
 export const SOFTWARE_CHAPTER = { key: String(SOFTWARE_CHAPTER_ID), title: ['Van computer tot software', 'From computer to software'] as Words, sub: ['Hoe woorden opdrachten worden, apps samen één processor delen en een spel een wereld tekent', 'How words become instructions, apps share one processor and a game draws a world'] as Words, icon: 'computer' };
 export const AI_TECH_CHAPTER_ID = 17;
-export const AI_TECH_CHAPTER = { key: String(AI_TECH_CHAPTER_ID), title: ['Onder de motorkap van AI', 'Under the hood of AI'] as Words, sub: ['Van rekenen met fouten tot aandacht in een taalmodel, tot de wiskunde onder AI op Technisch niveau', 'From measuring mistakes to attention in a language model, up to the maths under AI at Technical level'] as Words, icon: 'brain' };
+export const AI_TECH_CHAPTER = { key: String(AI_TECH_CHAPTER_ID), title: ['AI van binnen', 'AI from the inside'] as Words, sub: ['Van rekenen met fouten tot aandacht in een taalmodel, denkmodellen en de wiskunde onder AI', 'From measuring mistakes to attention in a language model, reasoning models and the maths under AI'] as Words, icon: 'brain' };
+/** Pad AI bouwen en inzetten (keuze Rene, 21 dec 2026): de delen over meten, trainen, inzetten en bouwen, met hun vaste nummer. */
+export const AI_BOUW_CHAPTER_ID = 60;
+export const AI_BOUW_CHAPTER = { key: String(AI_BOUW_CHAPTER_ID), title: ['AI bouwen en inzetten', 'Building and deploying AI'] as Words, sub: ['Een model meten, trainen en bewaken, er een hulp mee bouwen, en het klein of in het groot laten draaien', 'Measuring, training and watching a model, building an assistant with it, and running it small or at scale'] as Words, icon: 'brain' };
 
 /** De lessen zelf staan in src/lessen/computer/, elk in één bestand. */
 export const SOFTWARE_LESSONS: PcLesson[] = SOFTWARE_LESSEN.map(naarKijkles);
@@ -27,8 +30,9 @@ export const AI_FIRST = 'ai-leer-een-cijfer';
 /** De lessen zelf staan in src/lessen/ai/, elk in één bestand: Kern (hoofdstuk 10) en Verdieping (hoofdstuk 17). */
 export const AI_MAIN_LESSONS: PcLesson[] = AI_LESSEN.map(naarKijkles);
 export const AI_TECH_LESSONS: PcLesson[] = AI_TECH_LESSEN.map(naarKijkles);
+export const AI_BOUW_LESSONS: PcLesson[] = AI_BOUW_LESSEN.map(naarKijkles);
 /** Ook verplaatste lessen komen via hun ongewijzigde adres tevoorschijn. */
-export const AI_LESSONS = [...AI_MAIN_LESSONS, ...AI_TECH_LESSONS, ...SOFTWARE_LESSONS];
+export const AI_LESSONS = [...AI_MAIN_LESSONS, ...AI_TECH_LESSONS, ...AI_BOUW_LESSONS, ...SOFTWARE_LESSONS];
 
 export const AI_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
   { title: ['Wat AI doet', 'What AI does'], sub: ['Waar je AI tegenkomt, waar het op draait en hoe het in zeventig jaar veranderde', 'Where you meet AI, what it runs on and how it changed in seventy years'], first: AI_START },
@@ -50,14 +54,18 @@ export const AI_TECH_PARTS: typeof AI_PARTS = [
   { title: ['Leren van dichtbij', 'Learning up close'], sub: ['Van fout en leersnelheid naar lagen, filters en terugrekenen', 'From errors and learning rates to layers, filters and backpropagation'], first: 'ai-hoe-fout-is-fout' },
   { title: ['Grote modellen, andere toepassingen', 'Large models, other applications'], sub: ['Rekenen met woorden, aandacht, blokken, modelgrootte, beloning en beeld', 'Calculating with words, attention, blocks, model size, reward and images'], first: 'ai-rekenen-met-woorden' },
   { title: ['De wiskunde onder AI', 'The maths under AI'], sub: ['Op Technisch niveau: rijen en tabellen, hellingen, kansen en verlies, terugrekenen, filters en aandacht', 'At Technical level: rows and tables, slopes, probabilities and loss, backpropagation, filters and attention'], first: 'ai-vak-rekenen-met-rijen-en-tabellen' },
-  { title: ['Modellen meten en bijschaven', 'Measuring and fine-tuning models'], sub: ['Op Technisch niveau: een model eerlijk meten, bijschaven en zuinig rekenen', 'At Technical level: measuring a model fairly, fine-tuning it and computing frugally'], first: 'ai-vak-evalueren', nr: 4 },
-  { title: ['Grote modellen trainen en bewaken', 'Training and watching large models'], sub: ['Op Technisch niveau: rekenwerk en stroom, verdelen over kaarten, inzetten voor veel gebruikers en bewaken na de uitrol', 'At Technical level: compute and power, splitting over cards, serving many users and watching after the rollout'], first: 'ai-vak-schaal-rekenwerk', nr: 5 },
   /* Deep dive (keuze Rene, 18 dec 2026): delen 6 tot en met 10, in ai-diep/index.ts. */
   ...AI_DIEP_PARTS,
-  { title: ['AI in de praktijk bouwen', 'Building AI in practice'], sub: ['Op Technisch niveau: een model aanroepen, opzoeken voor je antwoordt, gereedschap, een agent in een lus, meten of het werkt, en kosten en zelf draaien', 'At Technical level: calling a model, looking up before you answer, tools, an agent in a loop, measuring whether it works, and costs and running it yourself'], first: 'ai-vak-praktijk-een-model-aanroepen', nr: 11 },
   { title: ['Nadenken voor je antwoordt', 'Thinking before you answer'], sub: ['Op Technisch niveau: hardop rekenen, een denkmodel trainen, langer nadenken, meelezen in de gedachten en waar nadenken tekortschiet', 'At Technical level: thinking out loud, training a reasoning model, thinking longer, reading along in the thoughts and where thinking falls short'], first: 'ai-vak-denken-hardop-rekenen', nr: 12 },
-  { title: ['Een agent en zijn harnas', 'An agent and its harness'], sub: ['Op Technisch niveau: model en harnas, een vol contextvenster, instructies en geheugen, één stekker voor gereedschap, veilig laten werken en agents die samenwerken', 'At Technical level: model and harness, a full context window, instructions and memory, one plug for tools, letting it work safely and agents that work together'], first: 'ai-vak-harnas-model-en-harnas', nr: 13 },
   { title: ['Modellen die zien en horen', 'Models that see and hear'], sub: ['Op Technisch niveau: een taalmodel dat kijkt, lezen wat er staat, praten met je stem, filmpjes begrijpen en waar kijken misgaat', 'At Technical level: a language model that looks, reading what is written, talking with your voice, understanding videos and where looking goes wrong'], first: 'ai-vak-zien-een-taalmodel-dat-kijkt', nr: 14 },
+];
+
+/** De delen van AI bouwen en inzetten: ze houden hun nummer, dus de sleutels worden '60-4', '60-5', '60-11' enzovoort. */
+export const AI_BOUW_PARTS: typeof AI_PARTS = [
+  { title: ['Modellen meten en bijschaven', 'Measuring and fine-tuning models'], sub: ['Op Technisch niveau: een model eerlijk meten, bijschaven en zuinig rekenen', 'At Technical level: measuring a model fairly, fine-tuning it and computing frugally'], first: 'ai-vak-evalueren', nr: 4 },
+  { title: ['Grote modellen trainen en bewaken', 'Training and watching large models'], sub: ['Op Technisch niveau: rekenwerk en stroom, verdelen over kaarten, inzetten voor veel gebruikers en bewaken na de uitrol', 'At Technical level: compute and power, splitting over cards, serving many users and watching after the rollout'], first: 'ai-vak-schaal-rekenwerk', nr: 5 },
+  { title: ['AI in de praktijk bouwen', 'Building AI in practice'], sub: ['Op Technisch niveau: een model aanroepen, opzoeken voor je antwoordt, gereedschap, een agent in een lus, meten of het werkt, en kosten en zelf draaien', 'At Technical level: calling a model, looking up before you answer, tools, an agent in a loop, measuring whether it works, and costs and running it yourself'], first: 'ai-vak-praktijk-een-model-aanroepen', nr: 11 },
+  { title: ['Een agent en zijn harnas', 'An agent and its harness'], sub: ['Op Technisch niveau: model en harnas, een vol contextvenster, instructies en geheugen, één stekker voor gereedschap, veilig laten werken en agents die samenwerken', 'At Technical level: model and harness, a full context window, instructions and memory, one plug for tools, letting it work safely and agents that work together'], first: 'ai-vak-harnas-model-en-harnas', nr: 13 },
   { title: ['Kleine modellen op je telefoon', 'Small models on your phone'], sub: ['Op Technisch niveau: waarom op je telefoon, past het erin, een rekenblok voor AI, accu en warmte, en telefoon en rekencentrum samen', 'At Technical level: why on your phone, does it fit, a block for AI, battery and heat, and phone and data centre together'], first: 'ai-vak-klein-waarom-op-je-telefoon', nr: 15 },
   { title: ['Data voor AI', 'Data for AI'], sub: ['Op Technisch niveau: tekst van het hele internet, mensen die labelen, wat het auteursrecht zegt en wat er gebeurt als de tekst opraakt', 'At Technical level: text from the whole internet, people who label, what copyright says and what happens when the text runs out'], first: 'ai-vak-data-tekst-van-het-internet', nr: 16 },
 ];

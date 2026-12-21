@@ -15,6 +15,8 @@ export const GEWOON: string[] = [
   'afrondingsverschillen', 'breakthroughs', 'buitentemperatuur', 'buurmodel', 'cheque', 'detectie', 'doorbraken', 'grap', 'infers', 'innermost', 'opwarmtijd', 'paradox', 'patiënt', 'simplified', 'vereenvoudigde', 'vooruitgang', 'werkcomputer', 'workstation', 'zoekregels',
   'optimalisatoren', 'standaardiseren', 'standardising', 'acids', 'amino', 'aminozuren', 'afstraffen', 'bakjes', 'benadelen', 'binnendoorwegen', 'bins', 'blinken', 'classificator', 'competition', 'contradictory', 'converge', 'excel', 'exploderen', 'fotowedstrijd', 'kleurenkaart', 'medium', 'sized', 'meetfouten', 'middelgrote', 'oefendata', 'ondiepe', 'pocket', 'restblok', 'shortcuts', 'spanningsvergelijkers', 'studies', 'stukjesherkenners', 'trainable', 'trainbaar', 'vergelijkerchip', 'verlaag', 'verteld', 'zinvolle', 'zonnedag',
   'feitencheckers', 'overtreffende', 'rechtbanken', 'superlatives', 'trainingsrekenwerk', 'videocodecs', 'adventurous', 'analogies', 'analogieën', 'avontuurlijker', 'beeldgrootte', 'beeldmodel', 'bekritiseren', 'betrouwbaarheid', 'bijgetraind', 'cijferreeksen', 'contexten', 'contexts', 'contextual', 'contextuele', 'criticise', 'cutters', 'elders', 'fours', 'gulzig', 'hoogleraren', 'inschatten', 'kernbemonstering', 'kitten', 'measurably', 'patiëntgroepen', 'plaatsvector', 'professionele', 'professors', 'recall', 'rekentool', 'replaying', 'rulings', 'schaarste', 'strides', 'tekstknippers', 'uitgepakte', 'unsurprising', 'vieren', 'voorspelbaarder', 'woordkaart', 'zeewering',
+  /* Verhalen AI van binnen en AI bouwen en inzetten (21 dec 2026) */
+  'aardbeienjam', 'belichtingsmachines', 'exportregels', 'sterfgeval', 'taalnetwerken', 'verzon', 'voortbouwen', 'weergeeft', 'zoekprogramma',
   /* netwerk ronde 1 */
   'aandelen', 'aanspreken', 'accubeheer', 'apns-collapse-id', 'bemoeilijken', 'big', 'bijeffect', 'bovenliggende', 'bronpoorten', 'browsercache', 'cachevergiftiging', 'canceller', 'canvas', 'canvas-uitvoer', 'concerned', 'content-available', 'doorbreken', 'duplex', 'echo-onderdrukker', 'exceeded', 'fan-out', 'fasevergrendelde', 'fragmentatie', 'fragmentation', 'gestorven', 'gewekt', 'grootschalig', 'hercontrole', 'hervatting', 'inlogcookie', 'ledenwissel', 'lettertypelijsten', 'limit', 'multiplexes', 'multiplext', 'niveauwissels', 'normal', 'openden', 'openstaand', 'opzoekdienst', 'ouderzone', 'outstanding', 'pakketgrootte', 'partitionering', 'partitioning', 'poortvertaling', 'pulsamplitudemodulatie', 'pushes', 'rapporten', 'recheck', 'resumption', 'schermgrootte', 'sleutelboom', 'standby-buckets', 'stingy', 'tagging', 'traits', 'transportverbinding', 'vager', 'vernieuwd', 'verzenders', 'vlechten', 'volgcookie', 'volgnummertje', 'vouches', 'weave',
   /* netwerk ronde 2 */
@@ -550,6 +552,8 @@ export const NAMEN: string[] = [
   'AB', 'AC', 'BC', 'FF',
   /* Namen bij AI: een leermethode en de makers van terugrekenen. */
   'Adam', 'Hinton', 'Pythagoras', 'Kirchhoff', 'Kirchhoff’s', 'Williams', 'Rumelhart', 'Vaswani', 'ChatGPT', 'GPT',
+  /* Namen bij AI bouwen en inzetten: de chipfabriek in Taiwan en het licht van de chipmachines. */
+  'TSMC', 'EUV',
   /* Namen bij geheimschrift. */
   'Auguste',
   /* Namen bij inloggen en toegang. */

@@ -63,7 +63,7 @@ function ingangTel(i: AiIngang): number {
   return p ? pathTabs(C, p).filter((x) => b.hoofdstukken.some((h) => x.id.startsWith(h))).reduce((n, x) => n + x.list.length, 0) : 0;
 }
 
-/** De vijf ingangen van Alles over AI, één per soort bezoeker. */
+/** De zes ingangen van Alles over AI, één per soort bezoeker. */
 function aiIngangen(): string {
   return '<ul class="ai-ingangen">' + AI_INGANGEN.map((i) => '<li><a class="ai-ingang" href="' + i.href + '"><span class="ai-ingang-ic">' + btnIcon(i.icon) + '</span>' +
     '<span class="ai-ingang-tekst"><b>' + wd(i.titel) + '</b><small>' + wd(i.voorWie) + '</small></span>' +

@@ -69,6 +69,22 @@ const ART: Record<Exclude<PadKleur, 'maken'>, string> = {
     '<g stroke="#9aa7b3" stroke-width="1.6" opacity=".8">' + [40, 70, 100].flatMap((y1) => [52, 88].map((y2) => '<path d="M30 ' + y1 + 'L80 ' + y2 + '"/>')).join('') + [52, 88].map((y) => '<path d="M80 ' + y + 'L130 70"/>').join('') + '</g>' +
     [40, 70, 100].map((y) => '<circle cx="30" cy="' + y + '" r="9" fill="#2b3640"/>').join('') + [52, 88].map((y) => '<circle cx="80" cy="' + y + '" r="10" fill="#0f7c86"/>').join('') +
     leds([130], 70, ['#ffc23a']),
+  /* AI van binnen: een rooster van getallen tussen twee lagen neuronen, met een vergrootglas. */
+  'ai-binnen':
+    '<g stroke="#9aa7b3" stroke-width="1.4" opacity=".8">' + [30, 60, 90].flatMap((y1) => [30, 60, 90].map((y2) => '<path d="M30 ' + y1 + 'L150 ' + y2 + '"/>')).join('') + '</g>' +
+    '<rect x="62" y="22" width="56" height="76" rx="6" fill="#eef6f8" stroke="#155e75" stroke-width="2"/>' +
+    ['0,4', '-1,2', '0,9', '2,1', '-0,3', '1,7'].map((v, i) => '<text x="90" y="' + (38 + i * 11) + '" text-anchor="middle" font-size="9" font-family="monospace" fill="#155e75">' + v + '</text>').join('') +
+    [30, 60, 90].map((y) => '<circle cx="30" cy="' + y + '" r="9" fill="#2b3640"/>').join('') + [30, 60, 90].map((y) => '<circle cx="150" cy="' + y + '" r="9" fill="#155e75"/>').join('') +
+    '<circle cx="168" cy="92" r="16" fill="none" stroke="#2b3640" stroke-width="4"/><path d="M180 104l12 12" stroke="#2b3640" stroke-width="6" stroke-linecap="round"/>' +
+    leds([150], 30, ['#ffc23a']),
+  /* AI bouwen en inzetten: een chatvenster met een tandwiel, een moersleutel en een vinkje. */
+  'ai-bouwen':
+    '<rect x="20" y="16" width="110" height="88" rx="10" fill="#f1f7f3" stroke="#2d7a4f" stroke-width="2"/><rect x="20" y="16" width="110" height="16" rx="8" fill="#2d7a4f"/>' +
+    '<rect x="32" y="42" width="62" height="12" rx="6" fill="#d5e9dc"/><rect x="56" y="62" width="62" height="12" rx="6" fill="#2d7a4f"/><rect x="32" y="82" width="46" height="12" rx="6" fill="#d5e9dc"/>' +
+    '<circle cx="160" cy="44" r="18" fill="#2b3640"/><circle cx="160" cy="44" r="7" fill="#f1f7f3"/>' +
+    [0, 45, 90, 135, 180, 225, 270, 315].map((a) => '<rect x="156" y="20" width="8" height="8" rx="1" fill="#2b3640" transform="rotate(' + a + ' 160 44)"/>').join('') +
+    '<path d="M146 106l28-28" stroke="#c4501b" stroke-width="7" stroke-linecap="round"/><circle cx="178" cy="74" r="8" fill="none" stroke="#c4501b" stroke-width="5"/>' +
+    '<circle cx="118" cy="98" r="11" fill="#2f9e57"/><path d="M112 98l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
   /* Een open pc-kast met moederbord, geheugenlatjes, een koeler en een schroevendraaier. */
   samenstellen:
     '<rect x="30" y="12" width="96" height="100" rx="6" fill="#2b3640"/><rect x="38" y="20" width="80" height="84" rx="3" fill="#1f5c45"/>' +
