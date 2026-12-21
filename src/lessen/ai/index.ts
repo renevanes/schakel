@@ -24,11 +24,13 @@ import { LESSEN as HARNAS } from './harnas';
 import { LESSEN as ZIEN_EN_HOREN } from './zien-en-horen';
 import { LESSEN as KLEIN } from './klein';
 import { LESSEN as DATA } from './data';
+import { LESSEN as AI_MAAKT } from './ai-maakt';
+import { LESSEN as AI_BEWEEGT } from './ai-beweegt';
 import type { Les } from '../les';
 
-export { WAT_AI_DOET, MODEL, NEURONEN, LEREN, PLAATJES, TAALMODEL, CHATBOTS, OM_JE_HEEN, VERANTWOORD, VAN_DICHTBIJ, GROTE_MODELLEN, WISKUNDE, METEN, TRAINEN, LEREN_BETER, TAALMODEL_VAN_BINNEN, SPELEN, BEELD_EN_GELUID, VEILIG, PRAKTIJK, NADENKEN, HARNAS, ZIEN_EN_HOREN, KLEIN, DATA };
+export { WAT_AI_DOET, MODEL, NEURONEN, LEREN, PLAATJES, TAALMODEL, CHATBOTS, OM_JE_HEEN, VERANTWOORD, VAN_DICHTBIJ, GROTE_MODELLEN, WISKUNDE, METEN, TRAINEN, LEREN_BETER, TAALMODEL_VAN_BINNEN, SPELEN, BEELD_EN_GELUID, VEILIG, PRAKTIJK, NADENKEN, HARNAS, ZIEN_EN_HOREN, KLEIN, DATA, AI_MAAKT, AI_BEWEEGT };
 /** Kern. */
-export const AI_LESSEN: Les[] = [...WAT_AI_DOET, ...MODEL, ...NEURONEN, ...LEREN, ...PLAATJES, ...TAALMODEL, ...CHATBOTS, ...OM_JE_HEEN, ...VERANTWOORD];
+export const AI_LESSEN: Les[] = [...WAT_AI_DOET, ...MODEL, ...NEURONEN, ...LEREN, ...PLAATJES, ...TAALMODEL, ...CHATBOTS, ...OM_JE_HEEN, ...VERANTWOORD, ...AI_MAAKT, ...AI_BEWEEGT];
 /** Pad AI van binnen (keuze Rene, 21 dec 2026): hoe modellen van binnen werken. */
 export const AI_TECH_LESSEN: Les[] = [...VAN_DICHTBIJ, ...GROTE_MODELLEN, ...WISKUNDE, ...LEREN_BETER, ...TAALMODEL_VAN_BINNEN, ...SPELEN, ...BEELD_EN_GELUID, ...VEILIG, ...NADENKEN, ...ZIEN_EN_HOREN];
 /** Pad AI bouwen en inzetten (keuze Rene, 21 dec 2026): modellen meten, trainen, inzetten en er zelf mee bouwen. */

@@ -63,6 +63,9 @@ export const AI_PARTS: { title: Words; sub: Words; first: string; nr?: number }[
   { title: ['Chatbots en hun fouten', 'Chatbots and their mistakes'], sub: ['Waarom een chatbot soms verzint, hoe je een antwoord controleert en hoe hij gemaakt wordt', 'Why a chatbot sometimes makes things up, how to check an answer and how it is made'], first: 'ai-geheugen-en-verzinnen' },
   { title: ['AI om je heen', 'AI around you'], sub: ['Je tijdlijn, je spraakassistent, eerlijke voorbeelden, chatbots die eerst nadenken, assistenten die zelf iets doen en waar AI rekent', 'Your feed, your voice assistant, fair examples, chatbots that think first, assistants that act and where AI calculates'], first: 'ai-wat-je-hierna-ziet' },
   { title: ['Verantwoord gebruiken en zelf maken', 'Use responsibly and make your own'], sub: ['Gevolgen voor werk en wereld, privacy, en een eigen netwerk trainen en eerlijk meten', 'Consequences for work and the world, privacy, and training and fairly measuring your own network'], first: 'ai-ai-en-de-wereld' },
+  /* Meer Kern in gewone woorden (Rene, 21 dec 2026: "Bouw veel meer"). Achteraan, zodat de sleutels '10-1' tot en met '10-9' blijven. */
+  { title: ['AI die maakt', 'AI that makes'], sub: ['Hoe AI een plaatje, een stem, muziek en een filmpje maakt, en hoe je nep herkent', 'How AI makes a picture, a voice, music and a video, and how you recognise fakes'], first: 'ai-plaatjes-maken' },
+  { title: ['AI die beweegt', 'AI that moves'], sub: ['Leren door te proberen, een zelfrijdende auto en robots die leren', 'Learning by trying, a self-driving car and robots that learn'], first: 'ai-leren-door-proberen' },
 ];
 /** Twee delen in Van computer tot software (sleutel '16-1' en '16-2'). */
 export const SOFTWARE_PARTS: typeof AI_PARTS = [

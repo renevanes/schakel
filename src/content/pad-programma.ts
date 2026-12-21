@@ -148,7 +148,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
   },
   ai: {
     doel: ['Je snapt hoe AI patronen leert, waarom het fouten maakt en hoe je een uitkomst eerlijk controleert.', 'You understand how AI learns patterns, why it makes mistakes and how to check a result fairly.'],
-    kort: ['Eerst het verhaal: wat AI doet en waar het op draait. Dan voorspel, train en toets je zelf een model, ontdek je hoe beeldherkenning en taalmodellen werken en maak je een eigen herkenner.', 'First the story: what AI does and what it runs on. Then you predict, train and test a model yourself, find out how image recognition and language models work and make your own recogniser.'],
+    kort: ['Eerst het verhaal: wat AI doet en waar het op draait. Dan voorspel, train en toets je zelf een model, ontdek je hoe beeldherkenning en taalmodellen werken en maak je een eigen herkenner. Daarna zie je hoe AI beelden en stemmen maakt en hoe auto’s en robots leren.', 'First the story: what AI does and what it runs on. Then you predict, train and test a model yourself, find out how image recognition and language models work and make your own recogniser. After that you see how AI makes images and voices and how cars and robots learn.'],
     intro: [
       'Je begint met het verhaal: waar je AI elke dag tegenkomt, en dat het draait op dezelfde schakelaartjes als elke computer. Kan een computer ook jouw scheve 1 herkennen? Dat probeer je daarna met tekeningen van 0 en 1. Je leert eerst hoe een model voorbeelden gebruikt en waarom je andere tekeningen nodig hebt om het te toetsen. Daarna ontdek je hoe een neuron werkt, hoe netwerken beeld herkennen en hoe een taalmodel tekst aanvult. Je ziet hoe je tijdlijn, je spraakassistent en AI-assistenten werken. Je controleert uitkomsten en traint als eindproject een eigen herkenner.',
       'You start with the story: where you meet AI every day, and that it runs on the same tiny switches as any computer. Can a computer recognise your crooked 1 too? Then you try it with drawings of 0 and 1. First, see how a model uses examples and why you need different drawings to test it. Then find out how a neuron works, how networks recognise images and how a language model continues text. You see how your feed, your voice assistant and AI assistants work. You check results and train your own recogniser as a final project.',
@@ -177,6 +177,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je snapt waarom een chatbot soms verzint en hoe je dat merkt', 'You understand why a chatbot sometimes makes things up and how to notice'], hoofdstuk: '10-7', les: 'ai-zo-wordt-een-chatbot-gemaakt' },
       { titel: ['Je ziet hoe AI om je heen voor jou kiest en werkt', 'You see how the AI around you chooses and works for you'], hoofdstuk: '10-8', les: 'ai-waar-rekent-ai' },
       { titel: ['Een eigen herkenner die jij hebt getraind', 'Your own recogniser that you trained'], hoofdstuk: '10-9', les: 'ai-eindproject' },
+      { titel: ['Je weet hoe AI beelden, stemmen en filmpjes maakt en herkent nep', 'You know how AI makes images, voices and videos and recognise fakes'], hoofdstuk: '10-10', les: 'ai-filmpjes-maken' },
+      { titel: ['Je snapt hoe AI leert door te proberen en hoe auto’s en robots dat gebruiken', 'You understand how AI learns by trying and how cars and robots use it'], hoofdstuk: '10-11', les: 'ai-robots-die-leren' },
     ],
     vragen: {
       '10-1': ['Wat doet AI eigenlijk, en waar draait het op?', 'What does AI actually do, and what does it run on?'],
@@ -188,6 +190,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '10-7': ['Waarom is een vloeiende zin niet altijd een goed antwoord?', 'Why is a fluent sentence not always a good answer?'],
       '10-8': ['Waar kom je AI elke dag tegen, en wie houdt het eerlijk en veilig?', 'Where do you meet AI every day, and who keeps it fair and safe?'],
       '10-9': ['Wat blijkt uit de toets van je eigen model?', 'What does the test of your own model show?'],
+      '10-10': ['Hoe maakt AI een plaatje, een stem of een filmpje uit het niets?', 'How does AI make a picture, a voice or a video out of nothing?'],
+      '10-11': ['Hoe leert AI bewegen, rijden en spelen door te proberen?', 'How does AI learn to move, drive and play by trying?'],
     },
   },
   'ai-binnen': {

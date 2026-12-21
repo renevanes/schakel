@@ -393,7 +393,22 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     antwoord: 80, eenheid: ['procent', 'percent'],
     hints: [['Hoeveel goed van de 40?', 'How many right out of 40?'], ['Deel het aantal goed door 40 en keer 100.', 'Divide the number right by 40 and multiply by 100.']],
     uitwerking: ['18 + 14 = 32 goed van de 40, en 32 ÷ 40 = 0,8: 80 procent. Kijk ook per soort: katten 90 procent, honden 70 procent. Oefenen met meer en duidelijkere hondenfoto’s helpt dus het meest.', '18 + 14 = 32 right out of 40, and 32 ÷ 40 = 0.8: 80 percent. Look per kind as well: cats 90 percent, dogs 70 percent. So practising with more and clearer dog photos helps most.'],
-  },  /* ---------- AI van binnen (keuze Rene, 21 dec 2026) ---------- */
+  },
+  'ai/10-10': {
+    titel: ['Hoeveel stappen?', 'How many steps?'],
+    vraag: ['Een plaatjesmaker haalt in 30 stappen ruis weg. Elke stap rekent hij twee keer: met en zonder jouw zin. Je maakt 4 plaatjes. Hoe vaak rekent het netwerk in totaal?', 'A picture maker removes noise in 30 steps. Every step it computes twice: with and without your sentence. You make 4 pictures. How many times does the network compute in total?'],
+    antwoord: 240, eenheid: ['keer', 'times'],
+    hints: [['Hoe vaak per plaatje?', 'How many times per picture?'], ['30 × 2 per plaatje, en dan keer 4.', '30 × 2 per picture, and then times 4.']],
+    uitwerking: ['30 × 2 = 60 keer per plaatje, en 60 × 4 = 240 keer. Daarom kost een plaatje veel meer rekenwerk dan één antwoord van een gewoon herkenningsmodel. De getallen zijn een voorbeeld.', '30 × 2 = 60 times per picture, and 60 × 4 = 240 times. That is why a picture costs much more computing than one answer from an ordinary recognition model. The numbers are an example.'],
+  },
+  'ai/10-11': {
+    titel: ['Oefenen in de computer', 'Practising in the computer'],
+    vraag: ['In een computerwereld oefenen 4000 robots tegelijk, elk 1 minuut per poging. Hoeveel pogingen doen ze samen in 1 uur?', 'In a computer world 4000 robots practise at once, each 1 minute per attempt. How many attempts do they make together in 1 hour?'],
+    antwoord: 240000, eenheid: ['pogingen', 'attempts'],
+    hints: [['Hoeveel pogingen doet één robot in een uur?', 'How many attempts does one robot make in an hour?'], ['60 pogingen keer 4000 robots.', '60 attempts times 4000 robots.']],
+    uitwerking: ['Eén robot doet 60 pogingen per uur. 60 × 4000 = 240000 pogingen. Een echte robot zou daar jaren over doen, en vaak kapotgaan. De getallen zijn een voorbeeld.', 'One robot makes 60 attempts per hour. 60 × 4000 = 240000 attempts. A real robot would need years for that, and would often break. The numbers are an example.'],
+  },
+  /* ---------- AI van binnen (keuze Rene, 21 dec 2026) ---------- */
   'ai-binnen/17-1': {
     titel: ['Hoe fout is fout?', 'How wrong is wrong?'],
     vraag: ['Een netwerk voorspelt 7, maar het goede antwoord is 10. De fout meet je als het verschil keer zichzelf. Hoe groot is de fout?', 'A network predicts 7, but the right answer is 10. You measure the error as the difference times itself. How big is the error?'],
