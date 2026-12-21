@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { BEELDEN, beeldVan, huidigBeeld } from '../src/beeld';
 import { QUESTION_ARTS, questionArt } from '../src/start-art';
 import { pack } from '../src/lang-pack';
+import { PATHS } from '../src/paths';
+import { LEER_ROUTES } from '../src/content/leerroutes';
+import { PAD_SCHEMA, ROUTE_SCHEMA } from '../src/path-art-schema';
 
 /* Keuze Rene, 21 dec 2026: de plaatjes groeien mee met het niveau. Zie src/beeld.ts en docs/ontwerpregels.md. */
 describe('Beeldstijl per niveau', () => {
@@ -33,9 +36,19 @@ describe('Beeldstijl per niveau', () => {
 
   it('zet geen tekst in Speels, en heeft voor elke tekst in Helder en Schema een Engelse vertaling', () => {
     for (const key of QUESTION_ARTS) expect(questionArt(key, 'speels'), key).not.toContain('<text');
-    for (const file of ['start-art-helder', 'start-art-schema']) {
+    for (const file of ['start-art-helder', 'start-art-schema', 'path-art-schema']) {
       const src = readFileSync('src/' + file + '.ts', 'utf8');
       for (const [, nl] of src.matchAll(/\bt\('([^']+)'\)/g)) expect(pack.ui?.[nl], file + ': ' + nl).toBeTruthy();
+    }
+  });
+
+  it('heeft voor elk pad en elke route een schema voor Technisch, leesbaar en zonder fouten', () => {
+    for (const p of PATHS) expect(PAD_SCHEMA[p.key === 'maken' ? 'programmeren' : p.key], p.key).toBeTruthy();
+    for (const r of LEER_ROUTES) expect(ROUTE_SCHEMA[r.key], r.key).toBeTruthy();
+    for (const [key, draw] of [...Object.entries(PAD_SCHEMA), ...Object.entries(ROUTE_SCHEMA)]) {
+      const svg = draw();
+      expect(svg, key).not.toMatch(/undefined|NaN|<image|href=/);
+      for (const [, size] of svg.matchAll(/font-size="([\d.]+)"/g)) expect(+size, key).toBeGreaterThanOrEqual(7);
     }
   });
 });

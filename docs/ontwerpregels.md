@@ -25,6 +25,12 @@ De plaatjes volgen het niveau dat je het laatst koos (keuze Rene, 21 dec 2026). 
 | Met vakwoorden (en nog niets gekozen) | Helder | Echte verhoudingen, geen gezichtjes, inkt met één rustig accent. Hooguit twee korte labels in de gewone letter. |
 | Technisch | Schema | Dunne lijn op ruitjespapier, één accentkleur. Onderdelen benoemd, met een getal of formule, in de monoletter. |
 
+Welke plaatjes hoe meegaan:
+
+- De vragen op Start hebben drie getekende versies (`start-art.ts`, `start-art-helder.ts`, `start-art-schema.ts`).
+- De plaatjes van paden en routes zijn al getekend zoals Helder het vraagt; Speels toont ze ook. Technisch heeft per pad en route een eigen schema (`path-art-schema.ts`).
+- De tekeningen in lessen en bij begrippen gaan mee via de opmaak (`term-art.css`): Speels maakt de lijnen dikker, Schema zet ze dun op ruitjespapier. Kleuren en betekenis blijven gelijk.
+
 Tekst in een plaatje is minstens 7 eenheden hoog (op een tekening van 200 breed), staat in `t('…')` en heeft een Engelse vertaling. Is het plaatje zo klein dat tekst niet te lezen is, dan verbergt de opmaak de tekst. `tests/beeldstijl.test.ts` bewaakt dit.
 
 ## Waar dit op rust

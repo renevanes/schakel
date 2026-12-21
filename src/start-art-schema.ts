@@ -3,18 +3,10 @@
  * één accentkleur, onderdelen benoemd en waar het past een getal of formule. Zie beeld.ts.
  */
 import { t } from './i18n';
+import { A, F, L, M, P, arrow, box, m, papier } from './schema-teken';
 
-const P = '#2a3946', A = '#0f7f8e', M = '#5e7180', F = '#fff', L = '#c9d5dc';
-/** Monoletter, minstens 7 eenheden hoog zodat hij op een telefoon leesbaar blijft. */
-const m = (x: number, y: number, s: string, anchor = 'start', fill = P, size = 7.5, weight = 500): string =>
-  `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" stroke="none" text-anchor="${anchor}">${s}</text>`;
-const arrow = (x1: number, y: number, x2: number, c = P): string => `<path d="M${x1} ${y}H${x2}m-3-2.5 3 2.5-3 2.5" stroke="${c}"/>`;
-const box = (x: number, y: number, w: number, h: number, hot = false): string =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${F}"${hot ? ` stroke="${A}" stroke-width="1.5"` : ''}/>`;
-/** Het tekenvel: licht papier met ruitjes, ook in het donkere thema, zodat de dunne lijnen altijd goed te zien zijn. */
-export const PAPIER = `<rect width="200" height="100" rx="4" fill="#f7fafb" stroke="none"/><path d="${
-  Array.from({ length: 19 }, (_, i) => `M${(i + 1) * 10} 0v100`).join('') + Array.from({ length: 9 }, (_, i) => `M0 ${(i + 1) * 10}h200`).join('')
-}" stroke="#dde6ec" stroke-width=".5"/>`;
+/** Het tekenvel van een startvraag (200 × 100). */
+export const PAPIER = papier(200, 100);
 
 export const SCHEMA = {
   chat: () => `${[t('kat'), t('zit'), t('op de')].map((w, i) => `${box(8, 30 + i * 16, 30, 12)}${m(23, 39 + i * 16, w, 'middle')}`).join('')}

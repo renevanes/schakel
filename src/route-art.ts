@@ -5,6 +5,10 @@
  * vaste kleuren, lampjes die zacht gloeien (class="glow"), en het is versiering: de naam staat er altijd naast.
  */
 
+import { huidigBeeld } from './beeld';
+import { schemaSvg } from './path-art';
+import { ROUTE_SCHEMA } from './path-art-schema';
+
 const glow = (x: number, y: number, c: string, i = 0): string =>
   '<g class="glow" style="animation-delay:' + (i * 0.35).toFixed(2) + 's"><circle cx="' + x + '" cy="' + y + '" r="9" fill="' + c + '" opacity=".28"/><circle cx="' + x + '" cy="' + y + '" r="5" fill="' + c + '"/></g>';
 
@@ -129,5 +133,9 @@ export const ROUTE_ART: Record<string, string> = {
 };
 
 /** Het plaatje van een route; valt terug op niets als een route (nog) geen eigen tafereel heeft. */
-export const routeArt = (key: string): string =>
-  ROUTE_ART[key] ? '<svg class="path-art route-art" viewBox="0 0 200 120" aria-hidden="true" focusable="false">' + ROUTE_ART[key] + '</svg>' : '';
+export const routeArt = (key: string): string => {
+  const schema = huidigBeeld() === 'schema' ? ROUTE_SCHEMA[key] : undefined;
+  /* Technisch tekent een schema (path-art-schema.ts); Speels en Helder tonen allebei dit tafereel. Zie beeld.ts. */
+  if (schema) return schemaSvg('path-art route-art', schema());
+  return ROUTE_ART[key] ? '<svg class="path-art route-art" viewBox="0 0 200 120" aria-hidden="true" focusable="false">' + ROUTE_ART[key] + '</svg>' : '';
+};
