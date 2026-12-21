@@ -126,6 +126,10 @@
 .path-card:hover, .path-card:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px #0002; }
 .path-card-art { position: relative; display: block; background: color-mix(in srgb, var(--pad) 16%, var(--surface)); padding: 10px 16px 0; border-bottom: 4px solid var(--pad); }
 .path-art { display: block; width: 100%; max-width: 320px; margin: 0 auto; height: auto; aspect-ratio: 5 / 3; }
+.path-art.beeld-schema text { font-family: var(--mono); }
+/* Zo klein is tekst in een schema niet te lezen: dan staat alleen de tekening er. */
+#paden .more-paths .path-art text { display: none; }
+@media (max-width: 560px) { .path-card:not(.main-routes *) .path-art text { display: none; } }
 .path-card .tip { position: absolute; top: 10px; left: 10px; background: var(--hl, #e0a400); color: #fff; border: 0; font-weight: 700; }
 .path-card-body { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; flex: 1; }
 .path-card-body b { font: 700 20px/1.2 var(--display); }
