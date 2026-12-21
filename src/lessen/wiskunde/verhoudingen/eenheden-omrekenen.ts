@@ -34,7 +34,7 @@ export default les({
       kop: ["Eenheden vermenigvuldigen", "Multiplying units"],
       tekst: ["Op een powerbank staat 10 000 milliampère-uur bij 3,7 volt. Hoeveel energie is dat? Reken om naar 10 ampère-uur en vermenigvuldig met 3,7 volt: 37 wattuur. Zo vergelijk je accu’s met een verschillende spanning eerlijk met elkaar.", "A power bank says 10,000 milliamp-hours at 3.7 volts. How much energy is that? Convert to 10 amp-hours and multiply by 3.7 volts: 37 watt-hours. That way you compare batteries with a different voltage fairly."],
       bouwer: ["Ampère maal volt is watt, en ampère-uur maal volt is wattuur. De eenheden vermenigvuldig je net zo mee als de getallen.", "Amps times volts is watts, and amp-hours times volts is watt-hours. You multiply the units along just like the numbers."],
-      maker: ["Een kilowattuur is 1000 watt maal 3600 seconden, dus 3,6 miljoen joule. Op voedsel staat kilojoule en op je energierekening kilowattuur: het is allebei energie, in een andere maat.", "A kilowatt-hour is 1000 watts times 3600 seconds, so 3.6 million joules. Food shows kilojoules and your energy bill kilowatt-hours: both are energy, in a different measure."]
+      maker: ["Een telefoonaccu van 5000 milliampère-uur bij 3,85 volt is zo’n 19 wattuur. Een powerbank van 37 wattuur laadt hem dus geen twee keer helemaal op, want bij het omzetten naar de 5 volt van de kabel gaat zo’n 20 procent verloren.", "A 5000 milliamp-hour phone battery at 3.85 volts is about 19 watt-hours. So a 37 watt-hour power bank does not charge it fully twice, because about 20 percent is lost converting to the 5 volts of the cable."]
     },
     {
       kop: ["Kilowatt of kilowattuur?", "Kilowatt or kilowatt-hour?"],

@@ -15,7 +15,7 @@ export default les({
     {
       kop: ["Kilo, mega en giga", "Kilo, mega and giga"],
       tekst: ["Voor grote getallen zet je een voorvoegsel voor de eenheid. Kilo is duizend: een kilometer is 1000 meter, een kilowatt 1000 watt. Mega is een miljoen en giga een miljard. Een processor van 3 gigahertz tikt 3 miljard keer per seconde.", "For big numbers you put a unit prefix in front of the unit. Kilo is a thousand: a kilometre is 1000 metres, a kilowatt 1000 watts. Mega is a million and giga a billion. A 3 gigahertz processor ticks 3 billion times per second."],
-      bouwer: ["Daarboven komt tera, duizend miljard. Een schijf van 2 terabyte bevat 2 × 10¹² bytes. Elke stap is keer 1000, van kilo naar mega, giga en tera.", "Above that comes tera, a thousand billion. A 2 terabyte disk holds 2 × 10¹² bytes. Every step is times 1000, from kilo to mega, giga and tera."],
+      bouwer: ["Kilo, mega en giga passen bij elke eenheid: een megawatt, een gigabyte, een kilohertz. Een windmolen op zee levert zo’n 15 megawatt, een kerncentrale ruim een gigawatt.", "Kilo, mega and giga fit any unit: a megawatt, a gigabyte, a kilohertz. A wind turbine at sea delivers about 15 megawatts, a nuclear power station over a gigawatt."],
       maker: ["Een kleine k staat voor kilo, een grote M voor mega en een grote G voor giga. Een kleine m is juist milli. Eén letter verkeerd en je zit er een miljard keer naast.", "A small k stands for kilo, a capital M for mega and a capital G for giga. A small m is milli instead. One wrong letter and you are a billion times out."]
     },
     {
