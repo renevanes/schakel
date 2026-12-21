@@ -9,7 +9,7 @@ export default les({
     {
       kop: ["Drie mannen en een geheim", "Three men and a secret"],
       tekst: ["In 1977 bedachten Ron Rivest, Adi Shamir en Leonard Adleman een manier om te versleutelen met een sleutel die iedereen mag weten. Hun voorletters werden de naam: RSA. Het werd de eerste openbare-sleutelversleuteling die in de hele wereld gebruikt werd.", "In 1977 Ron Rivest, Adi Shamir and Leonard Adleman came up with a way to encrypt with a key everyone may know. Their initials became the name: RSA. It became the first public-key encryption used all over the world."],
-      bouwer: ["Later bleek dat Clifford Cocks bij de Britse inlichtingendienst GCHQ hetzelfde al in 1973 had bedacht. Het bleef geheim tot 1997. Het idee van een openbare sleutel zelf kwam een jaar eerder van Diffie en Hellman.", "Later it turned out that Clifford Cocks at the British intelligence service GCHQ had come up with the same thing in 1973. It stayed secret until 1997. The idea of a public key itself came a year earlier from Diffie and Hellman."],
+      bouwer: ["Het bleef geheim tot 1997. Het idee van een openbare sleutel zelf kwam een jaar eerder van Diffie en Hellman.", "It stayed secret until 1997. The idea of a public key itself came a year earlier from Diffie and Hellman."],
       maker: ["RSA is een valdeurfunctie: x tot de macht e modulo n is makkelijk, terug is moeilijk, behalve met de valdeur, de kennis van p en q. Met p en q reken je φ(n) uit, en daarmee de geheime exponent d.", "RSA is a trapdoor function: x to the power e modulo n is easy, back is hard, except with the trapdoor, the knowledge of p and q. With p and q you work out φ(n), and with that the secret exponent d."]
     },
     {
