@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.58",
+    "date": "2026-12-21",
+    "changes": [
+      "Uitlegkaarten nagelezen: kaarten die een eerdere kaart in dezelfde les herhaalden ingekort of aangevuld met nieuwe stof."
+    ]
+  },
+  {
     "version": "1.57",
     "date": "2026-12-21",
     "changes": [
