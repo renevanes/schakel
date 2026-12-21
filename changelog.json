@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.62",
+    "date": "2026-12-21",
+    "changes": [
+      "De prijzen van DigiKey en TME zijn bijgewerkt."
+    ]
+  },
+  {
     "version": "1.61",
     "date": "2026-12-21",
     "changes": [
