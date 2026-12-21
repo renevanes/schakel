@@ -8,6 +8,7 @@ import { AI_START } from './ai-verhaal';
 import { AI_DIEP_PARTS } from './ai-diep/index';
 import { AI_BOUW_LESSEN, AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
 import { AI_GEBRUIK_LESSEN } from '../lessen/ai/gebruiken';
+import { AI_WERELD_LESSEN } from '../lessen/ai/wereld';
 import { naarKijkles } from '../lessen/les';
 import { SOFTWARE_LESSEN } from '../lessen/computer';
 export { AI_START };
@@ -28,6 +29,10 @@ export const AI_BOUW_CHAPTER = { key: String(AI_BOUW_CHAPTER_ID), title: ['AI bo
 export const AI_GEBRUIK_CHAPTER_ID = 61;
 export const AI_GEBRUIK_CHAPTER = { key: String(AI_GEBRUIK_CHAPTER_ID), title: ['AI goed gebruiken', 'Using AI well'] as Words, sub: ['Duidelijk vragen, antwoorden nakijken, veilig blijven en slim leren en maken met AI', 'Asking clearly, checking answers, staying safe and learning and making smartly with AI'] as Words, icon: 'chat' };
 
+/** Pad AI en de wereld (keuze Rene, 21 dec 2026): Kern in gewone woorden over eerlijkheid, werk, de aarde en regels. */
+export const AI_WERELD_CHAPTER_ID = 62;
+export const AI_WERELD_CHAPTER = { key: String(AI_WERELD_CHAPTER_ID), title: ['AI en de wereld', 'AI and the world'] as Words, sub: ['Eerlijkheid, werk en geld, wat AI de aarde kost, en de regels en wie de macht heeft', 'Fairness, work and money, what AI costs the planet, and the rules and who holds power'] as Words, icon: 'globe' };
+
 /** De lessen zelf staan in src/lessen/computer/, elk in één bestand. */
 export const SOFTWARE_LESSONS: PcLesson[] = SOFTWARE_LESSEN.map(naarKijkles);
 
@@ -37,8 +42,9 @@ export const AI_MAIN_LESSONS: PcLesson[] = AI_LESSEN.map(naarKijkles);
 export const AI_TECH_LESSONS: PcLesson[] = AI_TECH_LESSEN.map(naarKijkles);
 export const AI_BOUW_LESSONS: PcLesson[] = AI_BOUW_LESSEN.map(naarKijkles);
 export const AI_GEBRUIK_LESSONS: PcLesson[] = AI_GEBRUIK_LESSEN.map(naarKijkles);
+export const AI_WERELD_LESSONS: PcLesson[] = AI_WERELD_LESSEN.map(naarKijkles);
 /** Ook verplaatste lessen komen via hun ongewijzigde adres tevoorschijn. */
-export const AI_LESSONS = [...AI_MAIN_LESSONS, ...AI_TECH_LESSONS, ...AI_BOUW_LESSONS, ...AI_GEBRUIK_LESSONS, ...SOFTWARE_LESSONS];
+export const AI_LESSONS = [...AI_MAIN_LESSONS, ...AI_TECH_LESSONS, ...AI_BOUW_LESSONS, ...AI_GEBRUIK_LESSONS, ...AI_WERELD_LESSONS, ...SOFTWARE_LESSONS];
 
 export const AI_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
   { title: ['Wat AI doet', 'What AI does'], sub: ['Waar je AI tegenkomt, waar het op draait en hoe het in zeventig jaar veranderde', 'Where you meet AI, what it runs on and how it changed in seventy years'], first: AI_START },
@@ -82,6 +88,14 @@ export const AI_GEBRUIK_PARTS: typeof AI_PARTS = [
   { title: ['Antwoorden nakijken', 'Checking answers'], sub: ['Waarom een chatbot verzint, hoe je een antwoord nagaat en hoe je met cijfers omgaat', 'Why a chatbot makes things up, how to check an answer and how to handle numbers'], first: 'ai-gebruik-waarom-het-verzint' },
   { title: ['Veilig en privé', 'Safe and private'], sub: ['Wat je deelt, nepbeelden en nepstemmen herkennen, en een assistent die iets voor je doet', 'What you share, recognising fake images and voices, and an assistant that does things for you'], first: 'ai-gebruik-wat-je-deelt' },
   { title: ['Leren en maken met AI', 'Learning and making with AI'], sub: ['Leren zonder voorzeggen, schrijven met je eigen stem, en beelden en geluid maken', 'Learning without being given the answers, writing in your own voice, and making images and sound'], first: 'ai-gebruik-leren-met-ai' },
+];
+
+/** De vier delen van AI en de wereld: sleutels '62-1' tot en met '62-4'. */
+export const AI_WERELD_PARTS: typeof AI_PARTS = [
+  { title: ['Eerlijk of niet', 'Fair or not'], sub: ['Vooroordelen in data, wat er misging bij de toeslagen, en uitleg en bezwaar', 'Bias in data, what went wrong with the childcare benefits, and explanation and objection'], first: 'ai-wereld-vooroordelen-in-data' },
+  { title: ['Werk en geld', 'Work and money'], sub: ['Taken in plaats van banen, nieuw werk, en wie er geld aan verdient', 'Tasks instead of jobs, new work, and who earns money from it'], first: 'ai-wereld-taken-niet-banen' },
+  { title: ['De aarde', 'The planet'], sub: ['Stroom, water, metalen en afval, en zuinig kiezen', 'Electricity, water, metals and waste, and choosing economically'], first: 'ai-wereld-stroom-voor-ai' },
+  { title: ['Regels en macht', 'Rules and power'], sub: ['De Europese AI-regels, makers en auteursrecht, en nep rond verkiezingen', 'The European AI rules, makers and copyright, and fakes around elections'], first: 'ai-wereld-de-europese-regels' },
 ];
 
 export const findAiLesson = (slug: string): PcLesson | undefined => AI_LESSONS.find((l) => l.slug === slug);
