@@ -170,4 +170,44 @@ export const UITBREIDING_ENERGIE: Record<string, Art[]> = {
     [['Door een klein contactpuntje moet alle stroom: daar wordt het heet.', 'All current has to pass a tiny contact point: it gets hot there.'],
       line('M14 60H110', 'w') + line('M130 60H226', 'w') + dot(120, 60, 'hot', 8) + line('M110 60L120 60L130 60', 'w fine')],
   ],
+  'app-de-dynamo': [
+    [['Vijftig keer per seconde komt een pool langs.', 'Fifty times per second a pole passes.'],
+      '<circle cx="80" cy="60" r="44" class="part"/>' + '<circle cx="80" cy="60" r="26" class="paper"/>' + dot(80, 34, 'hot', 7) + dot(80, 86, 'on', 7) + wave(140, 60, 86, 22, 2, 'sig')],
+    [['In de naaf draaien magneten rond een vaste spoel.', 'In the hub magnets turn around a fixed coil.'],
+      '<circle cx="120" cy="60" r="50" class="w fine"/>' + '<circle cx="120" cy="60" r="20" class="part"/>' + Array.from({ length: 12 }, (_, i) => dot(120 + 26 * Math.cos(i * Math.PI / 6), 60 + 26 * Math.sin(i * Math.PI / 6), i % 2 ? 'hot' : 'on', 3)).join('')],
+  ],
+  'app-de-elektrische-fiets-en-auto': [
+    [['Snel tot 80 procent, daarna veel rustiger.', 'Fast to 80 percent, then much calmer.'],
+      line('M14 104H226', 'w fine') + line('M20 100L140 30Q180 22 220 18', 'sig') + line('M140 24V104', 'w fine') + tx(140, 116, '80 %', 'mid tiny')],
+    [['Een elektromotor geeft al vanaf stilstand zijn volle kracht.', 'An electric motor gives full force right from standstill.'],
+      line('M14 104H226M14 104V14', 'w fine') + line('M14 30H130Q170 40 220 90', 'arrow hot') + line('M14 100Q80 40 150 46Q190 50 220 70', 'sig')],
+  ],
+  'app-de-elektromotor': [
+    [['Een kooitje van staven draait achter het veld aan.', 'A little cage of bars turns after the field.'],
+      '<circle cx="120" cy="60" r="48" class="part"/>' + box(96, 34, 48, 52, 'paper', 3) + [0, 1, 2, 3].map((i) => line('M' + (102 + i * 12) + ' 34V86', 'w')).join('') + arrow(176, 30, 196, 60, 'arrow hot')],
+    [['Kort kan veel meer dan altijd; daarna moet hij afkoelen.', 'Briefly it can do much more than always; then it must cool.'],
+      bars([[L('altijd', 'always'), 55, '100 kW'], [L('kort', 'briefly'), 110, '200 kW', 'hot']], 30, 40)],
+  ],
+  'app-stroom-maakt-een-magneet': [
+    [['Een kleine stroom in de spoel trekt het contact dicht.', 'A small current in the coil pulls the contact closed.'],
+      box(30, 50, 40, 50, 'part', 3) + [0, 1, 2, 3].map((i) => line('M30 ' + (58 + i * 10) + 'H70', 'w fine')).join('') + line('M60 40L150 30', 'w') + dot(150, 30, 'hot', 5) + line('M150 46H220', 'w') + dot(150, 46, 'part', 4)],
+    [['Een spoel bij een magneet laat de kegel trillen.', 'A coil near a magnet makes the cone vibrate.'],
+      box(30, 40, 30, 40, 'chip', 3) + box(62, 48, 16, 24, 'hot', 2) + line('M78 50L130 20V100L78 70', 'w') + wave(150, 60, 70, 10, 3, 'sig')],
+  ],
+  'app-vak-accu-doorgerekend': [
+    [['1C is vol in een uur, 2C in een half uur.', '1C is full in an hour, 2C in half an hour.'],
+      bars([[L('0,5C', '0.5C'), 110, L('2 u', '2 h')], ['1C', 55, L('1 u', '1 h')], ['2C', 28, L('½ u', '½ h'), 'hot']])],
+  ],
+  'app-vak-een-motor-regelen': [
+    [['Zes schakelaars zetten de drie spoelen om de beurt aan.', 'Six switches turn the three coils on in turn.'],
+      [0, 1, 2].map((i) => box(30 + i * 40, 20, 24, 24, i === 0 ? 'hot' : 'paper', 3) + box(30 + i * 40, 76, 24, 24, i === 1 ? 'hot' : 'paper', 3) + line('M' + (42 + i * 40) + ' 44V76', 'w')).join('') + '<circle cx="190" cy="60" r="26" class="part"/>'],
+  ],
+  'app-vak-verlies-in-de-draad': [
+    [['Op een lange, dunne kabel valt onderweg spanning weg.', 'On a long, thin cable voltage is lost on the way.'],
+      line('M20 40L220 64', 'sig') + line('M20 104H220', 'w fine') + tx(20, 30, '230 V', 'tiny') + tx(220, 56, '223 V', 'end tiny')],
+  ],
+  'app-vak-zonnepaneel-op-zijn-best': [
+    [['Per paneel een eigen kastje dat het beste punt zoekt.', 'Per panel its own box that finds the best point.'],
+      [0, 1, 2, 3].map((i) => box(20 + i * 52, 24, 44, 56, i === 1 ? 'on' : 'chip', 3) + box(32 + i * 52, 86, 20, 14, 'hot', 2)).join('')],
+  ],
 };
