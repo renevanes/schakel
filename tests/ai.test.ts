@@ -6,6 +6,7 @@ import { AI_BOUW_LESSONS, AI_BOUW_PARTS, AI_GEBRUIK_LESSONS, AI_WERELD_LESSONS, 
 import { AI_GEBRUIK_PROEVEN } from '../src/content/ai-gebruik-proeven';
 import { AI_WERELD_PROEVEN } from '../src/content/ai-wereld-proeven';
 import { AI_WERK_PROEVEN } from '../src/content/ai-werk-proeven';
+import { AI_BOUW_PROEVEN } from '../src/content/ai-bouw-proeven';
 import { currentPath, isExtra, kijkOf, pathItems, pathOf, pathProgress } from '../src/paths';
 import { START_TRAIN, START_TEST, startGuess } from '../src/ai-start';
 import { BAD_WRITE, FILE_BYTES, TARGET_TRIANGLES, TRIANGLE_STEPS, asPixels, asText, fps, gameGoal, ownerOf, writeAs } from '../src/ai-software-core';
@@ -14,14 +15,14 @@ import { BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum
 
 describe('Hoe AI werkt', () => {
   it('behoudt alle kijklessen en voegt één instaples toe met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(173);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(173);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(173);
+    expect(AI_LESSONS).toHaveLength(182);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(182);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(182);
     const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8') + readFileSync('src/ai-verhaal.ts', 'utf8') + readFileSync('src/ai-stap.ts', 'utf8') + readFileSync('src/ai-vak.ts', 'utf8') + readFileSync('src/ai-diep.ts', 'utf8') + readFileSync('src/ai-software.ts', 'utf8') + readFileSync('src/os.ts', 'utf8') + readFileSync('src/ai-praktijk.ts', 'utf8') + readFileSync('src/ai-denken.ts', 'utf8') + readFileSync('src/ai-data.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);
       /* AI goed gebruiken en AI en de wereld: sorteer- en volgordespellen uit een beschrijving in content/ai-gebruik-proeven.ts en ai-wereld-proeven.ts. */
-      if (l.widget.w in AI_GEBRUIK_PROEVEN || l.widget.w in AI_WERELD_PROEVEN || l.widget.w in AI_WERK_PROEVEN) expect({ ...AI_GEBRUIK_PROEVEN, ...AI_WERELD_PROEVEN, ...AI_WERK_PROEVEN }[l.widget.w], l.widget.w).toBeTruthy();
+      if (l.widget.w in AI_GEBRUIK_PROEVEN || l.widget.w in AI_WERELD_PROEVEN || l.widget.w in AI_WERK_PROEVEN || l.widget.w in AI_BOUW_PROEVEN) expect({ ...AI_GEBRUIK_PROEVEN, ...AI_WERELD_PROEVEN, ...AI_WERK_PROEVEN, ...AI_BOUW_PROEVEN }[l.widget.w], l.widget.w).toBeTruthy();
       else expect(src, l.widget.w).toContain('\n  ' + l.widget.w + ': ');
       expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(3);
       expect(l.quiz.length, l.slug).toBeGreaterThanOrEqual(3);
@@ -289,7 +290,7 @@ describe('AI onder de motorkap: opleiding en eindproject', () => {
     const { AI_PARTS } = await import('../src/content/ai-lessen');
     expect(AI_PARTS).toHaveLength(9);
     expect(AI_TECH_PARTS).toHaveLength(10);
-    expect(AI_BOUW_PARTS).toHaveLength(6);
+    expect(AI_BOUW_PARTS).toHaveLength(9);
     for (const [parts, lessons] of [[AI_PARTS, AI_MAIN_LESSONS], [AI_TECH_PARTS, AI_TECH_LESSONS], [AI_BOUW_PARTS, AI_BOUW_LESSONS]] as const) {
       const at = parts.map((x) => lessons.findIndex((l) => l.slug === x.first));
       expect(at[0]).toBe(0);

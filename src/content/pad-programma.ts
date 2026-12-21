@@ -344,7 +344,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
   },
   'ai-bouwen': {
     doel: ['Je begrijpt hoe een AI-toepassing gebouwd, gemeten en bewaakt wordt, van een eigen hulpje tot modellen in het groot.', 'You understand how an AI application is built, measured and watched, from your own helper to models at scale.'],
-    kort: ['Eerst het verhaal: welke hulpjes er zijn, waar ze uit bestaan en wie wat bouwt. Daarna ga je op Technisch niveau: een model meten en bijschaven, trainen en bewaken, een hulp met opzoeken en gereedschap, een agent in zijn harnas, kleine modellen en de data.', 'First the story: which helpers exist, what they are made of and who builds what. Then you go to Technical level: measuring and fine-tuning a model, training and watching it, a helper with retrieval and tools, an agent in its harness, small models and the data.'],
+    kort: ['Eerst het verhaal: welke hulpjes er zijn, waar ze uit bestaan en wie wat bouwt. Dan maak je in gewone woorden zelf een AI-hulp: een klus kiezen, hem in elkaar zetten en testen. Daarna ga je op Technisch niveau: een model meten en bijschaven, trainen en bewaken, een hulp met opzoeken en gereedschap, een agent in zijn harnas, kleine modellen en de data.', 'First the story: which helpers exist, what they are made of and who builds what. Then in plain words you make an AI helper yourself: choosing a job, putting it together and testing it. After that you go to Technical level: measuring and fine-tuning a model, training and watching it, a helper with retrieval and tools, an agent in its harness, small models and the data.'],
     intro: [
       'Dit pad is voor wie AI wil inzetten: voor je werk, je club of je eigen idee. Je leert uit welke onderdelen een AI-hulp bestaat en welke keuzes de makers maken, zonder dat je hoeft te programmeren. Daarna kijk je hoe het in het groot gaat: hoe teams meten of iets werkt, hoe modellen getraind en bewaakt worden en wat het kost.',
       'This path is for anyone who wants to put AI to work: for your job, your club or your own idea. You learn which parts an AI helper is made of and which choices the makers make, without having to program. Then you look at how it works at scale: how teams measure whether something works, how models are trained and watched and what it costs.',
@@ -357,13 +357,16 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Kiezen tussen een groot model in een rekencentrum en een klein model op je eigen toestel.', 'Choose between a large model in a data centre and a small model on your own device.'],
     ],
     zo: [
-      'Elke les heeft korte kaarten, een proefje en vragen, en alles kan op het scherm. Het verhaal is in gewone woorden. De hoofdstukken bij Verdieping zijn op Technisch niveau.',
-      'Every lesson has short cards, an experiment and questions, and everything works on screen. The story is in plain words. The chapters in Deeper are at Technical level.',
+      'Elke les heeft korte kaarten, een proefje en vragen, en alles kan op het scherm. Het verhaal en de Kern zijn in gewone woorden. De hoofdstukken bij Verdieping zijn op Technisch niveau.',
+      'Every lesson has short cards, an experiment and questions, and everything works on screen. The story and the Core are in plain words. The chapters in Deeper are at Technical level.',
     ],
     voorkennis: ['Het helpt als je Hoe AI werkt hebt gedaan, of weet wat een taalmodel en een chatbot zijn.', 'It helps if you did How AI works, or know what a language model and a chatbot are.'],
     verder: ['ai-binnen', 'beveiliging'],
     reis: [
       { titel: ['Je weet welke onderdelen een AI-hulp heeft en wie wat bouwt', 'You know which parts an AI helper has and who builds what'], hoofdstuk: '48', les: 'verhaal-ai-bouwen-wie-bouwt' },
+      { titel: ['Je kiest een klus voor een AI-hulp en weet voor wie hij is', 'You choose a job for an AI helper and know who it is for'], hoofdstuk: '60-1', les: 'ai-bouw-zelf-of-kant-en-klaar' },
+      { titel: ['Je zet een hulp in elkaar met instructies, eigen kennis en gereedschap', 'You put a helper together with instructions, own knowledge and tools'], hoofdstuk: '60-2', les: 'ai-bouw-gereedschap-geven' },
+      { titel: ['Je kijkt met vaste vragen na of je hulp werkt en neemt hem veilig in gebruik', 'You check with fixed questions whether your helper works and put it into use safely'], hoofdstuk: '60-3', les: 'ai-bouw-veilig-in-gebruik' },
       { titel: ['Je kiest hoe je een model zuinig laat rekenen', 'You choose how to let a model compute frugally'], hoofdstuk: '60-4', les: 'ai-vak-zuinig-rekenen' },
       { titel: ['Je weet hoe makers een model na de uitrol bewaken', 'You know how makers watch a model after rollout'], hoofdstuk: '60-5', les: 'ai-vak-schaal-bewaken' },
       { titel: ['Je rekent uit wat een AI-hulp kost en waar hij draait', 'You work out what an AI helper costs and where it runs'], hoofdstuk: '60-11', les: 'ai-vak-praktijk-kosten-en-zelf-draaien' },
@@ -373,6 +376,9 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     ],
     vragen: {
       '48': ['Wat heb je nodig om met AI iets te bouwen?', 'What do you need to build something with AI?'],
+      '60-1': ['Welke klus past bij een eigen AI-hulp, en voor wie maak je hem?', 'Which job suits your own AI helper, and who do you make it for?'],
+      '60-2': ['Hoe zet je een AI-hulp in elkaar die doet wat je bedoelt?', 'How do you put together an AI helper that does what you mean?'],
+      '60-3': ['Hoe weet je of je hulp goed werkt, en hoe houd je hem veilig?', 'How do you know whether your helper works well, and how do you keep it safe?'],
       '60-4': ['Hoe weet je of een model goed genoeg is, en hoe maak je het beter of zuiniger?', 'How do you know whether a model is good enough, and how do you make it better or more frugal?'],
       '60-5': ['Wat komt er kijken bij een model voor miljoenen gebruikers?', 'What does a model for millions of users involve?'],
       '60-11': ['Hoe bouw je een AI-hulp die opzoekt, iets doet en die je kunt meten?', 'How do you build an AI helper that looks things up, does things and can be measured?'],
