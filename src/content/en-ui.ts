@@ -12,6 +12,7 @@ import { UI_VERDIEPING } from './en-ui-verdieping';
 import { UI_AI_SCHAAL } from './en-ui-ai-schaal';
 import { UI_AI_DIEP } from './en-ui-ai-diep';
 import { UI_BIBLIOTHEEK } from './en-ui-bibliotheek';
+import { UI_AI_START } from './en-ui-ai-start';
 import { UI_QUANTUM } from './en-ui-quantum';
 import { UI_INSTUREN } from './en-ui-insturen';
 import { UI_LEZEN } from './en-ui-lezen';
@@ -30,6 +31,7 @@ export const ui: Record<string, string> = {
   ...UI_AI_SCHAAL,
   ...UI_AI_DIEP,
   ...UI_BIBLIOTHEEK,
+  ...UI_AI_START,
   ...UI_QUANTUM,
   ...UI_INSTUREN,
   ...UI_LEZEN,

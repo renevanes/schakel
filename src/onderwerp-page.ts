@@ -7,7 +7,7 @@
 import { C, store, view } from './shared';
 import { lang, t } from './i18n';
 import { icon as btnIcon } from './icons';
-import { PATHS, pathItems, pathTabs, type PathDef } from './paths';
+import { PATHS, pathItems, pathTabs, routeMaat, routeProgress, type PathDef } from './paths';
 import { EXTRA, ONDERWERPEN, PER_HOOFDSTUK, type OnderwerpKey } from './content/onderwerpen';
 import { START_ONDERWERPEN, type StartOnderwerp } from './content/start-onderwerpen';
 import { LEER_ROUTES, routeOf } from './content/leerroutes';
@@ -16,6 +16,8 @@ import { questionArt } from './start-art';
 import { questionCard } from './start-questions';
 import { routeCard } from './route-page';
 import { pathCard } from './pages';
+import { AI_INGANGEN, type AiIngang } from './content/ai-ingangen';
+
 
 const wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 const lessen = (n: number): string => n + (n === 1 ? t(' les') : t(' lessen'));
@@ -54,6 +56,29 @@ export function onderwerpTegels(): string {
     '<a class="series-all" href="#zoeken">' + btnIcon('search') + t('Zoek een les') + btnIcon('next') + '</a></div></section>';
 }
 
+/** Hoeveel lessen achter een ingang van Alles over AI zitten. */
+function ingangTel(i: AiIngang): number {
+  if ('route' in i.bron) { const r = routeOf(i.bron.route); return r ? routeProgress(C, store, r, routeMaat(r.key)).total : 0; }
+  const b = i.bron, p = PATHS.find((x) => x.key === b.pad);
+  return p ? pathTabs(C, p).filter((x) => b.hoofdstukken.some((h) => x.id.startsWith(h))).reduce((n, x) => n + x.list.length, 0) : 0;
+}
+
+/** De vijf ingangen van Alles over AI, één per soort bezoeker. */
+function aiIngangen(): string {
+  return '<ul class="ai-ingangen">' + AI_INGANGEN.map((i) => '<li><a class="ai-ingang" href="' + i.href + '"><span class="ai-ingang-ic">' + btnIcon(i.icon) + '</span>' +
+    '<span class="ai-ingang-tekst"><b>' + wd(i.titel) + '</b><small>' + wd(i.voorWie) + '</small></span>' +
+    '<span class="ai-ingang-tel">' + lessen(ingangTel(i)) + btnIcon('next') + '</span></a></li>').join('') + '</ul>';
+}
+
+/** Start: Alles over AI, direct onder de kop (keuze Rene, 21 dec 2026). */
+export function aiBlok(): string {
+  const n = lessenPerOnderwerp().get('ai') ?? 0;
+  return '<section class="ai-start pad-ai" aria-labelledby="ai-start-title"><div class="ai-start-kop"><p class="kicker">' + t('Alles over AI') + '</p>' +
+    '<h2 class="sec-title" id="ai-start-title">' + t('Leer AI echt begrijpen') + '</h2>' +
+    '<p class="sec-lead">' + n + t(' lessen, van je eerste vraag aan een chatbot tot hoe een taalmodel van binnen rekent. Kies waar je begint.') + '</p>' +
+    '<a class="series-all" href="#onderwerp-ai">' + btnIcon('list') + t('Alle AI-lessen') + btnIcon('next') + '</a></div>' + aiIngangen() + '</section>';
+}
+
 /** #onderwerp-<key>: de vragen, paden, hoofdstukken en routes van één onderwerp. */
 export function renderOnderwerp(key: string): void {
   const o = START_ONDERWERPEN.find((x) => x.key === key);
@@ -72,6 +97,7 @@ export function renderOnderwerp(key: string): void {
   view.innerHTML = '<a class="back" href="#start">' + t('← Start') + '</a>' +
     '<section class="stack ow-head pad-' + o.kleur + '"><p class="kicker">' + t('Onderwerp') + ' · ' + lessen(tel) + '</p><h1>' + wd(info.title) + '</h1><p class="lead">' + wd(info.sub) + '</p>' +
       '<a class="series-all ow-lib" href="#leren?onderwerp=' + o.key + '">' + btnIcon('search') + t('Alle lessen hierover') + btnIcon('next') + '</a></section>' +
+    (o.key === 'ai' ? '<section class="stack pad-ai"><h2>' + t('Waar begin je?') + '</h2>' + aiIngangen() + '</section>' : '') +
     '<section class="stack"><h2>' + (o.vragen.length ? t('Begin met een vraag') : t('Begin hier')) + '</h2><ul class="sq-grid ow-vragen">' + vragen + '</ul></section>' +
     (paden ? '<section class="stack"><h2>' + t('Paden') + '</h2><p class="sec-lead">' + t('Een pad begint bij het begin en bouwt les voor les op.') + '</p><ul class="path-cards more-paths">' + paden + '</ul></section>' : '') +
     (hoofdstukken ? '<section class="stack"><h2>' + t('Hoofdstukken') + '</h2><p class="sec-lead">' + t('Hoofdstukken over dit onderwerp uit de paden.') + '</p><ul class="ow-chs">' + hoofdstukken + '</ul></section>' : '') +
