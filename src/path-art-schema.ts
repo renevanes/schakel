@@ -43,6 +43,11 @@ export const PAD_SCHEMA: Record<string, () => string> = {
     <path d="M44 30l-18 32h36ZM156 30l-18 32h36Z" fill="${F}"/>${m(44, 56, t('nut'), 'middle', A, 7.5, 700)}${m(156, 56, t('kosten'), 'middle', P, 7.5, 700)}
     ${m(44, 76, t('tijd, hulp'), 'middle', M, 7)}${m(156, 76, t('stroom, water'), 'middle', M, 7)}
     ${m(100, 110, t('≈ 0,3 Wh per vraag'), 'middle', A, 7.5, 700)}`,
+  /* Een werkstroom: AI maakt een concept, de mens kijkt na en beslist. */
+  'ai-werk': () => `${label(4, 40, 46, 24, t('taak'))}${arrow(50, 52, 66)}${label(68, 40, 52, 24, t('AI-concept'), true)}${arrow(120, 52, 136)}${label(138, 40, 58, 24, t('jij kijkt na'))}
+    <path d="M167 64v24H95V64" stroke="${M}" stroke-dasharray="3 2"/><path d="M92 67l3-3 3 3" stroke="${M}"/>
+    ${m(131, 100, t('niet goed: opnieuw'), 'middle', M, 7)}${m(100, 26, t('mens beslist, AI helpt'), 'middle', A, 7.5, 700)}
+    ${m(100, 114, t('tijd gewonnen − tijd nakijken'), 'middle', P, 7.5)}`,
   /* Een aandachtsmatrix: hoe sterk elk woord op elk ander woord let. */
   'ai-binnen': () => { const w = [t('de'), t('kat'), t('zit')]; const a = [[.9, .1, 0], [.3, .7, 0], [.1, .6, .3]];
     return `${w.map((s, i) => m(46, 46 + i * 18, s, 'end', P, 7.5) + m(60 + i * 18 + 8, 30, s, 'middle', P, 7.5)).join('')}
