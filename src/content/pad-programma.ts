@@ -196,7 +196,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
   },
   'ai-binnen': {
     doel: ['Je begrijpt hoe een AI-model van binnen rekent en leert, van één leerstap tot een taalmodel dat eerst nadenkt.', 'You understand how an AI model calculates and learns inside, from one learning step to a language model that thinks first.'],
-    kort: ['Eerst het verhaal: een model is een berg getallen. Dan kijk je van dichtbij hoe een netwerk leert en hoe een taalmodel met woorden rekent. Bij Verdieping ga je tot op Technisch niveau: wiskunde, leren door te spelen, beelden maken, nadenken, zien en horen, en veilig houden.', 'First the story: a model is a mountain of numbers. Then you look up close at how a network learns and how a language model calculates with words. In Deeper you go down to Technical level: maths, learning by playing, making images, thinking, seeing and hearing, and keeping it safe.'],
+    kort: ['Eerst het verhaal: een model is een berg getallen. Dan kijk je van dichtbij hoe een netwerk leert en hoe een taalmodel met woorden rekent. Bij Verdieping ga je tot op Technisch niveau: wiskunde, leren door te spelen, beelden maken, nadenken, zien en horen, veilig houden, in een model kijken en lange teksten.', 'First the story: a model is a mountain of numbers. Then you look up close at how a network learns and how a language model calculates with words. In Deeper you go down to Technical level: maths, learning by playing, making images, thinking, seeing and hearing, keeping it safe, looking inside a model and long texts.'],
     intro: [
       'Dit pad is voor wie wil weten wat er écht in een AI-model gebeurt. Je begint bij de getallen: hoe een netwerk zijn fout meet, bergaf loopt naar een beter antwoord en die fout terugrekent door zijn lagen. Daarna zie je hoe woorden getallen worden, hoe aandacht werkt en hoe een transformerblok in elkaar zit. Wie verder wil, gaat bij Verdieping tot op Technisch niveau.',
       'This path is for anyone who wants to know what really happens inside an AI model. You start with the numbers: how a network measures its error, walks downhill to a better answer and passes that error back through its layers. Then you see how words become numbers, how attention works and how a transformer block is built. If you want more, you go down to Technical level in Deeper.',
@@ -226,6 +226,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je ziet hoe onderzoekers in een model kijken', 'You see how researchers look inside a model'], hoofdstuk: '17-10', les: 'ai-vak-in-het-model-kijken' },
       { titel: ['Je weet wanneer nadenken helpt en waar het tekortschiet', 'You know when thinking helps and where it falls short'], hoofdstuk: '17-12', les: 'ai-vak-denken-waar-denken-tekortschiet' },
       { titel: ['Je weet waar een kijkend model goed en slecht in is', 'You know what a looking model is good and bad at'], hoofdstuk: '17-14', les: 'ai-vak-zien-waar-kijken-misgaat' },
+      { titel: ['Je weet hoe onderzoekers begrippen en gedachtes in een model terugvinden', 'You know how researchers find concepts and thoughts back in a model'], hoofdstuk: '17-17', les: 'ai-vak-licht-wat-het-oplevert' },
+      { titel: ['Je weet waarom lange teksten duur zijn en hoe makers dat oplossen', 'You know why long texts are expensive and how makers solve that'], hoofdstuk: '17-18', les: 'ai-vak-lang-andere-bouwplannen' },
     ],
     vragen: {
       '47': ['Wat zit er eigenlijk in een AI-model?', 'What is actually inside an AI model?'],
@@ -239,6 +241,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '17-10': ['Hoe houden makers een model veilig en behulpzaam?', 'How do makers keep a model safe and helpful?'],
       '17-12': ['Wat verandert er als een model eerst nadenkt?', 'What changes when a model thinks first?'],
       '17-14': ['Hoe kan een taalmodel kijken en luisteren?', 'How can a language model look and listen?'],
+      '17-17': ['Hoe kijk je in een model om te zien waarom het iets doet?', 'How do you look inside a model to see why it does something?'],
+      '17-18': ['Waarom kost een lange tekst zoveel, en hoe kan het zuiniger?', 'Why does a long text cost so much, and how can it be more economical?'],
     },
   },
   'ai-gebruiken': {

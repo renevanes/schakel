@@ -479,6 +479,20 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel tegels passen er in de breedte, en hoeveel in de hoogte?', 'How many tiles fit across, and how many down?'], ['1024 ÷ 32 = 32 en 768 ÷ 32 = 24.', '1024 ÷ 32 = 32 and 768 ÷ 32 = 24.']],
     uitwerking: ['32 tegels breed en 24 hoog: 32 × 24 = 768 tokens. Een foto kost zo evenveel plek in het venster als een paar bladzijden tekst.', '32 tiles across and 24 down: 32 × 24 = 768 tokens. A photo takes as much room in the window as a few pages of text.'],
   },
+  'ai-binnen/17-17': {
+    titel: ['Hoeveel staan er aan?', 'How many are on?'],
+    vraag: ['Een woordenboek heeft 4 miljoen kenmerken. Per woordstukje staan er gemiddeld 50 aan. Je bekijkt een tekst van 2000 woordstukjes. Hoeveel keer staat er in totaal een kenmerk aan?', 'A dictionary has 4 million features. On average 50 are on per token. You look at a text of 2000 tokens. How many times in total is a feature on?'],
+    antwoord: 100000, eenheid: ['keer', 'times'],
+    hints: [['Het aantal kenmerken in het woordenboek doet er niet toe.', 'The number of features in the dictionary does not matter.'], ['50 keer 2000.', '50 times 2000.']],
+    uitwerking: ['50 × 2000 = 100000 keer. Dat is veel minder dan 4 miljoen × 2000, en daardoor zijn de kenmerken te lezen: per woordstukje kijk je maar naar een handvol. De getallen zijn een voorbeeld.', '50 × 2000 = 100000 times. That is far fewer than 4 million × 2000, which is why the features can be read: per token you only look at a handful. The numbers are an example.'],
+  },
+  'ai-binnen/17-18': {
+    titel: ['Hoe groot wordt het geheugen?', 'How big does the memory get?'],
+    vraag: ['Een model bewaart 128 kilobyte per woordstukje in zijn aandachtsgeheugen. Je plakt een tekst van 64000 woordstukjes in het gesprek. Reken met 1 megabyte = 1024 kilobyte. Hoeveel megabyte is het geheugen dan?', 'A model stores 128 kilobytes per token in its attention memory. You paste a text of 64000 tokens into the conversation. Use 1 megabyte = 1024 kilobytes. How many megabytes is the memory then?'],
+    antwoord: 8000, eenheid: ['megabyte', 'megabytes'],
+    hints: [['Reken eerst het aantal kilobyte uit.', 'First work out the number of kilobytes.'], ['128 × 64000, en dan delen door 1024.', '128 × 64000, and then divide by 1024.']],
+    uitwerking: ['128 × 64000 = 8192000 kilobyte. Gedeeld door 1024 is dat 8000 megabyte, bijna 8 gigabyte, alleen voor dit ene gesprek. De getallen zijn een voorbeeld.', '128 × 64000 = 8192000 kilobytes. Divided by 1024 that is 8000 megabytes, almost 8 gigabytes, just for this one conversation. The numbers are an example.'],
+  },
   /* ---------- AI bouwen en inzetten (keuze Rene, 21 dec 2026) ---------- */
 
 
