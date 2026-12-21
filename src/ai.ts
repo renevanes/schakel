@@ -7,6 +7,7 @@ import { AI_GEBRUIK_PROEVEN } from './content/ai-gebruik-proeven';
 import { AI_WERELD_PROEVEN } from './content/ai-wereld-proeven';
 import { AI_WERK_PROEVEN } from './content/ai-werk-proeven';
 import { AI_BOUW_PROEVEN } from './content/ai-bouw-proeven';
+import { AI_MEER_PROEVEN } from './content/ai-meer-proeven';
 import { proefSpel } from './proef-spel';
 import type { Words } from './content/pc-lessen';
 import { BIKE, CHATBOT_START, CHATBOT_STEPS, CORPUS, FIT_TEST, FIT_TRAIN, INPUTS2, INPUTS3, LAYER_MAX, LAYER_MIN, LAYER_START, PIXEL_THRESHOLD, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, layerNet, pixelFires, pixelSum, pixelWeights, xor, type Shape, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, fires, followers, learnStep, learnedRight, majority, neuronSum, osStats, runLines, schedule, type Bin, type Op, type Task } from './ai-core';
@@ -280,14 +281,15 @@ const WIDGETS: Record<string, Widget> = {
 };
 
 const AI_SET: KijkSet = {
-  lessons: AI_MAIN_LESSONS, chapter: AI_CHAPTER, home: '#pad-ai', widgets: WIDGETS, tryFirst: AI_FIRST,
+  lessons: AI_MAIN_LESSONS, chapter: AI_CHAPTER, home: '#pad-ai', tryFirst: AI_FIRST,
+  widgets: { ...WIDGETS, ...Object.fromEntries(Object.entries(AI_MEER_PROEVEN).map(([k, p]) => [k, proefSpel(p)])) },
   cover: () => '',
   end: t('Je hebt de kern gedaan. Vergelijk je model met nieuwe tekeningen of kies een hoofdstuk bij Verdieping.'),
 };
 const AI_TECH_SET: KijkSet = { ...AI_SET, lessons: AI_TECH_LESSONS, chapter: AI_TECH_CHAPTER, home: '#pad-ai-binnen', tryFirst: undefined,
   end: t('Je hebt AI van binnen bekeken. Kies een ander hoofdstuk of ga verder met AI bouwen en inzetten.') };
 const AI_BOUW_SET: KijkSet = { ...AI_SET, lessons: AI_BOUW_LESSONS, chapter: AI_BOUW_CHAPTER, home: '#pad-ai-bouwen', tryFirst: undefined,
-  widgets: { ...WIDGETS, ...Object.fromEntries(Object.entries(AI_BOUW_PROEVEN).map(([k, p]) => [k, proefSpel(p)])) },
+  widgets: { ...AI_SET.widgets, ...Object.fromEntries(Object.entries(AI_BOUW_PROEVEN).map(([k, p]) => [k, proefSpel(p)])) },
   end: t('Je weet nu hoe AI gebouwd, gemeten en ingezet wordt. Kies een ander hoofdstuk of kijk in AI van binnen.') };
 const AI_GEBRUIK_SET: KijkSet = { ...AI_SET, lessons: AI_GEBRUIK_LESSONS, chapter: AI_GEBRUIK_CHAPTER, home: '#pad-ai-gebruiken', tryFirst: undefined,
   widgets: Object.fromEntries(Object.entries(AI_GEBRUIK_PROEVEN).map(([k, p]) => [k, proefSpel(p)])),
