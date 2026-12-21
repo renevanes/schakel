@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.73",
+    "date": "2026-12-21",
+    "changes": [
+      "Het pad AI van binnen heeft twee nieuwe Technische hoofdstukken met acht lessen: een model doorgelicht (kenmerken, gedachtes volgen) en lange teksten (aandachtsgeheugen, kosten, venster oprekken, andere bouwplannen)."
+    ]
+  },
+  {
     "version": "1.72",
     "date": "2026-12-21",
     "changes": [
