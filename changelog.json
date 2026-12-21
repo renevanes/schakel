@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.68",
+    "date": "2026-12-21",
+    "changes": [
+      "Het pad AI bouwen en inzetten heeft een nieuwe Kern in gewone woorden: negen lessen over een eigen AI-hulp bedenken, in elkaar zetten, testen en veilig in gebruik nemen."
+    ]
+  },
+  {
     "version": "1.67",
     "date": "2026-12-21",
     "changes": [
