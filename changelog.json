@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.66",
+    "date": "2026-12-21",
+    "changes": [
+      "Bij Technisch tekenen de plaatjes van paden en routes een schema: de onderdelen benoemd, met een getal of formule erbij.",
+      "Ook de tekeningen in de lessen en bij de begrippen gaan mee: dikkere lijnen bij Gewone woorden, dun op ruitjespapier bij Technisch."
+    ]
+  },
+  {
     "version": "1.65",
     "date": "2026-12-21",
     "changes": [
