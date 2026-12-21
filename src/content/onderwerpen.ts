@@ -33,6 +33,7 @@ export const PER_HOOFDSTUK: Record<PathKey, Record<string, OnderwerpKey[]>> = {
   maken: { '*': ['apparaten', 'software'], 19: ['software'], bordje: ['software'], 32: ['software'], 33: ['software'], data: ['data', 'apparaten'], esp32: ['apparaten', 'netwerk'], 'esp32-huis': ['apparaten', 'netwerk'], binnen: ['apparaten', 'software'] },
   ai: { '*': ['ai'] },
   'ai-gebruiken': { '*': ['ai'] },
+  'ai-wereld': { '*': ['ai'] },
   'ai-binnen': { '*': ['ai'] },
   'ai-bouwen': { '*': ['ai'] },
   samenstellen: { '*': ['apparaten'] },

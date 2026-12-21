@@ -15,6 +15,8 @@ import { LESSEN as VERHAAL_AI_BINNEN } from '../lessen/ai/verhaal-binnen';
 import { LESSEN as VERHAAL_AI_BOUWEN } from '../lessen/ai/verhaal-bouwen';
 import { LESSEN as VERHAAL_AI_GEBRUIKEN } from '../lessen/ai/verhaal-gebruiken';
 import { AI_GEBRUIK_LESSEN } from '../lessen/ai/gebruiken';
+import { LESSEN as VERHAAL_AI_WERELD } from '../lessen/ai/verhaal-wereld';
+import { AI_WERELD_LESSEN } from '../lessen/ai/wereld';
 import { DIEP_LESSEN, GESCHIEDENIS_LESSEN, IDEEEN_LESSEN, PC_LESSEN, REKEN_LESSEN, SOFTWARE_LESSEN, TOEKOMST_LESSEN, VAK_LESSEN, VERHAAL_LESSEN } from '../lessen/computer';
 import { kernVan } from '../lessen/les';
 import { LESSEN as BOUWLESSEN } from '../lessen/computer/bouw';
@@ -55,6 +57,8 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...kernVan(AI_BOUW_LESSEN),
   ...kernVan(AI_GEBRUIK_LESSEN),
   ...kernVan(VERHAAL_AI_GEBRUIKEN),
+  ...kernVan(AI_WERELD_LESSEN),
+  ...kernVan(VERHAAL_AI_WERELD),
   ...kernVan(VERHAAL_AI_BINNEN),
   ...kernVan(VERHAAL_AI_BOUWEN),
   ...kernVan(VERHAAL_LESSEN),

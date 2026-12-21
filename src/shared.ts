@@ -127,6 +127,16 @@ const ICONS: Record<string, string> = {
   sound: '<path d="M6 15h6l8-7v24l-8-7H6zM26 14a8 8 0 0 1 0 12M30 9a15 15 0 0 1 0 22"/>',
   /* Een atoom: een kern met drie banen eromheen, voor Natuurkunde achter techniek. */
   atom: '<circle cx="20" cy="20" r="2"/><ellipse cx="20" cy="20" rx="15" ry="6"/><ellipse cx="20" cy="20" rx="15" ry="6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="15" ry="6" transform="rotate(-60 20 20)"/>',
+  /* Een chip met pootjes aan vier kanten, voor Elektronica en digitale techniek. */
+  chip: '<rect x="12" y="12" width="16" height="16" rx="2"/><path d="M16 6v6M20 6v6M24 6v6M16 28v6M20 28v6M24 28v6M6 16h6M6 20h6M6 24h6M28 16h6M28 20h6M28 24h6"/>',
+  /* Een bliksem, voor Energie. */
+  bolt: '<path d="M23 4L9 23h10l-2 13 14-19H21z"/>',
+  /* Een weegschaal, voor Wiskunde. */
+  scales: '<path d="M20 6v28M13 34h14M7 11h26M7 11l-5 11a5 5 0 0 0 10 0zM33 11l-5 11a5 5 0 0 0 10 0z"/>',
+  /* Een tekstballon met drie puntjes, voor AI goed gebruiken. */
+  chat: '<path d="M7 9h26v17H17l-8 6v-6H7z"/><path d="M14 17.5h.01M20 17.5h.01M26 17.5h.01"/>',
+  /* Een wereldbol met lengte- en breedtelijnen, voor AI en de wereld. */
+  globe: '<circle cx="20" cy="20" r="14"/><path d="M6 20h28M20 6c-5 4-7 9-7 14s2 10 7 14M20 6c5 4 7 9 7 14s-2 10-7 14M9 12h22M9 28h22"/>',
   plant: '<path d="M20 35V19M20 24c-6 0-10-4-10-10 6 0 10 4 10 10zM20 19c0-6 4-10 10-10 0 6-4 10-10 10zM12 35h16"/>',
 };
 export const icon = (name: string): string => '<svg class="icon" viewBox="0 0 40 40" aria-hidden="true">' + (ICONS[name] ?? '') + '</svg>';

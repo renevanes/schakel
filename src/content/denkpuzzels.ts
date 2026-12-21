@@ -462,6 +462,34 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     uitwerking: ['32 tegels breed en 24 hoog: 32 × 24 = 768 tokens. Een foto kost zo evenveel plek in het venster als een paar bladzijden tekst.', '32 tiles across and 24 down: 32 × 24 = 768 tokens. A photo takes as much room in the window as a few pages of text.'],
   },
   /* ---------- AI bouwen en inzetten (keuze Rene, 21 dec 2026) ---------- */
+  'ai-wereld/62-1': {
+    titel: ['Fouten per groep', 'Mistakes per group'],
+    vraag: ['Een model beoordeelt 1000 aanvragen van groep A en 200 van groep B. Het maakt 50 fouten bij A en 30 bij B. Hoeveel procent fouten maakt het bij groep B?', 'A model assesses 1000 applications from group A and 200 from group B. It makes 50 mistakes with A and 30 with B. What percentage of mistakes does it make with group B?'],
+    antwoord: 15, eenheid: ['procent', 'per cent'],
+    hints: [['Deel het aantal fouten door het aantal aanvragen van die groep.', 'Divide the number of mistakes by the number of applications of that group.'], ['30 gedeeld door 200.', '30 divided by 200.']],
+    uitwerking: ['30 ÷ 200 = 0,15, dus 15 procent. Bij groep A is het 50 ÷ 1000 = 5 procent. Samen lijkt het model maar 80 fouten op 1200 te maken, bijna 7 procent, maar groep B krijgt drie keer zo vaak een fout. Daarom meet je per groep.', '30 ÷ 200 = 0.15, so 15 per cent. With group A it is 50 ÷ 1000 = 5 per cent. Together the model seems to make only 80 mistakes in 1200, almost 7 per cent, but group B gets a mistake three times as often. That is why you measure per group.'],
+  },
+  'ai-wereld/62-2': {
+    titel: ['Tijd voor andere taken', 'Time for other tasks'],
+    vraag: ['Iemand werkt 40 uur per week. 10 uur daarvan gaat op aan mails en verslagen. AI maakt dat werk 60 procent sneller. Hoeveel uur per week komt er vrij?', 'Someone works 40 hours a week. 10 hours of that go on emails and reports. AI makes that work 60 per cent faster. How many hours a week are freed up?'],
+    antwoord: 6, eenheid: ['uur', 'hours'],
+    hints: [['Alleen de 10 uur mails en verslagen worden sneller.', 'Only the 10 hours of emails and reports get faster.'], ['60 procent van 10 uur.', '60 per cent of 10 hours.']],
+    uitwerking: ['60% van 10 uur = 6 uur. De andere 30 uur werk veranderen niet. Zo neemt AI taken over, geen hele baan: de vraag is wat er met die 6 uur gebeurt.', '60% of 10 hours = 6 hours. The other 30 hours of work do not change. That is how AI takes over tasks, not a whole job: the question is what happens to those 6 hours.'],
+  },
+  'ai-wereld/62-3': {
+    titel: ['Vragen en een waterkoker', 'Questions and a kettle'],
+    vraag: ['Eén vraag aan een chatbot kost ongeveer 0,3 wattuur. Eén keer water koken in een waterkoker kost ongeveer 100 wattuur. Rond af op hele vragen. Hoeveel vragen kosten samen evenveel als één keer water koken?', 'One question to a chatbot costs about 0.3 watt-hours. Boiling water once in a kettle costs about 100 watt-hours. Round to whole questions. How many questions together cost as much as boiling water once?'],
+    antwoord: 333, eenheid: ['vragen', 'questions'],
+    hints: [['Deel het verbruik van de waterkoker door dat van één vraag.', 'Divide the kettle’s use by that of one question.'], ['100 gedeeld door 0,3.', '100 divided by 0.3.']],
+    uitwerking: ['100 ÷ 0,3 ≈ 333 vragen. Voor jou alleen is dat weinig. Maar bij een miljard vragen per dag is het samen ongeveer 300 megawattuur per dag, zoveel als tienduizenden huishoudens. Beeld en video kosten per stuk veel meer.', '100 ÷ 0.3 ≈ 333 questions. For you alone that is little. But with a billion questions a day it adds up to about 300 megawatt-hours a day, as much as tens of thousands of households. Images and video cost much more per item.'],
+  },
+  'ai-wereld/62-4': {
+    titel: ['Een boete uitrekenen', 'Working out a fine'],
+    vraag: ['Een bedrijf met een wereldwijde jaaromzet van 2 miljard euro overtreedt een verbod uit de AI-verordening. De boete is hooguit 7 procent van de omzet of 35 miljoen euro, wat het hoogst is. Hoeveel miljoen euro kan de boete hooguit zijn?', 'A company with a worldwide annual turnover of 2 billion euros breaks a ban in the AI Act. The fine is at most 7 per cent of turnover or 35 million euros, whichever is higher. How many million euros can the fine be at most?'],
+    antwoord: 140, eenheid: ['miljoen euro', 'million euros'],
+    hints: [['Reken 7 procent van 2000 miljoen uit.', 'Work out 7 per cent of 2000 million.'], ['Vergelijk de uitkomst met 35 miljoen en neem de grootste.', 'Compare the result with 35 million and take the larger.']],
+    uitwerking: ['7% van 2000 miljoen = 140 miljoen euro. Dat is meer dan 35 miljoen, dus de boete kan tot 140 miljoen euro oplopen. Voor grote bedrijven telt het percentage, zodat een boete ook voor hen pijn doet.', '7% of 2000 million = 140 million euros. That is more than 35 million, so the fine can reach 140 million euros. For large companies the percentage counts, so that a fine hurts them too.'],
+  },
   'ai-gebruiken/61-1': {
     titel: ['Vragen tellen', 'Counting questions'],
     vraag: ['Een vage vraag kost je gemiddeld 4 rondes heen en weer voor het antwoord past, een duidelijke vraag 1 ronde. Elke ronde kost 2 minuten. Hoeveel minuten scheelt een duidelijke vraag bij 10 vragen per week?', 'A vague question costs you on average 4 rounds back and forth before the answer fits, a clear question 1 round. Each round takes 2 minutes. How many minutes does a clear question save with 10 questions a week?'],

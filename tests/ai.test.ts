@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
-import { AI_BOUW_LESSONS, AI_BOUW_PARTS, AI_GEBRUIK_LESSONS, AI_CHAPTER_ID, AI_START, AI_LESSONS, AI_MAIN_LESSONS, AI_TECH_CHAPTER_ID, AI_TECH_LESSONS, AI_TECH_PARTS, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from '../src/content/ai-lessen';
+import { AI_BOUW_LESSONS, AI_BOUW_PARTS, AI_GEBRUIK_LESSONS, AI_WERELD_LESSONS, AI_CHAPTER_ID, AI_START, AI_LESSONS, AI_MAIN_LESSONS, AI_TECH_CHAPTER_ID, AI_TECH_LESSONS, AI_TECH_PARTS, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from '../src/content/ai-lessen';
 import { AI_GEBRUIK_PROEVEN } from '../src/content/ai-gebruik-proeven';
+import { AI_WERELD_PROEVEN } from '../src/content/ai-wereld-proeven';
 import { currentPath, isExtra, kijkOf, pathItems, pathOf, pathProgress } from '../src/paths';
 import { START_TRAIN, START_TEST, startGuess } from '../src/ai-start';
 import { BAD_WRITE, FILE_BYTES, TARGET_TRIANGLES, TRIANGLE_STEPS, asPixels, asText, fps, gameGoal, ownerOf, writeAs } from '../src/ai-software-core';
@@ -12,14 +13,14 @@ import { BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum
 
 describe('Hoe AI werkt', () => {
   it('behoudt alle kijklessen en voegt één instaples toe met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(149);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(149);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(149);
+    expect(AI_LESSONS).toHaveLength(161);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(161);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(161);
     const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8') + readFileSync('src/ai-verhaal.ts', 'utf8') + readFileSync('src/ai-stap.ts', 'utf8') + readFileSync('src/ai-vak.ts', 'utf8') + readFileSync('src/ai-diep.ts', 'utf8') + readFileSync('src/ai-software.ts', 'utf8') + readFileSync('src/os.ts', 'utf8') + readFileSync('src/ai-praktijk.ts', 'utf8') + readFileSync('src/ai-denken.ts', 'utf8') + readFileSync('src/ai-data.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);
-      /* AI goed gebruiken: sorteer- en volgordespellen uit een beschrijving in content/ai-gebruik-proeven.ts. */
-      if (l.widget.w in AI_GEBRUIK_PROEVEN) expect(AI_GEBRUIK_PROEVEN[l.widget.w], l.widget.w).toBeTruthy();
+      /* AI goed gebruiken en AI en de wereld: sorteer- en volgordespellen uit een beschrijving in content/ai-gebruik-proeven.ts en ai-wereld-proeven.ts. */
+      if (l.widget.w in AI_GEBRUIK_PROEVEN || l.widget.w in AI_WERELD_PROEVEN) expect({ ...AI_GEBRUIK_PROEVEN, ...AI_WERELD_PROEVEN }[l.widget.w], l.widget.w).toBeTruthy();
       else expect(src, l.widget.w).toContain('\n  ' + l.widget.w + ': ');
       expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(3);
       expect(l.quiz.length, l.slug).toBeGreaterThanOrEqual(3);
@@ -52,7 +53,7 @@ describe('Hoe AI werkt', () => {
     for (const slug of slugs) expect(kijkOf(slug)?.id).toBe(SOFTWARE_CHAPTER_ID);
     expect(chapters.every((l) => isExtra(p, l))).toBe(true);
     expect(pathProgress(nl, { done: { [slugs[0]]: true } }, p).extra.done).toBe(1);
-    expect([...AI_MAIN_LESSONS, ...AI_TECH_LESSONS, ...AI_BOUW_LESSONS, ...AI_GEBRUIK_LESSONS, ...SOFTWARE_LESSONS].map((l) => l.slug).sort()).toEqual(AI_LESSONS.map((l) => l.slug).sort());
+    expect([...AI_MAIN_LESSONS, ...AI_TECH_LESSONS, ...AI_BOUW_LESSONS, ...AI_GEBRUIK_LESSONS, ...AI_WERELD_LESSONS, ...SOFTWARE_LESSONS].map((l) => l.slug).sort()).toEqual(AI_LESSONS.map((l) => l.slug).sort());
   });
   it('de proefjes van Van computer tot software kloppen: één rij bytes, een muur om elke app, en alleen de videokaart haalt het doel', () => {
     expect(asText(FILE_BYTES)).toBe('Robot!');

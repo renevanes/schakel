@@ -159,6 +159,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   10: ['How AI works', 'How a computer learns from examples, from one neuron to a chatbot'],
   16: ['From computer to software', 'How words become instructions, apps share one processor and a game draws a world'],
   17: ['AI from the inside', 'From measuring mistakes to attention in a language model, reasoning models and the maths under AI'],
+  62: ['AI and the world', 'Fairness, work and money, what AI costs the planet, and the rules and who holds power'],
   61: ['Using AI well', 'Asking clearly, checking answers, staying safe and learning and making smartly with AI'],
   60: ['Building and deploying AI', 'Measuring, training and watching a model, building an assistant with it, and running it small or at scale'],
   6: ['Own chips', 'Build what is inside a block yourself'],

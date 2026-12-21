@@ -76,6 +76,13 @@ const ART: Record<Exclude<PadKleur, 'maken'>, string> = {
     '<circle cx="112" cy="88" r="11" fill="#2f9e57"/><path d="M106 88l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
     '<circle cx="168" cy="62" r="20" fill="none" stroke="#2b3640" stroke-width="5"/><path d="M182 77l16 16" stroke="#2b3640" stroke-width="7" stroke-linecap="round"/>' +
     leds([168], 62, ['#ffc23a']),
+  /* AI en de wereld: een wereldbol met een weegschaal ervoor. */
+  'ai-wereld':
+    '<circle cx="84" cy="62" r="44" fill="#fbefe8" stroke="#a0522d" stroke-width="2.5"/>' +
+    '<path d="M40 62h88M84 18c-14 12-20 27-20 44s6 32 20 44M84 18c14 12 20 27 20 44s-6 32-20 44M48 40h72M48 84h72" fill="none" stroke="#a0522d" stroke-width="1.6" opacity=".7"/>' +
+    '<path d="M168 30v66M150 104h36M140 42h56" stroke="#2b3640" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M140 42l-12 24h24zM196 42l-12 24h24z" fill="#e8c9b8" stroke="#2b3640" stroke-width="2" stroke-linejoin="round"/>' +
+    leds([168], 30, ['#ffc23a']),
   /* AI van binnen: een rooster van getallen tussen twee lagen neuronen, met een vergrootglas. */
   'ai-binnen':
     '<g stroke="#9aa7b3" stroke-width="1.4" opacity=".8">' + [30, 60, 90].flatMap((y1) => [30, 60, 90].map((y2) => '<path d="M30 ' + y1 + 'L150 ' + y2 + '"/>')).join('') + '</g>' +

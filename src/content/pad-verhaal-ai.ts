@@ -7,6 +7,7 @@ import { naarKijkles } from '../lessen/les';
 import { LESSEN as VERHAAL_BINNEN } from '../lessen/ai/verhaal-binnen';
 import { LESSEN as VERHAAL_BOUWEN } from '../lessen/ai/verhaal-bouwen';
 import { LESSEN as VERHAAL_GEBRUIKEN } from '../lessen/ai/verhaal-gebruiken';
+import { LESSEN as VERHAAL_WERELD } from '../lessen/ai/verhaal-wereld';
 import type { PadVerhaal } from './pad-verhaal';
 
 export const AI_BINNEN_VERHAAL: PadVerhaal = {
@@ -112,4 +113,39 @@ export const AI_GEBRUIKEN_VERHAAL: PadVerhaal = {
     ] },
   },
   lessons: VERHAAL_GEBRUIKEN.map(naarKijkles),
+};
+
+export const AI_WERELD_VERHAAL: PadVerhaal = {
+  pad: 'ai-wereld', id: 50, titel: ['Wat AI met de wereld doet', 'What AI does to the world'],
+  sub: ['Waar AI overal meebeslist, hoe snel het ging en welke grote vragen het oproept', 'Where AI helps decide everywhere, how fast it went and which big questions it raises'],
+  end: ['Je weet nu waar AI overal meedoet, hoe snel het ging en welke grote vragen het oproept. In het volgende hoofdstuk ontdek je wanneer AI oneerlijk wordt.', 'You now know where AI plays a part, how fast it went and which big questions it raises. In the next chapter you discover when AI becomes unfair.'],
+  proeven: {
+    'pv-ai-wereld-overal': { soort: 'sorteer', vraag: ['Helpt het alleen, of beslist het mee over jou?', 'Does it only help, or does it help decide about you?'], bakken: [['Helpt je', 'Helps you'], ['Beslist mee over jou', 'Helps decide about you']], items: [
+      [['Een navigatie-app kiest een route om de file heen', 'A navigation app picks a route around the traffic jam'], 0],
+      [['Een bank berekent of je een lening krijgt', 'A bank works out whether you get a loan'], 1],
+      [['Je telefoon zet een foto recht', 'Your phone straightens a photo'], 0],
+      [['Een programma zet sollicitanten op volgorde', 'A program ranks job applicants'], 1],
+      [['Een verzekeraar schat hoe groot jouw risico is', 'An insurer estimates how big your risk is'], 1],
+      [['Een app vertaalt een menukaart', 'An app translates a menu'], 0],
+      [['Een gemeente kiest welke aanvragen extra gecontroleerd worden', 'A council chooses which applications get extra checks'], 1],
+    ] },
+    'pv-ai-wereld-tijd': { soort: 'volgorde', stappen: [
+      ['Deep Blue verslaat de wereldkampioen schaken', 'Deep Blue beats the world chess champion'],
+      ['Computers leren foto’s herkennen uit miljoenen voorbeelden', 'Computers learn to recognise photos from millions of examples'],
+      ['AlphaGo wint van een van de beste go-spelers', 'AlphaGo beats one of the best go players'],
+      ['ChatGPT komt uit en wordt razendsnel gebruikt', 'ChatGPT comes out and is used at lightning speed'],
+      ['De eerste Europese AI-verboden gaan in', 'The first European AI bans take effect'],
+      ['Een chatbot moet zeggen dat hij een computer is', 'A chatbot must say that it is a computer'],
+    ] },
+    'pv-ai-wereld-vragen': { soort: 'sorteer', vraag: ['Bij welke grote vraag hoort deze kop?', 'Which big question does this headline belong to?'], bakken: [['Eerlijkheid', 'Fairness'], ['Werk', 'Work'], ['De aarde', 'The planet'], ['Macht', 'Power']], items: [
+      [['Leenmodel wijst vaker vrouwen af', 'Loan model refuses women more often'], 0],
+      [['Callcenter zet chatbot in, minder uitzendkrachten nodig', 'Call centre deploys chatbot, fewer temps needed'], 1],
+      [['Nieuw rekencentrum gebruikt evenveel stroom als een stad', 'New data centre uses as much electricity as a city'], 2],
+      [['Een paar bedrijven bezitten de grootste modellen', 'A few companies own the largest models'], 3],
+      [['Gezichtsherkenning herkent donkere gezichten slechter', 'Face recognition recognises dark faces worse'], 0],
+      [['Droogte: rekencentrum mag minder koelwater gebruiken', 'Drought: data centre may use less cooling water'], 2],
+      [['Vertalers krijgen minder opdrachten', 'Translators get fewer assignments'], 1],
+    ] },
+  },
+  lessons: VERHAAL_WERELD.map(naarKijkles),
 };

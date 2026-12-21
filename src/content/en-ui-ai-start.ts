@@ -22,4 +22,10 @@ export const UI_AI_START: Record<string, string> = {
   "Hoe je duidelijk vraagt, hoe je een antwoord nagaat, wat je beter niet deelt, hoe je nep herkent en hoe je met AI leert en maakt zonder het denkwerk uit handen te geven.": "How to ask clearly, how to check an answer, what you had better not share, how to recognise fakes and how to learn and make with AI without handing over the thinking.",
   "Het Vraagplein": "Question Square",
   "Je weet nu hoe je AI duidelijk vraagt, nakijkt en veilig gebruikt. Kies een ander hoofdstuk of kijk in Hoe AI werkt hoe het van binnen werkt.": "You now know how to ask AI clearly, check it and use it safely. Choose another chapter or see in How AI works how it works inside.",
+  "AI en de wereld": "AI and the world",
+  "Eerlijkheid, werk en geld, wat AI de aarde kost, en de regels en wie de macht heeft": "Fairness, work and money, what AI costs the planet, and the rules and who holds power",
+  "Alles kan op het scherm. Je hebt geen spullen nodig en geen voorkennis.": "Everything works on screen. You need no parts and no prior knowledge.",
+  "Waar AI oneerlijk kan uitpakken en hoe je bezwaar maakt, wat AI met werk en geld doet, wat het kost aan stroom, water en grondstoffen, en welke regels er gelden voor AI, makers en verkiezingen.": "Where AI can turn out unfair and how you object, what AI does to work and money, what it costs in electricity, water and raw materials, and which rules apply to AI, makers and elections.",
+  "Het Forum": "The Forum",
+  "Je weet nu wat AI met eerlijkheid, werk, de aarde en de macht doet. Kies een ander hoofdstuk of kijk in AI goed gebruiken hoe je het zelf slim inzet.": "You now know what AI does to fairness, work, the planet and power. Choose another chapter or see in Using AI well how to use it smartly yourself.",
 };
