@@ -6,9 +6,9 @@ import { join } from 'node:path';
 
 const kB = 1000;
 const budget = {
-  main: 290 * kB, // hoofdbestand (main-*.js), nu 214 kB
+  main: 230 * kB, // hoofdbestand (main-*.js), nu 201 kB (21 dec 2026)
   chunk: 850 * kB, // elk ander JavaScript-bestand, grootste nu het gedeelde stuk met pages.ts (822 kB) en en-pack (810 kB) (18 dec 2026: bouwlessen later laden, nl van 963 naar 220 kB)
-  css: 290 * kB, // elk stijlbestand, nu 271 kB
+  css: 200 * kB, // elk stijlbestand, nu 179 kB (21 dec 2026: stijl per pad apart)
   totaal: 11975 * kB, // hele map dist, nu 11,96 MB (17 dec 2026: losse pagina's delen één vindbaar.css, lettertypes alleen woff2, geen dubbele beschrijving en geen lastmod, lijst van kijklessen zonder Dit leer je)
 };
 
