@@ -7,6 +7,7 @@ import type { PcLesson, Words } from './pc-lessen';
 import { AI_START } from './ai-verhaal';
 import { AI_DIEP_PARTS } from './ai-diep/index';
 import { AI_BOUW_LESSEN, AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
+import { AI_GEBRUIK_LESSEN } from '../lessen/ai/gebruiken';
 import { naarKijkles } from '../lessen/les';
 import { SOFTWARE_LESSEN } from '../lessen/computer';
 export { AI_START };
@@ -23,6 +24,10 @@ export const AI_TECH_CHAPTER = { key: String(AI_TECH_CHAPTER_ID), title: ['AI va
 export const AI_BOUW_CHAPTER_ID = 60;
 export const AI_BOUW_CHAPTER = { key: String(AI_BOUW_CHAPTER_ID), title: ['AI bouwen en inzetten', 'Building and deploying AI'] as Words, sub: ['Een model meten, trainen en bewaken, er een hulp mee bouwen, en het klein of in het groot laten draaien', 'Measuring, training and watching a model, building an assistant with it, and running it small or at scale'] as Words, icon: 'brain' };
 
+/** Pad AI goed gebruiken (keuze Rene, 21 dec 2026): Kern in gewone woorden over vragen, nakijken, veilig gebruiken en leren en maken. */
+export const AI_GEBRUIK_CHAPTER_ID = 61;
+export const AI_GEBRUIK_CHAPTER = { key: String(AI_GEBRUIK_CHAPTER_ID), title: ['AI goed gebruiken', 'Using AI well'] as Words, sub: ['Duidelijk vragen, antwoorden nakijken, veilig blijven en slim leren en maken met AI', 'Asking clearly, checking answers, staying safe and learning and making smartly with AI'] as Words, icon: 'chat' };
+
 /** De lessen zelf staan in src/lessen/computer/, elk in één bestand. */
 export const SOFTWARE_LESSONS: PcLesson[] = SOFTWARE_LESSEN.map(naarKijkles);
 
@@ -31,8 +36,9 @@ export const AI_FIRST = 'ai-leer-een-cijfer';
 export const AI_MAIN_LESSONS: PcLesson[] = AI_LESSEN.map(naarKijkles);
 export const AI_TECH_LESSONS: PcLesson[] = AI_TECH_LESSEN.map(naarKijkles);
 export const AI_BOUW_LESSONS: PcLesson[] = AI_BOUW_LESSEN.map(naarKijkles);
+export const AI_GEBRUIK_LESSONS: PcLesson[] = AI_GEBRUIK_LESSEN.map(naarKijkles);
 /** Ook verplaatste lessen komen via hun ongewijzigde adres tevoorschijn. */
-export const AI_LESSONS = [...AI_MAIN_LESSONS, ...AI_TECH_LESSONS, ...AI_BOUW_LESSONS, ...SOFTWARE_LESSONS];
+export const AI_LESSONS = [...AI_MAIN_LESSONS, ...AI_TECH_LESSONS, ...AI_BOUW_LESSONS, ...AI_GEBRUIK_LESSONS, ...SOFTWARE_LESSONS];
 
 export const AI_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
   { title: ['Wat AI doet', 'What AI does'], sub: ['Waar je AI tegenkomt, waar het op draait en hoe het in zeventig jaar veranderde', 'Where you meet AI, what it runs on and how it changed in seventy years'], first: AI_START },
@@ -68,6 +74,14 @@ export const AI_BOUW_PARTS: typeof AI_PARTS = [
   { title: ['Een agent en zijn harnas', 'An agent and its harness'], sub: ['Op Technisch niveau: model en harnas, een vol contextvenster, instructies en geheugen, één stekker voor gereedschap, veilig laten werken en agents die samenwerken', 'At Technical level: model and harness, a full context window, instructions and memory, one plug for tools, letting it work safely and agents that work together'], first: 'ai-vak-harnas-model-en-harnas', nr: 13 },
   { title: ['Kleine modellen op je telefoon', 'Small models on your phone'], sub: ['Op Technisch niveau: waarom op je telefoon, past het erin, een rekenblok voor AI, accu en warmte, en telefoon en rekencentrum samen', 'At Technical level: why on your phone, does it fit, a block for AI, battery and heat, and phone and data centre together'], first: 'ai-vak-klein-waarom-op-je-telefoon', nr: 15 },
   { title: ['Data voor AI', 'Data for AI'], sub: ['Op Technisch niveau: tekst van het hele internet, mensen die labelen, wat het auteursrecht zegt en wat er gebeurt als de tekst opraakt', 'At Technical level: text from the whole internet, people who label, what copyright says and what happens when the text runs out'], first: 'ai-vak-data-tekst-van-het-internet', nr: 16 },
+];
+
+/** De vier delen van AI goed gebruiken: sleutels '61-1' tot en met '61-4'. */
+export const AI_GEBRUIK_PARTS: typeof AI_PARTS = [
+  { title: ['Goed vragen', 'Asking well'], sub: ['Duidelijk zeggen wat je wilt, voorbeelden en een rol geven, en stap voor stap werken', 'Saying clearly what you want, giving examples and a role, and working step by step'], first: 'ai-gebruik-duidelijk-vragen' },
+  { title: ['Antwoorden nakijken', 'Checking answers'], sub: ['Waarom een chatbot verzint, hoe je een antwoord nagaat en hoe je met cijfers omgaat', 'Why a chatbot makes things up, how to check an answer and how to handle numbers'], first: 'ai-gebruik-waarom-het-verzint' },
+  { title: ['Veilig en privé', 'Safe and private'], sub: ['Wat je deelt, nepbeelden en nepstemmen herkennen, en een assistent die iets voor je doet', 'What you share, recognising fake images and voices, and an assistant that does things for you'], first: 'ai-gebruik-wat-je-deelt' },
+  { title: ['Leren en maken met AI', 'Learning and making with AI'], sub: ['Leren zonder voorzeggen, schrijven met je eigen stem, en beelden en geluid maken', 'Learning without being given the answers, writing in your own voice, and making images and sound'], first: 'ai-gebruik-leren-met-ai' },
 ];
 
 export const findAiLesson = (slug: string): PcLesson | undefined => AI_LESSONS.find((l) => l.slug === slug);

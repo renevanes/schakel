@@ -16,4 +16,10 @@ export const UI_AI_START: Record<string, string> = {
   "Uit welke onderdelen een AI-hulp bestaat, hoe je meet of hij goed werkt, en hoe makers modellen trainen, inzetten, klein maken en bewaken.": "Which parts an AI helper is made of, how you measure whether it works well, and how makers train, deploy, shrink and watch models.",
   "De Modelwerkplaats": "The Model Workshop",
   "De Hulpjesfabriek": "The Helper Factory",
+  "AI goed gebruiken": "Using AI well",
+  "Duidelijk vragen, antwoorden nakijken, veilig blijven en slim leren en maken met AI": "Asking clearly, checking answers, staying safe and learning and making smartly with AI",
+  "Alles kan op het scherm. Je hebt geen spullen nodig; een chatbot om het zelf te proberen is handig maar niet nodig.": "Everything can be done on screen. You need no parts; a chatbot to try things yourself is handy but not needed.",
+  "Hoe je duidelijk vraagt, hoe je een antwoord nagaat, wat je beter niet deelt, hoe je nep herkent en hoe je met AI leert en maakt zonder het denkwerk uit handen te geven.": "How to ask clearly, how to check an answer, what you had better not share, how to recognise fakes and how to learn and make with AI without handing over the thinking.",
+  "Het Vraagplein": "Question Square",
+  "Je weet nu hoe je AI duidelijk vraagt, nakijkt en veilig gebruikt. Kies een ander hoofdstuk of kijk in Hoe AI werkt hoe het van binnen werkt.": "You now know how to ask AI clearly, check it and use it safely. Choose another chapter or see in How AI works how it works inside.",
 };

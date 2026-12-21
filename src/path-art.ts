@@ -69,6 +69,13 @@ const ART: Record<Exclude<PadKleur, 'maken'>, string> = {
     '<g stroke="#9aa7b3" stroke-width="1.6" opacity=".8">' + [40, 70, 100].flatMap((y1) => [52, 88].map((y2) => '<path d="M30 ' + y1 + 'L80 ' + y2 + '"/>')).join('') + [52, 88].map((y) => '<path d="M80 ' + y + 'L130 70"/>').join('') + '</g>' +
     [40, 70, 100].map((y) => '<circle cx="30" cy="' + y + '" r="9" fill="#2b3640"/>').join('') + [52, 88].map((y) => '<circle cx="80" cy="' + y + '" r="10" fill="#0f7c86"/>').join('') +
     leds([130], 70, ['#ffc23a']),
+  /* AI goed gebruiken: een chatvenster met een vraag, een antwoord met vinkje en een vergrootglas. */
+  'ai-gebruiken':
+    '<rect x="18" y="14" width="120" height="92" rx="10" fill="#f6eff9" stroke="#8a4b9e" stroke-width="2"/>' +
+    '<rect x="62" y="26" width="66" height="16" rx="8" fill="#8a4b9e"/><rect x="28" y="50" width="84" height="14" rx="7" fill="#e5d3ec"/><rect x="28" y="70" width="60" height="14" rx="7" fill="#e5d3ec"/>' +
+    '<circle cx="112" cy="88" r="11" fill="#2f9e57"/><path d="M106 88l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="168" cy="62" r="20" fill="none" stroke="#2b3640" stroke-width="5"/><path d="M182 77l16 16" stroke="#2b3640" stroke-width="7" stroke-linecap="round"/>' +
+    leds([168], 62, ['#ffc23a']),
   /* AI van binnen: een rooster van getallen tussen twee lagen neuronen, met een vergrootglas. */
   'ai-binnen':
     '<g stroke="#9aa7b3" stroke-width="1.4" opacity=".8">' + [30, 60, 90].flatMap((y1) => [30, 60, 90].map((y2) => '<path d="M30 ' + y1 + 'L150 ' + y2 + '"/>')).join('') + '</g>' +
