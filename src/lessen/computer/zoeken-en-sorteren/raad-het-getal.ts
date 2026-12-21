@@ -32,8 +32,8 @@ export default les({
     },
     {
       kop: ["Reken het na: raad een getal onder de 100", "Work it out: guess a number under 100"],
-      tekst: ["Ik denk aan 37. Jij raadt 50: lager. Dan 25: hoger. Dan 37 ligt tussen 26 en 49, dus je raadt 37: goed! Dat waren drie keer raden. Met halveren heb je bij een getal tot 100 nooit meer dan zeven keer nodig.", "I am thinking of 37. You guess 50: lower. Then 25: higher. Now 37 lies between 26 and 49, so you guess 37: correct! That was three guesses. With halving you never need more than seven guesses for a number up to 100."],
-      bouwer: ["Waarom zeven? Na één keer raden blijven er hooguit 50 over, dan 25, dan 12, 6, 3, 1. Na zeven keer is er nog maar één getal mogelijk.", "Why seven? After one guess at most 50 remain, then 25, then 12, 6, 3, 1. After seven guesses only one number is possible."],
+      tekst: ["Ik denk aan 37. Jij raadt 50: lager. Dan 25: hoger. Het getal ligt nu tussen 26 en 49, dus je raadt het midden: 37. Goed! Dat waren drie keer raden. Met halveren heb je bij een getal tot 100 nooit meer dan zeven keer nodig.", "I am thinking of 37. You guess 50: lower. Then 25: higher. The number now lies between 26 and 49, so you guess the middle: 37. Correct! That was three guesses. With halving you never need more than seven guesses for a number up to 100."],
+      bouwer: ["Waarom zeven? Na één keer raden blijven er hooguit 50 over, dan 25, dan 12, 6, 3 en 1. Na zes keer is er nog maar één getal mogelijk, en de zevende keer noem je het.", "Why seven? After one guess at most 50 remain, then 25, then 12, 6, 3 and 1. After six guesses only one number is possible, and with the seventh you name it."],
       maker: ["Het aantal stappen is log₂(n), naar boven afgerond. Voor 100 is dat 7, omdat 2⁷ = 128 de eerste macht van 2 boven 100 is. Voor een miljoen is het 20, want 2²⁰ is ruim een miljoen.", "The number of steps is log₂(n), rounded up. For 100 that is 7, because 2⁷ = 128 is the first power of two above 100. For a million it is 20, because 2²⁰ is just over a million."]
     },
     {

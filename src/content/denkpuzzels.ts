@@ -689,7 +689,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     vraag: ['Je fietst een uur lang en levert met je benen gemiddeld 100 watt. Hoeveel kilojoule energie geef je aan de trappers?', 'You cycle for an hour and deliver 100 watts on average with your legs. How many kilojoules of energy do you give to the pedals?'],
     antwoord: 360, eenheid: ['kilojoule', 'kilojoules'],
     hints: [['Energie is vermogen maal tijd, in watt maal seconden.', 'Energy is power times time, in watts times seconds.'], ['Een uur is 3600 seconden. Duizend joule is een kilojoule.', 'An hour is 3600 seconds. A thousand joules is a kilojoule.']],
-    uitwerking: ['100 × 3600 = 360000 joule, dat is 360 kilojoule. Je lijf haalt maar zo’n een kwart van de energie uit je eten als beweging; de rest wordt warmte. Je hebt dus zo’n 1440 kilojoule uit je eten gebruikt, en daarom krijg je het warm.', '100 × 3600 = 360000 joules, which is 360 kilojoules. Your body turns only about a quarter of the energy from your food into movement; the rest becomes heat. So you used about 1440 kilojoules from your food, and that is why you get warm.'],
+    uitwerking: ['100 × 3600 = 360000 joule, dat is 360 kilojoule. Je lijf haalt maar ongeveer een kwart van de energie uit je eten als beweging; de rest wordt warmte. Je hebt dus zo’n 1440 kilojoule uit je eten gebruikt, en daarom krijg je het warm.', '100 × 3600 = 360000 joules, which is 360 kilojoules. Your body turns only about a quarter of the energy from your food into movement; the rest becomes heat. So you used about 1440 kilojoules from your food, and that is why you get warm.'],
   },
   'energie/42-2': {
     titel: ['Een emmer warm water', 'A bucket of warm water'],
