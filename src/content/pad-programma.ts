@@ -239,7 +239,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
   },
   'ai-gebruiken': {
     doel: ['Je gebruikt AI slim en veilig: je vraagt duidelijk, kijkt antwoorden na, herkent nep en houdt zelf de regie.', 'You use AI smartly and safely: you ask clearly, check answers, recognise fakes and stay in control yourself.'],
-    kort: ['Eerst het verhaal: waar een chatbot goed in is, wat er met je vraag gebeurt en waarom jij de baas blijft. Daarna vier hoofdstukken in gewone woorden: goed vragen, antwoorden nakijken, veilig en privé, en leren en maken met AI.', 'First the story: what a chatbot is good at, what happens to your question and why you stay in charge. Then four chapters in plain words: asking well, checking answers, safe and private, and learning and making with AI.'],
+    kort: ['Eerst het verhaal: waar een chatbot goed in is, wat er met je vraag gebeurt en waarom jij de baas blijft. Daarna zeven hoofdstukken in gewone woorden: goed vragen, antwoorden nakijken, veilig en privé, leren en maken met AI, AI in je dagelijks leven, slimmer werken met chatbots, en AI en jij.', 'First the story: what a chatbot is good at, what happens to your question and why you stay in charge. Then seven chapters in plain words: asking well, checking answers, safe and private, learning and making with AI, AI in your daily life, working smarter with chatbots, and AI and you.'],
     intro: [
       'Dit pad is voor iedereen die een chatbot, een beeldmaker of een AI-assistent gebruikt, of dat wil gaan doen. Je hoeft niets van techniek te weten. Je ontdekt hoe je duidelijk vraagt, waarom een chatbot soms verzint en hoe je dat merkt, wat je beter niet deelt, hoe je nepbeelden en nepstemmen herkent, en hoe je met AI leert en maakt zonder het denkwerk uit handen te geven.',
       'This path is for anyone who uses a chatbot, an image maker or an AI assistant, or wants to. You do not need to know anything about technology. You discover how to ask clearly, why a chatbot sometimes makes things up and how to notice, what you had better not share, how to recognise fake images and voices, and how to learn and make with AI without handing over the thinking.',
@@ -250,6 +250,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Kiezen wat je wel en niet deelt, en je instellingen nalopen.', 'Choose what you do and do not share, and go through your settings.'],
       ['Nepbeelden, nepstemmen en oplichting met AI herkennen en weten wat je dan doet.', 'Recognise fake images, fake voices and AI scams and know what to do then.'],
       ['AI gebruiken om te leren en te schrijven, zonder je eigen denkwerk en stem kwijt te raken.', 'Use AI to learn and write, without losing your own thinking and voice.'],
+      ['Met AI zoeken, plannen, documenten lezen en het goede model kiezen, en weten wat je nakijkt.', 'Search, plan, read documents and choose the right model with AI, and know what to check.'],
+      ['Merken wanneer een chatbot je naar de mond praat, en hem gezond gebruiken naast echte mensen.', 'Notice when a chatbot tells you what you want to hear, and use it healthily alongside real people.'],
     ],
     zo: [
       'Elke les heeft korte kaarten, een proefje en vragen, en alles kan op het scherm. Alles is in gewone woorden; wie meer wil, zet het niveau op Met vakwoorden of Technisch.',
@@ -263,6 +265,9 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je gaat na of een antwoord klopt, ook als er cijfers in staan', 'You check whether an answer is right, even with numbers in it'], hoofdstuk: '61-2', les: 'ai-gebruik-cijfers-en-rekenen' },
       { titel: ['Je deelt niet te veel en trapt niet in nep', 'You do not share too much and do not fall for fakes'], hoofdstuk: '61-3', les: 'ai-gebruik-assistent-die-iets-doet' },
       { titel: ['Je leert en maakt met AI en blijft zelf aan het roer', 'You learn and make with AI and stay at the helm yourself'], hoofdstuk: '61-4', les: 'ai-gebruik-beelden-maken' },
+      { titel: ['Je zoekt, plant en vertaalt met AI en kijkt na wat ertoe doet', 'You search, plan and translate with AI and check what matters'], hoofdstuk: '61-5', les: 'ai-gebruik-praten-en-laten-zien' },
+      { titel: ['Je kiest het goede model en houdt je instellingen in de hand', 'You choose the right model and keep your settings in hand'], hoofdstuk: '61-6', les: 'ai-gebruik-geheugen-en-instellingen' },
+      { titel: ['Je krijgt eerlijke antwoorden en blijft zelf denken', 'You get honest answers and keep thinking yourself'], hoofdstuk: '61-7', les: 'ai-gebruik-zelf-blijven-denken' },
     ],
     vragen: {
       '49': ['Waar helpt AI je echt bij, en waar niet?', 'What does AI really help you with, and what not?'],
@@ -270,6 +275,9 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '61-2': ['Hoe weet je of een antwoord van een chatbot klopt?', 'How do you know whether a chatbot’s answer is right?'],
       '61-3': ['Hoe gebruik je AI zonder dat jij of een ander er schade van heeft?', 'How do you use AI without you or someone else being harmed by it?'],
       '61-4': ['Hoe helpt AI je leren en maken, zonder dat het van jou overneemt?', 'How does AI help you learn and make, without taking over from you?'],
+      '61-5': ['Hoe helpt AI bij zoeken, plannen en vertalen, en wat kijk je na?', 'How does AI help with searching, planning and translating, and what do you check?'],
+      '61-6': ['Hoe haal je meer uit een chatbot met documenten, modellen en instellingen?', 'How do you get more out of a chatbot with documents, models and settings?'],
+      '61-7': ['Hoe blijft AI goed voor jou, je denken en je contact met anderen?', 'How does AI stay good for you, your thinking and your contact with others?'],
     },
   },
   'ai-werk': {
