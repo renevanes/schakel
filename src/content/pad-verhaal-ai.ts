@@ -6,6 +6,7 @@
 import { naarKijkles } from '../lessen/les';
 import { LESSEN as VERHAAL_BINNEN } from '../lessen/ai/verhaal-binnen';
 import { LESSEN as VERHAAL_BOUWEN } from '../lessen/ai/verhaal-bouwen';
+import { LESSEN as VERHAAL_GEBRUIKEN } from '../lessen/ai/verhaal-gebruiken';
 import type { PadVerhaal } from './pad-verhaal';
 
 export const AI_BINNEN_VERHAAL: PadVerhaal = {
@@ -76,4 +77,39 @@ export const AI_BOUWEN_VERHAAL: PadVerhaal = {
     ] },
   },
   lessons: VERHAAL_BOUWEN.map(naarKijkles),
+};
+
+export const AI_GEBRUIKEN_VERHAAL: PadVerhaal = {
+  pad: 'ai-gebruiken', id: 49, titel: ['Wat AI voor je kan doen', 'What AI can do for you'],
+  sub: ['Waar een chatbot goed in is, wat er met je vraag gebeurt en waarom jij de baas blijft', 'What a chatbot is good at, what happens to your question and why you stay in charge'],
+  end: ['Je weet nu waar een chatbot sterk in is, wat er met je vraag gebeurt en waarom jij de baas blijft. In het volgende hoofdstuk ontdek je hoe je duidelijk vraagt.', 'You now know what a chatbot is strong at, what happens to your question and why you stay in charge. In the next chapter you discover how to ask clearly.'],
+  proeven: {
+    'pv-ai-gebruiken-goed-in': { soort: 'sorteer', vraag: ['Is de chatbot hier sterk, of moet je opletten?', 'Is the chatbot strong here, or do you need to watch out?'], bakken: [['Sterk', 'Strong'], ['Opletten', 'Watch out']], items: [
+      [['Een lange brief van de gemeente in gewone woorden uitleggen', 'Explaining a long letter from the council in plain words'], 0],
+      [['Tien ideeën voor een uitje met vrienden bedenken', 'Coming up with ten ideas for an outing with friends'], 0],
+      [['De openingstijden van een winkel noemen', 'Naming the opening hours of a shop'], 1],
+      [['Een mail korter en vriendelijker maken', 'Making an email shorter and friendlier'], 0],
+      [['Zeggen wie gisteren de verkiezing won', 'Saying who won the election yesterday'], 1],
+      [['Een bron noemen voor een werkstuk', 'Naming a source for a school project'], 1],
+      [['Een recept voor vier omzetten naar een recept voor twee', 'Turning a recipe for four into a recipe for two'], 0],
+    ] },
+    'pv-ai-gebruiken-reis': { soort: 'volgorde', stappen: [
+      ['Je typt een vraag en tikt op versturen', 'You type a question and tap send'],
+      ['De app zet het hele gesprek tot nu toe erbij', 'The app adds the whole conversation so far'],
+      ['Alles gaat via internet naar een rekencentrum', 'Everything goes over the internet to a data centre'],
+      ['Het model kiest het eerste stukje van het antwoord', 'The model chooses the first piece of the answer'],
+      ['Het model kiest stukje na stukje, tot het antwoord af is', 'The model chooses piece after piece, until the answer is finished'],
+      ['Je leest het antwoord terwijl het binnenkomt', 'You read the answer as it comes in'],
+    ] },
+    'pv-ai-gebruiken-baas': { soort: 'sorteer', vraag: ['Is AI hier een goede hulp?', 'Is AI a good helper here?'], bakken: [['Goede hulp', 'Good helper'], ['Zelf doen of iemand vragen', 'Do it yourself or ask someone']], items: [
+      [['Een lastige zin in je eigen brief anders laten zeggen', 'Having a tricky sentence in your own letter put differently'], 0],
+      [['Kiezen welke medicijnen je samen mag nemen', 'Choosing which medicines you may take together'], 1],
+      [['Een uitleg van fotosynthese op een andere manier horen', 'Hearing an explanation of photosynthesis another way'], 0],
+      [['Je hele huiswerk laten maken voor een toets', 'Having all your homework done before a test'], 1],
+      [['Oefenvragen laten maken over een hoofdstuk dat je leest', 'Having practice questions made about a chapter you read'], 0],
+      [['Beslissen of je een contract tekent', 'Deciding whether to sign a contract'], 1],
+      [['Een lijstje vragen bedenken voor een gesprek met je arts', 'Coming up with a list of questions for a talk with your doctor'], 0],
+    ] },
+  },
+  lessons: VERHAAL_GEBRUIKEN.map(naarKijkles),
 };

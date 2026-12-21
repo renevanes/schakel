@@ -11,7 +11,7 @@ import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import type { PcLesson, Words } from './content/pc-lessen';
-import { MAAK_CHAPTER_ID, AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, AI_BOUW_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, ENERGIE_CHAPTER_ID, WISKUNDE_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
+import { MAAK_CHAPTER_ID, AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, AI_BOUW_CHAPTER_ID, AI_GEBRUIK_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, ENERGIE_CHAPTER_ID, WISKUNDE_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
 import { KIJK_LOAD } from './content/kijk-index';
 import { lang, t } from './i18n';
 import { lessonHref, readLessonAddress } from './lesson-links';
@@ -19,7 +19,7 @@ import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './conten
 
 /** Kleur van een tegel of route: een pad, of de kleur van een oud bordjespad (styles.css --pad-*). */
 export type PadKleur = PathKey | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32';
-export type PathKey = 'computer' | 'maken' | 'ai' | 'ai-binnen' | 'ai-bouwen' | 'samenstellen' | 'netwerk' | 'apparaten' | 'beveiliging' | 'ruimtevaart' | 'energie' | 'wiskunde';
+export type PathKey = 'computer' | 'maken' | 'ai' | 'ai-gebruiken' | 'ai-binnen' | 'ai-bouwen' | 'samenstellen' | 'netwerk' | 'apparaten' | 'beveiliging' | 'ruimtevaart' | 'energie' | 'wiskunde';
 
 export interface PathDef {
   key: PathKey;
@@ -67,6 +67,13 @@ export const PATHS: PathDef[] = [
     chapters: [AI_CHAPTER_ID], planned: [],
     needs: t('Alles kan op het scherm. Voor de bouwles Het neuron gebruik je een prikbord, drie knoppen, een lampje en twee blokjes. Voor Het neuron met stroomremmen komen er een vergelijker (LM393), een draaiknop en een paar stroomremmen bij.'),
     learn: t('Hoe een model leert, hoe je het eerlijk toetst en waarom je AI-antwoorden controleert.'), after: [],
+  },
+  {
+    /* Zes AI-paden (keuze Rene, 21 dec 2026): AI goed gebruiken is voor iedereen die een chatbot of beeldmaker gebruikt, in gewone woorden. */
+    key: 'ai-gebruiken', title: t('AI goed gebruiken'), sub: t('Duidelijk vragen, antwoorden nakijken, veilig blijven en slim leren en maken met AI'), icon: 'chat',
+    chapters: [PV['ai-gebruiken'], AI_GEBRUIK_CHAPTER_ID], planned: [],
+    needs: t('Alles kan op het scherm. Je hebt geen spullen nodig; een chatbot om het zelf te proberen is handig maar niet nodig.'),
+    learn: t('Hoe je duidelijk vraagt, hoe je een antwoord nagaat, wat je beter niet deelt, hoe je nep herkent en hoe je met AI leert en maakt zonder het denkwerk uit handen te geven.'), after: [],
   },
   {
     /* Zes AI-paden (keuze Rene, 21 dec 2026): de oude Verdieping van Hoe AI werkt is nu twee eigen paden. */

@@ -19,8 +19,8 @@ export interface AiIngang {
 
 export const AI_INGANGEN: AiIngang[] = [
   { key: 'gebruiken', icon: 'chat', titel: ['Gebruik AI slim', 'Use AI wisely'],
-    voorWie: ['Je gebruikt een chatbot al en wilt weten wat je kunt vertrouwen.', 'You already use a chatbot and want to know what you can trust.'],
-    href: '#pad-ai/10-7', bron: { pad: 'ai', hoofdstukken: ['10-7', '10-8'] } },
+    voorWie: ['Je gebruikt een chatbot en wilt beter vragen, nakijken en veilig blijven.', 'You use a chatbot and want to ask better, check and stay safe.'],
+    href: '#pad-ai-gebruiken', bron: { pad: 'ai-gebruiken', hoofdstukken: [''] } },
   { key: 'begrijpen', icon: 'bulb', titel: ['Snap hoe het werkt', 'See how it works'],
     voorWie: ['Van één neuron tot een chatbot, in gewone woorden.', 'From one neuron to a chatbot, in plain words.'],
     href: '#pad-ai', bron: { pad: 'ai', hoofdstukken: ['10-'] } },

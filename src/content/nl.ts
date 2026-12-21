@@ -7,7 +7,7 @@
  * van het gewone woord een knop die de echte naam en uitleg laat zien.
  */
 import { bouwHulzen, COMPUTER_CHAPTER } from './bouw';
-import { AI_BOUW_CHAPTER_ID, AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, VEILIG_CHAPTER_ID, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, ENERGIE_CHAPTER_ID, WISKUNDE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './kijk-index.gen';
+import { AI_BOUW_CHAPTER_ID, AI_GEBRUIK_CHAPTER_ID, AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, VEILIG_CHAPTER_ID, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, ENERGIE_CHAPTER_ID, WISKUNDE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './kijk-index.gen';
 /* Laden per pad: de hoofdstuknamen komen uit de lijst, niet uit de lessen zelf. */
 const kijkChapter = (id: number) => KIJK_DATA.find((k) => k.id === id)!.chapter;
 const GESCHIEDENIS_CHAPTER = kijkChapter(GESCHIEDENIS_CHAPTER_ID), TOEKOMST_CHAPTER = kijkChapter(TOEKOMST_CHAPTER_ID), IDEEEN_CHAPTER = kijkChapter(IDEEEN_CHAPTER_ID), APP_CHAPTER = kijkChapter(APP_CHAPTER_ID), BEV_CHAPTER = kijkChapter(BEV_CHAPTER_ID), RUIMTE_CHAPTER = kijkChapter(RUIMTE_CHAPTER_ID), ENERGIE_CHAPTER = kijkChapter(ENERGIE_CHAPTER_ID), WISKUNDE_CHAPTER = kijkChapter(WISKUNDE_CHAPTER_ID);
@@ -145,6 +145,7 @@ export const nl: Content = {
     { id: PC_CHAPTER_ID, title: 'Van jouw computer naar je laptop', sub: 'Elk onderdeel van een gewone pc, en wat jij er al van bouwde', icon: 'computer' },
     { id: AI_CHAPTER_ID, title: 'Hoe AI werkt', sub: 'Hoe een computer leert van voorbeelden, van één neuron tot een chatbot', icon: 'brain' },
     { id: AI_TECH_CHAPTER_ID, title: 'AI van binnen', sub: 'Van rekenen met fouten tot aandacht in een taalmodel, denkmodellen en de wiskunde onder AI', icon: 'brain' },
+    { id: AI_GEBRUIK_CHAPTER_ID, title: 'AI goed gebruiken', sub: 'Duidelijk vragen, antwoorden nakijken, veilig blijven en slim leren en maken met AI', icon: 'chat' },
     { id: AI_BOUW_CHAPTER_ID, title: 'AI bouwen en inzetten', sub: 'Een model meten, trainen en bewaken, er een hulp mee bouwen, en het klein of in het groot laten draaien', icon: 'brain' },
     { id: SOFTWARE_CHAPTER_ID, title: 'Van computer tot software', sub: 'Hoe woorden opdrachten worden, apps samen één processor delen en een spel een wereld tekent', icon: 'computer' },
     { id: PCB_CHAPTER_ID, title: 'Pc samenstellen', sub: 'Zelf een echte pc in elkaar zetten, stap voor stap', icon: 'tools' },

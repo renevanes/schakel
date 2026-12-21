@@ -166,7 +166,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       'Each lesson has short cards, an experiment and questions. Everything works on screen. If you want to build physically, make The neuron or The neuron with brakes on a board. For more depth, choose the path AI from the inside (how a model calculates inside) or Building and deploying AI (how you make something with it). The compiler and operating system are in Build a computer, under Deeper in From computer to software.',
     ],
     voorkennis: ['Geen programmeerervaring, account of onderdelen nodig. Heb je Computer bouwen gedaan, dan herken je de poorten en getallen.', 'No coding experience, account or parts needed. If you did Build a computer, you will recognise the gates and numbers.'],
-    verder: ['ai-binnen', 'ai-bouwen', 'computer'],
+    verder: ['ai-gebruiken', 'ai-binnen', 'ai-bouwen'],
     reis: [
       { titel: ['Je weet wat AI doet, waar het op draait en hoe het ontstond', 'You know what AI does, what it runs on and how it came about'], hoofdstuk: '10-1', les: 'ai-verhaal-van-schaakcomputer-tot-chatbot' },
       { titel: ['Een computer die 0 en 1 leert herkennen', 'A computer that learns to tell 0 from 1'], hoofdstuk: '10-2', les: 'ai-leer-een-cijfer' },
@@ -235,6 +235,41 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '17-10': ['Hoe houden makers een model veilig en behulpzaam?', 'How do makers keep a model safe and helpful?'],
       '17-12': ['Wat verandert er als een model eerst nadenkt?', 'What changes when a model thinks first?'],
       '17-14': ['Hoe kan een taalmodel kijken en luisteren?', 'How can a language model look and listen?'],
+    },
+  },
+  'ai-gebruiken': {
+    doel: ['Je gebruikt AI slim en veilig: je vraagt duidelijk, kijkt antwoorden na, herkent nep en houdt zelf de regie.', 'You use AI smartly and safely: you ask clearly, check answers, recognise fakes and stay in control yourself.'],
+    kort: ['Eerst het verhaal: waar een chatbot goed in is, wat er met je vraag gebeurt en waarom jij de baas blijft. Daarna vier hoofdstukken in gewone woorden: goed vragen, antwoorden nakijken, veilig en privé, en leren en maken met AI.', 'First the story: what a chatbot is good at, what happens to your question and why you stay in charge. Then four chapters in plain words: asking well, checking answers, safe and private, and learning and making with AI.'],
+    intro: [
+      'Dit pad is voor iedereen die een chatbot, een beeldmaker of een AI-assistent gebruikt, of dat wil gaan doen. Je hoeft niets van techniek te weten. Je ontdekt hoe je duidelijk vraagt, waarom een chatbot soms verzint en hoe je dat merkt, wat je beter niet deelt, hoe je nepbeelden en nepstemmen herkent, en hoe je met AI leert en maakt zonder het denkwerk uit handen te geven.',
+      'This path is for anyone who uses a chatbot, an image maker or an AI assistant, or wants to. You do not need to know anything about technology. You discover how to ask clearly, why a chatbot sometimes makes things up and how to notice, what you had better not share, how to recognise fake images and voices, and how to learn and make with AI without handing over the thinking.',
+    ],
+    kun: [
+      ['Een vraag aan een chatbot zo stellen dat het antwoord past: wat, voor wie, waarvoor en in welke vorm.', 'Ask a chatbot a question so the answer fits: what, for whom, what for and in what form.'],
+      ['Uitleggen waarom een chatbot verzint, en een antwoord in drie stappen nagaan.', 'Explain why a chatbot makes things up, and check an answer in three steps.'],
+      ['Kiezen wat je wel en niet deelt, en je instellingen nalopen.', 'Choose what you do and do not share, and go through your settings.'],
+      ['Nepbeelden, nepstemmen en oplichting met AI herkennen en weten wat je dan doet.', 'Recognise fake images, fake voices and AI scams and know what to do then.'],
+      ['AI gebruiken om te leren en te schrijven, zonder je eigen denkwerk en stem kwijt te raken.', 'Use AI to learn and write, without losing your own thinking and voice.'],
+    ],
+    zo: [
+      'Elke les heeft korte kaarten, een proefje en vragen, en alles kan op het scherm. Alles is in gewone woorden; wie meer wil, zet het niveau op Met vakwoorden of Technisch.',
+      'Every lesson has short cards, an experiment and questions, and everything works on screen. Everything is in plain words; if you want more, set the level to With technical words or Technical.',
+    ],
+    voorkennis: ['Je hebt geen voorkennis nodig.', 'You need no prior knowledge.'],
+    verder: ['ai', 'beveiliging'],
+    reis: [
+      { titel: ['Je weet waar een chatbot sterk in is en waarom jij de baas blijft', 'You know what a chatbot is strong at and why you stay in charge'], hoofdstuk: '49', les: 'verhaal-ai-gebruiken-jij-blijft-baas' },
+      { titel: ['Je stelt een vraag die meteen een passend antwoord geeft', 'You ask a question that gives a fitting answer straight away'], hoofdstuk: '61-1', les: 'ai-gebruik-stap-voor-stap' },
+      { titel: ['Je gaat na of een antwoord klopt, ook als er cijfers in staan', 'You check whether an answer is right, even with numbers in it'], hoofdstuk: '61-2', les: 'ai-gebruik-cijfers-en-rekenen' },
+      { titel: ['Je deelt niet te veel en trapt niet in nep', 'You do not share too much and do not fall for fakes'], hoofdstuk: '61-3', les: 'ai-gebruik-assistent-die-iets-doet' },
+      { titel: ['Je leert en maakt met AI en blijft zelf aan het roer', 'You learn and make with AI and stay at the helm yourself'], hoofdstuk: '61-4', les: 'ai-gebruik-beelden-maken' },
+    ],
+    vragen: {
+      '49': ['Waar helpt AI je echt bij, en waar niet?', 'What does AI really help you with, and what not?'],
+      '61-1': ['Hoe vraag je iets zo dat het antwoord past?', 'How do you ask something so the answer fits?'],
+      '61-2': ['Hoe weet je of een antwoord van een chatbot klopt?', 'How do you know whether a chatbot’s answer is right?'],
+      '61-3': ['Hoe gebruik je AI zonder dat jij of een ander er schade van heeft?', 'How do you use AI without you or someone else being harmed by it?'],
+      '61-4': ['Hoe helpt AI je leren en maken, zonder dat het van jou overneemt?', 'How does AI help you learn and make, without taking over from you?'],
     },
   },
   'ai-bouwen': {

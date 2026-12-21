@@ -462,6 +462,34 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     uitwerking: ['32 tegels breed en 24 hoog: 32 × 24 = 768 tokens. Een foto kost zo evenveel plek in het venster als een paar bladzijden tekst.', '32 tiles across and 24 down: 32 × 24 = 768 tokens. A photo takes as much room in the window as a few pages of text.'],
   },
   /* ---------- AI bouwen en inzetten (keuze Rene, 21 dec 2026) ---------- */
+  'ai-gebruiken/61-1': {
+    titel: ['Vragen tellen', 'Counting questions'],
+    vraag: ['Een vage vraag kost je gemiddeld 4 rondes heen en weer voor het antwoord past, een duidelijke vraag 1 ronde. Elke ronde kost 2 minuten. Hoeveel minuten scheelt een duidelijke vraag bij 10 vragen per week?', 'A vague question costs you on average 4 rounds back and forth before the answer fits, a clear question 1 round. Each round takes 2 minutes. How many minutes does a clear question save with 10 questions a week?'],
+    antwoord: 60, eenheid: ['minuten', 'minutes'],
+    hints: [['Per vraag scheelt het 3 rondes.', 'Per question it saves 3 rounds.'], ['3 rondes van 2 minuten, keer 10 vragen.', '3 rounds of 2 minutes, times 10 questions.']],
+    uitwerking: ['4 − 1 = 3 rondes minder per vraag. 3 × 2 minuten = 6 minuten per vraag. 10 vragen × 6 minuten = 60 minuten: een uur per week.', '4 − 1 = 3 fewer rounds per question. 3 × 2 minutes = 6 minutes per question. 10 questions × 6 minutes = 60 minutes: an hour a week.'],
+  },
+  'ai-gebruiken/61-2': {
+    titel: ['Een overslag maken', 'A ballpark estimate'],
+    vraag: ['Een chatbot zegt dat een abonnement van 12 euro per maand in 3 jaar 4320 euro kost. Hoeveel kost het echt, in euro?', 'A chatbot says a subscription of 12 euros a month costs 4320 euros in 3 years. How much does it really cost, in euros?'],
+    antwoord: 432, eenheid: ['euro', 'euros'],
+    hints: [['Hoeveel maanden zitten er in 3 jaar?', 'How many months are there in 3 years?'], ['36 maanden keer 12 euro.', '36 months times 12 euros.']],
+    uitwerking: ['3 jaar is 36 maanden. 36 × 12 = 432 euro. De chatbot zat er een factor tien naast, een komma op de verkeerde plek.', '3 years is 36 months. 36 × 12 = 432 euros. The chatbot was off by a factor of ten, a decimal point in the wrong place.'],
+  },
+  'ai-gebruiken/61-3': {
+    titel: ['Een stem van een paar tellen', 'A voice of a few seconds'],
+    vraag: ['Om een stem na te doen is ongeveer 3 seconden opname genoeg. Iemand zet elke week een filmpje online waarin hij 20 seconden praat. Na hoeveel weken staat er genoeg van zijn stem online voor 100 nagemaakte stemmen van elk 3 seconden?', 'About 3 seconds of recording is enough to imitate a voice. Someone posts a video every week in which they talk for 20 seconds. After how many weeks is there enough of their voice online for 100 imitations of 3 seconds each?'],
+    antwoord: 15, eenheid: ['weken', 'weeks'],
+    hints: [['100 stukjes van 3 seconden is hoeveel seconden?', '100 pieces of 3 seconds is how many seconds?'], ['300 seconden gedeeld door 20 seconden per week.', '300 seconds divided by 20 seconds a week.']],
+    uitwerking: ['100 × 3 = 300 seconden. 300 ÷ 20 = 15 weken. Maar eigenlijk is na één filmpje al genoeg online om je stem na te doen: daarom helpt een afgesproken woord met je familie.', '100 × 3 = 300 seconds. 300 ÷ 20 = 15 weeks. But really, after one video there is already enough online to imitate your voice: that is why an agreed word with your family helps.'],
+  },
+  'ai-gebruiken/61-4': {
+    titel: ['Oefenen of herlezen', 'Practising or rereading'],
+    vraag: ['Je onthoudt na een week 30 procent van wat je alleen herleest, en 60 procent van wat je laat overhoren. Je leert 40 begrippen. Hoeveel begrippen weet je na een week meer als je je laat overhoren?', 'After a week you remember 30 per cent of what you only reread, and 60 per cent of what you are quizzed on. You learn 40 terms. How many more terms do you know after a week if you are quizzed?'],
+    antwoord: 12, eenheid: ['begrippen', 'terms'],
+    hints: [['30 procent van 40, en 60 procent van 40.', '30 per cent of 40, and 60 per cent of 40.'], ['24 min 12.', '24 minus 12.']],
+    uitwerking: ['Herlezen: 30% van 40 = 12 begrippen. Overhoren: 60% van 40 = 24 begrippen. Dat is 12 begrippen meer, twee keer zoveel. De getallen zijn een voorbeeld, maar in onderzoek wint overhoren het steeds van herlezen.', 'Rereading: 30% of 40 = 12 terms. Quizzing: 60% of 40 = 24 terms. That is 12 terms more, twice as many. The numbers are an example, but in research quizzing keeps beating rereading.'],
+  },
   'ai-bouwen/60-4': {
     titel: ['Een model kleiner maken', 'Making a model smaller'],
     vraag: ['Een model heeft 7 miljard getallen. Je slaat elk getal op in 4 bits, een halve byte. Hoeveel gigabyte is het model dan?', 'A model has 7 billion numbers. You store each number in 4 bits, half a byte. How many gigabytes is the model then?'],
