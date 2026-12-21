@@ -166,7 +166,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       'Each lesson has short cards, an experiment and questions. Everything works on screen. If you want to build physically, make The neuron or The neuron with brakes on a board. For more depth, choose the path AI from the inside (how a model calculates inside) or Building and deploying AI (how you make something with it). The compiler and operating system are in Build a computer, under Deeper in From computer to software.',
     ],
     voorkennis: ['Geen programmeerervaring, account of onderdelen nodig. Heb je Computer bouwen gedaan, dan herken je de poorten en getallen.', 'No coding experience, account or parts needed. If you did Build a computer, you will recognise the gates and numbers.'],
-    verder: ['ai-gebruiken', 'ai-wereld', 'ai-binnen', 'ai-bouwen'],
+    verder: ['ai-gebruiken', 'ai-werk', 'ai-wereld', 'ai-binnen', 'ai-bouwen'],
     reis: [
       { titel: ['Je weet wat AI doet, waar het op draait en hoe het ontstond', 'You know what AI does, what it runs on and how it came about'], hoofdstuk: '10-1', les: 'ai-verhaal-van-schaakcomputer-tot-chatbot' },
       { titel: ['Een computer die 0 en 1 leert herkennen', 'A computer that learns to tell 0 from 1'], hoofdstuk: '10-2', les: 'ai-leer-een-cijfer' },
@@ -272,6 +272,41 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '61-4': ['Hoe helpt AI je leren en maken, zonder dat het van jou overneemt?', 'How does AI help you learn and make, without taking over from you?'],
     },
   },
+  'ai-werk': {
+    doel: ['Je zet AI op je werk slim en veilig in: je kiest de goede taken, houdt je aan de regels, kent de kansen in je vak en verandert samen met je team.', 'You use AI at work smartly and safely: you choose the right tasks, keep to the rules, know the opportunities in your trade and change together with your team.'],
+    kort: ['Eerst het verhaal: hoe AI al op je werk is, wat voor collega het is en wat jij toevoegt. Daarna vier hoofdstukken in gewone woorden: slim inzetten, veilig en volgens de regels, AI in je vak, en samen veranderen.', 'First the story: how AI is already at your work, what kind of colleague it is and what you add. Then four chapters in plain words: using it smartly, safely and by the rules, AI in your trade, and changing together.'],
+    intro: [
+      'Dit pad is voor iedereen die AI op het werk gebruikt of gaat gebruiken, in welk vak ook: in de zorg, op kantoor, in de techniek of als zelfstandige. Je ontdekt welke taken bij AI passen, hoe je meet of het echt helpt, wat je niet in een chatbot zet, welke regels er gelden, wie verantwoordelijk is als het misgaat, en hoe je samen met je team en je loopbaan meebeweegt.',
+      'This path is for anyone who uses or will use AI at work, in any trade: in care, in the office, in engineering or self-employed. You discover which tasks suit AI, how to measure whether it really helps, what you do not put in a chatbot, which rules apply, who is responsible if it goes wrong, and how you move along with your team and your career.',
+    ],
+    kun: [
+      ['In je eigen werk de taken kiezen die bij AI passen, en meten of het helpt.', 'Choose the tasks in your own work that suit AI, and measure whether it helps.'],
+      ['Een vaste werkwijze maken en delen, met nakijken als vaste stap.', 'Make and share a fixed way of working, with checking as a fixed step.'],
+      ['Weten wat niet in een chatbot hoort en welke regels op het werk gelden.', 'Know what does not belong in a chatbot and which rules apply at work.'],
+      ['Uitleggen hoe AI zorg, kantoor en techniek verandert, en waar mensen nodig blijven.', 'Explain how AI changes care, office and engineering, and where people remain needed.'],
+      ['Met je team een eerlijke AI-proef doen en je eigen loopbaan bijsturen.', 'Run a fair AI trial with your team and steer your own career.'],
+    ],
+    zo: [
+      'Elke les heeft korte kaarten, een proefje en vragen, en alles kan op het scherm. Alles is in gewone woorden; wie meer wil, zet het niveau op Met vakwoorden of Technisch.',
+      'Every lesson has short cards, an experiment and questions, and everything works on screen. Everything is in plain words; if you want more, set the level to With technical words or Technical.',
+    ],
+    voorkennis: ['Je hebt geen voorkennis nodig.', 'You need no prior knowledge.'],
+    verder: ['ai-gebruiken', 'ai-wereld'],
+    reis: [
+      { titel: ['Je weet hoe AI al op je werk meedoet en wat jij toevoegt', 'You know how AI already plays a part at your work and what you add'], hoofdstuk: '51', les: 'verhaal-ai-werk-jij-in-de-hoofdrol' },
+      { titel: ['Je kiest de goede taken en meet of AI echt helpt', 'You choose the right tasks and measure whether AI really helps'], hoofdstuk: '63-1', les: 'ai-werk-meten-of-het-helpt' },
+      { titel: ['Je houdt gegevens veilig en kent de regels en je verantwoordelijkheid', 'You keep data safe and know the rules and your responsibility'], hoofdstuk: '63-2', les: 'ai-werk-wie-is-verantwoordelijk' },
+      { titel: ['Je weet wat AI in zorg, kantoor en techniek verandert', 'You know what AI changes in care, office and engineering'], hoofdstuk: '63-3', les: 'ai-werk-techniek-en-productie' },
+      { titel: ['Je verandert samen met je team en stuurt je loopbaan bij', 'You change together with your team and steer your career'], hoofdstuk: '63-4', les: 'ai-werk-je-rol-en-je-loopbaan' },
+    ],
+    vragen: {
+      '51': ['Hoe is AI al op je werk, en wat voeg jij toe?', 'How is AI already at your work, and what do you add?'],
+      '63-1': ['Bij welke taken helpt AI echt, en hoe weet je dat?', 'With which tasks does AI really help, and how do you know?'],
+      '63-2': ['Hoe gebruik je AI op het werk veilig en volgens de regels?', 'How do you use AI at work safely and by the rules?'],
+      '63-3': ['Wat verandert AI in zorg, kantoor en techniek?', 'What does AI change in care, office and engineering?'],
+      '63-4': ['Hoe verander je samen mee, als team en in je loopbaan?', 'How do you change along together, as a team and in your career?'],
+    },
+  },
   'ai-wereld': {
     doel: ['Je kunt meepraten over wat AI met de wereld doet: eerlijkheid, werk en geld, de aarde, en de regels en wie de macht heeft.', 'You can join the conversation about what AI does to the world: fairness, work and money, the planet, and the rules and who holds power.'],
     kort: ['Eerst het verhaal: waar AI overal meedoet, hoe snel het ging en welke grote vragen het oproept. Daarna vier hoofdstukken in gewone woorden: eerlijk of niet, werk en geld, de aarde, en regels en macht.', 'First the story: where AI plays a part, how fast it went and which big questions it raises. Then four chapters in plain words: fair or not, work and money, the planet, and rules and power.'],
@@ -291,7 +326,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       'Every lesson has short cards, an experiment and questions, and everything works on screen. Everything is in plain words; if you want more, set the level to With technical words or Technical. Where experts disagree, you see both sides.',
     ],
     voorkennis: ['Je hebt geen voorkennis nodig.', 'You need no prior knowledge.'],
-    verder: ['ai-gebruiken', 'ai'],
+    verder: ['ai-gebruiken', 'ai-werk', 'ai'],
     reis: [
       { titel: ['Je weet waar AI meedoet en welke grote vragen het oproept', 'You know where AI plays a part and which big questions it raises'], hoofdstuk: '50', les: 'verhaal-ai-wereld-grote-vragen' },
       { titel: ['Je herkent oneerlijke AI en weet hoe je bezwaar maakt', 'You recognise unfair AI and know how to object'], hoofdstuk: '62-1', les: 'ai-wereld-uitleg-en-bezwaar' },

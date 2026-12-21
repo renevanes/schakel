@@ -28,4 +28,9 @@ export const UI_AI_START: Record<string, string> = {
   "Waar AI oneerlijk kan uitpakken en hoe je bezwaar maakt, wat AI met werk en geld doet, wat het kost aan stroom, water en grondstoffen, en welke regels er gelden voor AI, makers en verkiezingen.": "Where AI can turn out unfair and how you object, what AI does to work and money, what it costs in electricity, water and raw materials, and which rules apply to AI, makers and elections.",
   "Het Forum": "The Forum",
   "Je weet nu wat AI met eerlijkheid, werk, de aarde en de macht doet. Kies een ander hoofdstuk of kijk in AI goed gebruiken hoe je het zelf slim inzet.": "You now know what AI does to fairness, work, the planet and power. Choose another chapter or see in Using AI well how to use it smartly yourself.",
+  "AI in je werk": "AI at work",
+  "Slim inzetten, veilig en volgens de regels, AI in zorg, kantoor en techniek, en samen veranderen": "Using it smartly, safely and by the rules, AI in care, office and engineering, and changing together",
+  "Welke taken bij AI passen en hoe je meet of het helpt, wat je niet in een chatbot zet, welke regels er op het werk gelden, hoe AI zorg, kantoor en techniek verandert, en hoe je samen met je team en je loopbaan meebeweegt.": "Which tasks suit AI and how to measure whether it helps, what you do not put in a chatbot, which rules apply at work, how AI changes care, office and engineering, and how you move along with your team and your career.",
+  "De Werkvloer": "The Shop Floor",
+  "Je weet nu hoe je AI op je werk slim, veilig en samen inzet. Kies een ander hoofdstuk of kijk in AI goed gebruiken hoe je beter vraagt en nakijkt.": "You now know how to use AI at work smartly, safely and together. Choose another chapter or see in Using AI well how to ask and check better.",
 };

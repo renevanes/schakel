@@ -8,6 +8,7 @@ import { LESSEN as VERHAAL_BINNEN } from '../lessen/ai/verhaal-binnen';
 import { LESSEN as VERHAAL_BOUWEN } from '../lessen/ai/verhaal-bouwen';
 import { LESSEN as VERHAAL_GEBRUIKEN } from '../lessen/ai/verhaal-gebruiken';
 import { LESSEN as VERHAAL_WERELD } from '../lessen/ai/verhaal-wereld';
+import { LESSEN as VERHAAL_WERK } from '../lessen/ai/verhaal-werk';
 import type { PadVerhaal } from './pad-verhaal';
 
 export const AI_BINNEN_VERHAAL: PadVerhaal = {
@@ -148,4 +149,40 @@ export const AI_WERELD_VERHAAL: PadVerhaal = {
     ] },
   },
   lessons: VERHAAL_WERELD.map(naarKijkles),
+};
+
+export const AI_WERK_VERHAAL: PadVerhaal = {
+  pad: 'ai-werk', id: 51, titel: ['Wat AI met je werk doet', 'What AI does to your work'],
+  sub: ['Hoe AI al op je werk is, wat voor collega het is en wat jij toevoegt', 'How AI is already at your work, what kind of colleague it is and what you add'],
+  end: ['Je weet nu hoe AI al op je werk meedoet, waar het sterk en zwak is en wat jij toevoegt. In het volgende hoofdstuk ontdek je hoe je het slim inzet.', 'You now know how AI already plays a part at your work, where it is strong and weak and what you add. In the next chapter you discover how to use it smartly.'],
+  proeven: {
+    'pv-ai-werk-al': { soort: 'sorteer', vraag: ["Meestal veilig, of een risico?", "Usually safe, or a risk?"], bakken: [["Meestal veilig", "Usually safe"], ["Risico", "Risk"]], items: [
+      [["Een algemene mail vriendelijker laten maken", "Making a general email friendlier"], 0],
+      [["Een contract met klantnamen laten samenvatten in een gratis app", "Having a contract with customer names summarised in a free app"], 1],
+      [["Vragen hoe een functie in een rekenblad werkt", "Asking how a function in a spreadsheet works"], 0],
+      [["Patiëntgegevens laten ordenen in een eigen chatbot-app", "Having patient data sorted in a personal chatbot app"], 1],
+      [["Ideeën laten bedenken voor een teamuitje", "Having ideas thought up for a team outing"], 0],
+      [["Broncode van het bedrijf laten nakijken in een gratis chatbot", "Having the company’s source code checked in a free chatbot"], 1],
+      [["De zakelijke AI-tool van je werk gebruiken voor notulen", "Using your work’s business AI tool for minutes"], 0],
+    ] },
+    'pv-ai-werk-collega': { soort: 'sorteer', vraag: ["Sterke of zwakke kant?", "Strong or weak side?"], bakken: [["Sterke kant", "Strong side"], ["Let op", "Watch out"]], items: [
+      [["Leest een lang rapport in een paar tellen", "Reads a long report in a few seconds"], 0],
+      [["Kent de afspraken met jullie klanten niet", "Does not know the agreements with your customers"], 1],
+      [["Schrijft in tientallen talen", "Writes in dozens of languages"], 0],
+      [["Noemt een bron die niet bestaat", "Names a source that does not exist"], 1],
+      [["Is om middernacht net zo snel", "Is just as fast at midnight"], 0],
+      [["Twijfelt nooit hardop", "Never doubts out loud"], 1],
+      [["Maakt snel een eerste versie van een verslag", "Quickly makes a first version of a report"], 0],
+    ] },
+    'pv-ai-werk-hoofdrol': { soort: 'sorteer', vraag: ["AI of mensenwerk?", "AI or people’s work?"], bakken: [["AI kan veel doen", "AI can do a lot"], ["Vooral mensenwerk", "Mainly people’s work"]], items: [
+      [["Een eerste versie van de nieuwsbrief schrijven", "Writing a first version of the newsletter"], 0],
+      [["Een boze klant aan de telefoon geruststellen", "Reassuring an angry customer on the phone"], 1],
+      [["Notulen uitwerken van een vergadering", "Writing up minutes of a meeting"], 0],
+      [["Beslissen wie de promotie krijgt", "Deciding who gets the promotion"], 1],
+      [["Een handleiding vertalen naar het Duits", "Translating a manual into German"], 0],
+      [["Een collega steunen na een fout", "Supporting a colleague after a mistake"], 1],
+      [["Honderd klantvragen op onderwerp sorteren", "Sorting a hundred customer questions by topic"], 0],
+    ] },
+  },
+  lessons: VERHAAL_WERK.map(naarKijkles),
 };

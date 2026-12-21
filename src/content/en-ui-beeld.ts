@@ -101,4 +101,8 @@ export const UI_BEELD: Record<string, string> = {
   "tijd, hulp": "time, help",
   "stroom, water": "power, water",
   "≈ 0,3 Wh per vraag": "≈ 0.3 Wh per question",
+  "jij kijkt na": "you check",
+  "niet goed: opnieuw": "not good: redo",
+  "mens beslist, AI helpt": "people decide, AI helps",
+  "tijd gewonnen − tijd nakijken": "time saved − time checking",
 };

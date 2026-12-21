@@ -34,6 +34,7 @@ export const PER_HOOFDSTUK: Record<PathKey, Record<string, OnderwerpKey[]>> = {
   ai: { '*': ['ai'] },
   'ai-gebruiken': { '*': ['ai'] },
   'ai-wereld': { '*': ['ai'] },
+  'ai-werk': { '*': ['ai'] },
   'ai-binnen': { '*': ['ai'] },
   'ai-bouwen': { '*': ['ai'] },
   samenstellen: { '*': ['apparaten'] },

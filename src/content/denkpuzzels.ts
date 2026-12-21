@@ -462,6 +462,34 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     uitwerking: ['32 tegels breed en 24 hoog: 32 × 24 = 768 tokens. Een foto kost zo evenveel plek in het venster als een paar bladzijden tekst.', '32 tiles across and 24 down: 32 × 24 = 768 tokens. A photo takes as much room in the window as a few pages of text.'],
   },
   /* ---------- AI bouwen en inzetten (keuze Rene, 21 dec 2026) ---------- */
+  'ai-werk/63-1': {
+    titel: ['Echt sneller?', 'Really faster?'],
+    vraag: ['Zonder AI kost een verslag 60 minuten. Met AI kost het maken 10 minuten, maar nakijken en verbeteren nog 35 minuten. Hoeveel minuten scheelt AI per verslag?', 'Without AI a report takes 60 minutes. With AI making it takes 10 minutes, but checking and correcting another 35 minutes. How many minutes does AI save per report?'],
+    antwoord: 15, eenheid: ['minuten', 'minutes'],
+    hints: [['Tel de tijd met AI helemaal op.', 'Add up the time with AI completely.'], ['10 plus 35, en dat van 60 af.', '10 plus 35, and subtract that from 60.']],
+    uitwerking: ['Met AI: 10 + 35 = 45 minuten. 60 − 45 = 15 minuten winst, een kwart. Wie alleen naar de 10 minuten kijkt, denkt dat het 50 minuten scheelt.', 'With AI: 10 + 35 = 45 minutes. 60 − 45 = 15 minutes saved, a quarter. Whoever only looks at the 10 minutes thinks it saves 50 minutes.'],
+  },
+  'ai-werk/63-2': {
+    titel: ['Op tijd melden', 'Reporting in time'],
+    vraag: ['Een medewerker ontdekt op maandag om 9 uur dat een collega patiëntgegevens in een gratis chatbot heeft gezet. Een datalek moet binnen 72 uur gemeld worden. Hoeveel dagen na maandag is de termijn om 9 uur voorbij?', 'An employee discovers on Monday at 9 that a colleague has put patient data into a free chatbot. A data breach must be reported within 72 hours. How many days after Monday is the deadline over at 9?'],
+    antwoord: 3, eenheid: ['dagen', 'days'],
+    hints: [['Hoeveel dagen is 72 uur?', 'How many days is 72 hours?'], ['72 gedeeld door 24.', '72 divided by 24.']],
+    uitwerking: ['72 ÷ 24 = 3 dagen, dus donderdag om 9 uur. Daarom is het belangrijk zo’n fout meteen intern te melden: dan heeft de organisatie tijd om uit te zoeken wat er gebeurde.', '72 ÷ 24 = 3 days, so Thursday at 9. That is why it is important to report such a mistake internally straight away: then the organisation has time to find out what happened.'],
+  },
+  'ai-werk/63-3': {
+    titel: ['Streng of soepel', 'Strict or loose'],
+    vraag: ['Een camera keurt 10.000 producten. Bij een strenge drempel worden 300 goede producten ten onrechte afgekeurd en glipt 1 fout product door. Een onterecht afgekeurd product kost 2 euro, een doorgeglipt fout product 400 euro. Hoeveel euro kost de strenge drempel samen?', 'A camera inspects 10,000 products. With a strict threshold 300 good products are wrongly rejected and 1 defective product slips through. A wrongly rejected product costs 2 euros, a defective one that slips through 400 euros. How many euros does the strict threshold cost in total?'],
+    antwoord: 1000, eenheid: ['euro', 'euros'],
+    hints: [['Reken de twee soorten fouten apart uit.', 'Work out the two kinds of mistakes separately.'], ['300 × 2 en 1 × 400.', '300 × 2 and 1 × 400.']],
+    uitwerking: ['300 × 2 = 600 euro aan onterecht afgekeurde producten, plus 1 × 400 = 400 euro voor het doorgeglipte product: samen 1000 euro. Welke drempel het best is, hangt af van wat elke fout kost.', '300 × 2 = 600 euros for wrongly rejected products, plus 1 × 400 = 400 euros for the one that slipped through: 1000 euros together. Which threshold is best depends on what each mistake costs.'],
+  },
+  'ai-werk/63-4': {
+    titel: ['Tien minuten per week', 'Ten minutes a week'],
+    vraag: ['Je oefent 46 werkweken per jaar elke week 10 minuten met een nieuwe AI-toepassing. Rond af op hele uren. Hoeveel uur oefen je in een jaar?', 'You practise for 10 minutes every week with a new AI application, 46 working weeks a year. Round to whole hours. How many hours do you practise in a year?'],
+    antwoord: 8, eenheid: ['uur', 'hours'],
+    hints: [['46 keer 10 minuten.', '46 times 10 minutes.'], ['460 minuten gedeeld door 60.', '460 minutes divided by 60.']],
+    uitwerking: ['46 × 10 = 460 minuten. 460 ÷ 60 ≈ 7,7, afgerond 8 uur: ongeveer een hele werkdag, maar verspreid over het jaar en meteen op je eigen werk toegepast.', '46 × 10 = 460 minutes. 460 ÷ 60 ≈ 7.7, rounded 8 hours: about a whole working day, but spread over the year and applied straight away to your own work.'],
+  },
   'ai-wereld/62-1': {
     titel: ['Fouten per groep', 'Mistakes per group'],
     vraag: ['Een model beoordeelt 1000 aanvragen van groep A en 200 van groep B. Het maakt 50 fouten bij A en 30 bij B. Hoeveel procent fouten maakt het bij groep B?', 'A model assesses 1000 applications from group A and 200 from group B. It makes 50 mistakes with A and 30 with B. What percentage of mistakes does it make with group B?'],

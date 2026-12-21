@@ -26,7 +26,7 @@ export const AI_INGANGEN: AiIngang[] = [
     href: '#pad-ai', bron: { pad: 'ai', hoofdstukken: ['10-'] } },
   { key: 'werk', icon: 'user', titel: ['AI in je werk', 'AI at work'],
     voorWie: ['Wat AI in je vak verandert en hoe je het veilig inzet.', 'What AI changes in your job and how to use it safely.'],
-    href: '#route-ai-op-het-werk', bron: { route: 'ai-op-het-werk' } },
+    href: '#pad-ai-werk', bron: { pad: 'ai-werk', hoofdstukken: [''] } },
   { key: 'wereld', icon: 'scales', titel: ['AI en de wereld', 'AI and the world'],
     voorWie: ['Wat AI met eerlijkheid, werk en de aarde doet, en wie de regels maakt.', 'What AI does to fairness, work and the planet, and who makes the rules.'],
     href: '#pad-ai-wereld', bron: { pad: 'ai-wereld', hoofdstukken: [''] } },

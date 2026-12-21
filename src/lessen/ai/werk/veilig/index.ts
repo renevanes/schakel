@@ -1,0 +1,7 @@
+/* Pad AI in je werk: de lessen van dit deel in volgorde. */
+import l0 from './wat-je-niet-deelt';
+import l1 from './regels-op-het-werk';
+import l2 from './wie-is-verantwoordelijk';
+import type { Les } from '../../../les';
+
+export const LESSEN: Les[] = [l0, l1, l2];

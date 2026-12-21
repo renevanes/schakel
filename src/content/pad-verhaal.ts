@@ -19,11 +19,11 @@ import { BEVEILIGING_VERHAAL } from './pad-verhaal-beveiliging';
 import { RUIMTEVAART_VERHAAL } from './pad-verhaal-ruimtevaart';
 import { ENERGIE_VERHAAL } from './pad-verhaal-energie';
 import { WISKUNDE_VERHAAL } from './pad-verhaal-wiskunde';
-import { AI_BINNEN_VERHAAL, AI_BOUWEN_VERHAAL, AI_GEBRUIKEN_VERHAAL, AI_WERELD_VERHAAL } from './pad-verhaal-ai';
+import { AI_BINNEN_VERHAAL, AI_BOUWEN_VERHAAL, AI_GEBRUIKEN_VERHAAL, AI_WERELD_VERHAAL, AI_WERK_VERHAAL } from './pad-verhaal-ai';
 import { order } from './kijk-vragen';
 
 /** Het hoofdstuk Het verhaal per pad, met een eigen nummer. */
-export const PAD_VERHAAL_IDS = { programmeren: 19, robots: 20, sensoren: 21, pico: 22, esp32: 23, samenstellen: 24, netwerk: 25, apparaten: 28, beveiliging: 36, ruimtevaart: 37, energie: 41, wiskunde: 45, 'ai-binnen': 47, 'ai-bouwen': 48, 'ai-gebruiken': 49, 'ai-wereld': 50 } as const;
+export const PAD_VERHAAL_IDS = { programmeren: 19, robots: 20, sensoren: 21, pico: 22, esp32: 23, samenstellen: 24, netwerk: 25, apparaten: 28, beveiliging: 36, ruimtevaart: 37, energie: 41, wiskunde: 45, 'ai-binnen': 47, 'ai-bouwen': 48, 'ai-gebruiken': 49, 'ai-wereld': 50, 'ai-werk': 51 } as const;
 export type VerhaalPad = keyof typeof PAD_VERHAAL_IDS;
 
 /** Een proefje in Het verhaal. */
@@ -278,7 +278,7 @@ const NETWERK: PadVerhaal = {
   lessons: VERHAAL_NETWERK.map(naarKijkles),
 };
 
-export const PAD_VERHALEN: PadVerhaal[] = [PROGRAMMEREN, ROBOTS, SENSOREN, PICO, ESP32, SAMENSTELLEN, NETWERK, APPARATEN_VERHAAL, BEVEILIGING_VERHAAL, RUIMTEVAART_VERHAAL, ENERGIE_VERHAAL, WISKUNDE_VERHAAL, AI_BINNEN_VERHAAL, AI_BOUWEN_VERHAAL, AI_GEBRUIKEN_VERHAAL, AI_WERELD_VERHAAL];
+export const PAD_VERHALEN: PadVerhaal[] = [PROGRAMMEREN, ROBOTS, SENSOREN, PICO, ESP32, SAMENSTELLEN, NETWERK, APPARATEN_VERHAAL, BEVEILIGING_VERHAAL, RUIMTEVAART_VERHAAL, ENERGIE_VERHAAL, WISKUNDE_VERHAAL, AI_BINNEN_VERHAAL, AI_BOUWEN_VERHAAL, AI_GEBRUIKEN_VERHAAL, AI_WERELD_VERHAAL, AI_WERK_VERHAAL];
 /* Meer uitleg vóór de vragen (18 dec 2026): extra kaarten achter de kaarten die de les al had. */
 /** Het hoofdstuk Het verhaal van een pad, voor nl.ts, en.ts en paths.ts. */
 export const padVerhaalChapter = (v: PadVerhaal) => ({ key: String(v.id), title: v.titel, sub: v.sub, icon: 'story' });
