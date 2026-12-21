@@ -84,7 +84,7 @@ import { indexedQuestion, readAttempt } from './question-core';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, reviewSlot } from './question-view';
 import { annotateChips } from './chip-view';
 import { startStats } from './statistiek';
-import { ZONDER_DIENSTEN } from './pakket';
+import { PAKKET, ZONDER_DIENSTEN } from './pakket';
 import { rebuilt } from './content/nagebouwd';
 import { VERPLAATST } from './content/verplaatst';
 
@@ -1050,7 +1050,9 @@ wireTips();
 /* Waar ook een chipnaam op het scherm komt: zet erachter wat de chip is (chip-view.ts). Eén keer per beeld, na de wijzigingen. */
 let chipFrame = 0;
 new MutationObserver(() => { if (!chipFrame) chipFrame = requestAnimationFrame(() => { chipFrame = 0; annotateChips(document.body); autoTour(); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
-void restoreGoogle().then(route);
+/* In het SCORM-pakket: aanmelden bij het leerplatform en naar de route of het hoofdstuk van het onderdeel (scorm.ts). */
+const scorm = PAKKET === 'scorm' ? import('./scorm').then((m) => m.startScorm()) : Promise.resolve();
+void scorm.then(restoreGoogle).then(route);
 /* Met een Schakel-account: voortgang bijwerken. Kwam er iets bij van een ander toestel, dan tekenen overzichtspagina's opnieuw. */
 startSync(() => { if (['', '#start', '#voortgang', '#account', '#leren'].includes(location.hash)) route(); });
 mountBuddy();

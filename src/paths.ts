@@ -442,6 +442,8 @@ export function routeMaat(key: string): Maat {
   return MATEN.includes(m as Maat) ? m as Maat : 'kort';
 }
 export function setRouteMaat(key: string, m: Maat): void { memMaat[key] = m; write(MAAT_KEY + key, m); }
+/** Routes waarvan de maat vastligt: in het SCORM-pakket kiest de organisatie hem (src/scorm.ts). Dan valt de keuze op de routepagina weg. */
+export const VASTE_MAAT = new Set<string>();
 /** De route waarlangs je de open les opende (?via=route-<key>), met de gekozen maat. */
 export function routeContext(): { key: string; maat: Maat } | undefined {
   const via = typeof location === 'undefined' ? undefined : readLessonAddress(location.hash).via;
