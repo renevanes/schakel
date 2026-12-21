@@ -104,12 +104,14 @@ export const AI_GEBRUIK_PARTS: typeof AI_PARTS = [
   { title: ['AI en jij', 'AI and you'], sub: ['Als een chatbot je gelijk geeft, een chatbot als gesprekspartner, en zelf blijven denken', 'When a chatbot agrees with you, a chatbot as a conversation partner, and keep thinking yourself'], first: 'ai-gebruik-naar-de-mond-praten' },
 ];
 
-/** De vier delen van AI en de wereld: sleutels '62-1' tot en met '62-4'. */
+/** De zes delen van AI en de wereld: sleutels '62-1' tot en met '62-6'. */
 export const AI_WERELD_PARTS: typeof AI_PARTS = [
   { title: ['Eerlijk of niet', 'Fair or not'], sub: ['Vooroordelen in data, wat er misging bij de toeslagen, en uitleg en bezwaar', 'Bias in data, what went wrong with the childcare benefits, and explanation and objection'], first: 'ai-wereld-vooroordelen-in-data' },
   { title: ['Werk en geld', 'Work and money'], sub: ['Taken in plaats van banen, nieuw werk, en wie er geld aan verdient', 'Tasks instead of jobs, new work, and who earns money from it'], first: 'ai-wereld-taken-niet-banen' },
   { title: ['De aarde', 'The planet'], sub: ['Stroom, water, metalen en afval, en zuinig kiezen', 'Electricity, water, metals and waste, and choosing economically'], first: 'ai-wereld-stroom-voor-ai' },
   { title: ['Regels en macht', 'Rules and power'], sub: ['De Europese AI-regels, makers en auteursrecht, en nep rond verkiezingen', 'The European AI rules, makers and copyright, and fakes around elections'], first: 'ai-wereld-de-europese-regels' },
+  { title: ['Wat AI goed kan doen', 'What AI can do well'], sub: ['AI in de zorg, in de wetenschap, en voor natuur en rampen', 'AI in healthcare, in science, and for nature and disasters'], first: 'ai-wereld-ai-in-de-zorg' },
+  { title: ['De grote vragen', 'The big questions'], sub: ['Wie de macht heeft, de risico’s van krachtige AI, en wie over de toekomst beslist', 'Who holds the power, the risks of powerful AI, and who decides about the future'], first: 'ai-wereld-wie-heeft-de-macht' },
 ];
 
 /** De zes delen van AI in je werk: sleutels '63-1' tot en met '63-6'. */
