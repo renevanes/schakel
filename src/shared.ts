@@ -19,6 +19,7 @@ import { loadBouw } from './bouw-laden';
 import { applyLevel, chooseLevel, lessonLevel, levelOf, type Level } from './levels';
 import { niveausNl } from './content/niveaus';
 import { pack } from './lang-pack';
+import { beeldVan, zetBeeld } from './beeld';
 
 export const C = lang === 'en' && pack.en ? pack.en : nl;
 export const LOG: { version: string; date: string; changes: string[] }[] = changelog;
@@ -51,11 +52,13 @@ export function loadProfile(): void {
 /** Kies hoe de uitleg klinkt in alle lessen. Keuzes die je in losse lessen maakte vervallen. De lesteksten wisselen meteen mee. */
 export function setLevel(level: Level, keep = true): void {
   if (keep) { store.level = level; delete store.levels; save(); }
+  zetBeeld(beeldVan(store.level));
   applyLevel(C, lang === 'en' && pack.niveausEn ? pack.niveausEn : niveausNl, (slug) => lessonLevel(store, slug));
 }
 /** Kies hoe de uitleg klinkt in één les (of programmeerles). Die les onthoudt het, en een nieuwe les begint ermee. */
 export function setLessonLevel(key: string, level: Level): void {
   chooseLevel(store, key, level); save();
+  zetBeeld(beeldVan(level));
   applyLevel(C, lang === 'en' && pack.niveausEn ? pack.niveausEn : niveausNl, (slug) => lessonLevel(store, slug));
 }
 /**
@@ -66,6 +69,10 @@ let bouwLessen: Promise<void> | undefined;
 export const loadBouwLessen = (): Promise<void> => (bouwLessen ??= Promise.all([loadBouw(), loadLes()]).then(() => undefined).then(() => applyLevel(C, lang === 'en' && pack.niveausEn ? pack.niveausEn : niveausNl, (slug) => lessonLevel(store, slug))));
 /** Het niveau van een les of programmeerles. */
 export const levelFor = (key: string): Level => lessonLevel(store, key);
+/** Buiten een les tekent Schakel in de stijl van het laatst gekozen niveau; nog niets gekozen is Helder (beeld.ts). */
+export const algemeenBeeld = (): void => zetBeeld(beeldVan(store.level));
+/** In een les tekent Schakel in de stijl van het niveau van die les, ook als je daar eerder iets anders koos. */
+export const lesBeeld = (key: string): void => { if (store.level || store.levels?.[key]) zetBeeld(beeldVan(lessonLevel(store, key))); };
 loadProfile();
 /** Wie wil weten dat de voortgang veranderd is, zoals de synchronisatie met een Schakel-account. */
 export const afterSave: (() => void)[] = [];

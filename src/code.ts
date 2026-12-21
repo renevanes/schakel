@@ -32,7 +32,7 @@ import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from '.
 import { pace, setPace } from './pace';
 import { coverEstimate, readAloud } from './visuals';
 import { tipAttrs } from './tips';
-import { $, C, levelFor, linkTerms, save, store, view } from './shared';
+import { $, C, levelFor, lesBeeld, linkTerms, save, store, view } from './shared';
 import './code.css';
 
 const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
@@ -459,6 +459,7 @@ export function renderCodeLesson(slug: string): void {
   const questionBank = 'code-' + L.slug, quiz = extraQuestions(questionBank);
   /* Hoe de uitleg klinkt kies je per les, bovenaan met het knopje Uitleg. */
   let level: Level = levelFor(L.slug);
+  lesBeeld(L.slug);
   const lvOf = () => level === 'ontdekker' ? null : L.levels[level];
   let lv = lvOf();
   const doelLearn = () => w(lv?.learn ?? L.learn);
