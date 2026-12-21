@@ -2,9 +2,10 @@
  * Hoe AI werkt: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten staan in content/ai-lessen.ts, de rekenregels in ai-core.ts.
  */
-import { AI_BOUW_CHAPTER, AI_BOUW_LESSONS, AI_GEBRUIK_CHAPTER, AI_GEBRUIK_LESSONS, AI_WERELD_CHAPTER, AI_WERELD_LESSONS, AI_CHAPTER, AI_FIRST, AI_MAIN_LESSONS, AI_TECH_CHAPTER, AI_TECH_LESSONS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from './content/ai-lessen';
+import { AI_BOUW_CHAPTER, AI_BOUW_LESSONS, AI_GEBRUIK_CHAPTER, AI_GEBRUIK_LESSONS, AI_WERELD_CHAPTER, AI_WERELD_LESSONS, AI_WERK_CHAPTER, AI_WERK_LESSONS, AI_CHAPTER, AI_FIRST, AI_MAIN_LESSONS, AI_TECH_CHAPTER, AI_TECH_LESSONS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from './content/ai-lessen';
 import { AI_GEBRUIK_PROEVEN } from './content/ai-gebruik-proeven';
 import { AI_WERELD_PROEVEN } from './content/ai-wereld-proeven';
+import { AI_WERK_PROEVEN } from './content/ai-werk-proeven';
 import { proefSpel } from './proef-spel';
 import type { Words } from './content/pc-lessen';
 import { BIKE, CHATBOT_START, CHATBOT_STEPS, CORPUS, FIT_TEST, FIT_TRAIN, INPUTS2, INPUTS3, LAYER_MAX, LAYER_MIN, LAYER_START, PIXEL_THRESHOLD, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, layerNet, pixelFires, pixelSum, pixelWeights, xor, type Shape, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, fires, followers, learnStep, learnedRight, majority, neuronSum, osStats, runLines, schedule, type Bin, type Op, type Task } from './ai-core';
@@ -292,6 +293,9 @@ const AI_GEBRUIK_SET: KijkSet = { ...AI_SET, lessons: AI_GEBRUIK_LESSONS, chapte
 const AI_WERELD_SET: KijkSet = { ...AI_SET, lessons: AI_WERELD_LESSONS, chapter: AI_WERELD_CHAPTER, home: '#pad-ai-wereld', tryFirst: undefined,
   widgets: Object.fromEntries(Object.entries(AI_WERELD_PROEVEN).map(([k, p]) => [k, proefSpel(p)])),
   end: t('Je weet nu wat AI met eerlijkheid, werk, de aarde en de macht doet. Kies een ander hoofdstuk of kijk in AI goed gebruiken hoe je het zelf slim inzet.') };
+const AI_WERK_SET: KijkSet = { ...AI_SET, lessons: AI_WERK_LESSONS, chapter: AI_WERK_CHAPTER, home: '#pad-ai-werk', tryFirst: undefined,
+  widgets: Object.fromEntries(Object.entries(AI_WERK_PROEVEN).map(([k, p]) => [k, proefSpel(p)])),
+  end: t('Je weet nu hoe je AI op je werk slim, veilig en samen inzet. Kies een ander hoofdstuk of kijk in AI goed gebruiken hoe je beter vraagt en nakijkt.') };
 const SOFTWARE_SET: KijkSet = { ...AI_SET, lessons: SOFTWARE_LESSONS, chapter: SOFTWARE_CHAPTER,
   home: '#hoofdstuk-' + SOFTWARE_CHAPTER_ID, tryFirst: undefined, end: t('Je weet nu hoe een programma vertaald wordt, hoe apps de processor en het geheugen delen en hoe een spel een wereld tekent.') };
 
@@ -299,6 +303,6 @@ const SOFTWARE_SET: KijkSet = { ...AI_SET, lessons: SOFTWARE_LESSONS, chapter: S
 export function renderAiLesson(slug: string): void {
   const shared = slug.match(/^(ai-eindproject)-deel-(.+)$/);
   if (shared) { importProject(shared[2]); history.replaceState(null, '', '#' + shared[1]); slug = shared[1]; }
-  const set = SOFTWARE_LESSONS.some((l) => l.slug === slug) ? SOFTWARE_SET : AI_TECH_LESSONS.some((l) => l.slug === slug) ? AI_TECH_SET : AI_BOUW_LESSONS.some((l) => l.slug === slug) ? AI_BOUW_SET : AI_GEBRUIK_LESSONS.some((l) => l.slug === slug) ? AI_GEBRUIK_SET : AI_WERELD_LESSONS.some((l) => l.slug === slug) ? AI_WERELD_SET : AI_SET;
+  const set = SOFTWARE_LESSONS.some((l) => l.slug === slug) ? SOFTWARE_SET : AI_TECH_LESSONS.some((l) => l.slug === slug) ? AI_TECH_SET : AI_BOUW_LESSONS.some((l) => l.slug === slug) ? AI_BOUW_SET : AI_GEBRUIK_LESSONS.some((l) => l.slug === slug) ? AI_GEBRUIK_SET : AI_WERELD_LESSONS.some((l) => l.slug === slug) ? AI_WERELD_SET : AI_WERK_LESSONS.some((l) => l.slug === slug) ? AI_WERK_SET : AI_SET;
   renderKijkLesson(set, slug);
 }

@@ -24,7 +24,7 @@ export interface StartOnderwerp {
 
 export const START_ONDERWERPEN: StartOnderwerp[] = [
   { key: 'rekenen', kleur: 'computer', vraag: 'bits', vragen: [], paden: ['computer'], begin: 'computer', routes: ['computerwetenschap'], hoofdstukken: [] },
-  { key: 'ai', kleur: 'ai', vraag: 'chat', vragen: ['stem'], paden: ['ai', 'ai-gebruiken', 'ai-wereld', 'ai-binnen', 'ai-bouwen'], begin: 'ai', routes: ['ai-van-chip-tot-chatbot', 'ai-op-het-werk'], hoofdstukken: [] },
+  { key: 'ai', kleur: 'ai', vraag: 'chat', vragen: ['stem'], paden: ['ai', 'ai-gebruiken', 'ai-werk', 'ai-wereld', 'ai-binnen', 'ai-bouwen'], begin: 'ai', routes: ['ai-van-chip-tot-chatbot', 'ai-op-het-werk'], hoofdstukken: [] },
   { key: 'netwerk', kleur: 'netwerk', vraag: 'slot', vragen: ['bericht'], paden: ['netwerk', 'beveiliging'], begin: 'netwerk',
     routes: ['beveiliging', 'digitaal-veilig', 'inloggen-op-het-werk', 'geheimschrift-en-certificaten', 'datacenters'], hoofdstukken: [] },
   { key: 'software', kleur: 'programmeren', vraag: 'volgorde', vragen: [], paden: [], routes: ['hoe-software-werkt'], hoofdstukken: ['maken/19', 'maken/bordje', 'maken/32', 'maken/33'] },

@@ -9,6 +9,7 @@ import { AI_DIEP_PARTS } from './ai-diep/index';
 import { AI_BOUW_LESSEN, AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
 import { AI_GEBRUIK_LESSEN } from '../lessen/ai/gebruiken';
 import { AI_WERELD_LESSEN } from '../lessen/ai/wereld';
+import { AI_WERK_LESSEN } from '../lessen/ai/werk';
 import { naarKijkles } from '../lessen/les';
 import { SOFTWARE_LESSEN } from '../lessen/computer';
 export { AI_START };
@@ -33,6 +34,10 @@ export const AI_GEBRUIK_CHAPTER = { key: String(AI_GEBRUIK_CHAPTER_ID), title: [
 export const AI_WERELD_CHAPTER_ID = 62;
 export const AI_WERELD_CHAPTER = { key: String(AI_WERELD_CHAPTER_ID), title: ['AI en de wereld', 'AI and the world'] as Words, sub: ['Eerlijkheid, werk en geld, wat AI de aarde kost, en de regels en wie de macht heeft', 'Fairness, work and money, what AI costs the planet, and the rules and who holds power'] as Words, icon: 'globe' };
 
+/** Pad AI in je werk (keuze Rene, 21 dec 2026): Kern in gewone woorden over slim inzetten, veilig werken, AI in je vak en samen veranderen. */
+export const AI_WERK_CHAPTER_ID = 63;
+export const AI_WERK_CHAPTER = { key: String(AI_WERK_CHAPTER_ID), title: ['AI in je werk', 'AI at work'] as Words, sub: ['Slim inzetten, veilig en volgens de regels, AI in zorg, kantoor en techniek, en samen veranderen', 'Using it smartly, safely and by the rules, AI in care, office and engineering, and changing together'] as Words, icon: 'briefcase' };
+
 /** De lessen zelf staan in src/lessen/computer/, elk in één bestand. */
 export const SOFTWARE_LESSONS: PcLesson[] = SOFTWARE_LESSEN.map(naarKijkles);
 
@@ -43,8 +48,9 @@ export const AI_TECH_LESSONS: PcLesson[] = AI_TECH_LESSEN.map(naarKijkles);
 export const AI_BOUW_LESSONS: PcLesson[] = AI_BOUW_LESSEN.map(naarKijkles);
 export const AI_GEBRUIK_LESSONS: PcLesson[] = AI_GEBRUIK_LESSEN.map(naarKijkles);
 export const AI_WERELD_LESSONS: PcLesson[] = AI_WERELD_LESSEN.map(naarKijkles);
+export const AI_WERK_LESSONS: PcLesson[] = AI_WERK_LESSEN.map(naarKijkles);
 /** Ook verplaatste lessen komen via hun ongewijzigde adres tevoorschijn. */
-export const AI_LESSONS = [...AI_MAIN_LESSONS, ...AI_TECH_LESSONS, ...AI_BOUW_LESSONS, ...AI_GEBRUIK_LESSONS, ...AI_WERELD_LESSONS, ...SOFTWARE_LESSONS];
+export const AI_LESSONS = [...AI_MAIN_LESSONS, ...AI_TECH_LESSONS, ...AI_BOUW_LESSONS, ...AI_GEBRUIK_LESSONS, ...AI_WERELD_LESSONS, ...AI_WERK_LESSONS, ...SOFTWARE_LESSONS];
 
 export const AI_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
   { title: ['Wat AI doet', 'What AI does'], sub: ['Waar je AI tegenkomt, waar het op draait en hoe het in zeventig jaar veranderde', 'Where you meet AI, what it runs on and how it changed in seventy years'], first: AI_START },
@@ -96,6 +102,14 @@ export const AI_WERELD_PARTS: typeof AI_PARTS = [
   { title: ['Werk en geld', 'Work and money'], sub: ['Taken in plaats van banen, nieuw werk, en wie er geld aan verdient', 'Tasks instead of jobs, new work, and who earns money from it'], first: 'ai-wereld-taken-niet-banen' },
   { title: ['De aarde', 'The planet'], sub: ['Stroom, water, metalen en afval, en zuinig kiezen', 'Electricity, water, metals and waste, and choosing economically'], first: 'ai-wereld-stroom-voor-ai' },
   { title: ['Regels en macht', 'Rules and power'], sub: ['De Europese AI-regels, makers en auteursrecht, en nep rond verkiezingen', 'The European AI rules, makers and copyright, and fakes around elections'], first: 'ai-wereld-de-europese-regels' },
+];
+
+/** De vier delen van AI in je werk: sleutels '63-1' tot en met '63-4'. */
+export const AI_WERK_PARTS: typeof AI_PARTS = [
+  { title: ['Slim inzetten', 'Using it smartly'], sub: ['Welke taken bij AI passen, een vaste werkwijze en meten of het echt helpt', 'Which tasks suit AI, a fixed way of working and measuring whether it really helps'], first: 'ai-werk-taken-kiezen' },
+  { title: ['Veilig en volgens de regels', 'Safely and by the rules'], sub: ['Wat je niet in een chatbot zet, regels op het werk en wie verantwoordelijk is', 'What you do not put in a chatbot, rules at work and who is responsible'], first: 'ai-werk-wat-je-niet-deelt' },
+  { title: ['AI in je vak', 'AI in your trade'], sub: ['Zorg en welzijn, kantoor en klantcontact, techniek en productie', 'Care and welfare, office and customer contact, engineering and production'], first: 'ai-werk-zorg-en-welzijn' },
+  { title: ['Samen veranderen', 'Changing together'], sub: ['Een proef met je team, je eigen kennis doorzoekbaar maken, en je rol en loopbaan', 'A trial with your team, making your own knowledge searchable, and your role and career'], first: 'ai-werk-een-proef-met-je-team' },
 ];
 
 export const findAiLesson = (slug: string): PcLesson | undefined => AI_LESSONS.find((l) => l.slug === slug);

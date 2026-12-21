@@ -135,6 +135,8 @@ const ICONS: Record<string, string> = {
   scales: '<path d="M20 6v28M13 34h14M7 11h26M7 11l-5 11a5 5 0 0 0 10 0zM33 11l-5 11a5 5 0 0 0 10 0z"/>',
   /* Een tekstballon met drie puntjes, voor AI goed gebruiken. */
   chat: '<path d="M7 9h26v17H17l-8 6v-6H7z"/><path d="M14 17.5h.01M20 17.5h.01M26 17.5h.01"/>',
+  /* Een werktas, voor AI in je werk. */
+  briefcase: '<rect x="5" y="13" width="30" height="20" rx="3"/><path d="M15 13V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4M5 21h30M18 21v3h4v-3"/>',
   /* Een wereldbol met lengte- en breedtelijnen, voor AI en de wereld. */
   globe: '<circle cx="20" cy="20" r="14"/><path d="M6 20h28M20 6c-5 4-7 9-7 14s2 10 7 14M20 6c5 4 7 9 7 14s-2 10-7 14M9 12h22M9 28h22"/>',
   plant: '<path d="M20 35V19M20 24c-6 0-10-4-10-10 6 0 10 4 10 10zM20 19c0-6 4-10 10-10 0 6-4 10-10 10zM12 35h16"/>',

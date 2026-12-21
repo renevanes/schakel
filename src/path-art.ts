@@ -76,6 +76,14 @@ const ART: Record<Exclude<PadKleur, 'maken'>, string> = {
     '<circle cx="112" cy="88" r="11" fill="#2f9e57"/><path d="M106 88l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
     '<circle cx="168" cy="62" r="20" fill="none" stroke="#2b3640" stroke-width="5"/><path d="M182 77l16 16" stroke="#2b3640" stroke-width="7" stroke-linecap="round"/>' +
     leds([168], 62, ['#ffc23a']),
+  /* AI in je werk: een werktas met een chatballon erboven. */
+  'ai-werk':
+    '<rect x="40" y="52" width="110" height="62" rx="8" fill="#e6f0f6" stroke="#2c6e8f" stroke-width="2.5"/>' +
+    '<path d="M76 52V42a6 6 0 0 1 6-6h26a6 6 0 0 1 6 6v10M40 76h110" fill="none" stroke="#2c6e8f" stroke-width="2.5"/>' +
+    '<rect x="86" y="70" width="18" height="12" rx="2" fill="#2c6e8f"/>' +
+    '<path d="M150 14h56a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6h-34l-12 10v-10h-10a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#fff" stroke="#2b3640" stroke-width="2"/>' +
+    '<path d="M160 28h40M160 38h28" stroke="#2c6e8f" stroke-width="3" stroke-linecap="round"/>' +
+    leds([178], 33, ['#ffc23a']),
   /* AI en de wereld: een wereldbol met een weegschaal ervoor. */
   'ai-wereld':
     '<circle cx="84" cy="62" r="44" fill="#fbefe8" stroke="#a0522d" stroke-width="2.5"/>' +
