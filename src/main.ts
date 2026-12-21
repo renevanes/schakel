@@ -74,7 +74,7 @@ import { proefCard } from './proberen';
 import { diagramDelen, diagramDoos, diagramFor, diagramLegend, diagramSvg, groupLegend } from './poorten';
 import { lampOrder, proefDone, proefHints, proevenFor, stepState } from './proberen-core';
 import { bouwKlaar } from './bouw-laden';
-import { loadBouwLessen, levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
+import { loadBouwLessen, levelFor, algemeenBeeld, lesBeeld, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { REPLACED_LESSONS } from './progress-core';
 import { lessonTermsSheet, newChipNote, noteBox, notesBar, priorKnowledge, routeTermsNote, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
@@ -84,7 +84,7 @@ import { indexedQuestion, readAttempt } from './question-core';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, reviewSlot } from './question-view';
 import { annotateChips } from './chip-view';
 import { startStats } from './statistiek';
-import { ZONDER_DIENSTEN } from './pakket';
+import { PAKKET, ZONDER_DIENSTEN } from './pakket';
 import { rebuilt } from './content/nagebouwd';
 import { VERPLAATST } from './content/verplaatst';
 
@@ -195,6 +195,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   const L: Lesson = found;
   const path = pathOfLesson(L);
   let level = levelFor(L.slug);
+  lesBeeld(L.slug);
   /* Een les staat pas op Bezig als je echt begint (na het voorblad), niet als je hem alleen bekijkt. Zie remember() in render. */
   /* Een rondleiding laat onderdelen zien op het bord, zonder proberen en testen. */
   const tour = !!L.tour, built = L.steps.length > 0, last = L.steps.length - 1;
@@ -932,6 +933,7 @@ function route(): void {
 }
 function routeNow(): void {
   leaveLessonLinks();
+  algemeenBeeld();
   const renamed = RENAMED[location.hash.slice(1).split('?')[0]];
   if (renamed) { location.replace('#' + renamed); return; }
   /* De hoofdstukken van Leren zitten nu in de les zelf. Oude links gaan naar die les. */
@@ -1050,7 +1052,9 @@ wireTips();
 /* Waar ook een chipnaam op het scherm komt: zet erachter wat de chip is (chip-view.ts). Eén keer per beeld, na de wijzigingen. */
 let chipFrame = 0;
 new MutationObserver(() => { if (!chipFrame) chipFrame = requestAnimationFrame(() => { chipFrame = 0; annotateChips(document.body); autoTour(); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
-void restoreGoogle().then(route);
+/* In het SCORM-pakket: aanmelden bij het leerplatform en naar de route of het hoofdstuk van het onderdeel (scorm.ts). */
+const scorm = PAKKET === 'scorm' ? import('./scorm').then((m) => m.startScorm()) : Promise.resolve();
+void scorm.then(restoreGoogle).then(route);
 /* Met een Schakel-account: voortgang bijwerken. Kwam er iets bij van een ander toestel, dan tekenen overzichtspagina's opnieuw. */
 startSync(() => { if (['', '#start', '#voortgang', '#account', '#leren'].includes(location.hash)) route(); });
 mountBuddy();

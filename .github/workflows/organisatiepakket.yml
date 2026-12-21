@@ -5,6 +5,21 @@ name: Organisatiepakket bouwen
 
 on:
   workflow_dispatch:
+    inputs:
+      soort:
+        description: Welk pakket (organisatie = zip voor intranet, scorm = voor een leerplatform)
+        type: choice
+        options: [organisatie, scorm]
+        default: organisatie
+      routes:
+        description: Alleen bij scorm, routes gescheiden door komma's (leeg = alle, of je eigen hoofdstukken)
+        type: string
+        default: ''
+      maat:
+        description: Alleen bij scorm, maat van de routes
+        type: choice
+        options: [volledig, kort, vak]
+        default: volledig
 
 permissions:
   contents: read
@@ -24,9 +39,14 @@ jobs:
         run: |
           if [ -d organisatie ]; then npm run organisatie:controle; else echo "Geen map organisatie/, dus het gewone pakket."; fi
       - name: Pakket bouwen
-        run: npm run build:organisatie
+        env:
+          SOORT: ${{ inputs.soort }}
+          ROUTES: ${{ inputs.routes }}
+          MAAT: ${{ inputs.maat }}
+        run: |
+          if [ "$SOORT" = scorm ]; then npm run build:scorm -- "--routes=$ROUTES" "--maat=$MAAT"; else npm run build:organisatie; fi
       - uses: actions/upload-artifact@v7
         with:
-          name: organisatiepakket
+          name: ${{ inputs.soort }}pakket
           path: dist-pakketten/*.zip
           if-no-files-found: error

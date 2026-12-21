@@ -24,7 +24,7 @@ import { earn } from './rewards';
 import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind';
 import { pace, setPace } from './pace';
 import { coverEstimate, readAloud } from './visuals';
-import { $, C, levelFor, linkTerms, save, store, view } from './shared';
+import { $, C, levelFor, lesBeeld, linkTerms, save, store, view } from './shared';
 import { easierButton, levelPill, levelSwitch, type Level } from './levels';
 import { levelClick } from './level-switch';
 import { markLooked, markViewed, plekEinde, questionCounts, updateLooked, viewSummary } from './lesson-progress';
@@ -323,6 +323,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   /* Kaarten met teksten per niveau krijgen bovenaan het knopje Uitleg en onder de tekst Zeg het makkelijker. */
   const leveled = L.cards.some((c) => c.levels);
   let level: Level = levelFor(L.slug);
+  lesBeeld(L.slug);
   const cardText = (c: PcLesson['cards'][number]): string => w(level === 'maker' ? c.levels?.maker ?? c.levels?.bouwer ?? c.p : level === 'bouwer' ? c.levels?.bouwer ?? c.p : c.p);
   document.body.classList.add('lesmodus');
   view.classList.add('les');

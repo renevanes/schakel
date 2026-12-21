@@ -126,6 +126,10 @@
 .path-card:hover, .path-card:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px #0002; }
 .path-card-art { position: relative; display: block; background: color-mix(in srgb, var(--pad) 16%, var(--surface)); padding: 10px 16px 0; border-bottom: 4px solid var(--pad); }
 .path-art { display: block; width: 100%; max-width: 320px; margin: 0 auto; height: auto; aspect-ratio: 5 / 3; }
+.path-art.beeld-schema text { font-family: var(--mono); }
+/* Zo klein is tekst in een schema niet te lezen: dan staat alleen de tekening er. */
+#paden .more-paths .path-art text { display: none; }
+@media (max-width: 560px) { .path-card:not(.main-routes *) .path-art text { display: none; } }
 .path-card .tip { position: absolute; top: 10px; left: 10px; background: var(--hl, #e0a400); color: #fff; border: 0; font-weight: 700; }
 .path-card-body { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; flex: 1; }
 .path-card-body b { font: 700 20px/1.2 var(--display); }
@@ -169,6 +173,9 @@
 .start-q:is(:hover, :focus-visible) { border-color: var(--pad); }
 .sq-picture { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 6px; background: color-mix(in srgb, var(--pad) 14%, var(--surface)); }
 .sq-art { display: block; width: 100%; height: 112px; }
+/* Beeldstijlen (beeld.ts): Helder in de gewone letter, Schema in de monoletter van de site. */
+.sq-art.beeld-helder text { font-family: var(--body); }
+.sq-art.beeld-schema text { font-family: var(--mono); }
 .sq-copy { display: flex; flex-direction: column; flex: 1; gap: 6px; padding: 12px 16px; }
 .sq-copy small { color: color-mix(in srgb, var(--pad) 80%, var(--ink)); font-size: .9rem; font-weight: 700; }
 .sq-copy b { font: 700 1.16rem/1.2 var(--display); overflow-wrap: break-word; }
@@ -196,6 +203,8 @@
 @media (max-width: 499px) {
   .sq-grid .start-q { flex-direction: row; }
   .sq-grid .sq-picture { width: 29%; flex: none; padding: 3px; }
+  /* Zo klein is tekst in een plaatje niet te lezen: Helder en Schema tonen dan alleen de tekening. */
+  .sq-grid .sq-art text { display: none; }
   .sq-grid .sq-copy { min-width: 0; padding: 10px; }
   .sq-grid .sq-copy b { font-size: 1.05rem; }
   .sq-grid .sq-foot { font-size: .82rem; }
@@ -559,6 +568,7 @@ a.series-link { color: var(--brand); min-height: 32px; }
 .ow-tile:is(:hover, :focus-visible) { border-color: var(--pad); }
 .ow-art { display: grid; place-items: center; padding: 4px; background: color-mix(in srgb, var(--pad) 14%, var(--surface)); }
 .ow-art .sq-art { height: 76px; }
+@media (max-width: 759px) { .ow-art .sq-art text { display: none; } }
 @media (min-width: 1100px) { .ow-art .sq-art { height: 96px; } }
 .ow-copy { display: flex; flex-direction: column; flex: 1; gap: 4px; padding: 10px 12px; min-width: 0; }
 .ow-copy small { color: color-mix(in srgb, var(--pad) 80%, var(--ink)); font-size: .85rem; font-weight: 700; }

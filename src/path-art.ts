@@ -4,6 +4,9 @@
  * De lampjes gloeien zacht (class="glow"); met minder beweging aan staan ze stil.
  */
 import type { PadKleur } from './paths';
+import { huidigBeeld } from './beeld';
+import { PAD_SCHEMA } from './path-art-schema';
+import { papier } from './schema-teken';
 
 const leds = (xs: number[], y: number, colors: string[]): string => xs.map((x, i) =>
   '<g class="glow" style="animation-delay:' + (i * 0.35).toFixed(2) + 's"><circle cx="' + x + '" cy="' + y + '" r="9" fill="' + colors[i % colors.length] + '" opacity=".28"/><circle cx="' + x + '" cy="' + y + '" r="5" fill="' + colors[i % colors.length] + '"/></g>').join('');
@@ -163,5 +166,12 @@ const ART: Record<Exclude<PadKleur, 'maken'>, string> = {
 };
 
 /** Het plaatje van een pad, als losse SVG. Het is versiering: de naam van het pad staat er altijd naast. */
-export const pathArt = (key: PadKleur): string =>
-  '<svg class="path-art" viewBox="0 0 200 120" aria-hidden="true" focusable="false">' + ART[key === 'maken' ? 'programmeren' : key] + '</svg>';
+export const pathArt = (key: PadKleur): string => {
+  const k = key === 'maken' ? 'programmeren' : key, schema = huidigBeeld() === 'schema' ? PAD_SCHEMA[k] : undefined;
+  /* Technisch tekent een schema (path-art-schema.ts); Speels en Helder tonen allebei dit tafereel. Zie beeld.ts. */
+  if (schema) return schemaSvg('path-art', schema());
+  return '<svg class="path-art" viewBox="0 0 200 120" aria-hidden="true" focusable="false">' + ART[k] + '</svg>';
+};
+/** Een schema op ruitjespapier, in de maat van de plaatjes bij paden en routes. */
+export const schemaSvg = (cls: string, body: string): string =>
+  '<svg class="' + cls + ' beeld-schema" viewBox="0 0 200 120" fill="none" stroke="#2a3946" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" font-family="monospace" aria-hidden="true" focusable="false">' + papier(200, 120) + body + '</svg>';
