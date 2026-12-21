@@ -137,3 +137,24 @@
 .ta .t-sym.t-bad { stroke: var(--plus); }
 .ta .t-sym.t-ok { stroke: var(--ok); }
 .ta .t-sym.t-chiptx { stroke: #e9eff4; }
+
+/*
+ * Beeldstijl (beeld.ts): de tekeningen in lessen en bij begrippen groeien mee met het niveau.
+ * Helder is de tekening zoals hij is. Speels maakt de lijnen dikker en voller, Schema zet hem op ruitjespapier
+ * met dunne lijnen en rustige letters. Kleuren en betekenis blijven gelijk, zodat de uitleg klopt in elke stijl.
+ */
+:root[data-beeld="speels"] .ta .t-w { stroke-width: 3; }
+:root[data-beeld="speels"] .ta .t-part, :root[data-beeld="speels"] .ta .t-filter, :root[data-beeld="speels"] .ta .t-screen { stroke-width: 2.8; }
+:root[data-beeld="speels"] .ta .t-arrow, :root[data-beeld="speels"] .ta .t-sig { stroke-width: 3.2; }
+:root[data-beeld="speels"] .ta .t-flow { stroke-width: 6; }
+:root[data-beeld="schema"] svg.ta {
+  background-image: linear-gradient(color-mix(in srgb, var(--line) 80%, transparent) .8px, transparent .8px),
+    linear-gradient(90deg, color-mix(in srgb, var(--line) 80%, transparent) .8px, transparent .8px);
+  background-size: 12px 12px;
+}
+:root[data-beeld="schema"] .ta .t-w { stroke-width: 1.6; }
+:root[data-beeld="schema"] .ta .t-w.t-thick { stroke-width: 3.5; }
+:root[data-beeld="schema"] .ta .t-part, :root[data-beeld="schema"] .ta .t-filter, :root[data-beeld="schema"] .ta .t-relay, :root[data-beeld="schema"] .ta .t-screen { stroke-width: 1.4; }
+:root[data-beeld="schema"] .ta .t-arrow, :root[data-beeld="schema"] .ta .t-sig { stroke-width: 1.6; }
+:root[data-beeld="schema"] .ta .t-flow { stroke-width: 3.5; }
+:root[data-beeld="schema"] .ta .t-tx { font-weight: 500; }
