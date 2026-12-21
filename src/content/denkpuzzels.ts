@@ -546,6 +546,27 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['30 procent van 40, en 60 procent van 40.', '30 per cent of 40, and 60 per cent of 40.'], ['24 min 12.', '24 minus 12.']],
     uitwerking: ['Herlezen: 30% van 40 = 12 begrippen. Overhoren: 60% van 40 = 24 begrippen. Dat is 12 begrippen meer, twee keer zoveel. De getallen zijn een voorbeeld, maar in onderzoek wint overhoren het steeds van herlezen.', 'Rereading: 30% of 40 = 12 terms. Quizzing: 60% of 40 = 24 terms. That is 12 terms more, twice as many. The numbers are an example, but in research quizzing keeps beating rereading.'],
   },
+  'ai-gebruiken/61-5': {
+    titel: ['Hoe oud is het?', 'How old is it?'],
+    vraag: ['Een model leerde tot januari 2025 en kwam uit in juli 2025. Je gebruikt het in december 2026, zonder dat het kan zoeken. Hoeveel maanden kan zijn kennis achterlopen?', 'A model learned up to January 2025 and came out in July 2025. You use it in December 2026, without it being able to search. How many months can its knowledge be behind?'],
+    antwoord: 23, eenheid: ['maanden', 'months'],
+    hints: [['Tel vanaf de datum waarop het model stopte met leren.', 'Count from the date the model stopped learning.'], ['Januari 2025 tot januari 2026 is 12 maanden.', 'January 2025 to January 2026 is 12 months.']],
+    uitwerking: ['Van januari 2025 tot december 2026 is 12 + 11 = 23 maanden. De uitkomstdatum telt niet: het model leerde na januari niets meer. Daarom zet je zoeken aan bij alles wat recent is.', 'From January 2025 to December 2026 is 12 + 11 = 23 months. The release date does not count: the model learned nothing after January. That is why you switch searching on for anything recent.'],
+  },
+  'ai-gebruiken/61-6': {
+    titel: ['Past het erin?', 'Does it fit?'],
+    vraag: ['Een chatbot kan 200 000 woorden tegelijk lezen. Een bladzijde heeft ongeveer 500 woorden. Hoeveel bladzijden kun je hem in één keer geven?', 'A chatbot can read 200,000 words at once. A page has about 500 words. How many pages can you give it in one go?'],
+    antwoord: 400, eenheid: ['bladzijden', 'pages'],
+    hints: [['Deel het aantal woorden door de woorden per bladzijde.', 'Divide the number of words by the words per page.'], ['200 000 gedeeld door 500.', '200,000 divided by 500.']],
+    uitwerking: ['200 000 / 500 = 400 bladzijden, een flink boek. Maar je vraag en zijn antwoord moeten er ook in passen, en in zo’n lange tekst let hij niet overal even goed op.', '200,000 / 500 = 400 pages, a hefty book. But your question and its answer must fit in too, and in such a long text it does not pay equal attention everywhere.'],
+  },
+  'ai-gebruiken/61-7': {
+    titel: ['Eén keer volhouden', 'Holding on once'],
+    vraag: ['Een chatbot geeft op 50 vragen een goed antwoord. Als je zegt "dat klopt niet", trekt hij bij 30 procent van die goede antwoorden zijn antwoord in. Bij hoeveel vragen geeft hij dan ten onrechte toe?', 'A chatbot gives a correct answer to 50 questions. If you say "that is not right", it withdraws its answer for 30 per cent of those correct answers. For how many questions does it then wrongly give in?'],
+    antwoord: 15, eenheid: ['vragen', 'questions'],
+    hints: [['Reken 30 procent van 50 uit.', 'Work out 30 per cent of 50.'], ['Een tiende van 50 is 5.', 'A tenth of 50 is 5.']],
+    uitwerking: ['30% van 50 = 15 vragen. Bij 15 goede antwoorden zou je na aandringen een fout antwoord krijgen. Vraag daarom naar redenen en bronnen, in plaats van te zeggen dat het niet klopt. De getallen zijn een voorbeeld.', '30% of 50 = 15 questions. For 15 correct answers you would get a wrong answer after insisting. So ask for reasons and sources, instead of saying it is not right. The numbers are an example.'],
+  },
   'ai-bouwen/60-1': {
     titel: ['Loont een hulp?', 'Does a helper pay off?'],
     vraag: ['Een club krijgt 40 vragen per week. Elke vraag kost de secretaris 3 minuten. Een AI-hulp beantwoordt driekwart van de vragen zelf, en het nakijken en bijhouden kost 20 minuten per week. Hoeveel minuten per week bespaart de secretaris?', 'A club gets 40 questions a week. Each question costs the secretary 3 minutes. An AI helper answers three quarters of the questions itself, and checking and maintaining costs 20 minutes a week. How many minutes a week does the secretary save?'],

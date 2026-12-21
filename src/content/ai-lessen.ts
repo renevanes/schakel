@@ -93,12 +93,15 @@ export const AI_BOUW_PARTS: typeof AI_PARTS = [
   { title: ['Data voor AI', 'Data for AI'], sub: ['Op Technisch niveau: tekst van het hele internet, mensen die labelen, wat het auteursrecht zegt en wat er gebeurt als de tekst opraakt', 'At Technical level: text from the whole internet, people who label, what copyright says and what happens when the text runs out'], first: 'ai-vak-data-tekst-van-het-internet', nr: 16 },
 ];
 
-/** De vier delen van AI goed gebruiken: sleutels '61-1' tot en met '61-4'. */
+/** De zeven delen van AI goed gebruiken: sleutels '61-1' tot en met '61-7'. */
 export const AI_GEBRUIK_PARTS: typeof AI_PARTS = [
   { title: ['Goed vragen', 'Asking well'], sub: ['Duidelijk zeggen wat je wilt, voorbeelden en een rol geven, en stap voor stap werken', 'Saying clearly what you want, giving examples and a role, and working step by step'], first: 'ai-gebruik-duidelijk-vragen' },
   { title: ['Antwoorden nakijken', 'Checking answers'], sub: ['Waarom een chatbot verzint, hoe je een antwoord nagaat en hoe je met cijfers omgaat', 'Why a chatbot makes things up, how to check an answer and how to handle numbers'], first: 'ai-gebruik-waarom-het-verzint' },
   { title: ['Veilig en privé', 'Safe and private'], sub: ['Wat je deelt, nepbeelden en nepstemmen herkennen, en een assistent die iets voor je doet', 'What you share, recognising fake images and voices, and an assistant that does things for you'], first: 'ai-gebruik-wat-je-deelt' },
   { title: ['Leren en maken met AI', 'Learning and making with AI'], sub: ['Leren zonder voorzeggen, schrijven met je eigen stem, en beelden en geluid maken', 'Learning without being given the answers, writing in your own voice, and making images and sound'], first: 'ai-gebruik-leren-met-ai' },
+  { title: ['AI in je dagelijks leven', 'AI in your daily life'], sub: ['Zoeken met AI, plannen en regelen, en praten en laten zien', 'Searching with AI, planning and arranging, and talking and showing'], first: 'ai-gebruik-zoeken-met-ai' },
+  { title: ['Slimmer werken met chatbots', 'Working smarter with chatbots'], sub: ['Lange teksten, het goede model kiezen, en geheugen en instellingen', 'Long texts, choosing the right model, and memory and settings'], first: 'ai-gebruik-lange-teksten' },
+  { title: ['AI en jij', 'AI and you'], sub: ['Als een chatbot je gelijk geeft, een chatbot als gesprekspartner, en zelf blijven denken', 'When a chatbot agrees with you, a chatbot as a conversation partner, and keep thinking yourself'], first: 'ai-gebruik-naar-de-mond-praten' },
 ];
 
 /** De vier delen van AI en de wereld: sleutels '62-1' tot en met '62-4'. */
