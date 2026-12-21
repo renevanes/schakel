@@ -17,6 +17,8 @@ const VERBODEN: [RegExp, string, typeof text][] = [
   [/charge bucket/i, 'bucket (capacitor)', text],
   // Nalezen 21 dec 2026: zo’n en een dubbel.
   [/zo[’']n een\b/, 'ongeveer een', content],
+  // Nalezen 21 dec 2026: dubbel 'zo' voor zo’n.
+  [/\bzo zo[’']n\b/, 'dus zo’n', content],
 ];
 
 describe('woordkeus voor onderdelen', () => {

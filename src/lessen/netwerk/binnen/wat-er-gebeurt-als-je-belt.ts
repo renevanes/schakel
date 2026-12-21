@@ -15,7 +15,7 @@ export default les({
     {
       kop: ["Klein maken", "Making it small"],
       tekst: ["Al die getallen zouden te veel zijn voor de radio. Daarom maakt de telefoon ze klein: hij beschrijft hoe je stem klinkt in plaats van elke meting door te sturen. Zo is een gesprek maar een paar kilobyte per seconde.", "All those numbers would be too much for the radio. That is why the phone makes them small: it describes how your voice sounds instead of sending every measurement. That way a call is only a few kilobytes per second."],
-      bouwer: ["Hij stuurt bijvoorbeeld door hoe hoog je stem is en welke klinker je zegt. De telefoon aan de andere kant bouwt daar weer een stem van. Een gesprek kost zo zo’n 24 kilobit per seconde.", "For example, it sends on how high your voice is and which vowel you say. The phone at the other end builds a voice from that again. A call costs about 24 kilobits per second this way."],
+      bouwer: ["Hij stuurt bijvoorbeeld door hoe hoog je stem is en welke klinker je zegt. De telefoon aan de andere kant bouwt daar weer een stem van. Een gesprek kost dus zo’n 24 kilobit per seconde.", "For example, it sends on how high your voice is and which vowel you say. The phone at the other end builds a voice from that again. A call costs about 24 kilobits per second this way."],
       maker: ["Zeg je niets, dan stuurt de telefoon bijna niets, alleen af en toe een beschrijving van het achtergrondgeluid. Aan de andere kant maakt de telefoon dan zacht ruisen, zodat het niet klinkt alsof de lijn dood is.", "When you say nothing, the phone sends almost nothing, only now and then a description of the background noise. At the other end the phone then makes a soft hiss, so it does not sound as if the line is dead."]
     },
     {

@@ -34,7 +34,7 @@ export default les({
       kop: ["Reken het na: een filter voor de hoge tonen", "Work it out: a filter for the high tones"],
       tekst: ["Neem een stroomrem van 1000 ohm en een emmertje van 0,1 microfarad. R maal C is 1000 × 0,0000001 = 0,0001. Maal 2π is dat ongeveer 0,00063. 1 gedeeld door 0,00063 is ongeveer 1600. Tonen boven 1600 trillingen per seconde worden dus steeds zachter.", "Take a brake of 1000 ohms and a bucket of 0.1 microfarads. R times C is 1000 × 0.0000001 = 0.0001. Times 2π that is about 0.00063. 1 divided by 0.00063 is about 1600. So tones above 1600 vibrations per second get quieter and quieter."],
       bouwer: ["Wil je het filter lager zetten, neem dan een grotere stroomrem of een groter emmertje. Twee keer zo groot geeft de helft van de frequentie.", "If you want to set the filter lower, take a bigger brake or a bigger bucket. Twice as big gives half the frequency."],
-      maker: ["Boven de kantelfrequentie zakt dit filter 6 decibel per verdubbeling van de frequentie (20 decibel per decade). Wil je steiler, dan zet je meerdere filters achter elkaar: twee geeft 12 decibel per verdubbeling.", "Above the corner frequency this filter drops 6 decibels per doubling of the frequency (20 decibels per decade). For a steeper slope you put several filters in a row: two gives 12 decibels per doubling."]
+      maker: ["Wil je steiler, dan zet je meerdere filters achter elkaar: twee geeft 12 decibel per verdubbeling.", "For a steeper slope you put several filters in a row: two gives 12 decibels per doubling."]
     },
     {
       kop: ["Steilere filters", "Steeper filters"],
