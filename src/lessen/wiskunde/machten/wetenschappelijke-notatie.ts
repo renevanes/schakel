@@ -28,7 +28,7 @@ export default les({
       kop: ["Op je rekenmachine", "On your calculator"],
       tekst: ["Een rekenmachine of spreadsheet laat 3 × 10⁸ vaak zien als 3E8. De E betekent maal 10 tot de macht. 2,5E-4 is dus 2,5 × 10⁻⁴. Zie je zo’n E in een uitkomst, dan is het getal heel groot of heel klein.", "A calculator or spreadsheet often shows 3 × 10⁸ as 3E8. The E means times 10 to the power. 2.5E-4 is therefore 2.5 × 10⁻⁴. If you see such an E in an answer, the number is very big or very small."],
       bouwer: ["In programmeertalen schrijf je het ook zo, met een kleine e. Een computer bewaart zulke getallen als een getal en een exponent, net als jij op papier.", "In programming languages you write it like that too, with a small e. A computer stores such numbers as a number and an exponent, just like you do on paper."],
-      maker: ["Een computer doet dit vaak met 64 bits: 53 bits voor de cijfers, 11 voor de exponent en 1 voor plus of min. Zo past alles van 10⁻³⁰⁸ tot 10³⁰⁸ erin, met ongeveer 16 cijfers die kloppen.", "A computer often does this with 64 bits: 53 bits for the digits, 11 for the exponent and 1 for plus or minus. That way everything from 10⁻³⁰⁸ to 10³⁰⁸ fits in, with about 16 digits that are right."]
+      maker: ["Een computer doet dit vaak met 64 bits: 52 bits voor de cijfers, 11 voor de exponent en 1 voor plus of min. Zo past alles van 10⁻³⁰⁸ tot 10³⁰⁸ erin, met ongeveer 16 cijfers die kloppen.", "A computer often does this with 64 bits: 52 bits for the digits, 11 for the exponent and 1 for plus or minus. That way everything from 10⁻³⁰⁸ to 10³⁰⁸ fits in, with about 16 digits that are right."]
     },
     {
       kop: ["Ordes van grootte", "Orders of magnitude"],
