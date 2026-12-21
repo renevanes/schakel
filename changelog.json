@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.64",
+    "date": "2026-12-21",
+    "changes": [
+      "Organisaties kunnen Schakel nu in hun eigen leerplatform zetten met een SCORM-pakket; dat meldt alleen of een route of hoofdstuk afgerond is en hoeveel tijd eraan besteed is."
+    ]
+  },
+  {
     "version": "1.63",
     "date": "2026-12-21",
     "changes": [
