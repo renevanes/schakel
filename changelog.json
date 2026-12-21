@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.65",
+    "date": "2026-12-21",
+    "changes": [
+      "De plaatjes op Start groeien mee met het niveau: speels bij Gewone woorden, helder bij Met vakwoorden en als schema bij Technisch.",
+      "Wie nog geen niveau koos, ziet de heldere plaatjes."
+    ]
+  },
+  {
     "version": "1.64",
     "date": "2026-12-21",
     "changes": [
