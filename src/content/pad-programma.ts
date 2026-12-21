@@ -321,7 +321,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
   },
   'ai-wereld': {
     doel: ['Je kunt meepraten over wat AI met de wereld doet: eerlijkheid, werk en geld, de aarde, en de regels en wie de macht heeft.', 'You can join the conversation about what AI does to the world: fairness, work and money, the planet, and the rules and who holds power.'],
-    kort: ['Eerst het verhaal: waar AI overal meedoet, hoe snel het ging en welke grote vragen het oproept. Daarna vier hoofdstukken in gewone woorden: eerlijk of niet, werk en geld, de aarde, en regels en macht.', 'First the story: where AI plays a part, how fast it went and which big questions it raises. Then four chapters in plain words: fair or not, work and money, the planet, and rules and power.'],
+    kort: ['Eerst het verhaal: waar AI overal meedoet, hoe snel het ging en welke grote vragen het oproept. Daarna zes hoofdstukken in gewone woorden: eerlijk of niet, werk en geld, de aarde, regels en macht, wat AI goed kan doen, en de grote vragen.', 'First the story: where AI plays a part, how fast it went and which big questions it raises. Then six chapters in plain words: fair or not, work and money, the planet, rules and power, what AI can do well, and the big questions.'],
     intro: [
       'Dit pad is voor iedereen die wil snappen wat AI met de samenleving doet, ook als je zelf nooit een chatbot gebruikt. Je ontdekt hoe een model oneerlijk kan worden en wat er misging bij de toeslagen, welke rechten je hebt bij een besluit van een computer, wat AI met banen en geld doet, wat het kost aan stroom, water en grondstoffen, en welke regels er gelden voor AI, makers en verkiezingen.',
       'This path is for anyone who wants to understand what AI does to society, even if you never use a chatbot yourself. You discover how a model can become unfair and what went wrong with the childcare benefits, which rights you have with a decision by a computer, what AI does to jobs and money, what it costs in electricity, water and raw materials, and which rules apply to AI, makers and elections.',
@@ -345,6 +345,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je weet wat AI met werk doet en wie eraan verdient', 'You know what AI does to work and who earns from it'], hoofdstuk: '62-2', les: 'ai-wereld-wie-verdient-eraan' },
       { titel: ['Je kunt het verbruik van AI eerlijk vergelijken en zuinig kiezen', 'You can compare AI’s use fairly and choose economically'], hoofdstuk: '62-3', les: 'ai-wereld-zuinig-kiezen' },
       { titel: ['Je kent de regels voor AI en herkent nep rond verkiezingen', 'You know the rules for AI and recognise fakes around elections'], hoofdstuk: '62-4', les: 'ai-wereld-nep-en-verkiezingen' },
+      { titel: ['Je weet hoe AI helpt in zorg, wetenschap en bij rampen, en waar het ophoudt', 'You know how AI helps in healthcare, science and disasters, and where it stops'], hoofdstuk: '62-5', les: 'ai-wereld-ai-voor-natuur-en-rampen' },
+      { titel: ['Je kunt meepraten over macht, risico’s en de toekomst van AI', 'You can join the conversation about power, risks and the future of AI'], hoofdstuk: '62-6', les: 'ai-wereld-wie-beslist-over-de-toekomst' },
     ],
     vragen: {
       '50': ['Waar beslist AI mee over mensen, en waarom gaat dat iedereen aan?', 'Where does AI help decide about people, and why does that concern everyone?'],
@@ -352,6 +354,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '62-2': ['Welk werk verandert door AI, en wie verdient eraan?', 'Which work changes because of AI, and who earns from it?'],
       '62-3': ['Wat kost AI aan stroom, water en grondstoffen?', 'What does AI cost in electricity, water and raw materials?'],
       '62-4': ['Welke regels gelden er voor AI, en wie bepaalt ze?', 'Which rules apply to AI, and who sets them?'],
+      '62-5': ['Waar maakt AI de wereld beter, en waarom blijft een mens nodig?', 'Where does AI make the world better, and why is a person still needed?'],
+      '62-6': ['Wie heeft de macht over AI, en wie beslist over de toekomst?', 'Who holds power over AI, and who decides about the future?'],
     },
   },
   'ai-bouwen': {
