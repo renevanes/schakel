@@ -2,7 +2,7 @@
  * Tekeningen bij uitgebreide lessen van Wiskunde. Zelfgetekende SVG, viewBox 240 × 120.
  * lesson-art-uitbreiding.ts voegt dit samen met de andere delen.
  */
-import { L, arrow, bars, box, dot, line, tag, type Art } from './lesson-art-uitbreiding-hulp';
+import { L, arrow, bars, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp';
 import { tx } from './term-art';
 
 const assen = (): string => line('M24 100H226M24 100V12', 'w fine');
@@ -80,5 +80,40 @@ export const UITBREIDING_WISKUNDE: Record<string, Art[]> = {
     [['Op 1 op 25 000 is vier centimeter een kilometer.', 'At 1 to 25,000 four centimetres is one kilometre.'],
       line('M20 70H220', 'w thick') + [0, 1, 2, 3, 4].map((i) => line('M' + (20 + i * 50) + ' 62V78', 'w')).join('') +
       tx(20, 96, '0', 'mid tiny') + tx(220, 96, '4 cm', 'mid tiny') + tx(120, 40, L('1 km in het echt', '1 km in reality'), 'mid small')],
+  ],
+  'wis-groeien-met-een-vast-getal': [
+    [['Elke 5 uur de helft: een half, een kwart, een achtste.', 'Every 5 hours half: a half, a quarter, an eighth.'],
+      bars([['0 u', 110, '100 %'], ['5 u', 55, '50 %'], ['10 u', 28, '25 %'], ['15 u', 14, L('12,5 %', '12.5 %'), 'hot']], 10, 27)],
+    [['Met 3 procent rente per jaar is je geld na 24 jaar verdubbeld.', 'At 3 percent interest a year your money doubles after 24 years.'],
+      line('M24 100H226M24 100V12', 'w fine') + line('M24 70C80 64 150 50 216 32', 'sig') + line('M24 70H216', 'w dash') + dot(216, 32, 'hot', 5) +
+      tx(30, 64, '100', 'tiny') + tx(212, 26, L('203', '203'), 'end tiny') + tx(120, 114, L('24 jaar', '24 years'), 'mid tiny')],
+  ],
+  'wis-logaritmen': [
+    [['Elke stap omhoog: ongeveer 32 keer zoveel energie.', 'Every step up: about 32 times as much energy.'],
+      bars([['4', 3, '1'], ['5', 12, '32'], ['6', 110, '1000', 'hot']], 18, 32)],
+    [['Logaritmen optellen is getallen vermenigvuldigen: 2 plus 3 wordt 100 000.', 'Adding logarithms is multiplying numbers: 2 plus 3 becomes 100,000.'],
+      tag(14, 48, 60, '100') + tx(86, 63, '×', 'mid small') + tag(98, 48, 60, '1000') + tx(120, 30, '2 + 3 = 5', 'mid small') + tx(170, 63, '=', 'mid small') + tag(178, 48, 56, '10⁵', 'hot')],
+  ],
+  'wis-machten-van-tien': [
+    [['Telkens duizend keer zo groot: giga, tera, peta, exa.', 'Each time a thousand times as big: giga, tera, peta, exa.'],
+      tag(6, 48, 52, 'G') + arrow(58, 59, 64, 59) + tag(64, 48, 52, 'T') + arrow(116, 59, 122, 59) + tag(122, 48, 52, 'P') + arrow(174, 59, 180, 59) + tag(180, 48, 52, 'E', 'hot') +
+      tx(120, 96, L('elke stap × 1000', 'each step × 1000'), 'mid tiny')],
+    [['Bij 3 gigahertz gaat licht per tik maar 10 centimeter ver.', 'At 3 gigahertz light only travels 10 centimetres per tick.'],
+      wave(20, 50, 200, 18, 6) + line('M20 90H53', 'arrow hot') + tx(36, 108, '10 cm', 'mid tiny') + tx(150, 108, L('één tik ≈ 0,33 ns', 'one tick ≈ 0.33 ns'), 'mid tiny')],
+  ],
+  'wis-machten-van-twee': [
+    [['Elk vakje het dubbele: het laatste heeft 2⁶³ korrels.', 'Every square double: the last has 2⁶³ grains.'],
+      Array.from({ length: 16 }, (_, i) => box(60 + (i % 8) * 15, 40 + Math.floor(i / 8) * 15, 15, 15, (i + Math.floor(i / 8)) % 2 ? 'bar' : 'paper', 0)).join('') +
+      tx(67, 34, '1', 'mid tiny') + tx(82, 34, '2', 'mid tiny') + tx(97, 34, '4', 'mid tiny') + tx(112, 34, '8', 'mid tiny') + tx(120, 84, '…', 'mid small') + tag(80, 92, 80, '2⁶³', 'hot')],
+    [['Tien vingers als bits: tellen tot 1023.', 'Ten fingers as bits: counting to 1023.'],
+      [512, 256, 128, 64, 32, 16, 8, 4, 2, 1].map((v, i) => box(14 + i * 22, v === 1 || v === 4 || v === 512 ? 30 : 50, 16, v === 1 || v === 4 || v === 512 ? 50 : 30, v === 1 || v === 4 || v === 512 ? 'hot' : 'part', 7)).join('') +
+      tx(22, 96, '512', 'mid tiny') + tx(220, 96, '1', 'mid tiny') + tx(120, 114, '512 + 4 + 1 = 517', 'mid tiny')],
+  ],
+  'wis-wetenschappelijke-notatie': [
+    [['Getallen keer, exponenten erbij: van de zon naar hier 1,5 × 10¹¹ meter.', 'Numbers times, exponents added: from the sun to here 1.5 × 10¹¹ metres.'],
+      tag(6, 40, 70, '3 × 10⁸') + tx(86, 55, '×', 'mid small') + tag(96, 40, 60, '5 × 10²') + tx(166, 55, '=', 'mid small') + tag(176, 40, 58, L('1,5 × 10¹¹', '1.5 × 10¹¹'), 'hot') +
+      tx(120, 90, L('3 × 5 en 8 + 2', '3 × 5 and 8 + 2'), 'mid tiny')],
+    [['Twee cijfers zeker of vier: het verschil zie je meteen.', 'Two digits certain or four: you see the difference at once.'],
+      tag(20, 30, 200, L('1,5 × 10⁸ km', '1.5 × 10⁸ km')) + tag(20, 70, 200, L('1,496 × 10⁸ km', '1.496 × 10⁸ km'), 'hot')],
   ],
 };
