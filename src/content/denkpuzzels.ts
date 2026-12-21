@@ -546,6 +546,20 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['30 procent van 40, en 60 procent van 40.', '30 per cent of 40, and 60 per cent of 40.'], ['24 min 12.', '24 minus 12.']],
     uitwerking: ['Herlezen: 30% van 40 = 12 begrippen. Overhoren: 60% van 40 = 24 begrippen. Dat is 12 begrippen meer, twee keer zoveel. De getallen zijn een voorbeeld, maar in onderzoek wint overhoren het steeds van herlezen.', 'Rereading: 30% of 40 = 12 terms. Quizzing: 60% of 40 = 24 terms. That is 12 terms more, twice as many. The numbers are an example, but in research quizzing keeps beating rereading.'],
   },
+  'ai-werk/63-5': {
+    titel: ['Een eerlijke detector?', 'A fair detector?'],
+    vraag: ['Een programma dat AI-tekst zou herkennen, wijst 4 procent van de zelfgeschreven verslagen ten onrechte aan als AI. Een opleiding controleert 250 verslagen die allemaal zelf geschreven zijn. Hoeveel mensen worden dan ten onrechte beschuldigd?', 'A program that supposedly recognises AI text wrongly flags 4 per cent of self-written reports as AI. A course checks 250 reports that were all written by the participants themselves. How many people are then wrongly accused?'],
+    antwoord: 10, eenheid: ['mensen', 'people'],
+    hints: [['Reken 4 procent van 250 uit.', 'Work out 4 per cent of 250.'], ['1 procent van 250 is 2,5.', '1 per cent of 250 is 2.5.']],
+    uitwerking: ['4% van 250 = 10 mensen die zelf schreven maar toch beschuldigd worden. Daarom baseer je geen beslissing op zo’n detector. De getallen zijn een voorbeeld.', '4% of 250 = 10 people who wrote it themselves but are still accused. That is why you do not base a decision on such a detector. The numbers are an example.'],
+  },
+  'ai-werk/63-6': {
+    titel: ['Wat blijft er over?', 'What is left over?'],
+    vraag: ['Er komen 400 mails per week binnen. De werkstroom sorteert 85 procent zelf; de rest gaat naar een mens. Hoeveel mails per week moet een mens nog sorteren?', '400 emails come in per week. The workflow sorts 85 per cent itself; the rest goes to a person. How many emails per week must a person still sort?'],
+    antwoord: 60, eenheid: ['mails', 'emails'],
+    hints: [['Welk deel gaat naar een mens?', 'Which share goes to a person?'], ['15 procent van 400.', '15 per cent of 400.']],
+    uitwerking: ['100 − 85 = 15 procent. 15% van 400 = 60 mails. Dat zijn de lastige gevallen; de 340 makkelijke gaan vanzelf. Tel er nog een steekproef bij om mee te kijken.', '100 − 85 = 15 per cent. 15% of 400 = 60 emails. Those are the hard cases; the 340 easy ones go by themselves. Add a sample to watch along.'],
+  },
   'ai-gebruiken/61-5': {
     titel: ['Hoe oud is het?', 'How old is it?'],
     vraag: ['Een model leerde tot januari 2025 en kwam uit in juli 2025. Je gebruikt het in december 2026, zonder dat het kan zoeken. Hoeveel maanden kan zijn kennis achterlopen?', 'A model learned up to January 2025 and came out in July 2025. You use it in December 2026, without it being able to search. How many months can its knowledge be behind?'],

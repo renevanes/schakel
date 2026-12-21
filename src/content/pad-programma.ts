@@ -282,7 +282,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
   },
   'ai-werk': {
     doel: ['Je zet AI op je werk slim en veilig in: je kiest de goede taken, houdt je aan de regels, kent de kansen in je vak en verandert samen met je team.', 'You use AI at work smartly and safely: you choose the right tasks, keep to the rules, know the opportunities in your trade and change together with your team.'],
-    kort: ['Eerst het verhaal: hoe AI al op je werk is, wat voor collega het is en wat jij toevoegt. Daarna vier hoofdstukken in gewone woorden: slim inzetten, veilig en volgens de regels, AI in je vak, en samen veranderen.', 'First the story: how AI is already at your work, what kind of colleague it is and what you add. Then four chapters in plain words: using it smartly, safely and by the rules, AI in your trade, and changing together.'],
+    kort: ['Eerst het verhaal: hoe AI al op je werk is, wat voor collega het is en wat jij toevoegt. Daarna zes hoofdstukken in gewone woorden: slim inzetten, veilig en volgens de regels, AI in je vak, samen veranderen, nog meer vakken, en werk slim laten lopen.', 'First the story: how AI is already at your work, what kind of colleague it is and what you add. Then six chapters in plain words: using it smartly, safely and by the rules, AI in your trade, changing together, more trades, and letting work run smartly.'],
     intro: [
       'Dit pad is voor iedereen die AI op het werk gebruikt of gaat gebruiken, in welk vak ook: in de zorg, op kantoor, in de techniek of als zelfstandige. Je ontdekt welke taken bij AI passen, hoe je meet of het echt helpt, wat je niet in een chatbot zet, welke regels er gelden, wie verantwoordelijk is als het misgaat, en hoe je samen met je team en je loopbaan meebeweegt.',
       'This path is for anyone who uses or will use AI at work, in any trade: in care, in the office, in engineering or self-employed. You discover which tasks suit AI, how to measure whether it really helps, what you do not put in a chatbot, which rules apply, who is responsible if it goes wrong, and how you move along with your team and your career.',
@@ -306,6 +306,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je houdt gegevens veilig en kent de regels en je verantwoordelijkheid', 'You keep data safe and know the rules and your responsibility'], hoofdstuk: '63-2', les: 'ai-werk-wie-is-verantwoordelijk' },
       { titel: ['Je weet wat AI in zorg, kantoor en techniek verandert', 'You know what AI changes in care, office and engineering'], hoofdstuk: '63-3', les: 'ai-werk-techniek-en-productie' },
       { titel: ['Je verandert samen met je team en stuurt je loopbaan bij', 'You change together with your team and steer your career'], hoofdstuk: '63-4', les: 'ai-werk-je-rol-en-je-loopbaan' },
+      { titel: ['Je weet wat AI verandert in opleiden, overheid, recht en creatief werk', 'You know what AI changes in training, government, law and creative work'], hoofdstuk: '63-5', les: 'ai-werk-creatief-en-marketing' },
+      { titel: ['Je laat herhalend werk slim lopen, met een mens die meekijkt', 'You let repetitive work run smartly, with a person watching along'], hoofdstuk: '63-6', les: 'ai-werk-als-zelfstandige' },
     ],
     vragen: {
       '51': ['Hoe is AI al op je werk, en wat voeg jij toe?', 'How is AI already at your work, and what do you add?'],
@@ -313,6 +315,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '63-2': ['Hoe gebruik je AI op het werk veilig en volgens de regels?', 'How do you use AI at work safely and by the rules?'],
       '63-3': ['Wat verandert AI in zorg, kantoor en techniek?', 'What does AI change in care, office and engineering?'],
       '63-4': ['Hoe verander je samen mee, als team en in je loopbaan?', 'How do you change along together, as a team and in your career?'],
+      '63-5': ['Wat verandert AI in opleiden, bij de overheid, in het recht en in creatief werk?', 'What does AI change in training, government, law and creative work?'],
+      '63-6': ['Hoe laat je herhalend werk met AI lopen zonder de controle kwijt te raken?', 'How do you let repetitive work run with AI without losing control?'],
     },
   },
   'ai-wereld': {
