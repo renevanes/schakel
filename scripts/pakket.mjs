@@ -1,16 +1,51 @@
 // Pakt een gebouwd pakket (src/pakket.ts) in als zip: node scripts/pakket.mjs organisatie, na vite build --mode organisatie.
 // De zip komt in dist-pakketten/ en heeft één map met de site en LEESMIJ.txt. Zonder extra bibliotheken: zlib doet het inpakken.
-import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+// node scripts/pakket.mjs scorm [--routes=a,b] [--maat=kort|volledig|vak]: het SCORM 1.2-pakket voor een leerplatform. Daar staat
+// alles bovenin de zip, met imsmanifest.xml (src/scorm-manifest.ts): één onderdeel per eigen hoofdstuk of route.
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { crc32, deflateRawSync } from 'node:zlib';
 
-const naam = process.argv[2] ?? 'organisatie';
+const args = process.argv.slice(2);
+const naam = args.find((a) => !a.startsWith('--')) ?? 'organisatie';
+const optie = (k) => args.find((a) => a.startsWith('--' + k + '='))?.slice(k.length + 3);
 const map = 'dist-' + naam;
 const [laatste] = JSON.parse(readFileSync('changelog.json', 'utf8'));
 const versie = laatste.version;
+const scorm = naam === 'scorm';
 const top = `schakel-${naam}-${versie}`;
+const voor = scorm ? '' : top + '/';
 
-const LEESMIJ = `Schakel ${versie} · pakket voor organisaties
+const LEESMIJ_SCORM = `Schakel ${versie} · SCORM 1.2-pakket
+
+Zo zet je het neer
+Laad deze zip als SCORM-pakket in je leerplatform (LMS), zoals Moodle, Totara, TalentLMS of Docebo.
+Elk onderdeel is een route of een eigen hoofdstuk. Open het onderdeel in een nieuw venster of op de volle breedte.
+
+Wat Schakel aan het leerplatform doorgeeft
+Alleen of het onderdeel afgerond is (alle lessen klaar) en hoeveel tijd eraan besteed is.
+Nooit antwoorden, pogingen of scores. De voortgang per les staat in de browser van wie leert.
+Schakel haalt verder niets op bij andere adressen: geen statistiek, reacties, chatmaatje, accounts of winkellinks.
+
+Schakel is gratis en open (MIT-licentie, copyright ESAPE Holding BV).
+
+---
+
+Schakel ${versie} · SCORM 1.2 package
+
+How to set it up
+Upload this zip as a SCORM package to your learning platform (LMS), such as Moodle, Totara, TalentLMS or Docebo.
+Each activity is a route or one of your own chapters. Open it in a new window or full width.
+
+What Schakel tells the learning platform
+Only whether the activity is completed (all lessons done) and how much time was spent.
+Never answers, attempts or scores. Progress per lesson stays in the learner's browser.
+Schakel fetches nothing else from other addresses: no statistics, comments, chat buddy, accounts or shop links.
+
+Schakel is free and open (MIT license, copyright ESAPE Holding BV).
+`;
+
+const LEESMIJ = scorm ? LEESMIJ_SCORM : `Schakel ${versie} · pakket voor organisaties
 
 Zo zet je het neer
 - Op een gedeelde schijf of je eigen computer: pak de zip uit en open index.html in een browser.
@@ -52,10 +87,18 @@ function walk(dir) {
 const [j, m, d] = laatste.date.split('-').map(Number);
 const dosDate = ((j - 1980) << 9) | (m << 5) | d;
 
-const bestanden = [
-  { naam: top + '/LEESMIJ.txt', data: Buffer.from(LEESMIJ) },
-  ...walk(map).map((p) => ({ naam: top + '/' + relative(map, p).split('\\').join('/'), data: readFileSync(p) })),
-];
+const site = walk(map).map((p) => ({ naam: voor + relative(map, p).split('\\').join('/'), data: readFileSync(p) }));
+const bestanden = [{ naam: voor + 'LEESMIJ.txt', data: Buffer.from(LEESMIJ) }, ...site];
+if (scorm) {
+  const { runnerImport } = await import('vite');
+  const { module } = await runnerImport('./scripts/scorm/manifest.ts', { configFile: false, logLevel: 'error' });
+  /* De eigen lessen, zoals in scripts/organisatie.mjs: alle .md-bestanden met paden met /. */
+  const leesMap = existsSync('organisatie') ? (dir) => Object.fromEntries(walk(dir).filter((p) => /\.md$/i.test(p)).map((p) => [relative(dir, p).split('\\').join('/'), readFileSync(p, 'utf8')])) : null;
+  const routes = optie('routes')?.split(',').map((x) => x.trim()).filter(Boolean);
+  const uit = module.manifest({ versie, org: leesMap ? leesMap('organisatie') : undefined, routes, maat: optie('maat'), bestanden: site.map((b) => b.naam) });
+  bestanden.unshift({ naam: 'imsmanifest.xml', data: Buffer.from(uit.xml) });
+  console.log('Onderdelen in het leerplatform: ' + uit.onderdelen.join(' · '));
+}
 const delen = [], centraal = [];
 let plek = 0;
 for (const b of bestanden) {
@@ -94,6 +137,6 @@ eind.writeUInt32LE(centraalBuf.length, 12);
 eind.writeUInt32LE(plek, 16);
 
 mkdirSync('dist-pakketten', { recursive: true });
-const uit = join('dist-pakketten', top + '.zip');
-writeFileSync(uit, Buffer.concat([...delen, centraalBuf, eind]));
-console.log(`${uit}: ${bestanden.length} bestanden, ${Math.round(statSync(uit).size / 1000)} kB.`);
+const zip = join('dist-pakketten', top + '.zip');
+writeFileSync(zip, Buffer.concat([...delen, centraalBuf, eind]));
+console.log(`${zip}: ${bestanden.length} bestanden, ${Math.round(statSync(zip).size / 1000)} kB.`);

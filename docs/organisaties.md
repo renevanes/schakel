@@ -131,6 +131,24 @@ Met een map `organisatie/` staat bovenaan Start een blok Voor jouw organisatie. 
 
 Maak op GitHub een kopie (fork) van Schakel, zet je map `organisatie/` erin (uploaden of bewerken in de browser) en start bij Actions de workflow **Organisatiepakket bouwen** met Run workflow. Die kijkt de lessen na en zet de zip bij de run klaar om te downloaden. Een nieuwe versie van Schakel haal je op met Sync fork; je map blijft dan staan, en de controle meldt het als een les van Schakel verhuisd is.
 
+## In je leerplatform (SCORM)
+
+Gebruikt je organisatie een leerplatform (LMS) zoals Moodle, Totara, TalentLMS of Docebo, bouw dan het SCORM-pakket:
+
+```bash
+npm run build:scorm                                  # alle routes, of je eigen hoofdstukken als er een map organisatie/ is
+npm run build:scorm -- --routes=ai-op-het-werk,digitaal-veilig --maat=kort
+```
+
+De zip komt in `dist-pakketten/` en laad je als SCORM 1.2-pakket in het leerplatform. Elk eigen hoofdstuk, of elke gekozen route, is daar een eigen onderdeel. Bij een route kies jij de maat (`kort` = Kennismaken, `volledig`, `vak` = Technisch; standaard Volledig); wie leert ziet die keuze dan niet.
+
+Schakel geeft het leerplatform alleen twee dingen door:
+
+- **afgerond** zodra alle lessen van het onderdeel klaar zijn (anders: bezig);
+- **tijd**: hoe lang het onderdeel open stond.
+
+Nooit antwoorden, pogingen, voorspellingen of scores (`tests/scorm.test.ts` bewaakt dat). De voortgang per les blijft in de browser van wie leert. De workflow **Organisatiepakket bouwen** kan het SCORM-pakket ook maken: kies bij Run workflow de soort `scorm`.
+
 ## Wat er nog komt
 
-De koppeling met het eigen leerplatform (LMS) van de organisatie: alleen of een hoofdstuk afgerond is en hoeveel tijd eraan besteed is, nooit antwoorden of scores.
+cmi5 (de opvolger van SCORM) als een organisatie erom vraagt.

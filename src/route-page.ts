@@ -9,7 +9,7 @@ import { icon as btnIcon } from './icons';
 import { pathArt } from './path-art';
 import { routeArt } from './route-art';
 import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat, type RouteChapter } from './content/leerroutes';
-import { MAAT_NAMES, aboutHours, itemMinutes, routeItems, routeMaat, routeProgress, setRouteMaat, type RouteItem } from './paths';
+import { MAAT_NAMES, VASTE_MAAT, aboutHours, itemMinutes, routeItems, routeMaat, routeProgress, setRouteMaat, type RouteItem } from './paths';
 import { kruimelTekst, thuisVan } from './les-plek';
 import { goOn, itemThumb, nextUp, ring, rowBadges, statusChip } from './pages';
 
@@ -57,7 +57,7 @@ export function renderRoute(key: string): void {
   const fact = (ic: string, text: string) => '<li>' + btnIcon(ic) + '<span>' + text + '</span></li>';
   const resume = !!store.at?.[next.slug] && !store.done[next.slug];
   const nextChapter = chapters.find((x) => x.list.some((l) => l.slug === next.slug));
-  const maatKeuze = '<div class="route-maat stack"><div class="pace-toggle" role="group" aria-label="' + t('Hoeveel wil je weten?') + '">' +
+  const maatKeuze = VASTE_MAAT.has(r.key) ? '' : '<div class="route-maat stack"><div class="pace-toggle" role="group" aria-label="' + t('Hoeveel wil je weten?') + '">' +
     MATEN.map((m) => '<button type="button" data-maat="' + m + '" aria-pressed="' + (m === maat) + '">' + btnIcon(MAAT_ICON[m]) + MAAT_NAMES[m] + '</button>').join('') + '</div>' +
     '<p class="note">' + MAAT_UITLEG[maat] + '</p></div>';
   const hero = '<section class="path-hero2 pad-' + r.kleur + '"><span class="path-card-art">' + artOf(r) + '</span>' +
