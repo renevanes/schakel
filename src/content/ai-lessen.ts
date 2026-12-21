@@ -80,6 +80,9 @@ export const AI_TECH_PARTS: typeof AI_PARTS = [
   ...AI_DIEP_PARTS,
   { title: ['Nadenken voor je antwoordt', 'Thinking before you answer'], sub: ['Op Technisch niveau: hardop rekenen, een denkmodel trainen, langer nadenken, meelezen in de gedachten en waar nadenken tekortschiet', 'At Technical level: thinking out loud, training a reasoning model, thinking longer, reading along in the thoughts and where thinking falls short'], first: 'ai-vak-denken-hardop-rekenen', nr: 12 },
   { title: ['Modellen die zien en horen', 'Models that see and hear'], sub: ['Op Technisch niveau: een taalmodel dat kijkt, lezen wat er staat, praten met je stem, filmpjes begrijpen en waar kijken misgaat', 'At Technical level: a language model that looks, reading what is written, talking with your voice, understanding videos and where looking goes wrong'], first: 'ai-vak-zien-een-taalmodel-dat-kijkt', nr: 14 },
+  /* Meer AI van binnen (Rene, 21 dec 2026: "Bouw veel meer"). */
+  { title: ['Een model doorgelicht', 'A model under the microscope'], sub: ['Op Technisch niveau: meer begrippen dan neuronen, een woordenboek van kenmerken, een gedachte volgen door de lagen en wat doorlichten oplevert', 'At Technical level: more concepts than neurons, a dictionary of features, following a thought through the layers and what interpretability brings'], first: 'ai-vak-licht-meer-begrippen-dan-neuronen', nr: 17 },
+  { title: ['Lange teksten', 'Long texts'], sub: ['Op Technisch niveau: het geheugen van aandacht, waarom lang duur is, verder dan geleerd en andere bouwplannen', 'At Technical level: the memory of attention, why long is expensive, further than learned and other designs'], first: 'ai-vak-lang-het-geheugen-van-aandacht', nr: 18 },
 ];
 
 /** De delen van AI bouwen en inzetten: ze houden hun nummer, dus de sleutels worden '60-4', '60-5', '60-11' enzovoort. */
