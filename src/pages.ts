@@ -31,7 +31,7 @@ import { loadBouwLessen, setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, e
 import { lang, setLang, t } from './i18n';
 import { BRONNEN, heeftOrganisatie } from './organisatie/bron';
 import { startQuestions, wireQuestions } from './start-questions';
-import { onderwerpTegels } from './onderwerp-page';
+import { aiBlok, onderwerpTegels } from './onderwerp-page';
 import { recentQuestion } from './lesson-links';
 import { kruimelTekst, thuisVan } from './les-plek';
 import { questionArt, signalLamp } from './start-art';
@@ -86,6 +86,7 @@ export function renderHome(): void {
       <ul class="facts">${[t('Gratis'), t('Zonder account'), t('Ook offline')].map((x) => '<li>' + btnIcon('check') + x + '</li>').join('')}</ul>
     </section>
     ${orgBlok()}
+    ${aiBlok()}
     ${onderwerpTegels()}
     <section class="try-now" aria-labelledby="try-title">
       <div class="try-text"><h2 class="sec-title" id="try-title">${t('Probeer het meteen')}</h2>
