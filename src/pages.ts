@@ -231,6 +231,7 @@ export function learnPaths(): string {
   return pathNowCard() + '<section class="stack"><h2>' + t('Alle paden') + '</h2>' + pathGroups('h3', 'leren') + '</section>' +
     '<section class="stack"><h2>' + t('Oefenen en proberen') + '</h2><ul class="tiles">' +
     '<li><a href="#proefbord">' + uiIcon('bouwen') + '<span><b>' + t('Proefbord') + '</b><small>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</small></span></a></li>' +
+    '<li><a href="#modellenlab">' + uiIcon('voortgang') + '<span><b>' + t('Modellenlab') + '</b><small>' + t('Train een model met je eigen gegevens') + '</small></span></a></li>' +
     '<li><a href="#samen">' + uiIcon('profiel') + '<span><b>' + t('Samen maken') + '</b><small>' + (ZONDER_DIENSTEN ? t('Uitdagingen en je eigen programma delen met een link of QR-code') : t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code')) + '</small></span></a></li></ul></section>';
 }
 
@@ -396,6 +397,7 @@ export function renderPath(arg: string, selected?: number): void {
   const extraLink = (href: string, ic: string, text: string) => '<a class="pill" href="' + href + '">' + btnIcon(ic) + text + '</a>';
   const extras = '<nav class="path-extras" aria-label="' + t('Meer bij dit pad') + '">' + stampLine(p) +
     (p.key === 'ai' ? extraLink('#hoofdstuk-16', 'computer', t('Van computer tot software')) : '') +
+    (['ai', 'ai-binnen', 'ai-bouwen'].includes(p.key) ? extraLink('#modellenlab', 'target', t('Modellenlab')) : '') +
     (p.key === 'maken' ? extraLink('#code', 'pencil', t('Programmeerlab')) + extraLink('#robotlab', 'pencil', t('Robotlab')) : '') + '</nav>';
   view.innerHTML = back + hero + '<section class="path-route pad-' + p.key + '" id="hoofdstukken">' + route + '</section>' + extras;
   const box = view.querySelector<HTMLElement>('#route-panel')!, buttons = [...view.querySelectorAll<HTMLButtonElement>('[data-chapter]')];
@@ -793,6 +795,7 @@ export function renderMore(): void {
     item('#voortgang', t('Mijn voortgang'), t('Wat je gedaan hebt, en meenemen naar een ander toestel'), 'voortgang') +
     '</ul><h2 class="more-head">' + t('Zelf maken en samen doen') + '</h2><ul class="tiles">' +
     item('#proefbord', t('Proefbord'), t('Bouw zelf een schakeling op je scherm, met opdrachten'), 'bouwen') +
+    item('#modellenlab', t('Modellenlab'), t('Train een model met je eigen gegevens'), 'voortgang') +
     item('#samen', t('Samen maken'), (ZONDER_DIENSTEN ? t('Uitdagingen en je eigen programma delen met een link of QR-code') : t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code')), 'profiel') +
     item('#groep', t('Groepen'), t('Voor een club of gezin: deel lessen of een route, zonder accounts'), 'voortgang') +
     (inApp ? '' : item('#lesmaker', t('Lesmaker'), t('Schrijf lessen voor je eigen organisatie en kijk ze meteen na'), 'bouwen')) +
