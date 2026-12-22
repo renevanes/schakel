@@ -22,6 +22,7 @@ import { AI_VAK_WIDGETS } from './ai-vak';
 import { AI_DIEP_BEELD_WIDGETS, AI_DIEP_SPEL_WIDGETS, AI_DIEP_VEILIG_WIDGETS, AI_DIEP_WIDGETS } from './ai-diep';
 import { ZIEN_WIDGETS } from './ai-zien';
 import { EIND_WIDGETS, importProject } from './ai-eind';
+import { FIETS_WIDGETS } from './ai-fiets';
 import { SOFTWARE_WIDGETS } from './ai-software';
 import { OS_WIDGETS } from './os';
 import { AI_PRAKTIJK_WIDGETS } from './ai-praktijk';
@@ -56,6 +57,7 @@ const WIDGETS: Record<string, Widget> = {
   ...AI_DIEP_VEILIG_WIDGETS,
   ...ZIEN_WIDGETS,
   ...EIND_WIDGETS,
+  ...FIETS_WIDGETS,
   ...VERHAAL_AI_WIDGETS,
   ...OMJEHEEN_WIDGETS,
   ...SOFTWARE_WIDGETS,

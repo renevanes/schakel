@@ -71,6 +71,7 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   /* Hoe AI werkt */
   '10-1': 'ieee-70 coe-ai ml-crash',
   '10-2': 'ml-crash nielsen',
+  '10-12': 'ml-crash d2l',
   '10-3': 'nielsen ml-crash decision-forests',
   '10-4': 'nielsen ml-crash d2l',
   '10-5': 'nielsen d2l',

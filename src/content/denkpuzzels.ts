@@ -373,6 +373,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Reken beide uit als procent.', 'Work both out as a percentage.'], ['95 procent min 60 procent.', '95 percent minus 60 percent.']],
     uitwerking: ['95 − 60 = 35 procentpunt. Zo’n groot verschil betekent dat het model de oefenvoorbeelden uit zijn hoofd heeft geleerd in plaats van wat ze gemeen hebben. Je weet pas wat een model kan als je het met nieuwe voorbeelden toetst.', '95 − 60 = 35 percentage points. Such a big gap means the model memorised the practice examples instead of what they have in common. You only know what a model can do when you test it with new examples.'],
   },
+  'ai/10-12': {
+    titel: ["Te laat op de afspraak", "Late for the appointment"],
+    vraag: ["Je model zegt: 4 minuten per kilometer plus 3 vaste minuten. Je hebt een afspraak 8 kilometer verderop. Hoeveel minuten van tevoren moet je de deur uit?", "Your model says: 4 minutes per kilometre plus 3 fixed minutes. You have an appointment 8 kilometres away. How many minutes beforehand do you have to leave?"],
+    antwoord: 35, eenheid: ["minuten", "minutes"],
+    hints: [["Reken eerst alleen de kilometers uit.", "First work out only the kilometres."], ["8 × 4, en daar de vaste minuten bij.", "8 × 4, and then add the fixed minutes."]],
+    uitwerking: ["8 × 4 = 32 minuten fietsen, plus 3 vaste minuten is 35. Bij harde wind vertrek je liever nog eerder. De getallen zijn een voorbeeld.", "8 × 4 = 32 minutes of cycling, plus 3 fixed minutes is 35. In strong wind you had better leave even earlier. The numbers are an example."],
+  },
   'ai/10-3': {
     titel: ['Vuurt het neuron?', 'Does the neuron fire?'],
     vraag: ['Een neuron krijgt drie aanwijzingen die alle drie aan staan (1). De gewichten zijn 4, −3 en 2. Wat is de som die het neuron uitrekent?', 'A neuron gets three clues that are all on (1). The weights are 4, −3 and 2. What is the sum the neuron works out?'],

@@ -175,6 +175,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     reis: [
       { titel: ['Je weet wat AI doet, waar het op draait en hoe het ontstond', 'You know what AI does, what it runs on and how it came about'], hoofdstuk: '10-1', les: 'ai-verhaal-van-schaakcomputer-tot-chatbot' },
       { titel: ['Een computer die 0 en 1 leert herkennen', 'A computer that learns to tell 0 from 1'], hoofdstuk: '10-2', les: 'ai-leer-een-cijfer' },
+      { titel: ['Een eigen model dat voorspelt hoe lang je fietstocht duurt', 'Your own model that predicts how long your bike ride takes'], hoofdstuk: '10-12', les: 'ai-fiets-toetsen' },
       { titel: ['Je rekent zelf uit wat een neuron beslist', 'You work out yourself what a neuron decides'], hoofdstuk: '10-3', les: 'ai-reken-een-neuron-na' },
       { titel: ['Een netwerk met lagen dat van zijn fouten leert', 'A network with layers that learns from its mistakes'], hoofdstuk: '10-4', les: 'ai-een-netwerk-narekenen' },
       { titel: ['Een netwerk dat getekende cijfers herkent', 'A network that recognises drawn digits'], hoofdstuk: '10-5', les: 'ai-een-cijferherkenner' },
@@ -188,6 +189,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     vragen: {
       '10-1': ['Wat doet AI eigenlijk, en waar draait het op?', 'What does AI actually do, and what does it run on?'],
       '10-2': ['Hoe zie je of een model met iets nieuws overweg kan?', 'How do you know whether a model can handle something new?'],
+      '10-12': ['Hoe maak en train je zelf een model, en wanneer kun je het vertrouwen?', 'How do you make and train a model yourself, and when can you trust it?'],
       '10-3': ['Hoe weegt een neuron zijn aanwijzingen?', 'How does a neuron weigh its clues?'],
       '10-4': ['Hoe leert een netwerk van een fout?', 'How does a network learn from a mistake?'],
       '10-5': ['Hoe wordt een tekening een voorspelling?', 'How does a drawing become a prediction?'],
