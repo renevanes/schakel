@@ -719,6 +719,10 @@ p.q { font: 600 1.125rem var(--display); margin: 0; }
 .buddy header .buddy-big { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); }
 .buddy header .buddy-big[hidden] { display: none; }
 .buddy header .buddy-big .ic { margin: 0; width: 18px; height: 18px; }
+/* Lesadvies: de lessen als tegels, over de volle breedte van het gesprek. */
+#buddy .buddy-lessen { align-self: stretch; max-width: none; }
+.buddy-lessen .lesson-rows { grid-template-columns: minmax(0, 1fr); margin: 8px 0 0; padding: 0; }
+.buddy-lessen .lesson-row { color: var(--ink); font-weight: 400; }
 /* In het venster is er naast Sams naam alleen plek voor het plusje; op het eigen scherm staat de tekst erbij. */
 .buddy:not(.buddy-page) .buddy-new span { display: none; }
 .buddy:not(.buddy-page) header .buddy-new { width: 40px; padding: 0; }

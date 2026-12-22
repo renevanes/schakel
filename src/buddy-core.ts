@@ -1,7 +1,9 @@
 /** Het chatmaatje zonder scherm: het gesprek bijhouden en een antwoord veilig opmaken. buddy.ts tekent het. */
 import { t } from './i18n';
 
-export interface Turn { rol: 'kind' | 'maatje'; tekst: string; id?: string; oordeel?: boolean; oefenen?: boolean }
+export interface Turn { rol: 'kind' | 'maatje'; tekst: string; id?: string; oordeel?: boolean; /** Gezegd tijdens oefenen of lesadvies. */ doel?: Doel }
+/** Wat Sam in dit gesprek doet: oefenvragen stellen of lessen uitzoeken. Zonder doel beantwoordt Sam vragen. */
+export type Doel = 'oefenen' | 'advies';
 
 /** Zoveel beurten gaan hooguit mee naar de server: genoeg voor een vervolgvraag, en de server weigert meer. */
 export const MAX_TURNS = 9;
@@ -25,6 +27,19 @@ export function answerHtml(text: string): string {
     html += item ? '<li>' + item[1] + '</li>' : '<p>' + line + '</p>';
   }
   return html + (list ? '</ul>' : '');
+}
+
+/** Een antwoord in stukken: gewone tekst, en regels die met een les beginnen. Zo'n regel wordt bij lesadvies een lestegel met de reden erbij. */
+export type Stuk = { tekst: string } | { les: string; reden: string };
+export function lesRegels(text: string, bekend: (adres: string) => boolean): Stuk[] {
+  const out: Stuk[] = [];
+  for (const line of text.trim().split(/\n+/)) {
+    const m = /^\s*(?:(?:[-•*]|\d+[.)])\s+)?\**\[[^\]]+\]\(#([a-z0-9-]+)\)\**[\s:,.·–-]*(.*)$/.exec(line), last = out[out.length - 1];
+    if (m && bekend(m[1])) { if (!out.some((x) => 'les' in x && x.les === m[1])) out.push({ les: m[1], reden: m[2].replace(/\*\*/g, '').trim() }); }
+    else if (last && 'tekst' in last) last.tekst += '\n' + line;
+    else out.push({ tekst: line });
+  }
+  return out;
 }
 
 /** De beurten die naar de server gaan: de laatste paar, beginnend en eindigend met een vraag van het kind. */
