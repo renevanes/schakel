@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.77",
+    "date": "2026-12-22",
+    "changes": [
+      "Bij elk hoofdstuk en elke les staat nu een link Bronnen, met boeken, onderzoek en instanties waar je de uitleg kunt nakijken en verder kunt lezen.",
+      "Nieuwe pagina Bronnen bij Begrippen en Meer: zoek een bron op naam, soort of pad en zie bij welke hoofdstukken en lessen hij hoort."
+    ]
+  },
+  {
     "version": "1.76",
     "date": "2026-12-22",
     "changes": [
