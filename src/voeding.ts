@@ -7,7 +7,7 @@ const w = (words: Words): string => words[lang === 'en' ? 1 : 0];
 export const VOEDING_WIDGETS: Record<string, Widget> = Object.fromEntries(
   Object.entries(VOEDING_PROEVEN).map(([key, proef]): [string, Widget] => [key, {
     html: () => '<div class="row" role="group" aria-label="' + w(proef.title) + '">' +
-      proef.standen.map((stand, i) => '<button type="button" class="btn ghost" aria-pressed="false" data-stand="' + i + '">' + w(stand.label) + '</button>').join('') +
+      proef.standen.map((stand, i) => '<button type="button" class="btn ghost" data-noicon aria-pressed="false" data-stand="' + i + '">' + w(stand.label) + '</button>').join('') +
       '</div><div data-chart aria-hidden="true"></div><p data-result role="status"></p>',
     mount: (root, done) => {
       const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-stand]'));

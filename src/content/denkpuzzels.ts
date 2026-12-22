@@ -590,6 +590,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel adressen zitten er van 2 tot en met 254?', 'How many addresses are there from 2 up to and including 254?'], ['254 − 2 + 1 = 253. Trek daar alle apparaten van af.', '254 − 2 + 1 = 253. Subtract all the devices from that.']],
     uitwerking: ['Van 2 tot en met 254 zijn 254 − 2 + 1 = 253 adressen. Er gebruiken 14 + 3 × 2 = 20 apparaten een adres. Er blijven 253 − 20 = 233 vrij: ruim genoeg voor een gewoon huis.', 'From 2 up to and including 254 there are 254 − 2 + 1 = 253 addresses. 14 + 3 × 2 = 20 devices use an address. 253 − 20 = 233 stay free: plenty for an ordinary home.'],
   },
+  'netwerk/13-13': {
+    titel: ["Jaren op een knoopcel", "Years on a coin cell"],
+    vraag: ["In een knoopcel zit genoeg lading om een sensor 40.000 uur te laten slapen. Wakker gebruikt de sensor 1.000 keer zoveel stroom. Hoeveel uur zou de knoopcel meegaan als de sensor nooit sliep?", "A coin cell holds enough charge to let a sensor sleep for 40,000 hours. Awake, the sensor uses 1,000 times as much current. How many hours would the coin cell last if the sensor never slept?"],
+    antwoord: 40, eenheid: ["uur", "hours"],
+    hints: [["Duizend keer zoveel stroom betekent: duizend keer zo snel leeg.", "A thousand times as much current means: empty a thousand times as fast."], ["Deel 40.000 door 1.000.", "Divide 40,000 by 1,000."]],
+    uitwerking: ["40.000 ÷ 1.000 = 40 uur, nog geen twee dagen. Slapend gaat hij ruim vier jaar mee. Daarom staat de radio van een sensor bijna altijd uit.", "40,000 ÷ 1,000 = 40 hours, less than two days. Asleep it lasts over four years. That is why the radio of a sensor is off almost all the time."],
+  },
   'netwerk/13-10': {
     titel: ['Koelen in het datacenter', 'Cooling in the data centre'],
     vraag: ['De servers in een datacenter gebruiken samen 500 kilowatt. Met koelen, licht en al het andere erbij gebruikt het hele gebouw 1,2 keer zo veel als de servers alleen. Hoeveel kilowatt gebruikt het hele datacenter?', 'The servers in a data centre use 500 kilowatts together. With cooling, lights and everything else added, the whole building uses 1.2 times as much as the servers alone. How many kilowatts does the whole data centre use?'],
