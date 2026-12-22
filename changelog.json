@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.92",
+    "date": "2026-12-22",
+    "changes": [
+      "Nieuw in Hoe AI werkt: het hoofdstuk Maak zelf een model, met vier lessen waarin je een model maakt dat voorspelt hoe lang je fietstocht duurt, het zelf traint en eerlijk toetst, ook met je eigen ritten."
+    ]
+  },
+  {
     "version": "1.91",
     "date": "2026-12-22",
     "changes": [
