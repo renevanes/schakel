@@ -7,6 +7,7 @@ import { en } from './src/content/en';
 import { nl } from './src/content/nl';
 import { vulBouw } from './src/content/bouw';
 import { knowledge } from './src/buddy-knowledge';
+import { padKennis } from './src/pad-kennis';
 import { kits } from './src/kits';
 import { loadKijk } from './src/paths';
 import { PAKKETTEN, type Pakket } from './src/pakket';
@@ -83,8 +84,8 @@ function data(): Plugin {
       const boxes = kits(nl).map((k) => ({ ...k, items: k.items.map((i) => ({ ...i, name: nl.parts[i.part].name, price: nl.parts[i.part].price, shop: nl.parts[i.part].shop, url: nl.parts[i.part].url })) }));
       this.emitFile({ type: 'asset', fileName: 'startdozen.json', source: JSON.stringify({ checked: nl.checked, boxes }, null, 2) });
       /* De kennis van het chatmaatje: de chatserver leest hem hier (zie buddy/LEESMIJ.md). Hij hoeft niet offline op het toestel. */
-      this.emitFile({ type: 'asset', fileName: 'kennis-nl.txt', source: knowledge(nl, 'nl') });
-      this.emitFile({ type: 'asset', fileName: 'kennis-en.txt', source: knowledge(en, 'en') });
+      this.emitFile({ type: 'asset', fileName: 'kennis-nl.txt', source: knowledge(nl, 'nl', padKennis(nl, 'nl')) });
+      this.emitFile({ type: 'asset', fileName: 'kennis-en.txt', source: knowledge(en, 'en', padKennis(en, 'en')) });
     },
   };
 }

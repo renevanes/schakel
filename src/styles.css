@@ -709,6 +709,26 @@ p.q { font: 600 1.125rem var(--display); margin: 0; }
 
 @media print { .buddy { display: none; } }
 
+/* Oefenen met Sam: een regel boven het invulvak, met de knop om te stoppen. */
+.buddy-mode { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); font-size: 0.875rem; font-weight: 700; }
+.buddy-mode[hidden] { display: none; }
+.buddy-mode span { display: inline-flex; align-items: center; gap: 6px; }
+.buddy-mode .ic { width: 18px; height: 18px; flex: none; }
+.buddy-mode .chip { flex: none; white-space: nowrap; }
+.buddy-mode + .buddy-form { border-top: 0; }
+.buddy header .buddy-big { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); }
+.buddy header .buddy-big[hidden] { display: none; }
+.buddy header .buddy-big .ic { margin: 0; width: 18px; height: 18px; }
+/* In het venster is er naast Sams naam alleen plek voor het plusje; op het eigen scherm staat de tekst erbij. */
+.buddy:not(.buddy-page) .buddy-new span { display: none; }
+.buddy:not(.buddy-page) header .buddy-new { width: 40px; padding: 0; }
+.buddy:not(.buddy-page) header .buddy-new .ic { margin: 0; }
+/* Het eigen scherm van Sam (#chat): hetzelfde venster, maar dan als pagina tussen de kop en het menu. */
+.buddy.buddy-page { position: static; inset: auto; z-index: auto; width: 100%; max-width: 860px; margin: 0 auto; height: calc(100dvh - var(--dock-h, 90px) - 134px); min-height: 340px; border: 1px solid var(--line); border-radius: 18px; box-shadow: none; }
+.buddy-page .buddy-close, .buddy-page .buddy-big { display: none !important; }
+.buddy-page .buddy-log { padding: 16px; }
+.buddy-page .buddy-msg { max-width: min(88%, 640px); }
+body:has(.sam-page) { padding-bottom: calc(var(--dock-h, 90px) + 16px); }
 /* Chatanalyse in Beheer. */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
 .stats div { border: 1px solid var(--line); border-radius: 12px; padding: 10px; }

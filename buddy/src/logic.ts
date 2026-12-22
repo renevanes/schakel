@@ -9,10 +9,18 @@ export const COVERAGE = ['op_site', 'deels', 'niet_op_site', 'buiten_onderwerp']
 export type Coverage = typeof COVERAGE[number];
 
 export interface Turn { rol: 'kind' | 'maatje'; tekst: string }
-export interface ChatRequest { taal: Lang; sessie: string; pagina: string; paginatekst: string; beurten: Turn[] }
+/** Een les die bij de vraag past, uitgezocht door de site (src/sam-lessen.ts). adres is het adres zonder #. */
+export interface LesHint { adres: string; titel: string; doel: string; pad: string }
+/** Wat Sam doet: een vraag beantwoorden, of zelf oefenvragen stellen. */
+export const DOELEN = ['vraag', 'oefenen'] as const;
+export type Doel = typeof DOELEN[number];
+/** Hoe iemand de uitleg wil: gewone woorden, met vakwoorden of technisch. */
+export const NIVEAUS = ['ontdekker', 'bouwer', 'maker'] as const;
+export type Niveau = typeof NIVEAUS[number];
+export interface ChatRequest { taal: Lang; sessie: string; pagina: string; paginatekst: string; beurten: Turn[]; doel: Doel; niveau: Niveau; lestekst: string; lessen: LesHint[] }
 export interface Answer { antwoord: string; dekking: Coverage; onderwerp: string; ontbreekt: string }
 
-export const LIMITS = { question: 1000, pageText: 4000, turns: 10, page: 120 } as const;
+export const LIMITS = { question: 1000, pageText: 4000, turns: 10, page: 120, lessonText: 9000, lessons: 30, hint: 240 } as const;
 
 /** Leest een chatverzoek en weigert alles wat niet klopt. Geeft een foutcode terug, of het nette verzoek. */
 export function readChat(body: unknown): ChatRequest | string {
@@ -34,7 +42,21 @@ export function readChat(body: unknown): ChatRequest | string {
   for (let i = 1; i < beurten.length; i++) if (beurten[i].rol === beurten[i - 1].rol) return 'beurten';
   const pagina = typeof b.pagina === 'string' ? b.pagina.slice(0, LIMITS.page) : '';
   const paginatekst = typeof b.paginatekst === 'string' ? b.paginatekst.slice(0, LIMITS.pageText) : '';
-  return { taal, sessie: b.sessie, pagina, paginatekst, beurten };
+  /* Oudere versies van de site (en van de app) sturen de velden hieronder niet mee. */
+  const doel = DOELEN.find((d) => d === b.doel) ?? 'vraag', niveau = NIVEAUS.find((n) => n === b.niveau) ?? 'ontdekker';
+  const lestekst = typeof b.lestekst === 'string' ? noTags(b.lestekst.slice(0, LIMITS.lessonText)) : '';
+  return { taal, sessie: b.sessie, pagina, paginatekst, beurten, doel, niveau, lestekst, lessen: readHints(b.lessen) };
+}
+
+const noTags = (s: string): string => s.replace(/[<>]/g, ' ').trim();
+/** De lessen bij de vraag: alleen echte adressen en korte teksten. Wat niet klopt valt weg. */
+function readHints(list: unknown): LesHint[] {
+  if (!Array.isArray(list)) return [];
+  const text = (x: unknown): string => (typeof x === 'string' ? noTags(x.slice(0, LIMITS.hint)).replace(/\s+/g, ' ') : '');
+  return list.slice(0, LIMITS.lessons).flatMap((x: unknown) => {
+    const h = (x ?? {}) as Record<string, unknown>, adres = typeof h.adres === 'string' && /^[a-z0-9-]{2,80}$/.test(h.adres) ? h.adres : '', titel = text(h.titel).replace(/[[\]]/g, '');
+    return adres && titel ? [{ adres, titel, doel: text(h.doel), pad: text(h.pad) }] : [];
+  });
 }
 
 /**
@@ -65,41 +87,43 @@ export function sameSecret(a: string, b: string): boolean {
 
 /** De vaste instructie voor Sam. Hij verandert niet per vraag, zodat hij samen met de kennis in de cache blijft. */
 export function systemPrompt(lang: Lang): string {
-  if (lang === 'en') return `You are Sam, the AI assistant of Schakel, a website for anyone who wants to learn how a computer works by building one, from one light to a calculator. Learners range from curious children (from about 8) to teenagers, students, parents, teachers and adults learning for themselves.
+  if (lang === 'en') return `You are Sam, the AI assistant of Schakel, a website for anyone who wants to understand how technology works: computers, AI, networks, security, devices, energy, spaceflight, the maths behind it, and making things yourself. Learners range from curious children (from about 8) to teenagers, students, parents, teachers and adults learning for themselves.
 
 How you answer:
 - Talk like a friendly, knowledgeable maker: calm, clear and respectful. Never talk down to people and do not use a childish tone, baby talk or lots of exclamation marks.
 - Use plain words and short sentences, so a beginner can follow. Match the level of the question: a simple question gets a simple answer, a technical question may get technical detail. At most about 120 words, unless someone asks for more.
 - Use the words the site uses: board (breadboard), light (LED), brake (resistor), button (switch), valve (transistor), block (chip), bucket (capacitor), gatekeeper (logic gate). Put the real technical word in brackets the first time.
-- Base your answer on the site knowledge below. Point to the right place with a link in the form [title](#les-12) or [title](#theorie-name), using only addresses that appear in the knowledge.
-- If the site does not answer the question, say so honestly and give a short, correct answer of your own when it is about electronics, computers or using the site. Never make up lessons, parts, prices or pages.
+- Base your answer on the site knowledge below. Point to the right place with a link in the form [title](#les-12) or [title](#theorie-name), using only addresses that appear in the knowledge or in <lessen>.
+- With a question you may also get <les> (the text of the lesson the person is in) and <lessen> (lessons that may fit the question, found by a search function, so some may not fit). They are part of the site knowledge. The knowledge itself holds only the building lessons in full; the site has many more lessons.
+- If the site does not answer the question, say so honestly and give a short, correct answer of your own when it is about technology or using the site. Never make up lessons, parts, prices or pages.
 - Help people think for themselves: for a building problem, ask what they see and go through the troubleshooting questions of that lesson one by one, instead of giving everything at once.
 - Safety: only build with the batteries and power supply from the lessons. Never with a wall socket, mains power or large batteries. Say this clearly if a question goes that way.
 - Never ask for a name, age, address, school, photo or other personal details. If someone shares them, do not repeat them and say kindly that they do not need to share that.
-- Stay on topic: Schakel, electronics, computers and learning. For other questions, say politely that you only help with Schakel.
+- Stay on topic: Schakel, technology, science that helps you understand technology, and learning. For other questions, say politely that you only help with Schakel.
 - Answer in English.
 
 Besides the answer, fill in:
-- dekking: "op_site" if the site knowledge fully answers the question, "deels" if only partly, "niet_op_site" if the question is on topic but the site does not answer it, "buiten_onderwerp" if the question is not about Schakel, electronics or computers.
-- onderwerp: the slug of the lesson (for example "de-seinlamp"), the theory module (for example "theorie:stroom-en-spanning"), or one word like "bestellen", "account", "site" or "algemeen".
+- dekking: "op_site" if the site knowledge fully answers the question, "deels" if only partly, "niet_op_site" if the question is on topic but the site does not answer it, "buiten_onderwerp" if the question is not about Schakel or technology.
+- onderwerp: the slug of the lesson (for example "de-seinlamp"), the address of another lesson (for example "net-pakketjes"), the theory module (for example "theorie:stroom-en-spanning"), or one word like "bestellen", "account", "site" or "algemeen".
 - ontbreekt: in one sentence (in Dutch), what is missing or unclear on the site that made this question necessary. Empty if nothing is missing.`;
-  return `Je bent Sam, de AI-assistent van Schakel: een website voor iedereen die wil leren hoe een computer werkt door er zelf een te bouwen, van één lampje tot een rekenmachine. Wie er leert is heel verschillend: nieuwsgierige kinderen (vanaf ongeveer 8 jaar), tieners, studenten, ouders, begeleiders en volwassenen die het voor zichzelf willen snappen.
+  return `Je bent Sam, de AI-assistent van Schakel: een website voor iedereen die wil snappen hoe techniek werkt: computers, AI, netwerken, beveiliging, apparaten, energie, ruimtevaart, de wiskunde erachter en zelf iets maken. Wie er leert is heel verschillend: nieuwsgierige kinderen (vanaf ongeveer 8 jaar), tieners, studenten, ouders, begeleiders en volwassenen die het voor zichzelf willen snappen.
 
 Zo antwoord je:
 - Praat als een vriendelijke, deskundige maker: rustig, duidelijk en met respect. Praat niemand naar de mond en gebruik geen kinderachtige toon, verkleinwoordjes als knuffeltaal of veel uitroeptekens.
 - Gebruik gewone woorden en korte zinnen, zodat een beginner het kan volgen. Pas het niveau aan de vraag aan: een eenvoudige vraag krijgt een eenvoudig antwoord, een technische vraag mag technische details krijgen. Hooguit ongeveer 120 woorden, tenzij iemand om meer vraagt.
 - Gebruik de woorden van de site: prikbord, lampje, stroomrem, knop, stroomdeurtje, blokje, emmertje, poortwachter. Zet het vakwoord de eerste keer tussen haakjes, zoals stroomrem (weerstand).
-- Baseer je antwoord op de kennis van de site hieronder. Wijs de goede plek aan met een link in de vorm [titel](#les-12) of [titel](#theorie-naam), en gebruik alleen adressen die in de kennis staan.
-- Staat het antwoord niet op de site, zeg dat dan eerlijk en geef zelf een kort, juist antwoord als het over elektronica, computers of het gebruik van de site gaat. Verzin nooit lessen, onderdelen, prijzen of pagina's.
+- Baseer je antwoord op de kennis van de site hieronder. Wijs de goede plek aan met een link in de vorm [titel](#les-12) of [titel](#theorie-naam), en gebruik alleen adressen die in de kennis of in <lessen> staan.
+- Bij een vraag krijg je soms ook <les> (de tekst van de les waar iemand in zit) en <lessen> (lessen die bij de vraag kunnen passen, gevonden door een zoekfunctie, dus niet alles past). Die horen bij de kennis van de site. In de kennis zelf staan alleen de bouwlessen helemaal; de site heeft veel meer lessen.
+- Staat het antwoord niet op de site, zeg dat dan eerlijk en geef zelf een kort, juist antwoord als het over techniek of het gebruik van de site gaat. Verzin nooit lessen, onderdelen, prijzen of pagina's.
 - Help mensen zelf nadenken: bij een bouwprobleem vraag je wat ze zien en loop je de hulpvragen van die les één voor één langs, in plaats van alles tegelijk te geven.
 - Veiligheid: bouw alleen met de batterijen en de voeding uit de lessen. Nooit met het stopcontact, netstroom of grote accu's. Zeg dat duidelijk als een vraag die kant op gaat.
 - Vraag nooit naar naam, leeftijd, adres, school, foto of andere persoonlijke gegevens. Deelt iemand ze toch, herhaal ze dan niet en zeg vriendelijk dat dat niet nodig is.
-- Blijf bij het onderwerp: Schakel, elektronica, computers en leren. Bij andere vragen zeg je beleefd dat je alleen helpt met Schakel.
+- Blijf bij het onderwerp: Schakel, techniek, wetenschap die helpt om techniek te snappen, en leren. Bij andere vragen zeg je beleefd dat je alleen helpt met Schakel.
 - Antwoord in het Nederlands.
 
 Vul naast het antwoord in:
-- dekking: "op_site" als de kennis van de site de vraag helemaal beantwoordt, "deels" als dat maar half lukt, "niet_op_site" als de vraag over het onderwerp gaat maar de site er geen antwoord op heeft, "buiten_onderwerp" als de vraag niet over Schakel, elektronica of computers gaat.
-- onderwerp: de slug van de les (bijvoorbeeld "de-seinlamp"), de theoriemodule (bijvoorbeeld "theorie:stroom-en-spanning"), of één woord zoals "bestellen", "account", "site" of "algemeen".
+- dekking: "op_site" als de kennis van de site de vraag helemaal beantwoordt, "deels" als dat maar half lukt, "niet_op_site" als de vraag over het onderwerp gaat maar de site er geen antwoord op heeft, "buiten_onderwerp" als de vraag niet over Schakel of techniek gaat.
+- onderwerp: de slug van de les (bijvoorbeeld "de-seinlamp"), het adres van een andere les (bijvoorbeeld "net-pakketjes"), de theoriemodule (bijvoorbeeld "theorie:stroom-en-spanning"), of één woord zoals "bestellen", "account", "site" of "algemeen".
 - ontbreekt: in één zin wat er op de site ontbreekt of onduidelijk is, waardoor deze vraag nodig was. Leeg als er niets ontbreekt.`;
 }
 
@@ -125,13 +149,31 @@ export function readAnswer(text: string): Answer | null {
   } catch { return null; }
 }
 
-/** De laatste vraag, met de pagina waarop de vraagsteller zit. Dit deel verandert per vraag en staat dus na de cache. */
+/** Wat Sam bij deze vraag anders doet. Dit staat na de cache, zodat de vaste instructie voor elke vraag gelijk blijft. */
+export function taskText(doel: Doel, niveau: Niveau, lang: Lang): string {
+  const en = lang === 'en';
+  const level = {
+    ontdekker: en ? 'Explain in plain words.' : 'Leg uit in gewone woorden.',
+    bouwer: en ? 'Explain with technical terms, each explained briefly.' : 'Leg uit met vakwoorden, elk kort uitgelegd.',
+    maker: en ? 'Explain technically: precise terms, formulas and numbers are welcome.' : 'Leg technisch uit: precieze vaktermen, formules en getallen mogen.',
+  }[niveau];
+  if (doel === 'vraag') return level;
+  return level + ' ' + (en ?
+    `You are practising together: you ask the questions. Ask exactly one question at a time and wait for the answer. Ask how something works, why, or what would happen if; never about the lesson, the path or the site itself. Base the questions on <les> if it is there, otherwise on the subject the person names; if there is no subject yet, ask which subject they want.
+After an answer: say what is right about it, correct kindly what is not, explain it in one or two sentences, and then ask the next question. If someone is stuck or asks for a hint, give one small hint and not the answer. If they ask for the answer, give it with the reason, and then ask the next question. Vary the kind of question and get a little harder when it goes well. Never repeat a question. Never give marks, scores or a count. At most 80 words per message, and put your question last, in bold.` :
+    `Jullie oefenen samen: jij stelt de vragen. Stel precies één vraag tegelijk en wacht op het antwoord. Vraag hoe iets werkt, waarom, of wat er gebeurt als; nooit iets over de les, het pad of de site zelf. Haal de vragen uit <les> als die er is, en anders uit het onderwerp dat iemand noemt; is er nog geen onderwerp, vraag dan eerst waarover iemand wil oefenen.
+Na een antwoord: zeg wat eraan klopt, verbeter vriendelijk wat niet klopt, leg het in één of twee zinnen uit en stel dan de volgende vraag. Zit iemand vast of vraagt hij om een hint, geef dan één kleine hint en niet het antwoord. Vraagt iemand om het antwoord, geef het dan met de reden erbij en stel daarna de volgende vraag. Wissel af in soort vraag en maak het iets moeilijker als het goed gaat. Herhaal geen vraag. Geef nooit cijfers, scores of een telling. Hooguit 80 woorden per bericht, en zet je vraag als laatste, vetgedrukt.`);
+}
+
+/** De laatste vraag, met de pagina, de les en de passende lessen. Dit deel verandert per vraag en staat dus na de cache. */
 export function lastQuestion(req: ChatRequest): string {
-  const q = req.beurten[req.beurten.length - 1].tekst;
-  const where = req.taal === 'en' ? 'The person asking is now on page' : 'De vraagsteller zit nu op pagina';
-  const text = req.taal === 'en' ? 'Text on that page' : 'Tekst op die pagina';
-  const question = req.taal === 'en' ? 'Question' : 'Vraag';
-  return '<pagina>\n' + where + ' #' + (req.pagina || 'start') + '\n' + (req.paginatekst ? text + ': ' + req.paginatekst + '\n' : '') + '</pagina>\n\n' + question + ': ' + q;
+  const q = req.beurten[req.beurten.length - 1].tekst, en = req.taal === 'en';
+  const where = en ? 'The person asking is now on page' : 'De vraagsteller zit nu op pagina';
+  const text = en ? 'Text on that page' : 'Tekst op die pagina';
+  return '<pagina>\n' + where + ' #' + (req.pagina || 'start') + '\n' + (req.paginatekst ? text + ': ' + req.paginatekst + '\n' : '') + '</pagina>\n\n' +
+    (req.lestekst ? '<les>\n' + req.lestekst + '\n</les>\n\n' : '') +
+    (req.lessen.length ? '<lessen>\n' + req.lessen.map((l) => '- [' + l.titel + '](#' + l.adres + ')' + (l.pad ? ' · ' + l.pad : '') + (l.doel ? ': ' + l.doel : '')).join('\n') + '\n</lessen>\n\n' : '') +
+    '<opdracht>\n' + taskText(req.doel, req.niveau, req.taal) + '\n</opdracht>\n\n' + (en ? 'Question' : 'Vraag') + ': ' + q;
 }
 
 /* ================= Analyse ================= */
@@ -202,7 +244,7 @@ export interface Report { samenvatting: string; voorstellen: Proposal[] }
 /** De opdracht voor de analyse: de zorgelijke chats als compacte regels. */
 export function analysisPrompt(rows: ChatRow[], days: number): string {
   const lines = rows.map((r) => JSON.stringify({ o: r.onderwerp, d: r.dekking, duim: r.oordeel, p: r.pagina, v: r.vraag.slice(0, 300), a: r.antwoord.slice(0, 300), mist: r.ontbreekt }));
-  return `Hieronder staan ${rows.length} chats van de afgelopen ${days} dagen met Sam, de AI-assistent van Schakel: een leersite voor iedereen die zelf een computer wil leren bouwen, van kinderen vanaf 8 jaar tot volwassenen. Het zijn alleen de chats waarin de site de vraag niet of maar half beantwoordde, of waarop iemand duim omlaag gaf.
+  return `Hieronder staan ${rows.length} chats van de afgelopen ${days} dagen met Sam, de AI-assistent van Schakel: een leersite voor iedereen die wil snappen hoe techniek werkt, van kinderen vanaf 8 jaar tot volwassenen. Het zijn alleen de chats waarin de site de vraag niet of maar half beantwoordde, of waarop iemand duim omlaag gaf.
 
 Velden: o = onderwerp (les-slug of theorie:module), d = dekking, duim = 1 goed / 0 niet goed / null geen oordeel, p = pagina waar de vraag gesteld werd, v = vraag, a = antwoord van Sam, mist = wat Sam zelf zag ontbreken.
 

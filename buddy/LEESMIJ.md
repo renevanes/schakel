@@ -118,11 +118,15 @@ Bouwers sturen projecten in vanuit Schakel (`src/gallery.ts`, tabellen in `migra
 - De chats zijn niet gekoppeld aan namen, accounts of IP-adressen. Een gesprek heeft alleen een willekeurige code. E-mailadressen,
   telefoonnummers, postcodes en links worden uit vraag en antwoord gehaald voordat ze bewaard worden.
 - Chats verdwijnen na `BEWAARDAGEN` dagen. Alleen wie de beheersleutel heeft kan ze lezen.
-- Claude krijgt de vraag, de vorige beurten van het gesprek en de tekst van de pagina waar het kind op zit.
+- Claude krijgt de vraag, de vorige beurten van het gesprek, de tekst van de pagina en de les waar iemand op zit, het gekozen uitlegniveau
+  en een lijstje lessen dat bij de vraag past (`src/sam-lessen.ts`, uitgezocht op het toestel zelf). Voortgang gaat niet mee.
 
 ## Kosten
 
-De kennis van de site is ongeveer 60.000 tokens. Komen er vragen kort na elkaar, dan staat die kennis in de prompt-cache
+Let op: de bedragen hieronder zijn uitgerekend toen de kennis ongeveer 60.000 tokens was. Op 22 december 2026 is `kennis-nl.txt`
+ongeveer 830.000 tekens, dus een paar keer zo groot, en kost een vraag naar verhouding meer. Kijk het echte gebruik na in de tabel `chats`.
+
+Komen er vragen kort na elkaar, dan staat die kennis in de prompt-cache
 en betaalt elke vraag er maar een tiende voor: met `claude-opus-5-5` kost een vraag dan ongeveer twee à drie cent.
 Is het langer dan vijf minuten stil geweest, dan moet de kennis opnieuw in de cache: die eerste vraag kost met
 `claude-opus-5-5` ongeveer dertig cent. Met `claude-haiku-5-5` kost elke vraag, ook de eerste, minder dan een cent.

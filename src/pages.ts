@@ -34,6 +34,7 @@ import { BRONNEN, heeftOrganisatie } from './organisatie/bron';
 import { startQuestions, wireQuestions } from './start-questions';
 import { aiBlok, onderwerpTegels } from './onderwerp-page';
 import { recentQuestion } from './lesson-links';
+import config from './buddy-config.json';
 import { kruimelTekst, thuisVan } from './les-plek';
 import { questionArt, signalLamp } from './start-art';
 import { questionByKey, questionSeries, seriesProgress } from './question-series';
@@ -797,8 +798,9 @@ export function renderMore(): void {
     (inApp ? '' : item('#lesmaker', t('Lesmaker'), t('Schrijf lessen voor je eigen organisatie en kijk ze meteen na'), 'bouwen')) +
     reactionsTile(item) +
     '</ul><h2 class="more-head">' + t('Hulp en informatie') + '</h2><ul class="tiles">' +
+(config.url ? item('#chat', t('Vraag het Sam'), t('Stel een vraag of laat je oefenvragen stellen'), 'begrippen') :
     '<li><button type="button" class="help-tile" data-lesson-help aria-haspopup="dialog" aria-controls="buddy">' + uiIcon('begrippen') +
-    '<span><b>' + t('Leshulp') + '</b><small>' + t('Tips als je vastloopt bij een les') + '</small></span></button></li>' +
+    '<span><b>' + t('Leshulp') + '</b><small>' + t('Tips als je vastloopt bij een les') + '</small></span></button></li>') +
     item('#nieuw', t('Wat is er nieuw'), t('Versie ') + VERSION + t(' en alle eerdere wijzigingen'), 'nieuw') +
     item('#bronnen', t('Bronnen'), t('Waar je de uitleg kunt nakijken en verder kunt lezen'), 'begrippen') +
     item('#over', t('Over Schakel'), t('Voor wie het is, hoe lessen gecontroleerd worden en wat er met je gegevens gebeurt'), 'over') +

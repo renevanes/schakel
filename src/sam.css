@@ -43,4 +43,4 @@
 @keyframes sam-wieg { 0%, 100% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg); } }
 @keyframes sam-knik { 0%, 55%, 90%, 100% { transform: rotate(0deg); } 64%, 82% { transform: rotate(3.5deg); } }
 /* Op een smal scherm passen portret, naam en twee knoppen niet naast elkaar: dan gaan de knoppen een regel omlaag. */
-@media (max-width: 359px) { .sam-looks button[data-sam-look] { font-size: .7rem; } .buddy header { flex-wrap: wrap; } .buddy header .sam-buddy-name { flex-basis: 100%; } }
+@media (max-width: 359px) { .sam-looks button[data-sam-look] { font-size: .7rem; } }

@@ -1,7 +1,7 @@
 /** Het chatmaatje zonder scherm: het gesprek bijhouden en een antwoord veilig opmaken. buddy.ts tekent het. */
 import { t } from './i18n';
 
-export interface Turn { rol: 'kind' | 'maatje'; tekst: string; id?: string; oordeel?: boolean }
+export interface Turn { rol: 'kind' | 'maatje'; tekst: string; id?: string; oordeel?: boolean; oefenen?: boolean }
 
 /** Zoveel beurten gaan hooguit mee naar de server: genoeg voor een vervolgvraag, en de server weigert meer. */
 export const MAX_TURNS = 9;
