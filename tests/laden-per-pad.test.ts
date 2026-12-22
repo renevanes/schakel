@@ -19,7 +19,9 @@ const LATER = ['pc-lessen', 'ai-programmeren-lessen', 'programmeertalen-lessen',
   /* Lesvragen later laden (18 dec 2026): de extra vragen komen via loadVragen() in vragen-laden.ts. */
   'lesson-questions', 'lesson-questions-extra',
   /* Theorie later laden (18 dec 2026): de uitleg per les, de theoriekaarten, de oefeningen en de begrippen per kijkles komen via loadLes() in les-laden.ts. */
-  'theory', 'theorie', 'theorie-verdieping', 'theory-art-verdieping', 'lesson-theory', 'course-beginner', 'exercises', 'kijk-begrippen.gen', 'en-niveaus'];
+  'theory', 'theorie', 'theorie-verdieping', 'theory-art-verdieping', 'lesson-theory', 'course-beginner', 'exercises', 'kijk-begrippen.gen', 'en-niveaus',
+  /* Bronnen (22 dec 2026) laden pas op hun eigen schermen, via src/bronnen.ts. */
+  'bronnen'];
 /* Kijklessen die per deel in een eigen map staan. */
 const LATER_MAPPEN = ['src/content/apparaten/', 'src/content/ai-stap/', 'src/content/beveiliging/', 'src/content/ai-diep/', 'src/lessen/'];
 /* De codelessen laadden altijd al bij het openen (paths.ts kent hun hoofdstukken en lessen); in het lesformaat blijft dat zo. */

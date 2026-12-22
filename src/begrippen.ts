@@ -76,6 +76,7 @@ export function renderGlossary(): void {
   const ids = sortedTerms(), letters = [...new Set(ids.map(letterOf))];
   view.innerHTML = '<section class="stack"><h1>' + t('Begrippen') + '</h1><p class="lead">' + t('Elk woord in gewone taal, met waar je het leert en waar het mee samenhangt.') + '</p>' +
     searchBox('', t('Zoek een woord, bijvoorbeeld stroomrem')) +
+    '<a class="link bron-link" href="#bronnen">' + icon('book') + t('Alle bronnen') + '</a>' +
     '<nav class="letters" aria-label="' + t('Beginletter') + '"><button type="button" data-letter="" aria-pressed="' + (letter === '') + '">' + t('Alle') + '</button>' +
     '<button type="button" data-letter="chips" aria-pressed="' + (letter === 'chips') + '">' + icon('chip') + t('Blokjes') + '</button>' +
     letters.map((l) => '<button type="button" data-letter="' + l + '" aria-pressed="' + (letter === l) + '">' + l + '</button>').join('') + '</nav>' +

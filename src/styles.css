@@ -1775,3 +1775,7 @@ a.next-up.is-next:hover { background: color-mix(in srgb, var(--brand) 14%, var(-
 .insturen-klaar h2 { display: flex; gap: 8px; align-items: center; }
 .insturen-klaar h2 .ic { color: var(--ok); }
 .org-start { max-width: 56rem; }
+
+/* De rustige link Bronnen bij een hoofdstuk en op het voorblad van een les (src/bronnen-link.ts). */
+.bron-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; align-self: flex-start; font-weight: 600; }
+.bron-link .ic { width: 18px; height: 18px; flex: none; }

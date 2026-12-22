@@ -22,6 +22,7 @@ import { pathStamps, STAMP_ICONS, STAMP_NAMES } from './stempels';
 import { scoped as scopedKey } from './profiles';
 import { solvedToday } from './puzzle';
 import { puzzleBlock } from './denkpuzzel-blok';
+import { hoofdstukBronnen } from './bronnen-link';
 import { chapterKits, kits, mergedKit } from './kits';
 import { dateText, shops } from './content/catalogus';
 import { PAD_PROGRAMMA } from './content/pad-programma';
@@ -386,7 +387,7 @@ export function renderPath(arg: string, selected?: number): void {
     return '<p class="cs-kicker">' + kicker + '</p><h2 class="chapter-h">' + tab.title + '</h2>' +
       (vraag ? '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(vraag) + '</span></p>' : '') + ms + puzzleBlock(p.key, tab.id) +
       (tab.list.length ? '<ol class="lesson-rows">' + tab.list.map(lessonRow).join('') + '</ol>' : '') +
-      '<a class="link route-open" href="' + href + '">' + t('Open dit hoofdstuk') + ' →</a>';
+      '<a class="link route-open" href="' + href + '">' + t('Open dit hoofdstuk') + ' →</a>' + (tab.group === 'oefen' ? '' : hoofdstukBronnen(tab.id));
   };
   const route = '<p class="route-swipe">' + btnIcon('next') + t('Veeg voor alle hoofdstukken') + '</p><div class="route-nav">' + groups.map(([h, list]) => '<h2 class="reis-h">' + h + '</h2><ol class="pad-route">' + list.map(navRow).join('') + '</ol>').join('') +
     '</div>' +
@@ -426,7 +427,7 @@ export function renderPath(arg: string, selected?: number): void {
     const parts = k ? '<a class="chapter-kit" href="#spullen-' + p!.key + '">' + btnIcon('cart') + '<span><b>' + k.items.length + (k.items.length === 1 ? t(' nieuw onderdeel') : t(' nieuwe onderdelen')) + '</b> · ' + t('ongeveer ') + euro(k.cost) + '</span><span class="go">' + t('Bekijk') + '</span></a>' : '';
     const soon = (tab.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('');
     view.innerHTML = top + '<section class="chapter-screen pad-' + p!.key + '"><div class="cs-side stack"><p class="cs-kicker">' + kicker + '</p><h1>' + tab.title + '</h1>' +
-      (vraag ? '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(vraag) + '</span></p>' : '') + '<p class="chapter-sub">' + tab.sub + (tab.list.length ? ' · ' + done + t(' van ') + tab.list.length + t(' klaar') : '') + '</p>' + ms + parts + puzzleBlock(p!.key, tab.id) + '</div>' +
+      (vraag ? '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(vraag) + '</span></p>' : '') + '<p class="chapter-sub">' + tab.sub + (tab.list.length ? ' · ' + done + t(' van ') + tab.list.length + t(' klaar') : '') + '</p>' + ms + parts + puzzleBlock(p!.key, tab.id) + (tab.group === 'oefen' ? '' : hoofdstukBronnen(tab.id)) + '</div>' +
       '<div class="cs-main stack">' + (p!.key === 'computer' && tab.id === '5' ? machineTeaser() : '') + (tab.id === String(REKEN_CHAPTER_ID) ? speelTeaser() : '') +
       '<h2>' + tab.list.length + (tab.list.length === 1 ? t(' les') : t(' lessen')) + '</h2><ol class="lesson-rows">' + tab.list.map(lessonRow).join('') + soon + '</ol>' + steps + '</div></section>';
     prepareMachineTeaser();
@@ -799,6 +800,7 @@ export function renderMore(): void {
     '<li><button type="button" class="help-tile" data-lesson-help aria-haspopup="dialog" aria-controls="buddy">' + uiIcon('begrippen') +
     '<span><b>' + t('Leshulp') + '</b><small>' + t('Tips als je vastloopt bij een les') + '</small></span></button></li>' +
     item('#nieuw', t('Wat is er nieuw'), t('Versie ') + VERSION + t(' en alle eerdere wijzigingen'), 'nieuw') +
+    item('#bronnen', t('Bronnen'), t('Waar je de uitleg kunt nakijken en verder kunt lezen'), 'begrippen') +
     item('#over', t('Over Schakel'), t('Voor wie het is, hoe lessen gecontroleerd worden en wat er met je gegevens gebeurt'), 'over') +
     '</ul><details class="card fold"><summary>' + t('Voor beheerders en testers') + '</summary><ul class="tiles">' +
     (ZONDER_DIENSTEN ? '' : item('#admin', t('Beheer'), t('Publicaties, lescontrole en chatanalyse'), 'beheer')) +
@@ -826,6 +828,7 @@ export function renderAbout(): void {
   view.innerHTML = '<section class="stack"><h1>' + t('Over Schakel') + '</h1><p class="lead">' + t('Schakel is een leerplatform waarmee je snapt hoe techniek werkt: hoe een computer rekent, hoe AI leert, hoe een netwerk werkt en hoe je zelf iets maakt.') + '</p><p class="note" id="visits-week" hidden></p></section>' +
     '<section class="card stack"><h2>' + t('Voor wie') + '</h2><p>' + t('Voor iedereen die wil weten wat er in een computer gebeurt en hoe AI leert. Je kiest zelf hoeveel uitleg je wilt, van gewone woorden tot formules. De eerste hoofdstukken lukken met een beetje hulp; voor de complete computer is geduld nodig.') + '</p></section>' +
     '<section class="card stack"><h2>' + t('Hoe lessen gecontroleerd worden') + '</h2><p>' + t('Elke schakeling wordt automatisch nagerekend: of alles goed verbonden is, of er geen kortsluiting in zit en of de lampjes doen wat de les belooft. De lessen zijn nog niet allemaal met echte onderdelen nagebouwd.') + '</p></section>' +
+    '<section class="card stack"><h2>' + t('Bronnen') + '</h2><p>' + t('Bij elk hoofdstuk staan bronnen waar je de uitleg kunt nakijken. Noemt een les een onderzoek, dan staat dat er met de makers bij.') + '</p><a class="link bron-link" href="#bronnen">' + btnIcon('book') + t('Alle bronnen') + '</a></section>' +
     (ZONDER_DIENSTEN ? '<section class="card stack"><h2>' + t('Je gegevens') + '</h2><p>' + t('Dit is Schakel als pakket voor organisaties. De site staat helemaal in deze map en je voortgang alleen in deze browser. Schakel haalt niets op bij andere adressen en stuurt niets weg: geen statistiek, geen reacties, geen chatmaatje en geen accounts.') + '</p></section>' :
     '<section class="card stack"><h2>' + t('Je gegevens') + '</h2><p>' + t('Gastprofielen en bouwprofielen op dit toestel bewaren je werk in deze browser. Kies je Google-login, dan verzorgt Google de aanmelding. Met een reservekopie bewaar je zelf geselecteerde voortgang bij je account.') + '</p><p>' + t('Reageren gaat via GitHub Discussions. Het reactievak van giscus laadt pas als je op Toon reacties tikt; daarna gelden de regels van GitHub en giscus.') + '</p>' + (accountsOn ? '<p>' + t('Met een Schakel-account bewaart de server van Schakel alleen een gebruikersnaam, de bijnamen van de bouwers en hun voortgang. Geen e-mail en geen echte namen. Wachtwoorden en codes staan er alleen onleesbaar gemaakt in (als hash). Je kunt alles downloaden en het account zelf verwijderen. Een account dat twee jaar niet gebruikt is, gaat vanzelf weg.') + '</p>' : '') +
       (statsOn() ? '<p>' + t('Schakel telt bezoeken met Cloudflare Web Analytics. Dat werkt zonder cookies en zonder iets op je toestel te bewaren. Het telt alleen hoeveel mensen een pagina openen, uit welk land en met wat voor toestel. Niet wie je bent.') + '</p>' +

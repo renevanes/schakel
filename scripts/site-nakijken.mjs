@@ -29,7 +29,7 @@ function hashVan(map) {
 const paden = hashVan('dist/pad');
 let lessen = hashVan('dist/les');
 if (snel) lessen = lessen.filter((_, i) => i % 20 === 0);
-const vast = ['#start', '#vragen', '#vraag-robot', '#leren', '#meer', '#bestellen', '#begrippen', '#over', '#nieuw', ...paden];
+const vast = ['#start', '#vragen', '#vraag-robot', '#leren', '#meer', '#bestellen', '#begrippen', '#bronnen', '#over', '#nieuw', ...paden];
 
 const fouten = [];
 const buiten = new Set();

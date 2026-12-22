@@ -29,7 +29,8 @@ describe('geen rangen of diploma', () => {
     e.isDirectory() ? files(join(dir, e.name)) : /\.(ts|css|html|json)$/.test(e.name) ? [join(dir, e.name)] : []);
   /* Een certificaat van een website (het bewijs achter het slotje, Netwerk en veiligheid) is geen beloning: dat mag, als de regel over sleutels, het slotje of het webadres gaat. */
   const WEB = /\b(certificaat|certificaten|certificate|certificates)\b(?=.*\b(sleutel|sleutelpaar|webadres|slotje|browser|uitgever|mijnbank|key|padlock|issuer|mybank)\b)|\b(sleutels?|webadres|slotje|browser|key|padlock)\b.*\b(certificaat|certificaten|certificate|certificates)\b/gi;
-  const oldLinks = /'diploma-'|\(geleerd\|diploma\)-/g;
+  /* Ook de naam van een beveiligingsles (bev-…) mag het woord hebben, zoals in de bronnenlijst. */
+  const oldLinks = /'diploma-'|\(geleerd\|diploma\)-|'bev-[a-z-]+'/g;
   it('noemt in de site nergens een rang, diploma, certificaat of oorkonde', () => {
     /* Het pad Beveiliging gaat helemaal over certificaten van websites en apps: daar is het woord altijd het bewijs, nooit een beloning. */
     const bad = files('src').filter((f) => !/beveiliging/.test(f)).flatMap((f) => readFileSync(f, 'utf8').replace(oldLinks, '').split('\n').map((l, i) => [f + ':' + (i + 1), l] as const))

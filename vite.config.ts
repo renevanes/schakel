@@ -11,6 +11,7 @@ import { kits } from './src/kits';
 import { loadKijk } from './src/paths';
 import { PAKKETTEN, type Pakket } from './src/pakket';
 import type { Catalogus } from './src/content/catalogus';
+import type { Bron } from './src/content/bronnen';
 import { sitemap, staticPages, SITE, VINDBAAR_CSS } from './src/vindbaar';
 
 /**
@@ -26,7 +27,7 @@ function offline(): Plugin {
     enforce: 'post',
     apply: 'build',
     generateBundle(_, bundle) {
-      const built = Object.keys(bundle).filter((f) => !f.endsWith('index.html') && !/^(les|pad|begrip|lessen)\//.test(f) && !/^(sitemap\.xml|robots\.txt|vindbaar\.css)$/.test(f) && !f.startsWith('kennis-') && (!/\.woff2?$/.test(f) || /-latin-(?!ext)[^/]*\.woff2$/.test(f)));
+      const built = Object.keys(bundle).filter((f) => !f.endsWith('index.html') && !/^(les|pad|begrip|lessen|bronnen)\//.test(f) && !/^(sitemap\.xml|robots\.txt|vindbaar\.css)$/.test(f) && !f.startsWith('kennis-') && (!/\.woff2?$/.test(f) || /-latin-(?!ext)[^/]*\.woff2$/.test(f)));
       files = ['./', 'manifest.webmanifest', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', ...built.sort()];
       const version = (JSON.parse(readFileSync('changelog.json', 'utf8')) as { version: string }[])[0].version;
       const id = createHash('sha1').update(version + '|' + files.join('|')).digest('hex').slice(0, 10);
@@ -152,6 +153,8 @@ function pakket(naam: Pakket): Plugin {
         for (const o of Object.values(c.onderdelen)) for (const a of o.aanbod) a.url = '';
         return JSON.stringify(c);
       }
+      /* De bronnen blijven staan met naam en maker, zonder link. */
+      if (id.endsWith('/src/content/bronnen.json')) return JSON.stringify((JSON.parse(readFileSync(id, 'utf8')) as Bron[]).map((b) => ({ ...b, url: '' })));
       return null;
     },
     enforce: 'pre',

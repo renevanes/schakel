@@ -1,4 +1,5 @@
 # Kijkt elke maandagochtend of alle winkellinks nog werken, of de prijzen nog kloppen en of een prijs te oud is.
+# Ook de bronnen bij de lessen (src/content/bronnen.json) kijkt hij na, met een eigen issue.
 # Winkels die automatische bezoekers weigeren slaat hij over; die kijkt Claude wekelijks na.
 # Moet er iets worden nagekeken, dan opent of werkt hij het issue "Linkcontrole: onderdelen nakijken" bij.
 # Met de hand starten: Actions → Linkcontrole → Run workflow.
@@ -29,6 +30,29 @@ jobs:
           node scripts/linkcontrole.mjs src/content/catalogus.json verslag.md
           echo "uitkomst=$?" >> "$GITHUB_OUTPUT"
           cat verslag.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Bronnen nakijken
+        id: bronnen
+        run: |
+          set +e
+          node scripts/bronnencontrole.mjs src/content/bronnen.json bronnen.md
+          echo "uitkomst=$?" >> "$GITHUB_OUTPUT"
+          cat bronnen.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Issue voor de bronnen openen of bijwerken
+        if: steps.bronnen.outputs.uitkomst == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titel="Linkcontrole: bronnen nakijken"
+          nummer=$(gh issue list --state open --search "\"$titel\" in:title" --json number --jq '.[0].number')
+          if [ -n "$nummer" ]; then gh issue comment "$nummer" --body-file bronnen.md
+          else gh issue create --title "$titel" --body-file bronnen.md; fi
+      - name: Issue voor de bronnen sluiten als alles weer klopt
+        if: steps.bronnen.outputs.uitkomst == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          nummer=$(gh issue list --state open --search '"Linkcontrole: bronnen nakijken" in:title' --json number --jq '.[0].number')
+          if [ -n "$nummer" ]; then gh issue close "$nummer" --comment "Alle bronnen zijn weer te vinden."; fi
       - name: Issue openen of bijwerken
         if: steps.controle.outputs.uitkomst == '2'
         env:
