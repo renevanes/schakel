@@ -1,11 +1,12 @@
 /**
  * Het Modellenlab (plan 22 dec 2026): maak, train en toets een model met je eigen gegevens. Hier staan het overzicht,
- * de balk met stappen, bewaren en delen. Elke werkbank heeft een eigen bestand met zijn schermen (modellenlab-getal.ts, modellenlab-soort.ts).
+ * de balk met stappen, bewaren en delen. Elke werkbank heeft een eigen bestand met zijn schermen (modellenlab-getal.ts, modellenlab-soort.ts, modellenlab-naam.ts).
  * Elke stap is één scherm met een eigen adres: #modellenlab/<nummer>/<stap>.
  */
 import { MAX_PROJECTEN } from './modellenlab-basis';
 import { STAPPEN, esc, kaartHtml, vul, type Bank, type Stap } from './modellenlab-gemeen';
 import { GETAL } from './modellenlab-getal';
+import { NAAM } from './modellenlab-naam';
 import { SOORT } from './modellenlab-soort';
 import { inpakken, uitpakken, type LabProject } from './modellenlab-pak';
 import { icon } from './icons';
@@ -16,7 +17,7 @@ import './ai.css';
 import './modellenlab.css';
 
 const $ = <E extends HTMLElement>(s: string): E => view.querySelector<E>(s)!;
-const BANKEN = { getal: GETAL, soort: SOORT };
+const BANKEN = { getal: GETAL, soort: SOORT, naam: NAAM };
 /* Elke werkbank krijgt alleen modellen van zijn eigen soort: p.bank kiest hem. */
 const bankVan = (p: LabProject): Bank => BANKEN[p.bank] as unknown as Bank;
 const STAPNAAM = (): Record<Stap, string> => ({ vraag: t('Vraag'), gegevens: t('Gegevens'), trainen: t('Trainen'), toetsen: t('Toetsen'), gebruiken: t('Gebruiken') });

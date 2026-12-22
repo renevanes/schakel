@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { MAX_NAAM, getal } from '../src/modellenlab-basis';
 import { MAX_RIJEN, MIN_RIJEN, VOORBEELDEN, beste, buiten, ernaast, gebrek, leeg, leer, leesLijst, oefenRijen, ontspoord, stapgroottes, toets, toetsRijen, uitgeleerd, vanVoorbeeld, vreemdeRij, type Getal } from '../src/modellenlab-core';
 import { inpakken, uitpakken, zuiver } from '../src/modellenlab-pak';
+import { MAX_STAPPEN, MIN_WOORDEN, NAAM_VOORBEELDEN, besteStap, leesWoorden, lerenVan, letterKans, toets as toetsNaam, vanNaamVoorbeeld, type Naam } from '../src/modellenlab-naam-core';
 import { MIN_SOORT, SOORT_VOORBEELDEN, aantal, begin, bewaarNet, genoeg, goed, kans, netVan, samples, stap, toets as toetsSoort, vanSoortVoorbeeld, verdeel, type Soort } from '../src/modellenlab-soort-core';
 
 const train = (p: Getal, maat: number, n: number): Getal => {
@@ -107,5 +108,33 @@ describe('Modellenlab: soorten herkennen', () => {
     expect((zuiver({ ...p, neuronen: 2 }) as Soort).m).toBeUndefined();
     expect(genoeg({ ...p, stippen: p.stippen.filter((s) => s[2] === 0) })).toBe(false);
     expect(MIN_SOORT).toBeGreaterThanOrEqual(6);
+  });
+});
+
+describe('Modellenlab: namen verzinnen', () => {
+  const leerNaam = (p: Naam, n: number): Naam => ({ ...p, m: { n } });
+  for (const v of NAAM_VOORBEELDEN) for (const taal of [0, 1] as const) {
+    it(v.sleutel + (taal ? ' (Engels)' : '') + ': de lijst klopt en is te leren', () => {
+      const p = vanNaamVoorbeeld(v, taal);
+      expect(leesWoorden(p.woorden.join(', '))).toEqual({ woorden: p.woorden, over: 0 });
+      expect(p.woorden.length).toBeGreaterThanOrEqual(MIN_WOORDEN);
+      const u = toetsNaam(leerNaam(p, Math.max(5, besteStap(lerenVan(leerNaam(p, 100))))));
+      expect(u.oordeel).toBe('goed'); expect(u.toets).toBeGreaterThan(1.5 * u.gok);
+    });
+  }
+  it('leert een lijst uit het hoofd als je te lang traint', () => {
+    const p = leerNaam({ ...vanNaamVoorbeeld(NAAM_VOORBEELDEN[1], 0), terug: 3 }, MAX_STAPPEN), l = lerenVan(p);
+    expect(toetsNaam(p).oordeel).toBe('onthouden');
+    expect(besteStap(l)).toBeLessThan(100);
+  });
+  it('leest woorden met hoofdletters, accenten en rommel', () => {
+    expect(leesWoorden('Café, Zoë\n’s-Gravenhage; café a 12 x'.replace('a 12 x', 'a'))).toEqual({ woorden: ['cafe', 'zoe', 'gravenhage'], over: 3 });
+  });
+  it('komt terug uit een link en rekent hetzelfde model uit', () => {
+    const p = leerNaam(vanNaamVoorbeeld(NAAM_VOORBEELDEN[0], 0), 20), voor = letterKans(lerenVan(p).model, 'utrecht'), q = uitpakken(inpakken(p)) as Naam;
+    expect(q).toEqual(p); lerenVan(leerNaam(p, 5));
+    expect(letterKans(lerenVan(q).model, 'utrecht')).toEqual(voor);
+    for (const fout of [{ ...p, woorden: ['<b>'] }, { ...p, woorden: ['kat', 'kat'] }, { ...p, terug: 9 }, { ...p, woorden: Array.from({ length: 500 }, () => 'kat') }]) expect(zuiver(fout)).toBeNull();
+    expect((zuiver({ ...p, m: { n: 1e9 } }) as Naam).m).toBeUndefined();
   });
 });

@@ -108,11 +108,11 @@ export function letterStap(m: Lettermodel, d: readonly number[][], stap: number)
 export const letterFout = (m: Lettermodel, d: readonly number[][]): number => d.reduce((s, r) => s - Math.log(letterKansen(m, r)[r[m.terug]]), 0) / d.length;
 /** Iets minder toeval dan de kansen zelf: dat geeft gewonere namen. */
 export const TEMPERATUUR = 0.7;
-/** Verzin een naam, letter voor letter, tot het model het eindteken kiest. */
-export function verzin(m: Lettermodel, toeval: () => number, max = 14): string {
-  const r = Array(m.terug).fill(0) as number[]; let naam = '';
+/** Verzin een naam, letter voor letter, tot het model het eindteken kiest. Met begin staan de eerste letters al vast. */
+export function verzin(m: Lettermodel, toeval: () => number, max = 14, warmte = TEMPERATUUR, begin = ''): string {
+  const r = [...Array(m.terug).fill(0) as number[], ...[...begin].map(code)]; let naam = begin;
   while (naam.length < max) {
-    const q = letterKansen(m, r.slice(-m.terug)).map((x) => x ** (1 / TEMPERATUUR)), som = q.reduce((a, b) => a + b, 0), p = q.map((x) => x / som);
+    const q = letterKansen(m, r.slice(-m.terug)).map((x) => x ** (1 / warmte)), som = q.reduce((a, b) => a + b, 0), p = q.map((x) => x / som);
     let t = toeval(), k = 0;
     while (k < TEKENS - 1 && (t -= p[k]) > 0) k++;
     if (!k) { if (naam) break; continue; }
@@ -123,9 +123,9 @@ export function verzin(m: Lettermodel, toeval: () => number, max = 14): string {
 /** Woorden die een verzonnen naam niet mag bevatten. */
 const NIET = /kut|lul|kak|pis|poep|hoer|neuk|tiet|homo|nazi|nige|nege|sex|fuck|shit|slet|kanker|jood|flik/;
 /** Vijf nette verzonnen namen van minstens drie letters, met een hoofdletter. */
-export function verzinVijf(m: Lettermodel, toeval: () => number): string[] {
+export function verzinVijf(m: Lettermodel, toeval: () => number, warmte = TEMPERATUUR, begin = ''): string[] {
   const uit: string[] = [];
-  for (let i = 0; i < 400 && uit.length < 5; i++) { const n = verzin(m, toeval); if (n.length >= 3 && !NIET.test(n) && !uit.includes(n)) uit.push(n); }
+  for (let i = 0; i < 400 && uit.length < 5; i++) { const n = verzin(m, toeval, 14, warmte, begin); if (n.length >= 3 && !NIET.test(n) && !uit.includes(n)) uit.push(n); }
   return uit.map((n) => n[0].toUpperCase() + n.slice(1));
 }
 /** De fout op nieuwe namen die het proefje vraagt: met één letter terug is die niet te halen. */
