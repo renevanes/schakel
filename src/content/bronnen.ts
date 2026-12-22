@@ -62,6 +62,7 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   'pico-meten': 'pico micropython allaboutcircuits',
   esp32: 'esp32 micropython',
   'esp32-huis': 'esp32 micropython mdn',
+  'echt-apparaat': 'adafruit-solderen kicad-beginnen rvo-ce',
   binnen: 'pico esp32 dive-into-systems',
   '32': 'python-tutorial pro-git mdn',
   '64': 'crafting-interpreters stackoverflow tiobe',
@@ -394,6 +395,10 @@ export const LES_BRONNEN: Record<string, string[]> = lijst({
   /* Wiskunde achter techniek */
   'wis-machten-van-tien': 'si-prefixes',
   'wis-logaritmen': 'mactutor-napier',
+  'maak-solderen': 'adafruit-solderen',
+  'maak-eigen-printplaat': 'kicad-beginnen',
+  'maak-veilig-voeden': 'anwb-accubrand',
+  'maak-van-een-naar-honderd': 'rvo-ce',
   'pc-lopende-band': 'stanford-pijplijn',
   'pc-dichtbij-is-sneller': 'latentie-getallen',
   'pc-duizenden-kleine-rekenaars': 'nvidia-5090',

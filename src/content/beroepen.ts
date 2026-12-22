@@ -34,7 +34,7 @@ export const BEROEP_PER_DEEL: Record<string, Record<string, BeroepKey[]>> = {
     '26-1': [], '26-2': [], '26-3': [], '30-1': ['software'], '30-2': ['software', 'data-ai'],
   },
   maken: {
-    '*': ['elektronica', 'software'], 19: ['software'], data: ['data-ai', 'software'], esp32: ['elektronica', 'software', 'ict'], 'esp32-huis': ['elektronica', 'software', 'ict'],
+    '*': ['elektronica', 'software'], 19: ['software'], data: ['data-ai', 'software'], esp32: ['elektronica', 'software', 'ict'], 'esp32-huis': ['elektronica', 'software', 'ict'], 'echt-apparaat': ['elektronica', 'installatie'],
     32: ['software'], 33: ['software', 'data-ai'],
   },
   ai: { '*': ['data-ai'] },

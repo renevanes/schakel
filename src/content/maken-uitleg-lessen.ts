@@ -5,7 +5,7 @@
  * levels: bouwer = Met vakwoorden, maker = Technisch.
  */
 import { naarKijkles } from '../lessen/les';
-import { BINNEN, UITLEG } from '../lessen/maken';
+import { BINNEN, ECHT_APPARAAT, UITLEG } from '../lessen/maken';
 import type { PcLesson, Words } from './pc-lessen';
 
 export const MAAK_CHAPTER_ID = 40;
@@ -95,4 +95,4 @@ export const WEB: Words[] = [
 export const WEB_START = [2, 4, 0, 3, 1];
 
 
-export const MAAK_LESSONS: PcLesson[] = [...UITLEG, ...BINNEN].map(naarKijkles);
+export const MAAK_LESSONS: PcLesson[] = [...UITLEG, ...BINNEN, ...ECHT_APPARAAT].map(naarKijkles);

@@ -417,6 +417,8 @@ export const GEWOON: string[] = [
   'afkeurbak', 'antwoordde', 'aselecte', 'autobezitters', 'bordspellen', 'brandstoftoevoer', 'cause', 'denkfouten', 'drug', 'dubbelblind', 'fallacy', 'fans', 'fortuin', 'gambler’s', 'geijkt', 'gerandomiseerd', 'gokkersdwaling', 'iJsjes', 'inhabitant', 'inwoner', 'keurig', 'negative', 'oproep', 'overdoen', 'peilingen', 'polls', 'positive', 'reclamemail', 'roken', 'roulette', 'screened', 'sixths', 'smoking', 'telefoonboeken', 'terugleggen', 'toevalstreffer', 'treffer', 'trial', 'tweetal', 'voorspellende', 'weerdiensten',
   /* Sneller door tegelijk (22 dec 2026). */
   'coherence', 'divergentie', 'gegevensparallellisme', 'gewacht', 'indivisible', 'loert', 'lurking', 'mess', 'multithreading', 'mutex', 'ondeelbare', 'out-of-order', 'plaatselijkheid', 'prefetcher', 'shader', 'taakparallellisme', 'tilwerk', 'vooruitwerken', 'warp', 'widen',
+  /* Van prikbord naar echt apparaat (22 dec 2026). */
+  'afdichting', 'afzuiger', 'braided', 'brittle', 'bros', 'chloorgas', 'counterfeit', 'directives', 'doek', 'drukst', 'forgiving', 'gaatjesrij', 'gevlochten', 'glans', 'haltes', 'hazardous', 'herstelbare', 'hydrochloric', 'irritates', 'jig', 'kabeldoorvoer', 'knot', 'kopervlak', 'labvoeding', 'lintje', 'makerplaats', 'metallic', 'metallisch', 'metro', 'metrokaart', 'moulding', 'namaakladers', 'ongevaarlijk', 'pennetjes', 'pieptest', 'plaatsmachine', 'prototype', 'radiorichtlijn', 'ratsnest', 'redrawing', 'repareer', 'resetlijnen', 'resettable', 'ribbon', 'rookje', 'schroefgat', 'soldeerdraad', 'splashes', 'springy', 'spuitgieten', 'sturdiest', 'testplankje', 'testpunten', 'uitvoerbestanden', 'verende', 'vergevingsgezinder', 'vertinnen', 'voorverkoop', 'wick', 'winkelprijs', 'wisp', 'withstands', 'zoutzuur',
 ];
 
 /**
@@ -622,4 +624,6 @@ export const NAMEN: string[] = [
   'Gallup',
   /* Sneller door tegelijk (22 dec 2026). */
   'GeForce', 'Gustafson', 'Gustafson’s', 'RTX', 'SIMD', 'SIMT',
+  /* Van prikbord naar echt apparaat (22 dec 2026). */
+  'EMC', 'PETG', 'PLA', 'PVC', 'RoHS',
 ];

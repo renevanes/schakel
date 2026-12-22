@@ -57,7 +57,7 @@ export const PATHS: PathDef[] = [
   {
     key: 'maken', title: t('Zelf apparaten maken'), sub: t('Programmeer een bordje, een robotauto en slimme apparaten voor in huis'), icon: 'board',
     chapters: [PV.programmeren, MAAK_CHAPTER_ID, PV.robots, PV.sensoren, SDATA_CHAPTER_ID, PV.pico, PV.esp32, SOFT_CHAPTER_ID, TAAL_CHAPTER_ID, AIP_CHAPTER_ID, TOOLS_CHAPTER_ID], extra: [SOFT_CHAPTER_ID, TAAL_CHAPTER_ID, AIP_CHAPTER_ID, TOOLS_CHAPTER_ID],
-    extraParts: ['pico', 'pico-meten', 'esp32', 'esp32-huis', 'binnen'], planned: [], code: true,
+    extraParts: ['pico', 'pico-meten', 'esp32', 'esp32-huis', 'echt-apparaat', 'binnen'], planned: [], code: true,
     parts: [['mb', 1], ['cutebot', 1], ['clips', 1], ['vocht', 1], ['fan', 1], ['mosfet', 1], ['servo', 1], ['pomp', 1], ['zoemer', 1], ['reed', 1], ['bat4', 1]],
     needs: t('Een micro:bit van ongeveer 20 euro, en per hoofdstuk wat erbij komt: een robotauto, een paar sensoren en schakelmodules, en bij Verdieping een Raspberry Pi Pico of twee ESP32-bordjes. Alles kun je eerst op het scherm proberen.'),
     learn: t('Hoe je een bordje opdrachten geeft, hoe een robot meet, beslist en beweegt, en hoe apparaten in huis meten en zelf iets aanzetten.'), after: ['het-geheime-slot', 'geheimtaal-van-lampjes'],
@@ -285,6 +285,7 @@ export const MAKEN_DELEN: MaakDeel[] = [
   { key: 'pico-meten', title: ['Pico: knoppen en licht', 'Pico: buttons and light'], sub: ['Knoppen lezen, tellen en een nachtlampje dat zelf aangaat', 'Reading buttons, counting and a night light that switches on by itself'], uitleg: ['maak-stapjes-in-een-meting'], code: [['pico', 'knoppen'], ['pico', 'meten']] },
   { key: 'esp32', title: ['Een bordje op je wifi', 'A board on your wifi'], sub: ['Wat een ESP32 kan, een schakelaar en een bericht zonder draad', 'What an ESP32 can do, a switch and a message without a wire'], kijk: [PV.esp32], code: [['esp32', 'kennen']] },
   { key: 'esp32-huis', title: ['Je huis echt slim', 'Your home really smart'], sub: ['Zuinig meten en een slim huis dat je met je telefoon bedient, zonder cloud', 'Measuring on little power and a smart home you control with your phone, without a cloud'], uitleg: ['maak-een-webpagina-op-je-bordje'], code: [['esp32', 'meten'], ['esp32', 'slimhuis']] },
+  { key: 'echt-apparaat', title: ['Van prikbord naar echt apparaat', 'From breadboard to real device'], sub: ['Solderen, je eigen printplaat tekenen, een kastje eromheen, veilig voeden en van één naar honderd', 'Soldering, drawing your own circuit board, a case around it, powering it safely and from one to a hundred'], uitleg: ['maak-solderen', 'maak-eigen-printplaat', 'maak-een-kastje', 'maak-veilig-voeden', 'maak-van-een-naar-honderd'] },
   { key: 'binnen', title: ['Microcontroller van binnen', 'Microcontroller from the inside'], sub: ['Registers, klok, onderbrekingen, geheugen, opstarten en vastlopen', 'Registers, clock, interrupts, memory, starting up and getting stuck'], uitleg: ['maak-binnen-een-pin-is-een-vakje', 'maak-binnen-de-klok-en-de-timers', 'maak-binnen-onderbrekingen-van-binnen', 'maak-binnen-flash-en-werkgeheugen', 'maak-binnen-van-aanzetten-tot-programma', 'maak-binnen-als-het-vastloopt'] },
   { key: String(SOFT_CHAPTER_ID), title: ['', ''], sub: ['', ''], kijk: [SOFT_CHAPTER_ID] },
   { key: String(TAAL_CHAPTER_ID), title: ['', ''], sub: ['', ''], kijk: [TAAL_CHAPTER_ID] },
