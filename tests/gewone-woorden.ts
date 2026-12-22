@@ -407,6 +407,8 @@ export const GEWOON: string[] = [
   'Netvormende', 'P²', 'Q²', 'S²', 'afschakelden', 'bewoog', 'compensator', 'compensatoren', 'condensers', 'eilanddetectie', 'hefbomen', 'ijzerindustrie', 'impressive', 'islanding', 'leverden', 'levers', 'mainland', 'microlensing', 'opgewekt', 'opliep', 'pendulum', 'rebound', 'reboundeffect', 'regelden', 'ton', 'vasteland',
   /* Vliegen (22 dec 2026). */
   'aangrijpt', 'ailerons', 'airliner', 'airliners', 'beacons', 'bestrijken', 'boller', 'buitendruk', 'counter-torques', 'counterforce', 'cruising', 'daalbundel', 'deflection', 'directed', 'draaimoment', 'drukverschil', 'eager', 'elevator', 'examen', 'exerts', 'fatter', 'fighter', 'froze', 'fuselage', 'gegroeid', 'geofence', 'glides', 'glijgetal', 'herkenningsnummer', 'hoogtelus', 'hoogteroer', 'hulpmotor', 'instabiele', 'instrumentlandingssysteem', 'invalshoek', 'jager', 'kilopascal', 'kilopascals', 'klom', 'kruishoogte', 'massastroom', 'omloopverhouding', 'overtrekken', 'overtrok', 'propulsive', 'quadcopter', 'radiobakens', 'regelcomputer', 'richtingsroer', 'roll', 'rolroeren', 'romp', 'satellietsignaal', 'smeltpunt', 'snelheidsmeters', 'standhoek', 'sucking', 'tegenkoppel', 'tegenkoppels', 'tegenkracht', 'traagheidsnavigatie', 'vane', 'ventilatorblad', 'verkeersvliegtuig', 'verkeersvliegtuigen', 'verleren', 'vleugeloppervlak', 'vleugelprofiel', 'vleugelpunten', 'vliegsnelheid', 'vliegverkeer', 'vluchtbeheersysteem', 'voelsprietje', 'voortstuwing', 'vracht', 'vrijheidsgraden', 'wenden', 'zeeniveau',
+  /* Kernenergie (22 dec 2026). */
+  'aardmagneetveld', 'alfadeeltje', 'alfastraling', 'assumed', 'becquerel', 'bestraald', 'boorzuur', 'boric', 'bouwplaats', 'bètadeeltje', 'bètastraling', 'cadmium', 'calms', 'demolishing', 'demolition', 'drukwaterreactor', 'enriched', 'enriching', 'feestballon', 'fiercely', 'gammastraling', 'gehalte', 'geigerteller', 'gespleten', 'heliumkern', 'iJzer', 'ijl', 'ingevangen', 'invangen', 'irradiated', 'kabinet', 'kalium', 'kelvins', 'kernongeluk', 'kernwapen', 'kleren', 'kokendwaterreactor', 'korreltje', 'krypton', 'magneetspoelen', 'moderator', 'nawarmte', 'noodmotoren', 'potassium', 'pressurised', 'proefreactor', 'reactoren', 'reactors', 'schachten', 'scheurtjes', 'schildklier', 'scram', 'shafts', 'slopen', 'smolt', 'splijt', 'stellarator', 'stevigst', 'stoomgenerator', 'stroomprijs', 'teslas', 'thyroid', 'tokamak', 'tritium', 'tsunami', 'uiteenvallend', 'uiteenvalt', 'vaten', 'vermenigvuldigingsfactor', 'vloedgolf', 'watergekoelde',
 ];
 
 /**
@@ -602,4 +604,6 @@ export const NAMEN: string[] = [
   'GitLab', 'IntelliJ', 'JetBrains', 'METR', 'NumPy', 'OpenCode', 'PHP', 'TIOBE', 'WebAssembly',
   /* Vliegen (22 dec 2026). */
   'Airbus', 'Atlantic', 'Atlantische', 'Brayton', 'Braytonproces', 'Lawrence', 'Sperry',
+  /* Kernenergie (22 dec 2026). */
+  'Almelo', 'COVRA', 'Chernobyl', 'DNA', 'Fukushima', 'Geiger', 'IJzer', 'ITER', 'ITER’s', 'Lawson', 'Scheldt', 'Tsjernobyl', 'Westerschelde',
 ];

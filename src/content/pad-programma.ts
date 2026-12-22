@@ -692,6 +692,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je legt uit hoe stroom beweging wordt, en beweging weer stroom', 'You explain how current becomes movement, and movement current again'], hoofdstuk: '42-6', les: 'app-de-elektrische-fiets-en-auto' },
       { titel: ['Je rekent uit waar de energie in je huis blijft en wat stroom, gas en warm water kosten', 'You work out where the energy in your home goes and what electricity, gas and hot water cost'], hoofdstuk: '42-8', les: 'energie-warm-water' },
       { titel: ['Je legt uit hoe drinkwater gemaakt wordt, waar het daarna heen gaat en hoeveel energie water kost', 'You explain how drinking water is made, where it goes afterwards and how much energy water costs'], hoofdstuk: '42-9', les: 'energie-water-kost-energie' },
+      { titel: ['Je legt uit hoe een kerncentrale stroom maakt, waar het afval blijft en waarom kernfusie nog niet lukt', 'You explain how a nuclear power station makes electricity, where the waste goes and why fusion does not work yet'], hoofdstuk: '42-10', les: 'energie-kernfusie' },
       { titel: ['Je rekent een accu, het verlies in een kabel, de stroom van een motor en het beste punt van een zonnepaneel uit', 'You work out a battery, the loss in a cable, the current of a motor and the best point of a solar panel'], hoofdstuk: '42-7', les: 'app-vak-zonnepaneel-op-zijn-best' },
     ],
     vragen: {
@@ -704,6 +705,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '42-6': ['Hoe laat stroom iets bewegen, en hoe maakt beweging stroom?', 'How does current make something move, and how does movement make current?'],
       '42-8': ['Waar blijft de energie in je huis, en hoe gebruik je minder?', 'Where does the energy in your home go, and how do you use less?'],
       '42-9': ['Hoe komt schoon water uit je kraan, waar gaat het daarna heen, en wat kost dat aan energie?', 'How does clean water come out of your tap, where does it go afterwards, and what does that cost in energy?'],
+      '42-10': ['Hoe haal je energie uit een atoomkern, en wat doe je met het afval?', 'How do you get energy from a nucleus, and what do you do with the waste?'],
       '42-7': ['Hoe reken je uit hoeveel energie een accu, een kabel, een motor en een zonnepaneel leveren of kwijtraken?', 'How do you work out how much energy a battery, a cable, a motor and a solar panel deliver or lose?'],
     },
   },  wiskunde: {

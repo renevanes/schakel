@@ -20,6 +20,9 @@ function shuffled(n: number): number[] {
 
 /** Het proefje bij een sorteer- of volgordeproef. */
 export const proefSpel = (p: Extract<Proef, { soort: 'sorteer' | 'volgorde' }>): Widget => (p.soort === 'sorteer' ? sorteer(p) : volgorde(p));
+/** Alle proefjes van een hoofdstuk, op naam, voor de lijst widgets van een pad. */
+export const proefSpellen = (x: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>>): Record<string, Widget> => Object.fromEntries(Object.entries(x).map(([k, p]) => [k, proefSpel(p)]));
+
 
 /** Sorteerspel: elk stukje hoort in één bak. Eén stukje tegelijk; een goede keuze schuift het in de bak. */
 export const sorteer = (p: Extract<Proef, { soort: 'sorteer' }>): Widget => ({

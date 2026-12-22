@@ -10,7 +10,7 @@ import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { NOT_TERMS, TERM_WORDS } from '../src/content/term-links';
 import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen';
-import { findTerms, termMatcher, type Lang } from '../src/begrippen-core';
+import { findTerms, groepeer, termMatcher, type Lang } from '../src/begrippen-core';
 
 const glossary = { nl: nl.glossary, en: en.glossary };
 const found = (text: string, lang: Lang = 'nl') => [...findTerms(text, glossary[lang], lang)];
@@ -86,5 +86,11 @@ describe('woorden met twee betekenissen', () => {
       const useless = NOT_TERMS[lang].filter((p) => !forms.some((f) => new RegExp('(^|[^\\p{L}])' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}])', 'u').test(p.toLowerCase())));
       expect(useless, lang).toEqual([]);
     }
+  });
+  it('vindt met gegroepeerde woorden hetzelfde als met een gewone keuzelijst', () => {
+    const woorden = ['draadloos', 'draad', 'diode', 'C++', 'c', 'dr'];
+    const zin = 'Een draadloos ding, een draad, een diode, C++, c en dr.';
+    const vind = (keuze: string): string[] => zin.match(new RegExp('(?<![\\p{L}])(' + keuze + ')(?![\\p{L}])', 'giu')) ?? [];
+    expect(vind(groepeer(woorden, 3))).toEqual(['draadloos', 'draad', 'diode', 'C++', 'c', 'dr']);
   });
 });
