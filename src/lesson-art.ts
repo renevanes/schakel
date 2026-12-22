@@ -25,6 +25,7 @@ import { MAAK_UITLEG_ART } from './lesson-art-maken-uitleg';
 import { RUIMTEVAART_ART } from './lesson-art-ruimtevaart';
 import { AARDE_ART } from './lesson-art-aarde';
 import { AUTO_ART } from './lesson-art-auto';
+import { VLIEGEN_ART } from './lesson-art-vliegen';
 import { MALWARE_ART } from './lesson-art-malware';
 import { AI_DATA_ART } from './lesson-art-ai-data';
 import { IDEEEN_ART } from './lesson-art-ideeen';
@@ -1324,6 +1325,7 @@ Object.assign(CARDS, AI_BINNEN_MEER_ART);
 Object.assign(CARDS, NEPSTEM_ART);
 Object.assign(CARDS, AARDE_ART);
 Object.assign(CARDS, AUTO_ART);
+Object.assign(CARDS, VLIEGEN_ART);
 Object.assign(CARDS, MALWARE_ART);
 Object.assign(CARDS, AI_DATA_ART);
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */

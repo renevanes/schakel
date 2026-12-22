@@ -19,6 +19,7 @@ import { ENERGIE_VAKTERMEN } from './vaktermen/energie';
 import { ENERGIE_THUIS_VAKTERMEN } from './vaktermen/energie-thuis';
 import { WISKUNDE_VAKTERMEN } from './vaktermen/wiskunde';
 import { GATEN_VAKTERMEN } from './vaktermen/gaten';
+import { HOOFDSTUK_VAKTERMEN } from './vaktermen/hoofdstukken';
 import { AI_SCHAAL_VAKTERMEN } from './vaktermen/ai-schaal';
 import { AI_DIEP_VAKTERMEN } from './vaktermen/ai-diep';
 import { SLEUTEL_VAKTERMEN } from './vaktermen/sleutels';
@@ -373,6 +374,7 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   ...ENERGIE_THUIS_VAKTERMEN,
   ...WISKUNDE_VAKTERMEN,
   ...GATEN_VAKTERMEN,
+  ...HOOFDSTUK_VAKTERMEN,
   ...AI_SCHAAL_VAKTERMEN,
   ...AI_DIEP_VAKTERMEN,
   ...SLEUTEL_VAKTERMEN,

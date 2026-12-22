@@ -772,6 +772,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['150 is drie keer zo snel als 50.', '150 is three times as fast as 50.'], ['Drie keer zo snel is 3 × 3 = 9 keer zo ver.', 'Three times as fast is 3 × 3 = 9 times as far.']],
     uitwerking: ['Drie keer zo snel geeft 3 × 3 = 9 keer zo’n lange remweg: 9 × 12 = 108 meter. Daar komt nog de seconde schrikken bij, en dan rijd je al ruim 40 meter door voordat je remt.', 'Three times as fast gives a braking distance 3 × 3 = 9 times as long: 9 × 12 = 108 metres. On top of that comes the second of reacting, in which you already drive on over 40 metres before you brake.'],
   },
+  'apparaten/29-17': {
+    titel: ['Zweven zonder motor', 'Gliding without an engine'],
+    vraag: ['Een vliegtuig vliegt op 10 kilometer hoogte als alle motoren uitvallen. Het komt 17 meter vooruit voor elke meter die het zakt. Hoeveel kilometer kan het nog zweven?', 'An aeroplane is flying at a height of 10 kilometres when all engines fail. It moves 17 metres forwards for every metre it sinks. How many kilometres can it still glide?'],
+    antwoord: 170, eenheid: ['kilometer', 'kilometres'],
+    hints: [['Hoeveel komt het vooruit als het 1 kilometer zakt?', 'How far forwards does it go when it sinks 1 kilometre?'], ['17 kilometer per kilometer hoogte, en er zijn er 10.', '17 kilometres per kilometre of height, and there are 10.']],
+    uitwerking: ['10 × 17 = 170 kilometer, ongeveer van Groningen naar Utrecht. De vleugels dragen het toestel ook zonder motor, zolang het genoeg vaart houdt.', '10 × 17 = 170 kilometres, about from Groningen to Utrecht. The wings carry the aircraft without an engine too, as long as it keeps enough speed.'],
+  },
   /* ---------- Ruimtevaart ---------- */
   'ruimtevaart/38-1': {
     titel: ['Een bericht naar Mars', 'A message to Mars'],
