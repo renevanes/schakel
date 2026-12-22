@@ -4,8 +4,9 @@ import {
   MAX_STIPPEN, MIN_SOORT, NEURONEN, SOORT_VOORBEELDEN, aantal, begin, bewaarNet, genoeg, goed, kans, leegSoort, netVan, samples, stap, toets, twijfelt, vanSoortVoorbeeld, verdeel,
   type Soort, type Stip,
 } from './modellenlab-soort-core';
-import { lossOf, paramCount, type Net } from './ai-nn';
-import { OORDEEL_KORT, balk, chip, chips, esc, getalVeld, invulbaar, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Werk } from './modellenlab-gemeen';
+import { copyNet, forward, lossOf, paramCount, type Net } from './ai-nn';
+import { OORDEEL_KORT, balk, chip, chips, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Werk } from './modellenlab-gemeen';
+import { telling, toonNet, type Verbinding } from './modellenlab-kap';
 import { fmt } from './ai-motor';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -169,6 +170,30 @@ function stapGebruiken({ p, vak }: Werk<Soort>): void {
   reken();
 }
 
+function kap({ p, vak }: { p: Soort; vak: HTMLElement }): void {
+  const eerst = netVan(p), net = copyNet(eerst), d = verdeel(p), L = net.w.length; let nr = 0;
+  const x = (): number[] => samples(p, [p.stippen[nr]])[0].x, som = (g: number, wat: number): string => fmt(wat, 2) + ' × ' + (g < 0 ? '−' : '') + mooi(Math.abs(g));
+  const verbindingen: Verbinding[] = [];
+  net.w.forEach((laag, l) => laag.forEach((rij, j) => {
+    const zwaar = (v: number): number => Math.abs(v) / 8;
+    rij.forEach((_, i) => verbindingen.push({ laag: l, van: i, naar: j, ruim: 10, zwaar: () => zwaar(net.w[l][j][i]), lees: () => net.w[l][j][i], zet: (v) => { net.w[l][j][i] = v; } }));
+    verbindingen.push({ laag: l, van: rij.length, naar: j, ruim: 10, zwaar: () => zwaar(net.b[l][j]), lees: () => net.b[l][j], zet: (v) => { net.b[l][j] = v; } });
+  }));
+  const extra = net.b.reduce((s, b) => s + b.length, 0), kans2 = vul(t('Kans op {naam}'), { naam: p.soorten[1] });
+  toonNet(vak, {
+    lagen: [[...p.assen.map((a) => a.naam), '1'], ...(L > 1 ? [[...net.w[0].map((_, j) => t('Neuron') + ' ' + (j + 1)), '1']] : []), [kans2]], verbindingen,
+    waarden: () => { const a = forward(net, x()).a; return a.map((r, l) => (l < L ? [...r, 1] : r)); },
+    uitleg: telling(paramCount(net) - extra, extra) + ' ' + t('Elke meting staat eerst op een schaal van −1 tot 1.'),
+    betekenis: (v) => {
+      const f = forward(net, x()), W = net.w[v.laag][v.naar], naar = v.laag === L - 1 ? kans2 : t('Neuron') + ' ' + (v.naar + 1);
+      return vul(t('Zo rekent {naam}:'), { naam: '<b>' + esc(naar) + '</b>' }) + '<br><span class="ml-som">' + W.map((g, i) => som(g, f.a[v.laag][i])).join(' + ') + ' + ' + (net.b[v.laag][v.naar] < 0 ? '−' : '') + mooi(Math.abs(net.b[v.laag][v.naar])) + ' = <b>' + fmt(f.s[v.laag][v.naar], 2) + '</b></span> ' +
+        vul(t('De bocht (sigmoïde) maakt daar een getal tussen 0 en 1 van: {n}.'), { n: fmt(f.a[v.laag + 1][v.naar], 2) });
+    },
+    effect: () => { const n = d.toets.length, a = goed(eerst, p, d.toets) / n, b = goed(net, p, d.toets) / n; return legenda(p) + vlak(p, d.toets, net, { fout: true, hier: [p.stippen[nr][0], p.stippen[nr][1]] }) + '<p class="ml-kop">' + t('Goed bij de toets') + '</p><ul class="ml-balken">' + balk(t('Zoals getraind'), a, procent(a), 'oefen') + balk(t('Met jouw gewichten'), b, procent(b), 'toets') + '</ul>'; },
+    ander: () => { nr = (nr + 1) % p.stippen.length; },
+  });
+}
+
 const w = lang === 'en' ? 1 : 0;
 export const SOORT: Bank<Soort> = {
   titel: () => t('Soorten herkennen'), sub: () => t('Zoals een limoen of een citroen'), icoon: 'begrippen',
@@ -182,6 +207,7 @@ export const SOORT: Bank<Soort> = {
     return [[t('Herkent'), p.soorten.join(', ')], [t('Kijkt naar'), p.assen.map((a) => a.naam).join(', ')],
       [t('Leerde van'), ([0, 1] as const).map((k) => aantal(o, k) + ' × ' + p.soorten[k]).join(', ')], ...(p.m ? [[t('Goed bij de toets'), procent(toets(p).toets)], [t('Oordeel'), OORDEEL_KORT()[toets(p).oordeel]]] as [string, string][] : [])];
   },
+  kap,
   run: (p) => { const u = toets(p); return { i: [p.neuronen, p.maat], d: p.stippen.length, k: controle(p.stippen), n: p.m!.n, o: u.oefen, t: u.toets }; },
   instelling: (_, [neuronen, maat]) => [t('Neuronen in de verborgen laag') + ': ' + (neuronen || t('geen')), t('Grootte van de stap') + ': ' + ([t('Klein'), t('Middel'), t('Groot')][maat] ?? '')],
   score: { naam: () => t('Zoveel gaat er goed'), toon: procent, meer: true },

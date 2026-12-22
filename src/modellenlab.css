@@ -83,3 +83,21 @@
 .ml-log td:first-child { text-align: left; overflow-wrap: break-word; }
 .ml-niet > span { font-weight: 700; }
 .ml-niet input { width: 100%; box-sizing: border-box; min-height: 44px; font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+/* Onder de motorkap (modellenlab-kap.ts). */
+.ml-net { display: block; width: 100%; max-width: 460px; height: auto; }
+.ml-net path { fill: none; }
+.ml-net .plus { stroke: #2f74c4; } .ml-net .min { stroke: #d9443a; }
+.ml-net .ring { stroke: var(--hl); stroke-width: 12; opacity: .55; }
+.ml-net .raak { stroke: transparent; stroke-width: 12; cursor: pointer; }
+.ml-net circle { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6; } .ml-net .vast { stroke-dasharray: 3 2; }
+.ml-net text { font: 700 8px var(--mono); fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.ml-net .links, .ml-net .rechts { font: 600 8.5px var(--body); text-anchor: start; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; } .ml-net .rechts { text-anchor: end; }
+.ml-raster rect.plus { fill: #2f74c4; stroke: none; } .ml-raster rect.min { fill: #d9443a; stroke: none; } .ml-raster .kies { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ml-raster text { font-size: 7px; }
+.ml-lijnen i { display: inline-block; width: 22px; height: 5px; border-radius: 3px; vertical-align: 3px; margin-right: 6px; } .ml-lijnen .plus { background: #2f74c4; } .ml-lijnen .min { background: #d9443a; }
+#view .row:has(> .ml-verb) { flex-wrap: nowrap; max-width: 460px; } #view .row:has(> .ml-verb) .btn { flex: 0 0 48px; padding: 0; }
+[data-effect] + .row { margin-top: 12px; }
+.ml-verb { flex: 1; min-width: 0; margin: 0; align-self: center; text-align: center; overflow-wrap: break-word; }
+.ml-schuif { max-width: 460px; } .ml-schuif input { width: 100%; min-height: 44px; accent-color: var(--brand); }
+.ml-som { font: 600 0.9375rem var(--mono); overflow-wrap: break-word; }
+.ml-keus { max-width: 460px; } .ml-keus select { width: 100%; min-height: 44px; font: inherit; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); padding: 0 10px; }

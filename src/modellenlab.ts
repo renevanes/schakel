@@ -82,7 +82,7 @@ function project(id: string, stap: Stap): void {
   const b = bankVan(p), nr = STAPPEN.indexOf(stap), basis = '#modellenlab/' + id + '/';
   if (nr > b.ver(p)) { location.replace(basis + STAPPEN[b.ver(p)]); return; }
   view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm"><nav aria-label="' + t('Stappen') + '"><ol class="ml-stappen"></ol></nav><h1>' + STAPNAAM()[stap] + '</h1><div class="ml-vak"><div class="stack" data-vak></div>' +
-    (stap === 'gebruiken' ? '<section class="card stack ml-over"><h2>' + t('Over dit model') + '</h2>' + kaartHtml(b.kaart(p)) + '<label class="field ml-niet"><span>' + t('Gebruik het niet voor') + '</span><input type="text" autocomplete="off" maxlength="' + MAX_NIET + '" data-niet value="' + esc(p.niet ?? '') + '" placeholder="' + t('Bijvoorbeeld: ritten in de sneeuw') + '"></label></section><div class="row"><button type="button" class="btn" data-deel>' + icon('share') + t('Deel je model') + '</button></div><div data-paneel></div>' : stap === 'toetsen' ? '<div class="row"><a class="btn" href="' + basis + 'logboek">' + icon('list') + t('Logboek') + '</a></div>' : '') +
+    (stap === 'gebruiken' ? '<section class="card stack ml-over"><h2>' + t('Over dit model') + '</h2>' + kaartHtml(b.kaart(p)) + '<label class="field ml-niet"><span>' + t('Gebruik het niet voor') + '</span><input type="text" autocomplete="off" maxlength="' + MAX_NIET + '" data-niet value="' + esc(p.niet ?? '') + '" placeholder="' + t('Bijvoorbeeld: ritten in de sneeuw') + '"></label></section><div class="row"><button type="button" class="btn" data-deel>' + icon('share') + t('Deel je model') + '</button><a class="btn" href="' + basis + 'motorkap">' + icon('chip') + t('Onder de motorkap') + '</a></div><div data-paneel></div>' : stap === 'toetsen' ? '<div class="row"><a class="btn" href="' + basis + 'logboek">' + icon('list') + t('Logboek') + '</a><a class="btn" href="' + basis + 'motorkap">' + icon('chip') + t('Onder de motorkap') + '</a></div>' : '') +
     '</div><p class="note ml-reden" data-reden aria-live="polite"></p>' +
     '<div class="row ml-nav"><a class="btn" href="' + (nr ? basis + STAPPEN[nr - 1] : '#modellenlab') + '">' + icon('back') + t('Terug') + '</a><button type="button" class="btn primary" data-nav>' + (nr < 4 ? t('Verder') + icon('next') : icon('check') + t('Klaar')) + '</button></div></section>';
   const balk = () => { const ver = b.ver(p); $('.ml-stappen').innerHTML = STAPPEN.map((s, i) => '<li>' + (i <= ver ? '<a href="' + basis + s + '"' + (i === nr ? ' aria-current="step"' : '') + '>' : '<span>') + '<b>' + (i + 1) + '</b>' + STAPNAAM()[s] + (i <= ver ? '</a>' : '</span>') + '</li>').join(''); };
@@ -122,6 +122,14 @@ function logboek(id: string): void {
     '<p>' + t('Verander één ding tegelijk. Anders weet je niet waardoor de uitslag veranderde.') + '</p><p>' + t('Kies je steeds het model met de beste toets, dan past het ook een beetje bij toeval in de toets. Verse gegevens geven dan het eerlijkste antwoord.') + '</p></section>';
 }
 
+/** Onder de motorkap: de getallen van een getraind model. Wat je daar verandert, wordt niet bewaard. */
+function motorkap(id: string): void {
+  const p = haal(id);
+  if (!p?.m) { location.replace('#modellenlab' + (p ? '/' + id + '/vraag' : '')); return; }
+  view.innerHTML = '<a class="back" href="#modellenlab/' + id + '/gebruiken">' + t('← Gebruiken') + '</a><section class="stack"><h1>' + t('Onder de motorkap') + '</h1><div class="stack" data-vak></div><p class="note">' + t('Verander gerust iets. Je model zelf blijft zoals je het trainde.') + '</p></section>';
+  bankVan(p).kap({ p, vak: $('[data-vak]') });
+}
+
 /** Een model uit een link: eerst zien wat het is, dan pas bewaren. */
 function gedeeld(code: string): void {
   const p = uitpakken(code), kop = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack"><h1>';
@@ -139,5 +147,6 @@ export function renderModellenlab(h: string): void {
   else if (id === 'proeven') renderProeven();
   else if (id === 'proef') renderProef(wat, (p) => { const nr = nieuw(p); if (nr) location.hash = 'modellenlab/' + nr + '/gegevens'; return nr ? '' : VOL(); });
   else if (wat === 'logboek') logboek(id);
+  else if (wat === 'motorkap') motorkap(id);
   else project(id, STAPPEN.find((s) => s === wat) ?? 'vraag');
 }
