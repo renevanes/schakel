@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.76",
+    "date": "2026-12-22",
+    "changes": [
+      "De chatknop van Sam zweeft op een telefoon nu boven het menu en duwt de knoppen onderin niet meer opzij.",
+      "Alle vier de uiterlijken van Sam bewegen nu heel rustig: ze knipperen, kijken soms opzij en lachen af en toe."
+    ]
+  },
+  {
     "version": "1.75",
     "date": "2026-12-22",
     "changes": [
