@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.74",
+    "date": "2026-12-22",
+    "changes": [
+      "Pc samenstellen is van begin tot eind nagekeken: de uitleg op Met vakwoorden en Technisch is nu ook te volgen als je Gewone woorden niet leest.",
+      "Pc samenstellen: feiten over schroeven, SSD’s, koelpasta, voedingen en Windows 11 zijn verbeterd.",
+      "De lessen over een tweede leven en een oude laptop hebben de stand van nu over repareren in Europa en updates voor Windows 10."
+    ]
+  },
+  {
     "version": "1.73",
     "date": "2026-12-21",
     "changes": [
