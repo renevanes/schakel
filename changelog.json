@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.96",
+    "date": "2026-12-22",
+    "changes": [
+      "Nieuw in het Modellenlab: Namen verzinnen. Je geeft een klein taalmodel je eigen woordenlijst en laat het nieuwe namen bedenken."
+    ]
+  },
+  {
     "version": "1.95",
     "date": "2026-12-22",
     "changes": [
