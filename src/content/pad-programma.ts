@@ -714,8 +714,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     },
   },  wiskunde: {
     intro: [
-      'Een scherm van 16 bij 9, een accu op 20 procent, een geheugenkaart van 128 gigabyte en een grafiek in de weerapp: achter techniek zit overal een beetje wiskunde. In dit pad leer je die wiskunde, zonder formules uit je hoofd te leren. Je begint met het verhaal: waar techniek rekent, hoe mensen van streepjes op een bot tot de spreadsheet kwamen en waarom je eerst schat. Daarna reken je met verhoudingen en procenten, met machten van 2 en van 10 en met getallen die steeds verdubbelen. Tot slot leer je een grafiek goed lezen, ook als hij je wil misleiden.',
-      'A 16 by 9 screen, a battery at 20 percent, a 128 gigabyte memory card and a graph in the weather app: there is a bit of maths behind technology everywhere. In this path you learn that maths, without learning formulas by heart. You start with the story: where technology calculates, how people went from marks on a bone to the spreadsheet and why you estimate first. Then you calculate with ratios and percentages, with powers of 2 and of 10 and with numbers that keep doubling. Finally you learn to read a graph properly, even when it is trying to mislead you.',
+      'Een scherm van 16 bij 9, een accu op 20 procent, een geheugenkaart van 128 gigabyte en een grafiek in de weerapp: achter techniek zit overal een beetje wiskunde. In dit pad leer je die wiskunde, zonder formules uit je hoofd te leren. Je begint met het verhaal: waar techniek rekent, hoe mensen van streepjes op een bot tot de spreadsheet kwamen en waarom je eerst schat. Daarna reken je met verhoudingen en procenten, met machten van 2 en van 10 en met getallen die steeds verdubbelen. Dan leer je een grafiek goed lezen, ook als hij je wil misleiden. Tot slot gaat het over kans en toeval: wat een peiling, een weerbericht of een alarm echt zegt.',
+      'A 16 by 9 screen, a battery at 20 percent, a 128 gigabyte memory card and a graph in the weather app: there is a bit of maths behind technology everywhere. In this path you learn that maths, without learning formulas by heart. You start with the story: where technology calculates, how people went from marks on a bone to the spreadsheet and why you estimate first. Then you calculate with ratios and percentages, with powers of 2 and of 10 and with numbers that keep doubling. Then you learn to read a graph properly, even when it is trying to mislead you. Finally it is about chance and coincidence: what a poll, a weather forecast or an alarm really says.',
     ],
     kun: [
       ['Een verhouding vereenvoudigen en met een schaal rekenen.', 'Simplify a ratio and calculate with a scale.'],
@@ -724,6 +724,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Rekenen met machten van 2 en van 10, voorvoegsels als kilo en mega, en wetenschappelijke notatie.', 'Calculate with powers of 2 and of 10, prefixes such as kilo and mega, and scientific notation.'],
       ['Uitleggen waarom verdubbelen zo snel gaat, en wat een logaritme telt.', 'Explain why doubling goes so fast, and what a logarithm counts.'],
       ['Een grafiek aflezen, een helling bepalen, gemiddelde en mediaan kiezen en een misleidende grafiek herkennen.', 'Read a graph, find a slope, choose between average and median and recognise a misleading graph.'],
+      ['Een kans uitrekenen, een peiling beoordelen en zien of een verband ook een oorzaak is.', 'Work out a chance, judge a poll and see whether a link is also a cause.'],
     ],
     zo: [
       'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je schuift een scherm op de goede hoogte, kiest het goede voorvoegsel, ziet verdubbelen de gewone groei inhalen, maakt een lijn na met begin en helling en laat een grafiek liegen door de as te verschuiven. Je hebt geen spullen nodig.',
@@ -731,19 +732,21 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     ],
     voorkennis: ['Gewoon rekenen met de vier hoofdbewerkingen is genoeg. Je begint bij het verhaal van waar techniek rekent.', 'Ordinary sums with adding, subtracting, multiplying and dividing are enough. You start with the story of where technology calculates.'],
     verder: ['energie', 'computer', 'ai'],
-    doel: ['Je begrijpt de wiskunde achter techniek: verhoudingen en procenten, machten en grote getallen, en grafieken.', 'You understand the maths behind technology: ratios and percentages, powers and big numbers, and graphs.'],
+    doel: ['Je begrijpt de wiskunde achter techniek: verhoudingen en procenten, machten en grote getallen, grafieken, en kans en toeval.', 'You understand the maths behind technology: ratios and percentages, powers and big numbers, graphs, and chance and coincidence.'],
     kort: ['Je begint met waar techniek rekent en waarom je eerst schat. Daarna reken je met verhoudingen, procenten en machten en leer je een grafiek goed lezen.', 'You start with where technology calculates and why you estimate first. Then you calculate with ratios, percentages and powers and learn to read a graph properly.'],
     reis: [
       { titel: ['Je weet waar techniek rekent en schat een antwoord voor je het uitrekent', 'You know where technology calculates and estimate an answer before working it out'], hoofdstuk: '45', les: 'verhaal-wiskunde-schatten-voor-je-rekent' },
       { titel: ['Je rekent met verhoudingen, procenten en eenheden zoals een technicus', 'You calculate with ratios, percentages and units like a technician'], hoofdstuk: '46-1', les: 'wis-eenheden-omrekenen' },
       { titel: ['Je rekent met bits, voorvoegsels en getallen die steeds verdubbelen', 'You calculate with bits, prefixes and numbers that keep doubling'], hoofdstuk: '46-2', les: 'wis-logaritmen' },
       { titel: ['Je leest een grafiek goed en ziet wanneer hij je misleidt', 'You read a graph properly and see when it misleads you'], hoofdstuk: '46-3', les: 'wis-misleidende-grafieken' },
+      { titel: ['Je weet wat een kans, een peiling en een alarm echt zeggen', 'You know what a chance, a poll and an alarm really say'], hoofdstuk: '46-4', les: 'wis-verband-of-toeval' },
     ],
     vragen: {
       '45': ['Waar rekent de techniek om je heen, en hoe weet je snel of een antwoord ongeveer klopt?', 'Where does the technology around you calculate, and how do you quickly know whether an answer is roughly right?'],
       '46-1': ['Hoe reken je met verhoudingen, procenten en eenheden, en wanneer gaat twee keer zoveel samen met twee keer zoveel?', 'How do you calculate with ratios, percentages and units, and when does twice as much go together with twice as much?'],
       '46-2': ['Hoe blijf je heel grote en heel kleine getallen de baas, en waarom gaat verdubbelen zo snel?', 'How do you keep control of very big and very small numbers, and why does doubling go so fast?'],
       '46-3': ['Hoe lees je een grafiek goed, en hoe zie je dat hij je misleidt?', 'How do you read a graph properly, and how do you see that it misleads you?'],
+      '46-4': ['Wat zegt een kans, en hoe weet je of iets een echt verband is of toeval?', 'What does a chance say, and how do you know whether something is a real connection or coincidence?'],
     },
   },
 };

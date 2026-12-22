@@ -413,6 +413,8 @@ export const GEWOON: string[] = [
   'afzondering', 'androidversies', 'bankapps', 'belscript', 'bioscoopbedrijf', 'diefstalbeveiliging', 'dikwijls', 'doorstuurregel', 'eurogebied', 'forging', 'fraudeafdeling', 'functiescheiding', 'gebruikersnummer', 'geldezels', 'gepind', 'gewijzigd', 'gewisseld', 'herstelmiddel', 'hierom', 'hyphen', 'ingelogde', 'keuren', 'meekijkprogramma', 'mules', 'naamcontrole', 'opzegt', 'plaatsgegevens', 'privacydashboard', 'privacyrapport', 'psychologie', 'psychology', 'redder', 'reisplannen', 'rescuer', 'ruk', 'sim-swapping', 'sms’je', 'snatch', 'systeemdienst', 'tegoed', 'throughout', 'tijdsdruk', 'toegankelijkheidsrechten', 'vakantieweek', 'vergoedt', 'voorbijgaan', 'vrijdagmiddag', 'wachtmuziek', 'wegrennen', 'withdrawn', 'zogenaamd',
   /* Het slimme huis (22 dec 2026). */
   'apparaatsoort', 'automations', 'eindapparaat', 'eindapparaten', 'goodwill', 'graceful', 'kleintjes', 'matige', 'moderate', 'netten', 'plichten', 'self-healing', 'slapers', 'sleepers', 'terugvoert', 'veiligheidsupdates', 'wortelsleutel', 'zelfherstellend',
+  /* Kans en toeval (22 dec 2026). */
+  'afkeurbak', 'antwoordde', 'aselecte', 'autobezitters', 'bordspellen', 'brandstoftoevoer', 'cause', 'denkfouten', 'drug', 'dubbelblind', 'fallacy', 'fans', 'fortuin', 'gambler’s', 'geijkt', 'gerandomiseerd', 'gokkersdwaling', 'iJsjes', 'inhabitant', 'inwoner', 'keurig', 'negative', 'oproep', 'overdoen', 'peilingen', 'polls', 'positive', 'reclamemail', 'roken', 'roulette', 'screened', 'sixths', 'smoking', 'telefoonboeken', 'terugleggen', 'toevalstreffer', 'treffer', 'trial', 'tweetal', 'voorspellende', 'weerdiensten',
 ];
 
 /**
@@ -614,4 +616,6 @@ export const NAMEN: string[] = [
   'BEC', 'Fraudehelpdesk', 'IMSI', 'Pathé', 'eSIM',
   /* Het slimme huis (22 dec 2026). */
   'SPAKE2',
+  /* Kans en toeval (22 dec 2026). */
+  'Gallup',
 ];

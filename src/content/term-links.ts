@@ -189,6 +189,11 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  correlatie: 'wis-verband-of-toeval',
+  valsalarm: 'wis-test-die-het-mis-heeft',
+  foutmarge: 'wis-steekproef',
+  steekproef: 'wis-steekproef',
+  wetgroteaantallen: 'wis-wat-een-kans-is',
   matter: 'net-een-taal-alle-merken',
   meshnetwerk: 'net-berichten-doorgeven',
   slimmehub: 'net-lamp-eigen-netwerk',

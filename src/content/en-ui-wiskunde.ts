@@ -4,7 +4,7 @@ export const UI_WISKUNDE: Record<string, string> = {
   "Hoe verhoudingen, machten en grafieken in techniek werken": "How ratios, powers and graphs work in technology",
   "Hoe je met verhoudingen en procenten rekent, hoe je met machten grote en kleine getallen de baas blijft en hoe je een grafiek goed leest, ook als hij je wil misleiden.": "How to calculate with ratios and percentages, how powers help you keep control of big and small numbers and how to read a graph properly, even when it is trying to mislead you.",
   "Het Rekenhuis": "The Counting House",
-  "Je weet nu hoe je met verhoudingen, procenten en machten rekent en hoe je een grafiek goed leest.": "You now know how to calculate with ratios, percentages and powers and how to read a graph properly.",
+  "Je weet nu hoe je met verhoudingen, procenten en machten rekent, hoe je een grafiek goed leest en wat een kans zegt.": "You now know how to calculate with ratios, percentages and powers, how to read a graph properly and what a chance says.",
   "Hoogte": "Height",
   "pixels": "pixels",
   "Een scherm is ": "A screen is ",
