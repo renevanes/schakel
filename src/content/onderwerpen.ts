@@ -30,7 +30,7 @@ export const ONDERWERPEN: Onderwerp[] = [
 /** Per pad de onderwerpen van een hoofdstuk; '*' geldt voor elk hoofdstuk zonder eigen regel. */
 export const PER_HOOFDSTUK: Record<PathKey, Record<string, OnderwerpKey[]>> = {
   computer: { '*': ['rekenen'], 9: ['apparaten'], 16: ['software'], 26: ['geschiedenis'], 27: ['geschiedenis', 'apparaten'] },
-  maken: { '*': ['apparaten', 'software'], 19: ['software'], bordje: ['software'], 32: ['software'], 33: ['software'], data: ['data', 'apparaten'], esp32: ['apparaten', 'netwerk'], 'esp32-huis': ['apparaten', 'netwerk'], binnen: ['apparaten', 'software'] },
+  maken: { '*': ['apparaten', 'software'], 19: ['software'], bordje: ['software'], 32: ['software'], 33: ['software'], 64: ['software'], 65: ['software', 'ai'], data: ['data', 'apparaten'], esp32: ['apparaten', 'netwerk'], 'esp32-huis': ['apparaten', 'netwerk'], binnen: ['apparaten', 'software'] },
   ai: { '*': ['ai'] },
   'ai-gebruiken': { '*': ['ai'] },
   'ai-wereld': { '*': ['ai'] },

@@ -27,7 +27,7 @@ export const START_ONDERWERPEN: StartOnderwerp[] = [
   { key: 'ai', kleur: 'ai', vraag: 'chat', vragen: ['stem'], paden: ['ai', 'ai-gebruiken', 'ai-werk', 'ai-wereld', 'ai-binnen', 'ai-bouwen'], begin: 'ai', routes: ['ai-van-chip-tot-chatbot', 'ai-op-het-werk'], hoofdstukken: [] },
   { key: 'netwerk', kleur: 'netwerk', vraag: 'slot', vragen: ['bericht'], paden: ['netwerk', 'beveiliging'], begin: 'netwerk',
     routes: ['beveiliging', 'digitaal-veilig', 'inloggen-op-het-werk', 'geheimschrift-en-certificaten', 'datacenters'], hoofdstukken: [] },
-  { key: 'software', kleur: 'programmeren', vraag: 'volgorde', vragen: [], paden: [], routes: ['hoe-software-werkt'], hoofdstukken: ['maken/19', 'maken/bordje', 'maken/32', 'maken/33'] },
+  { key: 'software', kleur: 'programmeren', vraag: 'volgorde', vragen: [], paden: [], routes: ['hoe-software-werkt'], hoofdstukken: ['maken/19', 'maken/bordje', 'maken/32', 'maken/64', 'maken/33', 'maken/65'] },
   { key: 'apparaten', kleur: 'apparaten', vraag: 'robot', vragen: ['plant', 'pc'],
     paden: ['apparaten', 'maken', 'samenstellen', 'ruimtevaart'], begin: 'apparaten', routes: [], hoofdstukken: [] },
   { key: 'energie', kleur: 'energie', vraag: 'stroom', vragen: [], paden: ['energie'], begin: 'energie', routes: ['energie-en-slim-wonen'], hoofdstukken: [] },

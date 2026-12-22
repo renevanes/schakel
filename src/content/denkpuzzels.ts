@@ -230,6 +230,20 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Er is ook een geval waarin geen enkele regel geldt.', 'There is also a case where no rule applies.'], ['Denk aan 2024, 1900, 2000 en 2023.', 'Think of 2024, 1900, 2000 and 2023.']],
     uitwerking: ['Vier gevallen: 2024 is deelbaar door 4 (ja), 1900 door 100 (nee), 2000 door 400 (ja) en 2023 door geen van alle (nee). Een AI vergeet vaak het geval van 400. Met deze vier tests merk je dat meteen.', 'Four cases: 2024 is divisible by 4 (yes), 1900 by 100 (no), 2000 by 400 (yes) and 2023 by none of them (no). An AI often forgets the 400 case. With these four tests you notice that straight away.'],
   },
+  'maken/64': {
+    titel: ['Snel schrijven of snel draaien', 'Fast to write or fast to run'],
+    vraag: ['Een berekening schrijf je in Python in 2 uur, en in C in 8 uur. In Python duurt één keer draaien 10 minuten, in C 1 minuut. Hoe vaak moet je de berekening draaien voordat je met C in totaal evenveel tijd kwijt bent als met Python?', 'You write a calculation in Python in 2 hours, and in C in 8 hours. In Python one run takes 10 minutes, in C 1 minute. How many times must you run the calculation before C has cost you as much time in total as Python?'],
+    antwoord: 40, eenheid: ['keer', 'times'],
+    hints: [['C kost 6 uur extra om te schrijven. Hoeveel minuten zijn dat?', 'C takes 6 extra hours to write. How many minutes is that?'], ['Bij elke keer draaien win je 9 minuten terug.', 'With every run you win back 9 minutes.']],
+    uitwerking: ['6 uur is 360 minuten, en 360 ÷ 9 = 40 keer. Draai je de berekening één keer per maand, dan ben je met Python beter uit. Draait hij elke minuut, dan verdient C zich dezelfde dag terug.', '6 hours is 360 minutes, and 360 ÷ 9 = 40 times. If you run the calculation once a month, Python is the better choice. If it runs every minute, C pays off the same day.'],
+  },
+  'maken/65': {
+    titel: ['Drie agents, één lezer', 'Three agents, one reader'],
+    vraag: ['Drie agents leveren elk 4 voorstellen per uur in. Jij hebt 10 minuten nodig om één voorstel goed na te lezen. Hoeveel voorstellen liggen er na 8 uur nog op je te wachten?', 'Three agents each hand in 4 proposals an hour. You need 10 minutes to read one proposal properly. How many proposals are still waiting for you after 8 hours?'],
+    antwoord: 48, eenheid: ['voorstellen', 'proposals'],
+    hints: [['Hoeveel komen er per uur bij, en hoeveel lees je er per uur?', 'How many arrive each hour, and how many do you read each hour?'], ['Er komen er 12 per uur bij en je leest er 6.', '12 arrive each hour and you read 6.']],
+    uitwerking: ['Er komen 3 × 4 = 12 voorstellen per uur bij en je leest er 60 ÷ 10 = 6. De stapel groeit dus met 6 per uur: 6 × 8 = 48. Meer agents maken het niet sneller klaar. Kleinere voorstellen en goede tests wel, want dan gaat het nalezen vlugger.', '3 × 4 = 12 proposals arrive each hour and you read 60 ÷ 10 = 6. So the pile grows by 6 an hour: 6 × 8 = 48. More agents do not get it done sooner. Smaller proposals and good tests do, because then reading goes faster.'],
+  },
   'maken/bordje': {
     titel: ['Een rand van lichtjes', 'A border of lights'],
     vraag: ['Je bordje heeft 5 bij 5 lampjes. Je zet alleen de buitenrand aan. Hoeveel lampjes branden er?', 'Your board has 5 by 5 lights. You turn on only the outer border. How many lights are on?'],

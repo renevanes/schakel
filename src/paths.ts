@@ -11,7 +11,7 @@ import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import type { PcLesson, Words } from './content/pc-lessen';
-import { MAAK_CHAPTER_ID, AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, AI_BOUW_CHAPTER_ID, AI_GEBRUIK_CHAPTER_ID, AI_WERELD_CHAPTER_ID, AI_WERK_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, ENERGIE_CHAPTER_ID, WISKUNDE_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
+import { TAAL_CHAPTER_ID, TOOLS_CHAPTER_ID, MAAK_CHAPTER_ID, AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, AI_BOUW_CHAPTER_ID, AI_GEBRUIK_CHAPTER_ID, AI_WERELD_CHAPTER_ID, AI_WERK_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, ENERGIE_CHAPTER_ID, WISKUNDE_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
 import { KIJK_LOAD } from './content/kijk-index';
 import { lang, t } from './i18n';
 import { lessonHref, readLessonAddress } from './lesson-links';
@@ -56,7 +56,7 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'maken', title: t('Zelf apparaten maken'), sub: t('Programmeer een bordje, een robotauto en slimme apparaten voor in huis'), icon: 'board',
-    chapters: [PV.programmeren, MAAK_CHAPTER_ID, PV.robots, PV.sensoren, SDATA_CHAPTER_ID, PV.pico, PV.esp32, SOFT_CHAPTER_ID, AIP_CHAPTER_ID], extra: [SOFT_CHAPTER_ID, AIP_CHAPTER_ID],
+    chapters: [PV.programmeren, MAAK_CHAPTER_ID, PV.robots, PV.sensoren, SDATA_CHAPTER_ID, PV.pico, PV.esp32, SOFT_CHAPTER_ID, TAAL_CHAPTER_ID, AIP_CHAPTER_ID, TOOLS_CHAPTER_ID], extra: [SOFT_CHAPTER_ID, TAAL_CHAPTER_ID, AIP_CHAPTER_ID, TOOLS_CHAPTER_ID],
     extraParts: ['pico', 'pico-meten', 'esp32', 'esp32-huis', 'binnen'], planned: [], code: true,
     parts: [['mb', 1], ['cutebot', 1], ['clips', 1], ['vocht', 1], ['fan', 1], ['mosfet', 1], ['servo', 1], ['pomp', 1], ['zoemer', 1], ['reed', 1], ['bat4', 1]],
     needs: t('Een micro:bit van ongeveer 20 euro, en per hoofdstuk wat erbij komt: een robotauto, een paar sensoren en schakelmodules, en bij Verdieping een Raspberry Pi Pico of twee ESP32-bordjes. Alles kun je eerst op het scherm proberen.'),
@@ -287,7 +287,9 @@ export const MAKEN_DELEN: MaakDeel[] = [
   { key: 'esp32-huis', title: ['Je huis echt slim', 'Your home really smart'], sub: ['Zuinig meten en een slim huis dat je met je telefoon bedient, zonder cloud', 'Measuring on little power and a smart home you control with your phone, without a cloud'], uitleg: ['maak-een-webpagina-op-je-bordje'], code: [['esp32', 'meten'], ['esp32', 'slimhuis']] },
   { key: 'binnen', title: ['Microcontroller van binnen', 'Microcontroller from the inside'], sub: ['Registers, klok, onderbrekingen, geheugen, opstarten en vastlopen', 'Registers, clock, interrupts, memory, starting up and getting stuck'], uitleg: ['maak-binnen-een-pin-is-een-vakje', 'maak-binnen-de-klok-en-de-timers', 'maak-binnen-onderbrekingen-van-binnen', 'maak-binnen-flash-en-werkgeheugen', 'maak-binnen-van-aanzetten-tot-programma', 'maak-binnen-als-het-vastloopt'] },
   { key: String(SOFT_CHAPTER_ID), title: ['', ''], sub: ['', ''], kijk: [SOFT_CHAPTER_ID] },
+  { key: String(TAAL_CHAPTER_ID), title: ['', ''], sub: ['', ''], kijk: [TAAL_CHAPTER_ID] },
   { key: String(AIP_CHAPTER_ID), title: ['', ''], sub: ['', ''], kijk: [AIP_CHAPTER_ID] },
+  { key: String(TOOLS_CHAPTER_ID), title: ['', ''], sub: ['', ''], kijk: [TOOLS_CHAPTER_ID] },
 ];
 /** Waar een oud hoofdstuk van de vijf bordjespaden nu staat: 'robots/afstand' → 'zien'. */
 export const OUDE_HOOFDSTUKKEN: Record<string, string> = Object.fromEntries(MAKEN_DELEN.flatMap((d) => [
