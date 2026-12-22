@@ -1,5 +1,5 @@
 /** Wat de schermen van alle werkbanken in het Modellenlab delen. */
-import { MAX_NAAM } from './modellenlab-basis';
+import { MAX_NAAM, type Run } from './modellenlab-basis';
 import { fmt } from './ai-motor';
 import { t } from './i18n';
 import type { LabProject } from './modellenlab-pak';
@@ -23,6 +23,12 @@ export interface Bank<P extends LabProject = LabProject> {
   omvang: (p: P) => string;
   /** De modelkaart: wat het model doet, waarvan het leerde en hoe goed het is. */
   kaart: (p: P) => [string, string][];
+  /** De getoetste training voor het logboek. */
+  run: (p: P) => Run;
+  /** De instellingen van een training in woorden, even veel als er in i staan. */
+  instelling: (p: P, i: number[]) => string[];
+  /** Hoe je de uitslag leest: wat er gemeten is, hoe je het opschrijft en of meer beter is. */
+  score: { naam: (p: P) => string; toon: (v: number) => string; meer: boolean };
 }
 /** Een knop die aan of uit staat. tekst is al veilig gemaakt. */
 export const chip = (key: string, i: number, aan: boolean, tekst: string): string => '<button type="button" class="chip" data-' + key + '="' + i + '" aria-pressed="' + aan + '">' + tekst + '</button>';
@@ -33,6 +39,7 @@ export const getalVeld = (attr: string, label: string, v = ''): string => '<labe
 export const invulbaar = (n: number): string => fmt(n, 3).replace('−', '-');
 export const kaartHtml = (rijen: [string, string][]): string => '<dl class="ml-kaart">' + rijen.map(([a, b]) => '<dt>' + a + '</dt><dd>' + esc(b) + '</dd>').join('') + '</dl>';
 export const balk = (naam: string, deel: number, waarde: string, soort: string): string => '<li class="' + soort + '"><span>' + naam + '</span><i style="width:' + Math.max(1, deel * 100).toFixed(1) + '%"></i><b>' + waarde + '</b></li>';
+export const OORDEEL_KORT = (): Record<'goed' | 'matig' | 'gok' | 'onthouden', string> => ({ goed: t('Leerde echt iets'), matig: t('Vergist zich nog vaak'), gok: t('Nauwelijks beter dan gokken'), onthouden: t('Leerde deels uit het hoofd') });
 export const oordeelHtml = (goed: boolean, tekst: string): string => '<p class="ml-oordeel ' + (goed ? 'ok' : 'warn') + '" role="status">' + tekst + '</p>';
 /** Zet leerstappen, een paar per beeld, zodat je het model ziet leren. stap geeft false als doorgaan geen zin heeft. Geeft een functie om te stoppen. */
 export function speelAf(vak: HTMLElement, n: number, perBeeld: number, stap: () => boolean, teken: () => void, klaar: () => void): () => void {
