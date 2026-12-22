@@ -46,10 +46,11 @@ export interface PcLesson {
 /** Het hoofdstuk in Computer bouwen, na De computer van Schakel. Bouwlessen met dit hoofdstuk staan tussen de kijklessen in. */
 export const PC_CHAPTER_ID = 9;
 export const PC_CHAPTER = { key: String(PC_CHAPTER_ID), title: ['Van jouw computer naar je laptop', 'From your computer to your laptop'] as Words, sub: ['Elk onderdeel van een gewone pc, en wat jij er al van bouwde', 'Every part of an ordinary PC, and what you already built of it'] as Words, icon: 'computer' };
-/** Twee delen, elk met een mijlpaal op de padpagina (sleutel '9-1', '9-2'). */
+/** Drie delen, elk met een mijlpaal op de padpagina (sleutel '9-1', '9-2', '9-3'). */
 export const PC_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Rekenen en onthouden in je laptop', 'Calculating and remembering in your laptop'], sub: ['De processor, microcode, werkgeheugen, opslag en 32- of 64-bit in een gewone laptop', 'The processor, microcode, memory, storage and 32- or 64-bit in an ordinary laptop'], first: 'pc-processor' },
   { title: ['Van moederbord tot opstarten', 'From motherboard to starting up'], sub: ['Het moederbord, voeding en warmte, scherm en videokaart, opstarten en zelf een pc samenstellen', 'The motherboard, power and heat, screen and graphics card, starting up and putting your own PC together'], first: 'pc-moederbord' },
+  { title: ['Sneller door tegelijk', 'Faster by working at once'], sub: ['De lopende band in de processor, dichtbij is sneller, werk verdelen over kernen, de videokaart en waarom twee keer zoveel niet twee keer zo snel is', 'The assembly line in the processor, close by is faster, dividing work over cores, the graphics card and why twice as many is not twice as fast'], first: 'pc-lopende-band' },
 ];
 
 export { BOARD_SPOTS } from './moederbord';

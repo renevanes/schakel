@@ -8,11 +8,11 @@ import { PATHS, PC_AFTER, currentPath, pathItems } from '../src/paths';
 import { BOOT_START, BOOT_STEPS, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick } from '../src/pc-core';
 
 describe('Van jouw computer naar je laptop', () => {
-  it('heeft tien lessen met een vaste naam, uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(PC_LESSONS).toHaveLength(10);
-    expect(new Set(PC_LESSONS.map((l) => l.slug)).size).toBe(10);
+  it('heeft vijftien lessen met een vaste naam, uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(PC_LESSONS).toHaveLength(15);
+    expect(new Set(PC_LESSONS.map((l) => l.slug)).size).toBe(15);
     const widgets = new Set(PC_LESSONS.map((l) => l.widget.w));
-    expect(widgets.size).toBe(10);
+    expect(widgets.size).toBe(15);
     for (const l of PC_LESSONS) {
       expect(l.slug).toMatch(/^pc-[a-z0-9-]+$/);
       expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(3);

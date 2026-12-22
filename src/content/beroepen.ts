@@ -30,7 +30,7 @@ export const BEROEPEN: Beroep[] = [
  */
 export const BEROEP_PER_DEEL: Record<string, Record<string, BeroepKey[]>> = {
   computer: {
-    '*': ['elektronica'], 15: [], '9-1': ['elektronica', 'ict'], '9-2': ['elektronica', 'ict'], '16-1': ['software'], '16-2': ['software', 'ict'],
+    '*': ['elektronica'], 15: [], '9-1': ['elektronica', 'ict'], '9-2': ['elektronica', 'ict'], '9-3': ['software', 'ict'], '16-1': ['software'], '16-2': ['software', 'ict'],
     '26-1': [], '26-2': [], '26-3': [], '30-1': ['software'], '30-2': ['software', 'data-ai'],
   },
   maken: {

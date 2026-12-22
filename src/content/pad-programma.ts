@@ -63,6 +63,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Jouw 8-bit computer', 'Your 8-bit computer'], hoofdstuk: '8', les: 'het-lettervenster' },
       { titel: ['Je wijst aan waar een laptop rekent en onthoudt', 'You point out where a laptop calculates and remembers'], hoofdstuk: '9-1', les: 'pc-opslag' },
       { titel: ['Je herkent alles in een laptop', 'You recognise everything in a laptop'], hoofdstuk: '9-2', les: 'pc-samenstellen' },
+      { titel: ['Je weet waarom een computer veel tegelijk doet, en wat hem afremt', 'You know why a computer does many things at once, and what holds it back'], hoofdstuk: '9-3', les: 'pc-twee-keer-zoveel' },
     ],
     vragen: {
       '16-1': ['Hoe worden woorden opdrachten, hoe delen apps één processor en één geheugen, en hoe tekent een spel een wereld?', 'How do words become instructions, how do apps share one processor and one memory, and how does a game draw a world?'],
@@ -78,6 +79,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '8': ['Hoe voert een computer jouw programma uit?', 'How does a computer run your program?'],
       '9-1': ['Waar rekent en onthoudt een gewone laptop, en wat is daar hetzelfde als in jouw computer?', 'Where does an ordinary laptop calculate and remember, and what is the same as in your computer?'],
       '9-2': ['Hoe passen de onderdelen van een pc samen, en wat gebeurt er als je hem aanzet?', 'How do the parts of a PC fit together, and what happens when you switch it on?'],
+      '9-3': ['Hoe doet een computer heel veel tegelijk, en waarom is twee keer zoveel niet twee keer zo snel?', 'How does a computer do very many things at once, and why is twice as many not twice as fast?'],
       '14': ['Hoe rekent een rij lampjes plus, min, keer en delen?', 'How does a row of lights do plus, minus, times and divide?'],
       '6': ['Wat zit er in een blokje, en kun je dat zelf bouwen?', 'What is inside a block, and can you build it yourself?'],
       '18-1': ['Hoe reken je na hoeveel stroom er loopt, hoe een schakeling kleiner wordt en hoe snel hij mag tikken?', 'How do you work out how much current flows, how a circuit gets smaller and how fast it may tick?'],

@@ -2,6 +2,7 @@
 import { LESSEN as VERHAAL } from './verhaal';
 import { LESSEN as LAPTOP } from './laptop';
 import { LESSEN as MOEDERBORD } from './moederbord';
+import { LESSEN as TEGELIJK } from './tegelijk';
 import { LESSEN as SOFTWARE } from './software';
 import { LESSEN as OS } from './os';
 import { LESSEN as REKENMACHINE } from './rekenmachine';
@@ -20,9 +21,9 @@ import { LESSEN as INPAKKEN_EN_GRENZEN } from './inpakken-en-grenzen';
 import { LESSEN as QUANTUM } from './quantum';
 import type { Les } from '../les';
 
-export { VERHAAL, LAPTOP, MOEDERBORD, SOFTWARE, OS, REKENMACHINE, ZELF_GEMAAKT, STROOM_EN_POORTEN, GEHEUGEN_EN_TIJD, PRINTPLAAT, ANALOOG, PROGRAMMEERBAAR, KRALEN_TOT_RELAIS, PROGRAMMA_EN_GEHEUGEN, VOOR_IEDEREEN, TOEKOMST, ZOEKEN_EN_SORTEREN, INPAKKEN_EN_GRENZEN, QUANTUM };
+export { VERHAAL, LAPTOP, MOEDERBORD, TEGELIJK, SOFTWARE, OS, REKENMACHINE, ZELF_GEMAAKT, STROOM_EN_POORTEN, GEHEUGEN_EN_TIJD, PRINTPLAAT, ANALOOG, PROGRAMMEERBAAR, KRALEN_TOT_RELAIS, PROGRAMMA_EN_GEHEUGEN, VOOR_IEDEREEN, TOEKOMST, ZOEKEN_EN_SORTEREN, INPAKKEN_EN_GRENZEN, QUANTUM };
 export const VERHAAL_LESSEN: Les[] = [...VERHAAL];
-export const PC_LESSEN: Les[] = [...LAPTOP, ...MOEDERBORD];
+export const PC_LESSEN: Les[] = [...LAPTOP, ...MOEDERBORD, ...TEGELIJK];
 export const SOFTWARE_LESSEN: Les[] = [...SOFTWARE, ...OS];
 export const REKEN_LESSEN: Les[] = [...REKENMACHINE];
 export const DIEP_LESSEN: Les[] = [...ZELF_GEMAAKT];

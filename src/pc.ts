@@ -15,6 +15,8 @@ const makeArt = (slug: string, n: number): string => lessonArtNow().makeArt(slug
 import type { BoardSpot, PcLesson, PcWidget, Words } from './content/pc-lessen';
 import { BOARD_SPOTS } from './content/moederbord';
 import { KIJK_DATA, PC_CHAPTER_ID } from './content/kijk-index.gen';
+import { TEGELIJK_PROEVEN } from './content/tegelijk-proeven';
+import { proefSpellen } from './proef-spel';
 import { BITS_DOEL, BITS_MAX, BITS_MIN, BITS_START, addressable, biggest, BOOT_START, BOOT_STEPS, MICRO_LINES, MICRO_OPS, MICRO_START, microRight, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick, type PcPick, type PcSlot } from './pc-core';
 import { icon, nameLinks } from './icons';
 import { kijkQuestion, questionStatus } from './question-core';
@@ -268,9 +270,9 @@ const WIDGETS: Record<PcWidget, Widget> = {
 type Screen = { kind: 'doel' | 'uitleg' | 'maak' | 'probeer' | 'vraag' | 'klaar' | 'lees' | 'gelezen'; n: number };
 
 const PC_SET: KijkSet = {
-  lessons: [], chapter: KIJK_DATA.find((k) => k.id === PC_CHAPTER_ID)!.chapter, home: '#pad-computer', widgets: WIDGETS,
+  lessons: [], chapter: KIJK_DATA.find((k) => k.id === PC_CHAPTER_ID)!.chapter, home: '#pad-computer', widgets: { ...WIDGETS, ...proefSpellen(TEGELIJK_PROEVEN) },
   cover: (L) => (L.spot ? boardSvg(L.spot) + '<p class="note">' + w(BOARD_SPOTS[L.spot].name) + '</p>' : ''),
-  end: t('Je hebt nu elk onderdeel van een pc gezien. Wil je verder bouwen? In het pad Computer bouwen staan nog de extra lessen Eigen chips.'),
+  end: t('Je hebt nu elk onderdeel van een pc gezien, en je weet hoe hij veel dingen tegelijk doet. Wil je verder bouwen? In het pad Computer bouwen staan nog de extra lessen Eigen chips.'),
 };
 /* Laden per pad: de pc-lessen zelf komen pas als je er een opent. */
 export const renderPcLesson = (slug: string): void => { Promise.all([import('./content/pc-lessen'), loadLessonArt()]).then(([m]) => { PC_SET.lessons = m.PC_LESSONS; renderKijkLesson(PC_SET, slug); }); };
