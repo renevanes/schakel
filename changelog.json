@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.83",
+    "date": "2026-12-22",
+    "changes": [
+      "Nieuw in Wiskunde achter techniek: het hoofdstuk Kans en toeval, met vijf lessen over kansen, steekproeven, vals alarm en het verschil tussen een verband en toeval."
+    ]
+  },
+  {
     "version": "1.82",
     "date": "2026-12-22",
     "changes": [
