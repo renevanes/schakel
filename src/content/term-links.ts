@@ -189,6 +189,9 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  slicer: 'app-van-tekening-naar-laagjes',
+  filament: 'app-de-3d-printer',
+  toner: 'app-de-laserprinter',
   cemarkering: 'maak-van-een-naar-honderd',
   voetafdrukpcb: 'maak-eigen-printplaat',
   solderen: 'maak-solderen',
