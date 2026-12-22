@@ -157,6 +157,7 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   '29-10': 'webrtc emvco gps-gov',
   '29-15': 'radiologyinfo openstax-physics',
   '29-16': 'nhtsa-geschiedenis openstax-physics',
+  '29-17': 'nasa-draagkracht openstax-physics nasa-turbofan',
   '29-11': 'dspguide hyperphysics shannon',
   /* Energie en elektriciteit */
   '41': 'eia-energie openstax-physics',
@@ -320,6 +321,10 @@ export const LES_BRONNEN: Record<string, string[]> = lijst({
   'app-je-hartslag-meten': 'fda-pulse',
   'app-het-gehoorapparaat': 'nidcd-hoortoestel',
   'app-gordel-en-airbag': 'nhtsa',
+  'app-waarom-een-vliegtuig-vliegt': 'nasa-draagkracht',
+  'app-de-straalmotor': 'nasa-turbofan',
+  'app-hoe-een-drone-stil-hangt': 'easa-drones',
+  'app-de-automatische-piloot': 'cathay-autoland',
   'app-vak-hoeveel-bits-erdoor-passen': 'shannon',
   /* Energie en elektriciteit */
   'energie-de-warmtepomp': 'milieucentraal-warmtepomp',

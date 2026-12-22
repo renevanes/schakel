@@ -189,6 +189,13 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  ils: 'app-de-automatische-piloot',
+  quadcopter: 'app-hoe-een-drone-stil-hangt',
+  turbofan: 'app-de-straalmotor',
+  flybywire: 'app-sturen-in-de-lucht',
+  roeren: 'app-sturen-in-de-lucht',
+  overtrek: 'app-waarom-een-vliegtuig-vliegt',
+  draagkracht: 'app-waarom-een-vliegtuig-vliegt',
   verhouding: 'wis-verhouding-en-schaal', procentpunt: 'wis-procenten-en-rendement', evenredig: 'wis-evenredig', macht: 'wis-machten-van-twee', voorvoegsel: 'wis-machten-van-tien', wetenschappelijkenotatie: 'wis-wetenschappelijke-notatie', exponentieel: 'wis-groeien-met-een-vast-getal', wetvanmoore: 'wis-groeien-met-een-vast-getal', logaritme: 'wis-logaritmen', mediaan: 'wis-gemiddelde-en-uitschieters', uitschieter: 'wis-gemiddelde-en-uitschieters',
   poolbaan: 'ruimte-het-weer-van-boven', aardobservatie: 'ruimte-de-aarde-opmeten', ruimtepuin: 'ruimte-ruimtepuin', kessler: 'ruimte-ruimtepuin', hitteschild: 'ruimte-terug-door-de-dampkring',
   viertakt: 'app-de-verbrandingsmotor', abs: 'app-remmen-en-abs', kreukelzone: 'app-gordel-en-airbag', cruisecontrol: 'app-radar-en-cameras-in-de-auto', rijhulp: 'app-radar-en-cameras-in-de-auto', canbus: 'app-een-netwerk-in-je-auto', obd: 'app-een-netwerk-in-je-auto',

@@ -533,6 +533,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je legt uit wat er in je telefoon zit, hoe een foto in je galerij komt en hoe je ermee betaalt', 'You explain what is inside your phone, how a photo gets into your gallery and how you pay with it'], hoofdstuk: '29-10', les: 'app-betalen-met-pas-en-telefoon' },
       { titel: ['Je legt uit hoe röntgen, echo, MRI, een hartmeter en een gehoorapparaat in je lichaam kijken of luisteren', 'You explain how X-rays, ultrasound, MRI, a heart monitor and a hearing aid look or listen inside your body'], hoofdstuk: '29-15', les: 'app-het-gehoorapparaat' },
       { titel: ['Je legt uit hoe een auto rijdt, remt, je beschermt bij een botsing en zijn computers laat praten', 'You explain how a car drives, brakes, protects you in a crash and lets its computers talk'], hoofdstuk: '29-16', les: 'app-een-netwerk-in-je-auto' },
+      { titel: ['Je legt uit waarom een vliegtuig vliegt, hoe een drone stil hangt en wat de automatische piloot doet', 'You explain why an aeroplane flies, how a drone hovers and what the autopilot does'], hoofdstuk: '29-17', les: 'app-de-automatische-piloot' },
       { titel: ['Je rekent met decibel, spectrum, filters, bandbreedte en de grens van Shannon', 'You calculate with decibels, spectrum, filters, bandwidth and Shannon’s limit'], hoofdstuk: '29-11', les: 'app-vak-beeld-in-blokjes' },
     ],
     vragen: {
@@ -547,6 +548,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '29-10': ['Wat zit er allemaal in je telefoon, en hoe werkt het samen?', 'What is inside your phone, and how does it work together?'],
       '29-11': ['Hoe reken je uit wat een signaal doet, en hoeveel er door een verbinding kan?', 'How do you work out what a signal does, and how much a connection can carry?'],
       '29-16': ['Hoe rijdt, remt en beschermt een auto, en hoe praten zijn computers met elkaar?', 'How does a car drive, brake and protect you, and how do its computers talk to each other?'],
+      '29-17': ['Hoe blijft iets dat zwaarder is dan lucht toch in de lucht, en hoe stuur je het?', 'How does something heavier than air stay in the air, and how do you steer it?'],
       '29-15': ['Hoe kijkt een ziekenhuis in je lichaam zonder te opereren, en hoe helpt techniek je oor en hart?', 'How does a hospital look inside your body without operating, and how does technology help your ear and heart?'],
     },
   },

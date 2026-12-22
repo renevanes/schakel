@@ -9,6 +9,9 @@ import type { Words } from './pc-lessen';
 export interface Uitstapje { from: string; card: number; to: string; p: Words }
 
 export const UITSTAPJES: Uitstapje[] = [
+  /* Vliegen naar Zelf apparaten maken en Netwerk (22 dec 2026). */
+  { from: 'app-hoe-een-drone-stil-hangt', card: 3, to: 'verhaal-sensoren-regelen',
+    p: ['Meten, vergelijken en bijsturen doet ook de thermostaat thuis, alleen veel trager. In Zelf apparaten maken zie je hoe je zo’n regel zelf bedenkt en instelt.', 'Measuring, comparing and adjusting is what the thermostat at home does too, only much more slowly. In Making your own devices you see how to think up and set such a rule yourself.'] },
   /* De auto van binnen naar AI (20 dec 2026). */
   { from: 'app-radar-en-cameras-in-de-auto', card: 1, to: 'ai-plaatjes-herkennen',
     p: ['Een camera in de auto herkent borden en lijnen met een neuraal netwerk. Dat leerde van miljoenen foto’s van wegen, elk met het goede antwoord erbij.', 'A camera in the car recognises signs and lines with a neural network. It learned from millions of photos of roads, each with the right answer attached.'] },
