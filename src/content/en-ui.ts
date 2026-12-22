@@ -2974,6 +2974,8 @@ export const ui: Record<string, string> = {
   'Zoek kortere lessen': "Find shorter lessons",
   'Zoek makkelijkere lessen': "Find easier lessons",
   'Zoek iets anders': "Find something different",
+  'Open het proefje': "Open the experiment",
+  'Laat er een plaatje bij zien': "Show a picture with it",
   'Vraag het Sam': "Ask Sam",
   'Tik voor de chat of sleep Sam naar een andere plek.': "Tap to chat or drag Sam to another spot.",
   'Verplaats Sam met de pijltjestoetsen. Met Home zet je Sam terug.': "Move Sam with the arrow keys. Press Home to reset the position.",

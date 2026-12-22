@@ -1,7 +1,7 @@
 import { focusTextField, textFocusTarget } from './text-focus';
 /** Sam biedt ingebouwde lestips. De AI-chat verschijnt pas met een ingestelde chatserver. */
 import config from './buddy-config.json';
-import { answerHtml, forServer, lesRegels, lessonOffer, newSession, pageSummary, type Doel, type LessonSpot, type Turn } from './buddy-core';
+import { answerHtml, forServer, leesBeeld, lesRegels, lessonOffer, newSession, pageSummary, type Doel, type LessonSpot, type Turn } from './buddy-core';
 import { lang, t } from './i18n';
 import { samPortrait, samTip } from './sam';
 import { moveSam } from './sam-position';
@@ -11,7 +11,8 @@ import { tile } from './bibliotheek';
 import { libraryBase } from './bibliotheek-index';
 import { startTour } from './rondleiding';
 import { C, levelFor, loadBouwLessen, view } from './shared';
-import { readLessonAddress } from './lesson-links';
+import { lessonHref, readLessonAddress } from './lesson-links';
+import { loadLessonArt } from './item-art';
 
 const KEY = 'schakel.maatje';
 const OK_KEY = 'schakel.maatje.ok';
@@ -205,6 +206,25 @@ export function mountBuddy(): void {
     c.onclick = () => { toggle(false, false); startTour(); };
   }
 
+  /** Uitleg met beeld: de tekening uit de les die bij het antwoord past, met de weg naar het proefje. Is er geen tekening, dan blijft het bij de tekst. */
+  function picture(turn: Turn, box: HTMLElement) {
+    const les = (slug: string) => libraryBase(C).find((i) => i.href === '#' + slug && i.soort === 'kijken');
+    const b = leesBeeld(turn.beeld, (slug) => !!les(slug)), item = b && les(b.slug);
+    if (!b || !item) return;
+    const spot = el(box, 'div', 'buddy-beeld');
+    void loadLessonArt().then((a) => {
+      /* Het antwoord van de server kiest alleen welke les het is; wat er op het scherm komt, is de inhoud van die les zelf. */
+      const art = a.lessonArt(item.slug, b.kaart);
+      if (!art || !spot.isConnected) { spot.remove(); return; }
+      spot.innerHTML = art;
+      const link = el(el(spot, 'p', '', t('Uit de les ')), 'a', '', item.title) as HTMLAnchorElement, go = el(spot, 'a', 'btn') as HTMLAnchorElement;
+      link.href = item.href;
+      go.innerHTML = icon('play') + t('Open het proefje');
+      go.href = lessonHref(item.slug, 'probeer');
+      toEnd();
+    }).catch(() => spot.remove());
+  }
+
   /** Lesadvies: elke les die Sam noemt wordt een tegel, met Sams reden erbij. Een adres dat niet bestaat blijft gewone tekst. */
   function adviceHtml(text: string): string {
     const items = libraryBase(C), find = (adres: string) => items.find((i) => i.href === '#' + adres);
@@ -285,14 +305,14 @@ export function mountBuddy(): void {
     for (const turn of state.beurten) {
       const box = el(log, 'div', 'buddy-msg buddy-' + turn.rol);
       if (turn.rol === 'kind') box.textContent = turn.tekst;
-      else { const body = el(box, 'div', ''); body.innerHTML = turn.doel === 'advies' ? adviceHtml(turn.tekst) : answerHtml(turn.tekst); if (body.querySelector('.lesson-row')) box.classList.add('buddy-lessen'); verdict(turn, box); }
+      else { const body = el(box, 'div', ''); body.innerHTML = turn.doel === 'advies' ? adviceHtml(turn.tekst) : answerHtml(turn.tekst); if (body.querySelector('.lesson-row')) box.classList.add('buddy-lessen'); picture(turn, box); verdict(turn, box); }
     }
     /* Onder het laatste antwoord: doorvragen met één tik. */
     if (state.beurten.length && !offer && !busy && state.beurten[state.beurten.length - 1].rol === 'maatje') {
       const box = log.lastElementChild as HTMLElement, one = (s: string) => ({ label: s, question: s });
       if (doel === 'advies') { if (box.classList.contains('buddy-lessen')) chipRow(box, [one(t('Zoek kortere lessen')), one(t('Zoek makkelijkere lessen')), one(t('Zoek iets anders'))]); }
       else if (doel) chipRow(box, [one(t('Geef een hint')), one(t('Vertel het antwoord')), one(t('Een andere vraag'))]);
-      else practiceChip(chipRow(box, [one(t('Leg het makkelijker uit')), one(t('Geef een voorbeeld'))]), t('Stel me oefenvragen over wat je net uitlegde.'));
+      else practiceChip(chipRow(box, [one(t('Leg het makkelijker uit')), one(t('Geef een voorbeeld')), one(t('Laat er een plaatje bij zien'))]), t('Stel me oefenvragen over wat je net uitlegde.'));
     }
     /* Geopend in een les: Sam stelt eerst voor die les (of de stap waar je bent) uit te leggen. Ook na een eerder gesprek. */
     if (offer && !busy) {
@@ -340,17 +360,17 @@ export function mountBuddy(): void {
       const context = pageContext(), les = taak ? taak.les : lessonHash(), niveau = levelFor(readLessonAddress(les ?? '').base);
       const asked = state.beurten.filter((b) => b.rol === 'kind').slice(taak?.doel === 'advies' ? -5 : -2).map((b) => b.tekst).join(' ');
       /* De passende lessen zoekt de site zelf uit. Lukt dat niet, dan antwoordt Sam zonder. */
-      const kennis = await Promise.all([import('./sam-lessen'), loadBouwLessen()]).then(([m]) => m.lesKennis(C, asked, les, niveau, taak?.doel === 'advies' ? 25 : 12)).catch(() => ({ lessen: [], lestekst: '' }));
+      const kennis = await Promise.all([import('./sam-lessen'), loadBouwLessen()]).then(([m]) => m.lesKennis(C, asked, les, niveau, taak?.doel === 'advies' ? 25 : 12)).catch(() => ({ lessen: [], lestekst: '', lesadres: '' }));
       const res = await fetch(buddyUrl + '/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ taal: lang, sessie: sessieNu, ...context, ...kennis, doel: taak?.doel ?? 'vraag', niveau, beurten: forServer(state.beurten) }),
       });
-      const data = await res.json().catch(() => ({})) as { id?: string; antwoord?: string; fout?: string };
+      const data = await res.json().catch(() => ({})) as { id?: string; antwoord?: string; beeld?: string; fout?: string };
       if (!res.ok || !data.antwoord) throw Error(data.fout ?? 'fout');
       /* Intussen een nieuw gesprek begonnen: dit antwoord hoort daar niet bij. */
       if (state.sessie !== sessieNu) return;
-      state.beurten.push({ rol: 'maatje', tekst: data.antwoord, id: data.id, ...(taak ? { doel: taak.doel } : {}) });
+      state.beurten.push({ rol: 'maatje', tekst: data.antwoord, id: data.id, ...(taak ? { doel: taak.doel } : {}), ...(data.beeld ? { beeld: data.beeld } : {}) });
       save();
       busy = false;
       draw();
