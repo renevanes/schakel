@@ -24,26 +24,35 @@ export function plain(text: string, content?: Content): string {
 
 const SITE: Record<'nl' | 'en', string[]> = {
   nl: [
-    'Schakel is een gratis leerplatform waarmee je snapt hoe techniek werkt, voor iedereen vanaf 8 jaar: hoe een computer rekent (van één lampje tot een eigen computer), hoe AI leert, hoe een netwerk werkt en hoe je een pc samenstelt, plus bordjes als de micro:bit, Pico en ESP32.',
-    'Menu onderaan: Start (#start, met Begin met een vraag: geïllustreerde vragen die direct de bijbehorende les openen), Lessen (#leren, de leerpaden: Computer bouwen #pad-computer met alle lessen per hoofdstuk, en de paden Hoe AI werkt, Programmeren, Robots, Sensoren en slim huis, Pico op het prikbord, ESP32, Pc samenstellen, Hoe apparaten werken, Netwerk en internet, Beveiliging en Ruimtevaart; elke les heeft een status: bezig, klaar of echt gebouwd), Bestellen (#bestellen, de onderdelen en je bestellijst), Begrippen (#begrippen, het woordenboek) en Meer (#meer: Mijn voortgang #voortgang, Mijn bouwprofiel #account, Wat is er nieuw #nieuw, Over Schakel #over, Bouwtest #bouwtest).',
-    'Een les staat op #les-<nummer>. Een les loopt in vaste fasen: Doel, Theorie, Probeer, Voorspel, Bouw, Test, Snap en Verder. Bij Doel kies je Rustig (alle uitleg) of Snel (uitleg overslaan, de vraag blijft). Een stappenstrook bovenaan laat zien waar je bent. Oefenen bij een les staat op #oefenen-<nummer>. Een theoriemodule staat op #theorie-<naam>. Het proefbord, waar je zelf vrij bouwt, staat op #proefbord.',
-    'Voortgang blijft op het toestel. Met een overzetcode (Meer, Mijn voortgang) neem je je voortgang mee naar een ander toestel. De site werkt ook zonder internet en als Android-app.',
+    'Schakel is een gratis leerplatform waarmee je snapt hoe techniek werkt, voor iedereen vanaf 8 jaar. De paden staan hieronder.',
+    'Menu onderaan: Start (#start), Lessen (#leren, alle paden en lessen, met zoeken en filters), Bestellen (#bestellen, de onderdelen en je bestellijst), Begrippen (#begrippen, het woordenboek) en Meer (#meer: Mijn voortgang #voortgang, Mijn bouwprofiel #account, Weergave en leesbaarheid #weergave, Sam en voorlezen #sam, Wat is er nieuw #nieuw, Bronnen #bronnen, Over Schakel #over).',
+    'Een les heeft vijf fasen: Uitleg, Proberen, Bouwen (of Programmeren of Maken), Testen en Klaar. Bovenin een les kies je hoe de uitleg klinkt: Gewone woorden, Met vakwoorden of Technisch. Een bouwles staat op #les-<nummer>, een theoriemodule op #theorie-<naam>. Het proefbord, waar je zelf vrij bouwt, staat op #proefbord. Het eigen scherm van Sam staat op #chat.',
+    'Voortgang blijft op het toestel. Met een overzetcode (Meer, Mijn voortgang) of een account neem je je voortgang mee naar een ander toestel. De site werkt ook zonder internet en als Android-app; Sam zelf werkt alleen met internet.',
   ],
   en: [
-    'Schakel is a free learning platform where you understand how technology works, for everyone aged 8 and up: how a computer calculates (from one light to your own computer), how AI learns, how a network works and how to put together a PC, plus boards like the micro:bit, Pico and ESP32.',
-    'Menu at the bottom: Start (#start, with Start with a question: illustrated questions that open the relevant lesson), Lessons (#leren, the learning paths: Build a computer #pad-computer with all lessons per chapter, and the paths How AI works, Programming, Robots, Sensors and smart home, Pico on the board, ESP32, Build a PC, How devices work and Networks and safety; every lesson has a status: in progress, done or built for real), Order (#bestellen, the parts and your shopping list), Words (#begrippen, the dictionary) and More (#meer: My progress #voortgang, My builder profile #account, What is new #nieuw, About Schakel #over, Build test #bouwtest).',
-    'A lesson lives at #les-<number>. A lesson has fixed phases: Goal, Theory, Try, Predict, Build, Test, Understand and Next. At Goal you pick Calm (all explanations) or Fast (skip the explanations, the question stays). A step strip at the top shows where you are. Practice for a lesson is at #oefenen-<number>. A theory module is at #theorie-<name>. The test board, where you build freely, is at #proefbord.',
-    'Progress stays on the device. With a transfer code (More, My progress) you take your progress to another device. The site also works offline and as an Android app.',
+    'Schakel is a free learning platform where you understand how technology works, for everyone aged 8 and up. The paths are listed below.',
+    'Menu at the bottom: Start (#start), Lessons (#leren, all paths and lessons, with search and filters), Order (#bestellen, the parts and your shopping list), Words (#begrippen, the dictionary) and More (#meer: My progress #voortgang, My builder profile #account, Display and readability #weergave, Sam and reading aloud #sam, What is new #nieuw, Sources #bronnen, About Schakel #over).',
+    'A lesson has five phases: explanation, try it, build (or program or make), test and done. At the top of a lesson you choose how the explanation sounds: plain words, with technical terms, or technical. A building lesson lives at #les-<number>, a theory module at #theorie-<name>. The test board, where you build freely, is at #proefbord. Sam has a screen of its own at #chat.',
+    'Progress stays on the device. With a transfer code (More, My progress) or an account you take your progress to another device. The site also works offline and as an Android app; Sam itself only works online.',
   ],
 };
 
+/** Een pad met de titels van zijn hoofdstukken, voor het overzicht in de kennis. */
+export interface PadKennis { key: string; title: string; sub: string; hoofdstukken: string[] }
+
 /** Alle kennis in één tekst. De volgorde ligt vast, zodat de chatserver hem goedkoop kan hergebruiken (prompt caching). */
-export function knowledge(content: Content, lang: 'nl' | 'en'): string {
+export function knowledge(content: Content, lang: 'nl' | 'en', paden: PadKennis[] = []): string {
   const p = (s: string) => plain(s, content);
   const en = lang === 'en';
   const out: string[] = ['# ' + (en ? 'About the site' : 'Over de site'), ...SITE[lang], ''];
 
-  out.push('# ' + (en ? 'Chapters' : 'Hoofdstukken'));
+  if (paden.length) {
+    out.push('# ' + (en ? 'All paths and what is in them' : 'Alle paden en wat erin staat'));
+    for (const x of paden) out.push('- [' + p(x.title) + '](#pad-' + x.key + '): ' + p(x.sub) + '. ' + (en ? 'Parts: ' : 'Delen: ') + x.hoofdstukken.map(p).join('; '));
+    out.push('');
+  }
+
+  out.push('# ' + (en ? 'Chapters with building lessons' : 'Hoofdstukken met bouwlessen'));
   for (const c of content.chapters) out.push('- ' + c.id + '. ' + p(c.title) + ': ' + p(c.sub));
   out.push('');
 
