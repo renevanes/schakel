@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.90",
+    "date": "2026-12-22",
+    "changes": [
+      "Sam helpt je kiezen wat je gaat leren: tik op Zoek lessen voor mij, vertel wat je wilt snappen en je krijgt een paar lessen die passen, met de reden erbij.",
+      "Op een telefoon ging een vraag aan Sam soms niet weg als je op Stuur tikte. Dat werkt nu altijd.",
+      "Van een lang antwoord van Sam zie je nu eerst het begin."
+    ]
+  },
+  {
     "version": "1.89",
     "date": "2026-12-22",
     "changes": [
