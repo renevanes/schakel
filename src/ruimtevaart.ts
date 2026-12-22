@@ -2,6 +2,8 @@
  * Het pad Ruimtevaart, hoofdstuk Naar de ruimte en terug: de proefjes bij de kijklessen. Het lesscherm zelf is
  * renderKijkLesson uit pc.ts; de lessen staan in src/lessen/ruimtevaart/, de gegevens van de proefjes in content/ruimtevaart-*.ts.
  */
+import { proefSpellen } from './proef-spel';
+import { MAAN_PROEVEN } from './content/maan-proeven';
 import {
   AFTELLEN, AFTELLEN_START, BAAN_KEUZES, BAAN_RONDES, GPS_KEUZES, GPS_RONDES, ISS_RIJEN, LANDEN, LANDEN_START,
   RAKET_DELEN, RAKET_RIJEN, RUIMTE_CHAPTER, RUIMTE_LESSONS, SAT_BANEN, SAT_RIJEN, SIGNAAL_KEUZES, SIGNAAL_RONDES,
@@ -44,12 +46,13 @@ const WIDGETS: Record<string, Widget> = {
   'ruimte-meten': matchWidget(OGEN_RIJEN, () => OGEN.map(w)),
   'ruimte-puin': keuzeRondes(PUIN_RONDES.length, (i) => t('Puin op {km} kilometer hoogte. Hoe lang blijft het ongeveer hangen?').replace('{km}', num(PUIN_RONDES[i].km)), (i) => PUIN_RONDES[i].goed, PUIN_KEUZES.map((_, i) => i), (v) => w(PUIN_KEUZES[v]),
     t('Hoe hoger, hoe dunner de lucht die het afremt.'), () => t('Goed.'), t('Klaar: laag ruimt de lucht het puin op, hoog blijft het eeuwen hangen.')),
+  ...proefSpellen(MAAN_PROEVEN),
   'ruimte-terug': orderWidget(TERUG, TERUG_START, () => t('Goed: eerst remmen met de motor, dan remt de lucht, en parachutes doen het laatste stuk.')),
 };
 
 const RUIMTE_SET: KijkSet = {
   lessons: RUIMTE_LESSONS, chapter: RUIMTE_CHAPTER, home: '#pad-ruimtevaart', widgets: WIDGETS,
   cover: () => '',
-  end: t('Je weet nu hoe een raket omhoog komt, waarom een baan vallen is, hoe satellieten je plek bepalen en hoe een rover zelf op Mars landt. Je weet hoe satellieten het weer en de aarde meten, waarom ruimtepuin gevaarlijk is en hoe een capsule terugkomt. En je weet hoe telescopen uit zwak licht halen wat er ver weg in het heelal is.'),
+  end: t('Je weet nu hoe een raket omhoog komt, waarom een baan vallen is, hoe satellieten je plek bepalen en hoe een rover zelf op Mars landt. Je weet hoe satellieten het weer en de aarde meten, waarom ruimtepuin gevaarlijk is en hoe een capsule terugkomt. Je kent de weg terug naar de Maan en weet wat een zonnestorm doet. En je weet hoe telescopen uit zwak licht halen wat er ver weg in het heelal is.'),
 };
 export const renderRuimteLesson = (slug: string): void => renderKijkLesson(RUIMTE_SET, slug);

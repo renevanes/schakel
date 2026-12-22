@@ -195,6 +195,7 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   '38-1': 'nasa-basics nasa-rockets',
   '38-2': 'nasa-ems openstax-physics',
   '38-4': 'knmi copernicus esa-puin',
+  '38-5': 'planetary-artemis2 nasa-maanijs noaa-zonnestorm knmi-noorderlicht',
   '38-3': 'nasa-basics nasa-rockets',
   /* Wiskunde achter techniek */
   '45': 'mactutor openstax-prealgebra',
@@ -397,6 +398,11 @@ export const LES_BRONNEN: Record<string, string[]> = lijst({
   'ruimte-het-weer-van-boven': 'knmi',
   'ruimte-de-aarde-opmeten': 'copernicus',
   'ruimte-ruimtepuin': 'esa-puin',
+  'ruimte-raketten-die-landen': 'contrary-hergebruik',
+  'ruimte-rond-de-maan-met-artemis': 'planetary-artemis2',
+  'ruimte-ijs-op-de-maan': 'nasa-maanijs',
+  'ruimte-zonnestormen': 'noaa-zonnestorm',
+  'ruimte-poollicht': 'knmi-noorderlicht noaa-poollicht',
   /* Wiskunde achter techniek */
   'wis-machten-van-tien': 'si-prefixes',
   'wis-logaritmen': 'mactutor-napier',

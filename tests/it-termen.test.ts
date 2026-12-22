@@ -65,6 +65,12 @@ describe('woorden met twee betekenissen', () => {
       expect(KIJK_TERMS[slug][3].split(' '), slug + ' (en)').toContain(id);
     }
   });
+  it('leest basis alleen als pootje van een transistor waar het over transistors gaat', () => {
+    const met = Object.keys(KIJK_TERMS).filter((slug) => KIJK_TERMS[slug].some((x) => x.split(' ').includes('basis')));
+    expect(met.sort()).toEqual(['app-versterker', 'diep-zo-maak-je-een-transistor', 'geschiedenis-van-transistor-tot-chip', 'vak-de-transistor-als-versterker', 'verhaal-schakelaartjes']);
+    expect(found('Een basis bij het ijs. Je krijgt rechten op basis daarvan.')).toEqual([]);
+    expect(found('Een klein stroompje in de basis.')).toContain('basis');
+  });
   it('maakt gewone woordgroepen niet aantikbaar', () => {
     expect(found('Het model kiest op basis van wat het las. Koppel alle vier de lampjes. Een bal stuitert. Dezelfde klant komt terug.')).toEqual([]);
     expect(found('Fetch an instruction and carry it out. Wait a bit longer. Zipping packs without loss. Pylons carry it far. A guitar string vibrates. Every key has a value.', 'en')).toEqual([]);

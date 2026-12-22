@@ -658,6 +658,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je rekent uit hoe ver een satelliet is en zet een landing op Mars op volgorde', 'You work out how far away a satellite is and put a landing on Mars in order'], hoofdstuk: '38-1', les: 'ruimte-landen-op-mars' },
       { titel: ['Je leest uit sterlicht hoe heet een ster is en vindt een planeet aan een klein schaduwtje', 'You read from starlight how hot a star is and find a planet from a small shadow'], hoofdstuk: '38-2', les: 'ruimte-planeten-bij-andere-sterren' },
       { titel: ['Je kiest de goede satelliet voor het weer en weet hoe een capsule heelhuids terugkomt', 'You choose the right satellite for the weather and know how a capsule comes back in one piece'], hoofdstuk: '38-4', les: 'ruimte-terug-door-de-dampkring' },
+      { titel: ['Je legt uit hoe een raket landt, waarom er bij het ijs op de Maan gebouwd wordt en waar poollicht vandaan komt', 'You explain how a rocket lands, why people want to build near the ice on the Moon and where the northern lights come from'], hoofdstuk: '38-5', les: 'ruimte-poollicht' },
       { titel: ['Je rekent uit wat een reis naar Mars kost aan snelheid, tijd en stroom', 'You work out what a journey to Mars costs in speed, time and power'], hoofdstuk: '38-3', les: 'ruimte-reken-stroom-ver-van-de-zon' },
     ],
     vragen: {
@@ -665,6 +666,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '38-1': ['Hoe komt iets de ruimte in, blijft het daar, en hoe praten we ermee?', 'How does something get into space, stay there, and how do we talk to it?'],
       '38-2': ['Hoe zie je wat er ver weg in het heelal is, als je er nooit kunt komen?', 'How do you see what is far away in the universe, if you can never get there?'],
       '38-4': ['Wat zie je van boven van de aarde, en hoe kom je er weer veilig op terug?', 'What do you see of the Earth from above, and how do you get back onto it safely?'],
+      '38-5': ['Hoe komen mensen weer bij de Maan, wat zoeken ze daar, en wat doet de zon onderweg?', 'How do people get to the Moon again, what are they looking for there, and what does the Sun do along the way?'],
       '38-3': ['Hoeveel snelheid, tijd en stroom kost een reis door de ruimte, en hoe reken je dat uit?', 'How much speed, time and power does a journey through space cost, and how do you work it out?'],
     },
   },
