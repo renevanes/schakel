@@ -3,11 +3,12 @@ import { VOORBEELDEN, vanVoorbeeld } from '../src/modellenlab-core';
 import { MAX_UITLEG, STAPPEN, type Bank } from '../src/modellenlab-gemeen';
 import { GETAL } from '../src/modellenlab-getal';
 import { NAAM } from '../src/modellenlab-naam';
+import { PRAAT } from '../src/modellenlab-praat';
 import { SOORT } from '../src/modellenlab-soort';
 
 describe('Modellenlab: de uitleg over de fout', () => {
   it('elk voorbeeld van elke werkbank heeft fouten die kleiner worden door te trainen', () => {
-    for (const b of [GETAL, SOORT, NAAM] as unknown as Bank[]) for (const v of b.voorbeelden) {
+    for (const b of [GETAL, SOORT, NAAM, PRAAT] as unknown as Bank[]) for (const v of b.voorbeelden) {
       const f = b.fouten(v.maak()), begin = f.verloop[0][1], eind = f.verloop[f.verloop.length - 1][1];
       expect(f.rijen.length, v.sleutel).toBeGreaterThan(5);
       expect(f.rijen.length, v.sleutel).toBeLessThanOrEqual(MAX_UITLEG);
@@ -23,6 +24,6 @@ describe('Modellenlab: de uitleg over de fout', () => {
     expect(f.stappen).toBe(5);
   });
   it('elke stap behalve trainen heeft een zin over de werkbank zelf', () => {
-    for (const b of [GETAL, SOORT, NAAM]) for (const s of STAPPEN) if (s !== 'trainen') expect(b.uitleg(s)).toMatch(/\.$/);
+    for (const b of [GETAL, SOORT, NAAM, PRAAT]) for (const s of STAPPEN) if (s !== 'trainen') expect(b.uitleg(s)).toMatch(/\.$/);
   });
 });

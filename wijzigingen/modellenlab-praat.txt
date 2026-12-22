@@ -1,0 +1,2 @@
+In het Modellenlab maak je nu ook een klein tekstmodel dat praat: je geeft het vragen en antwoorden, traint het op je eigen toestel en praat ermee.
+Onder de motorkap van het tekstmodel zie je op welke woorden het let, welke getallen elk woord heeft en wat er gebeurt als je een onderdeel uitzet.

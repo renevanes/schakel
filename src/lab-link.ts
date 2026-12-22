@@ -12,7 +12,9 @@ export const NAAR_LAB: Record<string, () => [adres: string, tekst: string]> = {
   'ai-groei-een-kans': () => ['nieuw/soort', t('Kies zelf twee soorten en laat een model zeggen hoe zeker het is.')],
   'ai-groei-een-bocht': () => ['proef/recht-of-bocht', t('Wanneer is een rechte grens niet genoeg? Voorspel het en probeer het uit.')],
   'ai-groei-namen': () => ['nieuw/naam', t('Geef het model je eigen woorden en kijk welke namen het verzint.')],
-  'ai-eindproject': () => ['', t('In het lab maak je ook modellen die een getal voorspellen, soorten herkennen of namen verzinnen.')],
+  'ai-een-taalmodel': () => ['nieuw/praat', t('Maak een klein tekstmodel van je eigen vragen en antwoorden, en praat ermee.')],
+  'ai-aandacht': () => ['nieuw/praat', t('Train zelf een tekstmodel en kijk onder de motorkap op welke woorden het let.')],
+  'ai-eindproject': () => ['', t('In het lab maak je ook modellen die een getal voorspellen, soorten herkennen, namen verzinnen of praten.')],
 };
 export function labLink(slug: string): string {
   const l = NAAR_LAB[slug]?.();
