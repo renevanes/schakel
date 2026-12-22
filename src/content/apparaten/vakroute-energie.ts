@@ -5,6 +5,9 @@
  */
 
 /* ---------- De gegevens van de proefjes ---------- */
+/** Stroom en spanning uit de maat: werkelijk vermogen (watt) en blindvermogen (var). De kabel draagt √(p² + q²) voltampère. */
+export const SCHIJN_RONDES: { p: number; q: number }[] = [{ p: 800, q: 600 }, { p: 300, q: 400 }, { p: 1200, q: 500 }, { p: 800, q: 0 }];
+export const SCHIJN_KEUZES = [500, 800, 1000, 1300, 1700];
 /** Accu doorrekenen. wh: a volt × b milliampère-uur; uur: a wattuur ÷ b watt; laad: a milliampère-uur ÷ b ampère. */
 export type VakAccuRonde = { soort: 'wh' | 'uur' | 'laad'; a: number; b: number };
 export const VAK_ACCU_RONDES: VakAccuRonde[] = [

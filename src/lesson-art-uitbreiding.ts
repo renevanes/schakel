@@ -92,6 +92,9 @@ const EERSTE: Record<string, Art[]> = {
     [['Go werd tien jaar eerder gehaald dan verwacht.', 'Go was reached ten years earlier than expected.'],
       line('M20 80H228', 'w') + [2015, 2016, 2025].map((j, i) => line('M' + [40, 70, 200][i] + ' 74V86', 'w') + tx([40, 70, 200][i], 104, String(j), 'mid tiny')).join('') +
       tag(150, 30, 80, L('verwacht', 'expected')) + tag(30, 30, 80, L('gehaald', 'reached'), 'code') + arrow(70, 52, 70, 72) + arrow(190, 52, 200, 72)],
+    [['Van buiten een machine, van binnen een mens.', 'A machine on the outside, a person on the inside.'],
+      dot(120, 18, 'part', 9) + line('M120 27V44M120 34L96 44', 'w') + box(70, 46, 100, 6, 'chip', 2) + box(70, 54, 100, 54, 'paper', 4) + dot(104, 72, 'hot', 8) + line('M104 80V98H124M104 86L122 78', 'w') +
+      [0, 1].map((i) => dot(144 + i * 14, 80 + i * 12, 'w', 7)).join('') + tag(4, 70, 58, L('schaker', 'player')) + arrow(62, 78, 92, 74)],
   ],
   'ai-leer-een-cijfer': [
     [['Zeventigduizend cijfers van 28 bij 28 vakjes.', 'Seventy thousand digits of 28 by 28 squares.'],

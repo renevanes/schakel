@@ -245,6 +245,9 @@ export const UITBREIDING_ENERGIE: Record<string, Art[]> = {
       line('M14 60H226', 'w fine') + line('M14 40Q60 30 90 50T130 90T170 50T226 30', 'sig') + box(104, 60, 50, 36, 'hot', 2)],
     [['Een dag vooraf schatten, vandaag bijsturen.', 'Estimate a day ahead, adjust today.'],
       tag(20, 48, 80, L('morgen', 'tomorrow'), 'paper') + arrow(104, 59, 136, 59) + tag(140, 48, 80, L('vandaag', 'today'), 'hot')],
+    [['De ovenklok telt de trillingen en loopt zes minuten achter.', 'The oven clock counts the vibrations and runs six minutes slow.'],
+      wave(14, 60, 70, 16, 3) + arrow(90, 60, 110, 60) + box(116, 34, 52, 50, 'paper', 4) + tx(142, 64, '12:00', 'mid small') + box(180, 34, 52, 50, 'part', 4) + tx(206, 64, '12:06', 'mid small') +
+      tx(142, 100, L('oven', 'oven'), 'mid tiny') + tx(206, 100, L('echte tijd', 'real time'), 'mid tiny')],
   ],
   'app-zonnestroom-over-dag-en-jaar': [
     [['Per wattpiek ongeveer 0,9 kilowattuur per jaar.', 'Per watt-peak about 0.9 kilowatt-hours per year.'],

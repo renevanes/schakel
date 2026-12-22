@@ -46,6 +46,8 @@ export const PROGRAMMEREN_ART: Record<string, Art[]> = {
       line(14, 76, 230, 76, 'w') + ([['COBOL', 1959, 24], ['C', 1972, 68], ['Python', 1991, 126], ['Rust', 2015, 200]] as [string, number, number][]).map(([n, j, x], i) => dot(x, 76) + label(x - 20, i % 2 ? 24 : 40, 40, 18, n) + line(x, i % 2 ? 42 : 58, x, 71) + kop(x, 94, String(j))).join('')],
     [['Onthouden, kiezen, herhalen en een naam geven zitten onder elke taal.', 'Remembering, choosing, repeating and naming sit underneath every language.'],
       ['Python', 'Java', 'C', 'Rust'].map((n, i) => label(10 + i * 56, 14, 52, 24, n)).join('') + [[L('onthouden', 'remember')], [L('kiezen', 'choose')], [L('herhalen', 'repeat')], [L('naam', 'name')]].map(([n], i) => label(10 + i * 56, 66, 52, 30, n, 'chip')).join('') + [36, 92, 148, 204].map((x) => arrow(x, 62, x, 42)).join('')],
+    [['Korte woorden voor de chip, software voor de maan en woorden wegen voor het zoeken.', 'Short words for the chip, software for the moon and weighing words for search.'],
+      [['Booth', L('opdrachten', 'instructions')], ['Hamilton', L('maanlanding', 'moon landing')], ['Spärck Jones', L('zoeken', 'search')]].map(([n, s], i) => label(4 + i * 79, 20, 74, 26, n) + arrow(41 + i * 79, 50, 41 + i * 79, 66) + label(4 + i * 79, 70, 74, 26, s, 'chip')).join('')],
   ],
   'prog-taal-de-bekende-talen': [
     [['Python stuurt snelle rekencode aan, zoals voor AI en grafieken.', 'Python controls fast calculating code, such as for AI and graphs.'],

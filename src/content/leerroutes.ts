@@ -588,7 +588,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'opwek-en-net', title: ['Zon, wind en het stroomnet', 'Sun, wind and the power grid'], sub: ['Van centrale en dak tot de slimme meter', 'From power station and roof to the smart meter'],
         vraag: ['Hoe blijft het stroomnet op precies 50 hertz als zon en wind steeds wisselen?', 'How does the power grid stay at exactly 50 hertz when sun and wind keep changing?'],
         eind: ['Je legt uit hoe vraag, aanbod, opslag en de slimme meter samen het net in balans houden.', 'You explain how supply, demand, storage and the smart meter keep the grid balanced together.'],
-        lessen: [['app-het-stroomnet', 'kort'], ['app-het-zonnepaneel', 'kort'], ['app-de-windmolen', 'volledig'], ['app-zonnestroom-over-dag-en-jaar', 'volledig'], ['app-energie-opslaan', 'volledig'], ['app-vraag-en-aanbod', 'kort'], ['app-de-slimme-meter', 'kort']],
+        lessen: [['app-het-stroomnet', 'kort'], ['app-het-zonnepaneel', 'kort'], ['app-de-windmolen', 'volledig'], ['app-zonnestroom-over-dag-en-jaar', 'volledig'], ['app-energie-opslaan', 'volledig'], ['app-vraag-en-aanbod', 'kort'], ['energie-als-het-net-uitvalt', 'volledig'], ['app-de-slimme-meter', 'kort']],
       },
       {
         id: 'accus-en-huis', title: ['Accu’s en apparaten in huis', 'Batteries and appliances at home'], sub: ['Batterijen, warmtepomp, koelkast en elektrisch rijden', 'Batteries, heat pump, fridge and electric driving'],

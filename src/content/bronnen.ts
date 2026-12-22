@@ -198,6 +198,9 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
 
 /** Bronnen bij één les: een onderzoek dat de les noemt, of de afspraak, meting of maker waar de les over gaat. */
 export const LES_BRONNEN: Record<string, string[]> = lijst({
+  'ai-verhaal-van-schaakcomputer-tot-chatbot': 'history-schaakmachine scientias-99',
+  'prog-taal-een-taal-voor-elke-klus': 'booth hamilton sparck-jones scientias-69',
+  'wis-eenheden-omrekenen': 'nist-meter scientias-100',
   /* Computer bouwen */
   'geschiedenis-magnetische-trommel': 'chm-trommel',
   'geschiedenis-computer-speelt-muziek': 'csirac-muziek csirac-museum',
@@ -246,7 +249,7 @@ export const LES_BRONNEN: Record<string, string[]> = lijst({
   'ai-wereld-de-toeslagenaffaire': 'amnesty-toeslagen',
   'ai-wereld-taken-niet-banen': 'ai-at-work',
   'ai-wereld-nieuw-werk': 'time-kenya',
-  'ai-wereld-stroom-voor-ai': 'iea-ai',
+  'ai-wereld-stroom-voor-ai': 'iea-ai jevons scientias-98',
   'ai-wereld-water-en-grondstoffen': 'ewaste',
   'ai-wereld-de-europese-regels': 'ai-act',
   'ai-wereld-makers-en-auteursrecht': 'auteurswet auteursrecht-nl',
@@ -323,7 +326,9 @@ export const LES_BRONNEN: Record<string, string[]> = lijst({
   'app-de-accu': 'nobel-accu',
   'app-waarom-een-accu-slijt': 'battery-university',
   'app-de-windmolen': 'doe-wind',
-  'app-vraag-en-aanbod': 'tennet',
+  'app-vraag-en-aanbod': 'tennet entsoe-klokken scientias-85',
+  'energie-als-het-net-uitvalt': 'entsoe-uitval ree-uitval scientias-85',
+  'energie-vak-uit-de-maat': 'tennet-blindvermogen scientias-84',
   'app-de-slimme-meter': 'netbeheer-p1',
   'app-stappenmotor-en-servo': 'arduino-servo',
   'app-de-elektrische-fiets-en-auto': 'milieucentraal-auto',
@@ -362,7 +367,7 @@ export const LES_BRONNEN: Record<string, string[]> = lijst({
   'verhaal-ruimtevaart-omhoog': 'nasa-atmosfeer',
   'verhaal-ruimtevaart-race': 'nasa-apollo',
   'ruimte-landen-op-mars': 'nasa-mars',
-  'ruimte-planeten-bij-andere-sterren': 'nasa-exoplaneten',
+  'ruimte-planeten-bij-andere-sterren': 'nasa-exoplaneten roman-microlensing scientias-87',
   'ruimte-het-weer-van-boven': 'knmi',
   'ruimte-de-aarde-opmeten': 'copernicus',
   'ruimte-ruimtepuin': 'esa-puin',

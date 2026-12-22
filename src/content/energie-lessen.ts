@@ -24,11 +24,11 @@ export const ENERGIE_PARTS: { title: Words; sub: Words; first: string; nr?: numb
   { title: ['Warmte', 'Heat'], sub: ['Warmte en temperatuur, geleiding, stroming en straling, isoleren en de warmtepomp', 'Heat and temperature, conduction, convection and radiation, insulating and the heat pump'], first: 'energie-warmte-en-temperatuur', nr: 2 },
   { title: ['Batterijen en accu’s', 'Batteries and rechargeables'], sub: ['Wat er in een batterij gebeurt, de accu, soorten batterijen en waarom een accu slijt', 'What happens inside a battery, the rechargeable battery, kinds of batteries and why a battery wears out'], first: 'app-wat-er-in-een-batterij-gebeurt', nr: 3 },
   { title: ['Stroom in huis', 'Power at home'], sub: ['Watt en kilowattuur, het stopcontact, veilig met stroom en de oplader', 'Watts and kilowatt-hours, the socket, safety with electricity and the charger'], first: 'app-watt-en-kilowattuur', nr: 4 },
-  { title: ['Zon, wind en het stroomnet', 'Sun, wind and the power grid'], sub: ['Het stroomnet, zonnepanelen, windmolens, energie opslaan, het net in balans en de slimme meter', 'The power grid, solar panels, wind turbines, storing energy, a balanced grid and the smart meter'], first: 'app-het-stroomnet', nr: 5 },
+  { title: ['Zon, wind en het stroomnet', 'Sun, wind and the power grid'], sub: ['Het stroomnet, zonnepanelen, windmolens, energie opslaan, het net in balans, een grote storing en de slimme meter', 'The power grid, solar panels, wind turbines, storing energy, a balanced grid, a big failure and the smart meter'], first: 'app-het-stroomnet', nr: 5 },
   { title: ['Magneten en motoren', 'Magnets and motors'], sub: ['Hoe stroom een magneet maakt, hoe een motor draait, hoe een dynamo stroom maakt, hoe een motor precies naar een stand gaat en hoe een elektrische fiets en auto rijden', 'How current makes a magnet, how a motor turns, how a dynamo makes electricity, how a motor goes exactly to a position and how an e-bike and an electric car run'], first: 'app-stroom-maakt-een-magneet', nr: 6 },
   { title: ['Energie thuis', 'Energy at home'], sub: ['Waar de energie in huis blijft, stroom die stiekem wegloopt, wat een apparaat kost, verwarmen met gas en warm water', 'Where the energy at home goes, electricity that quietly slips away, what an appliance costs, heating with gas and hot water'], first: 'energie-energie-in-huis', nr: 8 },
   { title: ['Water in huis', 'Water at home'], sub: ['Waar kraanwater vandaan komt, waarom het uit de kraan spuit, hoeveel water je gebruikt, waar het daarna heen gaat en hoeveel energie water kost', 'Where tap water comes from, why it gushes from the tap, how much water you use, where it goes afterwards and how much energy water costs'], first: 'energie-drinkwater-maken', nr: 9 },
-  { title: ['Energie uitgerekend', 'Energy worked out'], sub: ['Een accu doorgerekend, verlies in de draad, een motor regelen en het beste punt van een zonnepaneel, met de sommen erbij', 'A battery worked out, loss in the wire, controlling a motor and the best point of a solar panel, with the sums included'], first: 'app-vak-accu-doorgerekend', nr: 7 },
+  { title: ['Energie uitgerekend', 'Energy worked out'], sub: ['Een accu doorgerekend, verlies in de draad, een motor regelen, het beste punt van een zonnepaneel en stroom uit de maat, met de sommen erbij', 'A battery worked out, loss in the wire, controlling a motor, the best point of a solar panel and current out of step, with the sums included'], first: 'app-vak-accu-doorgerekend', nr: 7 },
 ];
 
 /* ---------------------------------------------------------------- Gegevens voor de proefjes: Batterijen, Stroom in huis, Zon en wind, Magneten */
@@ -88,6 +88,16 @@ export const BEVEILIG_RONDES: { wat: Words; b: number }[] = [
   { wat: ['Een föhn valt in een wasbak vol water, en er lekt stroom weg door het water.', 'A hairdryer falls into a basin full of water, and current leaks away through the water.'], b: 1 },
 ];
 /** Les Het stroomnet: de stappen in de goede volgorde. */
+/** Les Als het stroomnet uitvalt: het net weer opstarten, in de goede volgorde. */
+export const HERSTART_STAPPEN: Words[] = [
+  ['Een stuwmeer start zonder hulp van het net', 'A reservoir starts without help from the grid'],
+  ['Die stroom gaat naar een grote centrale, die nu ook kan starten', 'That power goes to a big power station, which can now start too'],
+  ['Eén wijk wordt aangesloten', 'One neighbourhood is connected'],
+  ['Om en om: iets meer stroom, weer een wijk erbij', 'In turns: a little more power, another neighbourhood'],
+  ['De losse stukken net worden aan elkaar geknoopt', 'The separate pieces of grid are tied together'],
+];
+export const HERSTART_START = [3, 0, 4, 2, 1];
+
 export const NET_STAPPEN: Words[] = [
   ['De centrale of het windpark maakt stroom', 'The power station or wind farm makes electricity'],
   ['Een transformator zet hem op 380 000 volt', 'A power transformer steps it up to 380,000 volts'],
