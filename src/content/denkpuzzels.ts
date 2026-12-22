@@ -843,6 +843,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['1,4 gram is 0,0014 kilo en 10 kilometer per seconde is 10000 meter per seconde.', '1.4 grams is 0.0014 kilos and 10 kilometres per second is 10000 metres per second.'], ['10000 in het kwadraat is 100 miljoen. Neem daar de helft van en maal 0,0014.', '10000 squared is 100 million. Take half of that and times 0.0014.']],
     uitwerking: ['½ × 0,0014 × 100000000 = 70000 joule, dus 70 kilojoule. Dat is meer dan een auto van 1000 kilo die 40 kilometer per uur rijdt. Daarom is een stukje puin van een centimeter al genoeg om een satelliet kapot te maken.', '½ × 0.0014 × 100000000 = 70000 joules, so 70 kilojoules. That is more than a 1000 kilo car driving at 40 kilometres per hour. That is why a piece of debris of one centimetre is enough to destroy a satellite.'],
   },
+  'ruimtevaart/38-5': {
+    titel: ["Scheppen voor een glas water", "Digging for a glass of water"],
+    vraag: ["Een basis op de Maan heeft elke dag 30 kilo nieuw water nodig. De grond in de donkere krater bestaat voor 6 procent uit water. Hoeveel kilo grond moet je per dag opgraven?", "A base on the Moon needs 30 kilos of new water every day. The soil in the dark crater is 6 percent water. How many kilos of soil must you dig up per day?"],
+    antwoord: 500, eenheid: ["kilo", "kilos"],
+    hints: [["Hoeveel water zit er in 100 kilo grond?", "How much water is there in 100 kilos of soil?"], ["100 kilo grond geeft 6 kilo water. Je hebt er 30 nodig.", "100 kilos of soil give 6 kilos of water. You need 30."]],
+    uitwerking: ["30 ÷ 0,06 = 500 kilo grond. Op de Maan weegt dat maar een zesde: het tilt als 83 kilo op aarde. Toch is dat elke dag een flinke kar vol.", "30 ÷ 0.06 = 500 kilos of soil. On the Moon that weighs only a sixth: it lifts like 83 kilos on Earth. Still, that is a good cartload every day."],
+  },
   /* ---------- Energie en elektriciteit ---------- */
   'energie/42-1': {
     titel: ['Een uur fietsen', 'An hour of cycling'],
