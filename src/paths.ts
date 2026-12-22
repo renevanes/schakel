@@ -92,7 +92,7 @@ export const PATHS: PathDef[] = [
   {
     /* Zes AI-paden (keuze Rene, 21 dec 2026): de oude Verdieping van Hoe AI werkt is nu twee eigen paden. */
     key: 'ai-binnen', title: t('AI van binnen'), sub: t('Hoe een model van binnen rekent: leren, aandacht, denkmodellen en de wiskunde erachter'), icon: 'brain',
-    chapters: [PV['ai-binnen'], AI_TECH_CHAPTER_ID], extraParts: ['17-3', '17-6', '17-7', '17-8', '17-9', '17-10', '17-12', '17-14', '17-17', '17-18'], planned: [],
+    chapters: [PV['ai-binnen'], AI_TECH_CHAPTER_ID], extraParts: ['17-3', '17-6', '17-7', '17-8', '17-9', '17-10', '17-12', '17-14', '17-17', '17-18', '17-19'], planned: [],
     needs: t('Alles kan op het scherm. Je hebt geen spullen nodig.'),
     learn: t('Hoe een netwerk zijn fout meet en leert, hoe een taalmodel woorden als getallen verwerkt en aandacht geeft, en hoe modellen leren spelen, beelden maken, nadenken en veilig blijven.'), after: [],
   },

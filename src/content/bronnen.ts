@@ -120,6 +120,7 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   '17-14': 'clip whisper vlm-blind',
   '17-17': 'toy-models scaling-mono llm-biology',
   '17-18': 'attention lost-middle pagedattention',
+  '17-19': 'nielsen d2l slp3',
   /* AI bouwen en inzetten */
   '48': 'effective-agents hf-llm hai-index',
   '60-1': 'effective-agents ap-ai',

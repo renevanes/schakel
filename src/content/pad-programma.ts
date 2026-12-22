@@ -235,6 +235,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je weet waar een kijkend model goed en slecht in is', 'You know what a looking model is good and bad at'], hoofdstuk: '17-14', les: 'ai-vak-zien-waar-kijken-misgaat' },
       { titel: ['Je weet hoe onderzoekers begrippen en gedachtes in een model terugvinden', 'You know how researchers find concepts and thoughts back in a model'], hoofdstuk: '17-17', les: 'ai-vak-licht-wat-het-oplevert' },
       { titel: ['Je weet waarom lange teksten duur zijn en hoe makers dat oplossen', 'You know why long texts are expensive and how makers solve that'], hoofdstuk: '17-18', les: 'ai-vak-lang-andere-bouwplannen' },
+      { titel: ['Vier eigen modellen, van een rechte lijn tot een taalmodel dat plaatsnamen verzint', 'Four models of your own, from a straight line to a language model that invents place names'], hoofdstuk: '17-19', les: 'ai-groei-namen' },
     ],
     vragen: {
       '47': ['Wat zit er eigenlijk in een AI-model?', 'What is actually inside an AI model?'],
@@ -250,6 +251,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '17-14': ['Hoe kan een taalmodel kijken en luisteren?', 'How can a language model look and listen?'],
       '17-17': ['Hoe kijk je in een model om te zien waarom het iets doet?', 'How do you look inside a model to see why it does something?'],
       '17-18': ['Waarom kost een lange tekst zoveel, en hoe kan het zuiniger?', 'Why does a long text cost so much, and how can it be more economical?'],
+      '17-19': ['Hoe train je een model met meer invoer, een kans, een bocht of taal?', 'How do you train a model with more input, a probability, a bend or language?'],
     },
   },
   'ai-gebruiken': {

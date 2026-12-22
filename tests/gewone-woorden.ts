@@ -427,6 +427,8 @@ export const GEWOON: string[] = [
   'aanliggen', 'algauw', 'autoband', 'baken', 'balises', 'flange', 'flens', 'freight', 'gesnoeid', 'gespannen', 'gigajoule', 'gigajoules', 'gritty', 'haakten', 'hangers', 'hangertjes', 'hogesnelheidslijn', 'hooking', 'interlocked', 'knapt', 'korrelige', 'kruisende', 'machinisten', 'neerslag', 'noodrem', 'obstacle', 'obstakel', 'ongunstigste', 'opstaande', 'pantograph', 'planprogramma', 'precipitation', 'pruned', 'rijweg', 'signaller', 'slippend', 'slipping', 'snows', 'spoorstroomloop', 'stapvoets', 'strijdige', 'stroomafnemer', 'taut', 'tongen', 'treindienstleider', 'treinwiel', 'voedingspunten', 'wapening',
   /* Maak zelf een model (22 dec 2026). */
   'fietsritten', 'kleinste-kwadratenmethode', 'minteken', 'regressie', 'residuals', 'residuen', 'stapgroottes', 'toetsresultaten', 'vastgehouden',
+  /* Modellen die meer kunnen (22 dec 2026). */
+  'bⱼ', 'contour', 'drieën', 'hⱼ', 'justified', 'kwijnende', 'logistic', 'logistische', 'logverlies', 'monotonic', 'monotoon', 'niveaulijn', 'omitted', 'onderleren', 'plaatsvervanger', 'privacyvraag', 'simplification', 'surcharge', 'uitgangssigmoïde', 'vereenvoudiging', 'voorgeschiedenis', 'withering',
 ];
 
 /**
