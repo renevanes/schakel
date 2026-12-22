@@ -60,7 +60,7 @@ describe('organisatiepakket', () => {
   });
 
   it('heeft geen losse vindbare pagina’s en geen lijsten voor de chatserver of de linkcontrole', () => {
-    for (const weg of ['les', 'pad', 'begrip', 'lessen', 'route', 'sitemap.xml', 'robots.txt', 'onderdelen.json', 'startdozen.json', 'kennis-nl.txt', 'kennis-en.txt']) expect(existsSync(join(map, weg)), weg).toBe(false);
+    for (const weg of ['les', 'pad', 'begrip', 'lessen', 'route', 'bronnen', 'sitemap.xml', 'robots.txt', 'onderdelen.json', 'startdozen.json', 'kennis-nl.txt', 'kennis-en.txt']) expect(existsSync(join(map, weg)), weg).toBe(false);
   });
 
   it('werkt ook vanaf een gedeelde schijf: één gewoon script, zonder modules', () => {

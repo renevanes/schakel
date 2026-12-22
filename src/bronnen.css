@@ -1,0 +1,13 @@
+/* Bronnen: de index, één bron, en de bronnen bij een hoofdstuk of les (src/bronnen.ts). */
+.bron-lijst { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bron-rij { display: flex; align-items: center; gap: 10px; padding: 10px 12px; min-height: 56px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.bron-rij:hover { border-color: var(--brand); }
+.bron-rij > .ic { flex: none; width: 20px; height: 20px; color: var(--brand); }
+.bron-tekst { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: break-word; }
+.bron-tekst b { line-height: 1.25; }
+.bron-tekst small { color: var(--muted); }
+.bron-tekst > span { font-size: 0.9375rem; }
+.bron-kies { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.bron-kies label { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-weight: 700; font-size: 0.875rem; }
+.bron-kies select { width: 100%; min-width: 0; }
+.bron-les { margin: 6px 0 0; font-size: 1rem; }

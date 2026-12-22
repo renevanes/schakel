@@ -18,6 +18,7 @@ import { UI_INSTUREN } from './en-ui-insturen';
 import { UI_LEZEN } from './en-ui-lezen';
 import { UI_BITBREEDTE } from './en-ui-bitbreedte';
 import { UI_BEELD } from './en-ui-beeld';
+import { UI_BRONNEN } from './en-ui-bronnen';
 export const ui: Record<string, string> = {
   ...UI_BEVEILIGING,
   ...UI_RUIMTEVAART,
@@ -38,6 +39,7 @@ export const ui: Record<string, string> = {
   ...UI_LEZEN,
   ...UI_BITBREEDTE,
   ...UI_BEELD,
+  ...UI_BRONNEN,
   "Uitdagingen en je eigen programma delen met een link of QR-code": "Challenges and sharing your own program with a link or QR code",
   "Dit is Schakel als pakket voor organisaties. De site staat helemaal in deze map en je voortgang alleen in deze browser. Schakel haalt niets op bij andere adressen en stuurt niets weg: geen statistiek, geen reacties, geen chatmaatje en geen accounts.": "This is Schakel as a package for organisations. The whole site is in this folder and your progress only in this browser. Schakel fetches nothing from other addresses and sends nothing away: no statistics, no comments, no chat buddy and no accounts.",
   "De code en alle lessen zijn openbaar onder de MIT-licentie, copyright ESAPE Holding BV.": "The code and all lessons are public under the MIT license, copyright ESAPE Holding BV.",

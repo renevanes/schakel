@@ -5,9 +5,10 @@
  * Ze zijn Nederlands (de bron) en halen niets van buiten op. vite.config.ts schrijft ze weg; tests/vindbaar.test.ts kijkt ze na.
  */
 import type { Content } from './content/types';
-import { PATHS, codeSet, kijkLesson, KIJK, pathItems, type PathDef } from './paths';
+import { PATHS, codeSet, kijkLesson, KIJK, pathItems, pathTabs, type PathDef } from './paths';
 import { LEER_ROUTES, type LeerRoute } from './content/leerroutes';
 import { KERNPUNTEN } from './content/kernpunten';
+import { BRONNEN, HOOFDSTUK_BRONNEN, LES_BRONNEN, type BronSoort } from './content/bronnen';
 import { plain } from './buddy-knowledge';
 
 export const SITE = 'https://renevanes.github.io/schakel/';
@@ -151,12 +152,27 @@ function overview(c: Content): StaticPage {
 <div class="list">${PATHS.map((p) => `<a href="../${pathDir(p.key)}/">${esc(p.title)}<small>${esc(p.sub)}</small></a>`).join('')}</div>
 <h2>Routes</h2>
 <div class="list">${LEER_ROUTES.map((r) => `<a href="../${routeDir(r.key)}/">${esc(r.title[0])}<small>${esc(r.vraag[0])}</small></a>`).join('')}</div>
+<p><a href="../bronnen/">Bronnen bij de lessen</a></p>
 <h2>Begrippen</h2>
 <p>${terms.map((id) => `<a href="../${termDir(id)}/">${esc(plain(c.glossary[id].t, c))}</a>`).join(' · ')}</p>`;
   return page('lessen', 'Alle paden en lessen', 'Alle leerpaden van Schakel op een rij: computer bouwen, hoe AI werkt, netwerk en veiligheid, pc samenstellen, programmeren, robots, sensoren, Pico en ESP32.', body, { href: '#leren', label: 'Open Schakel' });
 }
 
-/** Alle losse pagina's: het overzicht, per pad, per les en per begrip. */
+/** De index van alle bronnen, per soort, met de paden waar een bron bij hoort. */
+const SOORT_NL: Record<BronSoort, string> = { boek: 'Boeken en cursussen', uitleg: 'Uitleg en naslag', onderzoek: 'Onderzoek', instantie: 'Overheid en instanties', standaard: 'Standaarden', maker: 'Van de maker', museum: 'Museum en geschiedenis' };
+function sourcesPage(c: Content, bySlug: Map<string, FoundLesson>): StaticPage {
+  const paden = new Map<string, Set<PathDef>>(BRONNEN.map((b) => [b.id, new Set()]));
+  for (const p of PATHS) for (const tab of pathTabs(c, p)) for (const id of HOOFDSTUK_BRONNEN[tab.id] ?? []) paden.get(id)?.add(p);
+  for (const [slug, ids] of Object.entries(LES_BRONNEN)) for (const id of ids) { const l = bySlug.get(slug); if (l) paden.get(id)?.add(l.path); }
+  const body = `<p class="kicker">Index</p>
+<h1>Bronnen</h1>
+<p class="lead">De lessen van Schakel zijn in eigen woorden geschreven. Bij deze bronnen kun je de uitleg nakijken en verder lezen.</p>
+${(Object.keys(SOORT_NL) as BronSoort[]).map((s) => `<h2>${SOORT_NL[s]}</h2>\n<ul>${BRONNEN.filter((b) => b.soort === s).sort((a, b) => a.naam[0].localeCompare(b.naam[0], 'nl')).map((b) => `<li><a href="${esc(b.url)}">${esc(b.naam[0])}</a> · ${esc(b.maker[0])}. ${esc(b.wat[0])} Bij ${[...paden.get(b.id)!].map((p) => `<a href="../${pathDir(p.key)}/">${esc(p.title)}</a>`).join(', ')}.</li>`).join('')}</ul>`).join('\n')}
+<p><a href="../lessen/">Alle paden en lessen</a></p>`;
+  return page('bronnen', 'Bronnen', 'Boeken, onderzoek, instanties, standaarden en makers bij de lessen van Schakel, met de paden waar ze bij horen.', body, { href: '#bronnen', label: 'Open in Schakel' });
+}
+
+/** Alle losse pagina's: het overzicht, de bronnen, per pad, per les en per begrip. */
 export function staticPages(c: Content): StaticPage[] {
   const out: StaticPage[] = [overview(c)];
   const done = new Set<string>();
@@ -166,6 +182,7 @@ export function staticPages(c: Content): StaticPage[] {
     lessons.forEach((l, i) => { if (done.has(l.slug)) return; done.add(l.slug); out.push(lessonPage(l, lessons[i - 1], lessons[i + 1])); });
   }
   const bySlug = new Map(allLessons(c).map((l) => [l.slug, l]));
+  out.push(sourcesPage(c, bySlug));
   for (const r of LEER_ROUTES) out.push(routePage(r, bySlug));
   for (const id of Object.keys(c.glossary)) out.push(termPage(c, id));
   return out;

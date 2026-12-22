@@ -1,4 +1,5 @@
 import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links';
+import { lesBronnen } from './bronnen-link';
 import { alsoInNote } from './komt-ook-voor';
 import { klaarScreen } from './klaar';
 import { markLooked, markViewed, plekEinde, questionCounts, viewSummary } from './lesson-progress';
@@ -493,10 +494,10 @@ export function renderCodeLesson(slug: string): void {
       options: (L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(isEsp32(L.kit) ? ESP32_NOTE : isPico(L.kit) ? PICO_NOTE : SENSOR_NOTE) + '</p>' : '') + alsoInNote(L.slug),
       pace: paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (solved ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
       groups, href: hrefFor, detail: { uitleg: t('Wat je maakt en hoe het eruitziet'), probeer: L.steps.length + t(' stappen met blokken'), test: t('Schakel kijkt je programma na') },
-      extra: solved && !quiz.length ? '' : viewSummary(L.slug, [
+      extra: (solved && !quiz.length ? '' : viewSummary(L.slug, [
         { label: t('Uitleg'), keys: ['uitleg'] }, { label: t('Programmeren'), keys: ['probeer'] },
         { label: t('Klaar'), keys: ['extra'] },
-      ], quiz.length ? questionCounts(questionBank, quiz) : undefined, hrefFor(CODE_PHASES.indexOf('extra'))),
+      ], quiz.length ? questionCounts(questionBank, quiz) : undefined, hrefFor(CODE_PHASES.indexOf('extra')))) + lesBronnen(L.slug),
     }) + '</div>' +
     '<div class="stack code-phase" data-phase="uitleg" hidden><h2>' + t('Wat je maakt') + '</h2>' + linkTerms('<p>' + w(L.what) + '</p>') + '<div data-lv-uitleg>' + uitlegLearn() + '</div>' +
       preview + '<div class="card stack"><h2>' + icon('wrench') + t('De opdracht') + '</h2>' + stepList(false, true) + '</div></div>' +
