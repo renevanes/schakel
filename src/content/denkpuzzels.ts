@@ -604,6 +604,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel procent mag hij uit zijn?', 'What percentage may it be down?'], ['0,1 procent is een duizendste.', '0.1 percent is a thousandth.']],
     uitwerking: ['Hij mag 0,1 procent uit zijn, een duizendste: 8760 ÷ 1000 = 8,76 uur per jaar. Elke negen erbij maakt dat tien keer korter: bij 99,99 procent nog geen uur.', 'It may be down 0.1 percent, a thousandth: 8760 ÷ 1000 = 8.76 hours per year. Every extra nine makes that ten times shorter: at 99.99 percent less than an hour.'],
   },
+  'beveiliging/39-5': {
+    titel: ['Een code raden', 'Guessing a passcode'],
+    vraag: ['Een telefoon heeft een code van vier cijfers. Een dief mag tien keer proberen, daarna wist het toestel zichzelf. Hij kiest elke keer een andere code. Hij probeert dan één op de hoeveel codes?', 'A phone has a passcode of four digits. A thief may try ten times, after which the phone erases itself. Each time they choose a different code. Then they try one in how many codes?'],
+    antwoord: 1000, eenheid: ['codes', 'codes'],
+    hints: [['Hoeveel codes van vier cijfers bestaan er, van 0000 tot en met 9999?', 'How many four-digit codes exist, from 0000 to 9999?'], ['Er zijn 10.000 codes en hij probeert er 10.', 'There are 10,000 codes and they try 10.']],
+    uitwerking: ['10 van de 10.000 is 1 op 1000, en zo groot is ook zijn kans. Kies je een voor de hand liggende code, zoals 1234 of je geboortejaar, dan is de kans veel groter, want die probeert een dief het eerst.', '10 out of 10,000 is 1 in 1000, and that is also the chance of guessing right. If you choose an obvious code, such as 1234 or your birth year, the chance is much greater, because a thief tries those first.'],
+  },
   'beveiliging/39-3': {
     titel: ['Hoeveel werk kwijt?', 'How much work lost?'],
     vraag: ['Je maakt elke avond om 23 uur een reservekopie. De volgende dag om 15 uur versleutelt gijzelsoftware al je bestanden. Hoeveel uur werk ben je hooguit kwijt?', 'You make a backup every evening at 23:00. The next day at 15:00 ransomware encrypts all your files. At most how many hours of work have you lost?'],

@@ -592,6 +592,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     reis: [
       { titel: ['Je weet welke drie vragen je bij elk bericht stelt', 'You know which three questions to ask about every message'], hoofdstuk: '36', les: 'verhaal-beveiliging-wie-ben-jij' },
       { titel: ['Je herkent een nepbericht en kiest een sterk wachtwoord', 'You spot a fake message and pick a strong password'], hoofdstuk: '39-1', les: 'net-echt-of-nep' },
+      { titel: ['Je doorziet een nepmedewerker van de bank en weet wat je doet als je nummer of je telefoon weg is', 'You see through a fake bank employee and know what to do when your number or phone is gone'], hoofdstuk: '39-5', les: 'net-telefoon-kwijt' },
       { titel: ['Je legt uit hoe een vingerafdruk, een sleutelpaar en het slotje knoeien en meekijken tegenhouden', 'You explain how a fingerprint, a key pair and the padlock stop tampering and eavesdropping'], hoofdstuk: '39-2', les: 'net-tweestaps' },
       { titel: ['Je weet hoe de portier, updates en reservekopieën je apparaten beschermen', 'You know how the doorkeeper, updates and backups protect your devices'], hoofdstuk: '39-3', les: 'net-ai-om-de-tuin' },
       { titel: ['Je rekent een sleutelafspraak na en weet hoe tijd, stroom en logboeken een aanval verraden', 'You work out a key agreement and know how time, current and logs give an attack away'], hoofdstuk: '39-4', les: 'net-vak-aanval-in-het-logboek' },
@@ -607,6 +608,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     vragen: {
       '36': ['Wat wil je eigenlijk beschermen als je een bericht beveiligt?', 'What do you actually want to protect when you secure a message?'],
       '39-1': ['Hoe houd je je berichten en je account veilig?', 'How do you keep your messages and your account safe?'],
+      '39-5': ['Hoe laat een oplichter jou zelf de deur opendoen, en hoe houd je hem buiten?', 'How does a scammer get you to open the door yourself, and how do you keep them out?'],
       '39-2': ['Hoe breekt iemand in, en hoe houden een vingerafdruk, een sleutelpaar en het slotje hem tegen?', 'How does someone break in, and how do a fingerprint, a key pair and the padlock stop them?'],
       '39-3': ['Hoe beschermen computers zich tegen knoeien, inbreken en lekken?', 'How do computers protect themselves against tampering, break-ins and holes?'],
       '39-4': ['Hoe lekt een geheim zonder dat iemand de versleuteling breekt, en hoe merk je een aanval op?', 'How does a secret leak without anyone breaking the encryption, and how do you notice an attack?'],

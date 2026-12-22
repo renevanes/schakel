@@ -189,6 +189,9 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  imei: 'net-telefoon-kwijt',
+  factuurfraude: 'net-valse-factuur',
+  bankhelpdeskfraude: 'net-nepmedewerker-bank',
   kernfusie: 'energie-kernfusie',
   radioactief: 'energie-straling-en-afval',
   halfwaardetijd: 'energie-straling-en-afval',
