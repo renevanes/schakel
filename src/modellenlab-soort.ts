@@ -1,0 +1,185 @@
+/** Het Modellenlab, werkbank Soorten herkennen: de vijf schermen. De rekenregels staan in modellenlab-soort-core.ts. */
+import { getal } from './modellenlab-basis';
+import {
+  MAX_STIPPEN, MIN_SOORT, NEURONEN, SOORT_VOORBEELDEN, aantal, begin, bewaarNet, genoeg, goed, kans, leegSoort, netVan, samples, stap, toets, twijfelt, vanSoortVoorbeeld, verdeel,
+  type Soort, type Stip,
+} from './modellenlab-soort-core';
+import { lossOf, paramCount, type Net } from './ai-nn';
+import { balk, chip, chips, esc, getalVeld, invulbaar, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Werk } from './modellenlab-gemeen';
+import { fmt } from './ai-motor';
+import { icon } from './icons';
+import { lang, t } from './i18n';
+
+/* ---------- Het vlak met stippen ---------- */
+const VAK = { x: 34, y: 14, b: 196, h: 150 };
+const PX = (p: Soort, x: number): number => VAK.x + ((x - p.assen[0].van) / (p.assen[0].tot - p.assen[0].van)) * VAK.b;
+const PY = (p: Soort, y: number): number => VAK.y + VAK.h - ((y - p.assen[1].van) / (p.assen[1].tot - p.assen[1].van)) * VAK.h;
+/** De eerste soort is een rondje, de tweede een ruit: zo hangt het verschil niet alleen aan de kleur. */
+const vorm = (x: number, y: number, k: 0 | 1, extra = ''): string => (k ? '<path d="M' + x.toFixed(1) + ' ' + (y - 5.4).toFixed(1) + 'l5.4 5.4-5.4 5.4-5.4-5.4z" class="b' + extra + '"/>' : '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.3" class="a' + extra + '"/>');
+const legenda = (p: Soort): string => '<p class="ml-legenda">' + ([0, 1] as const).map((k) => '<span><svg viewBox="0 0 14 14" class="ml-vlak" aria-hidden="true">' + vorm(7, 7, k) + '</svg>' + esc(p.soorten[k]) + '</span>').join('') + '</p>';
+function vlak(p: Soort, stippen: readonly Stip[], net: Net | null, o: { fout?: boolean; hier?: [number, number] } = {}): string {
+  let s = ''; const nx = 28, ny = 21, [a, b] = p.assen;
+  if (net) for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+    const k = kans(net, p, a.van + ((i + 0.5) / nx) * (a.tot - a.van), b.van + ((j + 0.5) / ny) * (b.tot - b.van));
+    s += '<rect x="' + (VAK.x + (i / nx) * VAK.b).toFixed(1) + '" y="' + (VAK.y + VAK.h - ((j + 1) / ny) * VAK.h).toFixed(1) + '" width="7.2" height="7.3" class="' + (k >= 0.5 ? 'vb' : 'va') + '" opacity="' + (0.06 + Math.abs(k - 0.5) * 0.9).toFixed(2) + '"/>';
+  }
+  const as = (v: number, x: number, y: number, c: string): string => '<text x="' + x + '" y="' + y + '" class="lbl ' + c + '">' + fmt(v, 2) + '</text>';
+  return '<svg class="ai-plot ml-plot ml-vlak" viewBox="0 0 240 186" role="img" aria-label="' + esc(vul(t('{n} stippen. Naar rechts: {x}. Omhoog: {y}.'), { n: stippen.length, x: a.naam, y: b.naam })) + '">' + s +
+    '<path d="M' + VAK.x + ' ' + VAK.y + 'V' + (VAK.y + VAK.h) + 'H' + (VAK.x + VAK.b) + '" class="axis"/><text x="4" y="9" class="lbl begin">' + esc(b.naam) + '</text><text x="' + (VAK.x + VAK.b) + '" y="184" class="lbl eind">' + esc(a.naam) + '</text>' +
+    as(a.van, VAK.x, 175, 'begin') + as(a.tot, VAK.x + VAK.b, 175, 'eind') + as(b.van, 31, VAK.y + VAK.h, 'eind') + as(b.tot, 31, VAK.y + 8, 'eind') +
+    stippen.map((q) => vorm(PX(p, q[0]), PY(p, q[1]), q[2]) + (o.fout && net && (kans(net, p, q[0], q[1]) >= 0.5 ? 1 : 0) !== q[2] ? '<circle cx="' + PX(p, q[0]).toFixed(1) + '" cy="' + PY(p, q[1]).toFixed(1) + '" r="8.5" class="mis"/>' : '')).join('') +
+    (o.hier ? '<path d="M' + (PX(p, o.hier[0]) - 9).toFixed(1) + ' ' + PY(p, o.hier[1]).toFixed(1) + 'h18m-9-9v18" class="hier"/>' : '') + '</svg>';
+}
+/** Welke plek op het vlak je aantikt, of null als het ernaast is. */
+function plek(p: Soort, e: MouseEvent, svg: SVGElement): [number, number] | null {
+  const r = svg.getBoundingClientRect(), x = (((e.clientX - r.left) / r.width) * 240 - VAK.x) / VAK.b, y = 1 - (((e.clientY - r.top) / r.height) * 186 - VAK.y) / VAK.h;
+  if (x < -0.02 || x > 1.02 || y < -0.02 || y > 1.02) return null;
+  return [x, y].map((v, i) => { const a = p.assen[i], breed = a.tot - a.van, c = breed >= 50 ? 0 : breed >= 5 ? 1 : 3; return Number((a.van + Math.max(0, Math.min(1, v)) * breed).toFixed(c)); }) as [number, number];
+}
+
+/* ---------- De vijf schermen ---------- */
+const compleet = (p: Soort): boolean => p.soorten.every(Boolean) && p.assen.every((a) => a.naam) && p.assen.every((a) => a.tot > a.van);
+
+function stapVraag({ p, vak, bewaar, kan }: Werk<Soort>): void {
+  const as = (i: 0 | 1, hint: string): string => '<div class="ml-as">' + naamVeld('m' + i, (i ? t('Tweede meting') : t('Eerste meting')), p.assen[i].naam, hint) + getalVeld('data-van="' + i + '"', t('Van'), invulbaar(p.assen[i].van)) + getalVeld('data-tot="' + i + '"', t('Tot'), invulbaar(p.assen[i].tot)) + '</div>';
+  vak.innerHTML = '<p class="lead">' + t('Je meet twee dingen aan elk voorbeeld. Het model leert daaruit welke soort het is.') + '</p><div class="ml-velden">' + naamVeld('titel', t('Naam van je model'), p.titel, t('Bijvoorbeeld: fruit sorteren')) +
+    '<div class="ml-twee">' + naamVeld('s0', t('Eerste soort'), p.soorten[0], t('Bijvoorbeeld: appel')) + naamVeld('s1', t('Tweede soort'), p.soorten[1], t('Bijvoorbeeld: citroen')) + '</div>' + as(0, t('Bijvoorbeeld: lengte')) + as(1, t('Bijvoorbeeld: gewicht')) + '</div>';
+  let fout = '';
+  const kijk = () => { if (!fout) bewaar(); kan(fout || (compleet(p) ? '' : t('Geef eerst een naam aan beide soorten en beide metingen.'))); };
+  vak.oninput = () => {
+    const v = (s: string): string => vak.querySelector<HTMLInputElement>(s)!.value;
+    const naam = (k: string): string => v('[data-naam="' + k + '"]').replace(/\s+/g, ' ').trim();
+    p.titel = naam('titel'); p.soorten = [naam('s0'), naam('s1')]; fout = '';
+    ([0, 1] as const).forEach((i) => {
+      const van = getal(v('[data-van="' + i + '"]')), tot = getal(v('[data-tot="' + i + '"]')), a = p.assen[i];
+      a.naam = naam('m' + i);
+      if (!(tot > van)) { fout = t('Bij Van en Tot horen twee getallen, het kleinste eerst.'); return; }
+      if (van === a.van && tot === a.tot) return;
+      if (p.stippen.some((s) => s[i] < van || s[i] > tot)) { fout = t('Er liggen stippen buiten dit bereik. Maak het ruimer, of haal die stippen eerst weg.'); return; }
+      a.van = van; a.tot = tot; delete p.m;
+    });
+    kijk();
+  };
+  kijk();
+}
+
+function stapGegevens({ p, vak, bewaar, kan }: Werk<Soort>): void {
+  let soort: 0 | 1 = 0;
+  vak.innerHTML = '<p class="lead">' + t('Tik in het vlak om een voorbeeld neer te zetten. Tik op een stip om hem weg te halen.') + '</p><div data-kies></div><div class="ml-tik" data-vlak></div><p data-tel role="status"></p>' +
+    '<div class="row"><button type="button" class="btn" data-laatste>' + icon('undo') + t('Laatste weg') + '</button><button type="button" class="btn" data-alles>' + icon('trash') + t('Alles weg') + '</button></div>' +
+    '<details class="card fold"><summary>' + t('Met getallen invullen') + '</summary><form class="ml-rij" data-vorm>' + p.assen.map((a, i) => getalVeld('data-c="' + i + '"', esc(a.naam))).join('') + '<div class="row"><button type="submit" class="btn">' + icon('plus') + t('Zet erbij') + '</button></div></form><p role="status" data-say></p></details>';
+  const teken = () => {
+    vak.querySelector('[data-kies]')!.innerHTML = chips('soort', t('Dit voorbeeld is een'), ([0, 1] as const).map((k) => chip('soort', k, k === soort, '<svg viewBox="0 0 14 14" class="ml-vlak" aria-hidden="true">' + vorm(7, 7, k) + '</svg>' + esc(p.soorten[k]))).join(''));
+    vak.querySelector('[data-vlak]')!.innerHTML = vlak(p, p.stippen, null);
+    vak.querySelector('[data-tel]')!.innerHTML = ([0, 1] as const).map((k) => esc(p.soorten[k]) + ': <b>' + aantal(p.stippen, k) + '</b>').join(' · ');
+    vak.querySelectorAll<HTMLButtonElement>('[data-laatste],[data-alles]').forEach((b) => { b.disabled = !p.stippen.length; });
+    bewaar(); kan(genoeg(p) ? '' : vul(t('Zet van elke soort minstens {n} voorbeelden neer.'), { n: MIN_SOORT }));
+  };
+  const erbij = (x: number, y: number): void => { if (p.stippen.length >= MAX_STIPPEN) { kan(t('Het vlak is vol. Haal eerst een stip weg.')); return; } p.stippen.push([x, y, soort]); delete p.m; teken(); };
+  vak.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button'), svg = (e.target as Element).closest<SVGElement>('[data-vlak] svg');
+    if (b?.dataset.soort) { soort = +b.dataset.soort as 0 | 1; teken(); vak.querySelector<HTMLElement>('[data-soort="' + soort + '"]')!.focus(); }
+    else if (b?.dataset.laatste !== undefined) { p.stippen.pop(); delete p.m; teken(); }
+    else if (b?.dataset.alles !== undefined) { p.stippen = []; delete p.m; teken(); }
+    else if (svg) {
+      const q = plek(p, e, svg);
+      if (!q) return;
+      /* Raak je een stip die er al ligt, dan gaat die weg. */
+      const raak = p.stippen.findIndex((s) => Math.hypot(PX(p, s[0]) - PX(p, q[0]), PY(p, s[1]) - PY(p, q[1])) < 6);
+      if (raak >= 0) { p.stippen.splice(raak, 1); delete p.m; teken(); } else erbij(...q);
+    }
+  };
+  vak.querySelector<HTMLFormElement>('[data-vorm]')!.onsubmit = (e) => {
+    e.preventDefault();
+    const velden = [...vak.querySelectorAll<HTMLInputElement>('[data-c]')], v = velden.map((x) => getal(x.value)), mis = v.findIndex((x, i) => !(x >= p.assen[i].van && x <= p.assen[i].tot)), say = vak.querySelector('[data-say]')!;
+    if (mis >= 0) { say.textContent = vul(t('Vul bij {naam} een getal in van {van} tot {tot}.'), { naam: p.assen[mis].naam, van: fmt(p.assen[mis].van, 3), tot: fmt(p.assen[mis].tot, 3) }); velden[mis].focus(); return; }
+    say.textContent = ''; erbij(v[0], v[1]); velden.forEach((x) => { x.value = ''; }); velden[0].focus();
+  };
+  teken();
+}
+
+function stapTrainen({ p, vak, bewaar, kan }: Werk<Soort>): void {
+  const d = verdeel(p), data = samples(p, d.oefen);
+  let net = netVan(p), n = p.m?.n ?? 0, stop = (): void => undefined;
+  vak.innerHTML = '<p class="lead">' + vul(t('Het netwerk oefent op {n} voorbeelden. De andere {k} blijven achter voor de toets.'), { n: d.oefen.length, k: d.toets.length }) + '</p><div data-kies></div>' + legenda(p) + '<div data-vlak></div><p class="pc-big" data-fout role="status"></p>' +
+    '<div class="row"><button type="button" class="btn" data-train="10">' + icon('step') + t('Tien stappen') + '</button><button type="button" class="btn" data-train="500">' + icon('play') + t('Vijfhonderd stappen') + '</button><button type="button" class="btn" data-opnieuw>' + icon('undo') + t('Begin opnieuw') + '</button></div><p data-say></p>';
+  const kies = (focus?: string) => {
+    vak.querySelector('[data-kies]')!.innerHTML = chips('neuronen', t('Neuronen in de verborgen laag'), NEURONEN.map((x, i) => chip('neuronen', i, x === p.neuronen, x ? String(x) : t('geen'))).join('')) +
+      chips('maat', t('Grootte van de stap'), [t('Klein'), t('Middel'), t('Groot')].map((x, i) => chip('maat', i, i === p.maat, x)).join(''));
+    if (focus) vak.querySelector<HTMLElement>(focus)?.focus();
+  };
+  const teken = () => {
+    const ok = goed(net, p, d.oefen), deel = ok / d.oefen.length;
+    vak.querySelector('[data-vlak]')!.innerHTML = vlak(p, d.oefen, net);
+    vak.querySelector('[data-fout]')!.innerHTML = t('Stap ') + '<b>' + n + '</b> · ' + '<b>' + ok + '</b> ' + t('van') + ' ' + d.oefen.length + ' ' + t('goed') + ' · ' + t('gemiddelde fout: ') + '<b>' + fmt(lossOf(net, data), 3) + '</b>';
+    vak.querySelector('[data-say]')!.textContent = !n ? vul(t('De kleur is wat het netwerk denkt. Het begint met {n} toevallige getallen en gokt dus maar wat.'), { n: paramCount(net) })
+      : deel === 1 ? t('Alle oefenvoorbeelden goed. Hoe feller de kleur, hoe zekerder het netwerk is.')
+        : n < 1000 ? t('De grens schuift nog. Laat het netwerk verder oefenen.')
+          : deel > 0.9 ? t('Bijna alles goed. Wat overblijft, ligt misschien net aan de verkeerde kant.')
+            : p.neuronen === 0 ? t('Zonder verborgen laag kan het netwerk alleen één rechte grens trekken. Is dat hier genoeg?')
+              : t('Het netwerk komt niet verder. Kies meer neuronen of een andere stap, of begin opnieuw: dan start het met andere getallen.');
+    if (n) p.m = bewaarNet(net, n); else delete p.m;
+    kan(n ? '' : t('Train eerst het model.'));
+  };
+  const opnieuw = () => { stop(); p.start = (p.start % 999) + 1; delete p.m; net = begin(p); n = 0; teken(); bewaar(); };
+  vak.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!b) return;
+    if (b.dataset.train) { stop(); stop = speelAf(vak, +b.dataset.train, b.dataset.train === '10' ? 1 : 8, () => { net = stap(net, data, p.maat); n++; return true; }, teken, bewaar); }
+    else if (b.dataset.opnieuw !== undefined) opnieuw();
+    else if (b.dataset.maat) { p.maat = +b.dataset.maat; opnieuw(); kies('[data-maat="' + p.maat + '"]'); }
+    else if (b.dataset.neuronen) { p.neuronen = NEURONEN[+b.dataset.neuronen]; opnieuw(); kies('[data-neuronen="' + b.dataset.neuronen + '"]'); }
+  };
+  kies(); teken(); bewaar();
+}
+
+function stapToetsen({ p, vak, kan }: Werk<Soort>): void {
+  const u = toets(p), d = verdeel(p);
+  const OORDEEL = {
+    goed: t('Het netwerk herkent ook voorbeelden die het nooit zag. Het heeft echt iets geleerd.'),
+    matig: t('Het netwerk heeft iets geleerd, maar vergist zich nog vaak. Kijk waar de fouten liggen: zijn daar genoeg voorbeelden?'),
+    gok: t('Het netwerk is niet beter dan steeds dezelfde soort noemen. Train verder, geef het meer neuronen of kies andere metingen.'),
+    onthouden: t('Bij het oefenen gaat bijna alles goed, bij de toets veel minder. Het netwerk leerde de oefenvoorbeelden uit het hoofd. Meer voorbeelden of minder neuronen kan helpen.'),
+  };
+  vak.innerHTML = '<p class="lead">' + vul(t('Deze {n} voorbeelden zag het netwerk nog nooit. Een rode ring is een fout.'), { n: d.toets.length }) + '</p>' + oordeelHtml(u.oordeel === 'goed', OORDEEL[u.oordeel]) +
+    '<p class="ml-kop">' + t('Zoveel gaat er goed') + '</p><ul class="ml-balken">' + balk(t('Bij het oefenen'), u.oefen, procent(u.oefen), 'oefen') + balk(t('Bij de toets'), u.toets, procent(u.toets), 'toets') + balk(t('Steeds dezelfde soort noemen'), u.gok, procent(u.gok), 'gok') + '</ul>' +
+    legenda(p) + vlak(p, d.toets, netVan(p), { fout: true }) + '<p>' + u.per.map(([g, n], k) => esc(p.soorten[k]) + ': <b>' + g + '</b> ' + t('van') + ' ' + n + ' ' + t('goed')).join(' · ') + '</p>';
+  kan('');
+}
+
+function stapGebruiken({ p, vak }: Werk<Soort>): void {
+  const net = netVan(p), x = p.assen.map((a) => Number(((a.van + a.tot) / 2).toFixed(1))) as [number, number];
+  vak.innerHTML = '<p class="lead">' + t('Tik in het vlak of vul twee getallen in. Het netwerk zegt welke soort het is.') + '</p><div class="ml-rij">' + p.assen.map((a, i) => getalVeld('data-x="' + i + '"', esc(a.naam), invulbaar(x[i]))).join('') + '</div>' +
+    '<div class="ml-uit" role="status"><b data-uit></b><p data-let></p></div>' + legenda(p) + '<div class="ml-tik" data-vlak></div>';
+  const reken = () => {
+    const uit = vak.querySelector('[data-uit]')!, let_ = vak.querySelector('[data-let]')!, mis = x.findIndex((v) => Number.isNaN(v));
+    vak.querySelector('[data-vlak]')!.innerHTML = vlak(p, [], net, mis < 0 && x.every((v, i) => v >= p.assen[i].van && v <= p.assen[i].tot) ? { hier: x } : {});
+    if (mis >= 0) { uit.textContent = '…'; let_.textContent = vul(t('Vul bij {naam} een getal in.'), { naam: p.assen[mis].naam }); return; }
+    const k = kans(net, p, x[0], x[1]), buiten = x.findIndex((v, i) => v < p.assen[i].van || v > p.assen[i].tot);
+    uit.textContent = p.soorten[k >= 0.5 ? 1 : 0];
+    let_.textContent = vul(t('Het netwerk geeft dit {n} procent kans.'), { n: Math.min(99, Math.round(Math.max(k, 1 - k) * 100)) }) + (buiten >= 0 ? ' ' + vul(t('Let op: bij {naam} ligt dit buiten alles waar het model op oefende. Vertrouw het antwoord niet zomaar.'), { naam: p.assen[buiten].naam }) : twijfelt(k) ? ' ' + t('Dat is bijna een gok.') : '');
+  };
+  vak.oninput = (e) => { const i = e.target as HTMLInputElement; if (i.dataset.x) { x[+i.dataset.x] = getal(i.value); reken(); } };
+  vak.onclick = (e) => {
+    const svg = (e.target as Element).closest<SVGElement>('[data-vlak] svg'), q = svg && plek(p, e, svg);
+    if (!q) return;
+    q.forEach((v, i) => { x[i] = v; vak.querySelector<HTMLInputElement>('[data-x="' + i + '"]')!.value = invulbaar(v); });
+    reken();
+  };
+  reken();
+}
+
+const w = lang === 'en' ? 1 : 0;
+export const SOORT: Bank<Soort> = {
+  titel: () => t('Soorten herkennen'), sub: () => t('Zoals een limoen of een citroen'), icoon: 'begrippen',
+  eigen: () => t('Je zet zelf stippen neer van twee soorten'),
+  leeg: leegSoort, voorbeelden: SOORT_VOORBEELDEN.map((v) => ({ sleutel: v.sleutel, titel: v.titel[w], vraag: v.vraag[w], maak: () => vanSoortVoorbeeld(v, w) })),
+  stappen: { vraag: stapVraag, gegevens: stapGegevens, trainen: stapTrainen, toetsen: stapToetsen, gebruiken: stapGebruiken },
+  ver: (p) => (!compleet(p) ? 0 : !genoeg(p) ? 1 : p.m ? 4 : 2),
+  omvang: (p) => vul(t('{n} voorbeelden'), { n: p.stippen.length }),
+  kaart: (p) => {
+    const o = verdeel(p).oefen;
+    return [[t('Herkent'), p.soorten.join(', ')], [t('Kijkt naar'), p.assen.map((a) => a.naam).join(', ')],
+      [t('Leerde van'), ([0, 1] as const).map((k) => aantal(o, k) + ' × ' + p.soorten[k]).join(', ')], ...(p.m ? [[t('Goed bij de toets'), procent(toets(p).toets)] as [string, string]] : [])];
+  },
+};

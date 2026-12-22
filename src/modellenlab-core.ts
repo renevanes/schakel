@@ -1,8 +1,8 @@
 /**
- * Het Modellenlab (keuze Rene, 22 dec 2026: het hele lab, in stappen): je maakt, traint en toetst een model op je eigen gegevens.
- * Hier staan de rekenregels en de vorm waarin een model bewaard en gedeeld wordt. De schermen staan in modellenlab.ts.
- * Alles rekent op het toestel zelf; een gedeeld model zit helemaal in de link.
+ * Het Modellenlab, werkbank Een getal voorspellen: de rekenregels en de gegevens (schermen in modellenlab-getal.ts).
+ * Het model is een lijn met een tot drie kolommen als invoer. Het leert op het toestel zelf.
  */
+import { gem, getal, goedGetal, isToets, naam, type Twee } from './modellenlab-basis';
 
 /** Een model dat een getal voorspelt. Elke rij heeft eerst de invoer en als laatste de uitkomst. */
 export interface Getal {
@@ -14,15 +14,11 @@ export interface Getal {
   /** Het getrainde model: een getal per kolom die aanstaat, een vast getal en het aantal stappen. */
   m?: { w: number[]; b: number; n: number };
 }
-export type LabProject = Getal;
 
-export const MIN_RIJEN = 6, MAX_RIJEN = 60, MAX_KOLOMMEN = 3, MAX_NAAM = 24, MAX_PROJECTEN = 20, MAX_GETAL = 1e6;
+export const MIN_RIJEN = 6, MAX_RIJEN = 60, MAX_KOLOMMEN = 3;
 
-/** Elke vierde rij, te beginnen bij de tweede, blijft achter voor de toets. */
-export const isToets = (i: number): boolean => i % 4 === 1;
 export const oefenRijen = (p: Getal): number[][] => p.rijen.filter((_, i) => !isToets(i));
 export const toetsRijen = (p: Getal): number[][] => p.rijen.filter((_, i) => isToets(i));
-const gem = (x: readonly number[]): number => x.reduce((a, b) => a + b, 0) / Math.max(1, x.length);
 
 /* ---------- Een lijn leren, met een tot drie kolommen als invoer ---------- */
 export interface Lijn { w: number[]; b: number }
@@ -111,14 +107,6 @@ export function leesLijst(tekst: string, breed: number): { rijen: number[][]; ov
   }
   return { rijen, over };
 }
-/** Een ingetypt getal, met komma of punt. NaN als het geen getal is of te groot. */
-export function getal(s: string): number {
-  const x = s.trim().replace('−', '-').replace(',', '.');
-  if (!/^-?\d+(\.\d+)?$/.test(x)) return NaN;
-  const n = Math.round(Number(x) * 1000) / 1000;
-  return Math.abs(n) <= MAX_GETAL ? n : NaN;
-}
-
 /* ---------- Toetsen ---------- */
 /** oefen en toets: hoeveel het model er gemiddeld naast zit; gok: hetzelfde als je steeds het gemiddelde van de oefenrijen noemt. */
 export interface Uitslag { oefen: number; toets: number; gok: number; oordeel: 'goed' | 'gok' | 'onthouden' }
@@ -133,11 +121,9 @@ export const buiten = (p: Getal, x: readonly number[]): number[] => p.aan.filter
   return x[k] < lo - ruim || x[k] > hi + ruim;
 });
 
-/* ---------- Bewaren en delen ---------- */
-const naam = (x: unknown): string => (typeof x === 'string' ? x.replace(/\s+/g, ' ').trim().slice(0, MAX_NAAM) : '');
-const goedGetal = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) <= MAX_GETAL;
-/** Kijkt een project na dat uit een link of uit de opslag komt. Alles wat niet klopt maakt het ongeldig. */
-export function zuiver(x: unknown): LabProject | null {
+/* ---------- Nakijken wat uit een link komt ---------- */
+/** Kijkt een model na dat uit een link of uit de opslag komt. Alles wat niet klopt maakt het ongeldig. */
+export function zuiverGetal(x: unknown): Getal | null {
   const p = x as Partial<Getal> | null;
   if (!p || typeof p !== 'object' || p.bank !== 'getal' || !Array.isArray(p.invoer) || !Array.isArray(p.rijen) || !Array.isArray(p.aan)) return null;
   const invoer = p.invoer.map(naam), n = invoer.length;
@@ -148,18 +134,8 @@ export function zuiver(x: unknown): LabProject | null {
   const m = p.m, heel = m && Array.isArray(m.w) && m.w.length === aan.length && m.w.every(Number.isFinite) && Number.isFinite(m.b) && Number.isInteger(m.n) && m.n > 0;
   return { bank: 'getal', titel: naam(p.titel), invoer, uit: naam(p.uit), rijen: p.rijen.map((r) => [...r]), aan, maat: [0, 1, 2].includes(p.maat as number) ? p.maat! : 1, ...(heel ? { m: { w: [...m.w], b: m.b, n: m.n } } : {}) };
 }
-const kort = (n: number): number => Number(n.toPrecision(8));
-export function inpakken(p: LabProject): string {
-  const q = p.m ? { ...p, m: { w: p.m.w.map(kort), b: kort(p.m.b), n: p.m.n } } : p;
-  let bin = ''; for (const b of new TextEncoder().encode(JSON.stringify(q))) bin += String.fromCharCode(b);
-  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-export function uitpakken(code: string): LabProject | null {
-  try { return zuiver(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))))); } catch { return null; }
-}
 
 /* ---------- Voorbeelden om mee te beginnen; alle getallen zijn verzonnen ---------- */
-type Twee = readonly [nl: string, en: string];
 export interface Voorbeeld { sleutel: string; titel: Twee; vraag: Twee; invoer: Twee[]; uit: Twee; rijen: number[][] }
 export const VOORBEELDEN: Voorbeeld[] = [
   { sleutel: 'fiets', titel: ['Fietstocht', 'Bike ride'], vraag: ['Hoe lang doe ik over een rit?', 'How long does a ride take me?'],

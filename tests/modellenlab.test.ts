@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_NAAM, MAX_RIJEN, MIN_RIJEN, VOORBEELDEN, beste, buiten, ernaast, gebrek, getal, inpakken, leeg, leer, leesLijst, oefenRijen, ontspoord, stapgroottes, toets, toetsRijen, uitgeleerd, uitpakken, vanVoorbeeld, vreemdeRij, zuiver, type Getal } from '../src/modellenlab-core';
+import { MAX_NAAM, getal } from '../src/modellenlab-basis';
+import { MAX_RIJEN, MIN_RIJEN, VOORBEELDEN, beste, buiten, ernaast, gebrek, leeg, leer, leesLijst, oefenRijen, ontspoord, stapgroottes, toets, toetsRijen, uitgeleerd, vanVoorbeeld, vreemdeRij, type Getal } from '../src/modellenlab-core';
+import { inpakken, uitpakken, zuiver } from '../src/modellenlab-pak';
+import { MIN_SOORT, SOORT_VOORBEELDEN, aantal, begin, bewaarNet, genoeg, goed, kans, netVan, samples, stap, toets as toetsSoort, vanSoortVoorbeeld, verdeel, type Soort } from '../src/modellenlab-soort-core';
 
 const train = (p: Getal, maat: number, n: number): Getal => {
   const o = oefenRijen(p), stap = stapgroottes(o, p.aan)[maat];
@@ -63,7 +66,7 @@ describe('Modellenlab: gegevens lezen, bewaren en delen', () => {
     expect(leesLijst('1 6', 2).rijen).toEqual([[1, 6]]);
   });
   it('komt heel terug uit een link', () => {
-    const p = train(vanVoorbeeld(VOORBEELDEN[2], 0), 1, 100), q = uitpakken(inpakken(p))!;
+    const p = train(vanVoorbeeld(VOORBEELDEN[2], 0), 1, 100), q = uitpakken(inpakken(p)) as Getal;
     expect(q.rijen).toEqual(p.rijen); expect(q.m!.n).toBe(100); expect(q.m!.w[0]).toBeCloseTo(p.m!.w[0], 5);
     expect(uitpakken(inpakken({ ...p, titel: 'Café é' }))!.titel).toBe('Café é');
   });
@@ -73,5 +76,36 @@ describe('Modellenlab: gegevens lezen, bewaren en delen', () => {
     for (const fout of [null, {}, { ...p, invoer: [] }, { ...p, aan: [7] }, { ...p, rijen: [[1]] }, { ...p, rijen: [[1, '<b>']] }, { ...p, rijen: Array(MAX_RIJEN + 1).fill([1, 2]) }]) expect(zuiver(fout)).toBeNull();
     expect(zuiver({ ...p, titel: 'x'.repeat(99), m: { w: [1, 2], b: 0, n: 1 } })).toMatchObject({ titel: 'x'.repeat(MAX_NAAM) });
     expect(zuiver({ ...p, m: { w: [1, 2], b: 0, n: 1 } })!.m).toBeUndefined();
+  });
+});
+
+const leerSoort = (p: Soort, neuronen: number, n: number, maat = 1): Soort => {
+  const q: Soort = { ...p, neuronen, maat }, d = samples(q, verdeel(q).oefen); let net = begin(q);
+  for (let i = 0; i < n; i++) net = stap(net, d, maat);
+  return { ...q, m: bewaarNet(net, n) };
+};
+describe('Modellenlab: soorten herkennen', () => {
+  for (const v of SOORT_VOORBEELDEN) {
+    it(v.sleutel + ': leert de soorten uit elkaar te houden', () => {
+      const p = vanSoortVoorbeeld(v, 0), d = verdeel(p);
+      expect(genoeg(p)).toBe(true);
+      expect(aantal(d.toets, 0)).toBeGreaterThanOrEqual(5); expect(aantal(d.toets, 1)).toBeGreaterThanOrEqual(5);
+      const klaar = leerSoort(p, v.neuronen, 1500);
+      expect(goed(netVan(klaar), klaar, d.oefen) / d.oefen.length).toBeGreaterThanOrEqual(0.93);
+      expect(toetsSoort(klaar).oordeel).toBe('goed');
+      expect([...v.soorten, v.assen[0][0], v.assen[1][0], v.titel].every((x) => x.every((s) => s.length <= MAX_NAAM))).toBe(true);
+    });
+  }
+  it('zonder verborgen laag lukken de ring en het kruis niet', () => {
+    for (const k of ['plant', 'hoeken']) { const u = toetsSoort(leerSoort(vanSoortVoorbeeld(SOORT_VOORBEELDEN.find((v) => v.sleutel === k)!, 0), 0, 1500)); expect(u.oordeel).not.toBe('goed'); }
+  });
+  it('komt heel terug uit een link en weigert rommel', () => {
+    const p = leerSoort(vanSoortVoorbeeld(SOORT_VOORBEELDEN[1], 0), 4, 50), q = uitpakken(inpakken(p)) as Soort;
+    expect(q).toEqual(p);
+    expect(kans(netVan(q), q, 5, 5)).toBeCloseTo(kans(netVan(p), p, 5, 5), 6);
+    for (const fout of [{ ...p, soorten: ['a'] }, { ...p, stippen: [[99, 1, 0]] }, { ...p, stippen: [[1, 1, 2]] }, { ...p, neuronen: 500 }, { ...p, assen: [{ naam: 'x', van: 5, tot: 5 }, p.assen[1]] }]) expect(zuiver(fout)).toBeNull();
+    expect((zuiver({ ...p, neuronen: 2 }) as Soort).m).toBeUndefined();
+    expect(genoeg({ ...p, stippen: p.stippen.filter((s) => s[2] === 0) })).toBe(false);
+    expect(MIN_SOORT).toBeGreaterThanOrEqual(6);
   });
 });

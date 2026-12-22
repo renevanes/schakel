@@ -1,0 +1,50 @@
+/** Wat de schermen van alle werkbanken in het Modellenlab delen. */
+import { MAX_NAAM } from './modellenlab-basis';
+import { fmt } from './ai-motor';
+import { t } from './i18n';
+import type { LabProject } from './modellenlab-pak';
+
+export const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+export const vul = (s: string, x: Record<string, string | number>): string => Object.entries(x).reduce((a, [k, v]) => a.replace('{' + k + '}', () => String(v)), s);
+export const mooi = (n: number): string => fmt(n, Math.abs(n) >= 100 ? 0 : Math.abs(n) >= 0.1 ? 2 : 4);
+export const procent = (d: number): string => Math.round(d * 100) + '%';
+export const STAPPEN = ['vraag', 'gegevens', 'trainen', 'toetsen', 'gebruiken'] as const;
+export type Stap = (typeof STAPPEN)[number];
+/** Een scherm tekent zichzelf in het vak. kan('') laat je verder; met een reden blijft Verder uit en staat de reden erbij. */
+export interface Werk<P extends LabProject = LabProject> { p: P; vak: HTMLElement; bewaar: () => void; kan: (reden: string) => void }
+export interface Bank<P extends LabProject = LabProject> {
+  titel: () => string; sub: () => string; icoon: string;
+  /** Wat je nodig hebt als je zonder voorbeeld begint. */
+  eigen: () => string;
+  leeg: () => P; voorbeelden: { sleutel: string; titel: string; vraag: string; maak: () => P }[];
+  stappen: Record<Stap, (w: Werk<P>) => void>;
+  /** Tot welke stap je kunt, geteld vanaf 0. */
+  ver: (p: P) => number;
+  omvang: (p: P) => string;
+  /** De modelkaart: wat het model doet, waarvan het leerde en hoe goed het is. */
+  kaart: (p: P) => [string, string][];
+}
+/** Een knop die aan of uit staat. tekst is al veilig gemaakt. */
+export const chip = (key: string, i: number, aan: boolean, tekst: string): string => '<button type="button" class="chip" data-' + key + '="' + i + '" aria-pressed="' + aan + '">' + tekst + '</button>';
+export const chips = (id: string, kop: string, inhoud: string): string => '<p class="ml-kop" id="ml-' + id + '">' + kop + '</p><div class="ai-words" role="group" aria-labelledby="ml-' + id + '">' + inhoud + '</div>';
+export const naamVeld = (key: string, label: string, v: string, hint: string): string => '<label class="field"><span>' + label + '</span><input type="text" maxlength="' + MAX_NAAM + '" autocomplete="off" data-naam="' + key + '" value="' + esc(v) + '" placeholder="' + hint + '"></label>';
+export const getalVeld = (attr: string, label: string, v = ''): string => '<label class="field"><span>' + label + '</span><input type="text" inputmode="decimal" autocomplete="off" maxlength="10" ' + attr + ' value="' + v + '"></label>';
+/** Een getal zoals je het in een veld typt. */
+export const invulbaar = (n: number): string => fmt(n, 3).replace('−', '-');
+export const kaartHtml = (rijen: [string, string][]): string => '<dl class="ml-kaart">' + rijen.map(([a, b]) => '<dt>' + a + '</dt><dd>' + esc(b) + '</dd>').join('') + '</dl>';
+export const balk = (naam: string, deel: number, waarde: string, soort: string): string => '<li class="' + soort + '"><span>' + naam + '</span><i style="width:' + Math.max(1, deel * 100).toFixed(1) + '%"></i><b>' + waarde + '</b></li>';
+export const oordeelHtml = (goed: boolean, tekst: string): string => '<p class="ml-oordeel ' + (goed ? 'ok' : 'warn') + '" role="status">' + tekst + '</p>';
+/** Zet leerstappen, een paar per beeld, zodat je het model ziet leren. stap geeft false als doorgaan geen zin heeft. Geeft een functie om te stoppen. */
+export function speelAf(vak: HTMLElement, n: number, perBeeld: number, stap: () => boolean, teken: () => void, klaar: () => void): () => void {
+  let id = 0, door = true;
+  const zet = (k: number) => { for (; k > 0 && n > 0 && door; k--, n--) door = stap(); };
+  if (n === 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) { zet(n); teken(); klaar(); return () => undefined; }
+  const beeld = () => {
+    if (!vak.isConnected) return;
+    zet(perBeeld); teken();
+    if (n > 0 && door) id = requestAnimationFrame(beeld); else klaar();
+  };
+  beeld();
+  return () => cancelAnimationFrame(id);
+}
+export const doorgeschoten = (): string => t('Doorgeschoten: elke stap ging te ver, en de volgende nog verder. Begin opnieuw met een kleinere stap.');
