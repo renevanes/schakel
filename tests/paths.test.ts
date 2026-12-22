@@ -63,7 +63,7 @@ describe('de leerpaden', () => {
     expect(currentPath(nl, { done: {}, started: { [items[1].slug]: 99 } }).key).toBe('maken');
     /* Pico en ESP32 staan bij Verdieping; oude adressen en oude padnamen wijzen naar het nieuwe pad. */
     const tabs = pathTabs(nl, maken);
-    expect(tabs.filter((t) => t.group === 'extra').map((t) => t.id)).toEqual(['pico', 'pico-meten', 'esp32', 'esp32-huis', 'binnen', '32', '33']);
+    expect(tabs.filter((t) => t.group === 'extra').map((t) => t.id)).toEqual(['pico', 'pico-meten', 'esp32', 'esp32-huis', 'binnen', '32', '64', '33', '65']);
     expect(OUDE_HOOFDSTUKKEN['robots/afstand']).toBe('zien');
     expect(OUDE_HOOFDSTUKKEN['esp32/slimhuis']).toBe('esp32-huis');
     for (const k of OUDE_PADEN) expect(pathOf(k)?.key).toBe('maken');

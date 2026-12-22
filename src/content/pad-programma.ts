@@ -144,6 +144,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       'binnen': ['Wat gebeurt er in de chip als je programma een pin aanzet, op een knop wacht of vastloopt?', 'What happens inside the chip when your program switches a pin on, waits for a button or gets stuck?'],
       '32': ['Hoe zit software in elkaar, en hoe laat je een AI het maken en controleer je het?', 'How is software put together, and how do you let an AI make it and check it?'],
       '33': ['Hoe laat je een AI programmeren, en hoe weet je dat het klopt?', 'How do you let an AI program, and how do you know it is right?'],
+      '64': ['Waarom zijn er zoveel programmeertalen, en wanneer kies je welke?', 'Why are there so many programming languages, and when do you choose which?'],
+      '65': ['Met welk gereedschap maken mensen nu software, en wat verandert AI daaraan?', 'With which tools do people make software now, and what does AI change about it?'],
     },
   },
   ai: {

@@ -95,7 +95,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'programmeren', title: ['AI laat programmeren', 'Letting AI program'], sub: ['Beschrijven, lezen, testen en controleren', 'Describing, reading, testing and checking'],
         vraag: ['Hoe laat je een AI programmeren, en hoe weet je dat het klopt?', 'How do you let an AI program, and how do you know it is right?'],
         eind: ['Je laat een AI code schrijven en controleert die op fouten, verzonnen stukken en onveilige regels.', 'You let an AI write code and check it for bugs, made-up pieces and unsafe lines.'],
-        lessen: [['prog-ai-hoe-een-ai-code-schrijft', 'kort'], ['prog-ai-de-ai-kent-je-project-niet', 'volledig'], ['prog-ai-lezen-wat-de-ai-schreef', 'volledig'], ['prog-ai-als-de-ai-iets-verzint', 'kort'], ['prog-ai-een-ai-die-zelf-test', 'volledig'], ['prog-ai-veilig-met-code-van-ai', 'kort']],
+        lessen: [['prog-ai-hoe-een-ai-code-schrijft', 'kort'], ['prog-ai-de-ai-kent-je-project-niet', 'volledig'], ['prog-ai-lezen-wat-de-ai-schreef', 'volledig'], ['prog-ai-als-de-ai-iets-verzint', 'kort'], ['prog-ai-een-ai-die-zelf-test', 'volledig'], ['prog-ai-veilig-met-code-van-ai', 'kort'], ['prog-tool-ai-gereedschap-van-nu', 'volledig'], ['prog-tool-waar-het-heen-gaat', 'volledig']],
       },
       {
         id: 'vak', title: ['De wiskunde eronder', 'The maths underneath'], sub: ['Op Technisch niveau', 'At Technical level'],
@@ -502,6 +502,12 @@ export const LEER_ROUTES: LeerRoute[] = [
         lessen: [['idee-wat-een-algoritme-is', 'kort'], ['verhaal-sensoren-regelen', 'kort'], ['uit-het-doolhof', 'volledig'], ['ventilator', 'volledig'], ['vak-toestandsmachines', 'vak']],
       },
       {
+        id: 'talen', title: ['Talen kiezen', 'Choosing languages'], sub: ['Welke talen er zijn en waarin ze verschillen', 'Which languages there are and how they differ'],
+        vraag: ['Waarom zijn er zoveel programmeertalen, en wanneer kies je welke?', 'Why are there so many programming languages, and when do you choose which?'],
+        eind: ['Je kent de gangbare talen en kiest er een die bij de klus past.', 'You know the common languages and choose one that fits the job.'],
+        lessen: [['prog-taal-een-taal-voor-elke-klus', 'kort'], ['prog-taal-de-bekende-talen', 'kort'], ['prog-taal-waarin-talen-verschillen', 'volledig'], ['prog-taal-talen-met-een-taak', 'volledig'], ['prog-taal-welke-taal-kies-je', 'volledig']],
+      },
+      {
         id: 'praten', title: ['Programma’s die praten', 'Programs that talk'], sub: ['Apps, servers, databanken en gedeelde code', 'Apps, servers, databases and shared code'],
         vraag: ['Hoe werken een app, een server en gedeelde bouwstenen samen?', 'How do an app, a server and shared building blocks work together?'],
         eind: ['Je volgt een verzoek van je telefoon naar een server en weet waarom bibliotheken updates vragen.', 'You follow a request from your phone to a server and know why libraries need updates.'],
@@ -513,6 +519,12 @@ export const LEER_ROUTES: LeerRoute[] = [
         eind: ['Je geeft een AI een duidelijke opdracht, vindt een fout, test de grens en gaat terug naar een versie die werkte.', 'You give an AI a clear instruction, find a bug, test the boundary and go back to a version that worked.'],
         lessen: [['prog-zeg-precies-wat-je-wilt', 'kort'], ['prog-fouten-vinden', 'kort'], ['prog-testen-of-het-klopt', 'volledig'], ['prog-versies-bewaren', 'volledig'],
           ['prog-ai-hoe-een-ai-code-schrijft', 'volledig'], ['prog-ai-de-ai-kent-je-project-niet', 'volledig'], ['prog-ai-lezen-wat-de-ai-schreef', 'volledig'], ['prog-ai-als-de-ai-iets-verzint', 'volledig'], ['prog-ai-een-ai-die-zelf-test', 'volledig'], ['prog-ai-veilig-met-code-van-ai', 'volledig']],
+      },
+      {
+        id: 'gereedschap', title: ['Gereedschap en toekomst', 'Tools and the future'], sub: ['Editors, agents en wat er verandert', 'Editors, agents and what is changing'],
+        vraag: ['Met welk gereedschap maken mensen nu software, en waar gaat het heen?', 'With which tools do people make software now, and where is it going?'],
+        eind: ['Je kent het gereedschap van nu en weet wat er gemeten is over programmeren met AI, en wat nog een verwachting is.', 'You know the tools of today and know what has been measured about programming with AI, and what is still an expectation.'],
+        lessen: [['prog-tool-het-gereedschap', 'volledig'], ['prog-tool-ai-gereedschap-van-nu', 'kort'], ['prog-tool-werken-met-een-agent', 'volledig'], ['prog-tool-een-app-door-te-praten', 'volledig'], ['prog-tool-waar-het-heen-gaat', 'kort'], ['prog-tool-het-vak-verandert', 'volledig']],
       },
     ],
   },

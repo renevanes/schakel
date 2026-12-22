@@ -4,12 +4,14 @@
  */
 import { APP_START, APP_STEPS, BUG_AT, BUG_LINES, DISCOUNT_FROM, LAST_GOOD, PROMPTS, SOFT_CHAPTER, SOFT_LESSONS, SQUARE_SIZES, TEST_AMOUNTS, VAR_LINES, VAR_NAMES, VERSIONS } from './content/software-lessen';
 import { AGENT_KEUZES, AGENT_LOG, AIP_CHAPTER, AIP_LESSONS, CONTEXT, RISICO, UITLEG, VERZINT, VOORSPEL, type AipRegel, type AipRonde } from './content/ai-programmeren-lessen';
+import { STRENG, TAAL_CHAPTER, TAAL_LESSONS, TAAL_PROEVEN, TOOLS_CHAPTER, TOOLS_LESSONS, TOOLS_PROEVEN, ZELFDE } from './content/programmeertalen-lessen';
 import { KETEN_STAPPEN } from './content/vertrouwen-lessen';
 import type { Words } from './content/pc-lessen';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { orderWidget, twoWayWidget } from './kijk-widgets';
+import { proefSpel } from './proef-spel';
 import './software.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -229,7 +231,31 @@ const agent: Widget = {
   },
 };
 
+/** Hetzelfde programma in vijf talen: tik een taal aan, het stukje dat herhaalt is gemarkeerd. */
+const zelfde: Widget = {
+  html: () => '<div class="row" role="group" aria-label="' + t('Kies een taal') + '">' + ZELFDE.map((x, i) => '<button type="button" class="chip" data-taal="' + i + '" aria-pressed="' + (i === 0) + '">' + x.naam + '</button>').join('') + '</div>' +
+    '<pre class="soft-def"><code data-code></code></pre><p data-uitleg aria-live="polite"></p><p class="aip-count" data-say role="status"></p>',
+  mount: (root, done) => {
+    const gezien = new Set<number>();
+    const kies = (i: number) => {
+      const x = ZELFDE[i];
+      gezien.add(i);
+      root.querySelectorAll<HTMLElement>('[data-taal]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.taal! === i)));
+      root.querySelector('[data-code]')!.innerHTML = esc(w(x.code)).replace(esc(w(x.lus)), (m) => '<mark>' + m + '</mark>');
+      root.querySelector('[data-uitleg]')!.textContent = w(x.zegt);
+      const klaar = gezien.size === ZELFDE.length;
+      say(root, klaar ? t('Alle vijf bekeken. De herhaling zit in elke taal, alleen steeds anders opgeschreven.') : gezien.size + t(' van ') + ZELFDE.length + t(' talen bekeken'));
+      if (klaar) done();
+    };
+    root.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-taal]'); if (b) kies(+b.dataset.taal!); };
+    kies(0);
+  },
+};
+
 const WIDGETS: Record<string, Widget> = {
+  'taal-zelfde': zelfde,
+  'taal-streng': rondes(STRENG, () => t('Nog niet. Let op welke taal het is.'), () => t('Drie talen, drie manieren om met dezelfde vergissing om te gaan.')),
+  ...Object.fromEntries(Object.entries({ ...TAAL_PROEVEN, ...TOOLS_PROEVEN }).map(([naam, p]) => [naam, proefSpel(p)])),
   vakjes, functie, debug, testen, versies,
   appserver: orderWidget(APP_STEPS, APP_START, () => t('Goed. De server stuurt gegevens, de app maakt er een scherm van.')),
   voorspel: rondes(VOORSPEL, () => t('Er is een waarschijnlijker stukje. Kijk naar de kansen.'), () => t('Waarschijnlijk is niet altijd goed.')),
@@ -251,4 +277,15 @@ const AIP_SET: KijkSet = {
   cover: () => '',
   end: t('Je weet nu hoe een AI code schrijft, wat hij van je project moet weten, hoe je zijn code leest, test en controleert op verzonnen en onveilige stukken.'),
 };
-export const renderSoftwareLesson = (slug: string): void => renderKijkLesson(slug.startsWith('prog-ai-') ? AIP_SET : SOFT_SET, slug);
+const TAAL_SET: KijkSet = {
+  lessons: TAAL_LESSONS, chapter: TAAL_CHAPTER, home: '#pad-maken', widgets: WIDGETS,
+  cover: () => '',
+  end: t('Je weet nu waarom er zoveel programmeertalen zijn, waar je de bekende talen tegenkomt, waarin ze verschillen en hoe je er een kiest bij een klus.'),
+};
+const TOOLS_SET: KijkSet = {
+  lessons: TOOLS_LESSONS, chapter: TOOLS_CHAPTER, home: '#pad-maken', widgets: WIDGETS,
+  cover: () => '',
+  end: t('Je kent nu het gereedschap waarmee software gemaakt wordt, weet hoe je met een AI-agent werkt en ziet het verschil tussen wat gemeten is en wat mensen verwachten.'),
+};
+const setVan = (slug: string): KijkSet => slug.startsWith('prog-ai-') ? AIP_SET : slug.startsWith('prog-taal-') ? TAAL_SET : slug.startsWith('prog-tool-') ? TOOLS_SET : SOFT_SET;
+export const renderSoftwareLesson = (slug: string): void => renderKijkLesson(setVan(slug), slug);

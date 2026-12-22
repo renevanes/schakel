@@ -38,4 +38,11 @@ export const UI_GATEN: Record<string, string> = {
   "Goed: na ": "Right: after ",
   " jaar.": " years.",
   "Klaar: zelfs met een grote voorraad duurt groeien zo maar een paar jaar.": "Done: even with a large supply, growing like that lasts only a few years.",
+  "Alle vijf bekeken. De herhaling zit in elke taal, alleen steeds anders opgeschreven.": "All five viewed. The repeat is in every language, only written differently each time.",
+  "Kies een taal": "Choose a language",
+  " talen bekeken": " languages viewed",
+  "Nog niet. Let op welke taal het is.": "Not yet. Notice which language it is.",
+  "Drie talen, drie manieren om met dezelfde vergissing om te gaan.": "Three languages, three ways to deal with the same slip.",
+  "Je weet nu waarom er zoveel programmeertalen zijn, waar je de bekende talen tegenkomt, waarin ze verschillen en hoe je er een kiest bij een klus.": "You now know why there are so many programming languages, where you meet the well-known ones, how they differ and how to choose one for a job.",
+  "Je kent nu het gereedschap waarmee software gemaakt wordt, weet hoe je met een AI-agent werkt en ziet het verschil tussen wat gemeten is en wat mensen verwachten.": "You now know the tools software is made with, know how to work with an AI agent and see the difference between what has been measured and what people expect.",
 };

@@ -32,6 +32,8 @@ export const KIJK_LOAD: Record<string, () => Promise<PcLesson[]>> = {
   ideeen: () => import('./ideeen-lessen').then((m) => m.IDEEEN_LESSONS),
   soft: () => import('./software-lessen').then((m) => m.SOFT_LESSONS),
   aip: () => import('./ai-programmeren-lessen').then((m) => m.AIP_LESSONS),
+  taal: () => import('./programmeertalen-lessen').then((m) => m.TAAL_LESSONS),
+  tools: () => import('./programmeertalen-lessen').then((m) => m.TOOLS_LESSONS),
   ruimte: () => import('./ruimtevaart-lessen').then((m) => m.RUIMTE_LESSONS),
   sdata: () => import('./sensor-data-lessen').then((m) => m.SDATA_LESSONS),
   maak: () => import('./maken-uitleg-lessen').then((m) => m.MAAK_LESSONS),
