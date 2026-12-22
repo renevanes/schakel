@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.94",
+    "date": "2026-12-22",
+    "changes": [
+      "Nieuw: het Modellenlab. Je traint een model dat een getal voorspelt op je eigen gegevens, toetst het en deelt het met een link."
+    ]
+  },
+  {
     "version": "1.93",
     "date": "2026-12-22",
     "changes": [
