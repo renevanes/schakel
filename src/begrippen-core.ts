@@ -20,6 +20,21 @@ const matchers = new Map<string, { re: RegExp; key: Map<string, string>; origina
 /** Hoofdletterwoorden (NOR, EN, LED) tellen alleen in hoofdletters, zodat het Nederlandse "en" of "of" in een zin niet meedoet. */
 export const caseOk = (found: string, form: string): boolean => (form === form.toUpperCase() && /\p{Lu}/u.test(form) ? found === form : true);
 
+const esc = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/**
+ * Een keuzelijst van woorden voor een RegExp, gegroepeerd op beginletters: d(?:raad|iode) in plaats van draad|diode.
+ * Dat vindt hetzelfde, maar slaat bij elke letter in de tekst alle woorden met een ander begin in één keer over.
+ * Binnen een groep blijft de volgorde (langste eerst) staan.
+ */
+export function groepeer(woorden: string[], diep: number): string {
+  if (!diep || woorden.length < 2) return woorden.map(esc).join('|');
+  const groepen = new Map<string, string[]>();
+  for (const w of woorden) { const [eerste = ''] = w; groepen.set(eerste, [...(groepen.get(eerste) ?? []), w.slice(eerste.length)]); }
+  const leeg = groepen.get(''); groepen.delete('');
+  const delen = [...groepen].map(([letter, rest]) => esc(letter) + (rest.length > 1 ? '(?:' + groepeer(rest, diep - 1) + ')' : esc(rest[0])));
+  return [...delen, ...(leeg ? [''] : [])].join('|');
+}
+
 export function termMatcher(glossary: Content['glossary'], lang: Lang): { re: RegExp; key: Map<string, string>; original: Map<string, string> } {
   const cacheKey = lang + Object.keys(glossary).length;
   const hit = matchers.get(cacheKey);
@@ -28,8 +43,8 @@ export function termMatcher(glossary: Content['glossary'], lang: Lang): { re: Re
   for (const [id, w] of Object.entries(TERM_WORDS)) if (glossary[id]) for (const form of w[lang]) { key.set(form.toLowerCase(), id); original.set(form.toLowerCase(), form); }
   /* Een woordgroep zonder begrip ('') vangt de treffer, zodat het losse woord erin niet aantikbaar wordt. */
   for (const form of NOT_TERMS[lang]) if (!key.has(form.toLowerCase())) { key.set(form.toLowerCase(), ''); original.set(form.toLowerCase(), form); }
-  const forms = [...key.keys()].sort((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const made = { re: new RegExp('(?<![\\p{L}\\p{N}])(' + forms.join('|') + ')(?![\\p{L}\\p{N}])', 'giu'), key, original };
+  const forms = groepeer([...key.keys()].sort((a, b) => b.length - a.length), 3);
+  const made = { re: new RegExp('(?<![\\p{L}\\p{N}])(' + forms + ')(?![\\p{L}\\p{N}])', 'giu'), key, original };
   matchers.set(cacheKey, made);
   return made;
 }

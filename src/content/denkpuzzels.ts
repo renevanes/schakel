@@ -865,6 +865,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Het water wordt 30 graden warmer. Reken liter maal 4,2 maal graden.', 'The water gets 30 degrees warmer. Work out litres times 4.2 times degrees.'], ['120 × 4,2 × 30 = 15.120 kilojoule. Deel door 3600.', '120 × 4.2 × 30 = 15,120 kilojoules. Divide by 3600.']],
     uitwerking: ['120 × 4,2 × 30 = 15.120 kilojoule, en 15.120 ÷ 3600 = 4,2 kilowattuur, afgerond 4. Het water zelf, 120 liter, kost om te zuiveren en te pompen maar 0,06 kilowattuur. Bijna alle energie van een bad zit dus in de warmte.', '120 × 4.2 × 30 = 15,120 kilojoules, and 15,120 ÷ 3600 = 4.2 kilowatt-hours, rounded 4. The water itself, 120 litres, takes only 0.06 kilowatt-hours to clean and pump. So almost all the energy of a bath is in the heat.'],
   },
+  'energie/42-10': {
+    titel: ['Steeds de helft', 'Half each time'],
+    vraag: ['Een stof heeft een halfwaardetijd van 30 jaar. Je begint met 800 gram. Hoeveel gram is er na 90 jaar nog over?', 'A material has a half-life of 30 years. You start with 800 grams. How many grams are left after 90 years?'],
+    antwoord: 100, eenheid: ['gram', 'grams'],
+    hints: [['Hoeveel keer past 30 jaar in 90 jaar?', 'How many times does 30 years fit into 90 years?'], ['Na 30 jaar is er 400 gram, daarna nog twee keer de helft.', 'After 30 years there are 400 grams, then half twice more.']],
+    uitwerking: ['90 jaar is drie keer 30. 800 wordt 400, dan 200, dan 100 gram. Weg is het dus nooit helemaal, maar het wordt snel minder.', '90 years is three times 30. 800 becomes 400, then 200, then 100 grams. So it is never completely gone, but it shrinks fast.'],
+  },
   'energie/42-7': {
     titel: ['De fietsaccu op een tocht', 'The bike battery on a ride'],
     vraag: ['Een fietsaccu heeft 36 volt en 14 ampère-uur. De motor helpt gemiddeld met 126 watt. Hoeveel uur kun je met hulp fietsen?', 'A bike battery has 36 volts and 14 amp-hours. The motor helps with 126 watts on average. How many hours can you ride with help?'],

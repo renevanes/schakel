@@ -7,8 +7,9 @@ import { LESSEN as STROOMNET } from './stroomnet';
 import { LESSEN as MAGNETEN } from './magneten';
 import { LESSEN as THUIS } from './thuis';
 import { LESSEN as WATER } from './water';
+import { LESSEN as KERNENERGIE } from './kernenergie';
 import { LESSEN as UITGEREKEND } from './uitgerekend';
 import type { Les } from '../les';
 
-export { WAT_ENERGIE_IS, WARMTE, BATTERIJEN, STROOM_IN_HUIS, STROOMNET, MAGNETEN, THUIS, WATER, UITGEREKEND };
-export const ENERGIE_LESSEN: Les[] = [...WAT_ENERGIE_IS, ...WARMTE, ...BATTERIJEN, ...STROOM_IN_HUIS, ...STROOMNET, ...MAGNETEN, ...THUIS, ...WATER, ...UITGEREKEND];
+export { WAT_ENERGIE_IS, WARMTE, BATTERIJEN, STROOM_IN_HUIS, STROOMNET, MAGNETEN, THUIS, WATER, KERNENERGIE, UITGEREKEND };
+export const ENERGIE_LESSEN: Les[] = [...WAT_ENERGIE_IS, ...WARMTE, ...BATTERIJEN, ...STROOM_IN_HUIS, ...STROOMNET, ...MAGNETEN, ...THUIS, ...WATER, ...KERNENERGIE, ...UITGEREKEND];

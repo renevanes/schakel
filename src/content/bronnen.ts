@@ -169,6 +169,7 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   '42-6': 'hyperphysics allaboutcircuits',
   '42-8': 'milieucentraal-verbruik milieucentraal-apparaten',
   '42-9': 'vewin drinkwaterplatform waterschappen',
+  '42-10': 'rivm-straling nieuwbouw-kerncentrales wnn-iter openstax-physics',
   '42-7': 'allaboutcircuits openstax-physics battery-university',
   /* Beveiliging */
   '36': 'cryptobook cloudflare-learning',
@@ -341,6 +342,9 @@ export const LES_BRONNEN: Record<string, string[]> = lijst({
   'energie-hoeveel-water': 'cbs-water-2021 cbs-water-2025',
   'energie-riool-en-zuivering': 'waterschappen',
   'energie-water-kost-energie': 'pacinst',
+  'energie-kerncentrale': 'nieuwbouw-kerncentrales',
+  'energie-straling-en-afval': 'rivm-straling nos-berging',
+  'energie-kernfusie': 'cea-west wnn-iter',
   /* Beveiliging */
   'net-wachtwoorden': 'nist-inloggen',
   'net-echt-of-nep': 'mediawijsheid',

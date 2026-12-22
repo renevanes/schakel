@@ -9,6 +9,8 @@ import { PANEEL_KEUZES, PANEEL_PUNTEN, SCHIJN_KEUZES, SCHIJN_RONDES, VAK_ACCU_KE
 import { DOUCHE_KEUZES, DOUCHE_RONDES, DRUK_KEUZES, DRUK_RONDES, GAS_KEUZES, GAS_KWH, GAS_RONDES, JAAR_UUR, KOSTEN_KEUZES, KOSTEN_RONDES, KWH_PRIJS, RIOOL_MAG, SLUIP_KEUZES, SLUIP_RONDES, VERBRUIK_POSTEN, VERBRUIK_START, WARM_KEUZES, WARM_KWH_PER_LITER, WARM_RONDES, WATER_POSTEN, WATER_START, ZUIVER_STAPPEN, ZUIVER_START } from './content/energie-thuis';
 import { METER_KEUZES } from './content/keten-lessen';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
+import { proefSpellen } from './proef-spel';
+import { KERNENERGIE_PROEVEN } from './content/kernenergie-proeven';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -347,8 +349,8 @@ const schijn = (i: number): number => schijnbaarVermogen(SCHIJN_RONDES[i].p, SCH
 const schijnVermogen = keuzeRondes(SCHIJN_RONDES.length, (i) => num(SCHIJN_RONDES[i].p) + t(' watt wordt gebruikt en ') + num(SCHIJN_RONDES[i].q) + t(' var gaat heen en weer. Hoeveel draagt de kabel?'), schijn, SCHIJN_KEUZES, (v) => num(v) + ' VA', t('Niet gewoon optellen: neem de schuine zijde van de driehoek.'), (i) => t('Goed: ') + num(SCHIJN_RONDES[i].p) + '² + ' + num(SCHIJN_RONDES[i].q) + '² = ' + num(schijn(i)) + '².', t('Klaar: zonder blindvermogen draagt de kabel alleen wat echt gebruikt wordt.'));
 
 const ENERGIE_SET: KijkSet = {
-  lessons: ENERGIE_LESSONS, chapter: ENERGIE_CHAPTER, home: '#pad-energie', widgets: { energieKeten, netHerstart, schijnVermogen, tillen, jouleRekenen, rendementRekenen, warmteGewild, waterOpwarmen, geleiders, warmteWegen, raamVerlies, warmtepompCop, batterijSerie, accuDuur, opladenMag, powerbank, kwhRekenen, wisselspanning, trafo, beveiliging, netKeten, zonHoek, thuisbatterij, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen, terugwinnen, slimmemeter, accuRekenen, draadVerlies: draadVerliesW, motorRegelen, paneelPunt, verbruikVolgorde, sluipJaar, kostenJaar, gasKwh, douchLiters, zuiverStappen, waterDruk, waterVolgorde, rioolMag, waterWarm },
+  lessons: ENERGIE_LESSONS, chapter: ENERGIE_CHAPTER, home: '#pad-energie', widgets: { ...proefSpellen(KERNENERGIE_PROEVEN), energieKeten, netHerstart, schijnVermogen, tillen, jouleRekenen, rendementRekenen, warmteGewild, waterOpwarmen, geleiders, warmteWegen, raamVerlies, warmtepompCop, batterijSerie, accuDuur, opladenMag, powerbank, kwhRekenen, wisselspanning, trafo, beveiliging, netKeten, zonHoek, thuisbatterij, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen, terugwinnen, slimmemeter, accuRekenen, draadVerlies: draadVerliesW, motorRegelen, paneelPunt, verbruikVolgorde, sluipJaar, kostenJaar, gasKwh, douchLiters, zuiverStappen, waterDruk, waterVolgorde, rioolMag, waterWarm },
   cover: () => '',
-  end: t('Je weet nu wat energie is, hoe warmte reist, hoe een batterij werkt, hoe stroom je huis in komt, hoe een motor draait en hoe je huis energie en water gebruikt.'),
+  end: t('Je weet nu wat energie is, hoe warmte reist, hoe een batterij werkt, hoe stroom je huis in komt, hoe een motor draait, hoe je huis energie en water gebruikt en wat er in een kerncentrale gebeurt.'),
 };
 export const renderEnergieLesson = (slug: string): void => renderKijkLesson(ENERGIE_SET, slug);

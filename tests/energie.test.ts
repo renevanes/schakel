@@ -12,6 +12,7 @@ import { APP_LESSONS, APP_PARTS } from '../src/content/apparaten-lessen';
 import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
 import { PATHS } from '../src/paths';
 import * as T from '../src/content/energie-thuis';
+import { KERNENERGIE_PROEVEN } from '../src/content/kernenergie-proeven';
 
 describe('pad Energie en elektriciteit', () => {
   it('staat als pad met verhaal en hoofdstuk, met Energie uitgerekend bij Verdieping', () => {
@@ -33,7 +34,7 @@ describe('pad Energie en elektriciteit', () => {
 
   it('heeft nieuwe lessen met vijf kaarten, niveaus, vragen en kernpunten', () => {
     const nieuw = ENERGIE_LESSONS.filter((L) => L.slug.startsWith('energie-'));
-    expect(nieuw.length).toBe(22);
+    expect(nieuw.length).toBe(26);
     for (const L of nieuw) {
       expect(L.cards.length, L.slug).toBeGreaterThanOrEqual(5);
       for (const c of L.cards) expect(c.levels?.bouwer && c.levels?.maker, L.slug).toBeTruthy();
@@ -46,7 +47,7 @@ describe('pad Energie en elektriciteit', () => {
     const src = readFileSync('src/energie.ts', 'utf8');
     const m = src.match(/widgets: \{([^}]*)\}/);
     expect(m).toBeTruthy();
-    const keys = m![1].split(',').map((x) => x.split(':')[0].trim());
+    const keys = m![1].split(',').map((x) => x.split(':')[0].trim()).concat(Object.keys(KERNENERGIE_PROEVEN));
     for (const L of ENERGIE_LESSONS) expect(keys, L.slug).toContain(L.widget.w);
   });
 
