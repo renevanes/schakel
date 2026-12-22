@@ -499,10 +499,10 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
   /* ---------- Pc samenstellen ---------- */
   'samenstellen/11-1': {
     titel: ['Een voeding die genoeg geeft', 'A power supply that gives enough'],
-    vraag: ['De processor gebruikt hooguit 125 watt, de grafische kaart 200 watt en de rest van de pc 75 watt. Je neemt de helft extra als marge. Hoeveel watt moet de voeding kunnen leveren?', 'The processor uses at most 125 watts, the graphics card 200 watts and the rest of the PC 75 watts. You take half extra as a margin. How many watts must the power supply be able to deliver?'],
+    vraag: ['De processor gebruikt hooguit 125 watt, de videokaart 200 watt en de rest van de pc 75 watt. Je neemt de helft extra als marge. Hoeveel watt moet de voeding kunnen leveren?', 'The processor uses at most 125 watts, the graphics card 200 watts and the rest of the PC 75 watts. You take half extra as a margin. How many watts must the power supply be able to deliver?'],
     antwoord: 600, eenheid: ['watt', 'watts'],
     hints: [['Tel eerst alles op.', 'First add everything up.'], ['De helft extra is keer 1,5.', 'Half extra is times 1.5.']],
-    uitwerking: ['125 + 200 + 75 = 400 watt, en de helft extra is 400 × 1,5 = 600 watt. Een voeding werkt het zuinigst als hij niet op zijn grens draait, en een grafische kaart vraagt soms heel even veel meer.', '125 + 200 + 75 = 400 watts, and half extra is 400 × 1.5 = 600 watts. A power supply works most efficiently when it does not run at its limit, and a graphics card sometimes briefly asks for much more.'],
+    uitwerking: ['125 + 200 + 75 = 400 watt, en de helft extra is 400 × 1,5 = 600 watt. Een voeding werkt het zuinigst als hij niet op zijn grens draait, en een videokaart vraagt soms heel even veel meer.', '125 + 200 + 75 = 400 watts, and half extra is 400 × 1.5 = 600 watts. A power supply works most efficiently when it does not run at its limit, and a graphics card sometimes briefly asks for much more.'],
   },
   'samenstellen/11-4': {
     titel: ['De voeding van Daan', 'Daan’s power supply'],

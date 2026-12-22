@@ -526,7 +526,7 @@ export const NAMEN: string[] = [
   /* Kijken in je lichaam (18 dec 2026). */
   'QRS', 'Auracast', 'Fourier-transformatie', 'Hounsfield', 'Hounsfield-eenheden', 'Implantaten', 'Implants', 'Larmor', 'Radon', 'Radon-transformatie', 'Stralingsdosis', 'Titanium',
   /* Kiezen en vergelijken (18 dec 2026). */
-  'ATX', 'PPT', 'SATA', 'SSDs', 'TBP', 'TGP', 'TRIM', 'VCE', 'Amdahl', 'Amdahl’s', 'Ryzen', 'Ultra', 'kWh',
+  'ATX', 'PPT', 'SATA', 'SSDs', 'TBP', 'TGP', 'TRIM', 'VCN', 'Amdahl', 'Amdahl’s', 'Ryzen', 'Ultra', 'kWh',
   'APNs', 'CAKE', 'CNAME', 'CSS', 'DNSSEC', 'EasyMesh', 'FCM', 'GrapheneOS', 'HELO', 'ICE', 'ICMP', 'MX', 'ONT', 'QoS', 'Quad9’s', 'RCPT', 'SIDN', 'SSDP', 'STARTTLS', 'STUN', 'SpamAssassin', 'UPnP', 'UnifiedPush', 'WebSocket', 'XMPP', 'mDNS', 'Analyzer', 'Arnhem', 'Bonjour', 'Cloudflare', 'Encrypted', 'Facebook', 'Gmail', 'Hello', 'Matter', 'Notification', 'Rspamd', 'Telecommunicatiewet', 'Telecommunications', 'Telegram', 'Thread', 'Webmail', 'Yahoo', 'Received-regel', 'localStorage',
   /* Grote modellen trainen en bewaken. */
   'NVLink',

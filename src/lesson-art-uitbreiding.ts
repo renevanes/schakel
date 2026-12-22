@@ -771,7 +771,7 @@ const EERSTE: Record<string, Art[]> = {
     [['Bij 60 hertz 17 duizendste seconde per beeld, bij 144 nog geen 7.', 'At 60 hertz 17 thousandths of a second per image, at 144 not even 7.'],
       bars([['60 Hz', 100, '16,7 ms'], ['144 Hz', 42, '6,9 ms']], 30, 40)],
     [['Videogeheugen haalt tien keer zoveel per seconde als werkgeheugen.', 'Video memory delivers ten times as much per second as working memory.'],
-      bars([[L('werkgeheugen', 'memory'), 10, '90 GB/s'], [L('videokaart', 'video card'), 100, '1000 GB/s']], 30, 40)],
+      bars([[L('werkgeheugen', 'memory'), 10, '90 GB/s'], [L('videokaart', 'graphics card'), 100, '1000 GB/s']], 30, 40)],
   ],
   'pc-voeding-en-warmte': [
     [['500 watt erin, 450 eruit: 50 watt wordt warmte.', '500 watts in, 450 out: 50 watts become heat.'],
@@ -968,8 +968,8 @@ const EERSTE: Record<string, Art[]> = {
       box(14, 20, 110, 80, 'part', 6) + box(26, 32, 50, 56, 'chip', 4) + box(84, 50, 30, 30, 'code', 3) + line('M76 60H84', 'w') + line('M114 65H150', 'w') + box(150, 30, 76, 60, 'screen', 6) + line('M158 46h10v8h10v-8h10v8h10v-8h10', 'sig') + line('M158 70h20v8h30v-8h10', 'sig hot')],
   ],
   'vak-wanneer-een-eigen-chip': [
-    [['Energie per som: processor, videokaart, FPGA, eigen chip.', 'Energy per sum: processor, video card, FPGA, own chip.'],
-      bars([[L('processor', 'processor'), 96, L('1 miljoen', '1 million'), 'weak'], [L('videokaart', 'video card'), 80, '100 000'], ['FPGA', 50, '10 000'], ['ASIC', 4, '20']], 6, 28)],
+    [['Energie per som: processor, videokaart, FPGA, eigen chip.', 'Energy per sum: processor, graphics card, FPGA, own chip.'],
+      bars([[L('processor', 'processor'), 96, L('1 miljoen', '1 million'), 'weak'], [L('videokaart', 'graphics card'), 80, '100 000'], ['FPGA', 50, '10 000'], ['ASIC', 4, '20']], 6, 28)],
   ],
   'vak-quantum-een-qubit-als-pijl': [
     [['Op de evenaar dezelfde kansen, maar een andere richting: de fase.', 'On the equator the same chances, but a different direction: the phase.'],

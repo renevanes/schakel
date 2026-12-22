@@ -9,7 +9,7 @@ export default les({
     {
       kop: ["Eerst op het moederbord", "Motherboard first"],
       tekst: ["Zet de processor erin terwijl het moederbord nog op de doos ligt, niet in de kast. Dan zie je alles en kun je goed drukken. In de kast zit je met je handen tussen de randen en zie je de pootjes slecht. Op de doos kan het moederbord ook niet doorbuigen.", "Fit the processor while the motherboard is still lying on its box, not in the case. Then you can see everything and press properly. Inside the case your hands are squeezed between the edges and you can hardly see the pins. On the box the motherboard cannot bend either."],
-      bouwer: ["Bij de meeste nieuwe processors zitten de pootjes in de voet, niet aan de processor. Ze zijn kwetsbaar. Laat het plastic kapje op de voet tot de processor erin gaat.", "With most new processors the pins are in the socket, not on the processor. They are fragile. Leave the plastic cap on the socket until the processor goes in."],
+      bouwer: ["Bij de meeste nieuwe processors zitten de pootjes in de voet, niet aan de processor. Ze zijn kwetsbaar. Laat het plastic kapje op de voet zitten: het springt eraf als je de hendel sluit.", "With most new processors the pins are in the socket, not on the processor. They are fragile. Leave the plastic cap on the socket: it pops off when you close the lever."],
       maker: ["Een processor van nu heeft aan de onderkant ruim 1700 contactpunten. Elk contact moet precies op een veertje in de voet landen. Daarom duw je niet: de hendel drukt alles in één keer even hard aan.", "A processor today has more than 1700 contact points on its underside. Every contact has to land exactly on a spring in the socket. That is why you do not push: the lever presses everything down evenly in one go."]
     },
     {
@@ -26,7 +26,7 @@ export default les({
     },
     {
       kop: ["Reken mee: waar blijft de warmte?", "Work it out: where does the heat go?"],
-      tekst: ["Een processor die 100 watt gebruikt, maakt daar 100 watt warmte van, zoveel als een kleine kachel. De koeler moet die warmte kwijt aan de lucht. Met een goede koeler en een dun laagje pasta blijft de processor rond de 70 graden. Zonder koeler is hij binnen een paar seconden te heet en remt hij zichzelf af.", "A processor that uses 100 watts turns it into 100 watts of heat, as much as a small heater. The cooler has to get rid of that heat into the air. With a good cooler and a thin layer of paste the processor stays around 70 degrees. Without a cooler it is too hot within a few seconds and slows itself down."],
+      tekst: ["Een processor die 100 watt gebruikt, maakt daar 100 watt warmte van, zoveel als een ouderwetse gloeilamp van 100 watt. De koeler moet die warmte kwijt aan de lucht. Met een goede koeler en een dun laagje pasta blijft de processor rond de 70 graden. Zonder koeler is hij binnen een paar seconden te heet en remt hij zichzelf af.", "A processor that uses 100 watts turns it into 100 watts of heat, as much as an old-fashioned 100-watt light bulb. The cooler has to get rid of that heat into the air. With a good cooler and a thin layer of paste the processor stays around 70 degrees. Without a cooler it is too hot within a few seconds and slows itself down."],
       bouwer: ["Bijna alle stroom die een processor gebruikt, wordt warmte. Een koeler heeft koperen buisjes die de warmte naar dunne vinnen brengen, en een ventilator die er lucht langs blaast. Hoe meer vinnen, hoe meer lucht de warmte kan meenemen.", "Almost all the power a processor uses becomes heat. A cooler has copper tubes that carry the heat to thin fins, and a fan that blows air past them. The more fins, the more air can carry the heat away."],
       maker: ["Elk stukje op de weg naar de lucht remt de warmte een beetje, zoals weerstanden achter elkaar. Bij 100 watt geeft elke halve graad per watt 50 graden extra. Daarom telt elk laagje: een dikke laag pasta of een vergeten folie maakt de processor tientallen graden heter.", "Every part on the way to the air holds the heat back a little, like resistors in a row. At 100 watts, every half degree per watt adds 50 degrees. That is why every layer counts: a thick layer of paste or a forgotten film makes the processor tens of degrees hotter."]
     },
@@ -34,7 +34,7 @@ export default les({
       kop: ["Een valkuil: het folie op de koeler", "A pitfall: the film on the cooler"],
       tekst: ["Onder een nieuwe koeler zit vaak een doorzichtig plakfolie. Je ziet het makkelijk over het hoofd. Blijft het zitten, dan zit er plastic tussen processor en koeler en wordt de processor veel te heet. Kijk dus altijd even onder de koeler voordat je hem vastzet.", "Under a new cooler there is often a clear sticky film. It is easy to miss. If it stays on, there is plastic between processor and cooler and the processor gets far too hot. So always take a quick look under the cooler before you fasten it."],
       bouwer: ["Draai de schroeven van de koeler kruislings vast, een paar slagen per keer, zoals bij een autowiel. Dan drukt de koeler overal even hard en wordt de pasta gelijk platgedrukt.", "Tighten the cooler’s screws crosswise, a few turns at a time, like on a car wheel. Then the cooler presses equally hard everywhere and the paste is squeezed flat evenly."],
-      maker: ["Je ziet het meteen in de opstartchip, want daar staat de temperatuur van de processor. Zonder werk hoort die onder de 50 graden te blijven. Stijgt hij binnen een minuut naar 90 of hoger, zet de pc dan uit en kijk naar de koeler en het folie.", "You see it at once in the startup chip, because it shows the processor temperature. With no work to do it should stay below 50 degrees. If it climbs to 90 or higher within a minute, switch the PC off and check the cooler and the film."]
+      maker: ["Een vergeten folie zie je meteen in het menu van de opstartchip, want daar staat de temperatuur van de processor. Zonder werk hoort die onder de 50 graden te blijven. Stijgt hij binnen een minuut naar 90 of hoger, zet de pc dan uit en kijk naar de koeler en het folie.", "You see a forgotten film at once in the menu of the startup chip, because it shows the processor temperature. With no work to do it should stay below 50 degrees. If it climbs to 90 or higher within a minute, switch the PC off and check the cooler and the film."]
     },
     {
       kop: ["Kruislings vastdraaien", "Tightening crosswise"],
@@ -65,7 +65,7 @@ export default les({
         ["Richt de pijl naar de geheugenlatjes", "Point the arrow toward the memory sticks"]
       ],
       a: 0,
-      why: ["De driehoekjes wijzen pootje 1 aan, net als de inkeping op je blokjes.", "The triangles mark pin 1, just like the notch on your blocks."]
+      why: ["De driehoekjes wijzen pootje 1 aan, net als het inkepinkje op een chip.", "The triangles mark pin 1, just like the notch on a chip."]
     },
     {
       q: ["Hoeveel koelpasta gebruik je?", "How much thermal paste do you use?"],

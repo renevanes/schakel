@@ -25,6 +25,8 @@ const REGELS: [RegExp, string][] = [
   [/\blying (line|edge)s?\b/i, 'horizontal'],
   [/\bpre-training\b/, 'pretraining'],
   [/\b(a|the|these|those|long) leads?\b(?! pencil)/i, 'wire (draadje)'],
+  // Padronde Pc samenstellen (22 dec 2026): één naam voor de videokaart.
+  [/\bvideo cards?\b/i, 'graphics card'],
   // Nalezen 21 dec 2026: een Nederlands woord tussen haakjes in het Engels.
   [/\(stroomrem\)/i, 'brake (resistor)'],
 ];

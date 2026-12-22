@@ -100,7 +100,7 @@ export const UITBREIDING_PC: Record<string, Art[]> = {
       bars([[L('nieuw', 'new'), 120, '60 Wh', 'part'], [L('nu', 'now'), 90, '45 Wh', 'hot']], 34, 36)],
   ],
   'pcb-een-tweede-leven': [
-    [['Een reparatiecijfer op de doos, net als het energielabel.', 'A repair score on the box, like the energy label.'],
+    [['Een letter voor repareren op het energielabel.', 'A letter for repair on the energy label.'],
       ['A', 'B', 'C', 'D', 'E'].map((c, i) => box(40, 12 + i * 20, 40 + i * 20, 16, ['paper', 'paper', 'hot', 'paper', 'paper'][i], 2) + tx(50, 24 + i * 20, c, 'mid tiny')).join('')],
     [['Eerst alles wissen, dan doorgeven.', 'Wipe everything first, then pass it on.'],
       box(20, 30, 90, 60, 'part', 3) + line('M40 50L90 70M90 50L40 70', 'sig hot') + arrow(116, 60, 150, 60) + box(156, 30, 64, 60, 'paper', 3)],
