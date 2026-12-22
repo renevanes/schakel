@@ -58,7 +58,7 @@ export const NOT_TERMS: { nl: string[]; en: string[] } = {
     'carry it out', 'carry out instructions', 'carry on', 'can carry', 'they carry', 'frequencies carry', 'to carry the', 'pylons carry', 'carry data', 'does it carry', 'now carry', 'that carry', 'to carry only', 'together carry',
     'a bit more', 'a bit less', 'a bit further', 'a bit different', 'a bit longer', 'a bit better', 'a bit extra', 'a bit warmer', 'a bit bigger', 'a bit smaller', 'a bit of', 'quite a bit', 'wait a bit',
     'voltage loss', 'with loss', 'without loss', 'at a loss', 'less loss', 'packet loss', 'power loss', 'energy loss', 'hearing loss', 'data loss', 'some loss', 'more loss', 'the loss in the wire', 'waiting for loss',
-    'copper base', 'a base', 'base near the ice', 'base on the ground', 'as the base', 'with base', 'base 10', 'base 2', 'called the base', 'knowledge base', 'base plate', 'you base', 'one base, many', 'metal of the base', 'the base has layers', 'base is made of metal', 'the base often has', 'the whole base', 'base speed', 'base load', 'base station', 'in base b', 'base case', 'base block', 'every base', 'base stations', 'base rates', 'base addresses', 'base high', 'base picture', 'flat base', 'of the base', 'ferromagnetic base', 'base model', 'base frequency', 'times base', 'base-2', 'base-two', 'data leakage', 'information gain', 'you gain',
+    'copper base', 'a base', 'base near the ice', 'base on the ground', 'as the base', 'with base', 'base 10', 'base 2', 'called the base', 'knowledge base', 'base plate', 'you base', 'filament bulb', 'one base, many', 'metal of the base', 'the base has layers', 'base is made of metal', 'the base often has', 'the whole base', 'base speed', 'base load', 'base station', 'in base b', 'base case', 'base block', 'every base', 'base stations', 'base rates', 'base addresses', 'base high', 'base picture', 'flat base', 'of the base', 'ferromagnetic base', 'base model', 'base frequency', 'times base', 'base-2', 'base-two', 'data leakage', 'information gain', 'you gain',
     'context switch', 'context switches', 'new generation', 'guitar string', 'guitar strings', 'gas valve', 'water valve', 'million fibres', 'a scratch', 'each update', 'and update it', 'navigation updates', 'update the world', 'backup route', 'into account', 'bank account', 'free training', 'in sync', 'hardware shop', 'hardware shops',
     'a node with two branches', 'becomes a node', 'every node receives', 'no node needs', 'every node has',
   ],
@@ -189,6 +189,9 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  treinbeinvloeding: 'app-een-trein-die-zelf-remt',
+  spoorwissel: 'app-seinen-en-wissels',
+  bovenleiding: 'app-stroom-van-de-bovenleiding',
   poollicht: 'ruimte-poollicht',
   zonnestorm: 'ruimte-zonnestormen',
   vrijeterugkeer: 'ruimte-rond-de-maan-met-artemis',

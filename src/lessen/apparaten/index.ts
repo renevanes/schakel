@@ -10,9 +10,10 @@ import { LESSEN as TELEFOON } from './telefoon';
 import { LESSEN as LICHAAM } from './lichaam';
 import { LESSEN as AUTO } from './auto';
 import { LESSEN as VLIEGEN } from './vliegen';
+import { LESSEN as TREIN } from './trein';
 import { LESSEN as PRINTEN } from './printen';
 import { LESSEN as SIGNALEN } from './signalen';
 import type { Les } from '../les';
 
-export { GELUID, GELUID_ALS_GETALLEN, RADIO, BEELD, TELEVISIE, IN_HUIS, WAAR_BEN_JE, TELEFOON, LICHAAM, AUTO, VLIEGEN, PRINTEN, SIGNALEN };
-export const APP_LESSEN: Les[] = [...GELUID, ...GELUID_ALS_GETALLEN, ...RADIO, ...BEELD, ...TELEVISIE, ...IN_HUIS, ...WAAR_BEN_JE, ...TELEFOON, ...LICHAAM, ...AUTO, ...VLIEGEN, ...PRINTEN, ...SIGNALEN];
+export { GELUID, GELUID_ALS_GETALLEN, RADIO, BEELD, TELEVISIE, IN_HUIS, WAAR_BEN_JE, TELEFOON, LICHAAM, AUTO, VLIEGEN, TREIN, PRINTEN, SIGNALEN };
+export const APP_LESSEN: Les[] = [...GELUID, ...GELUID_ALS_GETALLEN, ...RADIO, ...BEELD, ...TELEVISIE, ...IN_HUIS, ...WAAR_BEN_JE, ...TELEFOON, ...LICHAAM, ...AUTO, ...VLIEGEN, ...TREIN, ...PRINTEN, ...SIGNALEN];

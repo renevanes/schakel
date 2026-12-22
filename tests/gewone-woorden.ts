@@ -423,6 +423,8 @@ export const GEWOON: string[] = [
   'afbreekt', 'align', 'anisotroop', 'bedroom', 'belichte', 'bevatte', 'bleker', 'boosdoener', 'bouwruimte', 'burgerrechtenorganisatie', 'cartridge', 'culprit', 'dentures', 'doorzakken', 'dpi', 'dye', 'firing', 'frezen', 'fuser', 'hechting', 'inklapt', 'intersects', 'kleurenlaserprinters', 'kleurstofinkt', 'kunstgebitten', 'laaghoogte', 'lijnstukje', 'maize', 'maïs', 'modderig', 'mondje', 'mondjes', 'muddy', 'negatively', 'nerf', 'omtrekken', 'onuitgeharde', 'oppervlaktespanning', 'outlines', 'overhangs', 'paler', 'picoliter', 'picolitre', 'picolitres', 'pigment', 'pigmentinkt', 'pilaren', 'pillars', 'roller', 'sagging', 'slaapkamer', 'smelteenheid', 'speelgoedblokjes', 'spiegeltje', 'sponsje', 'spuitgietmachine', 'spuitmond', 'spuitmondje', 'taaie', 'tandwieltje', 'tough', 'trekproeven', 'uitsteeksels', 'uitsteekt', 'ultrafijne', 'ultrafine', 'uncured', 'verzameld', 'wegspoelt', 'zwiept',
   /* Terug naar de Maan (22 dec 2026). */
   'aardse', 'auroral', 'bijsturingen', 'bijtanken', 'boomringen', 'braken', 'coronal', 'danken', 'deeltjesuitbarstingen', 'doorgeefsatelliet', 'eeuwige', 'ejection', 'energieverschil', 'eruptions', 'favour', 'favourably', 'flare', 'flares', 'flings', 'gunste', 'gunstiger', 'ijsbaan', 'instapt', 'jaarbasis', 'lanceerplatform', 'lanceertoren', 'landers', 'laserverbinding', 'lifeline', 'luik', 'magnetosfeer', 'magnetosphere', 'mooist', 'nachtkant', 'nanotesla', 'opgeworpen', 'opgraaft', 'opknapbeurt', 'oriented', 'outbursts', 'overpompen', 'owed', 'plains', 'plasmawolk', 'poollichtovaal', 'proefvlucht', 'reddingslijn', 'refit', 'refuel', 'regoliet', 'regolith', 'relieve', 'rink', 'rotsbodem', 'ruimteweer', 'schuilen', 'shadowed', 'skating', 'spirals', 'statief', 'sunspots', 'tan', 'terugvliegen', 'treaty', 'tripod', 'uitbarstingen', 'veldlijn', 'verdrag', 'verknoopt', 'verzadigt', 'vlaktes', 'voorbeeldgetallen', 'zonnevlam', 'zonnevlammen', 'zonnevlekken', 'zuurstofatoom', 'zuurstoftank',
+  /* Trein en spoor (22 dec 2026). */
+  'aanliggen', 'algauw', 'autoband', 'baken', 'balises', 'flange', 'flens', 'freight', 'gesnoeid', 'gespannen', 'gigajoule', 'gigajoules', 'gritty', 'haakten', 'hangers', 'hangertjes', 'hogesnelheidslijn', 'hooking', 'interlocked', 'knapt', 'korrelige', 'kruisende', 'machinisten', 'neerslag', 'noodrem', 'obstacle', 'obstakel', 'ongunstigste', 'opstaande', 'pantograph', 'planprogramma', 'precipitation', 'pruned', 'rijweg', 'signaller', 'slippend', 'slipping', 'snows', 'spoorstroomloop', 'stapvoets', 'strijdige', 'stroomafnemer', 'taut', 'tongen', 'treindienstleider', 'treinwiel', 'voedingspunten', 'wapening',
 ];
 
 /**
@@ -634,4 +636,6 @@ export const NAMEN: string[] = [
   'ABS', 'DocuColor', 'EFF', 'F1800', 'PLA', 'RIVM', 'STL',
   /* Terug naar de Maan (22 dec 2026). */
   'Carrington', 'Christina', 'Glover', 'Hansen', 'IJsland', 'ISRU', 'Iceland', 'Jeremy', 'Koch', 'LCROSS', 'Quebec', 'Queqiao', 'Reid', 'SLS', 'SpaceX', 'Tromsø', 'VIPER', 'Wiseman',
+  /* Trein en spoor (22 dec 2026). */
+  'Betuweroute', 'ERTMS', 'GoA', 'Robinson',
 ];
