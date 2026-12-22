@@ -1,11 +1,11 @@
 /** Het Modellenlab, werkbank Namen verzinnen: de vijf schermen. De rekenregels staan in modellenlab-naam-core.ts. */
 import { controle } from './modellenlab-basis';
-import { TEKENS, letterGetallen, verzinVijf, type Lettermodel } from './ai-groei-core';
+import { TEKENS, letterFout, letterGetallen, letterKansen, letterStap, verzinVijf, voorbeelden, type Lettermodel } from './ai-groei-core';
 import {
-  MAX_LETTERS, MAX_STAPPEN, MAX_WOORDEN, MIN_WOORDEN, NAAM_VOORBEELDEN, WARMTE, beginLeren, besteStap, leegNaam, leerVerder, leesWoorden, lerenVan, letterKans, oefenWoorden, onthoud, toets, toetsWoorden, vanNaamVoorbeeld,
+  MAX_LETTERS, MAX_STAPPEN, MAX_WOORDEN, MIN_WOORDEN, NAAM_VOORBEELDEN, STAP, WARMTE, beginLeren, besteStap, leegNaam, leerVerder, leesWoorden, lerenVan, letterKans, oefenWoorden, onthoud, toets, toetsWoorden, vanNaamVoorbeeld,
   type Leren, type Naam,
 } from './modellenlab-naam-core';
-import { OORDEEL_KORT, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Werk } from './modellenlab-gemeen';
+import { MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
 import { fmt } from './ai-motor';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -109,6 +109,21 @@ function stapGebruiken({ p, vak }: Werk<Naam>): void {
   kies(); namen();
 }
 
+function fouten(p: Naam): Fouten {
+  const bron = lerenVan(p), d = bron.oefen, w = oefenWoorden(p); let m = bron.model, n = 0;
+  const letter = (k: number): string => (k ? String.fromCharCode(96 + k) : t('einde'));
+  /* De eerste woorden, letter voor letter. */
+  const rijen = w.slice(0, 3).flatMap((woord) => voorbeelden([woord], p.terug).map((r, i) => ({ r, voor: woord.slice(0, i) }))).slice(0, MAX_UITLEG)
+    .map(({ r, voor }) => { const k = letterKansen(m, r)[r[m.terug]], fout = -Math.log(Math.max(k, 1e-9)); return { in: voor || t('begin'), goed: letter(r[m.terug]), zegt: vul(t('{n} kans op {naam}'), { n: procent(k), naam: letter(r[m.terug]) }), som: fmt(fout, 2), fout }; });
+  const verloop: Fouten['verloop'] = [[0, letterFout(m, d)]];
+  for (const tot of UITLEG_STAPPEN) { for (; n < tot; n++) m = letterStap(m, d, STAP); verloop.push([tot, letterFout(m, d)]); }
+  return {
+    stappen: p.m?.n ?? 0, rijen, meer: d.length - rijen.length, verloop, toon: (v) => fmt(v, 2),
+    antwoord: t('Het goede antwoord is de letter die in jouw woord echt volgt. Het model krijgt het begin van een woord en moet de volgende letter raden. Zo levert één woord een heel rijtje voorbeelden op.'),
+    maat: t('Het model geeft elke letter een kans. De fout zegt hoe verrast het was door de echte letter. Bij 100% kans is de fout 0. Bij 50% is hij 0,7, bij 10% al 2,3. (De fout is de natuurlijke logaritme van de kans, met een min ervoor.)'),
+  };
+}
+const UITLEG = { vraag: t('Hier voorspelt het model steeds de volgende letter. Uit al die letters samen komt een nieuwe naam.'), gegevens: t('Je woorden zijn de voorbeelden. Het goede antwoord hoef je niet apart te geven: het is steeds de letter die volgt.'), trainen: '', toetsen: t('De uitslag is hoeveel kans het model gemiddeld gaf aan de letter die echt volgde.'), gebruiken: t('Het model kiest een letter, kijkt wat er daarna kan komen en gaat zo door tot het einde.') };
 function kap({ p, vak }: { p: Naam; vak: HTMLElement }): void {
   const bron = lerenVan(p).model, m: Lettermodel = { terug: bron.terug, w: Float64Array.from(bron.w) }, T = TEKENS, letter = (k: number): string => (k ? String.fromCharCode(96 + k) : '·');
   /* Begin bij de sterkste verbinding met de letter die er vlak voor staat. */
@@ -160,7 +175,7 @@ export const NAAM: Bank<Naam> = {
   omvang: (p) => vul(t('{n} woorden'), { n: p.woorden.length }),
   kaart: (p) => [[t('Verzint'), t('nieuwe woorden, letter voor letter')], [t('Kijkt naar'), p.terug === 1 ? t('de vorige letter') : vul(t('de vorige {n} letters'), { n: p.terug })],
     [t('Leerde van'), vul(t('{n} woorden'), { n: oefenWoorden(p).length })], ...(p.m ? [[t('Goede letter bij de toets'), vul(t('{n} kans'), { n: procent(toets(p).toets) })], [t('Oordeel'), OORDEEL_KORT()[toets(p).oordeel]]] as [string, string][] : [])],
-  kap,
+  kap, fouten, uitleg: (s) => UITLEG[s],
   run: (p) => { const u = toets(p); return { i: [p.terug], d: p.woorden.length, k: controle(p.woorden), n: p.m!.n, o: u.oefen, t: u.toets }; },
   instelling: (_, [terug]) => [t('Hoeveel letters het model terugkijkt') + ': ' + terug],
   score: { naam: () => t('Kans op de goede letter, gemiddeld'), toon: procent, meer: true },

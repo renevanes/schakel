@@ -1,0 +1,2 @@
+Het Modellenlab legt uitgebreid uit wanneer iets fout is: je ziet het per voorbeeld uit je eigen gegevens, en hoe het model de fout kleiner maakt.
+Bij elke stap in het Modellenlab staat nu een knop Meer uitleg.

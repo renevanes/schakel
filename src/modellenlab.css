@@ -101,3 +101,12 @@
 .ml-schuif { max-width: 460px; } .ml-schuif input { width: 100%; min-height: 44px; accent-color: var(--brand); }
 .ml-som { font: 600 0.9375rem var(--mono); overflow-wrap: break-word; }
 .ml-keus { max-width: 460px; } .ml-keus select { width: 100%; min-height: 44px; font: inherit; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); padding: 0 10px; }
+/* Meer uitleg (modellenlab-uitleg.ts). */
+.ml-titel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; } .ml-titel h1 { margin: 0; }
+.ml-titel .btn { width: auto; flex: 0 0 auto; }
+.ml-stuk { gap: 4px; } .ml-stuk :is(h2, p) { margin: 0; } .ml-stuk h2 { font-size: 1.125rem; }
+.ml-teller { margin: 0; color: var(--muted); font-weight: 600; }
+.ml-nakijk { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 520px; }
+.ml-nakijk li { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 10px 14px; }
+.ml-nakijk span { display: block; color: var(--muted); font-size: 0.875rem; } .ml-nakijk b { font-size: 1.125rem; overflow-wrap: break-word; }
+.ml-nakijk .mis { border: 2px solid var(--hl); background: var(--hl-soft); }

@@ -1,10 +1,10 @@
 /** Het Modellenlab, werkbank Een getal voorspellen: de vijf schermen. De rekenregels staan in modellenlab-core.ts. */
 import {
-  MAX_KOLOMMEN, MAX_RIJEN, MIN_RIJEN, VOORBEELDEN, buiten, ernaast, gebrek, leeg, leegGetal, leer, leesLijst, oefenRijen, ontspoord,
+  MAX_KOLOMMEN, MAX_RIJEN, MIN_RIJEN, VOORBEELDEN, buiten, ernaast, gebrek, kwadraat, leeg, leegGetal, leer, leesLijst, oefenRijen, ontspoord,
   stapgroottes, toets, toetsRijen, uitgeleerd, uitkomst, vanVoorbeeld, vreemdeRij, zegt, type Getal, type Lijn,
 } from './modellenlab-core';
 import { controle, getal, type Extra } from './modellenlab-basis';
-import { OORDEEL_KORT, balk, chip, chips, doorgeschoten, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, speelAf, vul, type Bank, type Werk } from './modellenlab-gemeen';
+import { MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, doorgeschoten, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, speelAf, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
 import { telling, toonNet, type Verbinding } from './modellenlab-kap';
 import { fmt } from './ai-motor';
 import { icon } from './icons';
@@ -177,6 +177,18 @@ function stapGebruiken({ p, vak }: Werk<Getal>): void {
   reken();
 }
 
+function fouten(p: Getal): Fouten {
+  const o = oefenRijen(p), y = p.invoer.length, maat = stapgroottes(o, p.aan)[p.maat]; let m: Lijn = p.m ?? leeg(p.aan), n = 0;
+  const rijen = o.slice(0, MAX_UITLEG).map((r) => { const z = zegt(m, r, p.aan), mis = Math.abs(z - r[y]); return { in: p.aan.map((k) => p.invoer[k] + ': ' + fmt(r[k], 3)).join(' · '), goed: fmt(r[y], 3), zegt: mooi(z), som: mooi(mis) + ' ' + t('ernaast') + ', ' + mooi(mis) + ' × ' + mooi(mis) + ' = ' + mooi(mis * mis), fout: mis * mis }; });
+  const verloop: Fouten['verloop'] = [[0, kwadraat(m, o, p.aan)]];
+  for (const tot of UITLEG_STAPPEN) { m = leer(m, o, p.aan, maat, tot - n); n = tot; const v = kwadraat(m, o, p.aan); if (!(v < 1e9)) break; verloop.push([tot, v]); }
+  return {
+    stappen: p.m?.n ?? 0, rijen, meer: o.length - rijen.length, verloop, toon: mooi,
+    antwoord: vul(t('In elke rij die je invulde staat ook {uit}. Dat is gemeten, dus dat is het goede antwoord. Het model krijgt de rest van de rij en moet dat getal raden.'), { uit: '<b>' + esc(p.uit) + '</b>' }),
+    maat: t('De fout is het verschil tussen wat het model zegt en wat er in je rij staat, maal zichzelf. Zo telt te hoog net zo zwaar als te laag, en telt één grote misser zwaarder dan een paar kleine.'),
+  };
+}
+const UITLEG = { vraag: t('Hier is het antwoord een getal, zoals minuten of graden.'), gegevens: t('Elke rij is één voorbeeld. Het laatste getal is het goede antwoord.'), trainen: '', toetsen: t('De uitslag is hoe ver het model er gemiddeld naast zit, in dezelfde eenheid als je metingen.'), gebruiken: t('Het model vult je getallen in zijn formule in en rekent de uitkomst uit.') };
 function kap({ p, vak }: { p: Getal; vak: HTMLElement }): void {
   const m = { w: [...p.m!.w], b: p.m!.b }, t_ = toetsRijen(p), y = p.invoer.length, alle = p.rijen; let nr = 0;
   const breed = (k: number): number => { const v = alle.map((r) => r[k]); return Math.max(...v) - Math.min(...v) || 1; }, hoog = breed(y), eerst = ernaast(p.m!, t_, p.aan);
@@ -207,7 +219,7 @@ export const GETAL: Bank<Getal> = {
     return [[t('Voorspelt'), p.uit], [t('Kijkt naar'), p.aan.map((k) => p.invoer[k] + (o.length ? ' (' + rand(k) + ')' : '')).join(', ')], [t('Leerde van'), vul(t('{n} rijen'), { n: o.length })],
       ...(p.m ? [[t('Zit er vaak naast met'), mooi(toets(p).toets)], [t('Oordeel'), OORDEEL_KORT()[toets(p).oordeel]]] as [string, string][] : [])];
   },
-  kap,
+  kap, fouten, uitleg: (s) => UITLEG[s],
   run: (p) => { const u = toets(p); return { i: [p.maat, p.aan.reduce((s, k) => s + 2 ** k, 0)], d: p.rijen.length, k: controle(p.rijen), n: p.m!.n, o: u.oefen, t: u.toets }; },
   instelling: (p, [maat, ziet]) => [t('Grootte van de stap') + ': ' + ([t('Klein'), t('Middel'), t('Groot')][maat] ?? ''), t('Het model ziet') + ': ' + p.invoer.filter((_, k) => (ziet >> k) & 1).join(', ')],
   score: { naam: (p) => vul(t('Gemiddeld ernaast, in {uit}'), { uit: p.uit }), toon: mooi, meer: false },
