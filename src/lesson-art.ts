@@ -772,7 +772,7 @@ const PC: Record<string, Art[]> = {
   ],
   'pcb-een-tweede-leven': [
     [['In een laptop zitten koper, goud, aluminium, lithium en kobalt uit mijnen.', 'A laptop contains copper, gold, aluminium, lithium and cobalt from mines.'],
-      '<path d="M10 104L60 40L100 80L140 30L200 104Z" class="part"/>' + [['Cu', 40], ['Au', 82], ['Al', 124], ['Li', 166], ['Co', 208]].map(([c, x]) => '<circle cx="' + x + '" cy="22" r="13" class="bubble"/>' + tx(+x, 26, String(c), 'mid tiny')).join('')],
+      '<path d="M10 104L60 52L100 82L140 46L200 104Z" class="part"/>' + [['Cu', 40], ['Au', 82], ['Al', 124], ['Li', 166], ['Co', 208]].map(([c, x]) => '<circle cx="' + x + '" cy="22" r="13" class="bubble"/>' + tx(+x, 26, String(c), 'mid tiny')).join('')],
     [['Het meeste kost het maken, niet het opladen.', 'Making it costs most, not charging.'],
       '<rect x="50" y="20" width="44" height="80" class="bar strong"/>' + tx(72, 114, L('maken', 'making'), 'mid tiny') + '<rect x="146" y="80" width="44" height="20" class="bar weak"/>' + tx(168, 114, L('opladen', 'charging'), 'mid tiny')],
     [['Repareren of doorgeven, maar eerst je gegevens wissen.', 'Repair or pass on, but first wipe your data.'],
