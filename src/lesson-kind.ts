@@ -69,7 +69,7 @@ export function markStrip(root: ParentNode, now: number): void {
 }
 
 /** Een kaart uit de theorie van een les. */
-export type TheoryItem = { kind: LessonKind; label: string; html: string; mount?: (root: HTMLElement) => void };
+export type TheoryItem = { kind: LessonKind; label: string; html: string; mount?: (root: HTMLElement, answered?: () => void) => void };
 /** Rustig: alle uitleg. Snel: de uitleg overslaan, de checkvraag blijft. */
 export type Pace = 'rustig' | 'snel';
 /** Bij Snel sla je uitleg en proefjes over; vragen blijven staan. */

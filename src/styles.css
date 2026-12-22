@@ -283,6 +283,8 @@ a.pill { text-decoration: none; }
   .top .logo { font-size: min(1.125rem, 18px); }
   .top .pill { font-size: min(.75rem, 12px); }
 }
+/* Een versienummer met drie cijfers achter de punt (1.100) past zo ook nog op 320 px. */
+@media (max-width: 340px) { .top { gap: 2px; } .top .pill { padding-inline: 7px; } .top .head-version { padding-inline: 5px; } }
 button.pill { background: transparent; font-family: inherit; cursor: pointer; }
 .top .tag { min-width: 0; }
 .hero { padding-top: 6px; }

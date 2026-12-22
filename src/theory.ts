@@ -19,7 +19,7 @@ import { $, C, linkTerms, save, store, view } from './shared';
 import { lessonThumb, nextUpNote } from './lesson-progress';
 import { icon, nameLinks } from './icons';
 import { indexedQuestion, questionStatus } from './question-core';
-import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot } from './question-view';
+import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot, skipAllRow } from './question-view';
 import { addColumns, alu, fromBits, gate, latch, subtract, toBits, truthTable, weights, type AluOp, type GateName } from './theory-core';
 import { GAMES, gameIcon } from './games';
 
@@ -343,9 +343,10 @@ export function renderModule(slug: string): void {
   const bank = 'theory-' + m.slug;
   const questions = m.quiz.map((q, n) => indexedQuestion('quiz-' + n, q.q, q.opts, q.a, q.why)).concat(extraQuestions(bank));
   const idx = mods.indexOf(m), next = mods[idx + 1], steps = m.cards.length + questions.length + 1;
-  let at = 0;
+  let at = 0, skippedAll = false;
   /** Vragen die nog niet beantwoord of nog niet goed zijn. */
   const openCount = () => { const { correct, improved } = quizSummary(bank, questions); return Math.max(0, questions.length - correct - improved); };
+  const moreQuestions = (n: number) => questions.some((other, k) => k > n && questionStatus(other, attemptFor(bank, other)) === 'unanswered');
   const remember = () => {
     const slot = view.querySelector('[data-klaar-slot]'); if (slot) slot.innerHTML = klaarHead(m.title, openCount(), false);
     const {correct, improved, unanswered} = quizSummary(bank, questions);
@@ -364,7 +365,7 @@ export function renderModule(slug: string): void {
     (c.w ? '<div class="widget" id="w' + k + '"></div>' : '') + '</div>';
   const quizHtml = () => {
     const qi = at - m.cards.length, q = questions[qi];
-    if (q) return questionSlot() +
+    if (q) return questionSlot() + (moreQuestions(qi) ? skipAllRow(qi > 0) : '') +
       '<div class="row"><button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' +
       '<button class="btn primary" type="button" data-nav="1">' + (questionStatus(q, attemptFor(bank, q)) === 'unanswered' ? t('Sla over') :
       qi + 1 < questions.length ? t('Volgende vraag') : t('Verder')) + '</button></div>';
@@ -386,9 +387,10 @@ export function renderModule(slug: string): void {
     const qi = at - m.cards.length, q = questions[qi];
     if (q) mountQuestion($('[data-lesson-question]'), bank, q, {
       title: t('Vraag ') + (qi + 1) + t(' van ') + questions.length, intro: qi === 0 ? questionsIntro(questions.length) : undefined,
-      onAnswer: () => { $('[data-nav="1"]').textContent = qi + 1 < questions.length ? t('Volgende vraag') : t('Verder'); remember(); },
+      onAnswer: () => { $('[data-nav="1"]').textContent = qi + 1 < questions.length ? t('Volgende vraag') : t('Verder');
+        const skip = view.querySelector('[data-skip-row]'); if (skip) skip.outerHTML = skipAllRow(true); remember(); },
     });
-    if (at >= m.cards.length + questions.length) mountReview($('[data-lesson-review]'), bank, questions, { offerFirst: true, autoRetry: true, onAnswer: remember });
+    if (at >= m.cards.length + questions.length) mountReview($('[data-lesson-review]'), bank, questions, { offerFirst: true, autoRetry: !skippedAll, onAnswer: remember });
     const c = m.cards[at];
     if (c && hasStairs(at) && stairs) mountStairScene($('[data-theory-stairs]'),stairs);
     if (c?.w) {
@@ -400,7 +402,8 @@ export function renderModule(slug: string): void {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!b || b.closest('.widget')) return;
     const d = b.dataset;
-    if (d.nav) { at = Math.max(0, Math.min(steps - 1, at + +d.nav)); draw(); window.scrollTo(0, 0); }
+    if ('skipQuestions' in d) { skippedAll = true; at = steps - 1; draw(); window.scrollTo(0, 0); }
+    else if (d.nav) { at = Math.max(0, Math.min(steps - 1, at + +d.nav)); draw(); window.scrollTo(0, 0); }
 
   };
   draw();

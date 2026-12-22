@@ -55,7 +55,7 @@ export function renderPractice(target?: Lesson): void {
   const queue = [...cards];
   const missed = new Set<string>();
   let award = '', recovered = false;
-  let firstWins = 0, index = 0, choice: number | null = null;
+  let firstWins = 0, answered = 0, index = 0, choice: number | null = null;
   const heading = target ? target.title : t('Herhalen');
 
   function draw() {
@@ -81,6 +81,8 @@ export function renderPractice(target?: Lesson): void {
       (card.ask && card.question ? '<p>' + card.question + '</p>' : '') +
       '<div class="opts">' + card.options.map((o, i) => answerButton(i, o, 'data-choice="' + i + '"', choice === null ? '' : i === card.answer ? 'right' : i === choice ? 'wrong' : '', choice !== null)).join('') + '</div>' +
       (choice === null ? '' : '<div role="status"><b>' + (right ? t('Goed gezien!') : t('Het juiste antwoord is') + ' ' + card.options[card.answer]) + '</b><p>' + card.why + '</p></div><button type="button" class="btn primary" data-next>' + icon('next') + t('Verder') + '</button>');
+    /* Overslaan telt niet mee: de vraag komt een volgende keer gewoon terug (wens Rene, 22 dec 2026). */
+    if (choice === null) el.insertAdjacentHTML('beforeend', '<div class="skip-questions"><button type="button" class="btn" data-skip-one>' + icon('next') + t('Sla over') + '</button></div>');
     if (target) el.insertAdjacentHTML('beforeend', '<details><summary>' + t('Bekijk ook de bouwles') + '</summary><div class="row">' +
       '<a class="btn" href="#les-' + target.id + '?werk=real">' + t('Met echte onderdelen') + '</a>' +
       '<a class="btn" href="#les-' + target.id + '?werk=digital">' + t('Op het scherm') + '</a></div></details>');
@@ -97,10 +99,11 @@ export function renderPractice(target?: Lesson): void {
       if (index < cards.length && right) firstWins++;
       if (!right && !missed.has(card.id)) { missed.add(card.id); queue.push({ ...card, ...rotate(card) }); }
       log[card.id] = recordAnswer(log[card.id], today, right);
+      answered++;
       save(); draw();
-    } else if ('next' in button.dataset && choice !== null) {
+    } else if ('skipOne' in button.dataset ? choice === null : 'next' in button.dataset && choice !== null) {
       index++; choice = null;
-      if (index === queue.length) award = earn('round', target?.slug ?? cards[0].slug, recovered);
+      if (index === queue.length && answered) award = earn('round', target?.slug ?? cards[0].slug, recovered);
       draw();
     }
   };

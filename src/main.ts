@@ -82,7 +82,7 @@ import { icon, nameLinks, watchIcons } from './icons';
 import { ookIn } from './uitstapjes';
 import { lesBronnen } from './bronnen-link';
 import { indexedQuestion, readAttempt } from './question-core';
-import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, reviewSlot } from './question-view';
+import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, reviewSlot, skipAllRow } from './question-view';
 import { annotateChips } from './chip-view';
 import { startStats } from './statistiek';
 import { PAKKET, ZONDER_DIENSTEN } from './pakket';
@@ -206,7 +206,9 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   /* De stappenstrook: elke theoriekaart is een eigen stop, de andere fasen één stop. */
   const stops = phases.flatMap((phase, i) => phase === 'theorie' ? theoryItems.map((item, n) => ({ ph: i, th: n, kind: item.kind, label: item.label, mini: true })) :
     [{ ph: i, th: 0, mini: false, kind: PHASE_KIND[phase], label: tour && phase === 'bouw' ? t('Bekijk') : phase === 'voorspel' ? t('Voorspel') : '' }]);
-  const isSkipped = (stop: typeof stops[number]) => phases[stop.ph] === 'theorie' && skipped(theoryItems[stop.th], pace());
+  /* Sla alle vragen over: de rest van deze les komen er geen vragen meer. Aan het eind kun je ze alsnog maken. */
+  let noQuestions = false;
+  const isSkipped = (stop: typeof stops[number]) => noQuestions && stop.kind === 'vraag' || phases[stop.ph] === 'theorie' && skipped(theoryItems[stop.th], pace());
   /** Waar je nu bent in de strook. */
   const here = () => stops.findIndex(stop => stop.ph === ph && stop.th === (phases[ph] === 'theorie' ? th : 0));
   /* De fasenbalk: de stops samen in vijf benoemde fasen. Een bouwles telt elke bouwstap als een eigen stapje. */
@@ -323,6 +325,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   let buildReward = "", lessonReward = "";
   const prediction = indexedQuestion('predict', L.predict.q, L.predict.opts, L.predict.a, L.predict.why);
   const checkQuestion = courseCheck(L);
+  const checkOpen = () => !!checkQuestion && !readAttempt(checkQuestion, attemptFor(L.slug, checkQuestion)).first;
   const lessonQuestions = [...(checkQuestion ? [checkQuestion] : []), prediction, ...extraQuestions(L.slug)];
   const savedPrediction = readAttempt(prediction, attemptFor(L.slug, prediction)).first;
   let predictionShown = false;
@@ -396,8 +399,8 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       }
       case 'theorie': {
         const item = theoryItems[th];
-        return item.html + '<div class="row"><button class="btn" type="button" data-go="-1">' + icon('back') + t('Terug') + '</button><button class="btn primary" type="button" data-go="1">' + icon('next') + t('Verder') + '</button></div>' +
-          '<p class="note"><button class="link" type="button" data-jump>' + icon('wrench') + (built && !tour ? t('Sla de theorie over en ga bouwen') : t('Sla de theorie over en ga proberen')) + '</button></p>';
+        return item.html + '<div class="row"><button class="btn" type="button" data-go="-1">' + icon('back') + t('Terug') + '</button><button class="btn primary" type="button" data-go="1">' + (item.kind === 'vraag' && checkOpen() ? t('Sla over') : icon('next') + t('Verder')) + '</button></div>' +
+          (item.kind === 'vraag' && predicted === null ? skipAllRow(!checkOpen()) : '<p class="note"><button class="link" type="button" data-jump>' + icon('wrench') + (built && !tour ? t('Sla de theorie over en ga bouwen') : t('Sla de theorie over en ga proberen')) + '</button></p>');
       }
       case 'probeer':
         if (!built && !digital) {
@@ -519,7 +522,10 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     if (teaser) { if (oldTeaser) teaser.replaceWith(oldTeaser); else mountCircuitTeaser(teaser, L); }
     const art = card.querySelector('[data-art-teaser]');
     if (art) { if (oldArt) art.replaceWith(oldArt); else mountArtTeaser(card); }
-    if (phase === 'theorie') theoryItems[th].mount?.(card);
+    if (phase === 'theorie') theoryItems[th].mount?.(card, () => {
+      const next = card.querySelector('[data-go="1"]'); if (next) next.innerHTML = icon('next') + t('Verder');
+      const skip = card.querySelector('[data-skip-row]'); if (skip) skip.outerHTML = skipAllRow(true);
+    });
     if (phase === 'voorspel') mountQuestion(card.querySelector<HTMLElement>('[data-lesson-question]')!, L.slug, prediction, {
       onAnswer: (_, answer) => {
         predicted = Number(answer[0]);
@@ -530,7 +536,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       },
     });
     if (phase === 'verder' && !moreExtra) mountReview(card.querySelector<HTMLElement>('[data-lesson-review]')!, L.slug, lessonQuestions, {
-      offerFirst: true, autoRetry: true,
+      offerFirst: true, autoRetry: !noQuestions,
       beforeQuestion: q => q.id === prediction.id ? predictFigure(L, false) : '',
       onAnswer: (q, correct, answer) => {
         if (q.id === checkQuestion?.id) recordCourseCheck(L, correct);
@@ -612,7 +618,8 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     if (d.work) { workPref = d.work === 'digital' ? 'digital' : 'real'; digital = workPref === 'digital'; helpAt = -1; helpFix = false; render(); return; }
     if ('screen' in d) { if (d.screen === 'meer') moreExtra = true; else if (d.screen === 'klaar') moreExtra = editExtra = false; else editExtra = !!d.screen; render(); if (d.screen === 'meer' || d.screen === 'klaar') window.scrollTo(0, 0); return; }
     if ('speak' in d) { b.setAttribute('aria-pressed', String(readAloud(card, lang, b))); return; }
-    if (d.strip) go(+d.strip - here(), true);
+    if ('skipQuestions' in d) { noQuestions = true; go(1); }
+    else if (d.strip) go(+d.strip - here(), true);
     else if (d.pace) { setPace(d.pace === 'snel' ? 'snel' : 'rustig'); render(); }
     else if ('jump' in d) { go(stops.findIndex(stop => stop.ph === buildAt) - here(), true); }
     else if (d.go === 'next') location.hash = after ? after.href : plek.sluit;
