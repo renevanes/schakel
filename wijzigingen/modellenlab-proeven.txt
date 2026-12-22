@@ -1,3 +1,0 @@
-Nieuw in het Modellenlab: acht korte proeven waarin je eerst voorspelt wat er gebeurt, zoals met één fout getal of met te grote stappen.
-Je model in het Modellenlab houdt een logboek bij: wat je veranderde en wat dat deed met de toets.
-De kaart Over dit model laat nu ook een oordeel zien, en je schrijft er zelf bij waarvoor je het model niet moet gebruiken.

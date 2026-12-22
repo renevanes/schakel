@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.97",
+    "date": "2026-12-22",
+    "changes": [
+      "Aan het eind van de lessen over zelf een model maken ga je met één tik verder in het Modellenlab, met je eigen gegevens.",
+      "Nieuw in het Modellenlab: acht korte proeven waarin je eerst voorspelt wat er gebeurt, zoals met één fout getal of met te grote stappen.",
+      "Je model in het Modellenlab houdt een logboek bij: wat je veranderde en wat dat deed met de toets.",
+      "De kaart Over dit model laat nu ook een oordeel zien, en je schrijft er zelf bij waarvoor je het model niet moet gebruiken."
+    ]
+  },
+  {
     "version": "1.96",
     "date": "2026-12-22",
     "changes": [
