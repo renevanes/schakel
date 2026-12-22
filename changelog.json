@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.95",
+    "date": "2026-12-22",
+    "changes": [
+      "Nieuw in het Modellenlab: Soorten herkennen. Je zet zelf stippen van twee soorten neer en ziet hoe een klein netwerk de grens leert."
+    ]
+  },
+  {
     "version": "1.94",
     "date": "2026-12-22",
     "changes": [

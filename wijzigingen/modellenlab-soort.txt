@@ -1,1 +1,0 @@
-Nieuw in het Modellenlab: Soorten herkennen. Je zet zelf stippen van twee soorten neer en ziet hoe een klein netwerk de grens leert.
