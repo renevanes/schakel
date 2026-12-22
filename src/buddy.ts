@@ -213,9 +213,14 @@ export function mountBuddy(): void {
     if (!b || !item) return;
     const spot = el(box, 'div', 'buddy-beeld');
     void loadLessonArt().then((a) => {
-      const art = a.lessonArt(b.slug, b.kaart);
+      /* Het antwoord van de server kiest alleen welke les het is; wat er op het scherm komt, is de inhoud van die les zelf. */
+      const art = a.lessonArt(item.slug, b.kaart);
       if (!art || !spot.isConnected) { spot.remove(); return; }
-      spot.innerHTML = art + '<p>' + t('Uit de les ') + '<a href="' + item.href + '">' + item.title + '</a></p><a class="btn" href="' + lessonHref(b.slug, 'probeer') + '">' + icon('play') + t('Open het proefje') + '</a>';
+      spot.innerHTML = art;
+      const link = el(el(spot, 'p', '', t('Uit de les ')), 'a', '', item.title) as HTMLAnchorElement, go = el(spot, 'a', 'btn') as HTMLAnchorElement;
+      link.href = item.href;
+      go.innerHTML = icon('play') + t('Open het proefje');
+      go.href = lessonHref(item.slug, 'probeer');
       toEnd();
     }).catch(() => spot.remove());
   }
