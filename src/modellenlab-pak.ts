@@ -1,12 +1,13 @@
 /** Modellen uit het Modellenlab in- en uitpakken, voor de opslag en voor een link. Een gedeeld model zit helemaal in de link. */
 import { zuiverGetal, type Getal } from './modellenlab-core';
+import { zuiverNaam, type Naam } from './modellenlab-naam-core';
 import { zuiverSoort, type Soort } from './modellenlab-soort-core';
 
-export type LabProject = Getal | Soort;
+export type LabProject = Getal | Soort | Naam;
 /** Kijkt een model na dat uit een link of uit de opslag komt. */
 export function zuiver(x: unknown): LabProject | null {
   const bank = (x as { bank?: unknown } | null)?.bank;
-  return bank === 'getal' ? zuiverGetal(x) : bank === 'soort' ? zuiverSoort(x) : null;
+  return bank === 'getal' ? zuiverGetal(x) : bank === 'soort' ? zuiverSoort(x) : bank === 'naam' ? zuiverNaam(x) : null;
 }
 export function inpakken(p: LabProject): string {
   const tekst = JSON.stringify(p, (_, v: unknown) => (typeof v === 'number' ? Number(v.toPrecision(10)) : v));

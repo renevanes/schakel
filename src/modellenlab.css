@@ -62,3 +62,17 @@
 .ml-as { display: grid; grid-template-columns: 1fr 72px 72px; gap: 8px; align-items: end; }
 .ml-vlak rect { shape-rendering: crispEdges; }
 .ml-nav .btn:disabled, .ml-vak .btn:disabled { opacity: .45; cursor: not-allowed; }
+/* Namen verzinnen (modellenlab-naam.ts). */
+.ml-woorden textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.ml-woorden > span, .ml-begin > span { font-weight: 700; font-size: 0.9375rem; }
+.ml-begin { max-width: 260px; margin: 10px 0; }
+.ml-begin input { min-height: 44px; font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.ml-kromme path:is(.oefen, .toets) { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+.ml-kromme path.oefen { stroke: var(--brand); } .ml-kromme path.toets { stroke: var(--hl); }
+.ml-kromme circle.oefen { fill: var(--brand); } .ml-kromme circle.toets { fill: var(--hl); }
+.ml-kromme .best { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ml-legenda span:is(.oefen, .toets)::before { content: ''; display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: 4px; background: var(--brand); }
+.ml-legenda span.toets::before { background: var(--hl); }
+.ml-letters { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.ml-letters p { margin: 0; display: flex; gap: 2px; }
+.ml-letters span { min-width: 21px; padding: 3px 0; text-align: center; border-radius: 5px; font: 700 16px var(--mono); background: color-mix(in srgb, var(--hl) var(--k), var(--surface)); }
