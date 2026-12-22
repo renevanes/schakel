@@ -228,3 +228,14 @@ ul.ai-calc { list-style: none; padding-left: 0; }
 .fiets-rit p { margin: 0 0 6px; }
 .fiets-rit.ok { border-left-color: #2e9e5b; }
 .fiets-rit.mis { border-left-color: #d9443a; }
+/* Modellen die meer kunnen (ai-groei.ts). */
+.groei-vlak rect.ja { fill: #e0a800; } .groei-vlak rect.nee { fill: #3b82c4; }
+.groei-vlak .appel { fill: #d9443a; stroke: var(--ink); stroke-width: 1; } .groei-vlak .citroen { fill: #ffe14d; stroke: var(--ink); stroke-width: 1; }
+.groei-vlak .nieuw { stroke: var(--ink); stroke-width: 3; fill: none; }
+.groei-vlak .groeit { fill: #1f8a4c; stroke: var(--ink); stroke-width: 1; } .groei-vlak .kwijnt { fill: #fff; stroke: #1b2733; stroke-width: 1.5; }
+.groei-tabel { border-collapse: collapse; width: 100%; max-width: 480px; margin: 8px 0; font-size: 15px; }
+.groei-tabel th, .groei-tabel td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.groei-tabel .best td { font-weight: 700; background: color-mix(in srgb, #2e9e5b 14%, transparent); }
+.groei-namen { display: flex; flex-wrap: wrap; gap: 6px; min-height: 96px; align-content: flex-start; }
+.groei-namen span { font: 700 17px var(--mono); padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 10px; height: fit-content; }
+.groei-namen .echt { border-color: #2e9e5b; } .groei-namen small { font: 400 12px var(--body); }

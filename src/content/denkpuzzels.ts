@@ -521,6 +521,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Het aantal kenmerken in het woordenboek doet er niet toe.', 'The number of features in the dictionary does not matter.'], ['50 keer 2000.', '50 times 2000.']],
     uitwerking: ['50 × 2000 = 100000 keer. Dat is veel minder dan 4 miljoen × 2000, en daardoor zijn de kenmerken te lezen: per woordstukje kijk je maar naar een handvol. De getallen zijn een voorbeeld.', '50 × 2000 = 100000 times. That is far fewer than 4 million × 2000, which is why the features can be read: per token you only look at a handful. The numbers are an example.'],
   },
+  'ai-binnen/17-19': {
+    titel: ["Tel de getallen", "Count the numbers"],
+    vraag: ["Een netwerk krijgt 2 getallen als invoer, heeft 4 neuronen in de verborgen laag en 1 neuron aan het eind. Elk neuron heeft een gewicht per ingang en één eigen begingetal. Hoeveel getallen moet het trainen vinden?", "A network gets 2 numbers as input, has 4 neurons in the hidden layer and 1 neuron at the end. Each neuron has a weight per input and one starting number of its own. How many numbers must training find?"],
+    antwoord: 17, eenheid: ["getallen", "numbers"],
+    hints: [["Hoeveel getallen heeft één neuron in de verborgen laag?", "How many numbers does one neuron in the hidden layer have?"], ["4 × 3 voor de verborgen laag. Het laatste neuron heeft 4 ingangen en een begingetal.", "4 × 3 for the hidden layer. The last neuron has 4 inputs and a starting number."]],
+    uitwerking: ["De verborgen laag heeft 4 × (2 + 1) = 12 getallen, het laatste neuron 4 + 1 = 5. Samen 17. Bij een groot netwerk tel je op dezelfde manier, alleen kom je dan op miljarden uit.", "The hidden layer has 4 × (2 + 1) = 12 numbers, the last neuron 4 + 1 = 5. Together 17. For a big network you count the same way, only then you end up with billions."],
+  },
   'ai-binnen/17-18': {
     titel: ['Hoe groot wordt het geheugen?', 'How big does the memory get?'],
     vraag: ['Een model bewaart 128 kilobyte per woordstukje in zijn aandachtsgeheugen. Je plakt een tekst van 64000 woordstukjes in het gesprek. Reken met 1 megabyte = 1024 kilobyte. Hoeveel megabyte is het geheugen dan?', 'A model stores 128 kilobytes per token in its attention memory. You paste a text of 64000 tokens into the conversation. Use 1 megabyte = 1024 kilobytes. How many megabytes is the memory then?'],
