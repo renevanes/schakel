@@ -44,7 +44,7 @@ export const BEROEP_PER_DEEL: Record<string, Record<string, BeroepKey[]>> = {
   'ai-binnen': { '*': ['data-ai'], 47: [], '17-1': ['data-ai', 'software'], '17-10': ['data-ai', 'cyber'] },
   'ai-bouwen': { '*': ['data-ai', 'software'], 48: [], '60-15': ['data-ai', 'elektronica'] },
   samenstellen: { '*': ['ict'], '11-1': ['ict', 'elektronica'], '11-3': ['ict', 'elektronica'] },
-  netwerk: { '*': ['ict'], '13-8': ['ict', 'cyber'], '13-11': ['ict', 'software'] },
+  netwerk: { '*': ['ict'], '13-8': ['ict', 'cyber'], '13-11': ['ict', 'software'], '13-13': ['ict', 'installatie'] },
   apparaten: {
     '*': ['elektronica'], 28: ['elektronica', 'media'], '29-1': ['media', 'elektronica'], '29-2': ['media', 'elektronica'], '29-3': ['elektronica', 'ict'],
     '29-4': ['media', 'elektronica'], '29-5': ['media', 'elektronica'],

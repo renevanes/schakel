@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { OPLICHTING_PROEVEN } from '../src/content/oplichting-proeven';
+import { SLIM_HUIS_PROEVEN } from '../src/content/slim-huis-proeven';
 import { readFileSync } from 'node:fs';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
@@ -14,12 +15,12 @@ const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.
 
 describe('Netwerk en veiligheid', () => {
   it('heeft vijfenvijftig lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(NET_LESSONS).toHaveLength(71);
-    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(71);
+    expect(NET_LESSONS).toHaveLength(75);
+    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(75);
     const src = readFileSync('src/netwerk.ts', 'utf8');
     for (const l of NET_LESSONS) {
       expect(l.slug).toMatch(/^net-[a-z0-9-]+$/);
-      if (!(l.widget.w in OPLICHTING_PROEVEN)) expect(src, l.widget.w).toMatch(new RegExp('\\n  ' + l.widget.w + ': '));
+      if (!(l.widget.w in { ...OPLICHTING_PROEVEN, ...SLIM_HUIS_PROEVEN })) expect(src, l.widget.w).toMatch(new RegExp('\\n  ' + l.widget.w + ': '));
       expect(l.cards.length).toBeGreaterThanOrEqual(3);
       expect(l.quiz.length).toBeGreaterThanOrEqual(3);
       const words = [l.title, l.goal, l.learn, l.widget.h, l.widget.p, l.widget.goal, ...l.cards.flatMap((c) => [c.h, c.p]), ...l.quiz.flatMap((q) => [q.q, q.why, ...q.opts])];

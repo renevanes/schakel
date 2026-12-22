@@ -411,6 +411,8 @@ export const GEWOON: string[] = [
   'aardmagneetveld', 'alfadeeltje', 'alfastraling', 'assumed', 'becquerel', 'bestraald', 'boorzuur', 'boric', 'bouwplaats', 'bètadeeltje', 'bètastraling', 'cadmium', 'calms', 'demolishing', 'demolition', 'drukwaterreactor', 'enriched', 'enriching', 'feestballon', 'fiercely', 'gammastraling', 'gehalte', 'geigerteller', 'gespleten', 'heliumkern', 'iJzer', 'ijl', 'ingevangen', 'invangen', 'irradiated', 'kabinet', 'kalium', 'kelvins', 'kernongeluk', 'kernwapen', 'kleren', 'kokendwaterreactor', 'korreltje', 'krypton', 'magneetspoelen', 'moderator', 'nawarmte', 'noodmotoren', 'potassium', 'pressurised', 'proefreactor', 'reactoren', 'reactors', 'schachten', 'scheurtjes', 'schildklier', 'scram', 'shafts', 'slopen', 'smolt', 'splijt', 'stellarator', 'stevigst', 'stoomgenerator', 'stroomprijs', 'teslas', 'thyroid', 'tokamak', 'tritium', 'tsunami', 'uiteenvallend', 'uiteenvalt', 'vaten', 'vermenigvuldigingsfactor', 'vloedgolf', 'watergekoelde',
   /* Oplichting en je telefoon (22 dec 2026). */
   'afzondering', 'androidversies', 'bankapps', 'belscript', 'bioscoopbedrijf', 'diefstalbeveiliging', 'dikwijls', 'doorstuurregel', 'eurogebied', 'forging', 'fraudeafdeling', 'functiescheiding', 'gebruikersnummer', 'geldezels', 'gepind', 'gewijzigd', 'gewisseld', 'herstelmiddel', 'hierom', 'hyphen', 'ingelogde', 'keuren', 'meekijkprogramma', 'mules', 'naamcontrole', 'opzegt', 'plaatsgegevens', 'privacydashboard', 'privacyrapport', 'psychologie', 'psychology', 'redder', 'reisplannen', 'rescuer', 'ruk', 'sim-swapping', 'sms’je', 'snatch', 'systeemdienst', 'tegoed', 'throughout', 'tijdsdruk', 'toegankelijkheidsrechten', 'vakantieweek', 'vergoedt', 'voorbijgaan', 'vrijdagmiddag', 'wachtmuziek', 'wegrennen', 'withdrawn', 'zogenaamd',
+  /* Het slimme huis (22 dec 2026). */
+  'apparaatsoort', 'automations', 'eindapparaat', 'eindapparaten', 'goodwill', 'graceful', 'kleintjes', 'matige', 'moderate', 'netten', 'plichten', 'self-healing', 'slapers', 'sleepers', 'terugvoert', 'veiligheidsupdates', 'wortelsleutel', 'zelfherstellend',
 ];
 
 /**
@@ -610,4 +612,6 @@ export const NAMEN: string[] = [
   'Almelo', 'COVRA', 'Chernobyl', 'DNA', 'Fukushima', 'Geiger', 'IJzer', 'ITER', 'ITER’s', 'Lawson', 'Scheldt', 'Tsjernobyl', 'Westerschelde',
   /* Oplichting en je telefoon (22 dec 2026). */
   'BEC', 'Fraudehelpdesk', 'IMSI', 'Pathé', 'eSIM',
+  /* Het slimme huis (22 dec 2026). */
+  'SPAKE2',
 ];

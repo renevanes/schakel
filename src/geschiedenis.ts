@@ -318,7 +318,7 @@ const accu: Widget = {
 
 /** Waar de computer heen gaat, les 1: teken lijnen van 20 nanometer met drie soorten licht. */
 const licht: Widget = {
-  html: () => '<div class="row" data-src>' + LICHT.map((l) => '<button type="button" class="btn ghost" data-licht="' + l.key + '" aria-pressed="false">' + w(l.naam) + '</button>').join('') + '</div><svg class="gs-litho" viewBox="0 0 220 90" role="img" data-litho></svg><p class="pc-big" data-out role="status"></p>',
+  html: () => '<div class="row" data-src>' + LICHT.map((l) => '<button type="button" class="btn ghost" data-noicon data-licht="' + l.key + '" aria-pressed="false">' + w(l.naam) + '</button>').join('') + '</div><svg class="gs-litho" viewBox="0 0 220 90" role="img" data-litho></svg><p class="pc-big" data-out role="status"></p>',
   mount: (root, done) => {
     const fmt = (n: number) => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
     const id = 'gs-blur-' + Math.random().toString(36).slice(2, 8);

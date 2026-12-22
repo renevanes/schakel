@@ -27,7 +27,7 @@ export const proefSpellen = (x: Record<string, Extract<Proef, { soort: 'sorteer'
 /** Sorteerspel: elk stukje hoort in één bak. Eén stukje tegelijk; een goede keuze schuift het in de bak. */
 export const sorteer = (p: Extract<Proef, { soort: 'sorteer' }>): Widget => ({
   html: () => '<div class="vh-sort"><p class="vh-kicker" data-count></p><p class="vh-item" data-item aria-live="polite"></p><p class="vh-ask">' + w(p.vraag) + '</p><div class="vh-bins" data-bins>' +
-    p.bakken.map((b, i) => '<button type="button" class="btn" data-bin="' + i + '">' + w(b) + '</button>').join('') + '</div><p class="say" role="status" data-say></p>' +
+    p.bakken.map((b, i) => '<button type="button" class="btn" data-noicon data-bin="' + i + '">' + w(b) + '</button>').join('') + '</div><p class="say" role="status" data-say></p>' +
     '<div class="vh-sorted">' + p.bakken.map((b, i) => '<div><b>' + w(b) + '</b><ul data-in="' + i + '"></ul></div>').join('') + '</div></div>',
   mount: (root, done) => {
     const order = shuffled(p.items.length);
@@ -55,7 +55,7 @@ export const sorteer = (p: Extract<Proef, { soort: 'sorteer' }>): Widget => ({
 
 /** Volgordespel: tik de stappen aan in de goede volgorde. */
 export const volgorde = (p: Extract<Proef, { soort: 'volgorde' }>): Widget => ({
-  html: () => '<ol class="vh-order" data-done></ol><div class="vh-pick" data-pick>' + shuffled(p.stappen.length).map((i) => '<button type="button" class="btn" data-step="' + i + '">' + w(p.stappen[i]) + '</button>').join('') + '</div><p class="say" role="status" data-say></p>',
+  html: () => '<ol class="vh-order" data-done></ol><div class="vh-pick" data-pick>' + shuffled(p.stappen.length).map((i) => '<button type="button" class="btn" data-noicon data-step="' + i + '">' + w(p.stappen[i]) + '</button>').join('') + '</div><p class="say" role="status" data-say></p>',
   mount: (root, done) => {
     let next = 0;
     const list = root.querySelector<HTMLElement>('[data-done]')!, say = root.querySelector<HTMLElement>('[data-say]')!;

@@ -22,6 +22,7 @@ export const NET_PARTS: Part[] = [
   { title: ['Bits, pakketjes en adressen', 'Bits, packets and addresses'], sub: ['Bits over een draad, pakketjes, adressen en hoe een website werkt', 'Bits over a wire, packets, addresses and how a website works'], first: 'net-bits-over-een-draad', nr: 1 },
   { title: ['Het web en je apps', 'The web and your apps'], sub: ['Een adres opzoeken, een pagina opvragen, cookies, e-mail, chatberichten en meldingen', 'Looking up an address, requesting a page, cookies, email, chat messages and notifications'], first: 'net-een-adres-opzoeken', nr: 11 },
   { title: ['Je netwerk thuis', 'Your network at home'], sub: ['Wat je router doet, adressen in huis, wifi in elke kamer, een gastnetwerk en zoeken als het niet werkt', 'What your router does, addresses at home, wifi in every room, a guest network and searching when it does not work'], first: 'net-wat-je-router-doet', nr: 12 },
+  { title: ['Het slimme huis', 'The smart home'], sub: ['Waarom een lamp een eigen netwerk heeft, apparaten die berichten doorgeven, één taal voor alle merken en wat er werkt zonder internet', 'Why a lamp has its own network, devices that pass messages on, one language for all brands and what works without the internet'], first: 'net-lamp-eigen-netwerk', nr: 13 },
   { title: ['Informatie en privacy', 'Information and privacy'], sub: ['Zoekmachines, bronnen en nepbeeld nakijken, wat apps over je weten en versleuteling van begin tot eind', 'Search engines, checking sources and fake images, what apps know about you and end-to-end encryption'], first: 'net-hoe-een-zoekmachine-kiest', nr: 8 },
   { title: ['Het internet van binnen', 'Inside the internet'], sub: ['Koper en glasvezel, zeekabels, zendmasten, bellen en satellieten', 'Copper and fibre, sea cables, phone masts, calling and satellites'], first: 'net-koper-en-glasvezel', nr: 4 },
   { title: ['Datacenters en de cloud', 'Data centres and the cloud'], sub: ['Wat er in een datacenter staat, koelen en stroom, de cloud en wat er gebeurt na een tik op Verstuur', 'What is inside a data centre, cooling and power, the cloud and what happens after one tap on Send'], first: 'net-wat-er-in-een-datacenter-staat', nr: 10 },
@@ -80,7 +81,7 @@ export const SECRET_SHIFT = 3;
 /** De lessen zelf staan in src/lessen/netwerk/ en (Jezelf beschermen) src/lessen/beveiliging/, elk in één bestand. */
 /* De volgorde is de oude volgorde van de hoofdstukken door elkaar: daarop rekent Schakel uit in welke les een begrip het eerst staat. */
 export const NET_LESSONS: PcLesson[] = [
-  ...N.BITS, ...V.VEILIG_ONLINE, ...V.OPLICHTING, ...N.WEB, ...N.THUIS, ...N.PRIVACY, ...V.INBREKERS, ...V.APPARATEN_BESCHERMEN,
+  ...N.BITS, ...V.VEILIG_ONLINE, ...V.OPLICHTING, ...N.WEB, ...N.THUIS, ...N.SLIM_HUIS, ...N.PRIVACY, ...V.INBREKERS, ...V.APPARATEN_BESCHERMEN,
   ...N.BINNEN, ...N.DATACENTERS, ...N.ALTIJD_AAN, ...V.AANVALLEN, ...N.PROTOCOLLEN, ...N.DRAADLOOS,
 ].map(naarKijkles);
 

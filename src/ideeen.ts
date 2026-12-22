@@ -105,7 +105,7 @@ const route: Widget = {
       root.querySelector('[data-path]')!.textContent = path.map((p) => w(PLACES[p].name)).join(' → ') + ' · ' + total() + t(' min');
       const arrived = at === ROUTE_TO;
       root.querySelector('[data-next]')!.innerHTML = arrived ? '' : PLACES.map((p, i) => ({ p, i, m: road(ROADS, at, i) })).filter((x) => x.m !== undefined && !path.includes(x.i))
-        .map((x) => '<button type="button" class="btn" data-to="' + x.i + '">' + w(x.p.name) + ' (' + x.m + ')</button>').join('');
+        .map((x) => '<button type="button" class="btn" data-noicon data-to="' + x.i + '">' + w(x.p.name) + ' (' + x.m + ')</button>').join('');
       root.querySelector<HTMLElement>('[data-next-label]')!.hidden = arrived;
       if (arrived) {
         if (total() === best) { say(root, t('De snelste weg: ') + best + t(' minuten. Een omweg was sneller dan de rechte weg.')); done(); }
