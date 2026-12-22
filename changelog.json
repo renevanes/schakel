@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.93",
+    "date": "2026-12-22",
+    "changes": [
+      "Nieuw in AI van binnen: het hoofdstuk Modellen die meer kunnen, met vier lessen waarin je zelf een model met meer invoer, een kiezer met kansen, een klein netwerk en een taalmodel dat plaatsnamen verzint traint."
+    ]
+  },
+  {
     "version": "1.92",
     "date": "2026-12-22",
     "changes": [
