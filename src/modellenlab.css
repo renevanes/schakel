@@ -49,3 +49,16 @@
 .ml-mijn a { flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-decoration: none; overflow-wrap: break-word; }
 .ml-mijn small { display: block; color: var(--muted); }
 .ml-mijn .btn { flex: 0 0 44px; padding: 0; }
+.ml-vak > .ml-over { margin-top: 16px; } .ml-vak > .row { margin: 12px 0; }
+/* Soorten herkennen (modellenlab-soort.ts). */
+.ml-vlak .a { fill: #2f74c4; stroke: #fff; stroke-width: 1.2; } .ml-vlak .b { fill: #f0b400; stroke: #1b2733; stroke-width: 1; }
+.ml-vlak .va { fill: #2f74c4; } .ml-vlak .vb { fill: #f0b400; }
+.ml-vlak .mis { fill: none; stroke: #d9443a; stroke-width: 2.5; }
+.ml-vlak .hier { fill: none; stroke: var(--ink); stroke-width: 3; }
+:is(.ml-legenda, .chip) .ml-vlak { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+.ml-legenda { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 4px 0; font-weight: 600; }
+.ml-tik svg { cursor: crosshair; touch-action: manipulation; }
+.ml-twee { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ml-as { display: grid; grid-template-columns: 1fr 72px 72px; gap: 8px; align-items: end; }
+.ml-vlak rect { shape-rendering: crispEdges; }
+.ml-nav .btn:disabled, .ml-vak .btn:disabled { opacity: .45; cursor: not-allowed; }
