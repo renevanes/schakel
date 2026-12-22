@@ -343,6 +343,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel keer vraagt de telefoon in een minuut?', 'How many times does the phone ask in a minute?'], ['60 ÷ 2 vragen, elk 500 bytes.', '60 ÷ 2 questions, each 500 bytes.']],
     uitwerking: ['In een minuut vraagt de telefoon 60 ÷ 2 = 30 keer. 30 × 500 = 15000 bytes, dat is 15 kilobyte. Weinig voor je wifi, maar wel 30 keer per minuut werk voor een klein bordje.', 'In a minute the phone asks 60 ÷ 2 = 30 times. 30 × 500 = 15000 bytes, which is 15 kilobytes. Not much for your wifi, but still 30 jobs a minute for a small board.'],
   },
+  'maken/echt-apparaat': {
+    titel: ["Wat kost één lampje?", "What does one lamp cost?"],
+    vraag: ["Je maakt een nachtlampje om te verkopen. Het ontwerp en de mal kosten samen 600 euro. Per lampje betaal je 4 euro aan onderdelen. Je maakt er 200. Hoeveel euro kost één lampje je?", "You make a night light to sell. The design and the mould cost 600 euros together. Per light you pay 4 euros for parts. You make 200. How many euros does one light cost you?"],
+    antwoord: 7, eenheid: ["euro", "euros"],
+    hints: [["Verdeel eerst de 600 euro over alle lampjes.", "First divide the 600 euros over all the lights."], ["600 ÷ 200 is 3 euro per lampje. Wat komt daar nog bij?", "600 ÷ 200 is 3 euros per light. What is added to that?"]],
+    uitwerking: ["De vaste kosten zijn 600 ÷ 200 = 3 euro per lampje. Met 4 euro aan onderdelen kost één lampje 7 euro. Maak je er maar 20, dan is het 30 + 4 = 34 euro.", "The fixed costs are 600 ÷ 200 = 3 euros per light. With 4 euros for parts one light costs 7 euros. If you only make 20, it is 30 + 4 = 34 euros."],
+  },
   'maken/binnen': {
     titel: ['Een knipperlicht uit een timer', 'A blinking light from a timer'],
     vraag: ['De klok van een bordje tikt 16 miljoen keer per seconde. Een deler laat elke 64e tik door naar de timer. Het lampje moet elke halve seconde omschakelen. Tot welk getal moet de timer tellen?', 'The clock of a board ticks 16 million times per second. A divider lets every 64th tick through to the timer. The light must switch over every half second. Up to which number must the timer count?'],

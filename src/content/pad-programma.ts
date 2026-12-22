@@ -143,6 +143,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       'pico-meten': ['Hoe leest een programma een knop, en hoe wordt licht een getal?', 'How does a program read a button, and how does light become a number?'],
       'esp32': ['Hoe praat een bordje via je wifi, en hoe stuurt het een ander bordje een bericht?', 'How does a board talk through your wifi, and how does it send another board a message?'],
       'esp32-huis': ['Hoe gaat een batterij lang mee, en hoe maakt een klein bordje een webpagina voor je telefoon?', 'How does a battery last long, and how does a small board make a web page for your phone?'],
+      'echt-apparaat': ['Hoe maak je van een schakeling op een prikbord een apparaat dat heel blijft, veilig is en dat je nog honderd keer kunt maken?', 'How do you turn a circuit on a breadboard into a device that stays whole, is safe and that you can make a hundred times more?'],
       'binnen': ['Wat gebeurt er in de chip als je programma een pin aanzet, op een knop wacht of vastloopt?', 'What happens inside the chip when your program switches a pin on, waits for a button or gets stuck?'],
       '32': ['Hoe zit software in elkaar, en hoe laat je een AI het maken en controleer je het?', 'How is software put together, and how do you let an AI make it and check it?'],
       '33': ['Hoe laat je een AI programmeren, en hoe weet je dat het klopt?', 'How do you let an AI program, and how do you know it is right?'],
