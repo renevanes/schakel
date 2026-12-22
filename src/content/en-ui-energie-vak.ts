@@ -28,4 +28,9 @@ export const UI_ENERGIE_VAK: Record<string, string> = {
   "Klaar: het beste punt is ": "Done: the best point is ",
   " volt, met ": " volts, with ",
   " watt.": " watts.",
+  "Goed: klein beginnen, steeds in balans, en pas aan het eind alles aan elkaar.": "Correct: start small, always in balance, and only tie everything together at the end.",
+  " watt wordt gebruikt en ": " watts are used and ",
+  " var gaat heen en weer. Hoeveel draagt de kabel?": " var goes back and forth. How much does the cable carry?",
+  "Niet gewoon optellen: neem de schuine zijde van de driehoek.": "Do not simply add: take the slanted side of the triangle.",
+  "Klaar: zonder blindvermogen draagt de kabel alleen wat echt gebruikt wordt.": "Done: without reactive power the cable only carries what is really used.",
 };

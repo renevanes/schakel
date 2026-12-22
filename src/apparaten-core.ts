@@ -238,3 +238,6 @@ export const motorStroom = (volt: number, tegen: number, ohm: number): number =>
 /** Vermogen op een punt van een zonnepaneel; het beste punt is het punt met het grootste vermogen. */
 export const paneelWatt = ([u, i]: [number, number]): number => u * i;
 export const bestePunt = (punten: [number, number][]): [number, number] => punten.reduce((a, b) => (paneelWatt(b) > paneelWatt(a) ? b : a));
+
+/** Het schijnbare vermogen in voltampère: werkelijk vermogen en blindvermogen zijn de zijden van een rechthoekige driehoek. */
+export const schijnbaarVermogen = (watt: number, blind: number): number => Math.round(Math.hypot(watt, blind));

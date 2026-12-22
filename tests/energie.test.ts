@@ -2,6 +2,9 @@
  * Pad Energie en elektriciteit (keuze Rene, 20 dec 2026): de nieuwe lessen, de verhuisde delen uit Hoe apparaten werken
  * en de rekenregels achter de nieuwe proefjes.
  */
+import { HERSTART_START, HERSTART_STAPPEN } from '../src/content/energie-lessen';
+import { SCHIJN_KEUZES, SCHIJN_RONDES } from '../src/content/apparaten/vakroute-energie';
+import { schijnbaarVermogen } from '../src/apparaten-core';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { COP_KEUZES, COP_RONDES, ENERGIE_CHAPTER_ID, ENERGIE_KETEN, ENERGIE_KETEN_START, ENERGIE_LESSONS, ENERGIE_PARTS, JOULE_KEUZES, JOULE_RONDES, RAAM_KEUZES, RAAM_M2, RAAM_RONDES, RAAM_VERSCHIL, RENDEMENT_KEUZES, RENDEMENT_RONDES, TIL_KEUZES, TIL_RONDES, WATER_KEUZES, WATER_KJ, WATER_RONDES, WARMTE_WEGEN, WARMTE_WEG_RIJEN } from '../src/content/energie-lessen';
@@ -30,7 +33,7 @@ describe('pad Energie en elektriciteit', () => {
 
   it('heeft nieuwe lessen met vijf kaarten, niveaus, vragen en kernpunten', () => {
     const nieuw = ENERGIE_LESSONS.filter((L) => L.slug.startsWith('energie-'));
-    expect(nieuw.length).toBe(20);
+    expect(nieuw.length).toBe(22);
     for (const L of nieuw) {
       expect(L.cards.length, L.slug).toBeGreaterThanOrEqual(5);
       for (const c of L.cards) expect(c.levels?.bouwer && c.levels?.maker, L.slug).toBeTruthy();
@@ -45,6 +48,12 @@ describe('pad Energie en elektriciteit', () => {
     expect(m).toBeTruthy();
     const keys = m![1].split(',').map((x) => x.split(':')[0].trim());
     for (const L of ENERGIE_LESSONS) expect(keys, L.slug).toContain(L.widget.w);
+  });
+
+  it('rekent het schijnbare vermogen goed uit en begint het herstarten door elkaar', () => {
+    expect([...HERSTART_START].sort()).toEqual(HERSTART_STAPPEN.map((_, i) => i));
+    expect(SCHIJN_RONDES.map((r) => schijnbaarVermogen(r.p, r.q))).toEqual([1000, 500, 1300, 800]);
+    for (const r of SCHIJN_RONDES) expect(SCHIJN_KEUZES).toContain(schijnbaarVermogen(r.p, r.q));
   });
 
   it('rekent de proefjes van Wat energie is goed uit, met het antwoord altijd tussen de keuzes', () => {

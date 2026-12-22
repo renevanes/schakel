@@ -52,6 +52,8 @@ export const UITBREIDING_WISKUNDE: Record<string, Art[]> = {
       tag(14, 48, 60, '2 kW', 'part') + tx(86, 63, '×', 'mid small') + tag(98, 48, 50, L('0,05 u', '0.05 h'), 'paper') + tx(160, 63, '=', 'mid small') + tag(172, 48, 60, L('0,1 kWh', '0.1 kWh'), 'hot')],
     [['27 inch schuin is ongeveer 60 bij 34 centimeter.', '27 inches diagonal is about 60 by 34 centimetres.'],
       box(40, 16, 150, 84, 'paper', 4) + line('M40 100L190 16', 'arrow hot') + tx(115, 112, '60 cm', 'mid tiny') + tx(204, 62, '34', 'mid tiny') + tx(126, 52, '27"', 'mid small')],
+    [['Van de pool naar de evenaar: tien miljoen meter.', 'From the pole to the equator: ten million metres.'],
+      '<circle cx="80" cy="60" r="46" class="paper"/>' + line('M34 60H126', 'w fine') + line('M80 14Q112 30 114 60', 'arrow hot') + dot(80, 14, 'hot', 3) + tx(140, 40, L('10 000 000 meter', '10,000,000 metres'), 'tiny') + tx(140, 64, L('evenaar', 'equator'), 'tiny')],
   ],
   'wis-evenredig': [
     [['Twee keer zo breed: vier keer zoveel pizza.', 'Twice as wide: four times as much pizza.'],

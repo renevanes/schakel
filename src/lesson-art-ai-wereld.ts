@@ -159,6 +159,9 @@ export const AI_WERELD_ART: Record<string, Art[]> = {
       box(20, 40, 40, 60, 'chip') + box(70, 40, 40, 60, 'chip') + box(120, 40, 40, 60, 'chip') + arrow(170, 70, 196, 70) + tx(212, 74, '{bolt}', 'mid')],
     [['Of de stroom voor AI schoon is, hangt af van zon, wind of gas.', 'Whether the electricity for AI is clean depends on sun, wind or gas.'],
       tx(36, 50, '{sun}', 'mid') + label(66, 36, 70, 24, L('schoon', 'clean')) + label(150, 36, 70, 24, L('gas', 'gas'), 'chip')],
+    [['Half zoveel stroom per vraag, maar drie keer zoveel vragen: samen meer.', 'Half the electricity per question, but three times the questions: more in total.'],
+      tx(50, 16, L('eerst', 'before'), 'mid tiny') + box(30, 24, 40, 40, 'part') + arrow(86, 60, 112, 60) + tx(176, 16, L('daarna', 'after'), 'mid tiny') + [0, 1, 2].map((i) => box(126 + i * 34, 24, 30, 20, 'part')).join('') +
+      tx(50, 100, '1', 'mid') + tx(176, 100, '0,5 × 3 = 1,5'.replace(/,/g, L(',', '.')), 'mid')],
   ],
   'ai-wereld-water-en-grondstoffen': [
     [['AI-chips worden heet en moeten gekoeld worden.', 'AI chips get hot and must be cooled.'],

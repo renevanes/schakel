@@ -87,6 +87,9 @@ export const UITBREIDING_RUIMTE: Record<string, Art[]> = {
       '<circle cx="110" cy="60" r="40" class="paper"/>' + dot(110, 60, 'chip', 18) + dot(186, 40, 'hot', 5)],
     [['Vooral grote planeten dicht bij hun ster worden gevonden.', 'Mostly big planets close to their star are found.'],
       bars([[L('groot, dichtbij', 'big, close'), 110, L('veel', 'many'), 'hot'], [L('klein, ver', 'small, far'), 20, L('weinig', 'few')]], 34, 40)],
+    [['De ster ervoor buigt het licht; de planeet geeft een extra piekje.', 'The star in front bends the light; the planet gives a small extra peak.'],
+      dot(14, 34, 'hot', 6) + dot(62, 34, 'part', 9) + dot(78, 24, 'chip', 3) + line('M20 32Q62 4 104 34M20 36Q62 64 104 34', 'sig') + box(104, 28, 14, 12, 'chip', 2) +
+      line('M130 100H232M130 100V20', 'w fine') + line('M132 92Q160 90 172 60Q182 30 192 60L198 72L202 52L206 80Q214 92 230 92', 'sig') + tx(180, 114, L('weken', 'weeks'), 'mid tiny')],
   ],
   'ruimte-het-weer-van-boven': [
     [['Hoe ver een wolk opschuift tussen twee beelden: de wind.', 'How far a cloud moves between two images: the wind.'],
