@@ -723,6 +723,10 @@ p.q { font: 600 1.125rem var(--display); margin: 0; }
 #buddy .buddy-lessen { align-self: stretch; max-width: none; }
 .buddy-lessen .lesson-rows { grid-template-columns: minmax(0, 1fr); margin: 8px 0 0; padding: 0; }
 .buddy-lessen .lesson-row { color: var(--ink); font-weight: 400; }
+/* Uitleg met beeld: de tekening uit een les onder het antwoord. */
+.buddy-beeld { margin: 8px 0 0; max-width: 440px; }
+.buddy-beeld .term-art { margin: 0 0 6px; background: var(--surface); }
+.buddy-beeld .btn { display: inline-flex; width: auto; margin-top: 2px; }
 /* In het venster is er naast Sams naam alleen plek voor het plusje; op het eigen scherm staat de tekst erbij. */
 .buddy:not(.buddy-page) .buddy-new span { display: none; }
 .buddy:not(.buddy-page) header .buddy-new { width: 40px; padding: 0; }

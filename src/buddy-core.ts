@@ -1,7 +1,7 @@
 /** Het chatmaatje zonder scherm: het gesprek bijhouden en een antwoord veilig opmaken. buddy.ts tekent het. */
 import { t } from './i18n';
 
-export interface Turn { rol: 'kind' | 'maatje'; tekst: string; id?: string; oordeel?: boolean; /** Gezegd tijdens oefenen of lesadvies. */ doel?: Doel }
+export interface Turn { rol: 'kind' | 'maatje'; tekst: string; id?: string; oordeel?: boolean; /** Gezegd tijdens oefenen of lesadvies. */ doel?: Doel; /** De tekening onder het antwoord: adres van een les, met het nummer van de uitlegkaart. */ beeld?: string }
 /** Wat Sam in dit gesprek doet: oefenvragen stellen of lessen uitzoeken. Zonder doel beantwoordt Sam vragen. */
 export type Doel = 'oefenen' | 'advies';
 
@@ -40,6 +40,12 @@ export function lesRegels(text: string, bekend: (adres: string) => boolean): Stu
     else out.push({ tekst: line });
   }
   return out;
+}
+
+/** Leest het beeld bij een antwoord: "net-pakketjes/2" is de tekening bij de tweede uitlegkaart. Een onbekende les geeft niets. */
+export function leesBeeld(raw: string | undefined, bekend: (slug: string) => boolean): { slug: string; kaart: number } | undefined {
+  const m = /^([a-z0-9-]+)\/([1-9]\d?)$/.exec(raw ?? '');
+  return m && bekend(m[1]) ? { slug: m[1], kaart: +m[2] - 1 } : undefined;
 }
 
 /** De beurten die naar de server gaan: de laatste paar, beginnend en eindigend met een vraag van het kind. */

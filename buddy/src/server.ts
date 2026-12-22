@@ -162,7 +162,7 @@ export function createServer(p: Platform) {
     const answer = refused ? null : readAnswer(text);
     const final = answer ?? {
       antwoord: body.taal === 'en' ? 'I cannot answer that one. Try asking it in a different way, or ask a parent or teacher.' : 'Daar kan ik geen antwoord op geven. Probeer het anders te vragen, of vraag het aan een ouder of begeleider.',
-      dekking: 'buiten_onderwerp' as const, onderwerp: refused ? 'geweigerd' : 'fout', ontbreekt: '',
+      dekking: 'buiten_onderwerp' as const, onderwerp: refused ? 'geweigerd' : 'fout', ontbreekt: '', beeld: '',
     };
     const id = crypto.randomUUID();
     const question = body.beurten[body.beurten.length - 1].tekst;
@@ -171,7 +171,7 @@ export function createServer(p: Platform) {
       [id, Date.now(), body.sessie, body.taal, body.pagina, scrub(question), scrub(final.antwoord), final.dekking, final.onderwerp, final.ontbreekt, response.model,
         response.usage.input_tokens + (response.usage.cache_read_input_tokens ?? 0) + (response.usage.cache_creation_input_tokens ?? 0), response.usage.output_tokens],
     );
-    return json({ id, antwoord: final.antwoord, dekking: final.dekking }, 200, origin);
+    return json({ id, antwoord: final.antwoord, dekking: final.dekking, beeld: final.beeld }, 200, origin);
   }
 
   /** Sam schrijft een programma voor het bordje of de robotauto. Er wordt niets bewaard. */

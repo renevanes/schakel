@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { en } from '../src/content/en';
 import { nl } from '../src/content/nl';
-import { lesRegels } from '../src/buddy-core';
+import { leesBeeld, lesRegels } from '../src/buddy-core';
 import { knowledge } from '../src/buddy-knowledge';
 import { padKennis } from '../src/pad-kennis';
 import { PATHS } from '../src/paths';
 import { lesIndex, lesTekst, naarHint, zoekLessen } from '../src/sam-lessen';
-import { LIMITS, lastQuestion, readChat, systemPrompt, taskText, type ChatRequest } from '../buddy/src/logic';
+import { LIMITS, lastQuestion, readAnswer, readChat, systemPrompt, taskText, type ChatRequest } from '../buddy/src/logic';
 
 /* Sam kent alle lessen (22 dec 2026): de vaste kennis heeft alleen de bouwlessen helemaal, de rest zoekt de site per vraag op. */
 const ix = lesIndex(en);
@@ -68,6 +68,25 @@ describe('lesadvies', () => {
   it('vraagt hooguit twee dingen en noemt alleen lessen uit de lijst', () => {
     expect(taskText('advies', 'ontdekker', 'nl')).toContain('hooguit twee vragen');
     expect(taskText('advies', 'ontdekker', 'nl')).toContain('Noem geen les van buiten <lessen>');
+  });
+});
+
+describe('uitleg met beeld', () => {
+  it('neemt alleen een tekening aan van een les die bestaat', () => {
+    const bekend = (s: string) => s === 'net-pakketjes';
+    expect(leesBeeld('net-pakketjes/2', bekend)).toEqual({ slug: 'net-pakketjes', kaart: 1 });
+    for (const x of ['net-pakketjes', 'net-pakketjes/0', 'verzonnen/1', '../x/1', '', undefined]) expect(leesBeeld(x, bekend), String(x)).toBeUndefined();
+  });
+  it('de server geeft alleen een net adres door, en een antwoord zonder beeld blijft goed', () => {
+    const a = (beeld?: string) => readAnswer(JSON.stringify({ antwoord: 'Ja', dekking: 'op_site', onderwerp: '', ontbreekt: '', beeld }))?.beeld;
+    expect(a('net-pakketjes/2')).toBe('net-pakketjes/2');
+    expect(a('<img>/1')).toBe('');
+    expect(a()).toBe('');
+  });
+  it('nummert de kaarten van de les en noemt het adres, zodat Sam de goede tekening kiest', async () => {
+    const kijk = ix.items.find((i) => i.soort === 'kijken')!, lestekst = await lesTekst(en, kijk.href, 'ontdekker');
+    expect(lestekst).toContain('Card 1 · ');
+    expect(lastQuestion(readChat({ taal: 'nl', sessie: 'abcdefgh', beurten: [{ rol: 'kind', tekst: 'hoi' }], lestekst, lesadres: kijk.slug }) as ChatRequest)).toContain('Adres: ' + kijk.slug);
   });
 });
 

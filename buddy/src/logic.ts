@@ -17,8 +17,8 @@ export type Doel = typeof DOELEN[number];
 /** Hoe iemand de uitleg wil: gewone woorden, met vakwoorden of technisch. */
 export const NIVEAUS = ['ontdekker', 'bouwer', 'maker'] as const;
 export type Niveau = typeof NIVEAUS[number];
-export interface ChatRequest { taal: Lang; sessie: string; pagina: string; paginatekst: string; beurten: Turn[]; doel: Doel; niveau: Niveau; lestekst: string; lessen: LesHint[] }
-export interface Answer { antwoord: string; dekking: Coverage; onderwerp: string; ontbreekt: string }
+export interface ChatRequest { taal: Lang; sessie: string; pagina: string; paginatekst: string; beurten: Turn[]; doel: Doel; niveau: Niveau; lestekst: string; lesadres: string; lessen: LesHint[] }
+export interface Answer { antwoord: string; dekking: Coverage; onderwerp: string; ontbreekt: string; /** De tekening bij het antwoord: adres van een les, met /kaartnummer; leeg als er geen past. */ beeld: string }
 
 export const LIMITS = { question: 1000, pageText: 4000, turns: 10, page: 120, lessonText: 9000, lessons: 30, hint: 240 } as const;
 
@@ -45,7 +45,8 @@ export function readChat(body: unknown): ChatRequest | string {
   /* Oudere versies van de site (en van de app) sturen de velden hieronder niet mee. */
   const doel = DOELEN.find((d) => d === b.doel) ?? 'vraag', niveau = NIVEAUS.find((n) => n === b.niveau) ?? 'ontdekker';
   const lestekst = typeof b.lestekst === 'string' ? noTags(b.lestekst.slice(0, LIMITS.lessonText)) : '';
-  return { taal, sessie: b.sessie, pagina, paginatekst, beurten, doel, niveau, lestekst, lessen: readHints(b.lessen) };
+  const lesadres = typeof b.lesadres === 'string' && /^[a-z0-9-]{2,80}$/.test(b.lesadres) ? b.lesadres : '';
+  return { taal, sessie: b.sessie, pagina, paginatekst, beurten, doel, niveau, lestekst, lesadres, lessen: readHints(b.lessen) };
 }
 
 const noTags = (s: string): string => s.replace(/[<>]/g, ' ').trim();
@@ -105,7 +106,8 @@ How you answer:
 Besides the answer, fill in:
 - dekking: "op_site" if the site knowledge fully answers the question, "deels" if only partly, "niet_op_site" if the question is on topic but the site does not answer it, "buiten_onderwerp" if the question is not about Schakel or technology.
 - onderwerp: the slug of the lesson (for example "de-seinlamp"), the address of another lesson (for example "net-pakketjes"), the theory module (for example "theorie:stroom-en-spanning"), or one word like "bestellen", "account", "site" or "algemeen".
-- ontbreekt: in one sentence (in Dutch), what is missing or unclear on the site that made this question necessary. Empty if nothing is missing.`;
+- ontbreekt: in one sentence (in Dutch), what is missing or unclear on the site that made this question necessary. Empty if nothing is missing.
+- beeld: the site can show a drawing from a lesson under your answer. If a drawing of a card in <les> shows what you explain, give the address of that lesson, a slash and the card number, for example "net-pakketjes/2". Otherwise, if a lesson in <lessen> is exactly about the question, give its address with /1. Leave it empty if you are not sure that the drawing helps, and when you only ask a question. Never describe or promise a drawing in your answer: you cannot see it.`;
   return `Je bent Sam, de AI-assistent van Schakel: een website voor iedereen die wil snappen hoe techniek werkt: computers, AI, netwerken, beveiliging, apparaten, energie, ruimtevaart, de wiskunde erachter en zelf iets maken. Wie er leert is heel verschillend: nieuwsgierige kinderen (vanaf ongeveer 8 jaar), tieners, studenten, ouders, begeleiders en volwassenen die het voor zichzelf willen snappen.
 
 Zo antwoord je:
@@ -124,7 +126,8 @@ Zo antwoord je:
 Vul naast het antwoord in:
 - dekking: "op_site" als de kennis van de site de vraag helemaal beantwoordt, "deels" als dat maar half lukt, "niet_op_site" als de vraag over het onderwerp gaat maar de site er geen antwoord op heeft, "buiten_onderwerp" als de vraag niet over Schakel of techniek gaat.
 - onderwerp: de slug van de les (bijvoorbeeld "de-seinlamp"), het adres van een andere les (bijvoorbeeld "net-pakketjes"), de theoriemodule (bijvoorbeeld "theorie:stroom-en-spanning"), of één woord zoals "bestellen", "account", "site" of "algemeen".
-- ontbreekt: in één zin wat er op de site ontbreekt of onduidelijk is, waardoor deze vraag nodig was. Leeg als er niets ontbreekt.`;
+- ontbreekt: in één zin wat er op de site ontbreekt of onduidelijk is, waardoor deze vraag nodig was. Leeg als er niets ontbreekt.
+- beeld: de site kan onder je antwoord een tekening uit een les laten zien. Laat de tekening bij een kaart in <les> zien wat je uitlegt, geef dan het adres van die les, een schuine streep en het nummer van de kaart, bijvoorbeeld "net-pakketjes/2". Gaat anders een les in <lessen> precies over de vraag, geef dan dat adres met /1. Laat het leeg als je niet zeker weet dat de tekening helpt, en als je alleen iets vraagt. Beschrijf of beloof nooit een tekening in je antwoord: je kunt hem niet zien.`;
 }
 
 /** Het vaste antwoordformaat (structured output). */
@@ -135,8 +138,9 @@ export const ANSWER_SCHEMA = {
     dekking: { type: 'string', enum: [...COVERAGE] },
     onderwerp: { type: 'string' },
     ontbreekt: { type: 'string' },
+    beeld: { type: 'string' },
   },
-  required: ['antwoord', 'dekking', 'onderwerp', 'ontbreekt'],
+  required: ['antwoord', 'dekking', 'onderwerp', 'ontbreekt', 'beeld'],
   additionalProperties: false,
 } as const;
 
@@ -145,7 +149,7 @@ export function readAnswer(text: string): Answer | null {
   try {
     const a = JSON.parse(text) as Answer;
     if (typeof a.antwoord !== 'string' || !a.antwoord.trim() || !COVERAGE.includes(a.dekking)) return null;
-    return { antwoord: a.antwoord.trim(), dekking: a.dekking, onderwerp: String(a.onderwerp ?? '').slice(0, 80), ontbreekt: String(a.ontbreekt ?? '').slice(0, 400) };
+    return { antwoord: a.antwoord.trim(), dekking: a.dekking, onderwerp: String(a.onderwerp ?? '').slice(0, 80), ontbreekt: String(a.ontbreekt ?? '').slice(0, 400), beeld: /^[a-z0-9-]{2,80}\/\d{1,2}$/.test(a.beeld ?? '') ? a.beeld : '' };
   } catch { return null; }
 }
 
@@ -176,7 +180,7 @@ export function lastQuestion(req: ChatRequest): string {
   const where = en ? 'The person asking is now on page' : 'De vraagsteller zit nu op pagina';
   const text = en ? 'Text on that page' : 'Tekst op die pagina';
   return '<pagina>\n' + where + ' #' + (req.pagina || 'start') + '\n' + (req.paginatekst ? text + ': ' + req.paginatekst + '\n' : '') + '</pagina>\n\n' +
-    (req.lestekst ? '<les>\n' + req.lestekst + '\n</les>\n\n' : '') +
+    (req.lestekst ? '<les>\n' + (req.lesadres ? (en ? 'Address: ' : 'Adres: ') + req.lesadres + '\n' : '') + req.lestekst + '\n</les>\n\n' : '') +
     (req.lessen.length ? '<lessen>\n' + req.lessen.map((l) => '- [' + l.titel + '](#' + l.adres + ')' + (l.pad ? ' · ' + l.pad : '') + (l.doel ? ': ' + l.doel : '')).join('\n') + '\n</lessen>\n\n' : '') +
     '<opdracht>\n' + taskText(req.doel, req.niveau, req.taal) + '\n</opdracht>\n\n' + (en ? 'Question' : 'Vraag') + ': ' + q;
 }
