@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { readPosition, relativePosition } from '../src/sam-position';
 
@@ -21,6 +22,12 @@ describe('De losse chatknop van Sam', () => {
   it('valt terug op de standaardplek bij een ongeldige of ontbrekende instelling', () => {
     for (const value of [null, 'null', 'fout', '{}', '{"x":0}', '{"x":"2","y":0}']) {
       expect(readPosition(value)).toBeUndefined();
+    }
+  });
+
+  it('zweeft boven het menu en duwt de tabs nooit opzij', () => {
+    for (const file of readdirSync('src').filter(f => f.endsWith('.css'))) {
+      expect(readFileSync('src/' + file, 'utf8'), file).not.toMatch(/(has-buddy|buddy-open)[^{}]*\.tabs/);
     }
   });
 });

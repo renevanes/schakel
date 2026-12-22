@@ -19,11 +19,28 @@
 @keyframes sam-leg { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-24deg); } 75% { transform: rotate(24deg); } }
 @keyframes sam-arm { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(18deg); } 75% { transform: rotate(-18deg); } }
 @media (prefers-reduced-motion: reduce) { .scene-walker.walking .sam-limb { animation: none; } }
-/* Sam leeft een beetje: de ogen knipperen af en toe en het licht gloeit zacht. Met minder beweging staat alles stil. */
-.sam-portrait .sam-ogen { transform-box: fill-box; transform-origin: center; animation: sam-knipper 5.5s infinite; }
+/* Sam leeft een beetje (Rene, 22 dec 2026): elk portret knippert, kijkt soms opzij, lacht af en toe en beweegt heel rustig op zijn eigen manier.
+   Klein en langzaam, zodat het niet afleidt. Met minder beweging staat alles stil. */
+@media (prefers-reduced-motion: no-preference) {
+  .sam-portrait :is(.sam-ogen, .sam-mond, .sam-lijf, .sam-romp) { transform-box: fill-box; transform-origin: center; }
+  .sam-portrait .sam-ogen { animation: sam-knipper 5.5s infinite; }
+  .sam-portrait .sam-blik { animation: sam-blik 13s ease-in-out infinite; }
+  .sam-portrait .sam-mond { transform-origin: center top; animation: sam-lach 11s ease-in-out infinite; }
+  .sam-portrait .sam-gloed { animation: sam-gloed 4s ease-in-out infinite; }
+  .sam-bol .sam-lijf { animation: sam-zweef 6s ease-in-out infinite; }
+  .sam-hoodie .sam-lijf { transform-origin: center bottom; animation: sam-knik 12s ease-in-out infinite; }
+  .sam-hoodie .sam-romp { transform-origin: center bottom; animation: sam-adem 5s ease-in-out infinite; }
+  .sam-lichtje .sam-lijf { transform-origin: center bottom; animation: sam-wieg 7s ease-in-out infinite; }
+  .sam-scherm { --sam-lach: 1.08, 1.12; }
+  .sam-scherm .sam-lijf { transform-origin: center bottom; animation: sam-knik 14s ease-in-out infinite; }
+}
 @keyframes sam-knipper { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.1); } }
-.sam-portrait .sam-gloed { animation: sam-gloed 3s ease-in-out infinite; }
+@keyframes sam-blik { 0%, 40%, 58%, 100% { transform: translateX(0); } 44%, 54% { transform: translateX(1.8px); } }
+@keyframes sam-lach { 0%, 62%, 84%, 100% { transform: scale(1); } 67%, 79% { transform: scale(var(--sam-lach, 1.25, 1.45)); } }
 @keyframes sam-gloed { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .sam-portrait .sam-ogen, .sam-portrait .sam-gloed { animation: none; } }
+@keyframes sam-zweef { 0%, 100% { transform: translateY(1.2px); } 50% { transform: translateY(-1.6px); } }
+@keyframes sam-adem { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.035); } }
+@keyframes sam-wieg { 0%, 100% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg); } }
+@keyframes sam-knik { 0%, 55%, 90%, 100% { transform: rotate(0deg); } 64%, 82% { transform: rotate(3.5deg); } }
 /* Op een smal scherm passen portret, naam en twee knoppen niet naast elkaar: dan gaan de knoppen een regel omlaag. */
 @media (max-width: 359px) { .sam-looks button[data-sam-look] { font-size: .7rem; } .buddy header { flex-wrap: wrap; } .buddy header .sam-buddy-name { flex-basis: 100%; } }

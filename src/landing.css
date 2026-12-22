@@ -529,15 +529,9 @@ a.series-link { color: var(--brand); min-height: 32px; }
 .chapter-end small { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: 0.6875rem; }
 .chapter-end span { color: var(--ink); }
 
-/* Op smalle schermen begint Sam naast het menu, zodat de knop geen tekst bedekt. */
+/* Op smalle schermen is de knop van Sam iets kleiner. Hij zweeft boven het menu en neemt daar nooit ruimte in (Rene, 22 dec 2026). */
 @media (max-width: 1239px) {
-  body.has-buddy:has(.buddy-open:not(.sam-moved)) .tabs { padding-right: 50px; }
-  body.has-buddy:has(.buddy-open:not(.sam-moved)) .tabs a { flex: 1 1 auto; font-size: min(.875rem, 4vw); }
-  body.has-buddy .buddy-open { width: 44px; height: 44px; }
-  body.has-buddy .buddy-open:not(.sam-moved) {
-    right: calc(3px + env(safe-area-inset-right, 0px));
-    bottom: calc(1px + env(safe-area-inset-bottom, 0px)); box-shadow: none;
-  }
+  body.has-buddy .buddy-open { width: 48px; height: 48px; }
 }
 /* Denkpuzzel bij een hoofdstuk (16 dec 2026). */
 .chapter-puzzle { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; background: var(--surface); border: 1px dashed var(--brand); color: var(--ink); text-decoration: none; margin: 4px 0; }

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { cleanDisplay, DEFAULT_DISPLAY } from '../src/display-settings';
 
@@ -26,5 +27,17 @@ describe('uiterlijk van Sam', () => {
       const ids = (s: string) => [...s.matchAll(/id="([^"]+)"/g)].map(m => m[1]);
       expect(ids(a).some(id => ids(b).includes(id))).toBe(false);
     }
+  });
+
+  it('laat elk uiterlijk rustig bewegen, en staat stil als iemand minder beweging wil', async () => {
+    const { samAvatar } = await import('../src/sam-avatars');
+    const { DISPLAY_CHOICES } = await import('../src/display-settings');
+    const css = readFileSync('src/sam.css', 'utf8');
+    const rustig = css.match(/@media \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/)?.[1] ?? '';
+    for (const look of DISPLAY_CHOICES.sam) {
+      for (const deel of ['sam-lijf', 'sam-blik', 'sam-ogen', 'sam-mond']) expect(samAvatar(look), look).toContain('class="' + deel + '"');
+      expect(rustig, look).toContain('.sam-' + look + ' .sam-lijf {');
+    }
+    expect(css.replace(rustig, '')).not.toMatch(/\.sam-portrait[^{]*\{[^}]*animation:(?! none)/);
   });
 });
