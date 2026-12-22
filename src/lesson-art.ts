@@ -724,11 +724,11 @@ const PC: Record<string, Art[]> = {
       ['PWR', 'RST', 'LED'].map((c, i) => wire('M' + (63 + i * 32) + ' 60V' + (20 + i * 6)) + tx(63 + i * 32 + 14, 24 + i * 6, c, 'tiny')).join('')],
   ],
   'pcb-de-eerste-keer-aan': [
-    [['Test eerst kaal, met alleen een scherm, een toetsenbord en stroom. Dan zie je het logo of de BIOS.', 'First test bare, with only a screen, a keyboard and power. Then you see the logo or the BIOS.'],
+    [['Test eerst kaal, met alleen een scherm, een toetsenbord en stroom. Dan zie je het logo of het BIOS.', 'First test bare, with only a screen, a keyboard and power. Then you see the logo or the BIOS.'],
       '<rect x="120" y="14" width="100" height="66" rx="4" class="screen"/>' + tx(170, 52, 'BIOS', 'mid small') + mobo(14, 60, 80, 50) + '<rect x="110" y="92" width="110" height="20" rx="3" class="part"/>'],
     [['Er zitten vier lampjes op: CPU, DRAM, VGA en BOOT. Blijft er één branden, dan zit daar het probleem.', 'There are four lights: CPU, DRAM, VGA and BOOT. If one stays on, that is where the problem is.'],
       ['CPU', 'DRAM', 'VGA', 'BOOT'].map((c, i) => lamp(40 + i * 54, 50, i === 1 ? 'blink' : false, 10) + tx(40 + i * 54, 86, c, 'mid tiny')).join('')],
-    [['Kijk in de BIOS of alles gevonden is en zet het geheugenprofiel (XMP of EXPO) aan.', 'Check in the BIOS that everything was found and turn on the memory profile (XMP or EXPO).'],
+    [['Kijk in het BIOS of alles gevonden is en zet het geheugenprofiel (XMP of EXPO) aan.', 'Check in the BIOS that everything was found and turn on the memory profile (XMP or EXPO).'],
       '<rect x="20" y="10" width="200" height="100" rx="4" class="code"/>' + ['CPU     ✓', 'RAM 32GB ✓', 'SSD 1TB ✓', 'XMP  [AAN]'].map((c, i) => tx(36, 34 + i * 20, i === 3 ? L(c, 'XMP  [ON]') : c, 'small codetx')).join('')],
   ],
   'pcb-besturingssysteem-erop': [

@@ -18,6 +18,8 @@ const VERBODEN: [RegExp, string, typeof text][] = [
   // Nalezen 21 dec 2026: zo’n en een dubbel.
   [/zo[’']n een\b/, 'ongeveer een', content],
   // Nalezen 21 dec 2026: dubbel 'zo' voor zo’n.
+  // Padronde Pc samenstellen (22 dec 2026): overal het BIOS, niet de BIOS (de BIOS-versie mag wel).
+  [/\bde BIOS(?![-\w])/i, 'het BIOS', text],
   [/\bzo zo[’']n\b/, 'dus zo’n', content],
 ];
 
