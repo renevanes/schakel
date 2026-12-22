@@ -9,7 +9,7 @@ export function withoutProfileData(current: Store, sections: ReadonlySet<ResetSe
     clean.done = {};
     for (const key of ['started', 'at', 'viewed', 'looked', 'theory', 'course', 'questionAttempts', 'builder', 'practice', 'games'] as const) delete clean[key];
   }
-  if (sections.has('work')) { delete clean.code; delete clean.robotWorld; }
+  if (sections.has('work')) { delete clean.code; delete clean.robotWorld; delete clean.lab; }
   if (sections.has('tests')) clean.test = {};
   if (sections.has('order')) {
     clean.have = {}; clean.order = [];
