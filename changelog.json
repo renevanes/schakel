@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.99",
+    "date": "2026-12-22",
+    "changes": [
+      "Het Modellenlab legt uitgebreid uit wanneer iets fout is: je ziet het per voorbeeld uit je eigen gegevens, en hoe het model de fout kleiner maakt.",
+      "Bij elke stap in het Modellenlab staat nu een knop Meer uitleg."
+    ]
+  },
+  {
     "version": "1.98",
     "date": "2026-12-22",
     "changes": [
