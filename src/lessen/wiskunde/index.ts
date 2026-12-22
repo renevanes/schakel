@@ -2,7 +2,8 @@
 import { LESSEN as VERHOUDINGEN } from './verhoudingen';
 import { LESSEN as MACHTEN } from './machten';
 import { LESSEN as GRAFIEKEN } from './grafieken';
+import { LESSEN as KANS } from './kans';
 import type { Les } from '../les';
 
-export { VERHOUDINGEN, MACHTEN, GRAFIEKEN };
-export const WISKUNDE_LESSEN: Les[] = [...VERHOUDINGEN, ...MACHTEN, ...GRAFIEKEN];
+export { VERHOUDINGEN, MACHTEN, GRAFIEKEN, KANS };
+export const WISKUNDE_LESSEN: Les[] = [...VERHOUDINGEN, ...MACHTEN, ...GRAFIEKEN, ...KANS];

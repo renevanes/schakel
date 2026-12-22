@@ -907,6 +907,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel pixels zijn het samen? En 24 bits is hoeveel bytes?', 'How many pixels is that in total? And 24 bits is how many bytes?'], ['4000 × 3000 = 12 miljoen pixels, elk 3 bytes.', '4000 × 3000 = 12 million pixels, each 3 bytes.']],
     uitwerking: ['4000 × 3000 = 12 miljoen pixels. 24 bits is 3 bytes, dus 12 miljoen × 3 = 36 miljoen bytes: 36 megabyte. Een foto op je telefoon is meestal maar een paar megabyte, omdat hij slim wordt ingepakt.', '4000 × 3000 = 12 million pixels. 24 bits is 3 bytes, so 12 million × 3 = 36 million bytes: 36 megabytes. A photo on your phone is usually only a few megabytes, because it is cleverly compressed.'],
   },
+  'wiskunde/46-4': {
+    titel: ["Het poortje dat piept", "The gate that beeps"],
+    vraag: ["Van de 1.000 klanten in een winkel nemen er 10 iets mee zonder te betalen. Het poortje piept bij alle 10. Het piept ook bij 30 klanten die netjes betaalden. Hoeveel procent van de keren dat het piept, is terecht?", "Of the 1,000 customers in a shop, 10 take something without paying. The gate beeps for all 10. It also beeps for 30 customers who paid properly. What percentage of the beeps is right?"],
+    antwoord: 25, eenheid: ["procent", "percent"],
+    hints: [["Hoe vaak piept het poortje in totaal?", "How often does the gate beep in total?"], ["Het piept 10 + 30 = 40 keer. Welk deel daarvan is terecht?", "It beeps 10 + 30 = 40 times. What part of that is right?"]],
+    uitwerking: ["Het poortje piept 40 keer, en 10 daarvan zijn terecht: 10 ÷ 40 = 0,25, dus 25 procent. Het poortje mist niemand, en toch heeft drie op de vier mensen bij wie het piept gewoon betaald.", "The gate beeps 40 times, and 10 of those are right: 10 ÷ 40 = 0.25, so 25 percent. The gate misses nobody, and yet three out of four people it beeps at have simply paid."],
+  },
   'wiskunde/46-3': {
     titel: ['Gemiddeld fietsen', 'Cycling on average'],
     vraag: ['Je fietst een half uur met 20 kilometer per uur en daarna een half uur met 10 kilometer per uur tegen de wind in. Wat is je gemiddelde snelheid in kilometer per uur?', 'You cycle for half an hour at 20 kilometres per hour and then for half an hour at 10 kilometres per hour into the wind. What is your average speed in kilometres per hour?'],

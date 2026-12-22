@@ -14,7 +14,7 @@ describe('pad Wiskunde achter techniek', () => {
     const p = PATHS.find((x) => x.key === 'wiskunde');
     expect(p?.chapters).toEqual([PAD_VERHAAL_IDS.wiskunde, WISKUNDE_CHAPTER_ID]);
     expect(WISKUNDE_VERHAAL.lessons).toHaveLength(3);
-    expect(WISKUNDE_PARTS).toHaveLength(3);
+    expect(WISKUNDE_PARTS).toHaveLength(4);
     for (const d of WISKUNDE_PARTS) expect(WISKUNDE_LESSONS.some((L) => L.slug === d.first), d.first).toBe(true);
     expect(new Set(WISKUNDE_LESSONS.map((L) => L.slug)).size).toBe(WISKUNDE_LESSONS.length);
   });

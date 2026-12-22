@@ -198,6 +198,7 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   '46-1': 'openstax-prealgebra si-prefixes',
   '46-2': 'openstax-algebra si-prefixes',
   '46-3': 'openstax-algebra openstax-statistics cleveland-mcgill',
+  '46-4': 'openstax-statistics literary-digest matthews-ooievaars',
 });
 
 /** Bronnen bij één les: een onderzoek dat de les noemt, of de afspraak, meting of maker waar de les over gaat. */
@@ -392,6 +393,10 @@ export const LES_BRONNEN: Record<string, string[]> = lijst({
   /* Wiskunde achter techniek */
   'wis-machten-van-tien': 'si-prefixes',
   'wis-logaritmen': 'mactutor-napier',
+  'wis-wat-een-kans-is': 'monte-carlo-1913',
+  'wis-steekproef': 'literary-digest',
+  'wis-test-die-het-mis-heeft': 'rivm-borstkanker',
+  'wis-verband-of-toeval': 'matthews-ooievaars',
 });
 
 /** Van een bron terug naar de lessen en hoofdstukken die hem noemen. */
