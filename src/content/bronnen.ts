@@ -30,6 +30,7 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   '8': 'ben-eater dive-into-systems nand2tetris',
   '9-1': 'dive-into-systems code-petzold ostep',
   '9-2': 'intel-pc uefi 80plus',
+  '9-3': 'dive-into-systems stanford-pijplijn wiki-amdahl',
   '16-1': 'dive-into-systems ostep unicode',
   '16-2': 'ostep dive-into-systems',
   '14': 'code-petzold nand2tetris',
@@ -393,6 +394,10 @@ export const LES_BRONNEN: Record<string, string[]> = lijst({
   /* Wiskunde achter techniek */
   'wis-machten-van-tien': 'si-prefixes',
   'wis-logaritmen': 'mactutor-napier',
+  'pc-lopende-band': 'stanford-pijplijn',
+  'pc-dichtbij-is-sneller': 'latentie-getallen',
+  'pc-duizenden-kleine-rekenaars': 'nvidia-5090',
+  'pc-twee-keer-zoveel': 'wiki-amdahl',
   'wis-wat-een-kans-is': 'monte-carlo-1913',
   'wis-steekproef': 'literary-digest',
   'wis-test-die-het-mis-heeft': 'rivm-borstkanker',

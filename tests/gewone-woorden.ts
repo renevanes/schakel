@@ -415,6 +415,8 @@ export const GEWOON: string[] = [
   'apparaatsoort', 'automations', 'eindapparaat', 'eindapparaten', 'goodwill', 'graceful', 'kleintjes', 'matige', 'moderate', 'netten', 'plichten', 'self-healing', 'slapers', 'sleepers', 'terugvoert', 'veiligheidsupdates', 'wortelsleutel', 'zelfherstellend',
   /* Kans en toeval (22 dec 2026). */
   'afkeurbak', 'antwoordde', 'aselecte', 'autobezitters', 'bordspellen', 'brandstoftoevoer', 'cause', 'denkfouten', 'drug', 'dubbelblind', 'fallacy', 'fans', 'fortuin', 'gambler’s', 'geijkt', 'gerandomiseerd', 'gokkersdwaling', 'iJsjes', 'inhabitant', 'inwoner', 'keurig', 'negative', 'oproep', 'overdoen', 'peilingen', 'polls', 'positive', 'reclamemail', 'roken', 'roulette', 'screened', 'sixths', 'smoking', 'telefoonboeken', 'terugleggen', 'toevalstreffer', 'treffer', 'trial', 'tweetal', 'voorspellende', 'weerdiensten',
+  /* Sneller door tegelijk (22 dec 2026). */
+  'coherence', 'divergentie', 'gegevensparallellisme', 'gewacht', 'indivisible', 'loert', 'lurking', 'mess', 'multithreading', 'mutex', 'ondeelbare', 'out-of-order', 'plaatselijkheid', 'prefetcher', 'shader', 'taakparallellisme', 'tilwerk', 'vooruitwerken', 'warp', 'widen',
 ];
 
 /**
@@ -618,4 +620,6 @@ export const NAMEN: string[] = [
   'SPAKE2',
   /* Kans en toeval (22 dec 2026). */
   'Gallup',
+  /* Sneller door tegelijk (22 dec 2026). */
+  'GeForce', 'Gustafson', 'Gustafson’s', 'RTX', 'SIMD', 'SIMT',
 ];

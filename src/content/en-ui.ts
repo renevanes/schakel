@@ -3282,7 +3282,7 @@ export const ui: Record<string, string> = {
   " vragen goed": " more questions correctly",
   ", dan is de les klaar.": ", and the lesson is done.",
   "Les klaar!": "Lesson done!",
-  "Je hebt nu elk onderdeel van een pc gezien. Wil je verder bouwen? In het pad Computer bouwen staan nog de extra lessen Eigen chips.": "You have now seen every part of a PC. Want to keep building? The Build a computer path still has the extra lessons Own chips.",
+  "Je hebt nu elk onderdeel van een pc gezien, en je weet hoe hij veel dingen tegelijk doet. Wil je verder bouwen? In het pad Computer bouwen staan nog de extra lessen Eigen chips.": "You have now seen every part of a PC. Want to keep building? The Build a computer path still has the extra lessons Own chips.",
   "Een vol emmertje zakt in {n} tikken onder de helft. Je ververst om de {k} tikken. Blijft de 1 bewaard?": "A full bucket drops below half in {n} ticks. You refresh every {k} ticks. Is the 1 kept?",
   "Je ververst na {k} tikken, voordat hij na {n} tikken onder de helft zakt.": "You refresh after {k} ticks, before it drops below half after {n} ticks.",
   "geheugen dat blijft (EEPROM)": "memory that lasts (EEPROM)",

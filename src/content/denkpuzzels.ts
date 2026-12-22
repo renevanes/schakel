@@ -102,6 +102,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Tel eerst op wat de onderdelen samen gebruiken.', 'First add up what the parts use together.'], ['Wat de onderdelen krijgen is 80 procent van wat erin gaat: deel door 0,8.', 'What the parts get is 80 percent of what goes in: divide by 0.8.']],
     uitwerking: ['65 + 200 + 35 = 300 watt. Dat is 80 procent van wat erin gaat, dus 300 ÷ 0,8 = 375 watt. De 75 watt verschil wordt warmte in de voeding, en die moet de ventilator weer kwijt.', '65 + 200 + 35 = 300 watts. That is 80 percent of what goes in, so 300 ÷ 0.8 = 375 watts. The 75 watts difference becomes heat in the power supply, which the fan has to get rid of.'],
   },
+  'computer/9-3': {
+    titel: ["Vier kernen aan het werk", "Four cores at work"],
+    vraag: ["Een programma duurt 100 seconden op één kern. Daarvan moeten 20 seconden na elkaar. De rest kun je eerlijk verdelen over 4 kernen. Hoeveel seconden duurt het dan?", "A program takes 100 seconds on one core. Of that, 20 seconds must go one after the other. The rest can be divided fairly over 4 cores. How many seconds does it take then?"],
+    antwoord: 40, eenheid: ["seconden", "seconds"],
+    hints: [["Hoeveel seconden kun je verdelen?", "How many seconds can you divide?"], ["80 seconden over 4 kernen is 20 seconden. Tel daar het deel bij op dat na elkaar moet.", "80 seconds over 4 cores is 20 seconds. Add the part that must go one after the other."]],
+    uitwerking: ["Er blijft 100 − 20 = 80 seconden over om te verdelen. Dat is 80 ÷ 4 = 20 seconden per kern. Samen met de 20 vaste seconden wordt het 40 seconden: 2,5 keer zo snel, met vier keer zoveel kernen.", "There are 100 − 20 = 80 seconds left to divide. That is 80 ÷ 4 = 20 seconds per core. Together with the 20 fixed seconds it becomes 40 seconds: 2.5 times as fast, with four times as many cores."],
+  },
   'computer/12': {
     titel: ['Goede chips uit één plak', 'Good chips from one slice'],
     vraag: ['Op een ronde plak silicium passen 600 chips. Door stofjes en kleine fouten werkt 1 op de 10 chips niet. Hoeveel goede chips haal je uit één plak?', 'A round slice of silicon has room for 600 chips. Because of dust and small faults, 1 in 10 chips does not work. How many good chips do you get from one slice?'],

@@ -189,6 +189,9 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  amdahl: 'pc-twee-keer-zoveel',
+  draden: 'pc-werk-verdelen',
+  pijplijn: 'pc-lopende-band',
   correlatie: 'wis-verband-of-toeval',
   valsalarm: 'wis-test-die-het-mis-heeft',
   foutmarge: 'wis-steekproef',
