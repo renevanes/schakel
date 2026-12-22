@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_NIET, MAX_RUNS, noteer, zuiverExtra, type Extra, type Run } from '../src/modellenlab-basis';
+import { NAAR_LAB, labLink } from '../src/lab-link';
 import { vreemdeRij } from '../src/modellenlab-core';
 import { inpakken, uitpakken } from '../src/modellenlab-pak';
 import { PROEVEN, foutGetal, metJas } from '../src/modellenlab-proeven';
 
-const breuk = (s: string): number => Number(s.replace(',', '.').replace('%', ''));
+const breuk = (s: string): number => Number(s.replace(',', '.').replace(/%$/, ''));
 /** De getallen die op het scherm staan, per kant. */
 const uitslag = (sleutel: string): number[][] => PROEVEN.find((p) => p.sleutel === sleutel)!.doe().kanten.map((k) => k.balken.map((b) => breuk(b.toon)));
 
@@ -83,4 +84,20 @@ describe('Modellenlab: het logboek en de modelkaart', () => {
     expect(zuiverExtra({ niet: 'x'.repeat(200) }).niet).toHaveLength(MAX_NIET);
     expect(zuiverExtra({ log: 'nee' })).toEqual({});
   });
+});
+
+describe('Modellenlab: links vanuit de lessen', () => {
+  it('elke link hoort bij een les die bestaat en wijst naar een werkbank of proef die bestaat', () => {
+    const slugs = Object.values(import.meta.glob('../src/lessen/ai/**/*.ts', { query: '?raw', import: 'default', eager: true }) as Record<string, string>).flatMap((s) => /slug: ["']([^"']+)/.exec(s)?.[1] ?? []);
+    for (const [slug, link] of Object.entries(NAAR_LAB)) {
+      expect(slugs).toContain(slug);
+      const [soort, wat] = link()[0].split('/');
+      if (soort === 'nieuw') expect(['getal', 'soort', 'naam']).toContain(wat);
+      else if (soort === 'proef') expect(PROEVEN.map((p) => p.sleutel)).toContain(wat);
+      else expect(soort).toBe('');
+      expect(labLink(slug)).toContain('href="#modellenlab');
+    }
+    expect(slugs.filter((s) => /^ai-(fiets|groei)-/.test(s) && !NAAR_LAB[s])).toEqual([]);
+  });
+  it('andere lessen krijgen geen link', () => expect(labLink('ai-wat-is-ai')).toBe(''));
 });
