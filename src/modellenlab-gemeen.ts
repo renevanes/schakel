@@ -12,6 +12,20 @@ export const STAPPEN = ['vraag', 'gegevens', 'trainen', 'toetsen', 'gebruiken'] 
 export type Stap = (typeof STAPPEN)[number];
 /** Een scherm tekent zichzelf in het vak. kan('') laat je verder; met een reden blijft Verder uit en staat de reden erbij. */
 export interface Werk<P extends LabProject = LabProject> { p: P; vak: HTMLElement; bewaar: () => void; kan: (reden: string) => void }
+/** Hoe het nakijken bij het oefenen gaat, met de eigen voorbeelden en het model zoals het nu is. */
+export interface Fouten {
+  stappen: number;
+  /** Waar het goede antwoord vandaan komt, en hoe de fout van één voorbeeld wordt uitgerekend. */
+  antwoord: string; maat: string;
+  rijen: { in: string; goed: string; zegt: string; som: string; fout: number }[];
+  /** Hoeveel oefenvoorbeelden er niet in rijen staan. */
+  meer: number;
+  /** De totale fout nu en na nog een paar stappen. */
+  verloop: [n: number, fout: number][];
+  toon: (v: number) => string;
+}
+/** Zoveel voorbeelden laat de uitleg zien, en na zoveel stappen kijkt hij opnieuw. */
+export const MAX_UITLEG = 8, UITLEG_STAPPEN = [1, 10, 100];
 export interface Bank<P extends LabProject = LabProject> {
   titel: () => string; sub: () => string; icoon: string;
   /** Wat je nodig hebt als je zonder voorbeeld begint. */
@@ -25,6 +39,9 @@ export interface Bank<P extends LabProject = LabProject> {
   kaart: (p: P) => [string, string][];
   /** Onder de motorkap van een getraind model: de getallen zelf. */
   kap: (w: { p: P; vak: HTMLElement }) => void;
+  fouten: (p: P) => Fouten;
+  /** Wat er bij deze werkbank bij een stap hoort; een extra zin boven de uitleg. */
+  uitleg: (stap: Stap) => string;
   /** De getoetste training voor het logboek. */
   run: (p: P) => Run;
   /** De instellingen van een training in woorden, even veel als er in i staan. */

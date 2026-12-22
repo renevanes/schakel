@@ -5,7 +5,7 @@ import {
   type Soort, type Stip,
 } from './modellenlab-soort-core';
 import { copyNet, forward, lossOf, paramCount, type Net } from './ai-nn';
-import { OORDEEL_KORT, balk, chip, chips, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Werk } from './modellenlab-gemeen';
+import { MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
 import { telling, toonNet, type Verbinding } from './modellenlab-kap';
 import { fmt } from './ai-motor';
 import { icon } from './icons';
@@ -170,6 +170,20 @@ function stapGebruiken({ p, vak }: Werk<Soort>): void {
   reken();
 }
 
+function fouten(p: Soort): Fouten {
+  const o = verdeel(p).oefen, data = samples(p, o); let net = netVan(p), n = 0;
+  /* Om en om van elke soort, zodat beide in beeld komen. */
+  const om = [0, 1].map((k) => o.filter((s) => s[2] === k)), keuze = om[0].flatMap((s, i) => (om[1][i] ? [s, om[1][i]] : [s])).slice(0, MAX_UITLEG);
+  const rijen = keuze.map((s) => { const k = kans(net, p, s[0], s[1]), mis = s[2] ? 1 - k : k; return { in: p.assen.map((a, i) => a.naam + ': ' + fmt(s[i], 3)).join(' · '), goed: p.soorten[s[2]], zegt: vul(t('{n} kans op {naam}'), { n: procent(1 - mis), naam: p.soorten[s[2]] }), som: vul(t('{n} te weinig'), { n: procent(mis) }) + ', ' + fmt(mis, 2) + ' × ' + fmt(mis, 2) + ' = ' + fmt(mis * mis, 3), fout: mis * mis }; });
+  const verloop: Fouten['verloop'] = [[0, lossOf(net, data)]];
+  for (const tot of UITLEG_STAPPEN) { for (; n < tot; n++) net = stap(net, data, p.maat); verloop.push([tot, lossOf(net, data)]); }
+  return {
+    stappen: p.m?.n ?? 0, rijen, meer: o.length - rijen.length, verloop, toon: (v) => fmt(v, 3),
+    antwoord: t('Bij elke stip koos jij de soort. Dat is het goede antwoord. Het netwerk krijgt alleen de twee metingen en moet de soort raden.'),
+    maat: t('Het netwerk zegt niet ja of nee, maar geeft een kans. Bij het goede antwoord hoort 100%. Wat daaraan ontbreekt is de fout, maal zichzelf. Zo is er ook iets te leren als de soort al klopt, maar het netwerk nog twijfelt.'),
+  };
+}
+const UITLEG = { vraag: t('Hier is het antwoord een van twee soorten.'), gegevens: t('Elke stip is één voorbeeld. De soort die jij koos is het goede antwoord.'), trainen: '', toetsen: t('De uitslag is hoeveel voorbeelden het netwerk bij de goede soort zet.'), gebruiken: t('Het netwerk rekent uit hoe groot de kans op elke soort is en noemt de grootste.') };
 function kap({ p, vak }: { p: Soort; vak: HTMLElement }): void {
   const eerst = netVan(p), net = copyNet(eerst), d = verdeel(p), L = net.w.length; let nr = 0;
   const x = (): number[] => samples(p, [p.stippen[nr]])[0].x, som = (g: number, wat: number): string => fmt(wat, 2) + ' × ' + (g < 0 ? '−' : '') + mooi(Math.abs(g));
@@ -207,7 +221,7 @@ export const SOORT: Bank<Soort> = {
     return [[t('Herkent'), p.soorten.join(', ')], [t('Kijkt naar'), p.assen.map((a) => a.naam).join(', ')],
       [t('Leerde van'), ([0, 1] as const).map((k) => aantal(o, k) + ' × ' + p.soorten[k]).join(', ')], ...(p.m ? [[t('Goed bij de toets'), procent(toets(p).toets)], [t('Oordeel'), OORDEEL_KORT()[toets(p).oordeel]]] as [string, string][] : [])];
   },
-  kap,
+  kap, fouten, uitleg: (s) => UITLEG[s],
   run: (p) => { const u = toets(p); return { i: [p.neuronen, p.maat], d: p.stippen.length, k: controle(p.stippen), n: p.m!.n, o: u.oefen, t: u.toets }; },
   instelling: (_, [neuronen, maat]) => [t('Neuronen in de verborgen laag') + ': ' + (neuronen || t('geen')), t('Grootte van de stap') + ': ' + ([t('Klein'), t('Middel'), t('Groot')][maat] ?? '')],
   score: { naam: () => t('Zoveel gaat er goed'), toon: procent, meer: true },
