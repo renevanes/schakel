@@ -1,10 +1,11 @@
 /** Het Modellenlab, werkbank Namen verzinnen: de vijf schermen. De rekenregels staan in modellenlab-naam-core.ts. */
+import { controle } from './modellenlab-basis';
 import { letterGetallen, verzinVijf, type Lettermodel } from './ai-groei-core';
 import {
   MAX_LETTERS, MAX_STAPPEN, MAX_WOORDEN, MIN_WOORDEN, NAAM_VOORBEELDEN, WARMTE, beginLeren, besteStap, leegNaam, leerVerder, leesWoorden, lerenVan, letterKans, oefenWoorden, onthoud, toets, toetsWoorden, vanNaamVoorbeeld,
   type Leren, type Naam,
 } from './modellenlab-naam-core';
-import { balk, chip, chips, esc, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Werk } from './modellenlab-gemeen';
+import { OORDEEL_KORT, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Werk } from './modellenlab-gemeen';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 
@@ -116,5 +117,8 @@ export const NAAM: Bank<Naam> = {
   ver: (p) => (p.woorden.length < MIN_WOORDEN ? 1 : p.m ? 4 : 2),
   omvang: (p) => vul(t('{n} woorden'), { n: p.woorden.length }),
   kaart: (p) => [[t('Verzint'), t('nieuwe woorden, letter voor letter')], [t('Kijkt naar'), p.terug === 1 ? t('de vorige letter') : vul(t('de vorige {n} letters'), { n: p.terug })],
-    [t('Leerde van'), vul(t('{n} woorden'), { n: oefenWoorden(p).length })], ...(p.m ? [[t('Goede letter bij de toets'), vul(t('{n} kans'), { n: procent(toets(p).toets) })] as [string, string]] : [])],
+    [t('Leerde van'), vul(t('{n} woorden'), { n: oefenWoorden(p).length })], ...(p.m ? [[t('Goede letter bij de toets'), vul(t('{n} kans'), { n: procent(toets(p).toets) })], [t('Oordeel'), OORDEEL_KORT()[toets(p).oordeel]]] as [string, string][] : [])],
+  run: (p) => { const u = toets(p); return { i: [p.terug], d: p.woorden.length, k: controle(p.woorden), n: p.m!.n, o: u.oefen, t: u.toets }; },
+  instelling: (_, [terug]) => [t('Hoeveel letters het model terugkijkt') + ': ' + terug],
+  score: { naam: () => t('Kans op de goede letter, gemiddeld'), toon: procent, meer: true },
 };

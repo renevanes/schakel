@@ -3,8 +3,8 @@ import {
   MAX_KOLOMMEN, MAX_RIJEN, MIN_RIJEN, VOORBEELDEN, buiten, ernaast, gebrek, leeg, leegGetal, leer, leesLijst, oefenRijen, ontspoord,
   stapgroottes, toets, toetsRijen, uitgeleerd, uitkomst, vanVoorbeeld, vreemdeRij, zegt, type Getal, type Lijn,
 } from './modellenlab-core';
-import { getal } from './modellenlab-basis';
-import { balk, chip, chips, doorgeschoten, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, speelAf, vul, type Bank, type Werk } from './modellenlab-gemeen';
+import { controle, getal, type Extra } from './modellenlab-basis';
+import { OORDEEL_KORT, balk, chip, chips, doorgeschoten, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, speelAf, vul, type Bank, type Werk } from './modellenlab-gemeen';
 import { fmt } from './ai-motor';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -27,7 +27,7 @@ function grafiek(punten: Punt[], lijn: ((x: number) => number) | null, xNaam: st
     punten.map((p) => '<circle cx="' + f(X(p.x)) + '" cy="' + f(Y(p.y)) + '" r="4.5" class="pt"/>').join('') + '</svg>';
 }
 /** Met één kolom zie je de lijn zelf. Met meer kolommen zet het plaatje wat het model zegt naast wat het echt was. */
-function plaatje(p: Getal, m: Lijn | null, rijen: number[][]): string {
+export function plaatje(p: Getal, m: Lijn | null, rijen: number[][]): string {
   const y = p.invoer.length;
   if (p.aan.length === 1) return grafiek(rijen.map((r) => ({ x: r[p.aan[0]], y: r[y] })), m && ((x) => uitkomst(m, [x])), p.invoer[p.aan[0]], p.uit);
   const l = m ?? leeg(p.aan);
@@ -58,7 +58,7 @@ function stapVraag({ p, vak, bewaar, kan }: Werk<Getal>): void {
     if (!b) return;
     if (b.dataset.meer !== undefined) { p.rijen.forEach((r) => r.splice(p.invoer.length, 0, 0)); p.invoer.push(''); }
     else if (b.dataset.min) { const k = +b.dataset.min; p.invoer.splice(k, 1); p.rijen.forEach((r) => r.splice(k, 1)); } else return;
-    p.aan = p.invoer.map((_, i) => i); delete p.m;
+    p.aan = p.invoer.map((_, i) => i); delete p.m; delete (p as Extra).log;
     teken();
     const velden = vak.querySelectorAll<HTMLElement>('[data-naam]'); velden[velden.length - 1].focus();
   };
@@ -187,6 +187,9 @@ export const GETAL: Bank<Getal> = {
   kaart: (p) => {
     const o = oefenRijen(p), rand = (k: number): string => { const v = o.map((r) => r[k]); return fmt(Math.min(...v), 3) + ' ' + t('tot') + ' ' + fmt(Math.max(...v), 3); };
     return [[t('Voorspelt'), p.uit], [t('Kijkt naar'), p.aan.map((k) => p.invoer[k] + (o.length ? ' (' + rand(k) + ')' : '')).join(', ')], [t('Leerde van'), vul(t('{n} rijen'), { n: o.length })],
-      ...(p.m ? [[t('Zit er vaak naast met'), mooi(toets(p).toets)] as [string, string]] : [])];
+      ...(p.m ? [[t('Zit er vaak naast met'), mooi(toets(p).toets)], [t('Oordeel'), OORDEEL_KORT()[toets(p).oordeel]]] as [string, string][] : [])];
   },
+  run: (p) => { const u = toets(p); return { i: [p.maat, p.aan.reduce((s, k) => s + 2 ** k, 0)], d: p.rijen.length, k: controle(p.rijen), n: p.m!.n, o: u.oefen, t: u.toets }; },
+  instelling: (p, [maat, ziet]) => [t('Grootte van de stap') + ': ' + ([t('Klein'), t('Middel'), t('Groot')][maat] ?? ''), t('Het model ziet') + ': ' + p.invoer.filter((_, k) => (ziet >> k) & 1).join(', ')],
+  score: { naam: (p) => vul(t('Gemiddeld ernaast, in {uit}'), { uit: p.uit }), toon: mooi, meer: false },
 };

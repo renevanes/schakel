@@ -1,11 +1,11 @@
 /** Het Modellenlab, werkbank Soorten herkennen: de vijf schermen. De rekenregels staan in modellenlab-soort-core.ts. */
-import { getal } from './modellenlab-basis';
+import { controle, getal } from './modellenlab-basis';
 import {
   MAX_STIPPEN, MIN_SOORT, NEURONEN, SOORT_VOORBEELDEN, aantal, begin, bewaarNet, genoeg, goed, kans, leegSoort, netVan, samples, stap, toets, twijfelt, vanSoortVoorbeeld, verdeel,
   type Soort, type Stip,
 } from './modellenlab-soort-core';
 import { lossOf, paramCount, type Net } from './ai-nn';
-import { balk, chip, chips, esc, getalVeld, invulbaar, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Werk } from './modellenlab-gemeen';
+import { OORDEEL_KORT, balk, chip, chips, esc, getalVeld, invulbaar, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Werk } from './modellenlab-gemeen';
 import { fmt } from './ai-motor';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -16,8 +16,8 @@ const PX = (p: Soort, x: number): number => VAK.x + ((x - p.assen[0].van) / (p.a
 const PY = (p: Soort, y: number): number => VAK.y + VAK.h - ((y - p.assen[1].van) / (p.assen[1].tot - p.assen[1].van)) * VAK.h;
 /** De eerste soort is een rondje, de tweede een ruit: zo hangt het verschil niet alleen aan de kleur. */
 const vorm = (x: number, y: number, k: 0 | 1, extra = ''): string => (k ? '<path d="M' + x.toFixed(1) + ' ' + (y - 5.4).toFixed(1) + 'l5.4 5.4-5.4 5.4-5.4-5.4z" class="b' + extra + '"/>' : '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.3" class="a' + extra + '"/>');
-const legenda = (p: Soort): string => '<p class="ml-legenda">' + ([0, 1] as const).map((k) => '<span><svg viewBox="0 0 14 14" class="ml-vlak" aria-hidden="true">' + vorm(7, 7, k) + '</svg>' + esc(p.soorten[k]) + '</span>').join('') + '</p>';
-function vlak(p: Soort, stippen: readonly Stip[], net: Net | null, o: { fout?: boolean; hier?: [number, number] } = {}): string {
+export const legenda = (p: Soort): string => '<p class="ml-legenda">' + ([0, 1] as const).map((k) => '<span><svg viewBox="0 0 14 14" class="ml-vlak" aria-hidden="true">' + vorm(7, 7, k) + '</svg>' + esc(p.soorten[k]) + '</span>').join('') + '</p>';
+export function vlak(p: Soort, stippen: readonly Stip[], net: Net | null, o: { fout?: boolean; hier?: [number, number] } = {}): string {
   let s = ''; const nx = 28, ny = 21, [a, b] = p.assen;
   if (net) for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
     const k = kans(net, p, a.van + ((i + 0.5) / nx) * (a.tot - a.van), b.van + ((j + 0.5) / ny) * (b.tot - b.van));
@@ -180,6 +180,9 @@ export const SOORT: Bank<Soort> = {
   kaart: (p) => {
     const o = verdeel(p).oefen;
     return [[t('Herkent'), p.soorten.join(', ')], [t('Kijkt naar'), p.assen.map((a) => a.naam).join(', ')],
-      [t('Leerde van'), ([0, 1] as const).map((k) => aantal(o, k) + ' × ' + p.soorten[k]).join(', ')], ...(p.m ? [[t('Goed bij de toets'), procent(toets(p).toets)] as [string, string]] : [])];
+      [t('Leerde van'), ([0, 1] as const).map((k) => aantal(o, k) + ' × ' + p.soorten[k]).join(', ')], ...(p.m ? [[t('Goed bij de toets'), procent(toets(p).toets)], [t('Oordeel'), OORDEEL_KORT()[toets(p).oordeel]]] as [string, string][] : [])];
   },
+  run: (p) => { const u = toets(p); return { i: [p.neuronen, p.maat], d: p.stippen.length, k: controle(p.stippen), n: p.m!.n, o: u.oefen, t: u.toets }; },
+  instelling: (_, [neuronen, maat]) => [t('Neuronen in de verborgen laag') + ': ' + (neuronen || t('geen')), t('Grootte van de stap') + ': ' + ([t('Klein'), t('Middel'), t('Groot')][maat] ?? '')],
+  score: { naam: () => t('Zoveel gaat er goed'), toon: procent, meer: true },
 };

@@ -3,12 +3,13 @@
  * de balk met stappen, bewaren en delen. Elke werkbank heeft een eigen bestand met zijn schermen (modellenlab-getal.ts, modellenlab-soort.ts, modellenlab-naam.ts).
  * Elke stap is één scherm met een eigen adres: #modellenlab/<nummer>/<stap>.
  */
-import { MAX_PROJECTEN } from './modellenlab-basis';
+import { MAX_NIET, MAX_PROJECTEN, noteer, type Run } from './modellenlab-basis';
 import { STAPPEN, esc, kaartHtml, vul, type Bank, type Stap } from './modellenlab-gemeen';
 import { GETAL } from './modellenlab-getal';
 import { NAAM } from './modellenlab-naam';
 import { SOORT } from './modellenlab-soort';
 import { inpakken, uitpakken, type LabProject } from './modellenlab-pak';
+import { renderProef, renderProeven } from './modellenlab-proef';
 import { icon } from './icons';
 import { t } from './i18n';
 import { linkTo, sharePanel, wireShare } from './share';
@@ -46,7 +47,7 @@ function overzicht(): void {
     view.innerHTML = '<a class="back" href="#pad-ai">' + t('← Hoe AI werkt') + '</a><section class="stack"><h1>' + t('Modellenlab') + '</h1><p class="lead">' + t('Maak een model met je eigen gegevens. Je traint het, toetst het en gebruikt het daarna zelf.') + '</p>' +
       '<h2>' + t('Wat wil je maken?') + '</h2><ul class="tiles">' +
       Object.entries(BANKEN).map(([k, b]) => tegel('#modellenlab/nieuw/' + k, b.icoon, b.titel(), b.sub())).join('') +
-      tegel('#ai-eindproject?stap=probeer', 'bouwen', t('Tekeningen herkennen'), t('Een netwerk dat jouw tekeningen uit elkaar houdt')) + '</ul></section>' +
+      tegel('#ai-eindproject?stap=probeer', 'bouwen', t('Tekeningen herkennen'), t('Een netwerk dat jouw tekeningen uit elkaar houdt')) + '</ul><h2>' + t('Of begin met een proef') + '</h2><ul class="tiles">' + tegel('#modellenlab/proeven', 'test', t('Acht korte proeven'), t('Voorspel eerst zelf wat er gebeurt')) + '</ul></section>' +
       '<section class="stack"' + (mijn.length || weg ? '' : ' hidden') + '><h2>' + t('Jouw modellen') + '</h2><ul class="ml-mijn">' +
       mijn.map(([id, p]) => '<li><a href="#modellenlab/' + id + '/' + (p.m ? 'gebruiken' : 'vraag') + '"><b>' + esc(titelVan(p)) + '</b><small>' + (p.m ? t('Getraind') : t('Nog niet getraind')) + ' · ' + bankVan(p).omvang(p) + '</small></a><button type="button" class="btn icon-only" data-weg="' + id + '" aria-label="' + t('Haal weg') + ': ' + esc(titelVan(p)) + '">' + icon('trash') + '</button></li>').join('') + '</ul>' +
       (weg ? '<p role="status">' + t('Weggehaald.') + ' <button type="button" class="btn" data-terug>' + icon('undo') + t('Zet terug') + '</button></p>' : '') + '</section>' +
@@ -81,20 +82,44 @@ function project(id: string, stap: Stap): void {
   const b = bankVan(p), nr = STAPPEN.indexOf(stap), basis = '#modellenlab/' + id + '/';
   if (nr > b.ver(p)) { location.replace(basis + STAPPEN[b.ver(p)]); return; }
   view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm"><nav aria-label="' + t('Stappen') + '"><ol class="ml-stappen"></ol></nav><h1>' + STAPNAAM()[stap] + '</h1><div class="ml-vak"><div class="stack" data-vak></div>' +
-    (stap === 'gebruiken' ? '<section class="card stack ml-over"><h2>' + t('Over dit model') + '</h2>' + kaartHtml(b.kaart(p)) + '</section><div class="row"><button type="button" class="btn" data-deel>' + icon('share') + t('Deel je model') + '</button></div><div data-paneel></div>' : '') +
+    (stap === 'gebruiken' ? '<section class="card stack ml-over"><h2>' + t('Over dit model') + '</h2>' + kaartHtml(b.kaart(p)) + '<label class="field ml-niet"><span>' + t('Gebruik het niet voor') + '</span><input type="text" autocomplete="off" maxlength="' + MAX_NIET + '" data-niet value="' + esc(p.niet ?? '') + '" placeholder="' + t('Bijvoorbeeld: ritten in de sneeuw') + '"></label></section><div class="row"><button type="button" class="btn" data-deel>' + icon('share') + t('Deel je model') + '</button></div><div data-paneel></div>' : stap === 'toetsen' ? '<div class="row"><a class="btn" href="' + basis + 'logboek">' + icon('list') + t('Logboek') + '</a></div>' : '') +
     '</div><p class="note ml-reden" data-reden aria-live="polite"></p>' +
     '<div class="row ml-nav"><a class="btn" href="' + (nr ? basis + STAPPEN[nr - 1] : '#modellenlab') + '">' + icon('back') + t('Terug') + '</a><button type="button" class="btn primary" data-nav>' + (nr < 4 ? t('Verder') + icon('next') : icon('check') + t('Klaar')) + '</button></div></section>';
   const balk = () => { const ver = b.ver(p); $('.ml-stappen').innerHTML = STAPPEN.map((s, i) => '<li>' + (i <= ver ? '<a href="' + basis + s + '"' + (i === nr ? ' aria-current="step"' : '') + '>' : '<span>') + '<b>' + (i + 1) + '</b>' + STAPNAAM()[s] + (i <= ver ? '</a>' : '</span>') + '</li>').join(''); };
   const knop = $<HTMLButtonElement>('[data-nav]');
   balk();
   b.stappen[stap]({ p, vak: $('[data-vak]'), bewaar: () => bewaar(id, p), kan: (r) => { const el = $('[data-reden]'); if (el.textContent !== r) el.textContent = r; knop.disabled = !!r; balk(); } });
+  if (stap === 'toetsen' && noteer(p, b.run(p))) bewaar(id, p);
+  const niet = view.querySelector<HTMLInputElement>('[data-niet]');
+  if (niet) niet.oninput = () => { p.niet = niet.value; bewaar(id, p); };
   knop.onclick = () => { location.hash = nr < 4 ? basis.slice(1) + STAPPEN[nr + 1] : 'modellenlab'; };
   const deel = view.querySelector<HTMLElement>('[data-deel]');
   if (deel) deel.onclick = () => {
     const paneel = $('[data-paneel]');
-    paneel.innerHTML = '<p class="note">' + t('Wie de link opent, krijgt je model met alle gegevens erbij. Er gaat niets naar een server: alles zit in de link.') + '</p>' + sharePanel(linkTo('modellenlab-deel-' + inpakken(p)), titelVan(p));
+    paneel.innerHTML = '<p class="note">' + t('Wie de link opent, krijgt je model met alle gegevens erbij. Er gaat niets naar een server: alles zit in de link.') + '</p>' + sharePanel(linkTo('modellenlab-deel-' + inpakken({ ...p, log: undefined })), titelVan(p));
     wireShare(paneel);
   };
+}
+
+/** Wat er anders was dan bij de vorige training. */
+function verschil(b: Bank, p: LabProject, nu: Run, vorige?: Run): string {
+  const w = b.instelling(p, nu.i), oud = vorige && b.instelling(p, vorige.i);
+  if (!vorige || !oud) return t('Eerste training') + '. ' + w.join('. ') + '. ' + t('Stappen') + ': ' + nu.n;
+  const uit = w.filter((x, i) => x !== oud[i]);
+  if (nu.d !== vorige.d) uit.push(t('Aantal gegevens') + ': ' + vorige.d + ' → ' + nu.d);
+  else if (nu.k !== vorige.k) uit.push(t('Gegevens aangepast'));
+  if (nu.n !== vorige.n) uit.push(t('Stappen') + ': ' + vorige.n + ' → ' + nu.n);
+  return uit.join('. ') || t('Opnieuw getraind met andere begingetallen');
+}
+/** Alle getoetste trainingen van een model onder elkaar: wat veranderde je, en wat deed dat? */
+function logboek(id: string): void {
+  const p = haal(id);
+  if (!p) { location.replace('#modellenlab'); return; }
+  const b = bankVan(p), log = p.log ?? [], top = log.length ? (b.score.meer ? Math.max : Math.min)(...log.map((r) => r.t)) : 0;
+  view.innerHTML = '<a class="back" href="#modellenlab/' + id + '/toetsen">' + t('← Toetsen') + '</a><section class="stack"><h1>' + t('Logboek') + '</h1><p class="lead">' + t('Elke keer dat je een nieuwe training toetst, komt er een regel bij. Zo zie je wat een verandering doet.') + '</p>' +
+    (log.length ? '<p class="ml-kop">' + esc(b.score.naam(p)) + '</p><div class="ml-tabel"><table class="groei-tabel ml-log"><thead><tr><th>' + t('Wat je veranderde') + '</th><th>' + t('Oefenen') + '</th><th>' + t('Toets') + '</th></tr></thead><tbody>' +
+      log.map((r, i) => '<tr' + (r.t === top ? ' class="nu"' : '') + '><td>' + esc(verschil(b, p, r, log[i - 1])) + '</td><td>' + b.score.toon(r.o) + '</td><td><b>' + b.score.toon(r.t) + '</b></td></tr>').join('') + '</tbody></table></div><p class="note">' + t('De gekleurde regel is de beste toets.') + '</p>' : '<p>' + t('Er staat nog niets in. Train je model en toets het.') + '</p>') +
+    '<p>' + t('Verander één ding tegelijk. Anders weet je niet waardoor de uitslag veranderde.') + '</p><p>' + t('Kies je steeds het model met de beste toets, dan past het ook een beetje bij toeval in de toets. Verse gegevens geven dan het eerlijkste antwoord.') + '</p></section>';
 }
 
 /** Een model uit een link: eerst zien wat het is, dan pas bewaren. */
@@ -102,7 +127,7 @@ function gedeeld(code: string): void {
   const p = uitpakken(code), kop = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack"><h1>';
   if (!p) { view.innerHTML = kop + t('Deze link werkt niet') + '</h1><p class="lead">' + t('Er mist een stuk van de link. Vraag of je hem nog eens kunt krijgen.') + '</p></section>'; return; }
   const b = bankVan(p);
-  view.innerHTML = kop + esc(titelVan(p)) + '</h1><p class="lead">' + t('Iemand heeft een model met je gedeeld.') + '</p><div class="card">' + kaartHtml(b.kaart(p)) + '</div><div class="row"><button type="button" class="btn primary" data-houd>' + icon('save') + t('Bewaar en open') + '</button></div><p role="status" data-say></p></section>';
+  view.innerHTML = kop + esc(titelVan(p)) + '</h1><p class="lead">' + t('Iemand heeft een model met je gedeeld.') + '</p><div class="card">' + kaartHtml([...b.kaart(p), ...(p.niet ? [[t('Gebruik het niet voor'), p.niet] as [string, string]] : [])]) + '</div><div class="row"><button type="button" class="btn primary" data-houd>' + icon('save') + t('Bewaar en open') + '</button></div><p role="status" data-say></p></section>';
   $('[data-houd]').onclick = () => { const id = nieuw(p); if (id) location.replace('#modellenlab/' + id + '/' + STAPPEN[b.ver(p)]); else $('[data-say]').textContent = VOL(); };
 }
 
@@ -111,5 +136,8 @@ export function renderModellenlab(h: string): void {
   const [, id, wat] = h.split('/');
   if (!id) overzicht();
   else if (id === 'nieuw') kiesBegin((BANKEN[wat as keyof typeof BANKEN] ?? GETAL) as unknown as Bank);
+  else if (id === 'proeven') renderProeven();
+  else if (id === 'proef') renderProef(wat, (p) => { const nr = nieuw(p); if (nr) location.hash = 'modellenlab/' + nr + '/gegevens'; return nr ? '' : VOL(); });
+  else if (wat === 'logboek') logboek(id);
   else project(id, STAPPEN.find((s) => s === wat) ?? 'vraag');
 }

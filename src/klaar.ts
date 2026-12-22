@@ -7,6 +7,7 @@
 import { learnedTerms } from './begrippen';
 import { lang, t } from './i18n';
 import { icon } from './icons';
+import { labLink } from './lab-link';
 
 /* Laden per pad: de kernpunten van alle lessen komen pas binnen bij het eerste Klaar-scherm (of als een les opent). */
 let KERNPUNTEN: Record<string, [string, string][]> | undefined;
@@ -53,4 +54,4 @@ export function klaarSummary(slug: string, learn = ''): string {
 /** Kop en samenvatting samen, zoals ze bovenaan elk Klaar-scherm staan. */
 /** plek: het kruimelpad van de les (src/les-plek.ts), tussen de kop en Dit weet je nu. */
 export const klaarScreen = (slug: string, title: string, learn: string, open = 0, cover = true, plek = ''): string =>
-  '<div data-klaar-slot>' + klaarHead(title, open, cover) + '</div>' + plek + klaarSummary(slug, learn);
+  '<div data-klaar-slot>' + klaarHead(title, open, cover) + '</div>' + plek + klaarSummary(slug, learn) + labLink(slug);
