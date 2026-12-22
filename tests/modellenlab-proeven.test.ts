@@ -92,7 +92,7 @@ describe('Modellenlab: links vanuit de lessen', () => {
     for (const [slug, link] of Object.entries(NAAR_LAB)) {
       expect(slugs).toContain(slug);
       const [soort, wat] = link()[0].split('/');
-      if (soort === 'nieuw') expect(['getal', 'soort', 'naam']).toContain(wat);
+      if (soort === 'nieuw') expect(['getal', 'soort', 'naam', 'praat']).toContain(wat);
       else if (soort === 'proef') expect(PROEVEN.map((p) => p.sleutel)).toContain(wat);
       else expect(soort).toBe('');
       expect(labLink(slug)).toContain('href="#modellenlab');

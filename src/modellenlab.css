@@ -110,3 +110,26 @@
 .ml-nakijk li { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 10px 14px; }
 .ml-nakijk span { display: block; color: var(--muted); font-size: 0.875rem; } .ml-nakijk b { font-size: 1.125rem; overflow-wrap: break-word; }
 .ml-nakijk .mis { border: 2px solid var(--hl); background: var(--hl-soft); }
+/* Leren praten (modellenlab-praat.ts). */
+.ml-velden textarea, .ml-vak .fold textarea { resize: vertical; }
+.ml-blokken, .ml-delen { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 620px; }
+.ml-blokken li, .ml-delen li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.ml-blokken li > div { flex: 1; min-width: 0; overflow-wrap: break-word; } .ml-blokken small { display: block; color: var(--muted); } .ml-blokken b { font-weight: 600; }
+.ml-blokken .btn { flex: 0 0 44px; padding: 0; } .ml-blokken li > svg { flex: 0 0 22px; width: 22px; height: 22px; }
+.ml-blokken .ok { border-color: var(--ok); } .ml-blokken .mis { border-color: var(--hl); } :is(.ml-blokken, .ml-delen) .nu { border: 2px solid var(--brand); }
+.ml-gesprek { display: flex; flex-direction: column; gap: 8px; max-width: 620px; max-height: 46vh; overflow-y: auto; }
+.ml-gesprek p { margin: 0; padding: 9px 14px; border-radius: 16px; max-width: 86%; overflow-wrap: break-word; box-sizing: border-box; }
+.ml-gesprek .jij { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 4px; }
+.ml-gesprek .model { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.ml-gesprek small { display: block; margin-top: 4px; color: var(--muted); }
+.ml-zeg { display: flex; gap: 8px; align-items: end; max-width: 620px; margin: 10px 0; } .ml-zeg .field { flex: 1; min-width: 0; } .ml-zeg .field > span { font-weight: 700; font-size: 0.9375rem; }
+.ml-zeg input { width: 100%; box-sizing: border-box; min-height: 48px; font: inherit; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); } #view .ml-zeg .btn { flex: 0 0 48px; min-height: 48px; padding: 0; }
+.ml-aandacht, .ml-getallen { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.ml-aandacht span { padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb, var(--hl) var(--k), var(--surface)); color: var(--ink); font-weight: 600; text-align: center; }
+.ml-aandacht small { display: block; font: 600 12px var(--mono); }
+.ml-getallen span { min-width: 48px; box-sizing: border-box; padding: 4px 2px; border-radius: 6px; text-align: center; font: 600 13px var(--mono); background: color-mix(in srgb, #2f74c4 var(--k), var(--surface)); } .ml-getallen .min { background: color-mix(in srgb, #d9443a var(--k), var(--surface)); }
+.ml-delen .btn { flex: 0 0 auto; width: auto; } .ml-deel { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 6px 0; font: inherit; color: var(--ink); cursor: pointer; } .ml-deel small { display: block; color: var(--muted); }
+.ml-canvas { width: 100%; max-width: 420px; image-rendering: pixelated; border: 1px solid var(--line); background: var(--surface); cursor: crosshair; }
+.ml-wacht { width: 100%; max-width: 420px; height: 14px; accent-color: var(--brand); }
+.ml-gesprek:empty { display: none; }
+.ml-delen li { flex-wrap: wrap; } .ml-delen li > .stack { flex: 1 0 100%; min-width: 0; } .ml-delen li p { margin: 0; }

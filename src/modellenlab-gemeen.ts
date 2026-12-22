@@ -40,6 +40,8 @@ export interface Bank<P extends LabProject = LabProject> {
   /** Onder de motorkap van een getraind model: de getallen zelf. */
   kap: (w: { p: P; vak: HTMLElement }) => void;
   fouten: (p: P) => Fouten;
+  /** Zet een getraind model klaar als dat tijd kost, en roept dan `dan` aan. In vak staat zolang hoe ver het is. */
+  klaarzetten?: (p: P, vak: HTMLElement, dan: () => void) => void;
   /** Wat er bij deze werkbank bij een stap hoort; een extra zin boven de uitleg. */
   uitleg: (stap: Stap) => string;
   /** De getoetste training voor het logboek. */

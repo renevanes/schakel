@@ -7,6 +7,7 @@ import { MAX_NIET, MAX_PROJECTEN, noteer, type Run } from './modellenlab-basis';
 import { STAPPEN, esc, kaartHtml, vul, type Bank, type Stap } from './modellenlab-gemeen';
 import { GETAL } from './modellenlab-getal';
 import { NAAM } from './modellenlab-naam';
+import { PRAAT } from './modellenlab-praat';
 import { SOORT } from './modellenlab-soort';
 import { inpakken, uitpakken, type LabProject } from './modellenlab-pak';
 import { renderProef, renderProeven } from './modellenlab-proef';
@@ -19,7 +20,7 @@ import './ai.css';
 import './modellenlab.css';
 
 const $ = <E extends HTMLElement>(s: string): E => view.querySelector<E>(s)!;
-const BANKEN = { getal: GETAL, soort: SOORT, naam: NAAM };
+const BANKEN = { getal: GETAL, soort: SOORT, naam: NAAM, praat: PRAAT };
 /* Elke werkbank krijgt alleen modellen van zijn eigen soort: p.bank kiest hem. */
 const bankVan = (p: LabProject): Bank => BANKEN[p.bank] as unknown as Bank;
 const STAPNAAM = (): Record<Stap, string> => ({ vraag: t('Vraag'), gegevens: t('Gegevens'), trainen: t('Trainen'), toetsen: t('Toetsen'), gebruiken: t('Gebruiken') });
@@ -77,6 +78,8 @@ function kiesBegin(b: Bank): void {
 }
 
 /* ---------- Een model, stap voor stap ---------- */
+/** Bij een model dat eerst nog moet rekenen, gaat het scherm pas daarna open. */
+const klaar = (b: Bank, p: LabProject, vak: HTMLElement, dan: () => void): void => { if (p.m && b.klaarzetten) b.klaarzetten(p, vak, dan); else dan(); };
 function project(id: string, stap: Stap): void {
   const p = haal(id);
   if (!p) { location.replace('#modellenlab'); return; }
@@ -89,7 +92,8 @@ function project(id: string, stap: Stap): void {
   const balk = () => { const ver = b.ver(p); $('.ml-stappen').innerHTML = STAPPEN.map((s, i) => '<li>' + (i <= ver ? '<a href="' + basis + s + '"' + (i === nr ? ' aria-current="step"' : '') + '>' : '<span>') + '<b>' + (i + 1) + '</b>' + STAPNAAM()[s] + (i <= ver ? '</a>' : '</span>') + '</li>').join(''); };
   const knop = $<HTMLButtonElement>('[data-nav]');
   balk();
-  b.stappen[stap]({ p, vak: $('[data-vak]'), bewaar: () => bewaar(id, p), kan: (r) => { const el = $('[data-reden]'); if (el.textContent !== r) el.textContent = r; knop.disabled = !!r; balk(); } });
+  const doe = () => b.stappen[stap]({ p, vak: $('[data-vak]'), bewaar: () => bewaar(id, p), kan: (r) => { const el = $('[data-reden]'); if (el.textContent !== r) el.textContent = r; knop.disabled = !!r; balk(); } });
+  if (nr > 1) klaar(b, p, $('[data-vak]'), doe); else doe();
   if (stap === 'toetsen' && noteer(p, b.run(p))) bewaar(id, p);
   const niet = view.querySelector<HTMLInputElement>('[data-niet]');
   if (niet) niet.oninput = () => { p.niet = niet.value; bewaar(id, p); };
@@ -128,7 +132,8 @@ function motorkap(id: string): void {
   const p = haal(id);
   if (!p?.m) { location.replace('#modellenlab' + (p ? '/' + id + '/vraag' : '')); return; }
   view.innerHTML = '<a class="back" href="#modellenlab/' + id + '/gebruiken">' + t('← Gebruiken') + '</a><section class="stack"><h1>' + t('Onder de motorkap') + '</h1><div class="stack" data-vak></div><p class="note">' + t('Verander gerust iets. Je model zelf blijft zoals je het trainde.') + '</p></section>';
-  bankVan(p).kap({ p, vak: $('[data-vak]') });
+  const vak = $('[data-vak]');
+  klaar(bankVan(p), p, vak, () => bankVan(p).kap({ p, vak }));
 }
 
 /** Meer uitleg bij een stap. Kan de stap zelf nog niet, dan de uitleg van de stap waar je bent. */
@@ -137,7 +142,7 @@ function uitleg(id: string, stap: Stap): void {
   if (!p) { location.replace('#modellenlab'); return; }
   const b = bankVan(p), terug = '#modellenlab/' + id + '/' + stap;
   if (STAPPEN.indexOf(stap) > b.ver(p)) { location.replace('#modellenlab/' + id + '/uitleg-' + STAPPEN[b.ver(p)]); return; }
-  if (stap === 'trainen') toonFouten(terug, b.fouten(p)); else toonUitleg(terug, STAPNAAM()[stap], stap, b.uitleg(stap));
+  if (stap === 'trainen') { view.innerHTML = '<section class="stack" data-vak></section>'; klaar(b, p, $('[data-vak]'), () => toonFouten(terug, b.fouten(p))); } else toonUitleg(terug, STAPNAAM()[stap], stap, b.uitleg(stap));
 }
 
 /** Een model uit een link: eerst zien wat het is, dan pas bewaren. */

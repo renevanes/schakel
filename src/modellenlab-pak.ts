@@ -2,13 +2,14 @@
 import { zuiverExtra, type Extra } from './modellenlab-basis';
 import { zuiverGetal, type Getal } from './modellenlab-core';
 import { zuiverNaam, type Naam } from './modellenlab-naam-core';
+import { zuiverPraat, type Praat } from './modellenlab-praat-core';
 import { zuiverSoort, type Soort } from './modellenlab-soort-core';
 
-export type LabProject = (Getal | Soort | Naam) & Extra;
+export type LabProject = (Getal | Soort | Naam | Praat) & Extra;
 /** Kijkt een model na dat uit een link of uit de opslag komt. */
 export function zuiver(x: unknown): LabProject | null {
   const bank = (x as { bank?: unknown } | null)?.bank;
-  const p = bank === 'getal' ? zuiverGetal(x) : bank === 'soort' ? zuiverSoort(x) : bank === 'naam' ? zuiverNaam(x) : null;
+  const p = bank === 'getal' ? zuiverGetal(x) : bank === 'soort' ? zuiverSoort(x) : bank === 'naam' ? zuiverNaam(x) : bank === 'praat' ? zuiverPraat(x) : null;
   return p && { ...p, ...zuiverExtra(x) };
 }
 export function inpakken(p: LabProject): string {
