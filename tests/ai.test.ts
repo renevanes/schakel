@@ -16,10 +16,10 @@ import { BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum
 
 describe('Hoe AI werkt', () => {
   it('behoudt alle kijklessen en voegt één instaples toe met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(217);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(217);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(217);
-    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8') + readFileSync('src/ai-verhaal.ts', 'utf8') + readFileSync('src/ai-stap.ts', 'utf8') + readFileSync('src/ai-vak.ts', 'utf8') + readFileSync('src/ai-diep.ts', 'utf8') + readFileSync('src/ai-software.ts', 'utf8') + readFileSync('src/os.ts', 'utf8') + readFileSync('src/ai-praktijk.ts', 'utf8') + readFileSync('src/ai-denken.ts', 'utf8') + readFileSync('src/ai-data.ts', 'utf8');
+    expect(AI_LESSONS).toHaveLength(221);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(221);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(221);
+    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8') + readFileSync('src/ai-fiets.ts', 'utf8') + readFileSync('src/ai-verhaal.ts', 'utf8') + readFileSync('src/ai-stap.ts', 'utf8') + readFileSync('src/ai-vak.ts', 'utf8') + readFileSync('src/ai-diep.ts', 'utf8') + readFileSync('src/ai-software.ts', 'utf8') + readFileSync('src/os.ts', 'utf8') + readFileSync('src/ai-praktijk.ts', 'utf8') + readFileSync('src/ai-denken.ts', 'utf8') + readFileSync('src/ai-data.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);
       /* AI goed gebruiken en AI en de wereld: sorteer- en volgordespellen uit een beschrijving in content/ai-gebruik-proeven.ts en ai-wereld-proeven.ts. */
@@ -289,7 +289,7 @@ describe('AI onder de motorkap: zien, belonen en maken', () => {
 describe('AI onder de motorkap: opleiding en eindproject', () => {
   it('heeft zeven hoofddelen (Het verhaal voorop) en twee verdiepingsdelen die elk bij een les beginnen, in volgorde', async () => {
     const { AI_PARTS } = await import('../src/content/ai-lessen');
-    expect(AI_PARTS).toHaveLength(11);
+    expect(AI_PARTS).toHaveLength(12);
     expect(AI_TECH_PARTS).toHaveLength(12);
     expect(AI_BOUW_PARTS).toHaveLength(9);
     for (const [parts, lessons] of [[AI_PARTS, AI_MAIN_LESSONS], [AI_TECH_PARTS, AI_TECH_LESSONS], [AI_BOUW_PARTS, AI_BOUW_LESSONS]] as const) {
@@ -298,7 +298,7 @@ describe('AI onder de motorkap: opleiding en eindproject', () => {
       for (let i = 1; i < at.length; i++) expect(at[i]).toBeGreaterThan(at[i - 1]);
     }
     /* Het eindproject sluit het deel Verantwoord gebruiken en zelf maken af; de delen die er later bij kwamen (21 dec 2026) staan erachter. */
-    expect(AI_MAIN_LESSONS[AI_MAIN_LESSONS.findIndex((l) => l.slug === AI_PARTS[9].first) - 1]?.slug).toBe('ai-eindproject');
+    expect(AI_MAIN_LESSONS[AI_MAIN_LESSONS.findIndex((l) => l.slug === AI_PARTS[10].first) - 1]?.slug).toBe('ai-eindproject');
   });
   it('een eindproject gaat heel door een link en leert eigen tekeningen', async () => {
     const { gridToPx, projDecode, projEncode, projReady, projScore, projTrain } = await import('../src/ai-core');
