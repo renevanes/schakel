@@ -55,7 +55,7 @@ export const MAAN_ART: Record<string, Art[]> = {
     [["Het veld van de aarde buigt de deeltjes om.", "The Earth’s field bends the particles around it."],
       rond(140, 60, 14, 'chip') + pad('M120 24Q84 60 120 96M128 14Q62 60 128 106M150 24Q210 44 230 44M150 96Q210 76 230 76', 'w fine') + pad('M14 40H60Q84 30 108 8M14 80H60Q84 90 108 112', 'arrow') + pijl(14, 60, 66, 60)],
     [["Hoe langer de draad, hoe meer stroom er ontstaat.", "The longer the wire, the more current arises."],
-      rij(3, (i) => pad('M' + (24 + i * 88) + ' 96L' + (32 + i * 88) + ' 40L' + (40 + i * 88) + ' 96M' + (20 + i * 88) + ' 50H' + (44 + i * 88), 'w')) + pad('M32 50Q76 66 120 50Q164 66 208 50', 'hot thin') + pad('M50 12q8 -8 16 0t16 0t16 0M130 12q8 -8 16 0t16 0t16 0', 'arrow') + lijn(12, 97, 228, 97, 'w fine') + pijl(76, 74, 164, 74)],
+      rij(3, (i) => pad('M' + (24 + i * 88) + ' 96L' + (32 + i * 88) + ' 40L' + (40 + i * 88) + ' 96M' + (20 + i * 88) + ' 50H' + (44 + i * 88), 'w')) + pad('M32 50Q76 66 120 50Q164 66 208 50', 'sig') + pad('M50 12q8 -8 16 0t16 0t16 0M130 12q8 -8 16 0t16 0t16 0', 'arrow') + lijn(12, 97, 228, 97, 'w fine') + pijl(76, 74, 164, 74)],
     [["Een satelliet waarschuwt, het net maakt zich klaar.", "A satellite warns, the grid gets ready."],
       zon(24, 40, 10) + vak(82, 32, 14, 14, 'chip') + lijn(70, 39, 108, 39, 'w thick') + pijl(44, 40, 66, 40) + pad('M112 44Q140 50 152 66', 'arrow') + kader(130, 72, 62, 28, 'wacht', 'watch', 'part') + rond(212, 40, 14, 'chip') + pad('M196 78Q210 72 212 58', 'arrow')],
   ],

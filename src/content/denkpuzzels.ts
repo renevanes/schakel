@@ -807,6 +807,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel komt het vooruit als het 1 kilometer zakt?', 'How far forwards does it go when it sinks 1 kilometre?'], ['17 kilometer per kilometer hoogte, en er zijn er 10.', '17 kilometres per kilometre of height, and there are 10.']],
     uitwerking: ['10 × 17 = 170 kilometer, ongeveer van Groningen naar Utrecht. De vleugels dragen het toestel ook zonder motor, zolang het genoeg vaart houdt.', '10 × 17 = 170 kilometres, about from Groningen to Utrecht. The wings carry the aircraft without an engine too, as long as it keeps enough speed.'],
   },
+  'apparaten/29-19': {
+    titel: ["Drie tellen te laat", "Three seconds late"],
+    vraag: ["Een trein rijdt 144 kilometer per uur. De machinist ziet het gele sein en begint na 3 seconden te remmen. Hoeveel meter rijdt de trein in die 3 seconden?", "A train is doing 144 kilometres per hour. The driver sees the yellow signal and starts braking after 3 seconds. How many metres does the train travel in those 3 seconds?"],
+    antwoord: 120, eenheid: ["meter", "metres"],
+    hints: [["Reken eerst uit hoeveel meter de trein in één seconde rijdt. Een uur heeft 3600 seconden.", "First work out how many metres the train travels in one second. An hour has 3600 seconds."], ["144.000 meter gedeeld door 3600 seconden is 40 meter per seconde.", "144,000 metres divided by 3600 seconds is 40 metres per second."]],
+    uitwerking: ["144.000 ÷ 3600 = 40 meter per seconde, en 3 × 40 = 120 meter. Dat is langer dan een voetbalveld, en dan moet het remmen nog beginnen.", "144,000 ÷ 3600 = 40 metres per second, and 3 × 40 = 120 metres. That is longer than a football pitch, and the braking still has to begin."],
+  },
   'apparaten/29-18': {
     titel: ["Hoe lang duurt een vaas?", "How long does a vase take?"],
     vraag: ["Je print een vaas van 120 millimeter hoog. Elke laag is 0,2 millimeter dik en duurt 30 seconden. Hoeveel uur ben je bezig?", "You print a vase 120 millimetres tall. Every layer is 0.2 millimetres thick and takes 30 seconds. How many hours does it take?"],

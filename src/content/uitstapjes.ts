@@ -9,6 +9,9 @@ import type { Words } from './pc-lessen';
 export interface Uitstapje { from: string; card: number; to: string; p: Words }
 
 export const UITSTAPJES: Uitstapje[] = [
+  /* Trein en spoor naar Energie (22 dec 2026). */
+  { from: 'app-stroom-van-de-bovenleiding', card: 1, to: 'app-het-stroomnet',
+    p: ['De bovenleiding krijgt haar stroom van het gewone stroomnet. In Energie zie je hoe dat net in evenwicht blijft, ook als er veel treinen tegelijk optrekken.', 'The overhead line gets its power from the ordinary grid. In Energy you see how that grid stays in balance, even when many trains pull away at once.'] },
   /* Printen naar Energie (22 dec 2026). */
   { from: 'app-de-3d-printer', card: 1, to: 'app-stappenmotor-en-servo',
     p: ['De motoren van een 3D-printer draaien in kleine, vaste stapjes. In Energie zie je hoe zo’n stappenmotor met elektromagneten precies op de goede plek stopt.', 'The motors of a 3D printer turn in small, fixed steps. In Energy you see how such a stepper motor uses electromagnets to stop exactly in the right place.'] },
