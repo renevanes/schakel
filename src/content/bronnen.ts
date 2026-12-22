@@ -175,6 +175,7 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   '36': 'cryptobook cloudflare-learning',
   '39-1': 'veiliginternetten nist-inloggen',
   '39-2': 'cloudflare-learning cryptobook letsencrypt',
+  '39-5': 'nos-bankhelpdesk dnb-betaalfraude kvk-bec politie-simswap consumentenbond-telefoondiefstal',
   '39-3': 'veiliginternetten ncsc cloudflare-learning',
   '39-4': 'mitre cryptobook ncsc',
   '35-1': 'cryptobook nist-fips bletchley',
@@ -348,6 +349,10 @@ export const LES_BRONNEN: Record<string, string[]> = lijst({
   /* Beveiliging */
   'net-wachtwoorden': 'nist-inloggen',
   'net-echt-of-nep': 'mediawijsheid',
+  'net-nepmedewerker-bank': 'nos-bankhelpdesk dnb-betaalfraude',
+  'net-valse-factuur': 'kvk-bec',
+  'net-nummer-gestolen': 'politie-simswap',
+  'net-telefoon-kwijt': 'consumentenbond-telefoondiefstal',
   'net-tweestaps': 'veiliginternetten',
   'net-gijzelsoftware': 'nomoreransom politie-ransomware',
   'net-ai-om-de-tuin': 'owasp-llm',

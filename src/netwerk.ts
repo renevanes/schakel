@@ -2,6 +2,8 @@
  * Netwerk en veiligheid: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten en gegevens staan in content/netwerk-lessen.ts, de rekenregels in netwerk-core.ts.
  */
+import { proefSpellen } from './proef-spel';
+import { OPLICHTING_PROEVEN } from './content/oplichting-proeven';
 import { DEVICES, MESSAGES, NET_CHAPTER, NET_LESSONS, PACKETS, PACKET_START, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from './content/netwerk-lessen';
 import type { Words } from './content/pc-lessen';
 import { adressenIn, bitsBijSnr, dbmOpAfstand, kanalenVrij, kortsteWeg, downloadSec, glasMs, satMs, slotTijd, pariteit, serversNodig, uitUren, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
@@ -50,6 +52,7 @@ function grafSvg(): string {
 }
 
 const WIDGETS: Record<string, Widget> = {
+  ...proefSpellen(OPLICHTING_PROEVEN),
   serieel: {
     html: () => '<div class="net-wave" data-wave aria-hidden="true"></div><div class="bitrow net-bits" data-bits></div><p class="pc-big" data-read></p><p class="pc-big net-word" data-word></p>',
     mount: (root, done) => {

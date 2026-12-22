@@ -34,6 +34,7 @@ export const VEILIG_CHAPTER_ID = 39;
 export const VEILIG_CHAPTER = { key: String(VEILIG_CHAPTER_ID), title: ['Jezelf beschermen', 'Protecting yourself'] as Words, sub: ['Sterke wachtwoorden, nepberichten, sleutels, de portier, updates en reservekopieën', 'Strong passwords, fake messages, keys, the doorkeeper, updates and backups'] as Words, icon: 'shield' };
 export const VEILIG_PARTS: Part[] = [
   { title: ['Veilig online', 'Safe online'], sub: ['Sterke wachtwoorden, versleutelen, nepberichten herkennen, een wachtwoordkluis en je account terugkrijgen', 'Strong passwords, encryption, spotting fake messages, a password safe and getting your account back'], first: 'net-wachtwoorden', nr: 1 },
+  { title: ['Oplichting en je telefoon', 'Scams and your phone'], sub: ['De nepmedewerker van de bank, een valse factuur, je nummer gestolen, wat een app mag en je telefoon kwijt', 'The fake bank employee, a fake invoice, your number stolen, what an app may do and losing your phone'], first: 'net-nepmedewerker-bank', nr: 5 },
   { title: ['Inbrekers en sleutels', 'Burglars and keys'], sub: ['Wat een aanval is, een vingerafdruk, een sleutelpaar, het slotje en twee keer bewijzen', 'What an attack is, a fingerprint, a key pair, the padlock and proving it twice'], first: 'net-wat-is-een-aanval', nr: 2 },
   { title: ['Je apparaten beschermen', 'Protecting your devices'], sub: ['De portier, wifi, updates, lekken, gijzelsoftware, een AI om de tuin leiden en inloggen zonder wachtwoord', 'The doorkeeper, wifi, updates, holes, ransomware, tricking an AI and logging in without a password'], first: 'net-firewall', nr: 3 },
   { title: ['Aanvallen van dichtbij', 'Attacks up close'], sub: ['Op Technisch niveau: wat een chip verraadt, sleutels afspreken, aanvallen herkennen, inbreken met toestemming, een aanval afhandelen en verdachte software bekijken', 'At Technical level: what a chip gives away, agreeing keys, spotting attacks, breaking in with permission, handling an attack and examining suspicious software'], first: 'net-vak-wat-een-chip-verraadt', nr: 4 },
@@ -79,13 +80,14 @@ export const SECRET_SHIFT = 3;
 /** De lessen zelf staan in src/lessen/netwerk/ en (Jezelf beschermen) src/lessen/beveiliging/, elk in één bestand. */
 /* De volgorde is de oude volgorde van de hoofdstukken door elkaar: daarop rekent Schakel uit in welke les een begrip het eerst staat. */
 export const NET_LESSONS: PcLesson[] = [
-  ...N.BITS, ...V.VEILIG_ONLINE, ...N.WEB, ...N.THUIS, ...N.PRIVACY, ...V.INBREKERS, ...V.APPARATEN_BESCHERMEN,
+  ...N.BITS, ...V.VEILIG_ONLINE, ...V.OPLICHTING, ...N.WEB, ...N.THUIS, ...N.PRIVACY, ...V.INBREKERS, ...V.APPARATEN_BESCHERMEN,
   ...N.BINNEN, ...N.DATACENTERS, ...N.ALTIJD_AAN, ...V.AANVALLEN, ...N.PROTOCOLLEN, ...N.DRAADLOOS,
 ].map(naarKijkles);
 
 /** De lessen van Jezelf beschermen (pad Beveiliging), in de volgorde van NET_LESSONS. */
 export const VEILIG_SLUGS: string[] = [
   'net-wachtwoorden', 'net-versleutelen', 'net-echt-of-nep', 'net-wachtwoordkluis', 'net-account-terug',
+  'net-nepmedewerker-bank', 'net-valse-factuur', 'net-nummer-gestolen', 'net-wat-een-app-mag', 'net-telefoon-kwijt',
   'net-wat-is-een-aanval', 'net-vingerafdruk', 'net-sleutelpaar', 'net-slotje', 'net-tweestaps',
   'net-firewall', 'net-wifi-veilig', 'net-updates', 'net-te-veel-in-een-vakje', 'net-gijzelsoftware', 'net-ai-om-de-tuin', 'net-inloggen-zonder-wachtwoord', 'net-digitaal-bewijzen',
   'net-vak-wat-een-chip-verraadt', 'net-vak-sleutel-afspreken', 'net-vak-aanval-in-het-logboek',
