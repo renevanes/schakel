@@ -161,6 +161,7 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   '29-15': 'radiologyinfo openstax-physics',
   '29-16': 'nhtsa-geschiedenis openstax-physics',
   '29-17': 'nasa-draagkracht openstax-physics nasa-turbofan',
+  '29-18': 'ets-inktprinter ets-laserprinter first-slicer',
   '29-11': 'dspguide hyperphysics shannon',
   /* Energie en elektriciteit */
   '41': 'eia-energie openstax-physics',
@@ -329,6 +330,10 @@ export const LES_BRONNEN: Record<string, string[]> = lijst({
   'app-gordel-en-airbag': 'nhtsa',
   'app-waarom-een-vliegtuig-vliegt': 'nasa-draagkracht',
   'app-de-straalmotor': 'nasa-turbofan',
+  'app-inkt-in-druppels': 'ets-inktprinter',
+  'app-de-laserprinter': 'ets-laserprinter eff-printerstipjes',
+  'app-de-3d-printer': 'rivm-3d-printen',
+  'app-van-tekening-naar-laagjes': 'first-slicer',
   'app-hoe-een-drone-stil-hangt': 'easa-drones',
   'app-de-automatische-piloot': 'cathay-autoland',
   'app-vak-hoeveel-bits-erdoor-passen': 'shannon',

@@ -9,6 +9,9 @@ import type { Words } from './pc-lessen';
 export interface Uitstapje { from: string; card: number; to: string; p: Words }
 
 export const UITSTAPJES: Uitstapje[] = [
+  /* Printen naar Energie (22 dec 2026). */
+  { from: 'app-de-3d-printer', card: 1, to: 'app-stappenmotor-en-servo',
+    p: ['De motoren van een 3D-printer draaien in kleine, vaste stapjes. In Energie zie je hoe zo’n stappenmotor met elektromagneten precies op de goede plek stopt.', 'The motors of a 3D printer turn in small, fixed steps. In Energy you see how such a stepper motor uses electromagnets to stop exactly in the right place.'] },
   /* Vliegen naar Zelf apparaten maken en Netwerk (22 dec 2026). */
   { from: 'app-hoe-een-drone-stil-hangt', card: 3, to: 'verhaal-sensoren-regelen',
     p: ['Meten, vergelijken en bijsturen doet ook de thermostaat thuis, alleen veel trager. In Zelf apparaten maken zie je hoe je zo’n regel zelf bedenkt en instelt.', 'Measuring, comparing and adjusting is what the thermostat at home does too, only much more slowly. In Making your own devices you see how to think up and set such a rule yourself.'] },

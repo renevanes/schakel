@@ -128,6 +128,7 @@ export const EXTRA: Record<string, OnderwerpKey[]> = {
   'app-waarom-een-vliegtuig-vliegt': ['natuurkunde'],
   'app-sturen-in-de-lucht': ['natuurkunde'],
   'app-de-straalmotor': ['natuurkunde', 'energie'],
+  'app-de-laserprinter': ['natuurkunde'],
   'ruimte-terug-door-de-dampkring': ['natuurkunde'],
   'energie-vormen-van-energie': ['natuurkunde'],
   'energie-de-joule': ['natuurkunde'],

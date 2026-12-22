@@ -807,6 +807,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel komt het vooruit als het 1 kilometer zakt?', 'How far forwards does it go when it sinks 1 kilometre?'], ['17 kilometer per kilometer hoogte, en er zijn er 10.', '17 kilometres per kilometre of height, and there are 10.']],
     uitwerking: ['10 × 17 = 170 kilometer, ongeveer van Groningen naar Utrecht. De vleugels dragen het toestel ook zonder motor, zolang het genoeg vaart houdt.', '10 × 17 = 170 kilometres, about from Groningen to Utrecht. The wings carry the aircraft without an engine too, as long as it keeps enough speed.'],
   },
+  'apparaten/29-18': {
+    titel: ["Hoe lang duurt een vaas?", "How long does a vase take?"],
+    vraag: ["Je print een vaas van 120 millimeter hoog. Elke laag is 0,2 millimeter dik en duurt 30 seconden. Hoeveel uur ben je bezig?", "You print a vase 120 millimetres tall. Every layer is 0.2 millimetres thick and takes 30 seconds. How many hours does it take?"],
+    antwoord: 5, eenheid: ["uur", "hours"],
+    hints: [["Hoeveel laagjes van 0,2 millimeter gaan er in 120 millimeter?", "How many layers of 0.2 millimetres fit in 120 millimetres?"], ["Het zijn 600 lagen. Reken de seconden om naar minuten en dan naar uren.", "There are 600 layers. Turn the seconds into minutes and then into hours."]],
+    uitwerking: ["120 ÷ 0,2 = 600 lagen. 600 × 30 = 18.000 seconden, dat is 300 minuten of 5 uur. Met lagen van 0,3 millimeter zijn het er 400 en ben je in ruim 3 uur klaar.", "120 ÷ 0.2 = 600 layers. 600 × 30 = 18,000 seconds, which is 300 minutes or 5 hours. With layers of 0.3 millimetres there are 400 and you are done in just over 3 hours."],
+  },
   /* ---------- Ruimtevaart ---------- */
   'ruimtevaart/38-1': {
     titel: ['Een bericht naar Mars', 'A message to Mars'],

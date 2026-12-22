@@ -419,6 +419,8 @@ export const GEWOON: string[] = [
   'coherence', 'divergentie', 'gegevensparallellisme', 'gewacht', 'indivisible', 'loert', 'lurking', 'mess', 'multithreading', 'mutex', 'ondeelbare', 'out-of-order', 'plaatselijkheid', 'prefetcher', 'shader', 'taakparallellisme', 'tilwerk', 'vooruitwerken', 'warp', 'widen',
   /* Van prikbord naar echt apparaat (22 dec 2026). */
   'afdichting', 'afzuiger', 'braided', 'brittle', 'bros', 'chloorgas', 'counterfeit', 'directives', 'doek', 'drukst', 'forgiving', 'gaatjesrij', 'gevlochten', 'glans', 'haltes', 'hazardous', 'herstelbare', 'hydrochloric', 'irritates', 'jig', 'kabeldoorvoer', 'knot', 'kopervlak', 'labvoeding', 'lintje', 'makerplaats', 'metallic', 'metallisch', 'metro', 'metrokaart', 'moulding', 'namaakladers', 'ongevaarlijk', 'pennetjes', 'pieptest', 'plaatsmachine', 'prototype', 'radiorichtlijn', 'ratsnest', 'redrawing', 'repareer', 'resetlijnen', 'resettable', 'ribbon', 'rookje', 'schroefgat', 'soldeerdraad', 'splashes', 'springy', 'spuitgieten', 'sturdiest', 'testplankje', 'testpunten', 'uitvoerbestanden', 'verende', 'vergevingsgezinder', 'vertinnen', 'voorverkoop', 'wick', 'winkelprijs', 'wisp', 'withstands', 'zoutzuur',
+  /* Printen, laag voor laag (22 dec 2026). */
+  'afbreekt', 'align', 'anisotroop', 'bedroom', 'belichte', 'bevatte', 'bleker', 'boosdoener', 'bouwruimte', 'burgerrechtenorganisatie', 'cartridge', 'culprit', 'dentures', 'doorzakken', 'dpi', 'dye', 'firing', 'frezen', 'fuser', 'hechting', 'inklapt', 'intersects', 'kleurenlaserprinters', 'kleurstofinkt', 'kunstgebitten', 'laaghoogte', 'lijnstukje', 'maize', 'maïs', 'modderig', 'mondje', 'mondjes', 'muddy', 'negatively', 'nerf', 'omtrekken', 'onuitgeharde', 'oppervlaktespanning', 'outlines', 'overhangs', 'paler', 'picoliter', 'picolitre', 'picolitres', 'pigment', 'pigmentinkt', 'pilaren', 'pillars', 'roller', 'sagging', 'slaapkamer', 'smelteenheid', 'speelgoedblokjes', 'spiegeltje', 'sponsje', 'spuitgietmachine', 'spuitmond', 'spuitmondje', 'taaie', 'tandwieltje', 'tough', 'trekproeven', 'uitsteeksels', 'uitsteekt', 'ultrafijne', 'ultrafine', 'uncured', 'verzameld', 'wegspoelt', 'zwiept',
 ];
 
 /**
@@ -626,4 +628,6 @@ export const NAMEN: string[] = [
   'GeForce', 'Gustafson', 'Gustafson’s', 'RTX', 'SIMD', 'SIMT',
   /* Van prikbord naar echt apparaat (22 dec 2026). */
   'EMC', 'PETG', 'PLA', 'PVC', 'RoHS',
+  /* Printen, laag voor laag (22 dec 2026). */
+  'ABS', 'DocuColor', 'EFF', 'F1800', 'PLA', 'RIVM', 'STL',
 ];
