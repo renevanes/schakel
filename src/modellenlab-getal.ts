@@ -5,6 +5,7 @@ import {
 } from './modellenlab-core';
 import { controle, getal, type Extra } from './modellenlab-basis';
 import { OORDEEL_KORT, balk, chip, chips, doorgeschoten, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, speelAf, vul, type Bank, type Werk } from './modellenlab-gemeen';
+import { telling, toonNet, type Verbinding } from './modellenlab-kap';
 import { fmt } from './ai-motor';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -176,6 +177,23 @@ function stapGebruiken({ p, vak }: Werk<Getal>): void {
   reken();
 }
 
+function kap({ p, vak }: { p: Getal; vak: HTMLElement }): void {
+  const m = { w: [...p.m!.w], b: p.m!.b }, t_ = toetsRijen(p), y = p.invoer.length, alle = p.rijen; let nr = 0;
+  const breed = (k: number): number => { const v = alle.map((r) => r[k]); return Math.max(...v) - Math.min(...v) || 1; }, hoog = breed(y), eerst = ernaast(p.m!, t_, p.aan);
+  const verbindingen: Verbinding[] = p.aan.map((k, i): Verbinding => ({ laag: 0, van: i, naar: 0, ruim: Math.max(Math.abs(m.w[i]), hoog / breed(k)), zwaar: () => (Math.abs(m.w[i]) * breed(k)) / hoog, lees: () => m.w[i], zet: (v) => { m.w[i] = v; } }));
+  verbindingen.push({ laag: 0, van: p.aan.length, naar: 0, ruim: Math.max(Math.abs(m.b), hoog), zwaar: () => Math.abs(m.b) / hoog, lees: () => m.b, zet: (v) => { m.b = v; } });
+  const min = (v: number): string => (v < 0 ? '−' : '') + mooi(Math.abs(v));
+  toonNet(vak, {
+    lagen: [[...p.aan.map((k) => p.invoer[k]), '1'], [p.uit]], verbindingen,
+    waarden: () => [[...p.aan.map((k) => alle[nr][k]), 1], [zegt(m, alle[nr], p.aan)]],
+    uitleg: telling(m.w.length, 1) + ' ' + t('Elk getal links gaat maal zijn gewicht, en rechts wordt alles opgeteld.'),
+    betekenis: (v) => (v.van < p.aan.length ? vul(t('Komt er 1 bij {in}, dan verandert {uit} met {n}.'), { in: esc(p.invoer[p.aan[v.van]]), uit: esc(p.uit), n: min(v.lees()) }) : vul(t('Dit is {uit} als links alles 0 is.'), { uit: esc(p.uit) })) +
+      '<br><span class="ml-som">' + p.aan.map((k, i) => fmt(alle[nr][k], 3) + ' × ' + min(m.w[i])).join(' + ') + ' + ' + min(m.b) + ' = <b>' + min(zegt(m, alle[nr], p.aan)) + '</b></span> ' + t('Echt was het') + ' ' + fmt(alle[nr][y], 3) + '.',
+    effect: () => { const nu = ernaast(m, t_, p.aan), top = Math.max(nu, eerst) || 1; return '<p class="ml-kop">' + vul(t('Gemiddeld ernaast bij de toets, in {uit}'), { uit: esc(p.uit) }) + '</p><ul class="ml-balken">' + balk(t('Zoals getraind'), eerst / top, mooi(eerst), 'oefen') + balk(t('Met jouw gewichten'), nu / top, mooi(nu), 'toets') + '</ul>'; },
+    ander: () => { nr = (nr + 1) % alle.length; },
+  });
+}
+
 const w = lang === 'en' ? 1 : 0;
 export const GETAL: Bank<Getal> = {
   titel: () => t('Een getal voorspellen'), sub: () => t('Zoals hoe lang een fietsrit duurt'), icoon: 'voortgang',
@@ -189,6 +207,7 @@ export const GETAL: Bank<Getal> = {
     return [[t('Voorspelt'), p.uit], [t('Kijkt naar'), p.aan.map((k) => p.invoer[k] + (o.length ? ' (' + rand(k) + ')' : '')).join(', ')], [t('Leerde van'), vul(t('{n} rijen'), { n: o.length })],
       ...(p.m ? [[t('Zit er vaak naast met'), mooi(toets(p).toets)], [t('Oordeel'), OORDEEL_KORT()[toets(p).oordeel]]] as [string, string][] : [])];
   },
+  kap,
   run: (p) => { const u = toets(p); return { i: [p.maat, p.aan.reduce((s, k) => s + 2 ** k, 0)], d: p.rijen.length, k: controle(p.rijen), n: p.m!.n, o: u.oefen, t: u.toets }; },
   instelling: (p, [maat, ziet]) => [t('Grootte van de stap') + ': ' + ([t('Klein'), t('Middel'), t('Groot')][maat] ?? ''), t('Het model ziet') + ': ' + p.invoer.filter((_, k) => (ziet >> k) & 1).join(', ')],
   score: { naam: (p) => vul(t('Gemiddeld ernaast, in {uit}'), { uit: p.uit }), toon: mooi, meer: false },

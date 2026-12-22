@@ -1,11 +1,12 @@
 /** Het Modellenlab, werkbank Namen verzinnen: de vijf schermen. De rekenregels staan in modellenlab-naam-core.ts. */
 import { controle } from './modellenlab-basis';
-import { letterGetallen, verzinVijf, type Lettermodel } from './ai-groei-core';
+import { TEKENS, letterGetallen, verzinVijf, type Lettermodel } from './ai-groei-core';
 import {
   MAX_LETTERS, MAX_STAPPEN, MAX_WOORDEN, MIN_WOORDEN, NAAM_VOORBEELDEN, WARMTE, beginLeren, besteStap, leegNaam, leerVerder, leesWoorden, lerenVan, letterKans, oefenWoorden, onthoud, toets, toetsWoorden, vanNaamVoorbeeld,
   type Leren, type Naam,
 } from './modellenlab-naam-core';
 import { OORDEEL_KORT, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Werk } from './modellenlab-gemeen';
+import { fmt } from './ai-motor';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 
@@ -108,6 +109,47 @@ function stapGebruiken({ p, vak }: Werk<Naam>): void {
   kies(); namen();
 }
 
+function kap({ p, vak }: { p: Naam; vak: HTMLElement }): void {
+  const bron = lerenVan(p).model, m: Lettermodel = { terug: bron.terug, w: Float64Array.from(bron.w) }, T = TEKENS, letter = (k: number): string => (k ? String.fromCharCode(96 + k) : '·');
+  /* Begin bij de sterkste verbinding met de letter die er vlak voor staat. */
+  let plek = m.terug - 1, top = plek * T * T; for (let i = top; i < m.w.length; i++) if (m.w[i] > m.w[top]) top = i;
+  let na = Math.floor(top / T) % T, dan = top % T;
+  const hier = (): number => (plek * T + na) * T + dan, keus = (key: string, label: string, v: number, eerste: string): string => '<label class="field"><span>' + label + '</span><select data-' + key + '>' + Array.from({ length: T }, (_, k) => '<option value="' + k + '"' + (k === v ? ' selected' : '') + '>' + (k ? letter(k) : eerste) + '</option>').join('') + '</select></label>';
+  const kaart = (): string => {
+    let s = '', erg = 0.01; for (let i = 0; i < T * T; i++) erg = Math.max(erg, Math.abs(m.w[plek * T * T + i]));
+    for (let a = 0; a < T; a++) { s += '<text x="6" y="' + (a * 8 + 20) + '">' + letter(a) + '</text><text x="' + (a * 8 + 16) + '" y="9">' + letter(a) + '</text>'; for (let b = 0; b < T; b++) { const v = m.w[(plek * T + a) * T + b]; if (Math.abs(v) > erg / 40) s += '<rect x="' + (b * 8 + 12) + '" y="' + (a * 8 + 13) + '" width="8" height="8" class="' + (v < 0 ? 'min' : 'plus') + '" opacity="' + Math.sqrt(Math.abs(v) / erg).toFixed(2) + '"/>'; } }
+    return '<svg class="ml-net ml-raster" viewBox="0 0 232 232" role="img" aria-label="' + t('Alle gewichten in een raster: links de letter die er staat, boven de letter die volgt.') + '">' + s + '<rect x="' + (dan * 8 + 11) + '" y="' + (na * 8 + 12) + '" width="10" height="10" class="kies"/></svg>';
+  };
+  vak.innerHTML = '<p>' + vul(t('Dit model heeft {n} parameters. Voor elke letter die er staat en elke letter die kan volgen is er één gewicht: het aantal punten dat die volgende letter krijgt.'), { n: letterGetallen(m) }) + '</p><div data-plek></div>' +
+    '<p class="ml-legenda ml-lijnen"><span><i class="plus"></i>' + t('punten erbij') + '</span><span><i class="min"></i>' + t('punten eraf') + '</span></p><div class="ml-tik" data-raster></div><div class="ml-twee ml-keus" data-keus></div><label class="field ml-schuif"><span>' + t('Gewicht') + ': <b data-gewicht></b></span><input type="range" min="-8" max="8" step="0.1" data-schuif></label>' +
+    '<p data-zin></p><p class="ml-kop">' + t('Dit verzint het nu') + '</p><p class="groei-namen" data-namen role="status"></p><div class="row"><button type="button" class="btn" data-herstel>' + icon('undo') + t('Zet terug') + '</button><button type="button" class="btn" data-verzin>' + icon('redo') + t('Verzin vijf namen') + '</button></div>';
+  const q = <E extends HTMLElement>(s: string): E => vak.querySelector<E>(s)!;
+  const namen = () => { q('[data-namen]').innerHTML = verzonnen(p, m); };
+  const verfris = () => {
+    q('[data-raster]').innerHTML = kaart(); q('[data-gewicht]').textContent = fmt(m.w[hier()], 2);
+    q('[data-zin]').innerHTML = vul(t('Staat er een {a}, dan krijgt de {b} {n} punten. De letter met de meeste punten krijgt de grootste kans.'), { a: '<b>' + letter(na) + '</b>', b: '<b>' + letter(dan) + '</b>', n: '<b>' + fmt(m.w[hier()], 2) + '</b>' }) + (na && dan ? '' : ' ' + t('Het teken · is het begin of het einde van het woord.'));
+    q<HTMLButtonElement>('[data-herstel]').disabled = m.w.every((v, i) => v === bron.w[i]);
+  };
+  const kies = () => {
+    q('[data-plek]').innerHTML = m.terug < 2 ? '' : chips('plek', t('Welke letter telt mee'), Array.from({ length: m.terug }, (_, i) => m.terug - 1 - i).map((i) => chip('plek', i, i === plek, i === m.terug - 1 ? t('De vorige') : vul(t('{n} terug'), { n: m.terug - i }))).join(''));
+    q('[data-keus]').innerHTML = keus('na', t('Er staat'), na, t('begin')) + keus('dan', t('Dan volgt'), dan, t('einde'));
+    q<HTMLInputElement>('[data-schuif]').value = String(m.w[hier()]); verfris();
+  };
+  vak.oninput = (e) => {
+    const i = e.target as HTMLInputElement;
+    if (i.dataset.schuif !== undefined) { m.w[hier()] = Number(i.value); verfris(); namen(); }
+    else if (i.dataset.na !== undefined) { na = +i.value; kies(); q('[data-na]').focus(); } else if (i.dataset.dan !== undefined) { dan = +i.value; kies(); q('[data-dan]').focus(); }
+  };
+  vak.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button'), svg = (e.target as Element).closest<SVGElement>('[data-raster] svg');
+    if (svg) { const r = svg.getBoundingClientRect(), x = Math.floor((((e.clientX - r.left) / r.width) * 232 - 12) / 8), y = Math.floor((((e.clientY - r.top) / r.height) * 232 - 13) / 8); if (x >= 0 && x < T && y >= 0 && y < T) { na = y; dan = x; kies(); } }
+    else if (b?.dataset.plek) { plek = +b.dataset.plek; kies(); q('[data-plek="' + plek + '"]').focus(); }
+    else if (b?.dataset.herstel !== undefined) { m.w.set(bron.w); kies(); namen(); }
+    else if (b?.dataset.verzin !== undefined) namen();
+  };
+  kies(); namen();
+}
+
 const w = lang === 'en' ? 1 : 0;
 export const NAAM: Bank<Naam> = {
   titel: () => t('Namen verzinnen'), sub: () => t('Een klein taalmodel met jouw woorden'), icoon: 'nieuw',
@@ -118,6 +160,7 @@ export const NAAM: Bank<Naam> = {
   omvang: (p) => vul(t('{n} woorden'), { n: p.woorden.length }),
   kaart: (p) => [[t('Verzint'), t('nieuwe woorden, letter voor letter')], [t('Kijkt naar'), p.terug === 1 ? t('de vorige letter') : vul(t('de vorige {n} letters'), { n: p.terug })],
     [t('Leerde van'), vul(t('{n} woorden'), { n: oefenWoorden(p).length })], ...(p.m ? [[t('Goede letter bij de toets'), vul(t('{n} kans'), { n: procent(toets(p).toets) })], [t('Oordeel'), OORDEEL_KORT()[toets(p).oordeel]]] as [string, string][] : [])],
+  kap,
   run: (p) => { const u = toets(p); return { i: [p.terug], d: p.woorden.length, k: controle(p.woorden), n: p.m!.n, o: u.oefen, t: u.toets }; },
   instelling: (_, [terug]) => [t('Hoeveel letters het model terugkijkt') + ': ' + terug],
   score: { naam: () => t('Kans op de goede letter, gemiddeld'), toon: procent, meer: true },

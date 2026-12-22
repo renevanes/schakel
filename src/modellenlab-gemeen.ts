@@ -23,6 +23,8 @@ export interface Bank<P extends LabProject = LabProject> {
   omvang: (p: P) => string;
   /** De modelkaart: wat het model doet, waarvan het leerde en hoe goed het is. */
   kaart: (p: P) => [string, string][];
+  /** Onder de motorkap van een getraind model: de getallen zelf. */
+  kap: (w: { p: P; vak: HTMLElement }) => void;
   /** De getoetste training voor het logboek. */
   run: (p: P) => Run;
   /** De instellingen van een training in woorden, even veel als er in i staan. */
