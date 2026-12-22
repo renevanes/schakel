@@ -1,12 +1,14 @@
 import { focusTextField, textFocusTarget } from './text-focus';
 /** Sam biedt ingebouwde lestips. De AI-chat verschijnt pas met een ingestelde chatserver. */
 import config from './buddy-config.json';
-import { answerHtml, forServer, lessonOffer, newSession, pageSummary, type LessonSpot, type Turn } from './buddy-core';
+import { answerHtml, forServer, lesRegels, lessonOffer, newSession, pageSummary, type Doel, type LessonSpot, type Turn } from './buddy-core';
 import { lang, t } from './i18n';
 import { samPortrait, samTip } from './sam';
 import { moveSam } from './sam-position';
 import { samLookRow } from './sam-kiezen';
 import { icon } from './icons';
+import { tile } from './bibliotheek';
+import { libraryBase } from './bibliotheek-index';
 import { startTour } from './rondleiding';
 import { C, levelFor, loadBouwLessen, view } from './shared';
 import { readLessonAddress } from './lesson-links';
@@ -56,8 +58,8 @@ function lessonSpot(): LessonSpot | undefined {
   return undefined;
 }
 
-/** oefenen: Sam stelt de vragen, over de les op het adres les (of over wat je zelf noemt). */
-interface Saved { sessie: string; beurten: Turn[]; oefenen?: { les?: string } }
+/** taak: Sam stelt oefenvragen, over de les op het adres les (of over wat je zelf noemt), of zoekt lessen voor je uit. */
+interface Saved { sessie: string; beurten: Turn[]; taak?: { doel: Doel; les?: string } }
 function load(): Saved {
   try {
     const s = JSON.parse(sessionStorage.getItem(KEY) ?? '') as Saved;
@@ -115,9 +117,8 @@ export function mountBuddy(): void {
   big.hidden = !buddyUrl;
   big.addEventListener('click', () => { if (lastLesson && readLessonAddress(lastLesson.hash).base === readLessonAddress(location.hash).base) lastLesson.hash = location.hash; });
   const mode = q('.buddy-mode'), stop = q<HTMLButtonElement>('.buddy-mode button');
-  mode.querySelector('span')!.innerHTML = icon('quiz') + t('Sam stelt je oefenvragen');
   stop.innerHTML = icon('stop') + t('Stoppen');
-  stop.onclick = () => { delete state.oefenen; save(); draw(); };
+  stop.onclick = () => { delete state.taak; save(); draw(); };
   /* Een tik op Sams portret laat de vier uiterlijken zien; kiezen kan ook op Meer > Sam en voorlezen. */
   const kies = q<HTMLButtonElement>('.sam-kies'), rij = q('.sam-kies-rij');
   kies.setAttribute('aria-label', t('Kies hoe Sam eruitziet'));
@@ -165,6 +166,9 @@ export function mountBuddy(): void {
   }
   vv?.addEventListener('resize', fit);
   vv?.addEventListener('scroll', fit);
+  /* Een tik op een knop of link haalt de cursor pas na de tik uit het invulvak. Anders verspringt alles op een telefoon tijdens de tik en gebeurt er niets. */
+  panel.addEventListener('mousedown', (e) => { if (document.activeElement === input && (e.target as Element).closest('button, a')) e.preventDefault(); });
+  log.addEventListener('click', (e) => { if (document.activeElement === input && (e.target as Element).closest('button, a')) input.blur(); });
   input.addEventListener('focus', () => { panel.classList.add('typing'); fit(); });
   input.addEventListener('blur', () => { panel.classList.remove('typing'); fit(); });
 
@@ -177,7 +181,7 @@ export function mountBuddy(): void {
   };
 
   function verdict(turn: Turn, box: HTMLElement) {
-    if (!turn.id || state.oefenen) return;
+    if (!turn.id || state.taak) return;
     const row = el(box, 'div', 'buddy-verdict');
     if (turn.oordeel !== undefined) { row.textContent = t('Bedankt voor je mening!'); return; }
     el(row, 'span', '', t('Had je hier iets aan?'));
@@ -201,10 +205,24 @@ export function mountBuddy(): void {
     c.onclick = () => { toggle(false, false); startTour(); };
   }
 
+  /** Lesadvies: elke les die Sam noemt wordt een tegel, met Sams reden erbij. Een adres dat niet bestaat blijft gewone tekst. */
+  function adviceHtml(text: string): string {
+    const items = libraryBase(C), find = (adres: string) => items.find((i) => i.href === '#' + adres);
+    let html = '', open = false;
+    for (const x of lesRegels(text, (a) => !!find(a))) {
+      const row = 'les' in x;
+      if (row !== open) { html += row ? '<ol class="lesson-rows">' : '</ol>'; open = row; }
+      html += 'les' in x ? tile(find(x.les)!, x.reden) : answerHtml(x.tekst);
+    }
+    return html + (open ? '</ol>' : '');
+  }
+
   function draw() {
     log.replaceChildren();
-    mode.hidden = !state.oefenen;
-    input.placeholder = state.oefenen ? t('Typ je antwoord…') : t('Typ je vraag…');
+    const doel = state.taak?.doel;
+    mode.hidden = !doel;
+    mode.querySelector('span')!.innerHTML = doel === 'advies' ? icon('route') + t('Sam zoekt lessen uit') : icon('quiz') + t('Sam stelt je oefenvragen');
+    input.placeholder = doel ? t('Typ je antwoord…') : t('Typ je vraag…');
     if (!buddyUrl) {
       form.hidden = true;
       const context = lastLesson;
@@ -248,22 +266,32 @@ export function mountBuddy(): void {
       const c = el(chips, 'button', 'chip', '') as HTMLButtonElement;
       c.type = 'button';
       c.innerHTML = icon('quiz') + t('Stel mij oefenvragen');
-      c.onclick = () => { if (busy) return; state.oefenen = les ? { les } : {}; void ask(question); };
+      c.onclick = () => { if (busy) return; state.taak = { doel: 'oefenen', ...(les ? { les } : {}) }; void ask(question); };
+    };
+    /* Lesadvies: Sam vraagt wat je wilt snappen en zet passende lessen op een rij. */
+    const adviceChip = (chips: HTMLElement) => {
+      const c = el(chips, 'button', 'chip', '') as HTMLButtonElement;
+      c.type = 'button';
+      c.innerHTML = icon('route') + t('Zoek lessen voor mij');
+      c.onclick = () => { if (busy) return; state.taak = { doel: 'advies' }; void ask(t('Help me kiezen welke lessen bij mij passen.')); };
     };
     if (!state.beurten.length && !offer) {
       const box = el(log, 'div', 'buddy-msg buddy-maatje');
       el(box, 'p', '', t('Waar kan ik je mee helpen?'));
-      practiceChip(chipRow(box, [t('Hoe blijft een satelliet in de lucht?'), t('Waarom verzint een chatbot soms iets?'), t('Hoe vindt een bericht zijn weg op internet?'), t('Mijn lampje gaat niet aan')].map((s) => ({ label: s, question: s }))), t('Stel me oefenvragen.'));
+      const chips = chipRow(box, [t('Hoe blijft een satelliet in de lucht?'), t('Waarom verzint een chatbot soms iets?'), t('Hoe vindt een bericht zijn weg op internet?'), t('Mijn lampje gaat niet aan')].map((s) => ({ label: s, question: s })));
+      practiceChip(chips, t('Stel me oefenvragen.'));
+      adviceChip(chips);
     }
     for (const turn of state.beurten) {
       const box = el(log, 'div', 'buddy-msg buddy-' + turn.rol);
       if (turn.rol === 'kind') box.textContent = turn.tekst;
-      else { const body = el(box, 'div', ''); body.innerHTML = answerHtml(turn.tekst); verdict(turn, box); }
+      else { const body = el(box, 'div', ''); body.innerHTML = turn.doel === 'advies' ? adviceHtml(turn.tekst) : answerHtml(turn.tekst); if (body.querySelector('.lesson-row')) box.classList.add('buddy-lessen'); verdict(turn, box); }
     }
     /* Onder het laatste antwoord: doorvragen met één tik. */
     if (state.beurten.length && !offer && !busy && state.beurten[state.beurten.length - 1].rol === 'maatje') {
       const box = log.lastElementChild as HTMLElement, one = (s: string) => ({ label: s, question: s });
-      if (state.oefenen) chipRow(box, [one(t('Geef een hint')), one(t('Vertel het antwoord')), one(t('Een andere vraag'))]);
+      if (doel === 'advies') { if (box.classList.contains('buddy-lessen')) chipRow(box, [one(t('Zoek kortere lessen')), one(t('Zoek makkelijkere lessen')), one(t('Zoek iets anders'))]); }
+      else if (doel) chipRow(box, [one(t('Geef een hint')), one(t('Vertel het antwoord')), one(t('Een andere vraag'))]);
       else practiceChip(chipRow(box, [one(t('Leg het makkelijker uit')), one(t('Geef een voorbeeld'))]), t('Stel me oefenvragen over wat je net uitlegde.'));
     }
     /* Geopend in een les: Sam stelt eerst voor die les (of de stap waar je bent) uit te leggen. Ook na een eerder gesprek. */
@@ -278,8 +306,12 @@ export function mountBuddy(): void {
     toEnd();
   }
 
-  /* Een gesprek staat onderaan, een nieuw scherm met voorstellen begint bovenaan. */
-  function toEnd() { log.scrollTop = state.beurten.length ? log.scrollHeight : 0; }
+  /* Een gesprek staat onderaan, een nieuw scherm met voorstellen begint bovenaan. Past het laatste antwoord niet in beeld, dan zie je het begin. */
+  function toEnd() {
+    const last = log.lastElementChild as HTMLElement | null;
+    if (!state.beurten.length || !last) { log.scrollTop = 0; return; }
+    log.scrollTop = last.offsetHeight > log.clientHeight ? log.scrollTop + last.getBoundingClientRect().top - log.getBoundingClientRect().top - 8 : log.scrollHeight;
+  }
 
   /* De les waarover Sam uitleg aanbiedt. Hij geldt tot je een vraag stelt of het venster sluit. */
   let offer: LessonSpot | undefined;
@@ -296,7 +328,7 @@ export function mountBuddy(): void {
     question = question.trim();
     if (!buddyUrl || !question || busy || !localStorageOk()) return;
     if (!navigator.onLine) { say(t('Sam werkt alleen met internet. De lessen zelf werken ook zonder.')); return; }
-    const sessieNu = state.sessie, oefenen = state.oefenen, started = oefenen && !state.beurten.some((b) => b.rol === 'maatje' && b.oefenen);
+    const sessieNu = state.sessie, taak = state.taak, started = taak && !state.beurten.some((b) => b.rol === 'maatje' && b.doel === taak.doel);
     state.beurten.push({ rol: 'kind', tekst: question });
     offer = undefined;
     busy = true;
@@ -305,26 +337,26 @@ export function mountBuddy(): void {
     save();
     draw();
     try {
-      const context = pageContext(), les = oefenen ? oefenen.les : lessonHash(), niveau = levelFor(readLessonAddress(les ?? '').base);
-      const asked = state.beurten.filter((b) => b.rol === 'kind').slice(-2).map((b) => b.tekst).join(' ');
+      const context = pageContext(), les = taak ? taak.les : lessonHash(), niveau = levelFor(readLessonAddress(les ?? '').base);
+      const asked = state.beurten.filter((b) => b.rol === 'kind').slice(taak?.doel === 'advies' ? -5 : -2).map((b) => b.tekst).join(' ');
       /* De passende lessen zoekt de site zelf uit. Lukt dat niet, dan antwoordt Sam zonder. */
-      const kennis = await Promise.all([import('./sam-lessen'), loadBouwLessen()]).then(([m]) => m.lesKennis(C, asked, les, niveau)).catch(() => ({ lessen: [], lestekst: '' }));
+      const kennis = await Promise.all([import('./sam-lessen'), loadBouwLessen()]).then(([m]) => m.lesKennis(C, asked, les, niveau, taak?.doel === 'advies' ? 25 : 12)).catch(() => ({ lessen: [], lestekst: '' }));
       const res = await fetch(buddyUrl + '/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ taal: lang, sessie: sessieNu, ...context, ...kennis, doel: oefenen ? 'oefenen' : 'vraag', niveau, beurten: forServer(state.beurten) }),
+        body: JSON.stringify({ taal: lang, sessie: sessieNu, ...context, ...kennis, doel: taak?.doel ?? 'vraag', niveau, beurten: forServer(state.beurten) }),
       });
       const data = await res.json().catch(() => ({})) as { id?: string; antwoord?: string; fout?: string };
       if (!res.ok || !data.antwoord) throw Error(data.fout ?? 'fout');
       /* Intussen een nieuw gesprek begonnen: dit antwoord hoort daar niet bij. */
       if (state.sessie !== sessieNu) return;
-      state.beurten.push({ rol: 'maatje', tekst: data.antwoord, id: data.id, ...(oefenen ? { oefenen: true } : {}) });
+      state.beurten.push({ rol: 'maatje', tekst: data.antwoord, id: data.id, ...(taak ? { doel: taak.doel } : {}) });
       save();
       busy = false;
       draw();
     } catch (error) {
       if (state.sessie !== sessieNu) return;
-      if (started) delete state.oefenen;
+      if (started) delete state.taak;
       /* De vraag gaat terug in het invulvak, zodat je hem opnieuw kunt sturen. */
       const last = state.beurten.pop();
       if (last) input.value = last.tekst;
@@ -344,7 +376,7 @@ export function mountBuddy(): void {
     open.hidden = to;
     open.setAttribute('aria-expanded', String(to));
     if (to) {
-      offer = state.oefenen ? undefined : lessonSpot();
+      offer = state.taak ? undefined : lessonSpot();
       draw();
       fit();
       if (panel.classList.contains('buddy-page')) return;

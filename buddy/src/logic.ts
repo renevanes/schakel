@@ -11,8 +11,8 @@ export type Coverage = typeof COVERAGE[number];
 export interface Turn { rol: 'kind' | 'maatje'; tekst: string }
 /** Een les die bij de vraag past, uitgezocht door de site (src/sam-lessen.ts). adres is het adres zonder #. */
 export interface LesHint { adres: string; titel: string; doel: string; pad: string }
-/** Wat Sam doet: een vraag beantwoorden, of zelf oefenvragen stellen. */
-export const DOELEN = ['vraag', 'oefenen'] as const;
+/** Wat Sam doet: een vraag beantwoorden, zelf oefenvragen stellen, of helpen kiezen welke lessen passen. */
+export const DOELEN = ['vraag', 'oefenen', 'advies'] as const;
 export type Doel = typeof DOELEN[number];
 /** Hoe iemand de uitleg wil: gewone woorden, met vakwoorden of technisch. */
 export const NIVEAUS = ['ontdekker', 'bouwer', 'maker'] as const;
@@ -158,6 +158,11 @@ export function taskText(doel: Doel, niveau: Niveau, lang: Lang): string {
     maker: en ? 'Explain technically: precise terms, formulas and numbers are welcome.' : 'Leg technisch uit: precieze vaktermen, formules en getallen mogen.',
   }[niveau];
   if (doel === 'vraag') return level;
+  if (doel === 'advies') return en ?
+    `You help choose what to learn. If you do not know yet what the person wants to understand, ask one short question with two or three examples. Ask at most two questions in the whole conversation; after that, choose with what you know.
+Once you know enough, choose three to five lessons from <lessen> that really fit, in a sensible order, easiest first. If fewer fit, name fewer; if none fits, say so honestly and ask for another subject. First one sentence, then each lesson on its own line exactly like this: - [title](#address): why this lesson fits, in at most twelve words. Name no lesson outside <lessen>. The time a lesson takes is after its path; use it if someone has little time. No other text after the list.` :
+    `Je helpt kiezen wat iemand gaat leren. Weet je nog niet wat iemand wil snappen, stel dan één korte vraag met twee of drie voorbeelden. Stel in het hele gesprek hooguit twee vragen; kies daarna met wat je weet.
+Weet je genoeg, kies dan drie tot vijf lessen uit <lessen> die echt passen, in een logische volgorde, de makkelijkste eerst. Passen er minder, noem er dan minder; past er geen, zeg dat dan eerlijk en vraag naar een ander onderwerp. Eerst één zin, daarna elke les op een eigen regel, precies zo: - [titel](#adres): waarom deze les past, in hooguit twaalf woorden. Noem geen les van buiten <lessen>. Achter het pad staat hoeveel tijd een les kost; gebruik dat als iemand weinig tijd heeft. Geen andere tekst na de lijst.`;
   return level + ' ' + (en ?
     `You are practising together: you ask the questions. Ask exactly one question at a time and wait for the answer. Ask how something works, why, or what would happen if; never about the lesson, the path or the site itself. Base the questions on <les> if it is there, otherwise on the subject the person names; if there is no subject yet, ask which subject they want.
 After an answer: say what is right about it, correct kindly what is not, explain it in one or two sentences, and then ask the next question. If someone is stuck or asks for a hint, give one small hint and not the answer. If they ask for the answer, give it with the reason, and then ask the next question. Vary the kind of question and get a little harder when it goes well. Never repeat a question. Never give marks, scores or a count. At most 80 words per message, and put your question last, in bold.` :

@@ -57,11 +57,12 @@ function loadTerms(then: () => void): void {
 }
 
 /** Een les als tegel, zoals in de andere lesoverzichten: plaatje, titel, doel, waar hij staat, duur en lesvorm, en je voortgang. */
-function tile(i: LibItem): string {
+/** Een les als tegel. reden: waarom Sam hem aanraadt, in plaats van het doel. */
+export function tile(i: LibItem, reden?: string): string {
   const thumb = i.path && i.item ? itemThumb(i.path, i.item) : '<span class="lthumb" aria-hidden="true">' + btnIcon('book') + '</span>';
   const time = (i.min === i.max ? String(i.min) : i.min + '–' + i.max) + t(' min');
   return '<li><a href="' + i.href + '" class="lesson-row has-thumb lib-tile' + (store.done[i.slug] ? ' done' : '') + (i.path ? ' pad-' + i.path.key : '') + '">' + thumb +
-    '<span class="lr-t"><b>' + i.title + '</b><small>' + i.goal + '</small>' +
+    '<span class="lr-t"><b>' + i.title + '</b><small>' + (reden ? esc(reden) : i.goal) + '</small>' +
     '<span class="lib-where">' + (i.maker !== SCHAKEL ? t('Gemaakt door ') + esc(i.maker) + (i.pathTitle && i.pathTitle !== i.maker ? ' · ' + i.pathTitle : '') : i.pathTitle + (i.chapter && i.chapter !== i.pathTitle ? ' · ' + i.chapter : '')) + '</span>' +
     '<span class="lib-meta">' + btnIcon('clock') + '<span>' + time + '</span><span>' + valueName('vorm', i.soort) + '</span>' + (i.niveau !== 'kern' ? '<span>' + valueName('niveau', i.niveau) + '</span>' : '') + '</span>' +
     statusChip(i.slug) + '</span></a></li>';
@@ -109,7 +110,7 @@ export function renderLearn(): void {
     const list = filterLib(items, s, terms);
     if (!list.length) return '<p class="lib-count" role="status">' + lessen(0) + '</p><div class="card stack lib-empty"><p>' + t('Geen lessen met deze keuze. Haal een filter weg of zoek op een ander woord.') + '</p>' +
       '<div class="row"><button type="button" class="btn" data-clear>' + btnIcon('eraser') + t('Wis filters') + '</button></div></div>';
-    return '<p class="lib-count" role="status">' + lessen(list.length) + '</p><ol class="lesson-rows lib-rows">' + list.slice(0, shown).map(tile).join('') + '</ol>' +
+    return '<p class="lib-count" role="status">' + lessen(list.length) + '</p><ol class="lesson-rows lib-rows">' + list.slice(0, shown).map((i) => tile(i)).join('') + '</ol>' +
       (list.length > shown ? '<div class="row lib-more"><button type="button" class="btn" data-more>' + btnIcon('plus') + t('Meer lessen') + '</button></div>' : '');
   };
   const part = (sel: string): HTMLElement => panel.querySelector<HTMLElement>(sel)!;

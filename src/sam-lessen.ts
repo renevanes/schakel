@@ -17,8 +17,8 @@ export interface LesHint { adres: string; titel: string; doel: string; pad: stri
 
 /** Woorden die in elke vraag kunnen staan en niets over het onderwerp zeggen. */
 const STOP: Record<ZoekTaal, Set<string>> = {
-  nl: new Set('blijf blijft soms vind vindt vinden gebeurt ding dingen af al de er in is me nu om op te uw we ze zo aan alle als ben bent bij beter bijvoorbeeld daar dan dat deze die dit doe doen doet dus een eens eerst eigenlijk elke en even ga gaat geef geen graag goed had heb hebben hebt heeft hem het hier hij hoe hoeveel iets ik ja je jij jou jouw kan kun kunnen kunt laat leer leren leg les lessen maar maken maak mag meer mee met mij mijn moet naar nee niet nog of ook oefenen oefenvragen over sam snap snappen stel toch toe tot uit uitleggen van vertel veel voor vraag vragen waar waarom wanneer want was wat weet welke werk werken werkt weten wie wil word worden wordt zelf zijn zit zo zou'.split(' ')),
-  en: new Set('an as at be by do he if in is it me my no of on or so to up us we about all am and any are ask because but can could did does doing explain for from get give goes good had has have help her him his how into its just know learn lesson lessons let like make many may mean more much must need not now off one our out please practice question questions sam should show some stay stays sometimes find finds happen happens thing things tell than that the them then there these they this those too understand use very want was way were what when where which who why will with work works would you your'.split(' ')),
+  nl: new Set('anders past passen passende help iets kies kiezen kort korte kortere makkelijk makkelijke makkelijkere zoek zoeken blijf blijft soms vind vindt vinden gebeurt ding dingen af al de er in is me nu om op te uw we ze zo aan alle als ben bent bij beter bijvoorbeeld daar dan dat deze die dit doe doen doet dus een eens eerst eigenlijk elke en even ga gaat geef geen graag goed had heb hebben hebt heeft hem het hier hij hoe hoeveel ik ja je jij jou jouw kan kun kunnen kunt laat leer leren leg les lessen maar maken maak mag meer mee met mij mijn moet naar nee niet nog of ook oefenen oefenvragen over sam snap snappen stel toch toe tot uit uitleggen van vertel veel voor vraag vragen waar waarom wanneer want was wat weet welke werk werken werkt weten wie wil word worden wordt zelf zijn zit zo zou'.split(' ')),
+  en: new Set('choose suit fit different easier easy pick shorter something an as at be by do he if in is it me my no of on or so to up us we about all am and any are ask because but can could did does doing explain for from get give goes good had has have help her him his how into its just know learn lesson lessons let like make many may mean more much must need not now off one our out please practice question questions sam should show some stay stays sometimes find finds happen happens thing things tell than that the them then there these they this those too understand use very want was way were what when where which who why will with work works would you your'.split(' ')),
 };
 
 export type LesIndex = SearchIndex<LibItem>;
@@ -42,7 +42,7 @@ export function zoekLessen(ix: LesIndex, vraag: string, n: number): LibItem[] {
   return [...score].sort((a, b) => b[1] - a[1] || a[0].order - b[0].order).slice(0, n).map(([i]) => i);
 }
 
-export const naarHint = (c: Content, i: LibItem): LesHint => ({ adres: i.href.replace(/^#/, ''), titel: plain(i.title, c), doel: plain(i.goal, c), pad: i.pathTitle });
+export const naarHint = (c: Content, i: LibItem): LesHint => ({ adres: i.href.replace(/^#/, ''), titel: plain(i.title, c), doel: plain(i.goal, c), pad: i.pathTitle + ', ' + (i.min === i.max ? i.min : i.min + '–' + i.max) + ' min' });
 
 /** De uitleg van een kijkles of programmeerles als platte tekst, op het niveau dat je in die les koos. Een bouwles kent Sam al. */
 export async function lesTekst(c: Content, hash: string, level: Level): Promise<string> {

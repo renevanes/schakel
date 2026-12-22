@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { en } from '../src/content/en';
 import { nl } from '../src/content/nl';
+import { lesRegels } from '../src/buddy-core';
 import { knowledge } from '../src/buddy-knowledge';
 import { padKennis } from '../src/pad-kennis';
 import { PATHS } from '../src/paths';
@@ -52,6 +53,21 @@ describe('de kennis van Sam', () => {
     expect(k).toContain('[Ruimtevaart](#pad-ruimtevaart)');
     expect(e).toContain('[Build a computer](#pad-computer)');
     for (const p of padKennis(nl, 'nl')) { expect(p.hoofdstukken.length, p.key).toBeGreaterThan(0); expect(p.hoofdstukken, p.key).not.toContain(''); }
+  });
+});
+
+describe('lesadvies', () => {
+  const bekend = (a: string) => ix.items.some((i) => i.href === '#' + a), eerste = ix.items[0].href.slice(1), code = ix.items.find((i) => i.href.startsWith('#code-'))!.href.slice(1);
+  it('maakt van elke regel met een bestaande les een tegel met de reden', () => {
+    const stukken = lesRegels('Begin hiermee:\n- [Een](#' + eerste + '): makkelijk begin.\n2. **[Twee](#' + code + ')** – daarna zelf doen\n- [Een](#' + eerste + '): dubbel\n- [Nep](#bestaat-niet): verzonnen', bekend);
+    expect(stukken).toEqual([{ tekst: 'Begin hiermee:' }, { les: eerste, reden: 'makkelijk begin.' }, { les: code, reden: 'daarna zelf doen' }, { tekst: '- [Nep](#bestaat-niet): verzonnen' }]);
+  });
+  it('laat een link midden in een zin gewoon staan', () => {
+    expect(lesRegels('Lees eerst [Een](#' + eerste + ').', bekend)).toEqual([{ tekst: 'Lees eerst [Een](#' + eerste + ').' }]);
+  });
+  it('vraagt hooguit twee dingen en noemt alleen lessen uit de lijst', () => {
+    expect(taskText('advies', 'ontdekker', 'nl')).toContain('hooguit twee vragen');
+    expect(taskText('advies', 'ontdekker', 'nl')).toContain('Noem geen les van buiten <lessen>');
   });
 });
 
