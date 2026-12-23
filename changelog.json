@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.106",
+    "date": "2026-12-23",
+    "changes": [
+      "In het Modellenlab zie je onder de motorkap je eigen model als programma, in Python en voor een Arduino, om te kopiëren."
+    ]
+  },
+  {
     "version": "1.105",
     "date": "2026-12-23",
     "changes": [
