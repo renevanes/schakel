@@ -14,7 +14,8 @@ export function flashButton(kind: BoardKind): string {
   return '<button type="button" class="btn primary" data-flash="' + kind + '">' + icon('send') + t('Zet op mijn bordje') + '</button>';
 }
 
-function problem(e: unknown, kind: BoardKind): string {
+/** Wat er misging met het bordje, in gewone woorden. */
+export function problem(e: unknown, kind: BoardKind): string {
   const code = e instanceof FlashProblem ? e.code : 'verbinding';
   if (code === 'geen-keuze') return t('Er is geen bordje gekozen. Sluit het aan met een USB-kabel en kies het in de lijst.');
   if (code === 'geen-micropython' && kind === 'esp32') return t('Het bordje antwoordt niet. Staat MicroPython er al op? Zet het er één keer op met Thonny: kies rechtsonder MicroPython (ESP32) en Install or update MicroPython. Of kopieer de code.');
