@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.119",
+    "date": "2026-12-23",
+    "changes": [
+      "De lessen van Energie hebben op elk uitlegscherm meer tekst, met een vergelijking, een voorbeeld of de reden erachter."
+    ]
+  },
+  {
     "version": "1.118",
     "date": "2026-12-23",
     "changes": [
