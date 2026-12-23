@@ -1,2 +1,0 @@
-Met een micro:bit, Raspberry Pi Pico of ESP32 meet je rechtstreeks voorbeelden voor je model in het Modellenlab.
-Heb je geen bordje, dan kan het met een nagebootst bordje met schuiven.
