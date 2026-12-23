@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.115",
+    "date": "2026-12-23",
+    "changes": [
+      "De vakjes in alle overzichten zijn nu even groot: lessen, paden, routes, hoofdstukken, vragen, begrippen, bronnen en de knoppen bij Meer."
+    ]
+  },
+  {
     "version": "1.114",
     "date": "2026-12-23",
     "changes": [
