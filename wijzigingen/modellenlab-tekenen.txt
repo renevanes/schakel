@@ -1,0 +1,1 @@
+Nieuw in het Modellenlab: teken een vorm en zie in 3D wat het netwerk ermee doet, met per neuron een kaartje van de puntjes waar het op let.

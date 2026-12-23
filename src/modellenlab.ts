@@ -12,6 +12,7 @@ import { SOORT, toonKijknet } from './modellenlab-soort';
 import { inpakken, uitpakken, type LabProject } from './modellenlab-pak';
 import { renderProef, renderProeven } from './modellenlab-proef';
 import { renderSpel } from './modellenlab-spel';
+import { renderTeken } from './modellenlab-teken';
 import { toonFouten, toonUitleg } from './modellenlab-uitleg';
 import { icon } from './icons';
 import { t } from './i18n';
@@ -51,7 +52,7 @@ function overzicht(): void {
       '<h2>' + t('Kijk eerst rond') + '</h2><ul class="tiles">' + tegel('#modellenlab/netwerk', 'netwerk', t('Kijk in een neuraal netwerk'), t('Zie de neuronen, gewichten en parameters terwijl het leert')) + tegel('#modellenlab/proeven', 'test', t('Acht korte proeven'), t('Voorspel eerst zelf wat er gebeurt')) + '</ul><h2>' + t('Wat wil je maken?') + '</h2><ul class="tiles">' +
       Object.entries(BANKEN).map(([k, b]) => tegel('#modellenlab/nieuw/' + k, b.icoon, b.titel(), b.sub())).join('') +
       tegel('#modellenlab/spelen', 'spelen', t('Leren door te spelen'), t('Een robot die zelf de weg vindt, met beloning en straf')) +
-      tegel('#ai-eindproject?stap=probeer', 'bouwen', t('Tekeningen herkennen'), t('Een netwerk dat jouw tekeningen uit elkaar houdt')) + '</ul></section>' +
+      tegel('#modellenlab/tekenen', 'bouwen', t('Tekeningen herkennen'), t('Teken iets en zie waar het netwerk op let')) + '</ul></section>' +
       '<section class="stack"' + (mijn.length || weg ? '' : ' hidden') + '><h2>' + t('Jouw modellen') + '</h2><ul class="ml-mijn">' +
       mijn.map(([id, p]) => '<li><a href="#modellenlab/' + id + '/' + (p.m ? 'gebruiken' : 'vraag') + '"><b>' + esc(titelVan(p)) + '</b><small>' + (p.m ? t('Getraind') : t('Nog niet getraind')) + ' · ' + bankVan(p).omvang(p) + '</small></a><button type="button" class="btn icon-only" data-weg="' + id + '" aria-label="' + t('Haal weg') + ': ' + esc(titelVan(p)) + '">' + icon('trash') + '</button></li>').join('') + '</ul>' +
       (weg ? '<p role="status">' + t('Weggehaald.') + ' <button type="button" class="btn" data-terug>' + icon('undo') + t('Zet terug') + '</button></p>' : '') + '</section>' +
@@ -163,6 +164,7 @@ export function renderModellenlab(h: string): void {
   else if (id === 'nieuw') kiesBegin((BANKEN[wat as keyof typeof BANKEN] ?? GETAL) as unknown as Bank);
   else if (id === 'netwerk') toonKijknet(view, (p) => { const nr = nieuw(p); if (nr) location.hash = 'modellenlab/' + nr + '/trainen'; else $('[data-vol]').textContent = VOL(); });
   else if (id === 'spelen') renderSpel(view);
+  else if (id === 'tekenen') renderTeken(view);
   else if (id === 'proeven') renderProeven();
   else if (id === 'proef') renderProef(wat, (p) => { const nr = nieuw(p); if (nr) location.hash = 'modellenlab/' + nr + '/gegevens'; return nr ? '' : VOL(); });
   else if (wat === 'logboek') logboek(id);
