@@ -31,7 +31,7 @@ export default bouwles({
       { q: 'Komt het seintje bij alle vier de vakjes: c4 naar c9, d9 naar d19, h4 naar h10 en i10 naar i20?', fix: 'Een vakje dat geen seintje krijgt, bewaart nooit iets nieuws. Zijn lampje verandert dan niet.' },
       voedingHulp,
     ],
-    snap: 'Vier geheugenvakjes naast elkaar bewaren één getal. Ze krijgen hetzelfde seintje en kijken dus tegelijk. Zo\'n rij heet een register. Daarin bewaart een computer de getallen waarmee hij rekent.',
+    snap: 'Vier geheugenvakjes naast elkaar bewaren één getal. Ze krijgen hetzelfde seintje en kijken dus tegelijk. Zo’n rij heet een register. Daarin bewaart een computer de getallen waarmee hij rekent.',
     names: ['register', 'flipflop', 'klok'],
     deeper: [
       { level: 1, h: 'Waarom allemaal tegelijk?', p: 'Stel dat de vakjes na elkaar zouden kijken. Dan zag het ene vakje nog het oude getal en het andere al het nieuwe, en bewaarde je een getal dat nooit heeft bestaan. Eén gedeeld seintje voorkomt dat.' },
@@ -58,7 +58,7 @@ export default bouwles({
       ['Deze vier draadjes zijn samen het getal dat je wilt bewaren. Elk draadje gaat naar zijn eigen vakje.', 'Een draadje dat loshangt maakt van je getal een willekeurig getal.'],
       ['De knop (schakelaar) BEWAAR geeft het seintje om te kijken. De stroomrem (weerstand) houdt het seintje in rust op min.', 'Zonder de stroomrem krijgen de vakjes ook seintjes als je niet drukt, en bewaren ze op willekeurige momenten.'],
       ['Alle vier de vakjes moeten hetzelfde seintje krijgen, zodat ze op precies hetzelfde moment kijken.', 'Een vakje dat het seintje mist, bewaart nooit iets nieuws. Dan klopt je getal niet meer.'],
-      ['De lampjes (LED\'s) van 1 en 4 laten zien wat er in het eerste en het derde vakje zit. Elke uitgang krijgt een eigen stroomrem (weerstand).', 'Zonder deze lampjes onthoudt het register nog steeds, maar zie je de 1 en de 4 niet.'],
+      ['De lampjes (LED’s) van 1 en 4 laten zien wat er in het eerste en het derde vakje zit. Elke uitgang krijgt een eigen stroomrem (weerstand).', 'Zonder deze lampjes onthoudt het register nog steeds, maar zie je de 1 en de 4 niet.'],
       ['De lampjes van 2 en 8 laten het tweede en het vierde vakje zien.', 'Zonder deze lampjes mis je de 2 en de 8 in het getal.'],
       VOEDING,
     ],

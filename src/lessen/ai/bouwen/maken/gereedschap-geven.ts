@@ -9,7 +9,7 @@ export default les({
     {
       kop: ["Van praten naar doen", "From talking to doing"],
       tekst: ["Tot nu toe beantwoordde je hulp alleen vragen. Met gereedschap kan hij ook iets doen. Een ouder vraagt of haar zoon een proeftraining mag doen, en de hulp schrijft hem meteen in. Of een trainer vraagt of zaal 2 vrij is, en de hulp kijkt in de echte zaalagenda. Zo bespaart een hulp niet alleen typwerk, maar ook regelwerk.", "So far your helper only answered questions. With tools it can also do something. A parent asks whether her son may do a trial session, and the helper signs him up straight away. Or a coach asks whether hall 2 is free, and the helper looks in the real hall diary. That way a helper saves not only typing but also organising."],
-      bouwer: ["Een gereedschap is een vaste handeling die de hulp mag gebruiken, zoals \"zoek in de agenda\" of \"maak een inschrijving\".", "A tool is a fixed action the helper may use, like \"search the diary\" or \"make a registration\"."],
+      bouwer: ["Een gereedschap is een vaste handeling die de hulp mag gebruiken, zoals ‘zoek in de agenda’ of ‘maak een inschrijving’.", "A tool is a fixed action the helper may use, like ‘search the diary’ or ‘make a registration’."],
       maker: ["Het model voert het gereedschap niet zelf uit. Het schrijft een verzoek met de naam van het gereedschap en de gegevens, en een gewoon programma voert dat uit en geeft het resultaat terug. Dat heet een gereedschapsaanroep.", "The model does not run the tool itself. It writes a request with the name of the tool and the data, and a normal program carries that out and returns the result. That is called a tool call."]
     },
     {
@@ -26,9 +26,9 @@ export default les({
     },
     {
       kop: ["Eerst vragen, dan doen", "Ask first, then do"],
-      tekst: ["Bij alles wat niet makkelijk terug te draaien is, laat de hulp eerst zien wat hij gaat doen en vraagt hij om bevestiging. \"Ik schrijf Daan in voor de proeftraining op dinsdag 18.00 uur. Klopt dat?\" Pas na \"ja\" gebeurt het. Zo vangt de gebruiker een vergissing op voordat er iets misgaat.", "With anything that is not easy to undo, the helper first shows what it will do and asks for confirmation. \"I am signing Daan up for the trial session on Tuesday at 18:00. Is that right?\" Only after \"yes\" does it happen. That way the user catches a mistake before something goes wrong."],
+      tekst: ["Bij alles wat niet makkelijk terug te draaien is, laat de hulp eerst zien wat hij gaat doen en vraagt hij om bevestiging. ‘Ik schrijf Daan in voor de proeftraining op dinsdag 18.00 uur. Klopt dat?’ Pas na ‘ja’ gebeurt het. Zo vangt de gebruiker een vergissing op voordat er iets misgaat.", "With anything that is not easy to undo, the helper first shows what it will do and asks for confirmation. ‘I am signing Daan up for the trial session on Tuesday at 18:00. Is that right?’ Only after ‘yes’ does it happen. That way the user catches a mistake before something goes wrong."],
       bouwer: ["Een bericht naar alle leden of een betaling hoort altijd langs een mens, ook als de hulp het goed lijkt te doen.", "A message to all members or a payment should always go past a person, even if the helper seems to do it well."],
-      maker: ["Bevestigen werkt alleen als het overzicht duidelijk is. Toon precies wat er gebeurt, met namen en tijden, en niet alleen \"zal ik het doen?\". Anders klikken mensen gewoon op ja.", "Confirming only works if the overview is clear. Show exactly what will happen, with names and times, and not just \"shall I do it?\". Otherwise people just click yes."]
+      maker: ["Bevestigen werkt alleen als het overzicht duidelijk is. Toon precies wat er gebeurt, met namen en tijden, en niet alleen ‘zal ik het doen?’. Anders klikken mensen gewoon op ja.", "Confirming only works if the overview is clear. Show exactly what will happen, with names and times, and not just ‘shall I do it?’. Otherwise people just click yes."]
     },
     {
       kop: ["Bijhouden wat er gebeurt", "Keeping track of what happens"],

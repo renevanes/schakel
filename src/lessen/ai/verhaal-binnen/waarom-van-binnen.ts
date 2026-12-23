@@ -20,7 +20,7 @@ export default les({
     },
     {
       kop: ["Onthoudt het mij?", "Does it remember me?"],
-      tekst: ["De getallen van een model veranderen niet als jij praat. Wat het model van jou weet, is het gesprek dat in zijn venster staat, en soms notities die de app voor je bewaart. Begin je opnieuw, dan is het venster leeg. Of je tekst later gebruikt wordt om een nieuw model te trainen, hangt af van de instellingen van de aanbieder.", "A model's numbers do not change while you talk. What the model knows about you is the conversation in its window, and sometimes notes the app keeps for you. If you start again, the window is empty. Whether your text is later used to train a new model depends on the provider's settings."],
+      tekst: ["De getallen van een model veranderen niet als jij praat. Wat het model van jou weet, is het gesprek dat in zijn venster staat, en soms notities die de app voor je bewaart. Begin je opnieuw, dan is het venster leeg. Of je tekst later gebruikt wordt om een nieuw model te trainen, hangt af van de instellingen van de aanbieder.", "A model’s numbers do not change while you talk. What the model knows about you is the conversation in its window, and sometimes notes the app keeps for you. If you start again, the window is empty. Whether your text is later used to train a new model depends on the provider’s settings."],
       bouwer: ["Het venster heet het contextvenster. Een app met geheugen zet oude notities er weer in. Training gebeurt apart, later, met een nieuwe versie van het model als uitkomst.", "The window is called the context window. A memory feature in an app puts old notes back into it. Training happens separately, later, with a new version of the model as the result."],
       maker: ["Tijdens gebruik (inferentie) zijn de gewichten alleen-lezen. Alles wat per gebruiker verschilt, zit in de invoer: de systeeminstructie, het geheugen dat de app toevoegt en het gesprek.", "During use (inference) the weights are read-only. Everything that differs per user is in the input: the system instruction, the memory the app adds and the conversation."]
     },
@@ -45,7 +45,7 @@ export default les({
   },
   vragen: [
     {
-      q: ["Waarom kent een taalmodel een nieuwtje van gisteren vaak niet?", "Why does a language model often not know yesterday's news?"],
+      q: ["Waarom kent een taalmodel een nieuwtje van gisteren vaak niet?", "Why does a language model often not know yesterday’s news?"],
       opts: [
         ["Het leerde van tekst tot een bepaalde datum", "It learned from text up to a certain date"],
         ["Het mag van de makers geen nieuws vertellen", "Its makers do not allow it to tell news"],
@@ -56,7 +56,7 @@ export default les({
       why: ["Wat na de kennisgrens gebeurde, zit niet in de getallen. Alleen opzoeken kan het dan aanvullen.", "What happened after the knowledge cutoff is not in the numbers. Only looking it up can fill that in."]
     },
     {
-      q: ["Je praat lang met een chatbot. Wat verandert er in de getallen van het model?", "You talk with a chatbot for a long time. What changes in the model's numbers?"],
+      q: ["Je praat lang met een chatbot. Wat verandert er in de getallen van het model?", "You talk with a chatbot for a long time. What changes in the model’s numbers?"],
       opts: [
         ["Niets: alleen het gesprek in het venster groeit", "Nothing: only the conversation in the window grows"],
         ["Ze schuiven na elke zin een beetje", "They shift a little after every sentence"],

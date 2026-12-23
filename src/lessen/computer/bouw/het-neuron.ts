@@ -46,7 +46,7 @@ export default bouwles({
   },
   uitleg: {
     intro: {
-      what: 'Je bouwt een neuron: het bouwsteentje van AI. Het heeft drie ingangen en zegt ja als er minstens twee aan staan. Zo\'n schakeling heet ook een meerderheidspoort.',
+      what: 'Je bouwt een neuron: het bouwsteentje van AI. Het heeft drie ingangen en zegt ja als er minstens twee aan staan. Zo’n schakeling heet ook een meerderheidspoort.',
       happens: 'Zet je één schakelaar aan, dan blijft het lampje uit. Zet je er een tweede bij, dan gaat het aan. Met drie aan blijft het branden.',
       plan: ['Twee blokjes en hun stroom.', 'Drie schakeldraadjes als ingangen.', 'Elke ingang naar twee EN-poortjes.', 'De antwoorden naar de OF-poortjes.', 'Het lampje, de losse pootjes en de voeding.'],
       learn: 'Hoe een neuron ingangen telt en ja zegt vanaf een drempel.',

@@ -85,7 +85,7 @@ export default bouwles({
       ['En deze brengen het grote stuk van B naar de tweede opteller.', 'Zonder deze draadjes weet de tweede opteller niet wat B is.'],
       ['Omkeren alleen is niet genoeg: je komt dan 1 te laag uit. Dit draadje laat de eerste opteller er 1 bij tellen zodra je aftrekt.', 'Zonder dit draadje geeft 100 − 55 als uitkomst 44 in plaats van 45.'],
       ['Past de uitkomst niet in de eerste opteller, dan geeft hij een één door, net als bij optellen onder elkaar. Dit draadje brengt die één naar de tweede opteller.', 'Zonder dit draadje raakt de één kwijt en rekenen de twee optellers los van elkaar.'],
-      ['De lampjes (LED\'s) van 1 en 2, elk met een eigen stroomrem (weerstand). Het lampje van 2 staat over de gleuf, omdat daar plaats is.', 'Zonder deze lampjes mis je de 1 en de 2 in de uitkomst.'],
+      ['De lampjes (LED’s) van 1 en 2, elk met een eigen stroomrem (weerstand). Het lampje van 2 staat over de gleuf, omdat daar plaats is.', 'Zonder deze lampjes mis je de 1 en de 2 in de uitkomst.'],
       ['De lampjes van 4 en 8 maken het kleine stuk van de uitkomst af.', 'Zonder deze lampjes mis je de 4 en de 8 in de uitkomst.'],
       ['De lampjes van 16 en 32 komen van de tweede opteller. Ze staan precies zo als de lampjes van 1 en 2, alleen dertig rijen lager.', 'Zonder deze lampjes mis je de 16 en de 32 in de uitkomst.'],
       ['De lampjes van 64 en 128 maken de uitkomst af: acht lampjes, samen tot 255.', 'Zonder deze lampjes mis je de 64 en de 128 in de uitkomst.'],

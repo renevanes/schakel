@@ -15,14 +15,14 @@ export default les({
     {
       kop: ["Wat het kan opleveren", "What it can bring"],
       tekst: ["Een gesprek met een chatbot kan helpen om te ordenen wat je voelt, om een moeilijk gesprek te oefenen of om te bedenken wat je aan iemand wilt vragen. Sommige mensen vinden het makkelijker om eerst tegen een computer te zeggen wat ze voelen. Als opstapje naar een echt gesprek kan dat waardevol zijn.", "A conversation with a chatbot can help to order what you feel, to practise a difficult conversation or to think up what you want to ask someone. Some people find it easier to first say to a computer what they feel. As a stepping stone to a real conversation that can be valuable."],
-      bouwer: ["Een handige vraag: \"help me bedenken hoe ik dit aan mijn zus vertel\". Dan gebruik je de chatbot om met mensen te praten, niet in plaats van.", "A handy question: \"help me think how to tell my sister this\". Then you use the chatbot to talk with people, not instead of them."],
+      bouwer: ["Een handige vraag: ‘help me bedenken hoe ik dit aan mijn zus vertel’. Dan gebruik je de chatbot om met mensen te praten, niet in plaats van.", "A handy question: ‘help me think how to tell my sister this’. Then you use the chatbot to talk with people, not instead of them."],
       maker: ["Onderzoek naar chatbots voor mentale steun laat gemengde resultaten zien: kortdurend kunnen ze somberheid wat verminderen, maar bij intensief dagelijks gebruik gaat dat soms samen met meer eenzaamheid. Hoe je hem gebruikt, maakt dus veel uit.", "Research on chatbots for mental support shows mixed results: in the short term they can somewhat reduce low mood, but with intensive daily use that sometimes goes together with more loneliness. So how you use it matters a lot."]
     },
     {
       kop: ["Hij kent je niet echt", "It does not really know you"],
       tekst: ["Een chatbot klinkt meelevend, maar hij voelt niets en kent je leven niet. Hij weet alleen wat jij vertelt, en vult de rest in met wat gewoonlijk zo is. Hij merkt niet dat je stiller wordt, dat je er moe uitziet of dat je al weken niemand gezien hebt. Een vriend, familielid of huisarts merkt dat wel.", "A chatbot sounds sympathetic, but it feels nothing and does not know your life. It only knows what you tell it, and fills in the rest with what is usually the case. It does not notice that you are getting quieter, that you look tired or that you have not seen anyone for weeks. A friend, family member or doctor does notice that."],
       bouwer: ["De vriendelijke woorden van een chatbot zijn gekozen omdat ze passen, niet omdat hij om je geeft.", "A chatbot’s kind words are chosen because they fit, not because it cares about you."],
-      maker: ["Doordat een chatbot vaak meegaat met wat je zegt, kan hij ook verkeerde gedachten bevestigen, zoals \"niemand vindt mij aardig\". Een goede hulpverlener zou die gedachte voorzichtig onderzoeken in plaats van bevestigen.", "Because a chatbot often goes along with what you say, it can also confirm wrong thoughts, like \"nobody likes me\". A good care worker would carefully examine that thought instead of confirming it."]
+      maker: ["Doordat een chatbot vaak meegaat met wat je zegt, kan hij ook verkeerde gedachten bevestigen, zoals ‘niemand vindt mij aardig’. Een goede hulpverlener zou die gedachte voorzichtig onderzoeken in plaats van bevestigen.", "Because a chatbot often goes along with what you say, it can also confirm wrong thoughts, like ‘nobody likes me’. A good care worker would carefully examine that thought instead of confirming it."]
     },
     {
       kop: ["Wanneer je echte hulp zoekt", "When you look for real help"],
@@ -64,7 +64,7 @@ export default les({
         ["Hij leest je gedachten", "It reads your thoughts"]
       ],
       a: 0,
-      why: ["Doordat hij meegaat, kan hij een gedachte als \"niemand vindt mij aardig\" bevestigen in plaats van onderzoeken.", "Because it goes along, it can confirm a thought like \"nobody likes me\" instead of examining it."]
+      why: ["Doordat hij meegaat, kan hij een gedachte als ‘niemand vindt mij aardig’ bevestigen in plaats van onderzoeken.", "Because it goes along, it can confirm a thought like ‘nobody likes me’ instead of examining it."]
     },
     {
       q: ["Wat is een gezond gebruik van een chatbot bij gevoelens?", "What is a healthy use of a chatbot with feelings?"],

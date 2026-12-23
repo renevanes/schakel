@@ -35,7 +35,7 @@ export default bouwles({
     names: ['latch', 'nand', 'bit'],
     deeper: [
       { level: 1, h: 'Bij het aanzetten', p: 'Zet je de voeding aan zonder een knop in te drukken, dan kiest het lampje zelf een stand. Welke, dat verschilt per keer. Druk daarom altijd eerst op UIT.' },
-      { level: 2, h: 'Waarom staan de knoppen andersom?', p: 'Deze latch is gemaakt van NEN-poorten (NAND) en reageert op een 0. De weerstanden van 10 kΩ houden de ingangen in rust op 1; een knop trekt zijn ingang naar min. In schema\'s staan zulke ingangen met een streepje erboven.' },
+      { level: 2, h: 'Waarom staan de knoppen andersom?', p: 'Deze latch is gemaakt van NEN-poorten (NAND) en reageert op een 0. De weerstanden van 10 kΩ houden de ingangen in rust op 1; een knop trekt zijn ingang naar min. In schema’s staan zulke ingangen met een streepje erboven.' },
       { level: 2, h: 'Beide knoppen tegelijk', p: 'Druk je AAN en UIT samen in, dan zeggen beide poorten 1 en is de afspraak tussen de twee uitgangen verbroken. Welke knop je het laatst loslaat, wint.' },
     ],
     challenge: 'Druk op AAN, laat los en tel tot tien. Kan iemand anders aan het lampje zien welke knop je het laatst indrukte?',
@@ -74,7 +74,7 @@ export default bouwles({
       what: 'You make the smallest memory there is. Until now every circuit forgot everything as soon as you let go. A computer has to be able to store numbers, and that starts here.',
       happens: 'You press ON briefly: the light comes on and stays on, even when you let go. It only goes out after you press OFF.',
       plan: ['Place the block and give it power.', 'Two buttons that rest at plus.', 'Connect the buttons to the block.', 'Two crossing wires: that is where the memory is. Then the light and the power supply.'],
-      learn: 'Memory appears when two gatekeepers listen to each other\'s answer.',
+      learn: 'Memory appears when two gatekeepers listen to each other’s answer.',
     },
     predict: { q: 'You press ON and let go again. What does the light do?', opts: ['It goes out as soon as you let go', 'It stays on', 'It starts blinking', "It turns off on the next tick, even without the OFF button"], why: 'The two gatekeepers hold each other in place. Together they remember that you pressed ON.' },
     steps: [

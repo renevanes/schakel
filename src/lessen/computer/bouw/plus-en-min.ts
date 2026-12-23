@@ -60,7 +60,7 @@ export default bouwles({
       ['Staat Aftrekken op 0, dan geeft elke poortwachter het bit van B gewoon door. Staat het op 1, dan keert hij het om.', 'Mist een poortwachter dit draadje, dan wordt zijn bit van B nooit omgekeerd en klopt aftrekken niet.'],
       ['Deze draadjes brengen B, gewoon of omgekeerd, naar de opteller.', 'Zonder deze draadjes weet de opteller niet wat B is.'],
       ['Alleen omkeren is niet genoeg: je komt dan steeds 1 te laag uit. Dit draadje laat de opteller er 1 bij tellen zodra je aftrekt.', 'Zonder dit draadje geeft 7 − 5 als uitkomst 1 in plaats van 2.'],
-      ['De lampjes (LED\'s) van 1 en 2, elk met een eigen stroomrem (weerstand). Het lampje van 2 staat over de gleuf, omdat daar nog plaats is.', 'Zonder deze lampjes mis je de 1 en de 2 in de uitkomst.'],
+      ['De lampjes (LED’s) van 1 en 2, elk met een eigen stroomrem (weerstand). Het lampje van 2 staat over de gleuf, omdat daar nog plaats is.', 'Zonder deze lampjes mis je de 1 en de 2 in de uitkomst.'],
       ['De lampjes van 4 en 8 laten de hoogste twee plaatsen van de uitkomst zien.', 'Zonder deze lampjes mis je de 4 en de 8 in de uitkomst.'],
       VOEDING,
     ],
@@ -102,7 +102,7 @@ export default bouwles({
     deeper: [
       ['Why does flipping and adding 1 work?', 'With four lights you count in a circle, like a clock: after 15 comes 0 again. Taking 5 away is then the same as adding 11, because 5 + 11 = 16 and that is one full circle. Flip the bits of 5 and you get 10. Add 1 and you have 11.'],
       ['And if B is bigger than A?', 'Then the answer would drop below zero, and four lights cannot show that. For 3 − 5 they show 14: two steps back from 0, around the clock. A computer agrees that numbers like these are negative.'],
-      ['What it is really called', 'This way of writing negative numbers is called two\'s complement. With 4 bits it runs from −8 to 7. The highest bit is then the sign: 1 means negative.'],
+      ['What it is really called', 'This way of writing negative numbers is called two’s complement. With 4 bits it runs from −8 to 7. The highest bit is then the sign: 1 means negative.'],
       ['The fifth light', 'Pin 9 of the adder is the carry output. When adding it is worth 16. When subtracting it is 1 if A was big enough, and 0 if B was bigger than A.'],
     ],
   },

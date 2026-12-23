@@ -53,7 +53,7 @@ export default bouwles({
       ['Het blokje krijgt stroom aan beide kanten. Het draadje op a14 zegt: er valt vooraf niets te onthouden.', 'Zonder het draadje op a14 telt de rekenmachine er soms zomaar 1 bij op.'],
       ['Vier draadjes vormen samen getal A. Elk draadje heeft een eigen waarde: 1, 2, 4 en 8.', 'Een draadje dat loshangt maakt van A een willekeurig getal.'],
       ['Vier draadjes vormen samen getal B, met dezelfde waarden.', 'Een draadje dat loshangt maakt van B een willekeurig getal.'],
-      ['De lampjes (LED\'s) van 1 en 2 laten de laagste twee plaatsen van de uitkomst zien. Elke uitgang krijgt een eigen stroomrem (weerstand).', 'Zonder deze lampjes mis je de 1 en de 2 in de uitkomst.'],
+      ['De lampjes (LED’s) van 1 en 2 laten de laagste twee plaatsen van de uitkomst zien. Elke uitgang krijgt een eigen stroomrem (weerstand).', 'Zonder deze lampjes mis je de 1 en de 2 in de uitkomst.'],
       ['De lampjes van 4, 8 en 16. Het rode lampje van 16 gaat aan als de uitkomst niet meer in vier lampjes past.', 'Zonder het lampje van 16 lijkt 8 + 8 nul te zijn.'],
       VOEDING,
     ],

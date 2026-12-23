@@ -52,7 +52,7 @@ export default bouwles({
   },
   uitleg: {
     intro: {
-      what: 'Je maakt een teller die vanzelf telt. Een computer gebruikt zo\'n teller om bij te houden bij welke stap van zijn programma hij is.',
+      what: 'Je maakt een teller die vanzelf telt. Een computer gebruikt zo’n teller om bij te houden bij welke stap van zijn programma hij is.',
       happens: 'Het gele lampje knippert. Bij elke tik telt de teller één op, en de vier groene lampjes laten het getal zien: 1, 2, 3 tot 15, en dan weer 0.',
       plan: ['Twee blokjes plaatsen en stroom geven.', 'De tikker bouwen, met het gele lampje.', 'De tik naar de teller brengen.', 'De pootjes van de teller vastzetten.', 'Vier lampjes voor het getal, en de voeding als laatste.'],
       learn: 'Je leert een getal aflezen uit vier lampjes en ontdekt hoe een computer met een teller zijn programmastappen bijhoudt.',
@@ -70,7 +70,7 @@ export default bouwles({
       ['Dit draadje brengt de tik naar de klok-ingang van de teller.', 'Zonder dit draadje hoort de teller de tik niet en blijft hij op 0.'],
       ['De teller heeft pootjes om te wissen, te laden en te tellen. Zo vastgezet telt hij gewoon door.', 'Staat het wis-pootje op min, dan blijft hij op 0. Staan de tel-pootjes op min, dan telt hij niet.'],
       ['De uitgangen van de teller zitten rechts. Deze draadjes brengen ze naar links, waar plaats is voor de lampjes.', 'Zonder deze draadjes zie je het getal niet.'],
-      ['De lampjes (LED\'s) van 1, 2, 4 en 8 laten het getal zien. Elk krijgt een eigen stroomrem (weerstand).', 'Zonder stroomrem vraagt een lampje te veel stroom van het blokje.'],
+      ['De lampjes (LED’s) van 1, 2, 4 en 8 laten het getal zien. Elk krijgt een eigen stroomrem (weerstand).', 'Zonder stroomrem vraagt een lampje te veel stroom van het blokje.'],
       VOEDING,
     ],
   },

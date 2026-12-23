@@ -33,7 +33,7 @@ export default bouwles({
     names: ['and', 'chip', 'pin', 'pulldown'],
     deeper: [
       { level: 1, h: 'Pootjes tellen', p: 'Leg het blokje met de inkeping van je af. Pootje 1 zit linksboven. Tel omlaag tot 7, steek over en tel aan de andere kant omhoog tot 14. Pootje 14 is plus, pootje 7 is min. Dat is bij bijna alle blokjes uit deze serie zo.' },
-      { level: 1, h: 'De waarheidstabel', p: 'A los en B los geeft nee. Alleen A geeft nee. Alleen B geeft nee. A en B samen geeft ja. Zo\'n lijstje van alle mogelijkheden heet een waarheidstabel.' },
+      { level: 1, h: 'De waarheidstabel', p: 'A los en B los geeft nee. Alleen A geeft nee. Alleen B geeft nee. A en B samen geeft ja. Zo’n lijstje van alle mogelijkheden heet een waarheidstabel.' },
       { level: 2, h: 'Voor de echte bouwer', p: 'Zet een condensator van 100 nF tussen pin 14 en pin 7, zo dicht mogelijk bij het blokje. Dat voorkomt vage storingen zodra je meer chips gebruikt.' },
       { level: 2, h: 'Waarom 1 kΩ voor de LED?', p: 'Een 74HC-uitgang is gemaakt voor ongeveer 4 milliampère. Met 1 kΩ loopt er (5 − 2) ÷ 1000 = 3 milliampère: genoeg om de LED te zien, veilig voor de chip.' },
     ],

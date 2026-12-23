@@ -73,7 +73,7 @@ export default les({
         ["De ontvanger vraagt het opnieuw", "The receiver asks for it again"],
         ["De hele foto is weg", "The whole photo is gone"],
         ["Er komt een gat in de foto", "A hole appears in the photo"],
-        ["Alleen de router kiest een ander nummer voor het pakketje", "Only the router changes the packet's number"]
+        ["Alleen de router kiest een ander nummer voor het pakketje", "Only the router changes the packet’s number"]
       ],
       a: 0,
       why: ["Aan het ontbrekende nummer ziet de ontvanger wat er mist.", "From the missing number the receiver sees what is missing."]

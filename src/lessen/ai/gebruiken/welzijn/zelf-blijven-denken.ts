@@ -33,7 +33,7 @@ export default les({
     {
       kop: ["AI als oefenmaatje", "AI as a practice partner"],
       tekst: ["Je kunt AI ook gebruiken om juist beter te worden. Laat hem vragen stellen over een onderwerp in plaats van het uit te leggen. Laat hem je uitleg nakijken: wat klopt er niet? Laat hem een oefenopgave maken op jouw niveau. Zo wordt AI een oefenmaatje dat je sterker maakt, in plaats van een hulpje dat het werk overneemt.", "You can also use AI precisely to get better. Have it ask questions about a subject instead of explaining it. Have it check your explanation: what is not right? Have it make a practice task at your level. That way AI becomes a practice partner that makes you stronger, instead of a helper that takes over the work."],
-      bouwer: ["Een goede vraag: \"stel me vijf vragen over dit hoofdstuk en vertel na elk antwoord wat er beter kon\".", "A good question: \"ask me five questions about this chapter and tell me after each answer what could be better\"."],
+      bouwer: ["Een goede vraag: ‘stel me vijf vragen over dit hoofdstuk en vertel na elk antwoord wat er beter kon’.", "A good question: ‘ask me five questions about this chapter and tell me after each answer what could be better’."],
       maker: ["Sommige chatbots hebben een speciale leerstand waarin ze niet het antwoord geven maar je met vragen verder helpen. Dat werkt zoals een goede bijlesdocent: uitleggen door te laten nadenken.", "Some chatbots have a special study mode in which they do not give the answer but help you on with questions. That works like a good tutor: explaining by making you think."]
     }
   ],
