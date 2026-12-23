@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.101",
+    "date": "2026-12-23",
+    "changes": [
+      "Op een kleine telefoon past de balk bovenaan weer precies op het scherm.",
+      "Je kunt in elke les met vragen nu één vraag overslaan met Sla over, of in één keer alle vragen met Sla alle vragen over. Aan het eind van de les kun je ze alsnog maken.",
+      "Ook bij Herhalen kun je een vraag overslaan. Die vraag komt een volgende keer terug."
+    ]
+  },
+  {
     "version": "1.100",
     "date": "2026-12-22",
     "changes": [
