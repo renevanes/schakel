@@ -9,27 +9,27 @@ export default theorie({
   kaarten: [
     {
       kop: ["Precies andersom", "Exactly the other way round"],
-      tekst: ["De NIET-poort (NOT) draait alles om. Gaat er 1 in, dan komt er 0 uit. Gaat er 0 in, dan komt er 1 uit.", "The NOT gate flips everything. Put 1 in and 0 comes out. Put 0 in and 1 comes out."],
+      tekst: ["De NIET-poort (NOT) draait alles om. Gaat er 1 in, dan komt er 0 uit. Gaat er 0 in, dan komt er 1 uit. Het is de enige poort met maar één ingang, dus er valt niets te vergelijken. Toch gebruik je hem overal: het lampje in de koelkast brandt juist als de deur níet dicht is, en een pauzeknop laat muziek stoppen die speelde.", "The NOT gate flips everything. Put 1 in and 0 comes out. Put 0 in and 1 comes out. It is the only gate with just one input, so there is nothing to compare. Yet you use it everywhere: the light in the fridge is on precisely when the door is not closed, and a pause button stops music that was playing."],
       proef: { t: "gate", g: "NOT" },
       opdracht: ["Laat het lampje uitgaan.", "Make the light go out."]
     },
     {
       kop: ["Het teken", "The symbol"],
-      tekst: ["Een driehoekje met een rondje aan de punt. Dat rondje betekent altijd: omgekeerd.", "A small triangle with a circle at the tip. That circle always means: flipped."]
+      tekst: ["Een driehoekje met een rondje aan de punt. Dat rondje betekent altijd: omgekeerd. Je ziet dat rondje later ook aan andere poorten zitten. Dan is er niets geheimzinnigs aan de hand: je neemt het gewone antwoord en draait het om. Laat je het rondje weg, dan blijft een driehoekje over dat het signaal alleen doorgeeft.", "A small triangle with a circle at the tip. That circle always means: flipped. You will also see that circle on other gates. There is nothing mysterious about it: you take the ordinary answer and turn it round. Leave out the circle, and what remains is a triangle that only passes the signal on."]
     },
     {
       kop: ["Hoe het werkt", "How it works"],
-      tekst: ["Een stroomdeurtje (transistor) staat naast het lampje. Gaat het deurtje open, dan neemt de stroom de kortere weg en gaat het lampje uit.", "A valve (transistor) sits beside the light. When the valve opens, the current takes the shorter path and the light goes out."]
+      tekst: ["Een stroomdeurtje (transistor) staat naast het lampje. Gaat het deurtje open, dan neemt de stroom de kortere weg en gaat het lampje uit. Bij een tuinslang met een gat gebeurt hetzelfde: het water loopt daar weg, en bij de sproeier komt niets meer. Doe je het gat dicht, dan spuit hij weer. Zo maakt een open deurtje van aan juist uit.", "A valve (transistor) sits beside the light. When the valve opens, the current takes the shorter path and the light goes out. The same happens with a garden hose with a hole in it: the water runs away there, and nothing reaches the sprinkler. Close the hole, and it sprays again. So an open valve turns on into off."]
     }
   ],
   voorbeelden: [
     {
       kop: ["Een voorbeeld: het nachtlampje", "An example: the night light"],
-      tekst: ["Het nachtlampje is een omkeerder. Licht is 1, maar dan moet het lampje uit: 0. Donker is 0, en dan gaat het lampje aan: 1. Wil je dat iets gebeurt als iets anders niet zo is, dan gebruik je NIET.", "The night light is an inverter. Light is 1, but then the light must be off: 0. Dark is 0, and then the light goes on: 1. If you want something to happen when something else is not so, you use NOT."]
+      tekst: ["Het nachtlampje is een omkeerder. Licht is 1, maar dan moet het lampje uit: 0. Donker is 0, en dan gaat het lampje aan: 1. Wil je dat iets gebeurt als iets anders niet zo is, dan gebruik je NIET. Let maar eens op zinnen met ‘niet’ erin: daar zit er vaak een in.", "The night light is an inverter. Light is 1, but then the light must be off: 0. Dark is 0, and then the light goes on: 1. If you want something to happen when something else is not so, you use NOT. Look out for sentences with ‘not’ in them: there is often one inside."]
     },
     {
       kop: ["Twee keer omdraaien", "Turning around twice"],
-      tekst: ["Zet je twee omkeerders achter elkaar, dan krijg je terug wat je erin stopte: 1 wordt 0 wordt weer 1. Dat lijkt nutteloos, maar zo maak je een zwak geworden signaal weer sterk en scherp.", "Put two inverters in a row and you get back what you put in: 1 becomes 0 becomes 1 again. That seems useless, but it makes a signal that has become weak strong and sharp again."]
+      tekst: ["Zet je twee omkeerders achter elkaar, dan krijg je terug wat je erin stopte: 1 wordt 0 wordt weer 1. Dat lijkt nutteloos, maar zo maak je een zwak geworden signaal weer sterk en scherp. Een lang draadje maakt een signaal een beetje slap, zoals een roep door een lange gang. Twee omkeerders roepen hem opnieuw, net zo hard als in het begin.", "Put two inverters in a row and you get back what you put in: 1 becomes 0 becomes 1 again. That seems useless, but it makes a signal that has become weak strong and sharp again. A long wire makes a signal a little weak, like a call down a long corridor. Two inverters call it out again, just as loud as at the start."]
     }
   ],
   vragen: [

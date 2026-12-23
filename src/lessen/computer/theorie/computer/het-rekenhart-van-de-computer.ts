@@ -9,25 +9,25 @@ export default theorie({
   kaarten: [
     {
       kop: ["Werkgetal en geheugen", "Working number and memory"],
-      tekst: ["Bij Plus rekent de computer: werkgetal plus het getal van een plek. De uitkomst gaat terug in het werkgetal.", "At Plus the computer calculates: working number plus the number from a place. The result goes back into the working number."]
+      tekst: ["Bij Plus rekent de computer: werkgetal plus het getal van een plek. De uitkomst gaat terug in het werkgetal. Het oude werkgetal ben je dan kwijt, want er is maar één plek voor. Doe je drie keer Plus achter elkaar, dan staat aan het eind dus de som van alles bij elkaar, zoals op een kassabon.", "At Plus the computer calculates: working number plus the number from a place. The result goes back into the working number. The old working number is then gone, because there is only one place for it. If you do Plus three times in a row, the sum of everything is there at the end, just as on a till receipt."]
     },
     {
       kop: ["Min is omgekeerd plus", "Minus is flipped plus"],
-      tekst: ["Voor Min draaien poortwachters elk bit van het getal om en komt er 1 bij. Dan geeft optellen precies het verschil.", "For Minus gatekeepers flip every bit of the number and add 1. Then adding gives exactly the difference."]
+      tekst: ["Voor Min draaien poortwachters elk bit van het getal om en komt er 1 bij. Dan geeft optellen precies het verschil. Zo is er maar één opteller nodig voor twee opdrachten. Dat scheelt onderdelen, en het gaat net zo snel. Een echte processor doet precies hetzelfde, alleen met veel meer bits tegelijk.", "For Minus gatekeepers flip every bit of the number and add 1. Then adding gives exactly the difference. So only one adder is needed for two instructions. That saves parts, and it is just as fast. A real processor does exactly the same, only with many more bits at once."]
     },
     {
       kop: ["Een kiezer voor het werkgetal", "A chooser for the working number"],
-      tekst: ["Bij Laad neemt het werkgetal de bus over, bij Plus en Min de som. Een kiezer laat het juiste getal door. Dat kiest het bit van de opdracht dat 32 waard is: Plus en Min hebben het, Laad niet.", "At Load the working number takes over the bus, at Plus and Minus the sum. A chooser lets the right number through. The bit of the instruction worth 32 decides: Plus and Minus have it, Load does not."]
+      tekst: ["Bij Laad neemt het werkgetal de bus over, bij Plus en Min de som. Een kiezer laat het juiste getal door. Dat kiest het bit van de opdracht dat 32 waard is: Plus en Min hebben het, Laad niet. Zonder die kiezer zouden twee blokjes tegelijk hun getal op dezelfde draadjes zetten.", "At Load the working number takes over the bus, at Plus and Minus the sum. A chooser lets the right number through. The bit of the instruction worth 32 decides: Plus and Minus have it, Load does not. Without that chooser two blocks would put their number on the same wires at the same time."]
     }
   ],
   voorbeelden: [
     {
       kop: ["Stap voor stap: 9 − 4", "Step by step: 9 − 4"],
-      tekst: ["4 is 0000 0100. Omdraaien geeft 1111 1011, plus 1 geeft 1111 1100. Optellen bij 9 geeft 1 0000 0101. De negende 1 valt weg en er blijft 5 over.", "4 is 0000 0100. Flipping gives 1111 1011, plus 1 gives 1111 1100. Adding to 9 gives 1 0000 0101. The ninth 1 falls off and 5 remains."]
+      tekst: ["4 is 0000 0100. Omdraaien geeft 1111 1011, plus 1 geeft 1111 1100. Optellen bij 9 geeft 1 0000 0101. De negende 1 valt weg en er blijft 5 over. Klopt het? Tel terug: 5 + 4 is weer 9. Die weggevallen 1 is geen fout, maar hoort bij de truc: hij vertelt zelfs dat het paste en dat er niets geleend hoefde te worden.", "4 is 0000 0100. Flipping gives 1111 1011, plus 1 gives 1111 1100. Adding to 9 gives 1 0000 0101. The ninth 1 falls off and 5 remains. Is it right? Count back: 5 + 4 is 9 again. That dropped 1 is no mistake but part of the trick: it even tells you that it fitted and that nothing had to be borrowed."]
     },
     {
       kop: ["Het bit van 32", "The bit worth 32"],
-      tekst: ["Laad is 16, Plus 32 en Min 48. In lampjes is de linker helft 0001, 0010 en 0011. Het lampje van 32 brandt bij Plus en Min, en niet bij Laad.", "Load is 16, Add 32 and Subtract 48. In lights the left half is 0001, 0010 and 0011. The light worth 32 is on for Add and Subtract, and not for Load."]
+      tekst: ["Laad is 16, Plus 32 en Min 48. In lampjes is de linker helft 0001, 0010 en 0011. Het lampje van 32 brandt bij Plus en Min, en niet bij Laad. De nummers zijn dus niet zomaar gekozen: wie ze bedacht, heeft ervoor gezorgd dat één lampje al genoeg vertelt. Zo zijn er minder draadjes en minder poorten nodig om te kiezen.", "Load is 16, Add 32 and Subtract 48. In lights the left half is 0001, 0010 and 0011. The light worth 32 is on for Add and Subtract, and not for Load. So the numbers were not chosen just like that: whoever devised them made sure that one light already tells enough. That way fewer wires and fewer gates are needed to choose."]
     }
   ],
   vragen: [

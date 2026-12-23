@@ -9,25 +9,25 @@ export default theorie({
   kaarten: [
     {
       kop: ["Ja als ze verschillen", "Yes when they differ"],
-      tekst: ["De poortwachter ANDERS (XOR) zegt 1 als A en B verschillend staan. Staan ze hetzelfde, allebei 0 of allebei 1, dan zegt hij 0.", "The XOR gatekeeper says 1 when A and B are different. When they are the same, both 0 or both 1, it says 0."]
+      tekst: ["De poortwachter ANDERS (XOR) zegt 1 als A en B verschillend staan. Staan ze hetzelfde, allebei 0 of allebei 1, dan zegt hij 0. De naam zegt dus precies wat hij doet: is er iets anders, dan ja. Je kunt hem gebruiken om twee dingen te vergelijken, zoals twee rijtjes bits. Komt er ergens een 1 uit, dan zijn ze niet gelijk.", "The XOR gatekeeper says 1 when A and B are different. When they are the same, both 0 or both 1, it says 0. It says yes to a difference. You can use it to compare two things, such as two rows of bits: put an XOR gate on each pair. If a 1 comes out anywhere, the rows are not the same, and you even see where."]
     },
     {
       kop: ["Twee schakelaars, één lamp", "Two switches, one light"],
-      tekst: ["Boven en onder aan de trap zit een schakelaar. Zet je er één om, dan verandert het antwoord altijd: van aan naar uit, of van uit naar aan.", "There is a switch at the top and at the bottom of the stairs. Flip one, and the answer always changes: from on to off, or from off to on."]
+      tekst: ["Boven en onder aan de trap zit een schakelaar. Zet je er één om, dan verandert het antwoord altijd: van aan naar uit, of van uit naar aan. Je hoeft dus niet te weten hoe de andere staat, en je loopt nooit in het donker naar boven. Bij een EN of een OF zou dat niet lukken: daar doet de ene knop soms niets, omdat de andere al beslist heeft.", "There is a switch at the top and at the bottom of the stairs. Flip one, and the answer always changes: from on to off, or from off to on. So you do not need to know how the other one is set, and you never walk upstairs in the dark. With an AND or an OR that would not work: there one button sometimes does nothing, because the other has already decided."]
     },
     {
       kop: ["Je ziet hem straks weer", "You will meet it again"],
-      tekst: ["ANDERS zit ook in elke opteller. Daar rekent hij het cijfer van de kolom uit. Onthoud hem dus goed.", "XOR is also inside every adder. There it works out the digit of the column. So remember it well."]
+      tekst: ["ANDERS zit ook in elke opteller. Daar rekent hij het cijfer van de kolom uit. Onthoud hem dus goed. Kijk maar: 0 + 1 is 1, en ze verschillen. 1 + 1 is 10: het cijfer in de kolom is 0, en ze zijn gelijk. Zo blijkt een poort die alleen vergelijkt ook te kunnen helpen bij het rekenen.", "XOR is also inside every adder. There it works out the digit of the column. So remember it well. Just look: 0 + 1 is 1, and they differ. 1 + 1 is 10: the digit in the column is 0, and they are the same. So a gate that only compares turns out to help with sums as well."]
     }
   ],
   voorbeelden: [
     {
       kop: ["Stap voor stap: de trap", "Step by step: the stairs"],
-      tekst: ["Beneden 0, boven 0: de lamp is uit. Zet beneden om: 1 en 0 verschillen, de lamp gaat aan. Zet boven ook om: 1 en 1 zijn gelijk, de lamp gaat uit. Elke keer omzetten verandert de lamp.", "Downstairs 0, upstairs 0: the lamp is off. Flip downstairs: 1 and 0 differ, the lamp goes on. Flip upstairs too: 1 and 1 are the same, the lamp goes off. Every flip changes the lamp."]
+      tekst: ["Beneden 0, boven 0: de lamp is uit. Zet beneden om: 1 en 0 verschillen, de lamp gaat aan. Zet boven ook om: 1 en 1 zijn gelijk, de lamp gaat uit. Elke keer omzetten verandert de lamp. Probeer ook eens andersom te beginnen, met de knop boven: het verhaal blijft hetzelfde.", "Downstairs 0, upstairs 0: the lamp is off. Flip downstairs: 1 and 0 differ, the lamp goes on. Flip upstairs too: 1 and 1 are the same, the lamp goes off. Every flip changes the lamp. Try starting the other way round too, with the switch upstairs: the story stays the same."]
     },
     {
       kop: ["Een geheimschrift", "A secret code"],
-      tekst: ["Neem het bericht 1010 en de geheime sleutel 0110. ANDERS per kolom geeft 1100: dat stuur je op. De ontvanger doet weer ANDERS met dezelfde sleutel en krijgt 1010 terug.", "Take the message 1010 and the secret key 0110. XOR per column gives 1100: that is what you send. The receiver does XOR again with the same key and gets 1010 back."]
+      tekst: ["Neem het bericht 1010 en de geheime sleutel 0110. ANDERS per kolom geeft 1100: dat stuur je op. De ontvanger doet weer ANDERS met dezelfde sleutel en krijgt 1010 terug. Wie de sleutel niet kent, ziet alleen 1100 en kan er niets van maken. Gebruik een sleutel wel maar één keer, anders verklap je te veel.", "Take the message 1010 and the secret key 0110. XOR per column gives 1100: that is what you send. The receiver does XOR again with the same key and gets 1010 back. Whoever does not know the key only sees 1100 and can make nothing of it. Do use a key only once, though, or you give too much away."]
     }
   ],
   vragen: [
