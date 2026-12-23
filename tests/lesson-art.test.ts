@@ -41,11 +41,15 @@ describe('de tekeningen bij de kijklessen', () => {
     }
   });
   it('maken geldige svg', () => {
+    const negatief: string[] = [];
     for (const k of lessonArtKeys()) for (let n = 0; n < k.cards; n++) {
       const html = lessonArt(k.slug, n);
       expect(html).not.toMatch(/NaN|undefined|,<|>,/);
+      // Een negatieve breedte, hoogte of straal geeft een fout in de browser (Site nakijken, 23 dec 2026).
+      if (/\b(width|height|r|rx|ry)="-/.test(html)) negatief.push(k.slug + ' kaart ' + n);
       expect((html.match(/<g\b/g) ?? []).length).toBe((html.match(/<\/g>/g) ?? []).length);
     }
+    expect(negatief).toEqual([]);
   });
   it('zetten tekst op een donkere chip in een lichte kleur', () => {
     const fout: string[] = [];

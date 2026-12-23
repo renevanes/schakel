@@ -1,8 +1,11 @@
 /** Tekeningen bij Hoe apparaten werken, deel Trein en spoor (29-19). Eén tekening per uitlegkaart, viewBox 240 × 120. */
 import { bij, fout, goed, kader, lijn, mens, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
 
-/** Een trein van opzij met de neus rechts; (x, y) is linksonder op de rails, w is de lengte. */
-const trein = (x: number, y: number, w = 80): string => pad('M' + x + ' ' + (y - 6) + 'v-26q0 -4 4 -4h' + (w - 18) + 'q10 0 14 22v8Z', 'part') + rij(3, (i) => vak(x + 8 + i * ((w - 24) / 3), y - 28, (w - 24) / 3 - 5, 9, 'chip')) + rij(4, (i) => rond(x + 10 + i * ((w - 22) / 3), y - 4, 4, 'chip'));
+/** Een trein van opzij met de neus rechts; (x, y) is linksonder op de rails, w is de lengte. Een korte trein heeft één raam en twee wielen. */
+const trein = (x: number, y: number, w = 80): string => {
+  const ramen = (w - 24) / 3 - 5 >= 2 ? 3 : 1, stap = (w - 24) / ramen, wielen = ramen === 3 ? 4 : 2;
+  return pad('M' + x + ' ' + (y - 6) + 'v-26q0 -4 4 -4h' + (w - 18) + 'q10 0 14 22v8Z', 'part') + rij(ramen, (i) => vak(x + 8 + i * stap, y - 28, stap - 5, 9, 'chip')) + rij(wielen, (i) => rond(x + 10 + i * ((w - 22) / (wielen - 1)), y - 4, 4, 'chip'));
+};
 /** Een stuk rails met dwarsliggers; (x, y) is de bovenkant. */
 const rails = (x: number, y: number, w: number): string => lijn(x, y, x + w, y, 'w thick') + rij(Math.floor(w / 16), (i) => lijn(x + 8 + i * 16, y + 2, x + 8 + i * 16, y + 7));
 /** Een lichtsein met drie lampen; brandt is 0 (groen), 1 (geel) of 2 (rood). */

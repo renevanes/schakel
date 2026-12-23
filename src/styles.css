@@ -1493,6 +1493,8 @@ fieldset.field-group .check { font-weight: 400; }
 .term-tile { display: grid; grid-template-columns: 72px 1fr; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; min-height: 56px; }
 .term-tile:hover { border-color: var(--brand); }
 .term-tile-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+/* Lange samenstellingen zoals Instrumentlandingssysteem breken af in plaats van buiten een smal scherm te vallen (Site nakijken, 23 dec 2026). */
+.term-tile-text b { overflow-wrap: break-word; hyphens: auto; }
 .term-tile small { color: var(--muted); }
 .term-tile-text > span { font-size: 0.875rem; color: var(--muted); }
 .term-tile-art { width: 72px; height: 40px; display: grid; place-items: center; border-radius: 8px; background: color-mix(in srgb, var(--brand) 8%, var(--surface)); overflow: hidden; }
