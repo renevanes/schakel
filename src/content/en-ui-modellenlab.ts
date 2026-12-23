@@ -659,4 +659,13 @@ export const UI_MODELLENLAB: Record<string, string> = {
   "Bij nieuwe tekeningen vergist het zich nog vaak. Train verder of neem meer neuronen.": "It still often gets new drawings wrong. Train further or use more neurons.",
   "Het kent zijn oefenvoorbeelden, maar op een andere plek herkent het een vorm niet. Elk puntje heeft een eigen gewicht, dus wat het links leerde, weet het rechts niet. Echte beeldmodellen schuiven daarom met een klein filter over het plaatje.": "It knows its practice examples, but does not recognise a shape in another place. Every dot has its own weight, so what it learned on the left it does not know on the right. That is why real image models slide a small filter across the picture.",
   "Het kent ook vormen op een andere plek. Teken er zelf een paar en kijk of dat zo blijft.": "It also knows shapes in another place. Draw a few yourself and see whether that holds.",
+  "Voorspelt: {naam}": "Predicts: {naam}",
+  "Hoe groot is de kans op: {naam}?": "How big is the chance of: {naam}?",
+  "De gewichten en extraatjes (bias) die het leerde": "The weights and biases it learned",
+  "de sigmoïde": "the sigmoid",
+  "eerst elke meting op een schaal van -1 tot 1": "first put every measurement on a scale from -1 to 1",
+  "Als programma": "As a program",
+  "Dit is je hele model als programma. Na het trainen blijft er alleen rekenen met vaste getallen over. Het werkt ook zonder Schakel en zonder internet.": "This is your whole model as a program. After training, all that is left is doing sums with fixed numbers. It also works without Schakel and without internet.",
+  "Plak dit in het Arduino-programma op je computer. In de seriële monitor zie je het antwoord van het voorbeeld.": "Paste this into the Arduino program on your computer. The serial monitor shows the answer for the example.",
+  "Plak dit in Thonny of een ander Python-programma. Op een Pico of ESP32 met MicroPython werkt het ook.": "Paste this into Thonny or another Python program. It also works on a Pico or ESP32 with MicroPython.",
 };

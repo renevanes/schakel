@@ -1,4 +1,5 @@
 /** Het Modellenlab, werkbank Een getal voorspellen: de vijf schermen. De rekenregels staan in modellenlab-core.ts. */
+import { codeGetal } from './modellenlab-code';
 import {
   MAX_KOLOMMEN, MAX_RIJEN, MIN_RIJEN, VOORBEELDEN, buiten, ernaast, gebrek, kwadraat, leeg, leegGetal, leer, leesLijst, oefenRijen, ontspoord,
   stapgroottes, toets, toetsRijen, uitgeleerd, uitkomst, vanVoorbeeld, vreemdeRij, zegt, type Getal, type Lijn,
@@ -202,6 +203,7 @@ function kap({ p, vak }: { p: Getal; vak: HTMLElement }): void {
     betekenis: (v) => (v.van < p.aan.length ? vul(t('Komt er 1 bij {in}, dan verandert {uit} met {n}.'), { in: esc(p.invoer[p.aan[v.van]]), uit: esc(p.uit), n: min(v.lees()) }) : vul(t('Dit is {uit} als links alles 0 is.'), { uit: esc(p.uit) })) +
       '<br><span class="ml-som">' + p.aan.map((k, i) => fmt(alle[nr][k], 3) + ' × ' + min(m.w[i])).join(' + ') + ' + ' + min(m.b) + ' = <b>' + min(zegt(m, alle[nr], p.aan)) + '</b></span> ' + t('Echt was het') + ' ' + fmt(alle[nr][y], 3) + '.',
     effect: () => { const nu = ernaast(m, t_, p.aan), top = Math.max(nu, eerst) || 1; return '<p class="ml-kop">' + vul(t('Gemiddeld ernaast bij de toets, in {uit}'), { uit: esc(p.uit) }) + '</p><ul class="ml-balken">' + balk(t('Zoals getraind'), eerst / top, mooi(eerst), 'oefen') + balk(t('Met jouw gewichten'), nu / top, mooi(nu), 'toets') + '</ul>'; },
+    code: () => codeGetal(p, m),
     ander: () => { nr = (nr + 1) % alle.length; },
   });
 }
