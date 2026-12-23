@@ -1,1 +1,0 @@
-In het Modellenlab leert een netwerk bewegingen herkennen: schud of draai je telefoon, of beweeg je muis of vinger in een vlak.

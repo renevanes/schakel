@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.110",
+    "date": "2026-12-23",
+    "changes": [
+      "In het Modellenlab leert een netwerk bewegingen herkennen: schud of draai je telefoon, of beweeg je muis of vinger in een vlak."
+    ]
+  },
+  {
     "version": "1.109",
     "date": "2026-12-23",
     "changes": [
