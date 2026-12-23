@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { KIJK_DATA } from '../src/content/kijk-index.gen';
 import { KIJK_LOAD } from '../src/content/kijk-index';
+import { THEORIE_DELEN } from '../src/lessen/computer/theorie';
 import { kaartTekst } from '../src/kaart-tekst';
 import { alineas } from '../src/leesbaar';
 
@@ -24,6 +25,8 @@ const MAX_SAMEN = 900;
  * Dat geldt voor alle paden, ook voor nieuwe lessen.
  */
 const MIN_UITGEBREID = { nl: 340, en: 300 };
+/** Een theoriekaart heeft vaak een proefje onder de tekst; daar mag de tekst iets korter zijn. */
+const MIN_THEORIE = { nl: 240, en: 230 };
 
 describe('uitleg vóór de vragen', () => {
   const lessons = KIJK_DATA.flatMap((c) => c.lessons);
@@ -51,6 +54,13 @@ describe('uitleg vóór de vragen', () => {
       for (const [taal, p] of [['nl', c.p[0]], ['en', c.p[1]]] as const) if (p.length < MIN_UITGEBREID[taal]) kort.push(l.slug + ':' + i + ' ' + taal + ' ' + p.length);
     });
     expect([...new Set(kort)]).toEqual([]);
+  });
+  it('geeft ook elke theoriekaart genoeg tekst', () => {
+    const kort: string[] = [];
+    for (const d of THEORIE_DELEN) for (const m of d.modules) [...m.kaarten, ...m.voorbeelden].forEach((k, i) => {
+      for (const [taal, p] of [['nl', k.tekst[0]], ['en', k.tekst[1]]] as const) if (p.length < MIN_THEORIE[taal]) kort.push(m.slug + ':' + i + ' ' + taal + ' ' + p.length);
+    });
+    expect(kort).toEqual([]);
   });
   it('toont bij een hoger niveau eerst de gewone tekst en dan de aanvulling, samen niet te lang', async () => {
     const lang: string[] = [];

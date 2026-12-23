@@ -9,27 +9,27 @@ export default theorie({
   kaarten: [
     {
       kop: ["Een bit in een emmertje", "A bit in a bucket"],
-      tekst: ["Je kunt een 1 ook bewaren als lading in een emmertje (condensator). Vol is 1, leeg is 0. Dat kost maar één stroomdeurtje per bit.", "You can also keep a 1 as charge in a bucket (capacitor). Full is 1, empty is 0. That costs just one valve per bit."],
+      tekst: ["Je kunt een 1 ook bewaren als lading in een emmertje (condensator). Vol is 1, leeg is 0. Dat kost maar één stroomdeurtje per bit. Omdat er zo weinig voor nodig is, passen er miljarden op een chip. Zo’n emmertje is wel onvoorstelbaar klein: er gaan maar een paar duizend elektronen in, en meer is er niet om het verschil tussen 1 en 0 te maken.", "You can also keep a 1 as charge in a bucket (capacitor). Full is 1, empty is 0. That costs just one valve per bit. Because so little is needed, billions fit on a chip. Such a bucket is unimaginably small, though: only some thousands of electrons go in, and there is nothing more to make the difference between 1 and 0."],
       proef: { t: "bucket" },
       opdracht: ["Kies de grootste stroomrem en kijk hoe lang het vollopen dan duurt.", "Pick the biggest brake and see how long filling up takes then."]
     },
     {
       kop: ["Het lekt", "It leaks"],
-      tekst: ["Een emmertje houdt zijn lading niet voor altijd vast. Via het stroomdeurtje en het materiaal eromheen loopt het langzaam leeg. Na een tijdje lees je een 0 waar een 1 stond.", "A bucket does not hold its charge forever. Through the valve and the material around it, it slowly drains. After a while you read a 0 where a 1 used to be."]
+      tekst: ["Een emmertje houdt zijn lading niet voor altijd vast. Via het stroomdeurtje en het materiaal eromheen loopt het langzaam leeg. Na een tijdje lees je een 0 waar een 1 stond. Dat gaat snel: al na een deel van een seconde kan het misgaan. Vandaar dat dit geheugen zonder stroom meteen vergeet, want er is dan niemand meer die bijvult.", "A bucket does not hold its charge forever. Through the valve and the material around it, it slowly drains. After a while you read a 0 where a 1 used to be. That goes quickly: after a fraction of a second it can already go wrong. That is why this memory forgets at once without power, because then there is nobody left to top it up."]
     },
     {
       kop: ["Verversen", "Refreshing"],
-      tekst: ["Daarom leest het werkgeheugen elk bit steeds opnieuw: is het emmertje boven de helft, dan vult het hem weer helemaal. Dat heet verversen (refresh), en het gebeurt vijftien keer per seconde.", "That is why working memory reads every bit again and again: if the bucket is above half, it fills it up completely. This is called refreshing, and it happens fifteen times a second."]
+      tekst: ["Daarom leest het werkgeheugen elk bit steeds opnieuw: is het emmertje boven de helft, dan vult het hem weer helemaal. Dat heet verversen (refresh), en het gebeurt vijftien keer per seconde. Het is als een jongleur met draaiende borden: elk bord krijgt op tijd weer een zetje.", "That is why working memory reads every bit again and again: if the bucket is above half, it fills it up completely. This is called refreshing, and it happens fifteen times a second. It is like a juggler with spinning plates: each plate gets another push in time."]
     }
   ],
   voorbeelden: [
     {
       kop: ["Reken mee: hoeveel emmertjes?", "Work it out: how many buckets?"],
-      tekst: ["Een laptop met 16 gigabyte werkgeheugen heeft zo’n 128 miljard emmertjes. Elk emmertje krijgt ongeveer elke 64 duizendste seconde een beurt om bijgevuld te worden. Dat is ruim vijftien keer per seconde.", "A laptop with 16 gigabytes of working memory has about 128 billion buckets. Each bucket gets a turn to be topped up about every 64 thousandths of a second. That is more than fifteen times per second."]
+      tekst: ["Een laptop met 16 gigabyte werkgeheugen heeft zo’n 128 miljard emmertjes. Elk emmertje krijgt ongeveer elke 64 duizendste seconde een beurt om bijgevuld te worden. Dat is ruim vijftien keer per seconde. De chip doet er steeds een hele rij van duizenden tegelijk, anders was hij nooit op tijd rond.", "A laptop with 16 gigabytes of working memory has about 128 billion buckets. Each bucket gets a turn to be topped up about every 64 thousandths of a second. That is more than fifteen times per second. The chip always does a whole row of thousands at a time, or it would never get round in time."]
     },
     {
       kop: ["Waarom dan toch emmertjes?", "Why buckets anyway?"],
-      tekst: ["Een bit als flipflop kost zes stroomdeurtjes, een bit als emmertje maar één deurtje en een emmertje. Zo past er veel meer werkgeheugen op een chip en is het goedkoper. Het verversen neem je op de koop toe.", "A bit as a flip-flop costs six valves, a bit as a bucket only one valve and a bucket. That way much more working memory fits on a chip and it is cheaper. You accept the refreshing as part of the deal."]
+      tekst: ["Een bit als flipflop kost zes stroomdeurtjes, een bit als emmertje maar één deurtje en een emmertje. Zo past er veel meer werkgeheugen op een chip en is het goedkoper. Het verversen neem je op de koop toe. Voor het kleine, supersnelle geheugen in de processor kiest men wel flipflops, omdat daar geen tijd is om te wachten.", "A bit as a flip-flop costs six valves, a bit as a bucket only one valve and a bucket. That way much more working memory fits on a chip and it is cheaper. You accept the refreshing as part of the deal. For the small, very fast memory in the processor people do choose flip-flops, because there is no time to wait there."]
     }
   ],
   vragen: [

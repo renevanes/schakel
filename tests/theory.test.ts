@@ -98,7 +98,7 @@ describe('de theorie-inhoud', () => {
   it('verwijst alleen naar bestaande bouwlessen, en houdt de uitleg kort', () => {
     for (const m of mods) {
       if (m.lesson) expect(nl.lessons.some((l) => l.slug === m.lesson), m.slug).toBe(true);
-      for (const c of m.cards) expect(c.p.split(' ').length, m.slug + ': ' + c.h).toBeLessThanOrEqual(40);
+      for (const c of m.cards) expect(c.p.split(' ').length, m.slug + ': ' + c.h).toBeLessThanOrEqual(95); // was 40; Rene wil meer tekst per scherm (23 dec 2026)
     }
   });
 });

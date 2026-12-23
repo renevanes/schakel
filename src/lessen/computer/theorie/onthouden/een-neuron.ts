@@ -9,25 +9,25 @@ export default theorie({
   kaarten: [
     {
       kop: ["Tellen in plaats van eisen", "Counting instead of demanding"],
-      tekst: ["Een EN-poort (AND) eist dat alle ingangen aan staan. Een neuron is losser: het telt hoeveel ingangen aan staan en zegt ja als het genoeg is. Genoeg heet de drempel.", "An AND gatekeeper demands that all inputs are on. A neuron is looser: it counts how many inputs are on and says yes when it is enough. Enough is called the threshold."]
+      tekst: ["Een EN-poort (AND) eist dat alle ingangen aan staan. Een neuron is losser: het telt hoeveel ingangen aan staan en zegt ja als het genoeg is. Genoeg heet de drempel. Een alarm mag bijvoorbeeld afgaan als twee van de drie sensoren iets zien. Met alleen poorten heb je daar een hele puzzel voor nodig, met een neuron zet je de drempel gewoon op 2.", "An AND gatekeeper demands that all inputs are on. A neuron is looser: it counts how many inputs are on and says yes when it is enough. Enough is called the threshold. An alarm may, for example, go off when two of the three sensors see something. With gates alone you need a whole puzzle for that, with a neuron you simply set the threshold to 2."]
     },
     {
       kop: ["Gewichten", "Weights"],
-      tekst: ["Elke ingang heeft een gewicht. Het neuron rekent ingang keer gewicht en telt alles op. Een gewicht van 2 telt dubbel, 0 telt niet mee.", "Every input has a weight. The neuron calculates input times weight and adds everything up. A weight of 2 counts double, 0 does not count."]
+      tekst: ["Elke ingang heeft een gewicht. Het neuron rekent ingang keer gewicht en telt alles op. Een gewicht van 2 telt dubbel, 0 telt niet mee. Zo kan een belangrijke ingang de doorslag geven, zoals de stem van een scheidsrechter meer telt dan die van een toeschouwer. Een gewicht onder nul kan ook: dan houdt die ingang het ja juist tegen.", "Every input has a weight. The neuron calculates input times weight and adds everything up. A weight of 2 counts double, 0 does not count. That way an important input can decide, just as a referee’s voice counts for more than a spectator’s. A weight below zero is possible too: then that input holds the yes back."]
     },
     {
       kop: ["Van neuron naar AI", "From neuron to AI"],
-      tekst: ["Een AI bestaat uit heel veel neuronen in lagen. De gewichten stelt niemand met de hand in: die leert de AI zelf van voorbeelden.", "An AI consists of a great many neurons in layers. Nobody sets the weights by hand: the AI learns them itself from examples."]
+      tekst: ["Een AI bestaat uit heel veel neuronen in lagen. De gewichten stelt niemand met de hand in: die leert de AI zelf van voorbeelden. Bij elke fout schuiven ze een klein beetje, net zolang tot de antwoorden kloppen. Eén neuron is dus heel simpel; het bijzondere ontstaat pas als er miljarden samenwerken.", "An AI consists of a great many neurons in layers. Nobody sets the weights by hand: the AI learns them itself from examples. With each mistake they shift a little, until the answers are right. So one neuron is very simple; the special part only arises when billions work together."]
     }
   ],
   voorbeelden: [
     {
       kop: ["Reken mee", "Work it out"],
-      tekst: ["Ingangen 1, 0 en 1, gewichten 2, 1 en 1, drempel 3. Reken: 1 × 2 + 0 × 1 + 1 × 1 = 3. Dat haalt de drempel, dus het neuron zegt ja.", "Inputs 1, 0 and 1, weights 2, 1 and 1, threshold 3. Work it out: 1 × 2 + 0 × 1 + 1 × 1 = 3. That reaches the threshold, so the neuron says yes."]
+      tekst: ["Ingangen 1, 0 en 1, gewichten 2, 1 en 1, drempel 3. Reken: 1 × 2 + 0 × 1 + 1 × 1 = 3. Dat haalt de drempel, dus het neuron zegt ja. Zou de eerste ingang uitgaan, dan blijft er maar 1 over en zegt het nee. De derde ingang alleen redt het dus niet, terwijl hij samen met de eerste precies genoeg is.", "Inputs 1, 0 and 1, weights 2, 1 and 1, threshold 3. Work it out: 1 × 2 + 0 × 1 + 1 × 1 = 3. That reaches the threshold, so the neuron says yes. If the first input went off, only 1 would be left and it says no. So the third input alone does not make it, while together with the first it is exactly enough."]
     },
     {
       kop: ["Een neuron kan EN en OF zijn", "A neuron can be AND and OR"],
-      tekst: ["Twee ingangen met gewicht 1. Met drempel 2 moeten ze allebei aan: dat is EN. Met drempel 1 is één genoeg: dat is OF. Alleen door de drempel te veranderen krijg je een andere poortwachter.", "Two inputs with weight 1. With threshold 2 both must be on: that is AND. With threshold 1 one is enough: that is OR. Just by changing the threshold you get a different gatekeeper."]
+      tekst: ["Twee ingangen met gewicht 1. Met drempel 2 moeten ze allebei aan: dat is EN. Met drempel 1 is één genoeg: dat is OF. Alleen door de drempel te veranderen krijg je een andere poortwachter. Je hoeft dus niets om te bouwen: één draai aan een knop is genoeg. ANDERS lukt zo niet, daar heb je meer neuronen voor nodig.", "Two inputs with weight 1. With threshold 2 both must be on: that is AND. With threshold 1 one is enough: that is OR. Just by changing the threshold you get a different gatekeeper. So you do not have to rebuild anything: one turn of a knob is enough. XOR cannot be done this way; for that you need more neurons."]
     }
   ],
   vragen: [
