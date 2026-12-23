@@ -32,7 +32,7 @@ export const genoeg = (p: Soort): boolean => aantal(p.stippen, 0) >= MIN_SOORT &
 
 /* ---------- Het netwerk ---------- */
 type Bouw = Pick<Soort, 'neuronen' | 'laag2'>;
-const sizes = ({ neuronen, laag2 }: Bouw): number[] => [2, ...(neuronen ? [neuronen] : []), ...(neuronen && laag2 ? [laag2] : []), 1];
+export const sizes = ({ neuronen, laag2 }: Bouw): number[] => [2, ...(neuronen ? [neuronen] : []), ...(neuronen && laag2 ? [laag2] : []), 1];
 const acts = (p: Bouw): 'sigmoid'[] => sizes(p).slice(1).map(() => 'sigmoid');
 export const begin = (p: Soort): Net => makeNet(sizes(p), acts(p), p.start);
 export const netVan = (p: Soort): Net => (p.m ? { sizes: sizes(p), acts: acts(p), w: p.m.w, b: p.m.b } : begin(p));

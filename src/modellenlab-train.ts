@@ -30,6 +30,8 @@ export interface Trainer {
   lijnNamen: [oefen: string, nieuw?: string]; lijnUitleg: string;
   /** Na welke stap de fout op nieuwe voorbeelden het kleinst was, als dat voorbij is. */
   best?: () => number | null; bestUitleg?: () => string; naarBest?: (n: number) => void;
+  /** Hoe het aantal parameters uit de gekozen lagen volgt; staat altijd in beeld bij de instellingen. */
+  bouw?: () => string;
   /** De keuzes van nu in een paar woorden, en de knoppen om ze te veranderen. */
   instel: () => [nu: string, knoppen: string];
   /** Verwerkt een tik op een keuze. Geeft de knop die daarna de aandacht krijgt. */
@@ -74,7 +76,7 @@ export function toonTrainen(b: Trainer): void {
   let blad = b.net?.eerst ? 3 : 0, stop = (): void => undefined, loopt = false, voor = b.moment(), van = b.n(), gezet = false;
   vak.innerHTML = '<div class="ml-train" data-train-bord><section class="card stack ml-stuur"><p class="ml-stap" role="status" data-fout></p><p data-say></p><div class="ml-knoppen"><button type="button" class="btn" data-train="1">' + icon('step') + t('Eén stap') + '</button><button type="button" class="btn primary" data-train="' + b.veel + '">' + icon('play') + b.veelNaam + '</button><button type="button" class="btn heel" data-best hidden>' + icon('back') + '<span></span></button><button type="button" class="btn heel" data-opnieuw>' + icon('undo') + t('Begin opnieuw') + '</button>' + (b.net ? '<button type="button" class="btn heel ml-wijd" data-toonnet></button>' : '') + '</div></section>' +
     '<div class="ml-rechts"><div class="ml-bladen" data-bladen></div><section class="card ml-instap" data-blad="2"><h2 data-stapkop></h2><p data-stapzin></p><ol class="ml-beats" data-beats></ol><p class="ml-daarna" data-daarna></p></section>' +
-    '<section class="card" data-blad="0"><h2>' + b.kan.naam + '</h2><div class="stack" data-kan></div></section><section class="card" data-blad="1"><h2>' + t('Zo daalt de fout') + '</h2><div class="ml-naast"><div data-lijn></div><p class="note" data-lijnuitleg></p></div></section>' + (b.net ? '<section class="stack ml-netblad" data-blad="3"></section>' : '') + '</div><section class="card stack ml-onder" data-blad="4"><p class="note">' + b.oefent + '</p><details class="fold ml-instel"><summary></summary><div class="stack" data-kies></div></details></section></div>';
+    '<section class="card" data-blad="0"><h2>' + b.kan.naam + '</h2><div class="stack" data-kan></div></section><section class="card" data-blad="1"><h2>' + t('Zo daalt de fout') + '</h2><div class="ml-naast"><div data-lijn></div><p class="note" data-lijnuitleg></p></div></section>' + (b.net ? '<section class="stack ml-netblad" data-blad="3"></section>' : '') + '</div><section class="card stack ml-onder" data-blad="4"><p class="note">' + b.oefent + '</p><div data-bouw></div><details class="fold ml-instel"><summary></summary><div class="stack" data-kies></div></details></section></div>';
   const q = <E extends HTMLElement>(s: string): E => vak.querySelector<E>('[data-' + s + ']')!, zet = (s: string, html: string): void => { const el = q(s); if (el.innerHTML !== html) el.innerHTML = html; };
   if (b.net) vak.querySelector('.ml-netblad')!.replaceChildren(b.net.el);
 
@@ -86,7 +88,7 @@ export function toonTrainen(b: Trainer): void {
     zet('bladen', tabs('toon', t('Bekijk'), volgorde.map(([, naam]) => naam), volgorde.findIndex(([nr]) => nr === blad)));
     if (b.net) zet('toonnet', net() ? icon('back') + t('Terug naar overzicht') : icon('eye') + t('Toon het netwerk'));
   };
-  const instel = (): void => { const [nu, knoppen] = b.instel(); vak.querySelector('.ml-instel summary')!.innerHTML = t('Instellingen') + ': ' + nu; zet('kies', knoppen); };
+  const instel = (): void => { const [nu, knoppen] = b.instel(); vak.querySelector('.ml-instel summary')!.innerHTML = t('Instellingen') + ': ' + nu; zet('kies', knoppen); if (b.bouw) zet('bouw', b.bouw()); };
   /** De vier dingen van een stap, met het voorbeeld van vóór de stap en het getal dat het meest verschoof. */
   const stap = (): void => {
     const na = b.moment(), n = b.n(), wie = gezet ? meestVerschoven(voor.getallen, na.getallen) : -1, [a, c] = wie < 0 ? ['', ''] : vanNaar(voor.getallen[wie], na.getallen[wie]), tal = fmt(na.getallen.length, 0);

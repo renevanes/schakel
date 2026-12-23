@@ -18,6 +18,8 @@ import { renderMeten, zetBronnen } from './modellenlab-meet';
 import { IDEEEN } from './modellenlab-meet-core';
 import { renderSpel } from './modellenlab-spel';
 import { renderTeken } from './modellenlab-teken';
+import { NEURONEN_T } from './modellenlab-teken-core';
+import { toonBouw } from './modellenlab-bouw';
 import { toonFouten, toonUitleg } from './modellenlab-uitleg';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -182,6 +184,12 @@ function uitleg(id: string, stap: Stap): void {
   if (stap === 'trainen') { view.innerHTML = '<section class="stack" data-vak></section>'; klaar(b, p, $('[data-vak]'), () => toonFouten(terug, b.fouten(p))); } else toonUitleg(terug, STAPNAAM()[stap], stap, b.uitleg(stap));
 }
 
+/** Hoe de lagen en parameters van dit model bepaald zijn. */
+function bouw(id: string): void {
+  const p = haal(id), lagen = p && bankVan(p).bouw?.(p);
+  if (lagen) toonBouw('#modellenlab/' + id + '/trainen', STAPNAAM().trainen, lagen); else location.replace('#modellenlab');
+}
+
 /** Een model van iemand anders: eerst proberen en zien wat het is, dan pas bewaren. */
 function bekijk(p: LabProject, terug: string, wie: string): void {
   const b = bankVan(p), kaart = (): string => kaartHtml([...b.kaart(p), ...(p.niet ? [[t('Gebruik het niet voor'), p.niet] as [string, string]] : [])]);
@@ -213,6 +221,7 @@ export function renderModellenlab(h: string): void {
   else if (id === 'nieuw') kiesBegin((BANKEN[wat as keyof typeof BANKEN] ?? GETAL) as unknown as Bank);
   else if (id === 'netwerk') toonKijknet(view, (p) => { const nr = nieuw(p); if (nr) location.hash = 'modellenlab/' + nr + '/trainen'; else $('[data-vol]').textContent = VOL(); });
   else if (id === 'spelen') renderSpel(view);
+  else if (id === 'tekenen' && wat?.startsWith('bouw-')) toonBouw('#modellenlab/tekenen', t('Tekeningen herkennen'), [25, NEURONEN_T.find((x) => x === Number(wat.slice(5))) ?? NEURONEN_T[1], 3]);
   else if (id === 'tekenen') renderTeken(view);
   else if (id === 'galerij') galerij(wat);
   else if (id === 'bewegen') renderBeweeg(view);
@@ -220,6 +229,7 @@ export function renderModellenlab(h: string): void {
   else if (id === 'proeven') renderProeven();
   else if (id === 'proef') renderProef(wat, (p) => { const nr = nieuw(p); if (nr) location.hash = 'modellenlab/' + nr + '/gegevens'; return nr ? '' : VOL(); });
   else if (wat === 'meten') meten(id);
+  else if (wat === 'bouw') bouw(id);
   else if (wat === 'logboek') logboek(id);
   else if (wat === 'motorkap' || wat === 'programma') motorkap(id, wat === 'programma');
   else if (wat?.startsWith('uitleg-')) uitleg(id, STAPPEN.find((s) => s === wat.slice(7)) ?? 'vraag');

@@ -2,11 +2,11 @@
 import { codeSoort } from './modellenlab-code';
 import { controle, getal } from './modellenlab-basis';
 import {
-  LAAG2, MAX_STIPPEN, MIN_SOORT, NEURONEN, SOORT_VOORBEELDEN, aantal, begin, bewaarNet, genoeg, goed, invoer, kans, leegSoort, netVan, samples, stap, toets, twijfelt, vanSoortVoorbeeld, verdeel,
+  LAAG2, MAX_STIPPEN, MIN_SOORT, NEURONEN, SOORT_VOORBEELDEN, aantal, begin, bewaarNet, genoeg, goed, invoer, kans, sizes, leegSoort, netVan, samples, stap, toets, twijfelt, vanSoortVoorbeeld, verdeel,
   type Soort, type Stip,
 } from './modellenlab-soort-core';
 import { copyNet, forward, lossOf, paramCount, type Net } from './ai-nn';
-import { deelScherm, MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
+import { deelScherm, MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, bouwRegel, chip, chips, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
 import { metPunt, toonTrainen, type FoutPunt } from './modellenlab-train';
 import { telling, toonNet, type Verbinding } from './modellenlab-kap';
 import { lijnenUitleg, toonNetwerk, type NetBron } from './modellenlab-net';
@@ -145,6 +145,7 @@ function stapTrainen({ p, vak, bewaar, kan }: Werk<Soort>, drie = false): void {
     kan: { naam: t('Wat het nu denkt'), teken: (vlak_) => { vlak_.innerHTML = vlak(p, d.oefen, net) + legenda(p); } },
     net: { el, teken: netwerk, eerst: drie },
     lijn: () => (lijn[lijn.length - 1][0] === n ? lijn : metPunt(lijn, [n, lossOf(net, data)])), lijnNamen: [t('Oefenvoorbeelden')], lijnUitleg: t('Na elke stap telt het netwerk op hoe ver alle antwoorden ernaast zaten. Hoe lager de lijn, hoe beter. Soms gaat hij eerst een stuk vlak en dan ineens omlaag.'),
+    bouw: () => bouwRegel(sizes({ neuronen: p.neuronen, laag2: p.laag2 }), location.hash.replace(/trainen.*$/, 'bouw')),
     instel: () => [vul(p.neuronen ? t('{n} neuronen, stap {m}') : t('geen neuronen, stap {m}'), { n: p.neuronen + (p.laag2 ? ' + ' + p.laag2 : ''), m: [t('Klein'), t('Middel'), t('Groot')][p.maat].toLowerCase() }),
       chips('neuronen', t('Neuronen in de verborgen laag'), NEURONEN.map((x, i) => chip('neuronen', i, x === p.neuronen, x ? String(x) : t('geen'))).join('')) +
       (p.neuronen ? chips('laag2', t('Neuronen in een tweede laag'), LAAG2.map((x, i) => chip('laag2', i, x === (p.laag2 ?? 0), x ? String(x) : t('geen'))).join('')) : '') +
@@ -254,7 +255,7 @@ export const SOORT: Bank<Soort> = {
     return [[t('Herkent'), p.soorten.join(', ')], [t('Kijkt naar'), p.assen.map((a) => a.naam).join(', ')],
       [t('Leerde van'), ([0, 1] as const).map((k) => aantal(o, k) + ' × ' + p.soorten[k]).join(', ')], ...(p.m ? [[t('Goed bij de toets'), procent(toets(p).toets)], [t('Oordeel'), OORDEEL_KORT()[toets(p).oordeel]]] as [string, string][] : [])];
   },
-  kap, fouten, uitleg: (s) => UITLEG[s],
+  kap, fouten, bouw: (p) => sizes({ neuronen: p.neuronen, laag2: p.laag2 }), uitleg: (s) => UITLEG[s],
   run: (p) => { const u = toets(p); return { i: [p.neuronen, p.maat, p.laag2 ?? 0], d: p.stippen.length, k: controle(p.stippen), n: p.m!.n, o: u.oefen, t: u.toets }; },
   instelling: (_, [neuronen, maat, laag2]) => [t('Neuronen in de verborgen laag') + ': ' + (neuronen || t('geen')), t('Grootte van de stap') + ': ' + ([t('Klein'), t('Middel'), t('Groot')][maat] ?? ''), t('Neuronen in een tweede laag') + ': ' + (laag2 || t('geen'))],
   score: { naam: () => t('Zoveel gaat er goed'), toon: procent, meer: true },

@@ -121,6 +121,8 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   '17-17': 'toy-models scaling-mono llm-biology',
   '17-18': 'attention lost-middle pagedattention',
   '17-19': 'nielsen d2l slp3',
+  '17-20': 'nielsen d2l gpt3',
+  '17-21': 'nielsen d2l tuning-playbook',
   /* AI bouwen en inzetten */
   '48': 'effective-agents hf-llm hai-index',
   '60-1': 'effective-agents ap-ai',
@@ -294,6 +296,11 @@ export const LES_BRONNEN: Record<string, string[]> = lijst({
   /* AI bouwen en inzetten */
   'ai-vak-finetunen': 'lora',
   'ai-vak-schaal-rekenwerk': 'chinchilla',
+  'ai-vorm-groot-model': 'gpt3',
+  'ai-maat-stap-voor-stap': 'tuning-playbook',
+  'ai-maat-neuron-erbij': 'net2net lora',
+  'ai-maat-weghalen': 'lottery',
+  'ai-maat-grote-modellen': 'chinchilla gpt3',
   'ai-vak-schaal-verdelen': 'megatron',
   'ai-vak-schaal-inzetten': 'pagedattention',
   'ai-vak-harnas-agents-die-samenwerken': 'multi-agent',

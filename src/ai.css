@@ -239,3 +239,9 @@ ul.ai-calc { list-style: none; padding-left: 0; }
 .groei-namen { display: flex; flex-wrap: wrap; gap: 6px; min-height: 96px; align-content: flex-start; }
 .groei-namen span { font: 700 17px var(--mono); padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 10px; height: fit-content; }
 .groei-namen .echt { border-color: #2e9e5b; } .groei-namen small { font: 400 12px var(--body); }
+/* De bouw van een netwerk en De juiste grootte vinden (ai-vorm.ts). */
+.vorm-net path { fill: none; } .vorm-net .plus { stroke: #2f74c4; } .vorm-net .min { stroke: #d9443a; }
+.vorm-net circle { stroke: var(--ink); stroke-width: 1.5; fill: var(--card, #fff); } .vorm-net .in { fill: #1f8a4c; } .vorm-net .uit { fill: #e0a800; }
+.vorm-getallen { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 6px; margin: 8px 0; }
+.vorm-getallen span { display: flex; flex-direction: column; padding: 4px 8px; border: 1.5px solid var(--line); border-radius: 8px; } .vorm-getallen small { font-size: 12px; } .vorm-getallen b { font-family: var(--mono); }
+@media (max-width: 600px) { .vorm-knoppen { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .vorm-knoppen .btn { min-width: 0; width: 100%; padding-inline: 8px; font-size: 14px; } .vorm-net, .groei-vlak { max-height: 190px; } .vorm-knoppen .btn:last-child:nth-child(odd) { grid-column: 1 / -1; } }

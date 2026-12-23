@@ -1,4 +1,5 @@
 /** Wat de schermen van alle werkbanken in het Modellenlab delen. */
+import { perLaag, telParameters } from './ai-vorm-core';
 import { icon } from './icons';
 import { MAX_NAAM, type Run } from './modellenlab-basis';
 import { fmt } from './ai-motor';
@@ -41,6 +42,8 @@ export interface Bank<P extends LabProject = LabProject> {
   /** Onder de motorkap van een getraind model: de getallen zelf. */
   kap: (w: { p: P; vak: HTMLElement }) => void;
   fouten: (p: P) => Fouten;
+  /** De lagen van het netwerk, als je die bij deze werkbank zelf kiest. */
+  bouw?: (p: P) => number[];
   /** Zet een getraind model klaar als dat tijd kost, en roept dan `dan` aan. In vak staat zolang hoe ver het is. */
   klaarzetten?: (p: P, vak: HTMLElement, dan: () => void) => void;
   /** Wat er bij deze werkbank bij een stap hoort; een extra zin boven de uitleg. */
@@ -55,6 +58,8 @@ export interface Bank<P extends LabProject = LabProject> {
 /** Een knop die aan of uit staat. tekst is al veilig gemaakt. */
 export const chip = (key: string, i: number, aan: boolean, tekst: string): string => '<button type="button" class="chip" data-' + key + '="' + i + '" aria-pressed="' + aan + '">' + tekst + '</button>';
 export const chips = (id: string, kop: string, inhoud: string): string => '<p class="ml-kop" id="ml-' + id + '">' + kop + '</p><div class="ai-words" role="group" aria-labelledby="ml-' + id + '">' + inhoud + '</div>';
+/** Onder de knoppen: hoe het aantal parameters uit de gekozen neuronen volgt. */
+export const bouwRegel = (lagen: readonly number[], href: string): string => '<p class="note ml-bouw">' + lagen.join(' → ') + ': ' + perLaag(lagen).map((l, i) => '(' + lagen[i] + ' × ' + lagen[i + 1] + ' + ' + l.drempels + ')').join(' + ') + ' = <b>' + vul(t('{n} parameters'), { n: telParameters(lagen) }) + '</b>. <a href="' + href + '">' + t('Hoe kies je dit?') + '</a></p>';
 /** Een rij tabjes over de hele breedte. */
 export const tabs = (key: string, kop: string, namen: readonly string[], aan: number): string => '<div class="ml-tabs" role="group" aria-label="' + kop + '" style="--t:' + namen.length + '">' + namen.map((x, i) => '<button type="button" data-' + key + '="' + i + '" aria-pressed="' + (i === aan) + '">' + x + '</button>').join('') + '</div>';
 /** Laat van een scherm één deel tegelijk zien. De delen staan er al, met data-luik. Geeft de functie waarmee je een ander deel kiest. */
