@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.126",
+    "date": "2026-12-23",
+    "changes": [
+      "De theorielessen van Computer bouwen hebben op elk scherm meer uitleg, met een vergelijking, een voorbeeld of een tweede som."
+    ]
+  },
+  {
     "version": "1.125",
     "date": "2026-12-23",
     "changes": [
