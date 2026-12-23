@@ -514,9 +514,7 @@ a.series-link { color: var(--brand); min-height: 32px; }
   .route-nav > h2, .route-nav > .route-hint { display: none; }
   .route-swipe { display: flex; align-items: center; gap: 4px; }
   .route-swipe .ic { width: 16px; height: 16px; }
-  .route-nav .pad-route { display: flex; gap: 8px; margin: 0; align-items: flex-start; }
-  .route-nav .route-row { height: auto; }
-  .route-nav .route-top b, .route-nav .route-sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .route-nav .pad-route { display: flex; gap: 8px; margin: 0; }
   .route-nav li { flex: none; width: min(240px, 72vw); scroll-snap-align: start; }
 }
 @media (min-width: 900px) {
