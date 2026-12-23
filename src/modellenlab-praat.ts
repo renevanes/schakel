@@ -6,6 +6,7 @@ import {
 } from './modellenlab-praat-core';
 import { aantalGetallen, kansenNa, lees, plekken, type Deel, type PraatNet } from './praat-net';
 import { MAX_UITLEG, OORDEEL_KORT, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
+import { praatNetSvg } from './modellenlab-net';
 import { fmt } from './ai-motor';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -200,7 +201,7 @@ const DELEN = (): Record<Deel, [naam: string, uitleg: string]> => ({
   terug: [t('Uitgang van de neuronen'), t('Brengt wat de neuronen vonden terug naar de rij getallen van het woord.')],
 });
 function kap({ p, vak }: { p: Praat; vak: HTMLElement }): void {
-  const l = net(p), heel = l.net.w, namen = DELEN(), delen = plekken(l.net), eerste = verdeelPraat(p).oefen; let blad = 0, vraag = eerste[eerste.length > 12 ? 8 : 0].vraag, nr = 1, uit = new Set<Deel>(), open: Deel = 'woord', plek: [number, number] | null = null;
+  const l = net(p), heel = l.net.w, namen = DELEN(), delen = plekken(l.net), eerste = verdeelPraat(p).oefen; let blad = 0, vraag = eerste[eerste.length > 12 ? 8 : 0].vraag, nr = 1, neuron = -1, uit = new Set<Deel>(), open: Deel = 'woord', plek: [number, number] | null = null;
   const q = <E extends Element>(s: string): E => vak.querySelector<E>(s)!;
   const woordVan = (k: number): string => (k === 0 ? t('onbekend') : k === 1 ? t('begin') : k === 2 ? t('einde') : l.lijst[k]);
   let woord = l.nummer.get(vraagWoorden(vraag).slice(-1)[0]) ?? 3;
@@ -215,6 +216,16 @@ function kap({ p, vak }: { p: Praat; vak: HTMLElement }): void {
       chips('stap', t('Woord van het antwoord'), stappen.map((x, i) => chip('stap', i, i === nr, esc(x))).join('')) +
       '<p class="ml-kop">' + vul(t('Hier keek het naar voor {w}'), { w: '<b>' + esc(stappen[nr]) + '</b>' }) + '</p><p class="ml-aandacht">' + code.map((c, s) => '<span style="--k:' + Math.round(rij[s] * 100) + '%">' + esc(s < z.start && c === 0 ? vw[s] : woordVan(c)) + '<small>' + procent(rij[s]) + '</small></span>').join('') + '</p>' +
       '<p class="ml-kop">' + t('Deze woorden kregen de meeste kans') + '</p><ul class="ml-balken">' + k.map(([i, v], j) => balk(esc(woordVan(i)), v, procent(v), j ? 'gok' : 'oefen')).join('') + '</ul>' + (z.onbekend.length ? '<p class="note">' + vul(t('Dit kent het model niet: {w}.'), { w: '<b>' + z.onbekend.map(esc).join(', ') + '</b>' }) + '</p>' : '');
+  }
+  function netwerk(): void {
+    const z = zeg(l, vraag), stappen = [...z.woorden, t('einde')], el = q<HTMLElement>('[data-blad]'); nr = Math.min(nr, stappen.length - 1);
+    const code = z.code.slice(0, z.start + nr + 1), maak = (n: number) => praatNetSvg(l.net, code, z.start, z.start + nr, n, woordVan, (el.clientWidth || 340) < 560 ? 340 : 660), D = 2 * l.net.d;
+    /* Begin bij het neuron dat het meest doorgeeft: daar valt iets te zien. */
+    if (neuron < 0) neuron = Array.from({ length: D }, (_, j) => maak(j).uit).reduce((b, v, j, a) => (v > a[b] ? j : b), 0);
+    const r = maak(neuron);
+    el.innerHTML = '<p>' + vul(t('Na de aandacht gaat elk woord door dit netwerk. Tussen Erin, Neuronen en Eruit zitten {n} gewichten. Je ziet alleen de lijnen die nu het zwaarst tellen.'), { n: fmt(2 * D * l.net.d, 0) }) + '</p>' + vraagVeld() + chips('stap', t('Woord van het antwoord'), stappen.map((x, i) => chip('stap', i, i === nr, esc(x))).join('')) + '<div data-praatnet>' + r.svg + '</div>' +
+      '<section class="card stack"><div class="row"><button type="button" class="btn icon-only" data-neuronop="-1" aria-label="' + t('Vorig neuron') + '">' + icon('back') + '</button><p class="ml-verb"><b>' + t('Neuron') + ' ' + (neuron + 1) + '</b></p><button type="button" class="btn icon-only" data-neuronop="1" aria-label="' + t('Volgend neuron') + '">' + icon('next') + '</button></div><p role="status">' + vul(r.uit > 0 ? t('Alles bij elkaar komt er {s} binnen. Dat is boven nul, dus het neuron geeft {u} door.') : t('Alles bij elkaar komt er {s} binnen. Dat is onder nul, dus het neuron geeft nu niets door.'), { s: '<b>' + fmt(r.som, 2) + '</b>', u: '<b>' + fmt(r.uit, 2) + '</b>' }) + '</p>' +
+      '<p class="ml-kop">' + t('Zijn vier zwaarste lijnen') + '</p><div class="ml-tabel"><table class="groei-tabel ml-log"><thead><tr><th>' + t('Van') + '</th><th>' + t('Gewicht') + '</th><th>' + t('Telt mee voor') + '</th></tr></thead><tbody>' + r.zwaar.map(([i, w, b]) => '<tr><td>' + t('Getal') + ' ' + (i + 1) + '</td><td>' + fmt(w, 2) + '</td><td>' + fmt(b, 2) + '</td></tr>').join('') + '</tbody></table></div></section>';
   }
   function woorden(): void {
     const { d } = l.net, r = (k: number): Float32Array => heel.subarray(k * d, (k + 1) * d), lengte = (x: Float32Array): number => Math.hypot(...x) || 1, a = r(woord), top = Math.max(...a.map(Math.abs));
@@ -235,17 +246,19 @@ function kap({ p, vak }: { p: Praat; vak: HTMLElement }): void {
     cel();
   }
   const teken = (focus?: string) => {
-    q('[data-kies]').innerHTML = chips('kap', t('Bekijk'), [t('Aandacht'), t('Woorden'), t('Onderdelen')].map((x, i) => chip('kap', i, i === blad, x)).join(''));
-    [aandacht, woorden, onderdelen][blad]();
+    q('[data-kies]').innerHTML = chips('kap', t('Bekijk'), [t('Aandacht'), t('Woorden'), t('Onderdelen'), t('Het netwerk')].map((x, i) => chip('kap', i, i === blad, x)).join(''));
+    [aandacht, woorden, onderdelen, netwerk][blad]();
     if (focus) vak.querySelector<HTMLElement>(focus)?.focus();
   };
   vak.innerHTML = '<div data-kies></div><div class="stack" data-blad></div>';
   vak.onsubmit = (e) => { e.preventDefault(); const v = q<HTMLInputElement>('[data-vraag]').value.trim(); if (vraagWoorden(v).length) { vraag = v; nr = 0; teken(); } };
   vak.onchange = (e) => { const s = e.target as HTMLSelectElement; if (s.dataset.woord !== undefined) { woord = +s.value; teken('[data-woord]'); } };
   vak.onclick = (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button'), raak = (e.target as Element).closest('[data-n]');
+    if (raak) { neuron = Number(raak.getAttribute('data-n')); teken(); }
     if (!b) return;
-    if (b.dataset.kap) { blad = +b.dataset.kap; teken('[data-kap="' + blad + '"]'); }
+    if (b.dataset.neuronop) { neuron = (neuron + Number(b.dataset.neuronop) + 2 * l.net.d) % (2 * l.net.d); teken('[data-neuronop="' + b.dataset.neuronop + '"]'); }
+    else if (b.dataset.kap) { blad = +b.dataset.kap; teken('[data-kap="' + blad + '"]'); }
     else if (b.dataset.stap) { nr = +b.dataset.stap; teken('[data-stap="' + nr + '"]'); }
     else if (b.dataset.open) { open = b.dataset.open as Deel; plek = null; teken('[data-open="' + open + '"]'); }
     else if (b.dataset.uit) { const d = b.dataset.uit as Deel; uit = new Set(uit); if (!uit.delete(d)) uit.add(d); teken('[data-uit="' + d + '"]'); }

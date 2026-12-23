@@ -24,7 +24,7 @@ export interface Proef {
 
 const w = lang === 'en' ? 1 : 0;
 const getalModel = (sleutel: string): Getal => vanVoorbeeld(VOORBEELDEN.find((v) => v.sleutel === sleutel)!, w);
-const soortModel = (sleutel: string): Soort => vanSoortVoorbeeld(SOORT_VOORBEELDEN.find((v) => v.sleutel === sleutel)!, w);
+const soortModel = (sleutel: string): Soort => ({ ...vanSoortVoorbeeld(SOORT_VOORBEELDEN.find((v) => v.sleutel === sleutel)!, w), neuronen: 0 });
 
 /* ---------- Rekenen ---------- */
 /** Een uitgeleerd model met zijn uitslag. */

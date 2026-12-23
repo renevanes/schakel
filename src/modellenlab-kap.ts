@@ -14,6 +14,8 @@ export interface NetKap {
   /** Wat elk bolletje nu doorgeeft. */
   waarden: () => number[][];
   uitleg: string;
+  /** Het hele netwerk als tekening, als het model er een heeft. Dit komt dan als eerste in beeld. */
+  netwerk?: (el: HTMLElement) => void;
   /** Wat de gekozen verbinding betekent, en hoe het bolletje waar hij aankomt rekent. */
   betekenis: (v: Verbinding) => string;
   /** Wat de verandering doet met het hele model. */
@@ -38,7 +40,7 @@ function tekening(k: NetKap, gekozen: number): string {
 }
 
 export function toonNet(vak: HTMLElement, k: NetKap): void {
-  const begin = k.verbindingen.map((v) => v.lees()); let nu = 0, lijst = false;
+  const begin = k.verbindingen.map((v) => v.lees()); let nu = 0, blad = k.netwerk ? 2 : 0;
   vak.innerHTML = '<div data-kies></div><div data-deel></div>';
   const deel = vak.querySelector<HTMLElement>('[data-deel]')!;
   const verfris = () => {
@@ -52,8 +54,9 @@ export function toonNet(vak: HTMLElement, k: NetKap): void {
   };
   const schuif = () => { const v = k.verbindingen[nu], r = deel.querySelector<HTMLInputElement>('[data-schuif]')!; r.min = String(begin[nu] - v.ruim); r.max = String(begin[nu] + v.ruim); r.step = String(v.ruim / 100); r.value = String(v.lees()); };
   const teken = () => {
-    vak.querySelector('[data-kies]')!.innerHTML = chips('kap', t('Bekijk'), chip('kap', 0, !lijst, t('Tekening')) + chip('kap', 1, lijst, t('Alle getallen')));
-    if (lijst) {
+    vak.querySelector('[data-kies]')!.innerHTML = chips('kap', t('Bekijk'), (k.netwerk ? chip('kap', 2, blad === 2, t('Het netwerk')) : '') + chip('kap', 0, !blad, k.netwerk ? t('Zelf schuiven') : t('Tekening')) + chip('kap', 1, blad === 1, t('Alle getallen')));
+    if (blad === 2) { k.netwerk!(deel); return; }
+    if (blad) {
       deel.innerHTML = '<div class="ml-tabel"><table class="groei-tabel ml-log"><thead><tr><th>' + t('Verbinding') + '</th><th>' + t('Gewicht') + '</th></tr></thead><tbody>' + k.verbindingen.map((v) => '<tr><td>' + esc(pijl(k, v)) + '</td><td>' + mooi(v.lees()) + '</td></tr>').join('') + '</tbody></table></div><p class="note">' + t('Een verbinding vanaf Vast getal is een extraatje (bias): dat telt altijd mee, wat je ook invult.') + '</p>';
       return;
     }
@@ -67,7 +70,7 @@ export function toonNet(vak: HTMLElement, k: NetKap): void {
   vak.onclick = (e) => {
     const lijn = (e.target as Element).closest<SVGElement>('[data-v]'), b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (lijn) { nu = Number(lijn.getAttribute('data-v')); schuif(); verfris(); }
-    else if (b?.dataset.kap) { lijst = b.dataset.kap === '1'; teken(); vak.querySelector<HTMLElement>('[data-kap="' + b.dataset.kap + '"]')!.focus(); }
+    else if (b?.dataset.kap) { blad = Number(b.dataset.kap); teken(); vak.querySelector<HTMLElement>('[data-kap="' + b.dataset.kap + '"]')!.focus(); }
     else if (b?.dataset.schuifop) { nu = (nu + Number(b.dataset.schuifop) + begin.length) % begin.length; schuif(); verfris(); }
     else if (b?.dataset.herstel !== undefined) { k.verbindingen.forEach((v, i) => v.zet(begin[i])); schuif(); verfris(); }
     else if (b?.dataset.ander !== undefined) { k.ander(); verfris(); }

@@ -8,7 +8,7 @@ import { STAPPEN, esc, kaartHtml, vul, type Bank, type Stap } from './modellenla
 import { GETAL } from './modellenlab-getal';
 import { NAAM } from './modellenlab-naam';
 import { PRAAT } from './modellenlab-praat';
-import { SOORT } from './modellenlab-soort';
+import { SOORT, toonKijknet } from './modellenlab-soort';
 import { inpakken, uitpakken, type LabProject } from './modellenlab-pak';
 import { renderProef, renderProeven } from './modellenlab-proef';
 import { toonFouten, toonUitleg } from './modellenlab-uitleg';
@@ -47,9 +47,9 @@ function overzicht(): void {
   const teken = () => {
     const mijn = alle();
     view.innerHTML = '<a class="back" href="#pad-ai">' + t('← Hoe AI werkt') + '</a><section class="stack"><h1>' + t('Modellenlab') + '</h1><p class="lead">' + t('Maak een model met je eigen gegevens. Je traint het, toetst het en gebruikt het daarna zelf.') + '</p>' +
-      '<h2>' + t('Wat wil je maken?') + '</h2><ul class="tiles">' +
+      '<h2>' + t('Kijk eerst rond') + '</h2><ul class="tiles">' + tegel('#modellenlab/netwerk', 'netwerk', t('Kijk in een neuraal netwerk'), t('Zie de neuronen, gewichten en parameters terwijl het leert')) + tegel('#modellenlab/proeven', 'test', t('Acht korte proeven'), t('Voorspel eerst zelf wat er gebeurt')) + '</ul><h2>' + t('Wat wil je maken?') + '</h2><ul class="tiles">' +
       Object.entries(BANKEN).map(([k, b]) => tegel('#modellenlab/nieuw/' + k, b.icoon, b.titel(), b.sub())).join('') +
-      tegel('#ai-eindproject?stap=probeer', 'bouwen', t('Tekeningen herkennen'), t('Een netwerk dat jouw tekeningen uit elkaar houdt')) + '</ul><h2>' + t('Of begin met een proef') + '</h2><ul class="tiles">' + tegel('#modellenlab/proeven', 'test', t('Acht korte proeven'), t('Voorspel eerst zelf wat er gebeurt')) + '</ul></section>' +
+      tegel('#ai-eindproject?stap=probeer', 'bouwen', t('Tekeningen herkennen'), t('Een netwerk dat jouw tekeningen uit elkaar houdt')) + '</ul></section>' +
       '<section class="stack"' + (mijn.length || weg ? '' : ' hidden') + '><h2>' + t('Jouw modellen') + '</h2><ul class="ml-mijn">' +
       mijn.map(([id, p]) => '<li><a href="#modellenlab/' + id + '/' + (p.m ? 'gebruiken' : 'vraag') + '"><b>' + esc(titelVan(p)) + '</b><small>' + (p.m ? t('Getraind') : t('Nog niet getraind')) + ' · ' + bankVan(p).omvang(p) + '</small></a><button type="button" class="btn icon-only" data-weg="' + id + '" aria-label="' + t('Haal weg') + ': ' + esc(titelVan(p)) + '">' + icon('trash') + '</button></li>').join('') + '</ul>' +
       (weg ? '<p role="status">' + t('Weggehaald.') + ' <button type="button" class="btn" data-terug>' + icon('undo') + t('Zet terug') + '</button></p>' : '') + '</section>' +
@@ -159,6 +159,7 @@ export function renderModellenlab(h: string): void {
   const [, id, wat] = h.split('/');
   if (!id) overzicht();
   else if (id === 'nieuw') kiesBegin((BANKEN[wat as keyof typeof BANKEN] ?? GETAL) as unknown as Bank);
+  else if (id === 'netwerk') toonKijknet(view, (p) => { const nr = nieuw(p); if (nr) location.hash = 'modellenlab/' + nr + '/trainen'; else $('[data-vol]').textContent = VOL(); });
   else if (id === 'proeven') renderProeven();
   else if (id === 'proef') renderProef(wat, (p) => { const nr = nieuw(p); if (nr) location.hash = 'modellenlab/' + nr + '/gegevens'; return nr ? '' : VOL(); });
   else if (wat === 'logboek') logboek(id);
