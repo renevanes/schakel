@@ -9,7 +9,7 @@ export default les({
     {
       kop: ["Een kompas naast een draad", "A compass next to a wire"],
       tekst: ["Leg een kompas naast een draad en zet er stroom op. De naald draait opzij. Zet de stroom uit, en hij draait terug. De stroom in de draad maakt dus een magneetveld, net als een magneet.", "Put a compass next to a wire and switch on the current. The needle turns aside. Switch the current off, and it turns back. So the current in the wire makes a magnetic field, just like a magnet."],
-      bouwer: ["Het veld loopt in cirkels rond de draad. Keer je de stroom om, dan draait het veld ook om, en wijst de naald de andere kant op.", "The field runs in circles around the wire. Reverse the current, and the field reverses too, and the needle points the other way."],
+      heel: ['bouwer'], bouwer: ["Het veld loopt in cirkels rond de draad. Keer je de stroom om, dan draait het veld ook om, en wijst de naald de andere kant op.", "The field runs in circles around the wire. Reverse the current, and the field reverses too, and the needle points the other way."],
       maker: ["Hans Christian Ørsted zag dit in 1820 tijdens een college, bij toeval. Het was de eerste keer dat iemand zag dat elektriciteit en magnetisme bij elkaar horen.", "Hans Christian Ørsted saw this in 1820 during a lecture, by accident. It was the first time anyone saw that electricity and magnetism belong together."]
     },
     {

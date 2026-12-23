@@ -7,6 +7,7 @@ import { libraryItems, termWords, type LibItem } from './bibliotheek-core';
 import { plain } from './buddy-knowledge';
 import type { Content } from './content/types';
 import { lang } from './i18n';
+import { kaartTekst } from './kaart-tekst';
 import { readLessonAddress } from './lesson-links';
 import { codeSet, kijkLesson, kijkOf, loadKijk } from './paths';
 import type { Level } from './levels';
@@ -51,8 +52,7 @@ export async function lesTekst(c: Content, hash: string, level: Level): Promise<
   if (chapter) {
     await loadKijk([chapter.mod]);
     const l = kijkLesson(base)!;
-    const text = (x: (typeof l.cards)[number]) => (level === 'maker' ? x.levels?.maker ?? x.levels?.bouwer : level === 'bouwer' ? x.levels?.bouwer : undefined) ?? x.p;
-    return [P(l.title[k]) + '. ' + P(l.goal[k]), ...l.cards.map((x, n) => (k ? 'Card ' : 'Kaart ') + (n + 1) + ' · ' + P(x.h[k]) + ': ' + P(text(x)[k])), P(l.learn[k])].join('\n');
+    return [P(l.title[k]) + '. ' + P(l.goal[k]), ...l.cards.map((x, n) => (k ? 'Card ' : 'Kaart ') + (n + 1) + ' · ' + P(x.h[k]) + ': ' + P(kaartTekst(x, level)[k])), P(l.learn[k])].join('\n');
   }
   const slug = /^code-(.+)$/.exec(base)?.[1], code = slug && codeSet('maken').lessons.find((x) => x.slug === slug);
   return code ? [P(code.title[k]) + '. ' + P(code.goal[k]), P(code.what[k]), ...code.steps.map((s) => P(s.text[k])), P(code.learn[k])].join('\n') : '';

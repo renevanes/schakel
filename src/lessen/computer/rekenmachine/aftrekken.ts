@@ -9,7 +9,7 @@ export default les({
     {
       kop: ["Weghalen per kolom", "Taking away per column"],
       tekst: ["1 − 0 = 1, 1 − 1 = 0 en 0 − 0 = 0. Dat is makkelijk. Alleen 0 − 1 lukt niet zomaar. Dan leen je bij de buurman links, net als op papier. Hoe dat werkt, zie je zo.", "1 − 0 = 1, 1 − 1 = 0 and 0 − 0 = 0. That is easy. Only 0 − 1 does not work just like that. Then you borrow from the neighbour on the left, just like on paper. You will see how that works in a moment."],
-      bouwer: ["Aftrekken gaat ook per bit, van rechts naar links. 1 − 0 = 1, 1 − 1 = 0 en 0 − 0 = 0. Alleen 0 − 1 vraagt om lenen (borrow).", "Subtracting also works per bit, from right to left. 1 − 0 = 1, 1 − 1 = 0 and 0 − 0 = 0. Only 0 − 1 needs borrowing."],
+      heel: ['bouwer'], bouwer: ["Aftrekken gaat ook per bit, van rechts naar links. 1 − 0 = 1, 1 − 1 = 0 en 0 − 0 = 0. Alleen 0 − 1 vraagt om lenen (borrow).", "Subtracting also works per bit, from right to left. 1 − 0 = 1, 1 − 1 = 0 and 0 − 0 = 0. Only 0 − 1 needs borrowing."],
       maker: ["Per kolom: D = A ⊕ B ⊕ Bᵢₙ en Bₒᵤₜ = ¬A·B + Bᵢₙ·¬(A ⊕ B). Dat is een volle aftrekker (full subtractor), het spiegelbeeld van de volle opteller.", "Per column: D = A ⊕ B ⊕ Bᵢₙ and Bₒᵤₜ = ¬A·B + Bᵢₙ·¬(A ⊕ B). That is a full subtractor, the mirror image of the full adder."]
     },
     {

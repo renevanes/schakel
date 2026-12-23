@@ -27,7 +27,7 @@ export default les({
     {
       kop: ["Splitsen is ook recursie", "Splitting is recursion too"],
       tekst: ["Sorteren door te splitsen en samen te voegen is ook recursie: sorteer elke helft op dezelfde manier, tot een helft maar één getal heeft. Ook mappen in mappen op je laptop worden zo doorzocht.", "Sorting by splitting and merging is recursion too: sort each half in the same way, until a half has only one number. Folders inside folders on your laptop are searched like this too."],
-      bouwer: ["Verdeel-en-heers algoritmes zoals merge sort zijn recursief: splits, los de delen op dezelfde manier op, voeg samen.", "Divide-and-conquer algorithms like merge sort are recursive: split, solve the parts the same way, combine."],
+      heel: ['bouwer'], bouwer: ["Verdeel-en-heers algoritmes zoals merge sort zijn recursief: splits, los de delen op dezelfde manier op, voeg samen.", "Divide-and-conquer algorithms like merge sort are recursive: split, solve the parts the same way, combine."],
       maker: ["Het hoofdtheorema (master theorem) geeft de looptijd van zulke recursies: T(n) = 2T(n/2) + n is O(n log n). Bomen, zoals mappen en webpagina’s, loop je natuurlijk recursief af (diepte-eerst).", "The master theorem gives the running time of such recursions: T(n) = 2T(n/2) + n is O(n log n). Trees, such as folders and web pages, are naturally walked recursively (depth-first)."]
     },
     {

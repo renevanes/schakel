@@ -15,7 +15,7 @@ export default les({
     {
       kop: ["Een controlebit", "A check bit"],
       tekst: ["Een eenvoudige truc: tel de enen en zet er één bit bij zodat het aantal enen altijd even is. Dat extra bit heet het controlebit (pariteitsbit). Komt er een oneven aantal enen aan, dan weet de ontvanger: hier is iets omgevallen.", "A simple trick: count the ones and add one bit so the number of ones is always even. That extra bit is called the check bit (parity bit). If an odd number of ones arrives, the receiver knows: something flipped here."],
-      bouwer: ["Een pariteitsbit is de ANDERS (XOR) van alle databits. Klopt de pariteit niet, dan is er een oneven aantal bits omgevallen.", "A parity bit is the XOR of all data bits. If the parity does not match, an odd number of bits flipped."],
+      heel: ['maker'], bouwer: ["Een pariteitsbit is de ANDERS (XOR) van alle databits. Klopt de pariteit niet, dan is er een oneven aantal bits omgevallen.", "A parity bit is the XOR of all data bits. If the parity does not match, an odd number of bits flipped."],
       maker: ["Even pariteit detecteert elk oneven foutpatroon maar geen enkel even foutpatroon: twee omgevallen bits ziet hij niet. Een CRC is een sterkere controle die ook rijen fouten vindt.", "Even parity detects every odd error pattern but no even one: it does not see two flipped bits. A CRC is a stronger check that also finds bursts of errors."]
     },
     {

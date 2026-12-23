@@ -15,7 +15,7 @@ export default les({
     {
       kop: ["Samenpersen maakt heet", "Compressing makes hot"],
       tekst: ["Pomp je een fietsband op, dan wordt de pomp warm. Samengeperst gas wordt heet. In een koelkast zit een pompje dat een speciaal gas samenperst. Het hete gas gaat door de buizen achterop, en geeft daar zijn warmte af aan de keuken.", "Pump up a bicycle tyre, and the pump gets warm. Compressed gas gets hot. A fridge has a little pump that compresses a special gas. The hot gas goes through the pipes at the back, and gives its heat to the kitchen there."],
-      bouwer: ["Dat pompje heet de compressor; je hoort hem af en toe zoemen. Terwijl het gas afkoelt in de buizen achterop, wordt het een vloeistof, en geeft het nog meer warmte af.", "That little pump is called the compressor; you hear it hum now and then. As the gas cools in the pipes at the back, it becomes a liquid, and gives off even more heat."],
+      heel: ['bouwer'], bouwer: ["Dat pompje heet de compressor; je hoort hem af en toe zoemen. Terwijl het gas afkoelt in de buizen achterop, wordt het een vloeistof, en geeft het nog meer warmte af.", "That little pump is called the compressor; you hear it hum now and then. As the gas cools in the pipes at the back, it becomes a liquid, and gives off even more heat."],
       maker: ["Het gas heet het koudemiddel. Het is gekozen omdat het bij een handige druk en temperatuur van gas naar vloeistof gaat. Oude koudemiddelen tastten de ozonlaag aan en zijn verboden; nu wordt vaak isobutaan gebruikt.", "The gas is called the refrigerant. It is chosen because it turns from gas to liquid at a handy pressure and temperature. Old refrigerants damaged the ozone layer and are banned; now isobutane is often used."]
     },
     {

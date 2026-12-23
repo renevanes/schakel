@@ -27,7 +27,7 @@ export default les({
     {
       kop: ["Een voorbeeld: 11 maken", "An example: making 11"],
       tekst: ["Wil je 11 maken met vier lampjes, begin dan bij het grootste. Past 8? Ja: lampje 8 aan, er blijft 3 over. Past 4? Nee. Past 2? Ja, er blijft 1 over. Past 1? Ja. Dus branden 8, 2 en 1: aan, uit, aan, aan. Dat schrijf je als 1011.", "If you want to make 11 with four lights, start with the biggest. Does 8 fit? Yes: light 8 on, 3 is left. Does 4 fit? No. Does 2 fit? Yes, 1 is left. Does 1 fit? Yes. So 8, 2 and 1 shine: on, off, on, on. You write that as 1011."],
-      bouwer: ["Zo maak je van een gewoon getal een binair getal: neem steeds het grootste lampje dat nog past. Andersom tel je de waarden op van de lampjes die branden: 8 + 2 + 1 = 11.", "That is how you turn an ordinary number into a binary number: always take the biggest light that still fits. The other way round, you add the values of the lights that shine: 8 + 2 + 1 = 11."],
+      heel: ['bouwer'], bouwer: ["Zo maak je van een gewoon getal een binair getal: neem steeds het grootste lampje dat nog past. Andersom tel je de waarden op van de lampjes die branden: 8 + 2 + 1 = 11.", "That is how you turn an ordinary number into a binary number: always take the biggest light that still fits. The other way round, you add the values of the lights that shine: 8 + 2 + 1 = 11."],
       maker: ["Je kunt ook steeds door 2 delen en de rest opschrijven: 11 is 5 rest 1, 5 is 2 rest 1, 2 is 1 rest 0, en 1 is 0 rest 1. Lees de resten van onder naar boven, en je hebt 1011.", "You can also keep dividing by 2 and write down the remainder: 11 is 5 remainder 1, 5 is 2 remainder 1, 2 is 1 remainder 0, and 1 is 0 remainder 1. Read the remainders from bottom to top, and you have 1011."]
     },
     {

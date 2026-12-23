@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { KIJK_DATA } from '../src/content/kijk-index.gen';
 import { KIJK_LOAD } from '../src/content/kijk-index';
+import { kaartTekst } from '../src/kaart-tekst';
+import { alineas } from '../src/leesbaar';
 
 /*
  * Meer uitleg vóór de vragen (wens Rene, 18 dec 2026): elke kijkles heeft minstens vijf uitlegschermen,
@@ -15,6 +17,14 @@ const MIN_TEKENS = { nl: 150, en: 130 };
  * Een kaart is in elk niveau hooguit zoveel tekens, zodat hij met zijn tekening op een klein scherm te overzien blijft.
  */
 const MAX_TEKENS = 600;
+/** Een aanvulling voor een niveau staat onder de gewone tekst (kaart-tekst.ts): samen hooguit zoveel tekens. */
+const MAX_SAMEN = 900;
+/**
+ * Genoeg tekst per scherm (wens Rene, 23 dec 2026): de gewone tekst van een kaart is hier minstens zo lang.
+ * De paden komen er één voor één bij; nieuwe lessen houden zich er meteen aan.
+ */
+const MIN_UITGEBREID = { nl: 340, en: 300 };
+const UITGEBREID = /^(wis|verhaal-wiskunde)-/;
 
 describe('uitleg vóór de vragen', () => {
   const lessons = KIJK_DATA.flatMap((c) => c.lessons);
@@ -34,6 +44,29 @@ describe('uitleg vóór de vragen', () => {
     for (const load of Object.values(KIJK_LOAD)) for (const l of await load()) l.cards.forEach((c, i) => {
       for (const p of [c.p, c.levels?.bouwer, c.levels?.maker]) for (const s of p ?? []) if (s.length > MAX_TEKENS) lang.push(l.slug + ':' + i + ' ' + s.length);
     });
+    expect([...new Set(lang)]).toEqual([]);
+  });
+  it('geeft elk scherm genoeg tekst in de paden die al uitgebreid zijn', async () => {
+    const kort: string[] = [];
+    for (const load of Object.values(KIJK_LOAD)) for (const l of await load()) if (UITGEBREID.test(l.slug)) l.cards.forEach((c, i) => {
+      for (const [taal, p] of [['nl', c.p[0]], ['en', c.p[1]]] as const) if (p.length < MIN_UITGEBREID[taal]) kort.push(l.slug + ':' + i + ' ' + taal + ' ' + p.length);
+    });
+    expect([...new Set(kort)]).toEqual([]);
+  });
+  it('toont bij een hoger niveau eerst de gewone tekst en dan de aanvulling, samen niet te lang', async () => {
+    const lang: string[] = [];
+    let samen = 0;
+    for (const load of Object.values(KIJK_LOAD)) for (const l of await load()) l.cards.forEach((c, i) => {
+      for (const n of ['bouwer', 'maker'] as const) for (const k of [0, 1] as const) {
+        const s = kaartTekst(c, n)[k];
+        if (s.length > MAX_SAMEN) lang.push(l.slug + ':' + i + ' ' + n + ' ' + s.length);
+        if (!c.erbij?.includes(n)) { expect(s).toBe(c.levels?.[n]?.[k]); continue; }
+        samen++;
+        expect(s).toBe(c.p[k] + '\n' + c.levels![n]![k]);
+        expect(alineas(s).length).toBeGreaterThan(1);
+      }
+    });
+    expect(samen).toBeGreaterThan(1000);
     expect([...new Set(lang)]).toEqual([]);
   });
 });

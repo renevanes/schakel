@@ -21,7 +21,7 @@ export default les({
     {
       kop: ["Een harde toon verbergt een zachte", "A loud tone hides a soft one"],
       tekst: ["Praat iemand zachtjes naast een fluitende trein, dan hoor je de stem niet. De harde toon verbergt zachte tonen die er vlak naast liggen. Een MP3 gebruikt dat: zachte tonen naast een harde toon worden niet bewaard. Je mist ze toch niet.", "If someone talks softly next to a whistling train, you do not hear the voice. The loud tone hides soft tones lying right next to it. An MP3 uses that: soft tones next to a loud tone are not stored. You do not miss them anyway."],
-      bouwer: ["Dit heet maskeren. Een harde toon verbergt zachte tonen in de buurt, vooral die net iets hoger liggen. Ook vlak na een harde klap hoor je heel even minder.", "This is called masking. A loud tone hides soft tones nearby, especially those just a little higher. Right after a loud bang you also hear a little less for a moment."],
+      heel: ['bouwer'], bouwer: ["Dit heet maskeren. Een harde toon verbergt zachte tonen in de buurt, vooral die net iets hoger liggen. Ook vlak na een harde klap hoor je heel even minder.", "This is called masking. A loud tone hides soft tones nearby, especially those just a little higher. Right after a loud bang you also hear a little less for a moment."],
       maker: ["Het programma dat de MP3 maakt, rekent per stukje uit hoe hard een toon moet zijn om boven de harde tonen uit te komen. Alles daaronder mag weg of met veel minder bits.", "The program that makes the MP3 works out for each piece how loud a tone must be to rise above the loud tones. Everything below that can go or be stored with far fewer bits."]
     },
     {

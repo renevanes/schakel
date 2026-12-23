@@ -27,7 +27,7 @@ export default les({
     {
       kop: ["Kort is beter", "Short is better"],
       tekst: ["Vraag de AI om korte stukjes met duidelijke namen. Een functie van tien regels met de naam gemiddelde lees je in een minuut. Een blok van tweehonderd regels zonder uitleg leest niemand echt, en daar verstoppen fouten zich.", "Ask the AI for short pieces with clear names. A function of ten lines called average takes a minute to read. A block of two hundred lines without explanation nobody really reads, and that is where bugs hide."],
-      bouwer: ["Korte functies met een duidelijke naam heten leesbare code. Een naam als gemiddelde zegt wat er gebeurt, een naam als x of doeDing niet.", "Short functions with a clear name are called readable code. A name like average says what happens, a name like x or doThing does not."],
+      heel: ['bouwer'], bouwer: ["Korte functies met een duidelijke naam heten leesbare code. Een naam als gemiddelde zegt wat er gebeurt, een naam als x of doeDing niet.", "Short functions with a clear name are called readable code. A name like average says what happens, a name like x or doThing does not."],
       maker: ["Een lange functie doet meestal meer dingen tegelijk. Vraag de AI hem op te splitsen in functies die elk één ding doen, met een test per functie. Daarna lees je per stuk, en zit een fout in een stuk van tien regels in plaats van tweehonderd.", "A long function usually does several things at once. Ask the AI to split it into functions that each do one thing, with a test per function. Then you read piece by piece, and a mistake sits in a piece of ten lines instead of two hundred."]
     },
     {
