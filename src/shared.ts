@@ -167,6 +167,7 @@ const UI: Record<string, string> = {
   beheer: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
   test: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/>',
   spelen: '<rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M12 8V4.5M2.5 12v4M21.5 12v4M9.5 16h5"/><circle cx="9.3" cy="12.3" r="1.1"/><circle cx="14.7" cy="12.3" r="1.1"/><circle cx="12" cy="3.6" r="1.1"/>',
+  galerij: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 5"/><circle cx="15.5" cy="8.5" r="1.5"/><path d="M8 21h8"/>',
   netwerk: '<circle cx="5" cy="6" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M6.8 7.4l3.5 3.1M6.8 16.6l3.5-3.1M13.7 10.5l3.5-3.1M13.7 13.5l3.5 3.1"/>',
 };
 export const uiIcon = (name: string): string => '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true">' + (UI[name] ?? '') + '</svg>';

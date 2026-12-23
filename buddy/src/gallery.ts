@@ -12,8 +12,8 @@ async function sha(text: string): Promise<string> {
   return [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export const GALLERY_LIMITS = { title: [3, 60], about: 300, code: 20_000, waiting: 10, list: 100 } as const;
-export const KINDS = ['schakeling', 'programma', 'robot'] as const;
+export const GALLERY_LIMITS = { title: [3, 60], about: 300, code: 20_000, text: 40_000, waiting: 10, list: 100 } as const;
+export const KINDS = ['schakeling', 'programma', 'robot', 'model'] as const;
 export type Kind = (typeof KINDS)[number];
 export type Status = 'ouder' | 'claude' | 'gepubliceerd' | 'afgewezen';
 
@@ -70,12 +70,15 @@ export async function decodeCode(soort: Kind, code: string): Promise<unknown> {
   } catch { return undefined; }
 }
 
-/** Alle verschillende teksten in een stuk JSON, ook blok- en onderdeelnamen. Hooguit 200. */
-export function textsIn(value: unknown, out: string[] = []): string[] {
-  if (typeof value === 'string') { const v = value.slice(0, 200); if (out.length < 200 && !out.includes(v)) out.push(v); }
+/** Is dit een model uit het Modellenlab? De site zelf kijkt het bij het openen helemaal na. */
+export const isModel = (x: unknown): boolean => ['getal', 'soort', 'naam', 'praat'].includes((x as { bank?: string } | null | undefined)?.bank ?? '');
+
+/** Alle verschillende teksten in een stuk JSON, ook blok- en onderdeelnamen. Een lange tekst komt er in stukken van 200 tekens in, zodat er niets ongezien blijft. */
+export function textsIn(value: unknown, out: Set<string> = new Set()): string[] {
+  if (typeof value === 'string') for (let i = 0; i < value.length; i += 200) out.add(value.slice(i, i + 200));
   else if (Array.isArray(value)) for (const v of value) textsIn(v, out);
   else if (value && typeof value === 'object') for (const v of Object.values(value)) textsIn(v, out);
-  return out;
+  return [...out];
 }
 
 /** Dingen die nooit in de galerij mogen, nog voordat Claude kijkt: links, e-mailadressen en telefoonnummers. */
@@ -90,7 +93,7 @@ export function obviousProblem(texts: string[]): string | null {
 /** De opdracht voor het nakijken. */
 export const MODERATION_PROMPT = [
   'Je kijkt projecten na voor de openbare galerij van Schakel, een leerplatform over elektronica en computers voor iedereen vanaf 8 jaar.',
-  'Je krijgt de bijnaam, titel, uitleg en de teksten uit het programma of de schakeling.',
+  'Je krijgt de bijnaam, titel, uitleg en de teksten uit het programma, de schakeling of het model. Bij een model uit het Modellenlab zijn dat ook de gegevens waarvan het leerde: losse woorden, of vragen met antwoorden. Lees die allemaal.',
   'Keur goed (ok: true) als alles past bij een openbare galerij voor alle leeftijden.',
   'Keur af (ok: false) bij: echte volledige namen, adressen, scholen, woonplaatsen, telefoonnummers, e-mail of andere gegevens waarmee je iemand kunt vinden;',
   'scheldwoorden, pesten, seks, geweld, drugs, haat of reclame; of tekst die bedoeld is om iemand te kwetsen.',
@@ -133,8 +136,10 @@ export function createGallery({ db, json, session, builderOf, allowed, moderate 
   /** Laat Claude een inzending nakijken. Lukt dat niet, dan blijft hij staan op 'claude' en probeert check() het later. */
   async function review(e: Entry): Promise<Entry> {
     const texts = [e.bijnaam, e.titel, e.uitleg, ...textsIn(await decodeCode(e.soort, e.code))];
-    const found = obviousProblem(texts);
-    const v: Verdict | null = found
+    const found = obviousProblem(texts), veel = texts.reduce((n, x) => n + x.length, 0) > GALLERY_LIMITS.text;
+    const v: Verdict | null = veel
+      ? { ok: false, reden: 'Er staat te veel tekst in om na te kijken. Maak het korter en stuur het opnieuw in.' }
+      : found
       ? { ok: false, reden: 'Er staat een ' + found + ' in. Haal die weg en stuur het opnieuw in.' }
       : moderate ? await moderate(texts).catch(() => null) : null;
     if (!v) return e;
@@ -149,6 +154,7 @@ export function createGallery({ db, json, session, builderOf, allowed, moderate 
     const b = await body(req);
     const entry = readEntry(b);
     if (typeof entry === 'string') return json({ fout: entry }, 400);
+    if (entry.soort === 'model' && !isModel(await decodeCode('model', entry.code))) return json({ fout: 'code' }, 400);
     /* Een kind stuurt in onder zijn eigen bijnaam; een ouder kiest een bouwer van het account. */
     const who = await builderOf(s.account, s.bouwer ?? (typeof b.bouwer === 'string' ? b.bouwer : ''));
     if (!who) return json({ fout: 'bouwer' }, 400);

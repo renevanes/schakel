@@ -397,3 +397,125 @@ i am leaving
 see you later
 - Until next time!
 `];
+/** Het gesprek van het Weerhulpje in de galerij. */
+export const WEER_HULP: readonly [nl: string, en: string] = [`
+hallo
+hoi
+goedemorgen
+hey daar
+- Hoi! Vraag me iets over het weer.
+
+wie ben jij
+wat ben je
+hoe heet jij
+ben je een mens
+- Ik ben het weerhulpje. Ik ben een klein tekstmodel.
+
+waar komt regen vandaan
+hoe ontstaat regen
+waarom regent het
+hoe komt het dat het regent
+- Kleine druppels in een wolk plakken samen. Zijn ze zwaar genoeg, dan vallen ze.
+
+waar komt wind vandaan
+hoe ontstaat wind
+waarom waait het
+hoe komt het dat het waait
+- Warme lucht stijgt op en koelere lucht stroomt ernaartoe. Dat is wind.
+
+waar komt onweer vandaan
+hoe ontstaat onweer
+waarom onweert het
+hoe komt het dat het onweert
+- In een hoge wolk botsen stukjes ijs. Daardoor ontstaat elektrische lading.
+
+waar komt sneeuw vandaan
+hoe ontstaat sneeuw
+waarom sneeuwt het
+hoe komt het dat het sneeuwt
+- In een koude wolk groeien ijskristallen. Samen vormen ze een sneeuwvlok.
+
+waar komt mist vandaan
+hoe ontstaat mist
+waarom is het mistig
+hoe komt het dat het mistig is
+- Mist is een wolk vlak boven de grond.
+
+waarom hoor ik de donder later
+waarom komt de donder na de flits
+hoe komt het dat donder later is
+waarom is de donder zo laat
+- Licht is veel sneller dan geluid. Daarom zie je eerst de flits.
+
+waarmee meet je temperatuur
+hoe meet je temperatuur
+wat meet hoe warm het is
+hoe weet je hoe warm het is
+- Dat meet je met een thermometer.
+
+waarmee meet je de wind
+hoe meet je de wind
+wat meet hoe hard het waait
+hoe weet je hoe hard het waait
+- Dat meet je met een windmeter.
+`, `
+hello
+hi
+good morning
+hey there
+- Hi! Ask me something about the weather.
+
+who are you
+what are you
+what is your name
+are you a person
+- I am the weather helper. I am a small text model.
+
+where does rain come from
+how does rain form
+why is it raining
+what makes it rain
+- Small drops in a cloud stick together. When they are heavy enough, they fall.
+
+where does wind come from
+how does wind form
+why is it windy
+what makes the wind blow
+- Warm air rises and cooler air flows towards it. That is wind.
+
+where does thunder come from
+how does thunder form
+why is it thundering
+what makes it thunder
+- In a tall cloud, bits of ice collide. That builds up electric charge.
+
+where does snow come from
+how does snow form
+why is it snowing
+what makes it snow
+- Ice crystals grow in a cold cloud. Together they form a snowflake.
+
+where does fog come from
+how does fog form
+why is it foggy
+what makes it foggy
+- Fog is a cloud just above the ground.
+
+why do i hear thunder later
+why does thunder come after the flash
+why is the thunder after lightning
+why is the thunder so late
+- Light is much faster than sound. That is why you see the flash first.
+
+what measures temperature
+how do you measure temperature
+what tells you how warm it is
+how do you know how warm it is
+- You measure that with a thermometer.
+
+what measures the wind
+how do you measure the wind
+what tells you how windy it is
+how do you know how windy it is
+- You measure that with a wind gauge.
+`];

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 import { createAccounts, type Db } from '../buddy/src/accounts';
-import { createGallery, decodeCode, obviousProblem, readEntry, readVerdict, textsIn, type Verdict } from '../buddy/src/gallery';
+import { createGallery, decodeCode, isModel, obviousProblem, readEntry, readVerdict, textsIn, type Verdict } from '../buddy/src/gallery';
 import { encodeProgram } from '../src/code-core';
 import { encodeBoard } from '../src/board-share';
 
@@ -53,6 +53,19 @@ describe('regels voor de galerij', () => {
     const board = await encodeBoard([{ t: 'led', id: 'x', a: 'a1', b: 'a2' } as never]);
     expect(textsIn(await decodeCode('schakeling', board))).toContain('led');
     expect(await decodeCode('programma', '!!!')).toBeUndefined();
+  });
+  it('leest een model en laat het nakijken alle oefentekst zien, ook een heel lange', async () => {
+    const pak = (x: unknown) => Buffer.from(JSON.stringify(x)).toString('base64url'), woorden = Array.from({ length: 400 }, (_, i) => 'woord' + i);
+    const code = pak({ bank: 'naam', woorden: [...woorden, 'a'.repeat(300) + 'einde'] });
+    expect(readEntry(entry({ soort: 'model', code }))).toMatchObject({ soort: 'model', wereld: null });
+    const texts = textsIn(await decodeCode('model', code));
+    expect(texts).toContain('woord399');
+    expect(texts.join('')).toContain('einde');
+    expect(isModel({ bank: 'iets' })).toBe(false);
+    const { call, family } = setup();
+    const { child } = await family();
+    expect((await call('POST', '/galerij', entry({ soort: 'model', code }), child)).data.status).toBe('ouder');
+    expect((await call('POST', '/galerij', entry({ soort: 'model' }), child)).data.fout).toBe('code');
   });
   it('houdt links, e-mail en telefoonnummers tegen', () => {
     expect(obviousProblem(['kijk op www.voorbeeld.nl'])).toBe('link');
