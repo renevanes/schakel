@@ -42,7 +42,7 @@ describe('het plaatje van elke les in de lesoverzichten', () => {
     for (const key of ['programmeren', 'robots', 'sensoren', 'pico', 'esp32']) for (const L of codeSet(key).lessons) {
       const html = codeThumb(L);
       expect(html, L.slug).toMatch(/lthumb wide code-thumb[\s\S]*<svg/);
-      expect(html).not.toMatch(/role="img"|NaN|undefined/);
+      expect(html).not.toMatch(/role="img"|NaN|undefined/); expect(html).not.toMatch(/\b(width|height|r|rx|ry)="-/);
     }
   });
 });

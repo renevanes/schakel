@@ -23,7 +23,7 @@ describe('Beeldstijl per niveau', () => {
       expect(new Set(svgs).size, key).toBe(3);
       for (const svg of svgs) {
         expect(svg).toContain('aria-hidden="true"');
-        expect(svg, key).not.toMatch(/<image|href=|tabindex|undefined|NaN/);
+        expect(svg, key).not.toMatch(/<image|href=|tabindex|undefined|NaN/); expect(svg).not.toMatch(/\b(width|height|r|rx|ry)="-/);
       }
     }
   });
@@ -47,7 +47,7 @@ describe('Beeldstijl per niveau', () => {
     for (const r of LEER_ROUTES) expect(ROUTE_SCHEMA[r.key], r.key).toBeTruthy();
     for (const [key, draw] of [...Object.entries(PAD_SCHEMA), ...Object.entries(ROUTE_SCHEMA)]) {
       const svg = draw();
-      expect(svg, key).not.toMatch(/undefined|NaN|<image|href=/);
+      expect(svg, key).not.toMatch(/undefined|NaN|<image|href=/); expect(svg).not.toMatch(/\b(width|height|r|rx|ry)="-/);
       for (const [, size] of svg.matchAll(/font-size="([\d.]+)"/g)) expect(+size, key).toBeGreaterThanOrEqual(7);
     }
   });

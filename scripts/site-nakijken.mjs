@@ -61,32 +61,35 @@ async function bekijk(context, hash, breed) {
 }
 
 // Vergelijk Start met en zonder voortgang in een apart, tijdelijk browserprofiel.
+// Sinds plan Schakel 1.0 staat persoonlijke voortgang alleen bij Mijn voortgang (#voortgang), niet op Start of Lessen.
 async function bekijkVoortgang(browser) {
   const page = await browser.newPage({ locale: 'nl-NL', viewport: { width: 390, height: 800 }, serviceWorkers: 'block' });
+  const persoonlijk = 'main :is(.ring, .welcome, .review-now, .path-now)';
   try {
     await page.goto(BASIS + '#start');
-    await page.waitForSelector('.month-card');
-    const kaarten = () => page.locator('#paden, #routes, .month-card').allTextContents();
+    await page.waitForSelector('#onderwerpen');
+    const kaarten = () => page.locator('#onderwerpen, .ai-start').allTextContents();
     const zonder = await kaarten();
     await page.evaluate(() => {
-      const les = 'net-wachtwoorden', maand = document.querySelector('.month-card a').hash.slice(1);
-      const done = { [les]: true, [maand]: true };
-      const started = { [les]: Date.now() - 3 * 86400000 };
-      localStorage.setItem('schakel.v4', JSON.stringify({ done, started }));
+      const les = 'net-wachtwoorden';
+      localStorage.setItem('schakel.v4', JSON.stringify({ done: { [les]: true }, started: { [les]: Date.now() - 3 * 86400000 } }));
     });
     await page.reload();
-    await page.waitForSelector('.month-card');
-    if (JSON.stringify(zonder) !== JSON.stringify(await kaarten()) ||
-        await page.locator('main :is(.ring, .welcome, .review-now, .path-now)').count()) {
+    await page.waitForSelector('#onderwerpen');
+    if (JSON.stringify(zonder) !== JSON.stringify(await kaarten()) || await page.locator(persoonlijk).count()) {
       fouten.push('Start toont persoonlijke voortgang of herhaalvragen.');
     }
     await page.locator('.tabs [data-tab="leren"]').click();
-    await page.waitForSelector('.path-now');
-    for (const selector of ['.review-now', '.path-card .ring', '.route-cards .ring', '.month-card .ok']) {
-      if (!await page.locator(selector).count()) fouten.push('Persoonlijke informatie ontbreekt bij Lessen (' + selector + ').');
+    await page.waitForSelector('#lib-panel');
+    if (await page.locator(persoonlijk).count()) fouten.push('Lessen toont persoonlijke voortgang of herhaalvragen.');
+    await page.goto(BASIS + '#voortgang');
+    await page.waitForSelector('.paths');
+    for (const selector of ['.path-now .ring', '.review-now']) {
+      if (!await page.locator(selector).count()) fouten.push('Persoonlijke informatie ontbreekt bij Mijn voortgang (' + selector + ').');
     }
+    if (!(await page.locator('.paths .path-count').allTextContents()).some((x) => x.startsWith('1 '))) fouten.push('Mijn voortgang telt een gedane les niet mee.');
   } catch (e) {
-    fouten.push('Voortgang op Start en Lessen kon niet worden gecontroleerd. ' + String(e).split('\n')[0]);
+    fouten.push('Voortgang op Start, Lessen en Mijn voortgang kon niet worden gecontroleerd. ' + String(e).split('\n')[0]);
   } finally { await page.close(); }
 }
 
