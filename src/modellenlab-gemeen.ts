@@ -1,4 +1,5 @@
 /** Wat de schermen van alle werkbanken in het Modellenlab delen. */
+import { icon } from './icons';
 import { MAX_NAAM, type Run } from './modellenlab-basis';
 import { fmt } from './ai-motor';
 import { t } from './i18n';
@@ -54,6 +55,25 @@ export interface Bank<P extends LabProject = LabProject> {
 /** Een knop die aan of uit staat. tekst is al veilig gemaakt. */
 export const chip = (key: string, i: number, aan: boolean, tekst: string): string => '<button type="button" class="chip" data-' + key + '="' + i + '" aria-pressed="' + aan + '">' + tekst + '</button>';
 export const chips = (id: string, kop: string, inhoud: string): string => '<p class="ml-kop" id="ml-' + id + '">' + kop + '</p><div class="ai-words" role="group" aria-labelledby="ml-' + id + '">' + inhoud + '</div>';
+/** Een rij tabjes over de hele breedte. */
+export const tabs = (key: string, kop: string, namen: readonly string[], aan: number): string => '<div class="ml-tabs" role="group" aria-label="' + kop + '" style="--t:' + namen.length + '">' + namen.map((x, i) => '<button type="button" data-' + key + '="' + i + '" aria-pressed="' + (i === aan) + '">' + x + '</button>').join('') + '</div>';
+/** Laat van een scherm één deel tegelijk zien. De delen staan er al, met data-luik. Geeft de functie waarmee je een ander deel kiest. */
+export function deelScherm(bak: HTMLElement, balk: HTMLElement, namen: readonly string[], nu = 0): (i: number) => void {
+  const kies = (i: number): void => {
+    balk.innerHTML = tabs('naardeel', t('Bekijk'), namen, i);
+    bak.querySelectorAll<HTMLElement>('[data-luik]').forEach((x) => { x.hidden = Number(x.dataset.luik) !== i; });
+  };
+  balk.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-naardeel]'); if (!b) return; e.stopPropagation(); const i = b.dataset.naardeel!; kies(Number(i)); balk.querySelector<HTMLElement>('[data-naardeel="' + i + '"]')!.focus(); });
+  kies(nu);
+  return kies;
+}
+/** Een lange lijst in stukken, met knoppen om te bladeren. Op dezelfde plek opnieuw vullen houdt de bladzijde vast. */
+export function blader(el: HTMLElement, regels: readonly string[], per: number, om: (html: string) => string): void {
+  const paginas = Math.max(1, Math.ceil(regels.length / per)), nr = Math.max(0, Math.min(paginas - 1, Number(el.dataset.blz ?? 0))), ga = (key: string, ico: string, naam: string, dicht: boolean): string => '<button type="button" class="btn icon-only" data-blader="' + key + '" aria-label="' + naam + '"' + (dicht ? ' disabled' : '') + '>' + icon(ico) + '</button>';
+  el.dataset.blz = String(nr);
+  el.innerHTML = om(regels.slice(nr * per, (nr + 1) * per).join('')) + (paginas < 2 ? '' : '<div class="ml-blader">' + ga('min', 'back', t('Vorige'), !nr) + '<span role="status">' + vul(t('{a} tot en met {b} van {n}'), { a: nr * per + 1, b: Math.min(regels.length, (nr + 1) * per), n: regels.length }) + '</span>' + ga('plus', 'next', t('Volgende'), nr === paginas - 1) + '</div>');
+  el.querySelectorAll<HTMLElement>('.ml-blader button').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); const key = b.dataset.blader!; el.dataset.blz = String(nr + (key === 'plus' ? 1 : -1)); blader(el, regels, per, om); (el.querySelector<HTMLElement>('[data-blader="' + key + '"]:not(:disabled)') ?? el.querySelector<HTMLElement>('.ml-blader button:not(:disabled)'))?.focus(); }; });
+}
 export const naamVeld = (key: string, label: string, v: string, hint: string): string => '<label class="field"><span>' + label + '</span><input type="text" maxlength="' + MAX_NAAM + '" autocomplete="off" data-naam="' + key + '" value="' + esc(v) + '" placeholder="' + hint + '"></label>';
 export const getalVeld = (attr: string, label: string, v = ''): string => '<label class="field"><span>' + label + '</span><input type="text" inputmode="decimal" autocomplete="off" maxlength="10" ' + attr + ' value="' + v + '"></label>';
 /** Een getal zoals je het in een veld typt. */

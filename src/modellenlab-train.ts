@@ -5,7 +5,7 @@
 import { fmt } from './ai-motor';
 import { icon } from './icons';
 import { t } from './i18n';
-import { chip, chips, speelAf, vul } from './modellenlab-gemeen';
+import { speelAf, tabs, vul } from './modellenlab-gemeen';
 
 /** De fout na een stap: bij het oefenen, en als de werkbank dat meet ook op voorbeelden die het model niet oefent. */
 export type FoutPunt = [n: number, oefen: number, nieuw?: number];
@@ -74,15 +74,17 @@ export function toonTrainen(b: Trainer): void {
   let blad = b.net?.eerst ? 3 : 0, stop = (): void => undefined, loopt = false, voor = b.moment(), van = b.n(), gezet = false;
   vak.innerHTML = '<div class="ml-train" data-train-bord><section class="card stack ml-stuur"><p class="ml-stap" role="status" data-fout></p><p data-say></p><div class="ml-knoppen"><button type="button" class="btn" data-train="1">' + icon('step') + t('Eén stap') + '</button><button type="button" class="btn primary" data-train="' + b.veel + '">' + icon('play') + b.veelNaam + '</button><button type="button" class="btn heel" data-best hidden>' + icon('back') + '<span></span></button><button type="button" class="btn heel" data-opnieuw>' + icon('undo') + t('Begin opnieuw') + '</button>' + (b.net ? '<button type="button" class="btn heel ml-wijd" data-toonnet></button>' : '') + '</div></section>' +
     '<div class="ml-rechts"><div class="ml-bladen" data-bladen></div><section class="card ml-instap" data-blad="2"><h2 data-stapkop></h2><p data-stapzin></p><ol class="ml-beats" data-beats></ol><p class="ml-daarna" data-daarna></p></section>' +
-    '<section class="card" data-blad="0"><h2>' + b.kan.naam + '</h2><div class="stack" data-kan></div></section><section class="card" data-blad="1"><h2>' + t('Zo daalt de fout') + '</h2><div class="ml-naast"><div data-lijn></div><p class="note" data-lijnuitleg></p></div></section>' + (b.net ? '<section class="stack ml-netblad" data-blad="3"></section>' : '') + '</div><section class="card stack ml-onder"><p class="note">' + b.oefent + '</p><details class="fold ml-instel"><summary></summary><div class="stack" data-kies></div></details></section></div>';
+    '<section class="card" data-blad="0"><h2>' + b.kan.naam + '</h2><div class="stack" data-kan></div></section><section class="card" data-blad="1"><h2>' + t('Zo daalt de fout') + '</h2><div class="ml-naast"><div data-lijn></div><p class="note" data-lijnuitleg></p></div></section>' + (b.net ? '<section class="stack ml-netblad" data-blad="3"></section>' : '') + '</div><section class="card stack ml-onder" data-blad="4"><p class="note">' + b.oefent + '</p><details class="fold ml-instel"><summary></summary><div class="stack" data-kies></div></details></section></div>';
   const q = <E extends HTMLElement>(s: string): E => vak.querySelector<E>('[data-' + s + ']')!, zet = (s: string, html: string): void => { const el = q(s); if (el.innerHTML !== html) el.innerHTML = html; };
   if (b.net) vak.querySelector('.ml-netblad')!.replaceChildren(b.net.el);
 
+  const volgorde: [number, string][] = [...(b.net?.eerst ? [[3, t('Netwerk')], [5, t('Neuron')]] as [number, string][] : []), [0, t('Resultaat')], [1, t('De fout')], [2, t('Per stap')], ...(b.net && !b.net.eerst ? [[3, t('Netwerk')], [5, t('Neuron')]] as [number, string][] : []), [4, t('Instellen')]];
+  const net = (): boolean => blad === 3 || blad === 5;
   const bladen = (): void => {
-    const knop = (i: number, aan: boolean, naam: string): string => chip('toon', i, aan, naam);
     q('train-bord').dataset.toont = String(blad);
-    zet('bladen', '<div class="ml-smal">' + chips('toon', t('Bekijk'), knop(0, blad === 0, b.kan.naam) + knop(1, blad === 1, t('De fout')) + knop(2, blad === 2, t('Eén stap')) + (b.net ? knop(3, blad === 3, t('Het netwerk')) : '')) + '</div>');
-    if (b.net) zet('toonnet', blad === 3 ? icon('back') + t('Terug naar overzicht') : icon('eye') + t('Toon het netwerk'));
+    /* Op een smal scherm: één deel tegelijk. Het netwerk en het gekozen neuron staan samen in deel 3 en worden daar twee tabjes. */
+    zet('bladen', tabs('toon', t('Bekijk'), volgorde.map(([, naam]) => naam), volgorde.findIndex(([nr]) => nr === blad)));
+    if (b.net) zet('toonnet', net() ? icon('back') + t('Terug naar overzicht') : icon('eye') + t('Toon het netwerk'));
   };
   const instel = (): void => { const [nu, knoppen] = b.instel(); vak.querySelector('.ml-instel summary')!.innerHTML = t('Instellingen') + ': ' + nu; zet('kies', knoppen); };
   /** De vier dingen van een stap, met het voorbeeld van vóór de stap en het getal dat het meest verschoof. */
@@ -103,13 +105,13 @@ export function toonTrainen(b: Trainer): void {
     const terug = q<HTMLButtonElement>('best'); terug.hidden = best === null || loopt; if (best !== null) terug.querySelector('span')!.textContent = vul(t('Terug naar stap {n}'), { n: best });
     stap(); b.kan.teken(q('kan'), loopt);
     zet('lijn', foutLijn(b.lijn(), b.lijnNamen, best)); q('lijnuitleg').textContent = !b.lijn().length ? t('De lijn begint zodra je verder traint.') : best === null ? b.lijnUitleg : b.bestUitleg!();
-    if (blad === 3) b.net?.teken();
+    if (net()) b.net?.teken();
   };
   const klaar = (): void => { loopt = false; teken(); b.bewaar(); };
   const train = (k: number): void => {
     stop(); voor = b.moment(); van = b.n(); gezet = true; loopt = true;
     /* Op een smal scherm staat de uitleg van een stap achter een knop: laat hem dan meteen zien. */
-    if (k === 1 && blad !== 3) blad = 2; else if (k > 1 && blad === 2) blad = 0;
+    if (k === 1 && !net()) blad = 2; else if (k > 1 && (blad === 2 || blad === 4)) blad = b.net?.eerst ? 3 : 0;
     bladen();
     const beats = q('beats'); beats.classList.remove('loopt'); void beats.offsetWidth; if (k === 1) beats.classList.add('loopt');
     stop = speelAf(vak, k, b.perBeeld, b.stap, teken, klaar);
@@ -121,8 +123,8 @@ export function toonTrainen(b: Trainer): void {
     if (d.train) train(+d.train);
     else if (d.opnieuw !== undefined) { stop(); b.opnieuw(); vers(); b.bewaar(); }
     else if (d.best !== undefined) { const n = b.best?.(); if (n) { stop(); b.naarBest!(n); vers(); b.bewaar(); q('opnieuw').focus(); } }
-    else if (d.toon) { blad = +d.toon; bladen(); teken(); vak.querySelector<HTMLElement>('[data-toon="' + blad + '"]')!.focus(); }
-    else if (d.toonnet !== undefined) { blad = blad === 3 ? 0 : 3; bladen(); teken(); }
+    else if (d.toon) { blad = volgorde[+d.toon][0]; bladen(); teken(); vak.querySelector<HTMLElement>('[data-toon="' + d.toon + '"]')!.focus(); }
+    else if (d.toonnet !== undefined) { blad = net() ? 0 : 3; bladen(); teken(); }
     else { stop(); const focus = b.kies(d); if (focus) { instel(); vers(); b.bewaar(); vak.querySelector<HTMLElement>(focus)?.focus(); } }
   };
   bladen(); instel(); teken();

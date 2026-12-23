@@ -3,7 +3,7 @@
  * verandert het gewicht en ziet meteen wat dat doet. Er wordt niets bewaard: het model zelf blijft zoals het getraind is.
  */
 import type { Code } from './modellenlab-code';
-import { chip, chips, esc, mooi, vul } from './modellenlab-gemeen';
+import { chip, chips, esc, mooi, tabs, vul } from './modellenlab-gemeen';
 import { icon } from './icons';
 import { t } from './i18n';
 
@@ -44,7 +44,8 @@ function tekening(k: NetKap, gekozen: number): string {
 
 export function toonNet(vak: HTMLElement, k: NetKap): void {
   const begin = k.verbindingen.map((v) => v.lees()); let nu = 0, blad = k.netwerk ? 2 : 0, taal = 0;
-  vak.innerHTML = '<div data-kies></div><div data-deel></div>';
+  const bladen: [number, string][] = [...(k.netwerk ? [[2, t('Netwerk')]] as [number, string][] : []), [0, k.netwerk ? t('Zelf schuiven') : t('Tekening')], [1, t('Alle getallen')], [3, t('Als programma')]];
+  vak.innerHTML = '<div data-kies></div><div class="ml-kapvak" data-deel></div>';
   const deel = vak.querySelector<HTMLElement>('[data-deel]')!;
   const verfris = () => {
     const v = k.verbindingen[nu], anders = k.verbindingen.some((x, i) => x.lees() !== begin[i]);
@@ -57,7 +58,7 @@ export function toonNet(vak: HTMLElement, k: NetKap): void {
   };
   const schuif = () => { const v = k.verbindingen[nu], r = deel.querySelector<HTMLInputElement>('[data-schuif]')!; r.min = String(begin[nu] - v.ruim); r.max = String(begin[nu] + v.ruim); r.step = String(v.ruim / 100); r.value = String(v.lees()); };
   const teken = () => {
-    vak.querySelector('[data-kies]')!.innerHTML = chips('kap', t('Bekijk'), (k.netwerk ? chip('kap', 2, blad === 2, t('Het netwerk')) : '') + chip('kap', 0, !blad, k.netwerk ? t('Zelf schuiven') : t('Tekening')) + chip('kap', 1, blad === 1, t('Alle getallen')) + chip('kap', 3, blad === 3, t('Als programma')));
+    vak.querySelector('[data-kies]')!.innerHTML = tabs('kap', t('Bekijk'), bladen.map(([, naam]) => naam), bladen.findIndex(([nr]) => nr === blad));
     if (blad === 2) { k.netwerk!(deel); return; }
     if (blad === 3) {
       const c = k.code();
@@ -79,7 +80,7 @@ export function toonNet(vak: HTMLElement, k: NetKap): void {
   vak.onclick = (e) => {
     const lijn = (e.target as Element).closest<SVGElement>('[data-v]'), b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (lijn) { nu = Number(lijn.getAttribute('data-v')); schuif(); verfris(); }
-    else if (b?.dataset.kap) { blad = Number(b.dataset.kap); teken(); vak.querySelector<HTMLElement>('[data-kap="' + b.dataset.kap + '"]')!.focus(); }
+    else if (b?.dataset.kap) { blad = bladen[+b.dataset.kap][0]; teken(); vak.querySelector<HTMLElement>('[data-kap="' + b.dataset.kap + '"]')!.focus(); }
     else if (b?.dataset.taal) { taal = Number(b.dataset.taal); teken(); vak.querySelector<HTMLElement>('[data-taal="' + taal + '"]')!.focus(); }
     else if (b?.dataset.kopie !== undefined) void navigator.clipboard?.writeText(k.code()[taal].tekst).then(() => { const el = deel.querySelector('[data-gekopieerd]'); if (el) el.textContent = t('Gekopieerd.'); });
     else if (b?.dataset.schuifop) { nu = (nu + Number(b.dataset.schuifop) + begin.length) % begin.length; schuif(); verfris(); }

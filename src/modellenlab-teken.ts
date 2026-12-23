@@ -3,7 +3,7 @@ import { PROJ_NAMES, gridToPx, projReady, pxToGrid, type Project } from './ai-co
 import { loadProject } from './ai-eind';
 import { forward, lossOf, paramCount, trainStep } from './ai-nn';
 import { fmt } from './ai-motor';
-import { balk, chip, chips, esc, procent, speelAf, vul } from './modellenlab-gemeen';
+import { balk, chip, chips, esc, procent, speelAf, tabs, vul } from './modellenlab-gemeen';
 import { kijkvak } from './modellenlab-kijkvak';
 import { lijnenUitleg, netBeeld } from './modellenlab-net';
 import { LEERSTAP_T, NEURONEN_T, ZIJDE, kaart, nieuwNet, oefen, uitslag, voorbeelden } from './modellenlab-teken-core';
@@ -24,8 +24,7 @@ export function renderTeken(view: HTMLElement): void {
   let set = 0, p = sets[0](), data = oefen(p), verborgen: number = NEURONEN_T[1], net = nieuwNet(verborgen), n = 0, kies: [number, number] = [1, 0], zaad = 7, stop = (): void => undefined;
   let grid = pxToGrid(p.ex[0].px);
 
-  view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm"><h1>' + t('Tekeningen herkennen') + '</h1><p>' + t('Teken een kruis, een rondje of een streep. Het netwerk kijkt naar 25 puntjes en zegt wat het denkt.') + '</p><div class="ml-tekenlab"><div class="stack ml-tekenvel"><div class="ai-pix ai-draw" data-vel role="group" aria-label="' + t('Tekenvel van 5 bij 5 puntjes') + '"></div><div class="row"><button type="button" class="btn" data-leeg>' + icon('undo') + t('Maak leeg') + '</button><button type="button" class="btn" data-ander>' + icon('redo') + t('Ander voorbeeld') + '</button></div><div class="stack" data-denkt></div></div><div class="stack" data-leren></div></div>' +
-    '<h2>' + t('Zo kijkt het netwerk') + '</h2>' + lijnenUitleg() + '<div data-net></div><div class="stack" data-som></div></section>';
+  view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm"><h1>' + t('Tekeningen herkennen') + '</h1><p>' + t('Teken een kruis, een rondje of een streep. Het netwerk kijkt naar 25 puntjes en zegt wat het denkt.') + '</p><div class="ml-tekenlab ml-tekenbord" data-bord><div data-tabs></div><div class="stack ml-tekenvel" data-vak="0"><div class="ai-pix ai-draw" data-vel role="group" aria-label="' + t('Tekenvel van 5 bij 5 puntjes') + '"></div><div class="row"><button type="button" class="btn" data-leeg>' + icon('undo') + t('Maak leeg') + '</button><button type="button" class="btn" data-ander>' + icon('redo') + t('Ander voorbeeld') + '</button></div><div class="stack" data-denkt></div></div><div class="stack" data-leren data-vak="1"></div><div class="stack" data-vak="2">' + lijnenUitleg() + '<div data-net></div></div><div class="stack" data-som data-vak="3"></div></div></section>';
   const q = (s: string): HTMLElement => view.querySelector<HTMLElement>('[data-' + s + ']')!;
 
   const plat = (el: HTMLElement): void => {
@@ -57,7 +56,7 @@ export function renderTeken(view: HTMLElement): void {
     return '<p role="status">' + (n ? vul(y[top] < 0.5 ? t('Het netwerk twijfelt. Het meest lijkt het op: {n}.') : t('Het netwerk denkt: {n}.'), { n: '<b>' + esc(p.names[top]) + '</b>' }) : t('Het netwerk is nog niet getraind. Dit zijn gokjes.')) + '</p><ul class="ml-balken">' + p.names.map((s, i) => balk(esc(s), y[i], procent(y[i]), i === top && n ? '' : 'gok')).join('') + '</ul>';
   };
   const leren = (): void => {
-    q('leren').innerHTML = '<div class="row ml-train"><button type="button" class="btn" data-train="1">' + t('1 ronde') + '</button><button type="button" class="btn" data-train="10">' + t('10 rondes') + '</button><button type="button" class="btn primary" data-train="200">' + t('200 rondes') + '</button><button type="button" class="btn" data-opnieuw>' + icon('undo') + t('Begin opnieuw') + '</button></div><p data-stand></p>' +
+    q('leren').innerHTML = '<div class="row ml-rondes"><button type="button" class="btn" data-train="1">' + t('1 ronde') + '</button><button type="button" class="btn" data-train="10">' + t('10 rondes') + '</button><button type="button" class="btn primary" data-train="200">' + t('200 rondes') + '</button><button type="button" class="btn" data-opnieuw>' + icon('undo') + t('Begin opnieuw') + '</button></div><p data-stand></p>' +
       chips('set', t('Waarvan het leert'), chip('set', 0, set === 0, t('Vormen in het midden')) + chip('set', 1, set === 1, t('Vormen overal')) + (magEigen ? chip('set', 2, set === 2, t('Mijn tekeningen')) : '')) + chips('verborgen', t('Neuronen in de verborgen laag'), NEURONEN_T.map((v, i) => chip('verborgen', i, v === verborgen, String(v))).join('')) + '<div data-les></div>' + (magEigen ? '' : '<div class="row"><a class="btn" href="#ai-eindproject?stap=probeer">' + icon('pencil') + t('Eigen vormen tekenen') + '</a></div>');
   };
   const stand = (): void => {
@@ -71,6 +70,9 @@ export function renderTeken(view: HTMLElement): void {
   const begin = (): void => { stop(); net = nieuwNet(verborgen, zaad); n = 0; if (kies[0] === 1 && kies[1] >= verborgen) kies = [1, 0]; leren(); stand(); alles(); };
 
   q('net').replaceChildren(k.el);
+  /* Op een breed scherm staat het tekenvel altijd links; op een telefoon is het het eerste tabje. */
+  const blad = (i: number): void => { q('bord').dataset.toont = String(i); q('tabs').innerHTML = tabs('naar', t('Bekijk'), [t('Tekenen'), t('Trainen'), t('Netwerk'), t('Neuron')], i); if (i === 2) k.teken(); };
+  blad(matchMedia('(min-width: 900px)').matches ? 1 : 0);
   view.onclick = (e) => {
     const neuron = (e.target as Element).closest<SVGElement>('[data-neuron]'); if (neuron) { neem(neuron.getAttribute('data-neuron')!); return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>('button'); if (!b) return;
@@ -78,6 +80,7 @@ export function renderTeken(view: HTMLElement): void {
     if (x.px) { const i = +x.px; grid[i] = 1 - grid[i]; tekenvel(); alles(); focus('[data-px="' + i + '"]'); }
     else if (x.leeg !== undefined) { grid = raster.map(() => 0); tekenvel(); alles(); }
     else if (x.ander !== undefined) { const nu = gridToPx(grid), toets = p.ex.filter((v) => v.test && v.px !== nu); grid = pxToGrid(toets[Math.floor(Math.random() * toets.length)].px); tekenvel(); alles(); }
+    else if (x.naar) { blad(+x.naar); focus('[data-naar="' + x.naar + '"]'); }
     else if (x.neuronop) neem(x.neuronop);
     else if (x.train) { stop(); stop = speelAf(q('leren'), +x.train, 3, () => { net = trainStep(net, data, LEERSTAP_T); n++; return true; }, () => { stand(); alles(); }, () => undefined); }
     else if (x.opnieuw !== undefined) { zaad++; begin(); focus('[data-opnieuw]'); }

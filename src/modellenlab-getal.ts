@@ -5,7 +5,7 @@ import {
   stapgroottes, toets, toetsRijen, uitgeleerd, uitkomst, vanVoorbeeld, vreemdeRij, zegt, type Getal, type Lijn,
 } from './modellenlab-core';
 import { controle, getal, type Extra } from './modellenlab-basis';
-import { MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, doorgeschoten, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
+import { blader, deelScherm, MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, doorgeschoten, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
 import { metPunt, toonTrainen, type FoutPunt } from './modellenlab-train';
 import { telling, toonNet, type Verbinding } from './modellenlab-kap';
 import { fmt } from './ai-motor';
@@ -71,14 +71,15 @@ function stapVraag({ p, vak, bewaar, kan }: Werk<Getal>): void {
 function stapGegevens({ p, vak, bewaar, kan }: Werk<Getal>): void {
   const namen = (): string[] => [...p.invoer, p.uit];
   let bewerk = -1;
-  vak.innerHTML = '<p class="lead" data-lead></p><form class="ml-rij" data-vorm>' + namen().map((n, i) => getalVeld('data-c="' + i + '"', esc(n))).join('') + '<div class="row" data-knoppen></div></form><p role="status" data-say></p><div class="ml-tabel" data-tabel></div>' +
-    '<details class="card fold"><summary>' + t('Een lijst plakken') + '</summary><label class="field"><span>' + t('Kopieer de rijen uit een rekenblad, met de kolommen in dezelfde volgorde als hierboven.') + '</span><textarea rows="4" data-lijst></textarea></label><div class="row"><button type="button" class="btn" data-plak>' + icon('paste') + t('Zet erbij') + '</button></div></details>';
+  vak.innerHTML = '<div data-delen></div><p role="status" data-say></p><div class="stack" data-luik="0"><p class="lead" data-lead></p><div class="ml-tabel" data-tabel></div></div><div class="stack" data-luik="1"><form class="ml-rij" data-vorm>' + namen().map((n, i) => getalVeld('data-c="' + i + '"', esc(n))).join('') + '<div class="row" data-knoppen></div></form>' +
+    '<details class="card fold"><summary>' + t('Een lijst plakken') + '</summary><label class="field"><span>' + t('Kopieer de rijen uit een rekenblad, met de kolommen in dezelfde volgorde als hierboven.') + '</span><textarea rows="4" data-lijst></textarea></label><div class="row"><button type="button" class="btn" data-plak>' + icon('paste') + t('Zet erbij') + '</button></div></details><div data-bordplek></div></div>';
+  const deel = deelScherm(vak, vak.querySelector<HTMLElement>('[data-delen]')!, [t('Alle rijen'), t('Rij erbij')], p.rijen.length ? 0 : 1);
   const invoer = [...vak.querySelectorAll<HTMLInputElement>('[data-c]')], say = (s: string): void => { vak.querySelector('[data-say]')!.textContent = s; };
   const teken = (melding = '') => {
     const gek = vreemdeRij(p), g = gebrek(p);
     vak.querySelector('[data-lead]')!.textContent = vul(t('Je hebt {n} rijen. Elke rij is één meting.'), { n: p.rijen.length });
     vak.querySelector('[data-knoppen]')!.innerHTML = '<button type="submit" class="btn">' + icon(bewerk < 0 ? 'plus' : 'check') + (bewerk < 0 ? t('Zet erbij') : t('Bewaar de rij')) + '</button>' + (bewerk < 0 ? '' : '<button type="button" class="btn" data-weg>' + icon('trash') + t('Haal rij weg') + '</button><button type="button" class="btn" data-niet>' + icon('x') + t('Laat zo') + '</button>');
-    vak.querySelector('[data-tabel]')!.innerHTML = p.rijen.length ? '<table class="groei-tabel"><thead><tr>' + namen().map((n) => '<th>' + esc(n) + '</th>').join('') + '<th><span class="sr-only">' + t('Aanpassen') + '</span></th></tr></thead><tbody>' + p.rijen.map((r, i) => '<tr class="' + (i === gek ? 'gek' : '') + (i === bewerk ? ' nu' : '') + '">' + r.map((x) => '<td>' + fmt(x, 3) + '</td>').join('') + '<td><button type="button" class="btn icon-only" data-pas="' + i + '" aria-label="' + vul(t('Rij {n} aanpassen'), { n: i + 1 }) + '">' + icon('pencil') + '</button></td></tr>').join('') + '</tbody></table>' : '';
+    blader(vak.querySelector<HTMLElement>('[data-tabel]')!, p.rijen.map((r, i) => '<tr class="' + (i === gek ? 'gek' : '') + (i === bewerk ? ' nu' : '') + '">' + r.map((x) => '<td>' + fmt(x, 3) + '</td>').join('') + '<td><button type="button" class="btn icon-only" data-pas="' + i + '" aria-label="' + vul(t('Rij {n} aanpassen'), { n: i + 1 }) + '">' + icon('pencil') + '</button></td></tr>'), 7, (rij) => (rij ? '<table class="groei-tabel"><thead><tr>' + namen().map((n) => '<th>' + esc(n) + '</th>').join('') + '<th><span class="sr-only">' + t('Aanpassen') + '</span></th></tr></thead><tbody>' + rij + '</tbody></table>' : ''));
     say(melding || (gek >= 0 ? vul(t('Rij {n} past niet bij de rest. Is het een typefout, of was die meting echt anders?'), { n: gek + 1 }) : ''));
     bewaar();
     kan(g === 'weinig' ? vul(t('Zet er minstens {n} rijen in.'), { n: MIN_RIJEN }) : g === 'zelfde' ? t('Meet ook andere waarden: zet er minstens drie verschillende in.') : '');
@@ -88,15 +89,16 @@ function stapGegevens({ p, vak, bewaar, kan }: Werk<Getal>): void {
     e.preventDefault();
     const r = invoer.map((x) => getal(x.value)), mis = r.findIndex((x) => Number.isNaN(x));
     if (mis >= 0) { say(vul(t('Vul bij {naam} een getal in.'), { naam: namen()[mis] })); invoer[mis].focus(); return; }
-    if (bewerk >= 0) p.rijen[bewerk] = r; else if (p.rijen.length >= MAX_RIJEN) return say(t('De lijst is vol. Haal eerst een rij weg.')); else p.rijen.push(r);
+    if (bewerk >= 0) { p.rijen[bewerk] = r; klaar(); deel(0); return; }
+    if (p.rijen.length >= MAX_RIJEN) return say(t('De lijst is vol. Haal eerst een rij weg.')); else p.rijen.push(r);
     klaar(); invoer[0].focus();
   };
   vak.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!b) return;
-    if (b.dataset.pas) { bewerk = +b.dataset.pas; invoer.forEach((x, i) => { x.value = invulbaar(p.rijen[bewerk][i]); }); teken(vul(t('Je past rij {n} aan.'), { n: bewerk + 1 })); vak.querySelector('[data-vorm]')!.scrollIntoView({ block: 'center' }); }
-    else if (b.dataset.weg !== undefined) { p.rijen.splice(bewerk, 1); klaar(); }
-    else if (b.dataset.niet !== undefined) { bewerk = -1; invoer.forEach((x) => { x.value = ''; }); teken(); }
+    if (b.dataset.pas) { bewerk = +b.dataset.pas; invoer.forEach((x, i) => { x.value = invulbaar(p.rijen[bewerk][i]); }); teken(vul(t('Je past rij {n} aan.'), { n: bewerk + 1 })); deel(1); invoer[0].focus({ preventScroll: true }); }
+    else if (b.dataset.weg !== undefined) { p.rijen.splice(bewerk, 1); klaar(); deel(0); }
+    else if (b.dataset.niet !== undefined) { bewerk = -1; invoer.forEach((x) => { x.value = ''; }); teken(); deel(0); }
     else if (b.dataset.plak !== undefined) {
       const area = vak.querySelector<HTMLTextAreaElement>('[data-lijst]')!, l = leesLijst(area.value, namen().length), erbij = l.rijen.slice(0, MAX_RIJEN - p.rijen.length), over = l.over + l.rijen.length - erbij.length;
       if (!erbij.length) return say(vul(t('Geen bruikbare rijen gevonden. Elke rij heeft {n} getallen nodig.'), { n: namen().length }));
@@ -148,11 +150,12 @@ function stapToetsen({ p, vak, kan }: Werk<Getal>): void {
     gok: t('Het model is hier nauwelijks beter dan steeds het gemiddelde noemen. Misschien hangt dit getal van iets anders af, of is het verband geen rechte lijn.'),
     onthouden: t('Bij het oefenen zit het model er weinig naast, bij de toets veel meer. Het leerde ook toeval uit de oefenrijen. Meer rijen of minder kolommen kan helpen.'),
   };
-  vak.innerHTML = '<p class="lead">' + vul(t('Deze {n} rijen zag het model nog nooit. Hoe ver zit het ernaast?'), { n: rijen.length }) + '</p>' +
+  vak.innerHTML = '<div data-delen></div><div class="stack" data-luik="0"><p class="lead">' + vul(t('Deze {n} rijen zag het model nog nooit. Hoe ver zit het ernaast?'), { n: rijen.length }) + '</p>' +
     oordeelHtml(u.oordeel === 'goed', OORDEEL[u.oordeel]) +
     '<p class="ml-kop">' + vul(t('Gemiddeld ernaast, in {uit}'), { uit: esc(p.uit) }) + '</p><ul class="ml-balken">' + balk(t('Bij het oefenen'), u.oefen / top, mooi(u.oefen), 'oefen') + balk(t('Bij de toets'), u.toets / top, mooi(u.toets), 'toets') + balk(t('Steeds het gemiddelde'), u.gok / top, mooi(u.gok), 'gok') + '</ul>' +
-    '<div class="ml-tabel"><table class="groei-tabel"><thead><tr>' + [...p.aan.map((k) => esc(p.invoer[k])), t('Echt'), t('Model'), t('Ernaast')].map((x) => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
-    rijen.map((r) => { const z = zegt(p.m!, r, p.aan); return '<tr>' + p.aan.map((k) => '<td>' + fmt(r[k], 3) + '</td>').join('') + '<td>' + fmt(r[y], 3) + '</td><td>' + mooi(z) + '</td><td>' + mooi(Math.abs(z - r[y])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    '</div><div class="ml-tabel" data-luik="1" data-tabel></div>';
+  blader(vak.querySelector<HTMLElement>('[data-tabel]')!, rijen.map((r) => { const z = zegt(p.m!, r, p.aan); return '<tr>' + p.aan.map((k) => '<td>' + fmt(r[k], 3) + '</td>').join('') + '<td>' + fmt(r[y], 3) + '</td><td>' + mooi(z) + '</td><td>' + mooi(Math.abs(z - r[y])) + '</td></tr>'; }), 7, (rij) => '<table class="groei-tabel"><thead><tr>' + [...p.aan.map((k) => esc(p.invoer[k])), t('Echt'), t('Model'), t('Ernaast')].map((x) => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' + rij + '</tbody></table>');
+  deelScherm(vak, vak.querySelector<HTMLElement>('[data-delen]')!, [t('Uitslag'), t('Rij voor rij')]);
   kan('');
 }
 

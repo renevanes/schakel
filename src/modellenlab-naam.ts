@@ -6,7 +6,7 @@ import {
   type Leren, type Naam,
 } from './modellenlab-naam-core';
 import { toonTrainen, type FoutPunt } from './modellenlab-train';
-import { MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
+import { deelScherm, MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
 import { fmt } from './ai-motor';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -83,9 +83,10 @@ function stapToetsen({ p, vak, kan }: Werk<Naam>): void {
     gok: t('Bij nieuwe woorden gokt het model nog bijna. Train verder, of geef het meer woorden die op elkaar lijken.'),
     onthouden: t('De oefenwoorden kent het model goed, nieuwe woorden veel minder. Het leerde de lijst uit het hoofd. Meer woorden, minder stappen of minder letters terug kan helpen.'),
   };
-  vak.innerHTML = '<p class="lead">' + vul(t('Deze {n} woorden zag het model nog nooit. Hoe goed raadt het elke volgende letter?'), { n: toetsWoorden(p).length }) + '</p>' + oordeelHtml(u.oordeel === 'goed', OORDEEL[u.oordeel]) +
+  vak.innerHTML = '<div data-delen></div><div class="stack" data-luik="0"><p class="lead">' + vul(t('Deze {n} woorden zag het model nog nooit. Hoe goed raadt het elke volgende letter?'), { n: toetsWoorden(p).length }) + '</p>' + oordeelHtml(u.oordeel === 'goed', OORDEEL[u.oordeel]) +
     '<p class="ml-kop">' + t('Kans op de goede letter, gemiddeld') + '</p><ul class="ml-balken">' + ([[t('Oefenwoorden'), u.oefen, 'oefen'], [t('Nieuwe woorden'), u.toets, 'toets'], [t('Zomaar een letter'), u.gok, 'gok']] as const).map(([n, v, k]) => balk(n, v / Math.max(u.oefen, u.toets, u.gok), procent(v), k)).join('') + '</ul>' +
-    '<p class="ml-kop">' + t('Hoe donkerder, hoe beter het model de letter zag aankomen') + '</p><div class="ml-letters">' + w.map((x) => { const k = letterKans(m, x); return '<p>' + [...x].map((c, i) => '<span style="--k:' + Math.round(Math.min(1, Math.sqrt(k[i])) * 75) + '%" title="' + procent(k[i]) + '">' + c + '</span>').join('') + '</p>'; }).join('') + '</div>';
+    '</div><div class="stack" data-luik="1"><p class="ml-kop">' + t('Hoe donkerder, hoe beter het model de letter zag aankomen') + '</p><div class="ml-letters">' + w.map((x) => { const k = letterKans(m, x); return '<p>' + [...x].map((c, i) => '<span style="--k:' + Math.round(Math.min(1, Math.sqrt(k[i])) * 75) + '%" title="' + procent(k[i]) + '">' + c + '</span>').join('') + '</p>'; }).join('') + '</div></div>';
+  deelScherm(vak, vak.querySelector<HTMLElement>('[data-delen]')!, [t('Uitslag'), t('Letter voor letter')]);
   kan('');
 }
 

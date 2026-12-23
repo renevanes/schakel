@@ -6,7 +6,7 @@ import {
   type Ronde, type Veld,
 } from './modellenlab-spel-core';
 import { gem } from './modellenlab-basis';
-import { chip, chips, speelAf, vul } from './modellenlab-gemeen';
+import { chip, chips, speelAf, tabs, vul } from './modellenlab-gemeen';
 import { reducedMotion } from './display-settings';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -51,8 +51,8 @@ export function renderSpel(view: HTMLElement): void {
         (kent && b > 0.05 ? (blad === 2 ? '<text y="3" class="getal">' + fmt(b, 1) + '</text>' : '<path d="' + PIJL[a] + '" class="pijl"/>') : '') + '</g>';
     }
     const vak = (i: number): string => '<button type="button" data-vak="' + i + '" aria-label="' + vul(t('Rij {r}, vak {k}'), { r: Math.floor(i / BREED) + 1, k: (i % BREED) + 1 }) + ': ' + (i === veld.start ? t('Startplek') : SOORT()[veld.v[i]]) + '"' + (blad === 2 ? ' aria-pressed="' + (i === vakNu) + '"' : '') + '></button>';
-    return '<svg viewBox="0 0 ' + BREED * C + ' ' + HOOG * C + '" class="' + (veld.glad ? 'glad' : '') + '" role="img" aria-label="' + t('Het veld van bovenaf. Een pijl is de stap die de robot het best vindt; groener is meer punten verwacht.') + '">' + s + '<path class="spoor" d=""/>' + (blad ? '' : '<g data-bot>' + ROBOT + '</g>') + '</svg>' +
-      (blad ? '<div class="ml-vakken">' + Array.from({ length: VAKKEN }, (_, i) => vak(i)).join('') + '</div>' : '');
+    return '<svg viewBox="0 0 ' + BREED * C + ' ' + HOOG * C + '" class="' + (veld.glad ? 'glad' : '') + '" role="img" aria-label="' + t('Het veld van bovenaf. Een pijl is de stap die de robot het best vindt; groener is meer punten verwacht.') + '">' + s + '<path class="spoor" d=""/>' + (blad === 1 || blad === 2 ? '' : '<g data-bot>' + ROBOT + '</g>') + '</svg>' +
+      (blad === 1 || blad === 2 ? '<div class="ml-vakken">' + Array.from({ length: VAKKEN }, (_, i) => vak(i)).join('') + '</div>' : '');
   };
   const zetBot = (): void => {
     const bot = view.querySelector<SVGGElement>('[data-bot]');
@@ -69,7 +69,7 @@ export function renderSpel(view: HTMLElement): void {
   const tik = (): void => {
     if (!view.querySelector('.ml-veld')) return;
     let wacht = 260;
-    if (!bezig && !blad && !reducedMotion()) {
+    if (!bezig && (blad === 0 || blad === 3) && !reducedMotion()) {
       if (stap < Math.min(ronde.pad.length - 1, ronde.raak ? 99 : 30)) { stap++; zetBot(); if (stap === ronde.pad.length - 1) wacht = 1100; } else nieuweRonde();
     }
     klok = window.setTimeout(tik, wacht);
@@ -88,10 +88,9 @@ export function renderSpel(view: HTMLElement): void {
   };
   const naast = (): void => {
     const el = q('[data-naast]'), i = kant();
-    if (blad === 0) el.innerHTML = '<p data-ronde></p><div class="row ml-train"><button type="button" class="btn" data-leer="1">' + t('1 ronde') + '</button><button type="button" class="btn" data-leer="25">' + t('25 rondes') + '</button><button type="button" class="btn primary" data-leer="500">' + t('500 rondes') + '</button><button type="button" class="btn" data-opnieuw>' + icon('undo') + t('Begin opnieuw') + '</button></div><p role="status"><b data-stand>' + stand() + '</b></p><div data-grafiek>' + grafiek() + '</div>' +
-      chips('gok', t('Nieuwsgierig: hoe vaak hij zomaar iets probeert'), NIEUWSGIERIG.map((g, j) => chip('gok', j, veld.gok === g, [t('Nooit'), t('Soms'), t('Geregeld'), t('Vaak')][j] + ' · ' + g + '%')).join('')) +
-      chips('vloer', t('Vloer'), chip('vloer', 0, !veld.glad, t('Droog')) + chip('vloer', 1, veld.glad, t('Glad'))) + (veld.glad ? '<p class="note">' + t('Bij een op de vijf stappen glijdt hij opzij.') + '</p>' : '') +
-      (i >= 0 ? '<p class="ml-oordeel warn"><b>' + t('Probeer eens') + ':</b> ' + VELDEN[i].probeer[lang === 'en' ? 1 : 0] + '</p>' : '');
+    if (blad === 0) el.innerHTML = '<div class="row ml-rondes"><button type="button" class="btn" data-leer="1">' + t('1 ronde') + '</button><button type="button" class="btn" data-leer="25">' + t('25 rondes') + '</button><button type="button" class="btn primary" data-leer="500">' + t('500 rondes') + '</button><button type="button" class="btn" data-opnieuw>' + icon('undo') + t('Begin opnieuw') + '</button></div><p role="status"><b data-stand>' + stand() + '</b></p><p data-ronde></p><div data-grafiek>' + grafiek() + '</div>' + (i >= 0 ? '<p class="ml-oordeel warn"><b>' + t('Probeer eens') + ':</b> ' + VELDEN[i].probeer[lang === 'en' ? 1 : 0] + '</p>' : '');
+    else if (blad === 3) el.innerHTML = chips('gok', t('Nieuwsgierig: hoe vaak hij zomaar iets probeert'), NIEUWSGIERIG.map((g, j) => chip('gok', j, veld.gok === g, [t('Nooit'), t('Soms'), t('Geregeld'), t('Vaak')][j] + ' · ' + g + '%')).join('')) +
+      chips('vloer', t('Vloer'), chip('vloer', 0, !veld.glad, t('Droog')) + chip('vloer', 1, veld.glad, t('Glad'))) + (veld.glad ? '<p class="note">' + t('Bij een op de vijf stappen glijdt hij opzij.') + '</p>' : '');
     else if (blad === 1) el.innerHTML = '<p>' + t('Kies wat je neerlegt en tik daarna op het veld.') + '</p>' + chips('leg', t('Neerleggen'), SOORT().map((s, j) => chip('leg', j, penseel === j, s + (PUNTEN[j] ? ' ' + met(PUNTEN[j]) : ''))).join('') + chip('leg', 6, penseel === 6, t('Startplek'))) +
       chips('kant', t('Of begin met een veld'), VELDEN.map((v, j) => chip('kant', j, i === j, v.titel[lang === 'en' ? 1 : 0])).join('')) + (bereikbaar(veld) ? '' : '<p class="ml-oordeel warn" role="status">' + t('Hij kan nu bij geen enkele schat komen. Maak een weg vrij of leg een schat neer.') + '</p>');
     else weet(el);
@@ -108,7 +107,7 @@ export function renderSpel(view: HTMLElement): void {
         : '<p>' + t('Alles staat nog op 0: hier leerde hij nog niets.') + '</p>') + '<div class="row"><a class="btn" href="#ai-vak-waarde-van-een-plek">' + icon('book') + t('Lees de les') + '</a></div>';
   };
   const teken = (): void => {
-    q('[data-kies]').innerHTML = chips('blad', t('Bekijk'), chip('blad', 0, blad === 0, t('Leren')) + chip('blad', 1, blad === 1, t('Veld bouwen')) + chip('blad', 2, blad === 2, t('Wat hij weet')));
+    q('[data-kies]').innerHTML = tabs('blad', t('Bekijk'), [t('Leren'), t('Veld bouwen'), t('Wat hij weet'), t('Instellen')], blad);
     q('[data-veld]').innerHTML = veldHtml(); naast(); zetBot();
   };
   const leer = (n: number): void => {

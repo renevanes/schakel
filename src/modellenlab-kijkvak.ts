@@ -10,7 +10,9 @@ import type { Beeld3 } from './net3d-core';
 import { tipAttrs } from './tips';
 
 export interface Kijk { plat: (el: HTMLElement) => void; beeld: () => Beeld3; kies: (sleutel: string) => void; drie?: boolean }
-const knop = (key: string, ico: string, naam: string, uitleg: string, aan?: boolean): string => '<button type="button" class="btn icon-only" data-gereedschap="' + key + '" aria-label="' + naam + '"' + (aan === undefined ? '' : ' aria-pressed="' + aan + '"') + tipAttrs(naam, uitleg, true) + '>' + icon(ico) + '</button>';
+/** Op een telefoon staan deze knoppen alleen op het grote scherm: anders duwen ze het netwerk uit beeld. */
+const EXTRA = ['voren', 'opzij', 'stap', 'schuif'];
+const knop = (key: string, ico: string, naam: string, uitleg: string, aan?: boolean): string => '<button type="button" class="btn icon-only' + (EXTRA.includes(key) ? ' ml-extra' : '') + '" data-gereedschap="' + key + '" aria-label="' + naam + '"' + (aan === undefined ? '' : ' aria-pressed="' + aan + '"') + tipAttrs(naam, uitleg, true) + '>' + icon(ico) + '</button>';
 
 export function kijkvak(o: Kijk): { el: HTMLElement; teken: () => void } {
   const el = document.createElement('div'); el.className = 'ml-kijk';
