@@ -5,7 +5,8 @@ import {
   stapgroottes, toets, toetsRijen, uitgeleerd, uitkomst, vanVoorbeeld, vreemdeRij, zegt, type Getal, type Lijn,
 } from './modellenlab-core';
 import { controle, getal, type Extra } from './modellenlab-basis';
-import { MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, doorgeschoten, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, speelAf, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
+import { MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, doorgeschoten, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
+import { metPunt, toonTrainen, type FoutPunt } from './modellenlab-train';
 import { telling, toonNet, type Verbinding } from './modellenlab-kap';
 import { fmt } from './ai-motor';
 import { icon } from './icons';
@@ -107,44 +108,37 @@ function stapGegevens({ p, vak, bewaar, kan }: Werk<Getal>): void {
 }
 
 function stapTrainen({ p, vak, bewaar, kan }: Werk<Getal>): void {
-  const rijen = oefenRijen(p);
-  let m: Lijn = p.m ?? leeg(p.aan), n = p.m?.n ?? 0, stop = (): void => undefined;
-  vak.innerHTML = '<p class="lead">' + vul(t('Het model oefent op {n} rijen. De andere {k} blijven achter voor de toets.'), { n: rijen.length, k: p.rijen.length - rijen.length }) + '</p><div data-kies></div><div data-plot></div><div data-model></div><p class="pc-big" data-fout role="status"></p>' +
-    '<div class="row"><button type="button" class="btn" data-train="1">' + icon('step') + t('Eén stap') + '</button><button type="button" class="btn" data-train="100">' + icon('play') + t('Honderd stappen') + '</button><button type="button" class="btn" data-opnieuw>' + icon('undo') + t('Begin opnieuw') + '</button></div><p data-say></p>';
-  const kies = (focus?: string) => {
-    vak.querySelector('[data-kies]')!.innerHTML = (p.invoer.length > 1 ? chips('ziet', t('Dit mag het model zien'), p.invoer.map((x, i) => chip('kolom', i, p.aan.includes(i), esc(x))).join('')) : '') +
-      chips('maat', t('Grootte van de stap'), [t('Klein'), t('Middel'), t('Groot')].map((x, i) => chip('maat', i, i === p.maat, x)).join(''));
-    if (focus) vak.querySelector<HTMLElement>(focus)?.focus();
-  };
-  const teken = () => {
-    const weg = ontspoord(m, rijen, p.aan), klaar = !weg && n > 0 && uitgeleerd(m, rijen, p.aan);
-    vak.querySelector('[data-plot]')!.innerHTML = plaatje(p, weg ? null : m, rijen);
-    vak.querySelector('[data-model]')!.innerHTML = weg ? '' : formule(p, m);
-    vak.querySelector('[data-fout]')!.innerHTML = t('Stap ') + '<b>' + n + '</b> · ' + (weg ? t('de fout is enorm') : t('gemiddeld ') + '<b>' + mooi(ernaast(m, rijen, p.aan)) + '</b> ' + t('ernaast'));
-    vak.querySelector('[data-say]')!.textContent = weg ? doorgeschoten()
-      : klaar ? t('Uitgeleerd: verder oefenen maakt de fout bijna niet kleiner.') : n ? t('De fout kan nog kleiner. Laat het model verder oefenen.') : t('Het model weet nog niets: al zijn getallen zijn 0.');
-    if (weg || !n) delete p.m; else p.m = { ...m, n };
-    kan(p.m ? '' : t('Train eerst het model.'));
-  };
-  const opnieuw = () => { stop(); m = leeg(p.aan); n = 0; teken(); bewaar(); };
-  const train = (stappen: number) => {
-    stop();
-    const maat = stapgroottes(rijen, p.aan)[p.maat];
-    stop = speelAf(vak, stappen, 2, () => { m = leer(m, rijen, p.aan, maat); n++; return !ontspoord(m, rijen, p.aan); }, teken, bewaar);
-  };
-  vak.onclick = (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
-    if (!b) return;
-    if (b.dataset.train) train(+b.dataset.train);
-    else if (b.dataset.opnieuw !== undefined) opnieuw();
-    else if (b.dataset.maat) { p.maat = +b.dataset.maat; opnieuw(); kies('[data-maat="' + p.maat + '"]'); }
-    else if (b.dataset.kolom) {
-      const k = +b.dataset.kolom, na = p.aan.includes(k) ? p.aan.filter((x) => x !== k) : [...p.aan, k].sort((a, c) => a - c);
-      if (!na.length) { vak.querySelector('[data-say]')!.textContent = t('Het model moet minstens één ding zien.'); return; }
-      p.aan = na; opnieuw(); kies('[data-kolom="' + k + '"]');
-    }
-  };
-  kies(); teken(); bewaar();
+  const rijen = oefenRijen(p), y = p.invoer.length, r = rijen[0], maat = (): number => stapgroottes(rijen, p.aan)[p.maat], weg = (): boolean => ontspoord(m, rijen, p.aan);
+  let m: Lijn = p.m ?? leeg(p.aan), n = p.m?.n ?? 0, lijn: FoutPunt[] = [];
+  const punt = (): void => { lijn = metPunt(lijn, [n, ernaast(m, rijen, p.aan)]); };
+  /* Een bewaard model weet zijn weg niet meer. Die is na te rekenen, want het begint altijd bij nul. */
+  const eerder = (): void => { const nu = m, tot = n, sprong = Math.max(1, Math.ceil(tot / 200)), stap = maat(); m = leeg(p.aan); n = 0; punt(); while (n + sprong < tot) { m = leer(m, rijen, p.aan, stap, sprong); n += sprong; punt(); } m = nu; n = tot; punt(); };
+  const zegt_ = (): number => zegt(m, r, p.aan);
+  eerder();
+  toonTrainen({
+    vak, oefent: vul(t('Het model oefent op {n} rijen. De andere {k} blijven achter voor de toets.'), { n: rijen.length, k: p.rijen.length - rijen.length }),
+    veel: 100, veelNaam: t('100 stappen'), perBeeld: 2, n: () => n,
+    stap: () => { m = leer(m, rijen, p.aan, maat()); n++; punt(); return !weg(); },
+    moment: () => ({ raadt: vul(t('Bij {x} zegt het model: {y}.'), { x: p.aan.map((k) => esc(p.invoer[k]) + ' = ' + fmt(r[k], 2)).join(', '), y: '<b>' + (weg() ? t('iets heel geks') : mooi(zegt_())) + '</b>' }), klopt: vul(t('Goed is {y}. Het zit er {d} naast.'), { y: '<b>' + mooi(r[y]) + '</b>', d: '<b>' + (weg() ? t('enorm') : mooi(Math.abs(zegt_() - r[y]))) + '</b>' }), uit: weg() ? t('iets heel geks') : mooi(zegt_()), getallen: [...m.w, m.b] }),
+    uitNaam: t('Het antwoord'),
+    stand: () => (weg() ? t('De fout is enorm.') : vul(t('Het zit er gemiddeld {d} naast.'), { d: '<b>' + mooi(ernaast(m, rijen, p.aan)) + '</b>' })),
+    advies: () => (weg() ? doorgeschoten() : !n ? t('Het model weet nog niets: al zijn getallen zijn 0.') : uitgeleerd(m, rijen, p.aan) ? t('Uitgeleerd: verder oefenen maakt de fout bijna niet kleiner.') : t('De fout kan nog kleiner. Laat het model verder oefenen.')),
+    kan: { naam: t('Wat het nu voorspelt'), teken: (el) => { el.innerHTML = plaatje(p, weg() ? null : m, rijen) + (weg() ? '' : formule(p, m)); } },
+    lijn: () => lijn, lijnNamen: [t('Oefenrijen')], lijnUitleg: t('Na elke stap kijkt het model hoe ver het er nog naast zit. Hoe lager de lijn, hoe beter. Wordt hij vlak, dan leert het model bijna niets meer.'),
+    instel: () => [vul(t('stap {m}'), { m: [t('Klein'), t('Middel'), t('Groot')][p.maat].toLowerCase() }) + (y > 1 ? ', ' + vul(t('ziet {k} van {n}'), { k: p.aan.length, n: y }) : ''),
+      (y > 1 ? chips('ziet', t('Dit mag het model zien'), p.invoer.map((x, i) => chip('kolom', i, p.aan.includes(i), esc(x))).join('')) : '') + chips('maat', t('Grootte van de stap'), [t('Klein'), t('Middel'), t('Groot')].map((x, i) => chip('maat', i, i === p.maat, x)).join('')) + '<p class="note">' + t('Hoe ver de getallen per stap schuiven. Klein gaat langzaam, te groot schiet door.') + '</p>'],
+    kies: (d) => {
+      if (d.maat) { p.maat = +d.maat; opnieuw(); return '[data-maat="' + p.maat + '"]'; }
+      if (!d.kolom) return null;
+      const k = +d.kolom, na = p.aan.includes(k) ? p.aan.filter((x) => x !== k) : [...p.aan, k].sort((a, c) => a - c);
+      if (!na.length) { vak.querySelector('[data-say]')!.textContent = t('Het model moet minstens één ding zien.'); return null; }
+      p.aan = na; opnieuw(); return '[data-kolom="' + k + '"]';
+    },
+    opnieuw: () => opnieuw(), bewaar: () => { zet(); bewaar(); },
+  });
+  function opnieuw(): void { m = leeg(p.aan); n = 0; lijn = []; punt(); }
+  function zet(): void { if (weg() || !n) delete p.m; else p.m = { ...m, n }; kan(p.m ? '' : t('Train eerst het model.')); }
+  zet(); bewaar();
 }
 
 function stapToetsen({ p, vak, kan }: Werk<Getal>): void {

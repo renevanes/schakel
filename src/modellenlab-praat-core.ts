@@ -76,6 +76,11 @@ export function zeg(l: PraatLeren, vraag: string, warmte = 0, toeval: () => numb
   }
   return { woorden, kansen, tekst: plakWoorden(woorden), onbekend: vraagWoorden(vraag).filter((w) => !l.nummer.has(w)), code, start: q.length };
 }
+/** De kansen voor het eerste woord van een antwoord, en welk nummer het goede woord heeft. */
+export function eersteWoord(l: PraatLeren, vraag: string, goed: string): { kansen: number[]; goed: number } {
+  const code = [...codeVraag(l, vraag), ANTWOORD];
+  return { kansen: [...kansenNa(l.net, lees(l.net, code, code.length - 1), code.length - 1)], goed: l.nummer.get(goed) ?? ONBEKEND };
+}
 export const klopt = (l: PraatLeren, { vraag, antwoord }: Paar): boolean => zeg(l, vraag).tekst === plakWoorden(antwoordWoorden(antwoord));
 export function praatToets(p: Praat, l: PraatLeren): NonNullable<Praat['m']> {
   const d = verdeelPraat(p), deel = (x: Paar[]): number => x.filter((y) => klopt(l, y)).length / Math.max(1, x.length);

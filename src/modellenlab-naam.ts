@@ -5,23 +5,14 @@ import {
   MAX_LETTERS, MAX_STAPPEN, MAX_WOORDEN, MIN_WOORDEN, NAAM_VOORBEELDEN, STAP, WARMTE, beginLeren, besteStap, leegNaam, leerVerder, leesWoorden, lerenVan, letterKans, oefenWoorden, onthoud, toets, toetsWoorden, vanNaamVoorbeeld,
   type Leren, type Naam,
 } from './modellenlab-naam-core';
-import { MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
+import { toonTrainen, type FoutPunt } from './modellenlab-train';
+import { MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
 import { fmt } from './ai-motor';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 
 /** Vijf verzonnen namen. Een groene rand betekent: dit woord stond al in de lijst. */
 const verzonnen = (p: Naam, m: Lettermodel, warmte = WARMTE[1], begin = ''): string => verzinVijf(m, Math.random, warmte, begin).map((x) => { const echt = p.woorden.includes(x.toLowerCase()); return '<span' + (echt ? ' class="echt"' : '') + '>' + x + (echt ? ' <small>' + t('staat in je lijst') + '</small>' : '') + '</span>'; }).join('');
-
-/** De fout bij het oefenen en op nieuwe woorden, stap na stap. */
-function kromme(l: Leren): string {
-  const eind = Math.max(100, l.n), hoog = Math.max(3.4, ...l.lijn.map((r) => r[2])), X = (n: number): number => 34 + (n / eind) * 198, Y = (f: number): number => 112 - (f / hoog) * 98, f = (n: number): string => n.toFixed(1);
-  const lijn = (k: 1 | 2): string => l.lijn.map((r, i) => (i ? 'L' : 'M') + f(X(r[0])) + ' ' + f(Y(r[k]))).join(''), b = besteStap(l), nu = l.lijn[l.lijn.length - 1];
-  return '<svg class="ai-plot ml-plot ml-kromme" viewBox="0 0 240 140" role="img" aria-label="' + t('De fout per stap, bij het oefenen en op nieuwe woorden.') + '"><path d="M34 14V112H232" class="axis"/><text x="4" y="9" class="lbl begin">' + t('Fout') + '</text><text x="232" y="136" class="lbl eind">' + t('Stappen') + '</text>' +
-    [0, eind / 2, eind].map((n) => '<text x="' + f(X(n)) + '" y="124" class="lbl">' + Math.round(n) + '</text>').join('') +
-    (l.n - b >= 20 ? '<path d="M' + f(X(b)) + ' 14V112" class="best"/>' : '') + '<path d="' + lijn(1) + '" class="oefen"/><path d="' + lijn(2) + '" class="toets"/><circle cx="' + f(X(nu[0])) + '" cy="' + f(Y(nu[1])) + '" r="3.5" class="oefen"/><circle cx="' + f(X(nu[0])) + '" cy="' + f(Y(nu[2])) + '" r="3.5" class="toets"/></svg>' +
-    '<p class="ml-legenda"><span class="oefen">' + t('Oefenwoorden') + '</span><span class="toets">' + t('Nieuwe woorden') + '</span></p>';
-}
 
 function stapVraag({ p, vak, bewaar, kan }: Werk<Naam>): void {
   vak.innerHTML = '<p class="lead">' + t('Je geeft het model een lijst met woorden. Het leert welke letter meestal op de vorige volgt en maakt daarmee nieuwe woorden.') + '</p><div class="ml-velden">' + naamVeld('titel', t('Naam van je model'), p.titel, t('Bijvoorbeeld: namen voor mijn spel')) + '</div>' +
@@ -47,34 +38,42 @@ function stapGegevens({ p, vak, bewaar, kan }: Werk<Naam>): void {
 }
 
 function stapTrainen({ p, vak, bewaar, kan }: Werk<Naam>): void {
-  let l = lerenVan(p), stop = (): void => undefined;
-  vak.innerHTML = '<p class="lead">' + vul(t('Het model oefent op {n} woorden. De andere {k} blijven achter voor de toets.'), { n: oefenWoorden(p).length, k: toetsWoorden(p).length }) + '</p><div data-kies></div><p class="ml-kop">' + t('Dit verzint het nu') + '</p><p class="groei-namen" data-namen></p><div data-lijn></div><p class="pc-big" data-fout role="status"></p>' +
-    '<div class="row"><button type="button" class="btn" data-train="5">' + icon('step') + t('Vijf stappen') + '</button><button type="button" class="btn" data-train="50">' + icon('play') + t('Vijftig stappen') + '</button><button type="button" class="btn" data-opnieuw>' + icon('undo') + t('Begin opnieuw') + '</button></div><p data-say></p>';
-  const kies = (focus?: string) => {
-    vak.querySelector('[data-kies]')!.innerHTML = chips('terug', t('Hoeveel letters het model terugkijkt'), [1, 2, 3].map((x) => chip('terug', x, x === p.terug, String(x))).join(''));
-    if (focus) vak.querySelector<HTMLElement>(focus)?.focus();
-  };
-  const teken = () => {
-    const b = besteStap(l), nu = l.lijn[l.lijn.length - 1], best = l.lijn.find((r) => r[0] === b)!, slechter = nu[2] > best[2] + 0.02;
-    vak.querySelector('[data-namen]')!.innerHTML = verzonnen(p, l.model);
-    vak.querySelector('[data-lijn]')!.innerHTML = kromme(l);
-    vak.querySelector('[data-fout]')!.innerHTML = t('Stap ') + '<b>' + l.n + '</b> · <b>' + letterGetallen(l.model) + '</b> ' + t('getallen');
-    vak.querySelector('[data-say]')!.textContent = !l.n ? t('Alle letters zijn nog even waarschijnlijk, dus er komt onzin uit.')
-      : slechter ? vul(t('De fout op nieuwe woorden stijgt weer: het model leert de lijst uit het hoofd. Rond stap {n} was het op zijn best. Begin opnieuw en stop daar.'), { n: b })
-        : l.n >= MAX_STAPPEN ? t('Verder trainen kan hier niet. Je model is klaar voor de toets.') : t('De fout op nieuwe woorden daalt nog. Laat het model verder oefenen.');
-    vak.querySelectorAll<HTMLButtonElement>('[data-train]').forEach((x) => { x.disabled = l.n >= MAX_STAPPEN; });
-    if (l.n) p.m = { n: l.n }; else delete p.m;
-    kan(l.n ? '' : t('Train eerst het model.'));
-  };
-  const opnieuw = () => { stop(); delete p.m; l = beginLeren(p); onthoud(p, l); teken(); bewaar(); };
-  vak.onclick = (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
-    if (!b) return;
-    if (b.dataset.train) { stop(); stop = speelAf(vak, +b.dataset.train, 5, () => leerVerder(l), teken, bewaar); }
-    else if (b.dataset.opnieuw !== undefined) opnieuw();
-    else if (b.dataset.terug) { p.terug = +b.dataset.terug; opnieuw(); kies('[data-terug="' + p.terug + '"]'); }
-  };
-  kies(); teken();
+  let l = lerenVan(p), hier = false, beeld = 0;
+  const oefen = oefenWoorden(p), k = toetsWoorden(p).length;
+  /* Het voorbeeld bij een stap: de letters die het vaakst na elkaar komen, want daar is het leren het best te zien. */
+  const tel = new Map<string, number>(), sleutel = (r: number[]): string => r.join(), vol = (r: number[]): boolean => r.every((x) => x > 0);
+  for (const w of oefen) for (const r of voorbeelden([w], p.terug)) if (vol(r)) tel.set(sleutel(r), (tel.get(sleutel(r)) ?? 0) + 1);
+  const vaakst = [...tel].sort((a, c) => c[1] - a[1])[0]?.[0], plekIn = (w: string): number => voorbeelden([w], p.terug).findIndex((r) => sleutel(r) === vaakst), woord = oefen.find((w) => plekIn(w) >= 0) ?? oefen[0], plek = Math.max(0, plekIn(woord));
+  const opnieuw = (): void => { delete p.m; l = beginLeren(p); onthoud(p, l); hier = false; beeld = 0; };
+  const zet = (): void => { if (l.n) p.m = { n: l.n }; else delete p.m; kan(l.n ? '' : t('Train eerst het model.')); };
+  toonTrainen({
+    vak, oefent: vul(t('Het model oefent op {n} woorden. De andere {k} blijven achter voor de toets.'), { n: oefen.length, k }),
+    veel: 50, veelNaam: t('50 stappen'), perBeeld: 1, max: MAX_STAPPEN, n: () => l.n,
+    stap: () => { hier = false; return leerVerder(l); },
+    moment: () => {
+      const r = voorbeelden([woord], p.terug)[plek], kansen = letterKansen(l.model, r), goed = r[p.terug], top = kansen.indexOf(Math.max(...kansen)), letter = (i: number): string => (i ? '<b>' + String.fromCharCode(96 + i) + '</b>' : t('het einde')), vooraf = '<b>' + woord.slice(0, plek) + '</b>';
+      return { raadt: l.n ? vul(t('Welke letter komt na {x}? Het model denkt: {y} ({p}).'), { x: vooraf, y: letter(top), p: procent(kansen[top]) }) : vul(t('Welke letter komt na {x}? Alle letters krijgen nog evenveel kans.'), { x: vooraf }),
+        klopt: vul(t('In {w} is het {y}. Die kreeg {p} kans.'), { w: '<i>' + woord + '</i>', y: letter(goed), p: '<b>' + procent(kansen[goed]) + '</b>' }), uit: procent(kansen[goed]), getallen: l.model.w };
+    },
+    uitNaam: t('De kans op de goede letter'),
+    stand: () => vul(t('De goede letter krijgt gemiddeld {p} kans.'), { p: '<b>' + procent(Math.exp(-letterFout(l.model, l.oefen))) + '</b>' }),
+    advies: () => (!l.n ? t('Alle letters zijn nog even waarschijnlijk, dus er komt onzin uit.')
+      : hier ? t('Dit is het beste moment. Ga verder naar de toets.')
+        : best() !== null ? t('Het model oefende te lang en leert de lijst uit het hoofd. Ga terug naar het beste moment.')
+          : l.n >= MAX_STAPPEN ? t('Verder trainen kan hier niet. Je model is klaar voor de toets.') : t('De fout op nieuwe woorden daalt nog. Laat het model verder oefenen.')),
+    /* Nieuwe namen bij elk beeld is niet te lezen: tijdens het trainen wisselen ze een paar keer per seconde. */
+    kan: { naam: t('Wat het nu verzint'), teken: (el, snel) => { if (!snel || beeld++ % 12 === 0) el.innerHTML = '<p class="groei-namen">' + verzonnen(p, l.model) + '</p><p class="note">' + t('Letter voor letter bedacht. Hoe beter het model raadt, hoe meer het op echte woorden lijkt.') + '</p>'; } },
+    lijn: () => (l.lijn[l.lijn.length - 1][0] === l.n ? l.lijn : [...l.lijn, [l.n, letterFout(l.model, l.oefen), letterFout(l.model, l.toets)] as FoutPunt]),
+    lijnNamen: [t('Oefenwoorden'), t('Nieuwe woorden')], lijnUitleg: vul(t('Hoe lager, hoe beter. De lijn Nieuwe woorden gaat over {k} woorden die het model nooit oefent. Dalen ze allebei, dan leert het model echt.'), { k }),
+    best: () => best(), bestUitleg: () => t('Bij de stippellijn was de fout op nieuwe woorden het kleinst. Daarna leert het model de oefenwoorden uit het hoofd en wordt het slechter in nieuwe woorden.'),
+    naarBest: (n) => { opnieuw(); while (l.n < n) leerVerder(l); hier = true; },
+    instel: () => [vul(p.terug === 1 ? t('kijkt 1 letter terug') : t('kijkt {n} letters terug'), { n: p.terug }), chips('terug', t('Hoeveel letters het model terugkijkt'), [1, 2, 3].map((x) => chip('terug', x, x === p.terug, String(x))).join('')) + '<p class="note">' + t('Met meer letters terug raadt het beter, maar leert het de lijst ook sneller uit het hoofd.') + '</p>'],
+    kies: (d) => { if (!d.terug) return null; p.terug = +d.terug; opnieuw(); return '[data-terug="' + p.terug + '"]'; },
+    opnieuw, bewaar: () => { zet(); bewaar(); },
+  });
+  /** Het beste moment, als het model daar duidelijk voorbij is. */
+  function best(): number | null { const b = besteStap(l), nu = l.lijn[l.lijn.length - 1], top = l.lijn.find((r) => r[0] === b)!; return b > 0 && l.n - b >= 20 && nu[2] > top[2] + 0.005 ? b : null; }
+  zet();
 }
 
 function stapToetsen({ p, vak, kan }: Werk<Naam>): void {

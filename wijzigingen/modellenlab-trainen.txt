@@ -1,0 +1,3 @@
+In het Modellenlab zie je bij Trainen nu wat er in een stap gebeurt, met een voorbeeld uit je eigen gegevens: raden, nakijken, terugrekenen en bijstellen.
+Op een computer staan de knoppen, de uitleg, het resultaat en de fout bij Trainen naast elkaar op één scherm.
+De stippellijn in de grafiek van Trainen heet nu Beste moment, met uitleg erbij en een knop om naar die stap terug te gaan.

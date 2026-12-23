@@ -1,11 +1,12 @@
 /** Het Modellenlab, werkbank Leren praten: de vijf schermen en de motorkap. Het model staat in modellenlab-praat-core.ts. */
 import { controle } from './modellenlab-basis';
 import {
-  MATEN, MAX_BLOKKEN, MAX_LEREN, MAX_TEKENS, MAX_VRAGEN, MIN_BLOKKEN, PRAAT_VOORBEELDEN, beginPraat, klopt, leegPraat, leesGesprek, maakBlok, praatFout, praatGebrek, praatGok, praatOordeel, praatSleutel, praatStap,
+  EINDE, MATEN, MAX_BLOKKEN, MAX_LEREN, MAX_TEKENS, MAX_VRAGEN, MIN_BLOKKEN, PER_STAP, PRAAT_VOORBEELDEN, antwoordWoorden, beginPraat, eersteWoord, klopt, leegPraat, leesGesprek, maakBlok, praatFout, praatGebrek, praatGok, praatOordeel, praatSleutel, praatStap,
   praatToets, vanPraatVoorbeeld, verdeelPraat, vraagWoorden, zeg, type Praat, type PraatLeren, type Zin,
 } from './modellenlab-praat-core';
 import { aantalGetallen, kansenNa, lees, plekken, type Deel, type PraatNet } from './praat-net';
-import { MAX_UITLEG, OORDEEL_KORT, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
+import { toonTrainen } from './modellenlab-train';
+import { MAX_UITLEG, OORDEEL_KORT, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
 import { kijkvak } from './modellenlab-kijkvak';
 import { praatNetSvg } from './modellenlab-net';
 import { fmt } from './ai-motor';
@@ -94,39 +95,30 @@ function stapGegevens({ p, vak, bewaar, kan }: Werk<Praat>): void {
   };
   teken();
 }
-
-function kromme(l: PraatLeren): string {
-  const eind = Math.max(100, l.n), hoog = Math.max(1, ...l.lijn.map((r) => r[1])), X = (n: number): number => 34 + (n / eind) * 198, Y = (v: number): number => 112 - (v / hoog) * 98;
-  return '<svg class="ai-plot ml-plot ml-kromme" viewBox="0 0 240 140" role="img" aria-label="' + t('De fout per stap bij het oefenen.') + '"><path d="M34 14V112H232" class="axis"/><text x="4" y="9" class="lbl begin">' + t('Fout') + '</text><text x="232" y="136" class="lbl eind">' + t('Stappen') + '</text>' +
-    [0, eind / 2, eind].map((n) => '<text x="' + X(n).toFixed(1) + '" y="124" class="lbl">' + Math.round(n) + '</text>').join('') + (l.lijn.length > 1 ? '<path d="' + l.lijn.map((r, i) => (i ? 'L' : 'M') + X(r[0]).toFixed(1) + ' ' + Y(r[1]).toFixed(1)).join('') + '" class="oefen"/>' : '') + '</svg>';
-}
-
 function stapTrainen({ p, vak, bewaar, kan }: Werk<Praat>): void {
-  let l = net(p), stop = (): void => undefined;
-  const d = verdeelPraat(p), proef = [d.oefen[Math.floor(d.oefen.length / 3)], d.toets[0], d.toets[d.toets.length - 1]].map((x) => x.vraag);
-  vak.innerHTML = '<p class="lead">' + vul(t('Het model oefent op {n} vragen. De andere {k} blijven achter voor de toets.'), { n: d.oefen.length, k: d.toets.length }) + '</p><div data-kies></div><p class="ml-kop">' + t('Dit antwoordt het nu') + '</p><div class="ml-gesprek" data-proef></div><div data-lijn></div><p class="pc-big" data-fout role="status"></p>' +
-    '<div class="row"><button type="button" class="btn" data-train="10">' + icon('step') + t('Tien stappen') + '</button><button type="button" class="btn" data-train="100">' + icon('play') + t('Honderd stappen') + '</button><button type="button" class="btn" data-opnieuw>' + icon('undo') + t('Begin opnieuw') + '</button></div><p data-say></p>';
-  const kies = (focus?: string) => { vak.querySelector('[data-kies]')!.innerHTML = chips('maat', t('Getallen per woord'), MATEN.map((x, i) => chip('maat', i, x === p.d, String(x))).join('')); if (focus) vak.querySelector<HTMLElement>(focus)?.focus(); };
-  let beeld = 0;
-  const teken = () => {
-    const f = l.lijn.length ? l.lijn[l.lijn.length - 1][1] : 0;
+  let l = net(p), beeld = 0;
+  const d = verdeelPraat(p), eerste = d.oefen[Math.floor(d.oefen.length / 3)], proef = [eerste, d.toets[0]].map((x) => x.vraag), begin = antwoordWoorden(eerste.antwoord)[0];
+  const opnieuw = (): void => { delete p.m; l = beginPraat(p); beeld = 0; }, fout_ = (): number => (l.lijn.length ? l.lijn[l.lijn.length - 1][1] : 0);
+  const laatZien = (): void => kan(p.m ? '' : l.n ? t('Even wachten: het model oefent.') : t('Train eerst het model.'));
+  toonTrainen({
+    vak, oefent: vul(t('Het model oefent op {n} vragen. De andere {k} blijven achter voor de toets.'), { n: d.oefen.length, k: d.toets.length }) + ' ' + vul(t('Per stap kijkt het naar {n} willekeurige vragen.'), { n: PER_STAP }),
+    veel: 100, veelNaam: t('100 stappen'), perBeeld: 2, max: MAX_LEREN, n: () => l.n,
+    stap: () => { if (p.m) { delete p.m; laatZien(); } return praatStap(l); },
+    moment: () => {
+      const { kansen, goed } = eersteWoord(l, eerste.vraag, begin), top = kansen.indexOf(Math.max(...kansen));
+      return { raadt: vul(t('Hoe begint het antwoord op “{v}”? Het model denkt: {w} ({p}).'), { v: esc(eerste.vraag), w: top > EINDE ? '<b>' + esc(l.lijst[top]) + '</b>' : t('nog niets'), p: procent(kansen[top]) }), klopt: vul(t('Goed is {w}. Dat kreeg {p} kans.'), { w: '<b>' + esc(begin) + '</b>', p: '<b>' + procent(kansen[goed]) + '</b>' }), uit: procent(kansen[goed]), getallen: l.net.w.slice() };
+    },
+    uitNaam: t('De kans op het goede woord'),
+    stand: () => (l.lijn.length ? vul(t('De goede woorden krijgen gemiddeld {p} kans.'), { p: '<b>' + procent(Math.exp(-fout_())) + '</b>' }) : ''),
+    advies: () => (!l.n ? t('Het model weet nog niets: het zet zomaar woorden achter elkaar.') : l.n >= MAX_LEREN ? t('Dit is het meeste aantal stappen. Verder oefenen helpt niet meer.') : l.n < 200 ? t('De zinnen krijgen vorm. Laat het model verder oefenen, tot ongeveer 300 stappen.') : t('Het model kent de meeste antwoorden. Kijk bij Toetsen of het ook nieuwe vragen begrijpt.')),
     /* Antwoorden schrijven kost rekentijd: tijdens het trainen niet bij elk beeld. */
-    if (beeld++ % 8 === 0) vak.querySelector('[data-proef]')!.innerHTML = proef.map((q) => '<p class="jij">' + esc(q) + '</p><p class="model">' + (esc(zeg(l, q).tekst) || '…') + '</p>').join('');
-    vak.querySelector('[data-lijn]')!.innerHTML = kromme(l);
-    vak.querySelector('[data-fout]')!.innerHTML = t('Stap ') + '<b>' + l.n + '</b> · <b>' + fmt(aantalGetallen(l.net), 0) + '</b> ' + t('getallen') + (l.lijn.length ? ' · ' + t('gemiddelde fout') + ' <b>' + fmt(f, 2) + '</b>' : '');
-    vak.querySelector('[data-say]')!.textContent = !l.n ? t('Het model weet nog niets: het zet zomaar woorden achter elkaar.') : l.n >= MAX_LEREN ? t('Dit is het meeste aantal stappen. Verder oefenen helpt niet meer.') : l.n < 200 ? t('De zinnen krijgen vorm. Laat het model verder oefenen, tot ongeveer 300 stappen.') : t('Het model kent de meeste antwoorden. Kijk bij Toetsen of het ook nieuwe vragen begrijpt.');
-    kan(p.m ? '' : l.n ? t('Even wachten: het model oefent.') : t('Train eerst het model.'));
-  };
-  const klaar = () => { p.m = praatToets(p, l); laatst = { s: praatSleutel(p), l }; bewaarNet(p, l); beeld = 0; bewaar(); teken(); };
-  const opnieuw = () => { stop(); delete p.m; l = beginPraat(p); beeld = 0; teken(); bewaar(); };
-  vak.onclick = (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
-    if (!b) return;
-    if (b.dataset.train) { stop(); delete p.m; stop = speelAf(vak, +b.dataset.train, 2, () => praatStap(l), teken, klaar); }
-    else if (b.dataset.opnieuw !== undefined) opnieuw();
-    else if (b.dataset.maat) { p.d = MATEN[+b.dataset.maat]; opnieuw(); kies('[data-maat="' + b.dataset.maat + '"]'); }
-  };
-  kies(); teken();
+    kan: { naam: t('Wat het nu antwoordt'), teken: (el, snel) => { if (!snel || beeld++ % 8 === 0) el.innerHTML = '<div class="ml-gesprek">' + proef.map((x) => '<p class="jij">' + esc(x) + '</p><p class="model">' + (esc(zeg(l, x).tekst) || '…') + '</p>').join('') + '</div>'; } },
+    lijn: () => l.lijn, lijnNamen: [t('Oefenvragen')], lijnUitleg: t('Na elke stap: hoe ver het model ernaast zat bij de vragen van die stap. Hoe lager, hoe beter. De lijn hobbelt, want het zijn steeds andere vragen.'),
+    instel: () => [vul(t('{n} getallen per woord'), { n: p.d }), chips('maat', t('Getallen per woord'), MATEN.map((x, i) => chip('maat', i, x === p.d, String(x))).join('')) + '<p class="note">' + t('Met meer getallen per woord kan het model meer onthouden, maar het trainen duurt langer.') + '</p>'],
+    kies: (x) => { if (!x.maat) return null; p.d = MATEN[+x.maat]; opnieuw(); return '[data-maat="' + x.maat + '"]'; },
+    opnieuw, bewaar: () => { if (l.n) { p.m = praatToets(p, l); laatst = { s: praatSleutel(p), l }; bewaarNet(p, l); } bewaar(); laatZien(); },
+  });
+  laatZien();
 }
 
 function stapToetsen({ p, vak, kan }: Werk<Praat>): void {
