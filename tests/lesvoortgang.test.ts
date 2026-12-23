@@ -39,7 +39,18 @@ describe('volgende les', () => {
       expect(src, f).not.toMatch(/Later verder|Continue later/);
     }
   });
-  it('laat je in een kijkles de vragen overslaan', () => {
-    expect(readFileSync('src/pc.ts', 'utf8')).toContain("t('Sla de vragen over')");
+  it('laat je in elke lessoort met vragen één vraag of alle vragen overslaan (Rene, 22 dec 2026)', () => {
+    for (const f of ['src/pc.ts', 'src/main.ts', 'src/theory.ts']) {
+      const src = readFileSync(f, 'utf8');
+      expect(src, f).toContain("t('Sla over')");
+      expect(src, f).toContain('skipAllRow(');
+      expect(src, f).toMatch(/skipQuestions/);
+      /* Wie alles overslaat, krijgt aan het eind niet meteen een herkansing voorgezet. */
+      expect(src, f).toMatch(/autoRetry: !(skippedAll|noQuestions)/);
+    }
+    const review = readFileSync('src/question-view.ts', 'utf8');
+    expect(review).toContain("word('Sla alle vragen over', 'Skip all questions')");
+    expect(review).toContain("skipAllButton(at > 0 || queue.length < qs.length, 'data-q-review-stop')");
+    expect(readFileSync('src/practice.ts', 'utf8')).toContain('data-skip-one');
   });
 });

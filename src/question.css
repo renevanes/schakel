@@ -15,3 +15,5 @@
 .q-label .ic { width: 1rem; height: 1rem; flex: none; }
 .lesson-question h2.q { font-size: 1.15rem; }
 .q-intro { margin: 0; }
+.skip-questions { display: flex; justify-content: center; margin: 0; }
+.skip-questions .btn { flex: 0 1 auto; }

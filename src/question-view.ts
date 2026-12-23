@@ -19,6 +19,13 @@ export const questionSlot = () => placeholder;
 export const questionsIntro = (count: number): string => count === 1 ?
   word('Nu komt een vraag over hoe het werkt.', 'Now comes a question about how it works.') :
   word('Nu komen ' + count + ' vragen over hoe het werkt.', 'Now come ' + count + ' questions about how it works.');
+/**
+ * De knop waarmee je in één keer alle vragen overslaat die nog komen (wens Rene, 22 dec 2026). Eén vraag overslaan doe je
+ * met Sla over in de balk onderin. rest: je hebt de eerste vraag al gehad. In een les draagt de knop data-skip-questions.
+ */
+export const skipAllButton = (rest: boolean, attr = 'data-skip-questions'): string =>
+  '<button class="btn" type="button" ' + attr + '>' + icon('skip') + (rest ? word('Sla de rest over', 'Skip the rest') : word('Sla alle vragen over', 'Skip all questions')) + '</button>';
+export const skipAllRow = (rest: boolean): string => '<div class="skip-questions" data-skip-row>' + skipAllButton(rest) + '</div>';
 export const reviewSlot = () => '<div class="question-review" data-lesson-review></div>';
 
 const stateName = (status: ReturnType<typeof questionStatus>) => ({
@@ -122,8 +129,8 @@ export function mountReview(root: HTMLElement, lesson: string, qs: readonly Ques
           word('Nieuwe ronde met resterende fouten', 'New round for remaining mistakes') + '</button>' : '') + '</section>';
     } else {
       const q = queue[at];
-      root.innerHTML = (config.beforeQuestion?.(q) ?? '') + '<div data-q-review-question></div><div class="row"><button class="btn" type="button" data-q-review-stop>' +
-        word('Naar je antwoorden', 'Go to your answers') + '</button><button class="btn primary" type="button" data-q-review-next>' + word('Sla over', 'Skip') + '</button></div>';
+      root.innerHTML = (config.beforeQuestion?.(q) ?? '') + '<div data-q-review-question></div><div class="row">' + (round === 'first' && at + 1 < queue.length ? skipAllButton(at > 0 || queue.length < qs.length, 'data-q-review-stop') :
+        '<button class="btn" type="button" data-q-review-stop>' + word('Naar je antwoorden', 'Go to your answers') + '</button>') + '<button class="btn primary" type="button" data-q-review-next>' + word('Sla over', 'Skip') + '</button></div>';
       mountQuestion(root.querySelector<HTMLElement>('[data-q-review-question]')!, lesson, q, {
         round, title: word('Vraag', 'Question') + ' ' + (at + 1) + ' / ' + queue.length,
         onAnswer(correct, selection, attempt) {

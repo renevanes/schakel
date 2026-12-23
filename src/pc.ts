@@ -20,7 +20,7 @@ import { proefSpellen } from './proef-spel';
 import { BITS_DOEL, BITS_MAX, BITS_MIN, BITS_START, addressable, biggest, BOOT_START, BOOT_STEPS, MICRO_LINES, MICRO_OPS, MICRO_START, microRight, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick, type PcPick, type PcSlot } from './pc-core';
 import { icon, nameLinks } from './icons';
 import { kijkQuestion, questionStatus } from './question-core';
-import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot } from './question-view';
+import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot, skipAllRow } from './question-view';
 import { lang, t } from './i18n';
 import { earn } from './rewards';
 import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind';
@@ -290,6 +290,8 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const facts = () => coverEstimate(...kijkEstimate(L));
   const questions = L.quiz.map((q, n) => kijkQuestion(q, n, w)).concat(extraQuestions(L.slug));
   const unanswered = (n: number) => questionStatus(questions[n], attemptFor(L.slug, questions[n])) === 'unanswered';
+  /** Komt er na deze vraag nog een vraag die open staat? Dan kun je ze ook allemaal overslaan. */
+  const moreQuestions = (n: number) => questions.some((_, k) => k > n && unanswered(k));
   const questionsLeft = () => { const result = quizSummary(L.slug, questions); return result.unanswered + result.wrong; };
   const ready = () => !!store.done[L.slug] || questionsLeft() === 0;
   const finish = () => !questionsLeft() && !store.done[L.slug] ? earn('lesson', L.slug) : '';
@@ -322,7 +324,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     const a = readLessonAddress(after.href);
     return lessonHref(a.base, stepKey('lees', 0), undefined, a.via);
   };
-  let at = 0, goalDone = false;
+  let at = 0, goalDone = false, skippedAll = false;
   /* Kaarten met teksten per niveau krijgen bovenaan het knopje Uitleg en onder de tekst Zeg het makkelijker. */
   const leveled = L.cards.some((c) => c.levels);
   let level: Level = levelFor(L.slug);
@@ -396,7 +398,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
           '<div class="pc-widget" data-widget>' + set.widgets[L.widget.w].html() + '</div></div>' + bouwCard();
       case 'vraag':
         /* De vragen kun je overslaan: de les staat dan op Bekeken en je maakt ze later (wens Rene, 14 dec 2026). */
-        return questionSlot() + '<p class="note skip-questions"><button class="link" type="button" data-skip-questions>' + icon('next') + t('Sla de vragen over') + '</button></p>';
+        return questionSlot() + (moreQuestions(s.n) ? skipAllRow(s.n > 0) : '');
       case 'klaar': {
         const open = !ready();
         const award = finish();
@@ -435,10 +437,11 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     navRow.hidden = at === 0; navRow.innerHTML = back + primary;
     if (s.kind === 'vraag') mountQuestion(card.querySelector<HTMLElement>('[data-lesson-question]')!, L.slug, questions[s.n], {
       title: t('Vraag ') + (s.n + 1) + t(' van ') + questions.length, intro: s.n === 0 ? questionsIntro(questions.length) : undefined,
-      onAnswer: () => { const next = navRow.querySelector('[data-go="1"]'); if (next) next.textContent = t('Verder'); },
+      onAnswer: () => { const next = navRow.querySelector('[data-go="1"]'); if (next) next.textContent = t('Verder');
+        const skip = card.querySelector('[data-skip-row]'); if (skip) skip.outerHTML = skipAllRow(true); },
     });
     if (s.kind === 'klaar') mountReview(card.querySelector<HTMLElement>('[data-lesson-review]')!, L.slug, questions, {
-      offerFirst: true, autoRetry: true,
+      offerFirst: true, autoRetry: !skippedAll,
       onAnswer: () => {
         const left = questionsLeft(), award = left ? '' : finish();
         updateLooked(L.slug, left);
@@ -462,7 +465,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
       show(to); window.scrollTo(0, 0); card.querySelector<HTMLElement>('h2')?.focus();
     } else if (b.dataset.pace) { setPace(b.dataset.pace === 'snel' ? 'snel' : 'rustig'); card.querySelector('.pace-slot')!.innerHTML = paceCard(); }
     else if (b.dataset.speak !== undefined) b.setAttribute('aria-pressed', String(readAloud(card, lang, b)));
-    else if (b.dataset.skipQuestions !== undefined) { show(screens.length - 1); window.scrollTo(0, 0); card.querySelector<HTMLElement>('h2')?.focus(); }
+    else if (b.dataset.skipQuestions !== undefined) { skippedAll = true; show(screens.length - 1); window.scrollTo(0, 0); card.querySelector<HTMLElement>('h2')?.focus(); }
   };
   function open(key?: string) {
     const item = stepIndex(key, 'maak', L.make?.steps.length ?? 0);

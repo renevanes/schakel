@@ -58,8 +58,8 @@ export function lessonTheory(L: Lesson): TheoryItem[] {
       '<section class="course-lab card stack"><h2 tabindex="-1">' + t('Probeer het op je scherm') + '</h2><p>' + copy(guide.tryIt) +
       '</p><div data-course-demo></div></section>', mount: root => mountCourseDemo(root.querySelector<HTMLElement>('[data-course-demo]')!, ch.key) });
     const q = courseCheck(L)!;
-    items.push({ kind: 'vraag', label: q.prompt, html: questionSlot(), mount: root =>
-      mountQuestion(root.querySelector<HTMLElement>('[data-lesson-question]')!, L.slug, q, { onAnswer: correct => recordCourseCheck(L, correct) }) });
+    items.push({ kind: 'vraag', label: q.prompt, html: questionSlot(), mount: (root, answered) =>
+      mountQuestion(root.querySelector<HTMLElement>('[data-lesson-question]')!, L.slug, q, { onAnswer: correct => { recordCourseCheck(L, correct); answered?.(); } }) });
   }
   return items;
 }

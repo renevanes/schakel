@@ -4249,7 +4249,6 @@ export const ui: Record<string, string> = {
   "Nog af te maken": "Still to finish",
   "Deze lessen heb je bekeken, maar er staat nog iets open. Op het voorblad van de les zie je wat.": "You have viewed these lessons, but something is still open. The lesson's cover page shows what.",
   "Bekeken": "Viewed",
-  "Sla de vragen over": "Skip the questions",
   "Les bekeken": "Lesson viewed",
   "Je hebt de les tot het eind gezien.": "You have seen the lesson to the end.",
   "Einde van de les": "End of the lesson",
