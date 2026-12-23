@@ -121,7 +121,7 @@ export class Net3D {
     if (this.staand !== this.rechtop()) { this.toon(this.beeld); return; }
     const schaal = this.doel.r / this.ver; this.pas(); this.doel.r = this.ver * schaal;
   }
-  private hoek(): { th: number; ph: number } { return { schuin: { th: 0.4, ph: 0.28 }, voren: { th: 0, ph: 0 }, opzij: this.staand ? { th: 0.3, ph: 1 } : { th: 1, ph: 0.2 } }[this.stand]; }
+  private hoek(): { th: number; ph: number } { return { schuin: { th: 0.4, ph: this.staand && this.beeld?.lagen.some((l) => l.vlak) ? 0.6 : 0.28 }, voren: { th: 0, ph: 0 }, opzij: this.staand ? { th: 0.3, ph: 1 } : { th: 1, ph: 0.2 } }[this.stand]; }
   /** Zoekt de plek van de camera waarbij alle bollen en namen precies in het vak passen. */
   private pas(): void {
     const { th, ph } = this.hoek(), w = this.el.clientWidth, h = this.el.clientHeight, half = Math.tan((this.cam.fov * Math.PI) / 360), cam = this.cam.clone(), v = new T.Vector3(), mid = new T.Vector3(), rechts = new T.Vector3(), op = new T.Vector3();
