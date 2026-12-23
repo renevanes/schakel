@@ -2,6 +2,7 @@
  * Het Modellenlab, onder de motorkap: de verbindingen van een model als tekening, met hun gewichten. Je kiest een verbinding,
  * verandert het gewicht en ziet meteen wat dat doet. Er wordt niets bewaard: het model zelf blijft zoals het getraind is.
  */
+import type { Code } from './modellenlab-code';
 import { chip, chips, esc, mooi, vul } from './modellenlab-gemeen';
 import { icon } from './icons';
 import { t } from './i18n';
@@ -20,6 +21,8 @@ export interface NetKap {
   betekenis: (v: Verbinding) => string;
   /** Wat de verandering doet met het hele model. */
   effect: () => string;
+  /** Het model als programma, met de gewichten zoals ze nu staan. */
+  code: () => Code[];
   /** Neem een ander voorbeeld als invoer. */
   ander: () => void;
 }
@@ -40,7 +43,7 @@ function tekening(k: NetKap, gekozen: number): string {
 }
 
 export function toonNet(vak: HTMLElement, k: NetKap): void {
-  const begin = k.verbindingen.map((v) => v.lees()); let nu = 0, blad = k.netwerk ? 2 : 0;
+  const begin = k.verbindingen.map((v) => v.lees()); let nu = 0, blad = k.netwerk ? 2 : 0, taal = 0;
   vak.innerHTML = '<div data-kies></div><div data-deel></div>';
   const deel = vak.querySelector<HTMLElement>('[data-deel]')!;
   const verfris = () => {
@@ -54,8 +57,14 @@ export function toonNet(vak: HTMLElement, k: NetKap): void {
   };
   const schuif = () => { const v = k.verbindingen[nu], r = deel.querySelector<HTMLInputElement>('[data-schuif]')!; r.min = String(begin[nu] - v.ruim); r.max = String(begin[nu] + v.ruim); r.step = String(v.ruim / 100); r.value = String(v.lees()); };
   const teken = () => {
-    vak.querySelector('[data-kies]')!.innerHTML = chips('kap', t('Bekijk'), (k.netwerk ? chip('kap', 2, blad === 2, t('Het netwerk')) : '') + chip('kap', 0, !blad, k.netwerk ? t('Zelf schuiven') : t('Tekening')) + chip('kap', 1, blad === 1, t('Alle getallen')));
+    vak.querySelector('[data-kies]')!.innerHTML = chips('kap', t('Bekijk'), (k.netwerk ? chip('kap', 2, blad === 2, t('Het netwerk')) : '') + chip('kap', 0, !blad, k.netwerk ? t('Zelf schuiven') : t('Tekening')) + chip('kap', 1, blad === 1, t('Alle getallen')) + chip('kap', 3, blad === 3, t('Als programma')));
     if (blad === 2) { k.netwerk!(deel); return; }
+    if (blad === 3) {
+      const c = k.code();
+      deel.innerHTML = '<p>' + t('Dit is je hele model als programma. Na het trainen blijft er alleen rekenen met vaste getallen over. Het werkt ook zonder Schakel en zonder internet.') + '</p>' + chips('taal', t('Taal'), c.map((x, i) => chip('taal', i, i === taal, x.taal)).join('')) +
+        '<pre class="ml-code" tabindex="0">' + esc(c[taal].tekst) + '</pre><div class="row"><button type="button" class="btn" data-kopie>' + icon('copy') + t('Kopieer de code') + '</button></div><p class="note" data-gekopieerd role="status"></p><p class="note">' + (taal ? t('Plak dit in het Arduino-programma op je computer. In de seriële monitor zie je het antwoord van het voorbeeld.') : t('Plak dit in Thonny of een ander Python-programma. Op een Pico of ESP32 met MicroPython werkt het ook.')) + '</p>';
+      return;
+    }
     if (blad) {
       deel.innerHTML = '<div class="ml-tabel"><table class="groei-tabel ml-log"><thead><tr><th>' + t('Verbinding') + '</th><th>' + t('Gewicht') + '</th></tr></thead><tbody>' + k.verbindingen.map((v) => '<tr><td>' + esc(pijl(k, v)) + '</td><td>' + mooi(v.lees()) + '</td></tr>').join('') + '</tbody></table></div><p class="note">' + t('Een verbinding vanaf Vast getal is een extraatje (bias): dat telt altijd mee, wat je ook invult.') + '</p>';
       return;
@@ -71,6 +80,8 @@ export function toonNet(vak: HTMLElement, k: NetKap): void {
     const lijn = (e.target as Element).closest<SVGElement>('[data-v]'), b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (lijn) { nu = Number(lijn.getAttribute('data-v')); schuif(); verfris(); }
     else if (b?.dataset.kap) { blad = Number(b.dataset.kap); teken(); vak.querySelector<HTMLElement>('[data-kap="' + b.dataset.kap + '"]')!.focus(); }
+    else if (b?.dataset.taal) { taal = Number(b.dataset.taal); teken(); vak.querySelector<HTMLElement>('[data-taal="' + taal + '"]')!.focus(); }
+    else if (b?.dataset.kopie !== undefined) void navigator.clipboard?.writeText(k.code()[taal].tekst).then(() => { const el = deel.querySelector('[data-gekopieerd]'); if (el) el.textContent = t('Gekopieerd.'); });
     else if (b?.dataset.schuifop) { nu = (nu + Number(b.dataset.schuifop) + begin.length) % begin.length; schuif(); verfris(); }
     else if (b?.dataset.herstel !== undefined) { k.verbindingen.forEach((v, i) => v.zet(begin[i])); schuif(); verfris(); }
     else if (b?.dataset.ander !== undefined) { k.ander(); verfris(); }

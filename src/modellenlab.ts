@@ -89,7 +89,7 @@ function project(id: string, stap: Stap): void {
   const b = bankVan(p), nr = STAPPEN.indexOf(stap), basis = '#modellenlab/' + id + '/';
   if (nr > b.ver(p)) { location.replace(basis + STAPPEN[b.ver(p)]); return; }
   view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm"><nav aria-label="' + t('Stappen') + '"><ol class="ml-stappen"></ol></nav><div class="ml-titel"><h1>' + STAPNAAM()[stap] + '</h1><a class="btn" href="' + basis + 'uitleg-' + stap + '">' + icon('info') + (stap === 'trainen' ? t('Wanneer is het fout?') : t('Meer uitleg')) + '</a></div><div class="ml-vak"><div class="stack" data-vak></div>' +
-    (stap === 'gebruiken' ? '<section class="card stack ml-over"><h2>' + t('Over dit model') + '</h2>' + kaartHtml(b.kaart(p)) + '<label class="field ml-niet"><span>' + t('Gebruik het niet voor') + '</span><input type="text" autocomplete="off" maxlength="' + MAX_NIET + '" data-niet value="' + esc(p.niet ?? '') + '" placeholder="' + t('Bijvoorbeeld: ritten in de sneeuw') + '"></label></section><div class="row"><button type="button" class="btn" data-deel>' + icon('share') + t('Deel je model') + '</button><a class="btn" href="' + basis + 'motorkap">' + icon('chip') + t('Onder de motorkap') + '</a></div><div data-paneel></div>' : stap === 'toetsen' ? '<div class="row"><a class="btn" href="' + basis + 'logboek">' + icon('list') + t('Logboek') + '</a><a class="btn" href="' + basis + 'motorkap">' + icon('chip') + t('Onder de motorkap') + '</a></div>' : '') +
+    (stap === 'gebruiken' ? '<section class="card stack ml-over"><h2>' + t('Over dit model') + '</h2>' + kaartHtml(b.kaart(p)) + '<label class="field ml-niet"><span>' + t('Gebruik het niet voor') + '</span><input type="text" autocomplete="off" maxlength="' + MAX_NIET + '" data-niet value="' + esc(p.niet ?? '') + '" placeholder="' + t('Bijvoorbeeld: ritten in de sneeuw') + '"></label></section><div class="row"><button type="button" class="btn" data-deel>' + icon('share') + t('Deel je model') + '</button><a class="btn" href="' + basis + 'motorkap">' + icon('chip') + t('Onder de motorkap') + '</a>' + (p.bank === 'getal' || p.bank === 'soort' ? '<a class="btn" href="' + basis + 'programma">' + icon('screen') + t('Als programma') + '</a>' : '') + '</div><div data-paneel></div>' : stap === 'toetsen' ? '<div class="row"><a class="btn" href="' + basis + 'logboek">' + icon('list') + t('Logboek') + '</a><a class="btn" href="' + basis + 'motorkap">' + icon('chip') + t('Onder de motorkap') + '</a></div>' : '') +
     '</div><p class="note ml-reden" data-reden aria-live="polite"></p>' +
     '<div class="row ml-nav"><a class="btn" href="' + (nr ? basis + STAPPEN[nr - 1] : '#modellenlab') + '">' + icon('back') + t('Terug') + '</a><button type="button" class="btn primary" data-nav>' + (nr < 4 ? t('Verder') + icon('next') : icon('check') + t('Klaar')) + '</button></div></section>';
   const balk = () => { const ver = b.ver(p); $('.ml-stappen').innerHTML = STAPPEN.map((s, i) => '<li>' + (i <= ver ? '<a href="' + basis + s + '"' + (i === nr ? ' aria-current="step"' : '') + '>' : '<span>') + '<b>' + (i + 1) + '</b>' + STAPNAAM()[s] + (i <= ver ? '</a>' : '</span>') + '</li>').join(''); };
@@ -131,12 +131,12 @@ function logboek(id: string): void {
 }
 
 /** Onder de motorkap: de getallen van een getraind model. Wat je daar verandert, wordt niet bewaard. */
-function motorkap(id: string): void {
+function motorkap(id: string, programma = false): void {
   const p = haal(id);
   if (!p?.m) { location.replace('#modellenlab' + (p ? '/' + id + '/vraag' : '')); return; }
   view.innerHTML = '<a class="back" href="#modellenlab/' + id + '/gebruiken">' + t('← Gebruiken') + '</a><section class="stack"><h1>' + t('Onder de motorkap') + '</h1><div class="stack" data-vak></div><p class="note">' + t('Verander gerust iets. Je model zelf blijft zoals je het trainde.') + '</p></section>';
   const vak = $('[data-vak]');
-  klaar(bankVan(p), p, vak, () => bankVan(p).kap({ p, vak }));
+  klaar(bankVan(p), p, vak, () => { bankVan(p).kap({ p, vak }); if (programma) vak.querySelector<HTMLElement>('[data-kap="3"]')?.click(); });
 }
 
 /** Meer uitleg bij een stap. Kan de stap zelf nog niet, dan de uitleg van de stap waar je bent. */
@@ -168,7 +168,7 @@ export function renderModellenlab(h: string): void {
   else if (id === 'proeven') renderProeven();
   else if (id === 'proef') renderProef(wat, (p) => { const nr = nieuw(p); if (nr) location.hash = 'modellenlab/' + nr + '/gegevens'; return nr ? '' : VOL(); });
   else if (wat === 'logboek') logboek(id);
-  else if (wat === 'motorkap') motorkap(id);
+  else if (wat === 'motorkap' || wat === 'programma') motorkap(id, wat === 'programma');
   else if (wat?.startsWith('uitleg-')) uitleg(id, STAPPEN.find((s) => s === wat.slice(7)) ?? 'vraag');
   else project(id, STAPPEN.find((s) => s === wat) ?? 'vraag');
 }

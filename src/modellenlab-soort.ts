@@ -1,4 +1,5 @@
 /** Het Modellenlab, werkbank Soorten herkennen: de vijf schermen. De rekenregels staan in modellenlab-soort-core.ts. */
+import { codeSoort } from './modellenlab-code';
 import { controle, getal } from './modellenlab-basis';
 import {
   LAAG2, MAX_STIPPEN, MIN_SOORT, NEURONEN, SOORT_VOORBEELDEN, aantal, begin, bewaarNet, genoeg, goed, invoer, kans, leegSoort, netVan, samples, stap, toets, twijfelt, vanSoortVoorbeeld, verdeel,
@@ -223,6 +224,7 @@ function kap({ p, vak }: { p: Soort; vak: HTMLElement }): void {
         vul(t('De bocht (sigmoïde) maakt daar een getal tussen 0 en 1 van: {n}.'), { n: fmt(f.a[v.laag + 1][v.naar], 2) });
     },
     effect: () => { const n = d.toets.length, a = goed(eerst, p, d.toets) / n, b = goed(net, p, d.toets) / n; return legenda(p) + vlak(p, d.toets, net, { fout: true, hier: [p.stippen[nr][0], p.stippen[nr][1]] }) + '<p class="ml-kop">' + t('Goed bij de toets') + '</p><ul class="ml-balken">' + balk(t('Zoals getraind'), a, procent(a), 'oefen') + balk(t('Met jouw gewichten'), b, procent(b), 'toets') + '</ul>'; },
+    code: () => codeSoort(p, net),
     ander: () => { nr = (nr + 1) % p.stippen.length; },
   });
 }
