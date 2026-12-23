@@ -15,7 +15,7 @@
 .ml-kolom .field { flex: 1; min-width: 0; }
 .ml-kolom .btn { flex: 0 0 44px; padding: 0; }
 :is(.ml-velden, .ml-rij, .ml-vak .fold) .field > span { font-weight: 700; font-size: 0.9375rem; overflow-wrap: break-word; }
-:is(.ml-velden, .ml-rij, .ml-vak .fold) .field :is(input, textarea) { width: 100%; box-sizing: border-box; min-height: 44px; font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+:is(.ml-velden, .ml-rij, .ml-vak .fold) .field :is(input:not([type="range"]), textarea, select) { width: 100%; box-sizing: border-box; min-height: 44px; font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
 .ml-rij { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; align-items: end; max-width: 620px; }
 .ml-rij > .row { grid-column: 1 / -1; }
 .ml-tabel { overflow-x: auto; }
@@ -199,3 +199,8 @@ html.ml-vol .buddy-open { visibility: hidden; }
 .ml-galerij > li { align-content: start; }
 .ml-galerij :is(h2, h3, p) { margin: 0; }
 .ml-galerij :is(h2, h3) { font-size: 1.1rem; }
+/* Meten met een bordje: de schuiven van het nagebootste bordje */
+.ml-schuiven { display: grid; gap: 12px; max-width: 620px; }
+.ml-schuiven:empty { display: none; }
+.ml-schuiven .field > span { font-weight: 700; font-size: 0.9375rem; }
+.ml-schuiven input { width: 100%; min-height: 44px; margin: 0; accent-color: var(--brand); }

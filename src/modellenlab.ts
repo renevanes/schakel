@@ -13,6 +13,8 @@ import { inpakken, uitpakken, type LabProject } from './modellenlab-pak';
 import { galleryOffer, loadGallery, wireGalleryOffer } from './galerij';
 import { GALERIJ_MODELLEN } from './modellenlab-galerij-core';
 import { renderProef, renderProeven } from './modellenlab-proef';
+import { renderMeten, zetBronnen } from './modellenlab-meet';
+import { IDEEEN } from './modellenlab-meet-core';
 import { renderSpel } from './modellenlab-spel';
 import { renderTeken } from './modellenlab-teken';
 import { toonFouten, toonUitleg } from './modellenlab-uitleg';
@@ -53,6 +55,7 @@ function overzicht(): void {
     view.innerHTML = '<a class="back" href="#pad-ai">' + t('← Hoe AI werkt') + '</a><section class="stack"><h1>' + t('Modellenlab') + '</h1><p class="lead">' + t('Maak een model met je eigen gegevens. Je traint het, toetst het en gebruikt het daarna zelf.') + '</p>' +
       '<h2>' + t('Kijk eerst rond') + '</h2><ul class="tiles">' + tegel('#modellenlab/netwerk', 'netwerk', t('Kijk in een neuraal netwerk'), t('Zie de neuronen, gewichten en parameters terwijl het leert')) + tegel('#modellenlab/proeven', 'test', t('Acht korte proeven'), t('Voorspel eerst zelf wat er gebeurt')) + tegel('#modellenlab/galerij', 'galerij', t('Galerij met modellen'), t('Probeer wat anderen trainden en stuur je eigen model in')) + '</ul><h2>' + t('Wat wil je maken?') + '</h2><ul class="tiles">' +
       Object.entries(BANKEN).map(([k, b]) => tegel('#modellenlab/nieuw/' + k, b.icoon, b.titel(), b.sub())).join('') +
+      tegel('#modellenlab/bordje', 'pico', t('Meten met je bordje'), t('Een model dat leert van sensoren, echt of nagebootst')) +
       tegel('#modellenlab/spelen', 'spelen', t('Leren door te spelen'), t('Een robot die zelf de weg vindt, met beloning en straf')) +
       tegel('#modellenlab/tekenen', 'bouwen', t('Tekeningen herkennen'), t('Teken iets en zie waar het netwerk op let')) + '</ul></section>' +
       '<section class="stack"' + (mijn.length || weg ? '' : ' hidden') + '><h2>' + t('Jouw modellen') + '</h2><ul class="ml-mijn">' +
@@ -90,13 +93,14 @@ function project(id: string, stap: Stap): void {
   if (!p) { location.replace('#modellenlab'); return; }
   const b = bankVan(p), nr = STAPPEN.indexOf(stap), basis = '#modellenlab/' + id + '/';
   if (nr > b.ver(p)) { location.replace(basis + STAPPEN[b.ver(p)]); return; }
-  view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm"><nav aria-label="' + t('Stappen') + '"><ol class="ml-stappen"></ol></nav><div class="ml-titel"><h1>' + STAPNAAM()[stap] + '</h1><a class="btn" href="' + basis + 'uitleg-' + stap + '">' + icon('info') + (stap === 'trainen' ? t('Wanneer is het fout?') : t('Meer uitleg')) + '</a></div><div class="ml-vak"><div class="stack" data-vak></div>' +
+  view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm"><nav aria-label="' + t('Stappen') + '"><ol class="ml-stappen"></ol></nav><div class="ml-titel"><h1>' + STAPNAAM()[stap] + '</h1><a class="btn" href="' + basis + 'uitleg-' + stap + '">' + icon('info') + (stap === 'trainen' ? t('Wanneer is het fout?') : t('Meer uitleg')) + '</a></div><div class="ml-vak"><div class="stack" data-vak></div><div data-extra></div>' +
     (stap === 'gebruiken' ? '<section class="card stack ml-over"><h2>' + t('Over dit model') + '</h2>' + kaartHtml(b.kaart(p)) + '<label class="field ml-niet"><span>' + t('Gebruik het niet voor') + '</span><input type="text" autocomplete="off" maxlength="' + MAX_NIET + '" data-niet value="' + esc(p.niet ?? '') + '" placeholder="' + t('Bijvoorbeeld: ritten in de sneeuw') + '"></label></section><div class="row"><button type="button" class="btn" data-deel>' + icon('share') + t('Deel je model') + '</button><a class="btn" href="' + basis + 'motorkap">' + icon('chip') + t('Onder de motorkap') + '</a>' + (p.bank === 'getal' || p.bank === 'soort' ? '<a class="btn" href="' + basis + 'programma">' + icon('screen') + t('Als programma') + '</a>' : '') + '</div><div data-paneel></div>' : stap === 'toetsen' ? '<div class="row"><a class="btn" href="' + basis + 'logboek">' + icon('list') + t('Logboek') + '</a><a class="btn" href="' + basis + 'motorkap">' + icon('chip') + t('Onder de motorkap') + '</a></div>' : '') +
     '</div><p class="note ml-reden" data-reden aria-live="polite"></p>' +
     '<div class="row ml-nav"><a class="btn" href="' + (nr ? basis + STAPPEN[nr - 1] : '#modellenlab') + '">' + icon('back') + t('Terug') + '</a><button type="button" class="btn primary" data-nav>' + (nr < 4 ? t('Verder') + icon('next') : icon('check') + t('Klaar')) + '</button></div></section>';
   const balk = () => { const ver = b.ver(p); $('.ml-stappen').innerHTML = STAPPEN.map((s, i) => '<li>' + (i <= ver ? '<a href="' + basis + s + '"' + (i === nr ? ' aria-current="step"' : '') + '>' : '<span>') + '<b>' + (i + 1) + '</b>' + STAPNAAM()[s] + (i <= ver ? '</a>' : '</span>') + '</li>').join(''); };
   const knop = $<HTMLButtonElement>('[data-nav]');
   balk();
+  if ((p.bank === 'getal' || p.bank === 'soort') && (stap === 'gegevens' || stap === 'gebruiken')) $('[data-extra]').innerHTML = '<div class="row"><a class="btn" href="' + basis + 'meten">' + icon('chip') + t('Meet met je bordje') + '</a></div>';
   const doe = () => b.stappen[stap]({ p, vak: $('[data-vak]'), bewaar: () => bewaar(id, p), kan: (r) => { const el = $('[data-reden]'); if (el.textContent !== r) el.textContent = r; knop.disabled = !!r; balk(); } });
   if (nr > 1) klaar(b, p, $('[data-vak]'), doe); else doe();
   if (stap === 'toetsen' && noteer(p, b.run(p))) bewaar(id, p);
@@ -142,6 +146,28 @@ function motorkap(id: string, programma = false): void {
   klaar(bankVan(p), p, vak, () => { bankVan(p).kap({ p, vak }); if (programma) vak.querySelector<HTMLElement>('[data-kap="3"]')?.click(); });
 }
 
+/** Metingen van een bordje bij de gegevens zetten, en een getraind model er meteen mee laten werken. */
+function meten(id: string): void {
+  const p = haal(id);
+  if (!p || (p.bank !== 'getal' && p.bank !== 'soort') || !bankVan(p).ver(p)) { location.replace('#modellenlab' + (p ? '/' + id + '/vraag' : '')); return; }
+  const basis = '#modellenlab/' + id + '/';
+  view.innerHTML = '<a class="back" href="' + basis + 'gegevens">' + t('← Gegevens') + '</a><section class="stack ml-scherm"><h1>' + t('Meten met je bordje') + '</h1><div class="stack" data-vak></div><div class="row"><a class="btn" href="' + basis + 'gegevens">' + icon('next') + t('Naar je gegevens') + '</a></div></section>';
+  renderMeten(id, p, $('[data-vak]'), () => bewaar(id, p));
+}
+/** Een idee kiezen om met een bordje te meten. */
+function bordje(): void {
+  const taal = lang === 'en' ? 1 : 0;
+  view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack"><h1>' + t('Meten met je bordje') + '</h1><p class="lead">' + t('Laat een micro:bit, Raspberry Pi Pico of ESP32 meten en train een model met die metingen. Zonder bordje kan het ook, met een nagebootst bordje.') + '</p><ul class="tiles">' +
+    IDEEEN.map((x) => '<li><button type="button" class="help-tile" data-idee="' + x.sleutel + '">' + uiIcon(BANKEN[x.maak(taal).bank].icoon) + '<span><b>' + x.titel[taal] + '</b><small>' + x.sub[taal] + '</small></span></button></li>').join('') +
+    '</ul><p class="note">' + t('Heb je al een eigen model? Open het en kies bij Gegevens voor Meet met je bordje.') + '</p><p role="status" data-say></p></section>';
+  view.onclick = (e) => {
+    const x = IDEEEN.find((y) => y.sleutel === (e.target as HTMLElement).closest<HTMLElement>('[data-idee]')?.dataset.idee);
+    if (!x) return;
+    const id = nieuw(x.maak(taal));
+    if (id) { zetBronnen(id, [...x.bron]); location.hash = 'modellenlab/' + id + '/meten'; } else $('[data-say]').textContent = VOL();
+  };
+}
+
 /** Meer uitleg bij een stap. Kan de stap zelf nog niet, dan de uitleg van de stap waar je bent. */
 function uitleg(id: string, stap: Stap): void {
   const p = haal(id);
@@ -184,8 +210,10 @@ export function renderModellenlab(h: string): void {
   else if (id === 'spelen') renderSpel(view);
   else if (id === 'tekenen') renderTeken(view);
   else if (id === 'galerij') galerij(wat);
+  else if (id === 'bordje') bordje();
   else if (id === 'proeven') renderProeven();
   else if (id === 'proef') renderProef(wat, (p) => { const nr = nieuw(p); if (nr) location.hash = 'modellenlab/' + nr + '/gegevens'; return nr ? '' : VOL(); });
+  else if (wat === 'meten') meten(id);
   else if (wat === 'logboek') logboek(id);
   else if (wat === 'motorkap' || wat === 'programma') motorkap(id, wat === 'programma');
   else if (wat?.startsWith('uitleg-')) uitleg(id, STAPPEN.find((s) => s === wat.slice(7)) ?? 'vraag');
