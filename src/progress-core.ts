@@ -31,7 +31,7 @@ export const REPLACED_LESSONS: Readonly<Record<string, string>> = {
 export function profileStorageKey(key: string, suffix: string, sections: ReadonlySet<ResetSection>): boolean {
   const matches = (base: string) => key === base + suffix;
   if (sections.has('work')) {
-    if (['schakel.programma', 'schakel.programma8', 'schakel.labnet'].some(matches)) return true;
+    if (['schakel.programma', 'schakel.programma8', 'schakel.labnet', 'schakel.labveld'].some(matches)) return true;
     const draft = key.endsWith('.mijn') ? key.slice(0, -5) : key;
     if (draft.endsWith(suffix)) {
       const base = draft.slice(0, draft.length - suffix.length);

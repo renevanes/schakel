@@ -1,0 +1,2 @@
+Nieuw in het Modellenlab: Leren door te spelen. Een robot vindt zelf de weg over een veld dat jij bouwt, met schatten, kuilen, modder en muren.
+Je ziet per vak wat de robot onthoudt, hoe hij uitrekent wat fout was, en wat nieuwsgierigheid en een gladde vloer doen.
