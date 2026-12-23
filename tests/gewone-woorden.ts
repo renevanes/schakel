@@ -429,6 +429,8 @@ export const GEWOON: string[] = [
   'fietsritten', 'kleinste-kwadratenmethode', 'minteken', 'regressie', 'residuals', 'residuen', 'stapgroottes', 'toetsresultaten', 'vastgehouden',
   /* Modellen die meer kunnen (22 dec 2026). */
   'bⱼ', 'contour', 'drieën', 'hⱼ', 'justified', 'kwijnende', 'logistic', 'logistische', 'logverlies', 'monotonic', 'monotoon', 'niveaulijn', 'omitted', 'onderleren', 'plaatsvervanger', 'privacyvraag', 'simplification', 'surcharge', 'uitgangssigmoïde', 'vereenvoudiging', 'voorgeschiedenis', 'withering',
+  /* De bouw van een netwerk en De juiste grootte vinden (23 dec 2026). */
+  'aangroeien', 'aannamen', 'avoidable', 'begingewichten', 'benadeel', 'bevries', 'broers', 'cures', 'damage', 'deelnetwerk', 'dertienduizend', 'doorgeefluik', 'genoemde', 'ijle', 'ijlheid', 'inbedding', 'lastigs', 'leercurve', 'linkeronderrand', 'logistisch', 'loterijhypothese', 'meezitten', 'niet-parametrisch', 'nₗ', 'onderpassen', 'ongestructureerd', 'overdragen', 'parametrisch', 'paretofront', 'plaatsinformatie', 'plateaus', 'roomier', 'siblings', 'soortgelijke', 'stapeltje', 'subnetwork', 'toverformule', 'trainingsronde', 'tussenruimten', 'unfold', 'unstructured', 'verbreden', 'vermeerderen', 'vermijdbare', 'vertekend', 'verzadigde', 'vijftigduizend', 'wandeling', 'widening', 'winnend', 'w²', 'wélke', 'σₗ', 'ℝ¹³', 'ℝʰ', 'ℝʰ²', 'ℝʰ¹', 'ℝʰˣⁿ', 'ℝᵏ', 'ℝᵏˣʰ',
 ];
 
 /**
@@ -642,4 +644,6 @@ export const NAMEN: string[] = [
   'Carrington', 'Christina', 'Glover', 'Hansen', 'IJsland', 'ISRU', 'Iceland', 'Jeremy', 'Koch', 'LCROSS', 'Quebec', 'Queqiao', 'Reid', 'SLS', 'SpaceX', 'Tromsø', 'VIPER', 'Wiseman',
   /* Trein en spoor (22 dec 2026). */
   'Betuweroute', 'ERTMS', 'GoA', 'Robinson',
+  /* De bouw van een netwerk en De juiste grootte vinden (23 dec 2026). */
+  'Carbin', 'Cybenko', 'Goodfellow', 'Hornik', 'Kaplan', 'Pareto', 'Shlens',
 ];

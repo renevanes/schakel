@@ -87,6 +87,9 @@ export const AI_TECH_PARTS: typeof AI_PARTS = [
   { title: ['Lange teksten', 'Long texts'], sub: ['Op Technisch niveau: het geheugen van aandacht, waarom lang duur is, verder dan geleerd en andere bouwplannen', 'At Technical level: the memory of attention, why long is expensive, further than learned and other designs'], first: 'ai-vak-lang-het-geheugen-van-aandacht', nr: 18 },
   /* Zelf modellen trainen die meer kunnen dan de fietstocht (wens Rene, 22 dec 2026). */
   { title: ['Modellen die meer kunnen', 'Models that can do more'], sub: ['Train vier modellen zelf, met meer invoer, met een kans, met een verborgen laag en op letters', 'Train four models yourself, with more input, with a probability, with a hidden layer and on letters'], first: 'ai-groei-meer-invoer', nr: 19 },
+  /* Hoe de lagen en parameters bepaald worden, en wanneer er iets bij komt (wens Rene, 23 dec 2026). */
+  { title: ['De bouw van een netwerk', 'The build of a network'], sub: ['Wat vastligt, wat een mens kiest en hoe je de parameters telt, van drie neuronen tot 175 miljard', 'What is fixed, what a person chooses and how you count the parameters, from three neurons to 175 billion'], first: 'ai-vorm-wie-kiest', nr: 20 },
+  { title: ['De juiste grootte vinden', 'Finding the right size'], sub: ['Wat trainen verandert, wanneer er een neuron of laag bij komt en wat er weer af kan', 'What training changes, when a neuron or layer is added and what can be taken away again'], first: 'ai-maat-tijdens-trainen', nr: 21 },
 ];
 
 /** De delen van AI bouwen en inzetten: ze houden hun nummer, dus de sleutels worden '60-4', '60-5', '60-11' enzovoort. */

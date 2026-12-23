@@ -1,4 +1,4 @@
-/** Denkpuzzels van de AI-paden AI goed gebruiken, AI in je werk, AI en de wereld en AI bouwen (21 dec 2026); zelfde regels als in denkpuzzels.ts. */
+/** Denkpuzzels van de AI-paden AI goed gebruiken, AI in je werk, AI en de wereld, AI bouwen en van de nieuwste delen van AI van binnen (vanaf 21 dec 2026); zelfde regels als in denkpuzzels.ts. */
 import type { Denkpuzzel } from './denkpuzzels';
 
 export const AI_PADEN_PUZZELS: Record<string, Denkpuzzel> = {
@@ -197,5 +197,19 @@ export const AI_PADEN_PUZZELS: Record<string, Denkpuzzel> = {
     antwoord: 150, eenheid: ['miljoen boeken', 'million books'],
     hints: [['Een biljoen is duizend miljard: 15 biljoen heeft twaalf nullen achter de 15.', 'A trillion is a thousand billion: 15 trillion has twelve zeros after the 15.'], ['Deel 15 biljoen door 100 000.', 'Divide 15 trillion by 100,000.']],
     uitwerking: ['15 000 000 000 000 ÷ 100 000 = 150 000 000, dus 150 miljoen boeken. Dat is meer dan in alle bibliotheken van Nederland samen staan.', '15,000,000,000,000 ÷ 100,000 = 150,000,000, so 150 million books. That is more than all the libraries in the Netherlands hold together.'],
+  },
+  'ai-binnen/17-20': {
+    titel: ['Welk getal komt eruit?', 'Which number comes out?'],
+    vraag: ['Een netwerk heeft 5 ingangen, één verborgen laag van 8 neuronen en 2 uitgangen. Elk neuron heeft een gewicht per ingang en een drempel. Hoeveel parameters zijn dat samen?', 'A network has 5 inputs, one hidden layer of 8 neurons and 2 outputs. Every neuron has a weight per input and a threshold. How many parameters is that together?'],
+    antwoord: 66, eenheid: ['parameters', 'parameters'],
+    hints: [['Reken de twee lagen apart uit.', 'Work out the two layers separately.'], ['8 × 5 + 8 voor de verborgen laag, en 2 × 8 + 2 voor de uitgang.', '8 × 5 + 8 for the hidden layer, and 2 × 8 + 2 for the output.']],
+    uitwerking: ['De verborgen laag heeft 40 gewichten en 8 drempels: 48. De uitgang heeft 16 gewichten en 2 drempels: 18. Samen 66. Niemand koos dat getal: het volgt uit 5-8-2.', 'The hidden layer has 40 weights and 8 thresholds: 48. The output has 16 weights and 2 thresholds: 18. Together 66. Nobody chose that number: it follows from 5-8-2.'],
+  },
+  'ai-binnen/17-21': {
+    titel: ['Eentje erbij', 'One more'],
+    vraag: ['Een netwerk heeft 6 ingangen, 10 neuronen in de verborgen laag en 1 uitgang. Je zet één neuron bij in de verborgen laag. Hoeveel parameters komen erbij?', 'A network has 6 inputs, 10 neurons in the hidden layer and 1 output. You add one neuron to the hidden layer. How many parameters are added?'],
+    antwoord: 8, eenheid: ['parameters', 'parameters'],
+    hints: [['Welke lijntjes heeft het nieuwe neuron?', 'Which lines does the new neuron have?'], ['Zes van de ingangen, één naar de uitgang, en vergeet de drempel niet.', 'Six from the inputs, one to the output, and do not forget the threshold.']],
+    uitwerking: ['6 gewichten van de ingangen, 1 drempel en 1 gewicht naar de uitgang: 8. Het netwerk gaat van 81 naar 89 parameters. Het maakt niet uit hoeveel neuronen er al waren.', '6 weights from the inputs, 1 threshold and 1 weight to the output: 8. The network goes from 81 to 89 parameters. It does not matter how many neurons there were already.'],
   },
 };

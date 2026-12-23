@@ -11,7 +11,7 @@ import type { Widget } from './pc';
 
 const rustig = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** Zet n leerstappen, een paar per beeld, zodat je het model ziet leren. Geeft een functie om te stoppen. */
-function speelAf(root: HTMLElement, n: number, perBeeld: number, stap: () => void, draw: () => void): () => void {
+export function speelAf(root: HTMLElement, n: number, perBeeld: number, stap: () => void, draw: () => void): () => void {
   let id = 0;
   if (rustig()) { for (let i = 0; i < n; i++) stap(); draw(); return () => undefined; }
   const beeld = () => {
@@ -23,11 +23,11 @@ function speelAf(root: HTMLElement, n: number, perBeeld: number, stap: () => voi
   beeld();
   return () => cancelAnimationFrame(id);
 }
-const kiezer = (label: string, key: string, opties: readonly string[], nu: number): string => '<div class="ai-words fiets-stap" role="group" aria-label="' + label + '">' + opties.map((o, i) => '<button type="button" class="chip" data-' + key + '="' + i + '" aria-pressed="' + (i === nu) + '">' + o + '</button>').join('') + '</div>';
+export const kiezer = (label: string, key: string, opties: readonly string[], nu: number): string => '<div class="ai-words fiets-stap" role="group" aria-label="' + label + '">' + opties.map((o, i) => '<button type="button" class="chip" data-' + key + '="' + i + '" aria-pressed="' + (i === nu) + '">' + o + '</button>').join('') + '</div>';
 
 /* Een vlak met de kans van het model als kleur: x van links naar rechts, y van onder naar boven, allebei van 0 tot 1. */
-const PX = (x: number): number => 30 + x * 200, PY = (y: number): number => 146 - y * 136;
-function vlak(kans: (x: number, y: number) => number, punten: string, xNaam: string, yNaam: string, wat: string): string {
+export const PX = (x: number): number => 30 + x * 200, PY = (y: number): number => 146 - y * 136;
+export function vlak(kans: (x: number, y: number) => number, punten: string, xNaam: string, yNaam: string, wat: string): string {
   const nx = 25, ny = 17; let s = '';
   for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
     const p = kans((i + 0.5) / nx, (j + 0.5) / ny);

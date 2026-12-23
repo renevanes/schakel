@@ -1,0 +1,1 @@
+In het Modellenlab staat nu onder de keuze van neuronen hoe het aantal parameters daaruit volgt, en vijf korte schermen leggen uit hoe je de lagen kiest.

@@ -3,7 +3,7 @@ import { PROJ_NAMES, gridToPx, projReady, pxToGrid, type Project } from './ai-co
 import { loadProject } from './ai-eind';
 import { forward, lossOf, paramCount, trainStep } from './ai-nn';
 import { fmt } from './ai-motor';
-import { balk, chip, chips, esc, procent, speelAf, tabs, vul } from './modellenlab-gemeen';
+import { balk, bouwRegel, chip, chips, esc, procent, speelAf, tabs, vul } from './modellenlab-gemeen';
 import { kijkvak } from './modellenlab-kijkvak';
 import { lijnenUitleg, netBeeld } from './modellenlab-net';
 import { LEERSTAP_T, NEURONEN_T, ZIJDE, kaart, nieuwNet, oefen, uitslag, voorbeelden } from './modellenlab-teken-core';
@@ -57,7 +57,7 @@ export function renderTeken(view: HTMLElement): void {
   };
   const leren = (): void => {
     q('leren').innerHTML = '<div class="row ml-rondes"><button type="button" class="btn" data-train="1">' + t('1 ronde') + '</button><button type="button" class="btn" data-train="10">' + t('10 rondes') + '</button><button type="button" class="btn primary" data-train="200">' + t('200 rondes') + '</button><button type="button" class="btn" data-opnieuw>' + icon('undo') + t('Begin opnieuw') + '</button></div><p data-stand></p>' +
-      chips('set', t('Waarvan het leert'), chip('set', 0, set === 0, t('Vormen in het midden')) + chip('set', 1, set === 1, t('Vormen overal')) + (magEigen ? chip('set', 2, set === 2, t('Mijn tekeningen')) : '')) + chips('verborgen', t('Neuronen in de verborgen laag'), NEURONEN_T.map((v, i) => chip('verborgen', i, v === verborgen, String(v))).join('')) + '<div data-les></div>' + (magEigen ? '' : '<div class="row"><a class="btn" href="#ai-eindproject?stap=probeer">' + icon('pencil') + t('Eigen vormen tekenen') + '</a></div>');
+      chips('set', t('Waarvan het leert'), chip('set', 0, set === 0, t('Vormen in het midden')) + chip('set', 1, set === 1, t('Vormen overal')) + (magEigen ? chip('set', 2, set === 2, t('Mijn tekeningen')) : '')) + chips('verborgen', t('Neuronen in de verborgen laag'), NEURONEN_T.map((v, i) => chip('verborgen', i, v === verborgen, String(v))).join('')) + bouwRegel(net.sizes, '#modellenlab/tekenen/bouw-' + verborgen) + '<div data-les></div>' + (magEigen ? '' : '<div class="row"><a class="btn" href="#ai-eindproject?stap=probeer">' + icon('pencil') + t('Eigen vormen tekenen') + '</a></div>');
   };
   const stand = (): void => {
     const u = uitslag(net, p), goed = u.toets[0] / u.toets[1];

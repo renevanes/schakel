@@ -116,7 +116,7 @@ function stapTrainen({ p, vak, bewaar, kan }: Werk<Praat>): void {
     /* Antwoorden schrijven kost rekentijd: tijdens het trainen niet bij elk beeld. */
     kan: { naam: t('Wat het nu antwoordt'), teken: (el, snel) => { if (!snel || beeld++ % 8 === 0) el.innerHTML = '<div class="ml-gesprek">' + proef.map((x) => '<p class="jij">' + esc(x) + '</p><p class="model">' + (esc(zeg(l, x).tekst) || '…') + '</p>').join('') + '</div>'; } },
     lijn: () => l.lijn, lijnNamen: [t('Oefenvragen')], lijnUitleg: t('Na elke stap: hoe ver het model ernaast zat bij de vragen van die stap. Hoe lager, hoe beter. De lijn hobbelt, want het zijn steeds andere vragen.'),
-    instel: () => [vul(t('{n} getallen per woord'), { n: p.d }), chips('maat', t('Getallen per woord'), MATEN.map((x, i) => chip('maat', i, x === p.d, String(x))).join('')) + '<p class="note">' + t('Met meer getallen per woord kan het model meer onthouden, maar het trainen duurt langer.') + '</p>'],
+    instel: () => [vul(t('{n} getallen per woord'), { n: p.d }), chips('maat', t('Getallen per woord'), MATEN.map((x, i) => chip('maat', i, x === p.d, String(x))).join('')) + '<p class="note">' + t('Met meer getallen per woord kan het model meer onthouden, maar het trainen duurt langer.') + ' ' + vul(t('Nu heeft het {n} parameters. Dat aantal ligt vast; trainen verandert alleen de waarden.'), { n: '<b>' + l.net.w.length + '</b>' }) + '</p>'],
     kies: (x) => { if (!x.maat) return null; p.d = MATEN[+x.maat]; opnieuw(); return '[data-maat="' + x.maat + '"]'; },
     opnieuw, bewaar: () => { if (l.n) { p.m = praatToets(p, l); laatst = { s: praatSleutel(p), l }; bewaarNet(p, l); } bewaar(); laatZien(); },
   });
