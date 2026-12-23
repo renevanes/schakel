@@ -24,7 +24,7 @@ const MAX_SAMEN = 900;
  * De paden komen er één voor één bij; nieuwe lessen houden zich er meteen aan.
  */
 const MIN_UITGEBREID = { nl: 340, en: 300 };
-const UITGEBREID = /^(wis|ruimte|pcb|energie|verhaal-(wiskunde|ruimtevaart|samenstellen|energie|netwerk))-/;
+const UITGEBREID = /^(wis|ruimte|pcb|energie|data|maak|prog|verhaal-(wiskunde|ruimtevaart|samenstellen|energie|netwerk|sensoren|robots|programmeren|pico|esp32))-/;
 
 describe('uitleg vóór de vragen', () => {
   const lessons = KIJK_DATA.flatMap((c) => c.lessons);
