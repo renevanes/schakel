@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.102",
+    "date": "2026-12-23",
+    "changes": [
+      "In het Modellenlab zie je nu het echte neurale netwerk: alle lagen, neuronen en lijnen, met het gewicht bij elke lijn en het aantal parameters per laag.",
+      "Tijdens het trainen zie je de gewichten veranderen, en je kunt een tweede verborgen laag kiezen.",
+      "Met Kijk in een neuraal netwerk begin je meteen met kijken, zonder eerst zelf gegevens in te vullen.",
+      "Ook bij het tekstmodel zie je onder de motorkap het netwerk met zijn neuronen.",
+      "Op een smalle telefoon past de bovenbalk weer op het scherm."
+    ]
+  },
+  {
     "version": "1.101",
     "date": "2026-12-23",
     "changes": [
