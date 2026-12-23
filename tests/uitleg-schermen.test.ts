@@ -20,11 +20,10 @@ const MAX_TEKENS = 600;
 /** Een aanvulling voor een niveau staat onder de gewone tekst (kaart-tekst.ts): samen hooguit zoveel tekens. */
 const MAX_SAMEN = 900;
 /**
- * Genoeg tekst per scherm (wens Rene, 23 dec 2026): de gewone tekst van een kaart is hier minstens zo lang.
- * De paden komen er één voor één bij; nieuwe lessen houden zich er meteen aan.
+ * Genoeg tekst per scherm (wens Rene, 23 dec 2026): de gewone tekst van een kaart is minstens zo lang.
+ * Dat geldt voor alle paden, ook voor nieuwe lessen.
  */
 const MIN_UITGEBREID = { nl: 340, en: 300 };
-const UITGEBREID = /^(wis|ruimte|pcb|energie|data|maak|prog|app|bev|net|diep|geschiedenis|idee|pc|reken|toekomst|vak|ai-os|verhaal-(wiskunde|ruimtevaart|samenstellen|energie|netwerk|sensoren|robots|programmeren|pico|esp32|apparaten|beveiliging|van|wat))-/;
 
 describe('uitleg vóór de vragen', () => {
   const lessons = KIJK_DATA.flatMap((c) => c.lessons);
@@ -46,9 +45,9 @@ describe('uitleg vóór de vragen', () => {
     });
     expect([...new Set(lang)]).toEqual([]);
   });
-  it('geeft elk scherm genoeg tekst in de paden die al uitgebreid zijn', async () => {
+  it('geeft elk scherm genoeg tekst, in elk pad', async () => {
     const kort: string[] = [];
-    for (const load of Object.values(KIJK_LOAD)) for (const l of await load()) if (UITGEBREID.test(l.slug)) l.cards.forEach((c, i) => {
+    for (const load of Object.values(KIJK_LOAD)) for (const l of await load()) l.cards.forEach((c, i) => {
       for (const [taal, p] of [['nl', c.p[0]], ['en', c.p[1]]] as const) if (p.length < MIN_UITGEBREID[taal]) kort.push(l.slug + ':' + i + ' ' + taal + ' ' + p.length);
     });
     expect([...new Set(kort)]).toEqual([]);
