@@ -161,3 +161,24 @@
 html.ml-vol { overflow: hidden; } html.ml-vol .tabs { visibility: hidden; }
 html.ml-vol .buddy-open { visibility: hidden; }
 #view .ml-tools .btn svg { margin: 0; }
+/* Leren door te spelen (modellenlab-spel.ts). */
+.ml-spel { display: grid; gap: 16px; }
+@media (min-width: 900px) { .ml-spel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: 28px; } }
+.ml-veld { position: relative; max-width: 560px; width: 100%; }
+.ml-veld svg { display: block; width: 100%; height: auto; border: 2px solid var(--line); border-radius: 12px; box-sizing: border-box; }
+.ml-veld .vloer { fill: var(--surface); stroke: var(--line); stroke-width: .5; } .ml-veld .glad .vloer { fill: color-mix(in srgb, #7cc4ea 26%, var(--surface)); }
+.ml-veld .goed { fill: #2e9e5b; } .ml-veld .slecht { fill: #d9443a; }
+.ml-veld .muur { fill: #6b7683; } .ml-veld .voeg { stroke: #4b5562; stroke-width: .8; fill: none; }
+.ml-veld .kuil { fill: #a8352c; } .ml-veld .diep { fill: #1b1013; }
+.ml-veld .modder { fill: #8a5a33; } .ml-veld .bel { fill: #b98556; }
+.ml-veld .munt { fill: #f0b400; stroke: #7a5600; stroke-width: .7; } .ml-veld .glans { stroke: #7a5600; stroke-width: .9; fill: none; }
+.ml-veld .kist { fill: #9a5b22; stroke: #4c2b0c; stroke-width: .8; } .ml-veld .band { stroke: #4c2b0c; stroke-width: 1; }
+.ml-veld .start { fill: none; stroke: var(--brand); stroke-width: 1.2; stroke-dasharray: 2.5 2; }
+.ml-veld .pijl { fill: var(--ink); opacity: .7; } .ml-veld .getal { font: 700 6.4px var(--mono); fill: var(--ink); text-anchor: middle; }
+.ml-veld .spoor { fill: none; stroke: var(--hl); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .1 3; }
+.ml-veld [data-bot] { transition: transform .2s linear; }
+.ml-veld .bot { fill: var(--brand); stroke: var(--surface); stroke-width: .8; } .ml-veld .draad { stroke: var(--brand); } .ml-veld .lamp { fill: var(--hl); } .ml-veld .oog { fill: #fff; stroke: none; }
+.ml-vakken { position: absolute; inset: 2px; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(6, 1fr); }
+.ml-vakken button { border: 0; padding: 0; min-width: 0; min-height: 0; background: none; cursor: pointer; border-radius: 6px; }
+.ml-vakken button:hover { background: color-mix(in srgb, var(--brand) 14%, transparent); } .ml-vakken button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--brand); }
+.ml-balken .min i { background: #d9443a; } .ml-balken .nu span { font-weight: 700; }

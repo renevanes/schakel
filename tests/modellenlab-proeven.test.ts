@@ -94,7 +94,7 @@ describe('Modellenlab: links vanuit de lessen', () => {
       const [soort, wat] = link()[0].split('/');
       if (soort === 'nieuw') expect(['getal', 'soort', 'naam', 'praat']).toContain(wat);
       else if (soort === 'proef') expect(PROEVEN.map((p) => p.sleutel)).toContain(wat);
-      else expect(soort).toBe('');
+      else expect(['', 'spelen']).toContain(soort);
       expect(labLink(slug)).toContain('href="#modellenlab');
     }
     expect(slugs.filter((s) => /^ai-(fiets|groei)-/.test(s) && !NAAR_LAB[s])).toEqual([]);
