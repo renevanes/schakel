@@ -27,7 +27,7 @@ export default les({
     {
       kop: ["Kijk in de handleiding", "Check the documentation"],
       tekst: ["Elke programmeertaal en elk pakket heeft een handleiding (documentatie) met alle functies die er echt zijn. Twijfel je, zoek de naam daar op. Je kunt de AI ook vragen waar in de handleiding het staat, en dat dan zelf bekijken.", "Every programming language and every package has a manual (documentation) listing all the functions that really exist. If you doubt, look the name up there. You can also ask the AI where in the documentation it is, and then check that yourself."],
-      bouwer: ["Documentatie is de officiële handleiding van een taal of pakket. Daarin staat bij elke functie wat je erin stopt, wat eruit komt en een voorbeeld.", "Documentation is the official manual of a language or package. It lists for every function what you put in, what comes out and an example."],
+      heel: ['bouwer'], bouwer: ["Documentatie is de officiële handleiding van een taal of pakket. Daarin staat bij elke functie wat je erin stopt, wat eruit komt en een voorbeeld.", "Documentation is the official manual of a language or package. It lists for every function what you put in, what comes out and an example."],
       maker: ["Een snelle controle zonder te zoeken: laat de computer het zeggen. In veel talen geeft help(naam) de echte uitleg uit het pakket zelf, en een editor kleurt een naam rood als hij niet bestaat. Een assistent die zelf code draait, merkt het ook meteen.", "A quick check without searching: let the computer tell you. In many languages help(name) gives the real explanation from the package itself, and an editor colours a name red if it does not exist. An assistant that runs code itself notices it straight away too."]
     },
     {

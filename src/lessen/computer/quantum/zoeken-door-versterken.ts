@@ -21,7 +21,7 @@ export default les({
     {
       kop: ["Spiegelen om het gemiddelde", "Mirroring around the average"],
       tekst: ["Nu spiegel je alle hoeveelheden om hun gemiddelde. Wat onder het gemiddelde zit, komt er net zo ver boven. Het gemarkeerde vakje zat ver onder het gemiddelde, want het was negatief. Na het spiegelen staat het ver boven de rest. Bij 8 vakjes gaat de kans op het goede vakje in één ronde van 13 naar 78 procent.", "Now you mirror all amounts around their average. Whatever is below the average ends up just as far above it. The marked box was far below the average, because it was negative. After mirroring it stands far above the rest. With 8 boxes the chance of the right box goes from 13 to 78 per cent in one round."],
-      bouwer: ["Het spiegelen heet de diffusiestap. Het markeren en spiegelen samen vormen één ronde van Grover.", "The mirroring is called the diffusion step. Marking and mirroring together make one round of Grover."],
+      heel: ['maker'], bouwer: ["Het spiegelen heet de diffusiestap. Het markeren en spiegelen samen vormen één ronde van Grover.", "The mirroring is called the diffusion step. Marking and mirroring together make one round of Grover."],
       maker: ["Bij 8 vakjes begint elk op 0,354. Na markeren is het gemiddelde (7 × 0,354 − 0,354) ÷ 8 = 0,265. Het goede vakje wordt 2 × 0,265 + 0,354 = 0,884, de andere 2 × 0,265 − 0,354 = 0,177. Kans: 0,884² = 0,78. Na een tweede ronde is het 94,5 procent.", "With 8 boxes each starts at 0.354. After marking the average is (7 × 0.354 − 0.354) ÷ 8 = 0.265. The right box becomes 2 × 0.265 + 0.354 = 0.884, the others 2 × 0.265 − 0.354 = 0.177. Chance: 0.884² = 0.78. After a second round it is 94.5 per cent."]
     },
     {

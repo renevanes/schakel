@@ -9,7 +9,7 @@ export default les({
     {
       kop: ["Een emmertje dat niet bijkomt", "A bucket that cannot keep up"],
       tekst: ["Zet een stroomrem voor een emmertje, en meet de spanning over het emmertje. Bij een langzame golf loopt het emmertje mee vol en leeg: de golf komt erdoor. Bij een snelle golf heeft het geen tijd, en blijft de spanning bijna stil.", "Put a brake in front of a bucket, and measure the voltage across the bucket. With a slow wave the bucket keeps up, filling and emptying: the wave gets through. With a fast wave it has no time, and the voltage stays almost still."],
-      bouwer: ["Dat heet een laagdoorlaatfilter. Wissel je de stroomrem en het emmertje om, dan krijg je een hoogdoorlaatfilter: dan komen juist de snelle veranderingen erdoor.", "That is called a low-pass filter. Swap the brake and the bucket, and you get a high-pass filter: then precisely the fast changes get through."],
+      heel: ['bouwer'], bouwer: ["Dat heet een laagdoorlaatfilter. Wissel je de stroomrem en het emmertje om, dan krijg je een hoogdoorlaatfilter: dan komen juist de snelle veranderingen erdoor.", "That is called a low-pass filter. Swap the brake and the bucket, and you get a high-pass filter: then precisely the fast changes get through."],
       maker: ["Het product R maal C is de tijd die het emmertje nodig heeft om voor zo’n twee derde vol te lopen, de tijdconstante. Met 1000 ohm en 1 microfarad is dat een milliseconde.", "The product R times C is the time the bucket needs to fill to about two thirds, the time constant. With 1000 ohms and 1 microfarad that is one millisecond."]
     },
     {

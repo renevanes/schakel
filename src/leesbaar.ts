@@ -39,6 +39,8 @@ const LANG = 260;
 
 /** Verdeel zinnen in alinea's van ongeveer gelijke lengte, elk met minstens twee zinnen. */
 export function alineas(text: string): string[] {
+  /* Een aanvulling voor een niveau begint altijd op een nieuwe alinea (kaart-tekst.ts). */
+  if (text.includes('\n')) return text.split('\n').flatMap(alineas);
   const s = zinnen(text);
   if (text.length <= LANG || s.length < 4) return [text];
   const parts = text.length > 2 * LANG && s.length >= 6 ? 3 : 2;

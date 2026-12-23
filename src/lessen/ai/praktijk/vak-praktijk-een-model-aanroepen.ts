@@ -27,7 +27,7 @@ export default les({
     {
       kop: ["Knoppen aan de aanroep", "Knobs on the call"],
       tekst: ["Bij de aanroep kun je een paar dingen instellen. Hoe lang het antwoord hooguit mag zijn. Hoe vrij het model mag kiezen: precies en voorspelbaar, of met meer afwisseling. En of het antwoord in een vaste vorm moet komen, zoals een lijstje met velden.", "With the call you can set a few things. How long the answer may be at most. How freely the model may choose: precise and predictable, or with more variety. And whether the answer must come in a fixed form, like a list with fields."],
-      bouwer: ["Die vrijheid is de temperatuur die je bij taalmodellen al tegenkwam. Voor een klantenservice zet je hem laag, voor ideeën bedenken hoger.", "That freedom is the temperature you already met with language models. For customer service you set it low, for coming up with ideas higher."],
+      heel: ['maker'], bouwer: ["Die vrijheid is de temperatuur die je bij taalmodellen al tegenkwam. Voor een klantenservice zet je hem laag, voor ideeën bedenken hoger.", "That freedom is the temperature you already met with language models. For customer service you set it low, for coming up with ideas higher."],
       maker: ["Een vaste vorm vraag je met een schema: het model mag dan alleen JSON maken met precies die velden. De aanbieder dwingt dat af tijdens het kiezen van woordstukjes, dus je app hoeft geen kapotte antwoorden meer op te vangen.", "You ask for a fixed form with a schema: the model may then only produce JSON with exactly those fields. The provider enforces that while choosing tokens, so your app no longer has to catch broken answers."]
     },
     {

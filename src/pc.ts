@@ -31,6 +31,7 @@ import { easierButton, levelPill, levelSwitch, type Level } from './levels';
 import { levelClick } from './level-switch';
 import { markLooked, markViewed, plekEinde, questionCounts, updateLooked, viewSummary } from './lesson-progress';
 import { klaarHead, klaarScreen, klaarSummary } from './klaar';
+import { kaartTekst } from './kaart-tekst';
 import { leesKop, leesTekst } from './leesbaar';
 import { ookIn, uitstapBlok } from './uitstapjes';
 import { lesBronnen } from './bronnen-link';
@@ -329,7 +330,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const leveled = L.cards.some((c) => c.levels);
   let level: Level = levelFor(L.slug);
   lesBeeld(L.slug);
-  const cardText = (c: PcLesson['cards'][number]): string => w(level === 'maker' ? c.levels?.maker ?? c.levels?.bouwer ?? c.p : level === 'bouwer' ? c.levels?.bouwer ?? c.p : c.p);
+  const cardText = (c: PcLesson['cards'][number]): string => w(kaartTekst(c, level));
   document.body.classList.add('lesmodus');
   view.classList.add('les');
   view.innerHTML = lessonTop(home, w(L.title), '', levelSwitch(level)) + '<section id="card" class="stack pc-lesson"></section><div class="row code-nav"></div>';

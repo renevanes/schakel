@@ -15,7 +15,7 @@ export default les({
     {
       kop: ["Weten, hebben, zijn", "Know, have, are"],
       tekst: ["Er zijn drie soorten bewijs. Iets wat je weet, zoals een wachtwoord. Iets wat je hebt, zoals je telefoon of een bankpas. En iets wat je bent, zoals je vingerafdruk of je gezicht. Twee soorten samen is veel sterker dan één.", "There are three kinds of proof. Something you know, like a password. Something you have, like your phone or a bank card. And something you are, like your fingerprint or your face. Two kinds together is much stronger than one."],
-      bouwer: ["Twee soorten samen heet tweestapsverificatie. Twee wachtwoorden zijn geen twee soorten: wie het ene kan stelen, kan vaak ook het andere stelen.", "Two kinds together is called two-step verification. Two passwords are not two kinds: whoever can steal one can often steal the other too."],
+      heel: ['bouwer'], bouwer: ["Twee soorten samen heet tweestapsverificatie. Twee wachtwoorden zijn geen twee soorten: wie het ene kan stelen, kan vaak ook het andere stelen.", "Two kinds together is called two-step verification. Two passwords are not two kinds: whoever can steal one can often steal the other too."],
       maker: ["Een vingerafdruk verlaat je telefoon niet. Hij ontgrendelt een geheime sleutel in een afgeschermd chipje, en die sleutel bewijst het tegenover de website. Zo werkt een toegangssleutel (passkey): iets wat je hebt, ontgrendeld met iets wat je bent.", "A fingerprint does not leave your phone. It unlocks a secret key in a shielded chip, and that key does the proving towards the website. That is how a passkey works: something you have, unlocked with something you are."]
     },
     {

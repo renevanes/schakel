@@ -9,7 +9,7 @@ export default les({
     {
       kop: ["Potlood geleidt", "Pencil conducts"],
       tekst: ["De punt van een potlood is geen lood, maar grafiet: een soort koolstof. Grafiet geleidt stroom, maar niet zo goed als koper. Het remt de stroom dus af.", "The tip of a pencil is not lead but graphite: a kind of carbon. Graphite conducts current, but not as well as copper. So it slows the current down."],
-      bouwer: ["De punt van een potlood is grafiet, een vorm van koolstof. Grafiet geleidt stroom, maar heeft meer weerstand dan koper. Een potloodstreep is dus een stroomrem (weerstand).", "The tip of a pencil is graphite, a form of carbon. Graphite conducts current, but has more resistance than copper. So a pencil line is a brake (resistor)."],
+      heel: ['bouwer'], bouwer: ["De punt van een potlood is grafiet, een vorm van koolstof. Grafiet geleidt stroom, maar heeft meer weerstand dan koper. Een potloodstreep is dus een stroomrem (weerstand).", "The tip of a pencil is graphite, a form of carbon. Graphite conducts current, but has more resistance than copper. So a pencil line is a brake (resistor)."],
       maker: ["Grafiet heeft een soortelijke weerstand die duizenden keren hoger is dan die van koper. Een potloodstreep van een paar centimeter heeft daardoor al gauw tientallen kΩ, afhankelijk van hoe dik je kleurt.", "Graphite has a resistivity thousands of times higher than copper. A pencil line a few centimetres long therefore easily has tens of kΩ, depending on how thickly you colour."]
     },
     {
@@ -21,7 +21,7 @@ export default les({
     {
       kop: ["Zo zit een echte stroomrem in elkaar", "This is what a real brake is like inside"],
       tekst: ["Veel stroomremmen zijn een staafje met een laagje koolstof of metaal, met een spiraal erin gesneden. Hoe langer de spiraal, hoe meer ohm. De kleurringen vertellen hoeveel.", "Many brakes are a little rod with a layer of carbon or metal, with a spiral cut into it. The longer the spiral, the more ohms. The colour rings tell you how many."],
-      bouwer: ["Een stroomrem (weerstand) is vaak een keramisch staafje met een laagje koolstof of metaal. Er is een spiraal in gesneden: hoe langer de spiraal, hoe meer ohm. De kleurringen geven de waarde en de nauwkeurigheid.", "A brake (resistor) is often a ceramic rod with a layer of carbon or metal. A spiral is cut into it: the longer the spiral, the more ohms. The colour rings give the value and the accuracy."],
+      heel: ['bouwer'], bouwer: ["Een stroomrem (weerstand) is vaak een keramisch staafje met een laagje koolstof of metaal. Er is een spiraal in gesneden: hoe langer de spiraal, hoe meer ohm. De kleurringen geven de waarde en de nauwkeurigheid.", "A brake (resistor) is often a ceramic rod with a layer of carbon or metal. A spiral is cut into it: the longer the spiral, the more ohms. The colour rings give the value and the accuracy."],
       maker: ["Metaalfilmweerstanden hebben een spiraal die met een laser wordt gesneden tot de gemeten waarde klopt, meestal op 1 % nauwkeurig. Vier of vijf ringen geven cijfers, vermenigvuldiger en tolerantie: bruin-zwart-rood = 10 × 100 = 1 kΩ.", "Metal film resistors have a spiral cut by a laser until the measured value is right, usually to 1 %. Four or five rings give digits, multiplier and tolerance: brown-black-red = 10 × 100 = 1 kΩ."]
     },
     {

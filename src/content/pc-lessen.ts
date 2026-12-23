@@ -12,8 +12,11 @@ export type PcWidget = 'speed' | 'dram' | 'flash' | 'mobo' | 'watt' | 'pixels' |
 /** De plekken op de plaat van het moederbord. */
 export type BoardSpot = 'cpu' | 'ram' | 'ssd' | 'pcie' | 'power' | 'chipset' | 'bios' | 'io';
 
-/** Een uitlegkaart. levels: dezelfde uitleg met vakwoorden (bouwer) of technisch (maker); zonder levels is er één tekst. */
-export interface PcCard { h: Words; p: Words; levels?: { bouwer?: Words; maker?: Words } }
+/**
+ * Een uitlegkaart. levels: de uitleg met vakwoorden (bouwer) of technisch (maker); zonder levels is er één tekst.
+ * erbij: de niveaus die een aanvulling zijn. Die staan onder de gewone tekst; een ander niveau komt ervoor in de plaats (kaartTekst).
+ */
+export interface PcCard { h: Words; p: Words; levels?: { bouwer?: Words; maker?: Words }; erbij?: ('bouwer' | 'maker')[] }
 /**
  * Een vraag, net als de vragen van bouw- en programmeerlessen (question-core.ts). a: het goede antwoord.
  * Meer goed (kind 'multiple'): a zijn alle goede antwoorden. Ordenen (kind 'order'): opts staan in de goede volgorde.

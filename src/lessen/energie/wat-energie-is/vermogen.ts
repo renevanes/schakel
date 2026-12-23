@@ -33,7 +33,7 @@ export default les({
     {
       kop: ["Een voorbeeld: waterkoker of ledlamp", "An example: kettle or LED lamp"],
       tekst: ["Een waterkoker van 2000 watt kookt drie minuten. Een ledlamp van 10 watt brandt tien uur. Ze gebruiken precies evenveel energie: 360 000 joule. De waterkoker doet het alleen veel sneller, met een veel groter vermogen.", "A 2000 watt kettle boils for three minutes. A 10 watt LED lamp is on for ten hours. They use exactly the same energy: 360,000 joules. The kettle just does it much faster, with a much bigger power."],
-      bouwer: ["2000 watt maal 180 seconden is 360 000 joule, en 10 watt maal 36 000 seconden ook. In kilowattuur is dat allebei 0,1.", "2000 watts times 180 seconds is 360,000 joules, and 10 watts times 36,000 seconds too. In kilowatt-hours both are 0.1."],
+      heel: ['maker'], bouwer: ["2000 watt maal 180 seconden is 360 000 joule, en 10 watt maal 36 000 seconden ook. In kilowattuur is dat allebei 0,1.", "2000 watts times 180 seconds is 360,000 joules, and 10 watts times 36,000 seconds too. In kilowatt-hours both are 0.1."],
       maker: ["Daarom zegt het vermogen alleen niet wat een apparaat je kost. Een koelkast van 100 watt die de hele dag af en aan slaat, gebruikt per jaar veel meer dan een waterkoker van 2000 watt.", "That is why the power alone does not say what a device costs you. A 100 watt fridge that switches on and off all day uses much more in a year than a 2000 watt kettle."]
     },
     {
