@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.103",
+    "date": "2026-12-23",
+    "changes": [
+      "Het neurale netwerk in het Modellenlab kun je nu ook in 3D bekijken: draai het rond, zoom in en tik op een neuron voor zijn gewichten.",
+      "Er is gereedschap bij gekomen: zoomen, schuiven, van voren of van opzij kijken, het voorbeeld laag voor laag volgen, lichte lijnen verbergen en een groot scherm."
+    ]
+  },
+  {
     "version": "1.102",
     "date": "2026-12-23",
     "changes": [
