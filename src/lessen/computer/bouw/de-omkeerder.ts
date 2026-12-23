@@ -29,7 +29,7 @@ export default bouwles({
     snap: 'Is het deurtje dicht, dan gaat de stroom door het lampje. Druk je, dan gaat het deurtje open en neemt de stroom de makkelijke weg, langs het lampje. Zo wordt 1 een 0 en 0 een 1.',
     names: ['not', 'transistor', 'poort'],
     deeper: [
-      { level: 1, h: 'Waar zit dit in?', p: 'In een chip is een EN-poort (AND) een NEN-poort (NAND) met een omkeerder erachter. In het blokje 74HC08 van het geheime slot zit dus achter elke poort zo\'n omkeerder.' },
+      { level: 1, h: 'Waar zit dit in?', p: 'In een chip is een EN-poort (AND) een NEN-poort (NAND) met een omkeerder erachter. In het blokje 74HC08 van het geheime slot zit dus achter elke poort zo’n omkeerder.' },
       { level: 2, h: 'Een ingang zonder knop', p: 'Druk je niet, dan hangt de stuurpoot nergens aan. Bij één stroomdeurtje is dat genoeg om dicht te blijven. In een chip zit altijd iets dat de ingang rustig houdt.' },
     ],
     challenge: 'Kun je met twee omkeerders achter elkaar weer een gewone schakelaar maken?',

@@ -20,7 +20,7 @@ export default les({
     },
     {
       kop: ["2012: snelle videokaarten", "2012: fast graphics cards"],
-      tekst: ["Lang waren computers te traag voor grote netwerken. Toen bleek dat de chip in een videokaart, gemaakt om spellen te tekenen, ook heel snel kan rekenen voor een netwerk. In 2012 won een netwerk op twee videokaarten een grote wedstrijd in het herkennen van foto's, met veel minder fouten dan de rest. Daarna ging het hard.", "For a long time computers were too slow for big networks. Then it turned out that the chip in a graphics card, made to draw games, can also calculate very quickly for a network. In 2012 a network on two graphics cards won a big contest in recognising photos, with far fewer mistakes than the rest. After that, things moved fast."],
+      tekst: ["Lang waren computers te traag voor grote netwerken. Toen bleek dat de chip in een videokaart, gemaakt om spellen te tekenen, ook heel snel kan rekenen voor een netwerk. In 2012 won een netwerk op twee videokaarten een grote wedstrijd in het herkennen van foto’s, met veel minder fouten dan de rest. Daarna ging het hard.", "For a long time computers were too slow for big networks. Then it turned out that the chip in a graphics card, made to draw games, can also calculate very quickly for a network. In 2012 a network on two graphics cards won a big contest in recognising photos, with far fewer mistakes than the rest. After that, things moved fast."],
       bouwer: ["Dat netwerk heette AlexNet en won de ImageNet-wedstrijd. Een videokaart (gpu) doet duizenden vermenigvuldigingen tegelijk, en precies dat heeft een neuraal netwerk nodig.", "That network was called AlexNet and won the ImageNet contest. A graphics card (gpu) does thousands of multiplications at once, and that is exactly what a neural network needs."],
       maker: ["AlexNet had acht lagen en ongeveer 60 miljoen parameters, met convolutielagen en ReLU als activatie. De foutmarge in de top 5 zakte van ongeveer 26 naar 15 procent.", "AlexNet had eight layers and about 60 million parameters, with convolution layers and ReLU as activation. The top-5 error dropped from about 26 to 15 percent."]
     },
@@ -33,7 +33,7 @@ export default les({
     {
       kop: ["Daarna: groter en eerst nadenken", "After that: bigger and thinking first"],
       tekst: ["Daarna werden modellen steeds groter en kregen ze steeds meer tekst. Met elke stap konden ze meer: eerst zinnen afmaken, toen verhalen schrijven, vertalen en vragen beantwoorden. Eind 2022 kwam ChatGPT en ging iedereen chatten. Sinds 2024 zijn er modellen die eerst een tijd nadenken voor ze antwoorden, en daardoor beter rekenen en puzzelen.", "After that, models grew bigger and got more and more text. With every step they could do more: first finish sentences, then write stories, translate and answer questions. At the end of 2022 ChatGPT arrived and everybody started chatting. Since 2024 there are models that think for a while before answering, and so calculate and solve puzzles better."],
-      bouwer: ["GPT-3 had in 2020 al 175 miljard parameters. Een chatbot is zo'n groot taalmodel dat daarna is bijgeschaafd om behulpzaam te antwoorden. Een denkmodel schrijft eerst een gedachtegang op een soort kladblok.", "GPT-3 already had 175 billion parameters in 2020. A chatbot is such a large language model that was then polished to give helpful answers. A reasoning model first writes a chain of thought on a kind of scratchpad."],
+      bouwer: ["GPT-3 had in 2020 al 175 miljard parameters. Een chatbot is zo’n groot taalmodel dat daarna is bijgeschaafd om behulpzaam te antwoorden. Een denkmodel schrijft eerst een gedachtegang op een soort kladblok.", "GPT-3 already had 175 billion parameters in 2020. A chatbot is such a large language model that was then polished to give helpful answers. A reasoning model first writes a chain of thought on a kind of scratchpad."],
       maker: ["Schaalwetten lieten zien dat het verlies voorspelbaar daalt met meer parameters, meer data en meer rekenwerk. Denkmodellen voegen daar rekenwerk tijdens het antwoorden aan toe, getraind met versterkend leren op opgaven die je kunt nakijken.", "Scaling laws showed that the loss drops predictably with more parameters, more data and more compute. Reasoning models add compute while answering, trained with reinforcement learning on problems that can be checked."]
     }
   ],
@@ -60,7 +60,7 @@ export default les({
       opts: [
         ["Ze doen heel veel vermenigvuldigingen tegelijk", "They do very many multiplications at once"],
         ["Ze hebben meer opslag dan een harde schijf", "They have more storage than a hard disk"],
-        ["Ze kunnen zelf foto's maken", "They can take photos themselves"],
+        ["Ze kunnen zelf foto’s maken", "They can take photos themselves"],
         ["Ze zijn verbonden met internet", "They are connected to the internet"]
       ],
       a: 0,

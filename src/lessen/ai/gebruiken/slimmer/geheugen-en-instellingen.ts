@@ -20,9 +20,9 @@ export default les({
     },
     {
       kop: ["Vaste wensen instellen", "Setting fixed wishes"],
-      tekst: ["In veel chatbots kun je vaste instructies invullen die bij elk gesprek meegaan. Bijvoorbeeld: \"Antwoord kort en in gewone taal. Ik ben geen programmeur. Noem bronnen bij feiten.\" Dan doet de chatbot dat voortaan zonder dat je het elke keer vraagt. Je kunt ook vertellen waar je mee bezig bent, zoals een studie of een hobby.", "In many chatbots you can fill in fixed instructions that go with every conversation. For example: \"Answer briefly and in plain language. I am not a programmer. Name sources for facts.\" Then the chatbot does that from now on without you asking every time. You can also tell what you are busy with, like a study or a hobby."],
+      tekst: ["In veel chatbots kun je vaste instructies invullen die bij elk gesprek meegaan. Bijvoorbeeld: ‘Antwoord kort en in gewone taal. Ik ben geen programmeur. Noem bronnen bij feiten.’ Dan doet de chatbot dat voortaan zonder dat je het elke keer vraagt. Je kunt ook vertellen waar je mee bezig bent, zoals een studie of een hobby.", "In many chatbots you can fill in fixed instructions that go with every conversation. For example: ‘Answer briefly and in plain language. I am not a programmer. Name sources for facts.’ Then the chatbot does that from now on without you asking every time. You can also tell what you are busy with, like a study or a hobby."],
       bouwer: ["Houd vaste instructies kort en algemeen. Wat alleen voor één vraag geldt, zet je in die vraag.", "Keep fixed instructions short and general. What applies to only one question, you put in that question."],
-      maker: ["Vaste instructies werken als een kleine systeeminstructie die jij zelf schrijft. Ze worden vooraan in elk gesprek gezet. Een instructie als \"spreek me nooit tegen\" kan averechts werken: dan krijg je minder eerlijke antwoorden.", "Fixed instructions work like a small system instruction you write yourself. They are put at the front of every conversation. An instruction like \"never contradict me\" can backfire: then you get less honest answers."]
+      maker: ["Vaste instructies werken als een kleine systeeminstructie die jij zelf schrijft. Ze worden vooraan in elk gesprek gezet. Een instructie als ‘spreek me nooit tegen’ kan averechts werken: dan krijg je minder eerlijke antwoorden.", "Fixed instructions work like a small system instruction you write yourself. They are put at the front of every conversation. An instruction like ‘never contradict me’ can backfire: then you get less honest answers."]
     },
     {
       kop: ["Training aan of uit", "Training on or off"],
@@ -56,7 +56,7 @@ export default les({
       why: ["Het model onthoudt niets; de app bewaart notities en geeft ze bij een nieuw gesprek mee.", "The model remembers nothing; the app keeps notes and passes them on in a new conversation."]
     },
     {
-      q: ["Waarom kan \"spreek me nooit tegen\" als vaste wens averechts werken?", "Why can \"never contradict me\" as a fixed wish backfire?"],
+      q: ["Waarom kan ‘spreek me nooit tegen’ als vaste wens averechts werken?", "Why can ‘never contradict me’ as a fixed wish backfire?"],
       opts: [
         ["Dan krijg je minder eerlijke antwoorden", "Then you get less honest answers"],
         ["Dan wordt de chatbot trager", "Then the chatbot becomes slower"],

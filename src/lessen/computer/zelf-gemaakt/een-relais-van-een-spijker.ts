@@ -10,7 +10,7 @@ export default les({
       kop: ["Stroom maakt een magneet", "Current makes a magnet"],
       tekst: ["Loopt er stroom door een draad, dan wordt die draad een zwakke magneet. Wikkel je de draad vaak om een ijzeren spijker, dan worden al die windingen samen een sterke magneet.", "When current flows through a wire, the wire becomes a weak magnet. Wind the wire many times around an iron nail and all those turns together become a strong magnet."],
       bouwer: ["Stroom door een draad maakt een magnetisch veld. Wikkel je de draad in veel windingen om een ijzeren kern (de spijker), dan wordt het een elektromagneet: een spoel met een sterke magneet.", "Current through a wire makes a magnetic field. Wind the wire in many turns around an iron core (the nail) and it becomes an electromagnet: a coil with a strong magnet."],
-      maker: ["Een spoel met N windingen en stroom I geeft een veld dat evenredig is met N × I. De ijzeren kern maakt het veld honderden keren sterker. Een relais gebruikt precies zo'n spoel.", "A coil with N turns and current I gives a field proportional to N × I. The iron core makes the field hundreds of times stronger. A relay uses exactly such a coil."]
+      maker: ["Een spoel met N windingen en stroom I geeft een veld dat evenredig is met N × I. De ijzeren kern maakt het veld honderden keren sterker. Een relais gebruikt precies zo’n spoel.", "A coil with N turns and current I gives a field proportional to N × I. The iron core makes the field hundreds of times stronger. A relay uses exactly such a coil."]
     },
     {
       kop: ["Meer windingen, minder stroom", "More turns, less current"],

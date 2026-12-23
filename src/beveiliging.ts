@@ -144,7 +144,7 @@ const WIDGETS: Record<string, Widget> = {
   },
   toeval: keuzeRondes(TOEVAL.length, (i) => t('De toevalsmaker gaf: ') + TOEVAL[i].slice(0, 3).join(', ') + t('. Wat komt er hierna?'), (i) => TOEVAL[i][3], [3, 7, 8, 9, 11, 14],
     (v) => String(v), t('Reken het na: het laatste getal keer 5, plus 3, en dan de rest na delen door 16.'), (i) => t('Goed: ') + TOEVAL[i][2] + ' × 5 + 3 = ' + (TOEVAL[i][2] * 5 + 3) + t(', en de rest is ') + slechtToeval(TOEVAL[i][2]) + '.',
-    t("Klaar: wie de regel kent, weet elk volgend getal. Zo'n toevalsmaker is niet goed genoeg voor een sleutel.")),
+    t("Klaar: wie de regel kent, weet elk volgend getal. Zo’n toevalsmaker is niet goed genoeg voor een sleutel.")),
   feistel: {
     html: () => '<p class="pc-big bev-mono" data-begin></p><ol class="bev-stappen" data-stappen></ol><p class="pc-big bev-mono" data-nu aria-live="polite"></p><div class="row"><button type="button" class="btn" data-k="0">' + icon('undo') + t('Terug met sleutel 1') + '</button><button type="button" class="btn" data-k="1">' + icon('undo') + t('Terug met sleutel 2') + '</button><button type="button" class="btn" data-opnieuw>' + icon('again') + t('Begin opnieuw') + '</button></div><p data-say role="status"></p>',
     mount: (root, done) => {

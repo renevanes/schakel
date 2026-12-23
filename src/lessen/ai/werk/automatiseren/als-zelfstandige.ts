@@ -20,7 +20,7 @@ export default les({
     },
     {
       kop: ["Wat naar buiten gaat", "What goes outside"],
-      tekst: ["Alles wat je naar een klant stuurt, sta je zelf voor. Een offerte met een verkeerd bedrag, een mail met een fout over de levertijd of een advies dat niet klopt, kan je geld en vertrouwen kosten. Laat AI een eerste versie maken, maar lees elk stuk na voordat het de deur uitgaat. Bij bedragen, data en beloftes extra goed.", "You stand behind everything you send to a customer. A quote with a wrong amount, an email with a mistake about the delivery time or advice that is wrong can cost you money and trust. Let AI make a first version, but read every piece before it goes out the door. With amounts, dates and promises extra carefully."],
+      tekst: ["Voor alles wat je naar een klant stuurt, sta je zelf in. Een offerte met een verkeerd bedrag, een mail met een fout over de levertijd of een advies dat niet klopt, kan je geld en vertrouwen kosten. Laat AI een eerste versie maken, maar lees elk stuk na voordat het de deur uitgaat. Bij bedragen, data en beloftes extra goed.", "You stand behind everything you send to a customer. A quote with a wrong amount, an email with a mistake about the delivery time or advice that is wrong can cost you money and trust. Let AI make a first version, but read every piece before it goes out the door. With amounts, dates and promises extra carefully."],
       bouwer: ["Een klant ziet niet dat AI de fout maakte. Hij ziet alleen jouw naam eronder.", "A customer does not see that AI made the mistake. They only see your name under it."],
       maker: ["Een chatbot op je website die klanten antwoorden geeft, spreekt namens jou. Een rechter in Canada oordeelde in 2024 dat een luchtvaartmaatschappij zich moest houden aan een verkeerde belofte die haar chatbot aan een klant had gedaan.", "A chatbot on your website that gives customers answers speaks on your behalf. A court in Canada ruled in 2024 that an airline had to honour a wrong promise its chatbot had made to a customer."]
     },
@@ -34,7 +34,7 @@ export default les({
       kop: ["Bijblijven zonder gek te worden", "Keeping up without going mad"],
       tekst: ["Elke week verschijnt er een nieuw AI-hulpmiddel dat alles zou veranderen. Je hoeft ze niet allemaal te proberen. Kies er een of twee die passen bij je werk, leer die goed kennen, en kijk een paar keer per jaar of er iets beters is. Praat met andere zelfstandigen in je vak over wat bij hen werkt.", "Every week a new AI tool appears that would change everything. You do not have to try them all. Choose one or two that suit your work, get to know them well, and check a few times a year whether there is something better. Talk with other freelancers in your trade about what works for them."],
       bouwer: ["Brancheverenigingen en ondernemerscentra bieden vaak korte, praktische workshops over AI voor kleine bedrijven.", "Trade associations and business centres often offer short, practical workshops on AI for small businesses."],
-      maker: ["Let op abonnementen die zich opstapelen. Vijf AI-diensten van twintig euro per maand zijn samen duizend euro per jaar. Houd bij wat je echt gebruikt en zeg de rest op.", "Watch out for subscriptions that pile up. Five AI services at twenty euros a month together come to a thousand euros a year. Keep track of what you really use and cancel the rest."]
+      maker: ["Let op abonnementen die zich opstapelen. Vijf AI-diensten van twintig euro per maand zijn samen 1200 euro per jaar. Houd bij wat je echt gebruikt en zeg de rest op.", "Watch out for subscriptions that pile up. Five AI services at twenty euros a month together come to 1,200 euros a year. Keep track of what you really use and cancel the rest."]
     }
   ],
   proef: {
@@ -53,7 +53,7 @@ export default les({
         ["Niemand, het was een computer", "Nobody, it was a computer"]
       ],
       a: 0,
-      why: ["Een klant ziet alleen jouw naam. Wat naar buiten gaat, sta je zelf voor.", "A customer only sees your name. You stand behind what goes outside."]
+      why: ["Een klant ziet alleen jouw naam. Voor wat naar buiten gaat, sta je zelf in.", "A customer only sees your name. You stand behind what goes outside."]
     },
     {
       q: ["Wat oordeelde een rechter in Canada in 2024 over een chatbot?", "What did a court in Canada rule in 2024 about a chatbot?"],

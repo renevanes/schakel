@@ -13,7 +13,8 @@ import { KIJK_LOAD } from '../src/content/kijk-index';
 import type { PcLesson } from '../src/content/pc-lessen';
 
 const plain = (s: string): string => s.replace(/<[^>]+>/g, ' ').replace(/\[\[([^|\]]+)(\|[^\]]*)?\]\]/g, '$1');
-const zinnen = (s: string): string[] => plain(s).split(/(?<=[.!?…])\s+/).map((z) => z.trim()).filter(Boolean);
+// Een zin kan ook eindigen op een citaat: ‘Leg breuken uit met pizza’s.’ Daarna begint een nieuwe zin met een hoofdletter.
+const zinnen = (s: string): string[] => plain(s).split(/(?<=[.!?…])\s+|(?<=[.!?…]’)\s+(?=[\p{Lu}‘])/u).map((z) => z.trim()).filter(Boolean);
 const woorden = (z: string): number => z.split(/\s+/).filter((w) => /\p{L}/u.test(w)).length;
 const set = (s: string): Set<string> => new Set(plain(s).toLowerCase().match(/[\p{L}0-9]+/gu) ?? []);
 const overlap = (a: string, b: string): number => { const A = set(a), B = set(b); let n = 0; for (const x of A) if (B.has(x)) n++; return n / (A.size + B.size - n); };

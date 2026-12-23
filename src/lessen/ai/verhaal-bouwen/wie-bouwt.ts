@@ -8,7 +8,7 @@ export default les({
   kaarten: [
     {
       kop: ["De labs met de grote modellen", "The labs with the big models"],
-      tekst: ["De grootste taalmodellen komen van een handvol bedrijven, in de Verenigde Staten, China en Europa. Om zo'n model te trainen heb je tienduizenden dure chips nodig, een berg tekst en een team van honderden mensen. Dat kost honderden miljoenen euro's per model. Daarom zijn er maar een paar van die labs.", "The largest language models come from a handful of companies, in the United States, China and Europe. To train such a model you need tens of thousands of expensive chips, a mountain of text and a team of hundreds of people. That costs hundreds of millions of euros per model. That is why there are only a few of those labs."],
+      tekst: ["De grootste taalmodellen komen van een handvol bedrijven, in de Verenigde Staten, China en Europa. Om zo’n model te trainen heb je tienduizenden dure chips nodig, een berg tekst en een team van honderden mensen. Dat kost honderden miljoenen euro’s per model. Daarom zijn er maar een paar van die labs.", "The largest language models come from a handful of companies, in the United States, China and Europe. To train such a model you need tens of thousands of expensive chips, a mountain of text and a team of hundreds of people. That costs hundreds of millions of euros per model. That is why there are only a few of those labs."],
       bouwer: ["Zulke labs werken aan de voorkant van wat kan: hun modellen zijn de grootste en sterkste van dat moment. Ze verkopen toegang tot hun modellen via een app of een koppeling voor programmeurs.", "Such labs work at the front edge of what is possible: their models are the largest and strongest of the moment. They sell access to their models through an app or a connection for programmers."],
       maker: ["De rekenkosten om de grootste modellen te trainen worden geschat in de honderden miljoenen dollars, en lopen per generatie op. Daar komen salarissen, data en de kosten van veel mislukte proefruns bij.", "The compute costs for the largest training runs are estimated in the hundreds of millions of dollars, and rise with every generation. On top come salaries, data and the costs of many failed trial runs."]
     },
@@ -21,14 +21,14 @@ export default les({
     {
       kop: ["Open modellen", "Open models"],
       tekst: ["Sommige makers zetten hun model gratis online, zodat iedereen het kan downloaden en op een eigen laptop of server kan draaien. Dan blijven je gegevens bij jou en betaal je niet per vraag. Wel heb je een sterke laptop of server nodig, en ben je zelf verantwoordelijk voor hoe je het inzet. Open modellen zijn vaak iets kleiner dan de grootste, maar worden snel beter.", "Some makers put their model online for free, so everyone can download it and run it on their own machine. Then your data stays with you and you do not pay per question. You do need a strong computer, and you are responsible yourself for how you use it. Open models are often a bit smaller than the largest, but improve quickly."],
-      bouwer: ["Bij een model met open gewichten krijg je de getallen van het model, vaak met een licentie die zegt wat wel en niet mag. De trainingsdata en de code krijg je meestal niet.", "With an open-weights model you get the model's numbers, often with a licence that says what is and is not allowed. You usually do not get the training data and the code."],
+      bouwer: ["Bij een model met open gewichten krijg je de getallen van het model, vaak met een licentie die zegt wat wel en niet mag. De trainingsdata en de code krijg je meestal niet.", "With an open-weights model you get the model’s numbers, often with a licence that says what is and is not allowed. You usually do not get the training data and the code."],
       maker: ["Open gewichten maken bijschaven, kwantiseren en draaien zonder internet mogelijk. Echt open-source volgens de strengste definitie betekent ook de data en de code van de training delen, en dat doen maar weinig makers.", "Open weights make fine-tuning, quantising and running offline possible. Truly open source by the strictest definition also means sharing the data and the training code, and few makers do that."]
     },
     {
       kop: ["En jij", "And you"],
       tekst: ["Ook zonder te programmeren kun je een hulpje maken. Veel chatbots laten je een eigen versie instellen: je geeft vaste instructies, een paar documenten en een naam. Zo maak je een hulp die je vergaderverslagen in jouw vorm zet, of oefenvragen stelt over je cursus. Het model is van een ander, het plan is van jou.", "Even without programming you can make a helper. Many chatbots let you set up your own version: you give fixed instructions, a few documents and a name. That way you make a helper that puts your meeting notes in your format, or asks practice questions about your course. The model belongs to someone else, the plan is yours."],
-      bouwer: ["Zo'n zelfgemaakte versie is een systeeminstructie met een paar bestanden erbij. Let op wat je uploadt: die bestanden gaan naar de aanbieder.", "Such a home-made version is a system prompt with a few files attached. Watch what you upload: those files go to the provider."],
-      maker: ["Achter zo'n instelling zit dezelfde opbouw als bij een bedrijf: een systeeminstructie, opzoeken in je bestanden en soms gereedschap. Alleen de controle en het meten doe je zelf, met je eigen voorbeeldvragen.", "Behind such a setting is the same structure as at a company: a system prompt, retrieval over your files and sometimes tools. Only the checking and measuring you do yourself, with your own example questions."]
+      bouwer: ["Zo’n zelfgemaakte versie is een systeeminstructie met een paar bestanden erbij. Let op wat je uploadt: die bestanden gaan naar de aanbieder.", "Such a home-made version is a system prompt with a few files attached. Watch what you upload: those files go to the provider."],
+      maker: ["Achter zo’n instelling zit dezelfde opbouw als bij een bedrijf: een systeeminstructie, opzoeken in je bestanden en soms gereedschap. Alleen de controle en het meten doe je zelf, met je eigen voorbeeldvragen.", "Behind such a setting is the same structure as at a company: a system prompt, retrieval over your files and sometimes tools. Only the checking and measuring you do yourself, with your own example questions."]
     },
     {
       kop: ["Waar de chips vandaan komen", "Where the chips come from"],
@@ -70,7 +70,7 @@ export default les({
       q: ["Je maakt zelf een hulpje in een chatbot. Wat is dan van jou?", "You make your own helper in a chatbot. What is yours then?"],
       opts: [
         ["De instructies en documenten die je meegeeft", "The instructions and documents you give it"],
-        ["De getallen van het model", "The model's numbers"],
+        ["De getallen van het model", "The model’s numbers"],
         ["Het rekencentrum waar het draait", "The data centre it runs in"],
         ["Alle tekst waarvan het model leerde", "All the text the model learned from"]
       ],

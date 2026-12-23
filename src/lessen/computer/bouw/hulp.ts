@@ -45,7 +45,7 @@ export const LOOSE: [string, string] = [
   'An input that is not connected to anything picks up noise. The block can then get warm, use more current or make the light flicker.',
 ];
 export const LOOSE_BOX: [string, string] = [
-  'You don\'t use the second box. Its inputs must not dangle loose, so you fix them at plus.',
+  'You don’t use the second box. Its inputs must not dangle loose, so you fix them at plus.',
   LOOSE[1],
 ];
 export const HELP_BUTTON: Pair = [

@@ -92,7 +92,7 @@ export default les({
   ],
   kern: [
     ["Wifi is radio die door muren gaat, dus alles in de lucht moet versleuteld zijn.", "Wifi is radio that goes through walls, so everything in the air must be encrypted."],
-    ["Verander het beheerwachtwoord van je router en kies een lang wifi-wachtwoord.", "Change your router's admin password and choose a long wifi password."],
+    ["Verander het beheerwachtwoord van je router en kies een lang wifi-wachtwoord.", "Change your router’s admin password and choose a long wifi password."],
     ["Een gastennetwerk houdt bezoek en slimme apparaten weg bij je eigen laptop en telefoon.", "A guest network keeps visitors and smart devices away from your own laptop and phone."]
   ]
 });

@@ -92,7 +92,7 @@ export default les({
   ],
   kern: [
     ["Een tv tekent het beeld lijn voor lijn, sneller dan je oog kan volgen.", "A TV draws the picture line by line, faster than your eye can follow."],
-    ["Oude tv's tekenden eerst de oneven en dan de even lijnen, tegen het flikkeren.", "Old TVs drew the odd lines first and then the even ones, against flicker."],
+    ["Oude tv’s tekenden eerst de oneven en dan de even lijnen, tegen het flikkeren.", "Old TVs drew the odd lines first and then the even ones, against flicker."],
     ["Een plat scherm zet steeds één rij aan en stuurt alle kolommen tegelijk.", "A flat screen switches on one row at a time and drives all columns at once."]
   ]
 });

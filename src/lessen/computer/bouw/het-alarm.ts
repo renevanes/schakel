@@ -28,7 +28,7 @@ export default bouwles({
       { q: 'Zit de stroomrem van 1k van de plus-rij naar j4?', fix: 'Zonder deze stroomrem krijgt het lampje geen stroom en blijft het altijd uit.' },
       voedingHulp,
     ],
-    snap: 'Twee stroomdeurtjes achter elkaar beantwoorden een vraag: zijn deur en raam allebei dicht? Zo ja, dan neemt de stroom de makkelijke weg en slaat hij het lampje over. Zo\'n schakeling heet een poortwachter.',
+    snap: 'Twee stroomdeurtjes achter elkaar beantwoorden een vraag: zijn deur en raam allebei dicht? Zo ja, dan neemt de stroom de makkelijke weg en slaat hij het lampje over. Zo’n schakeling heet een poortwachter.',
     names: ['poort', 'nand'],
     deeper: [
       { level: 1, h: 'Dit zit in een chip', p: 'Een chip is een blokje met heel veel van deze poortwachters erin, gemaakt van stroomdeurtjes die je alleen onder een microscoop kunt zien. In de volgende les gebruik je er een.' },
@@ -46,7 +46,7 @@ export default bouwles({
   },
   uitleg: {
     intro: {
-      what: 'Je maakt een inbraakalarm met twee contacten: één op de deur en één op het raam. Het is je eerste schakeling die een vraag beantwoordt: is alles dicht? Zo\'n schakeling heet een poortwachter (logische poort), en een computer rekent ermee.',
+      what: 'Je maakt een inbraakalarm met twee contacten: één op de deur en één op het raam. Het is je eerste schakeling die een vraag beantwoordt: is alles dicht? Zo’n schakeling heet een poortwachter (logische poort), en een computer rekent ermee.',
       happens: 'Houd je beide knoppen ingedrukt, dan is alles dicht en blijft het lampje uit. Laat je er één los, dan gaat het lampje aan: alarm.',
       plan: ['Twee stroomdeurtjes achter elkaar.', 'Het lampje ernaast, met zijn stroomrem.', 'Twee knoppen die elk één deurtje bedienen.', 'De voeding als laatste, op de rijen rechts.'],
       learn: 'Met twee stroomdeurtjes maak je een schakeling die een vraag met ja of nee beantwoordt.',

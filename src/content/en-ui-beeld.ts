@@ -79,7 +79,7 @@ export const UI_BEELD: Record<string, string> = {
   "net": "grid",
   "omvormer": "inverter",
   "ondertekent": "signs",
-  "openbare sleutel van Bob": "Bob's public key",
+  "openbare sleutel van Bob": "Bob’s public key",
   "plan": "plan",
   "poort": "gate",
   "resultaat": "result",
