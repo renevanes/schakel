@@ -8,7 +8,7 @@ import { icon } from './icons';
 import { t } from './i18n';
 import { MAX_NAAM, naam } from './modellenlab-basis';
 import { DUUR, MAAT, MAX_OPNAMES, MIN_OPNAMES, STAP_B, aantalVan, gelijk, goedB, invoerB, kenmerken, klaarOmTeLeren, nieuwNetB, samplesB, verdeelB, voorbeeldenB, zegtB, zuiverB, type Beweging, type Bron, type Punt } from './modellenlab-beweeg-core';
-import { balk, chip, chips, esc, procent, speelAf, vul } from './modellenlab-gemeen';
+import { balk, chip, chips, deelScherm, esc, procent, speelAf, vul } from './modellenlab-gemeen';
 import { lijnenUitleg, toonNetwerk } from './modellenlab-net';
 import { scoped } from './profiles';
 
@@ -23,10 +23,11 @@ export function renderBeweeg(view: HTMLElement): void {
   let bron: Bron = sensorKan() && matchMedia('(pointer: coarse)').matches ? 'telefoon' : 'vlak';
   let b = zuiverB(lees()[bron], bron) ?? begin(), net: Net = nieuwNetB(bron), n = 0, soort = 0, herken = false;
   let punten: Punt[] = [], sensor: 'uit' | 'vraagt' | 'aan' = 'uit', neemt = 0, laatst: number[] | null = null, vast = false, beeld = 0, stop = (): void => undefined, netTeken = (): void => undefined;
-  view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm"><h1>' + t('Bewegingen herkennen') + '</h1><p class="lead">' + t('Doe drie bewegingen een paar keer voor. Het netwerk leert ze uit elkaar te houden.') + '</p><div data-bron></div><div data-kies></div><div class="ml-tekenlab ml-beweeg"><div class="stack" data-doe></div><div class="stack"><p role="status" data-say></p><div data-golf></div><div data-denkt></div></div></div>' +
-    '<section class="card stack"><h2>' + t('Jouw opnames') + '</h2><div data-tel></div><div class="row" data-opknop></div></section>' +
-    '<section class="card stack"><h2>' + t('Laat het netwerk leren') + '</h2><p data-stand role="status"></p><div class="row" data-leer></div></section><section class="stack" data-kijk hidden><h2>' + t('Zo kijkt het netwerk') + '</h2><p>' + t('Het netwerk krijgt niet de hele golf. Schakel maakt er per richting twee getallen van: hoeveel het beweegt en hoe vaak het omkeert. Zulke getallen heten kenmerken (features).') + '</p>' + lijnenUitleg() + '<div data-net></div><div class="stack" data-som></div></section></section>';
+  view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm"><h1>' + t('Bewegingen herkennen') + '</h1><p class="lead">' + t('Doe drie bewegingen een paar keer voor. Het netwerk leert ze uit elkaar te houden.') + '</p><div data-delen></div><div class="stack" data-luik="0"><div data-bron></div><div data-kies></div><div class="ml-tekenlab ml-beweeg"><div class="stack" data-doe></div><div class="stack"><p role="status" data-say></p><div data-golf></div><div data-denkt></div></div></div></div>' +
+    '<div class="stack" data-luik="1"><section class="card stack"><h2>' + t('Jouw opnames') + '</h2><div data-tel></div><div class="row" data-opknop></div></section>' +
+    '<section class="card stack"><h2>' + t('Laat het netwerk leren') + '</h2><p data-stand role="status"></p><div class="row" data-leer></div></section></div><div class="stack" data-luik="2"><section class="stack" data-kijk hidden><h2>' + t('Zo kijkt het netwerk') + '</h2><p>' + t('Het netwerk krijgt niet de hele golf. Schakel maakt er per richting twee getallen van: hoeveel het beweegt en hoe vaak het omkeert. Zulke getallen heten kenmerken (features).') + '</p>' + lijnenUitleg() + '<div data-net></div><div class="stack" data-som></div></section><p class="note ml-nogniet">' + t('Laat het netwerk eerst leren. Dan zie je hier hoe het kijkt.') + '</p></div></section>';
   const q = <E extends HTMLElement>(s: string): E => view.querySelector<E>('[data-' + s + ']')!, say = (s: string): void => { if (q('say').textContent !== s) q('say').textContent = s; };
+  const deel = deelScherm(view, q('delen'), [t('Voordoen'), t('Leren'), t('Netwerk')]);
   const hier = q('doe'), leeft = (): boolean => hier.isConnected;
   const bewaar = (): void => { try { localStorage.setItem(scoped(OPSLAG), JSON.stringify({ ...lees(), [bron]: b })); } catch { /* vol of privé: dan alleen nu */ } };
   const kenmerkNamen = (): string[] => NAAM(bron).flatMap((x) => [vul(t('hoeveel {r}'), { r: x }), vul(t('omkeren {r}'), { r: x })]);
@@ -109,9 +110,10 @@ export function renderBeweeg(view: HTMLElement): void {
   };
   const tekenKies = (): void => {
     q('bron').innerHTML = chips('bron', t('Waarmee beweeg je?'), chip('waarmee', 0, bron === 'telefoon', t('Telefoon')) + chip('waarmee', 1, bron === 'vlak', t('Vlak')));
-    q('kies').innerHTML = (n ? chips('doel', t('Wat wil je doen?'), chip('doel', 0, !herken, t('Voordoen')) + chip('doel', 1, herken, t('Laten herkennen'))) : '') + (herken ? '' : chips('beweeg', t('Welke beweging doe je voor?'), b.namen.map((x, i) => chip('beweging', i, i === soort, esc(x || t('Beweging') + ' ' + (i + 1)))).join('')));
+    q('kies').innerHTML = (n ? chips('doel', t('Wat wil je doen?'), chip('doel', 0, !herken, t('Voordoen')) + chip('doel', 1, herken, t('Laten herkennen'))) : '') + (herken ? '' : chips('beweeg', t('Welke beweging doe je voor?'), b.namen.map((x, i) => chip('beweging', i, i === soort, esc(x || t('Beweging') + ' ' + (i + 1)) + ' · ' + aantalVan(b, i))).join('')));
   };
   const tekenTel = (): void => {
+    tekenKies();
     q('tel').innerHTML = '<div class="ml-rij">' + b.namen.map((x, i) => '<label class="field"><span>' + vul(t('Beweging {n}: {k} opnames'), { n: i + 1, k: aantalVan(b, i) }) + '</span><input type="text" autocomplete="off" maxlength="' + MAX_NAAM + '" data-naam="' + i + '" value="' + esc(x) + '"></label>').join('') + '</div>';
     q('opknop').innerHTML = (b.op.length ? '<button type="button" class="btn" data-laatste>' + icon('undo') + t('Laatste weg') + '</button><button type="button" class="btn" data-alles>' + icon('trash') + t('Alles weg') + '</button>' : '<button type="button" class="btn" data-voorbeeld>' + icon('plus') + t('Gebruik voorbeelden') + '</button>');
   };
@@ -132,7 +134,7 @@ export function renderBeweeg(view: HTMLElement): void {
   };
   const leer = (): void => {
     const d = samplesB(verdeelB(b).oefen); stop();
-    stop = speelAf(hier, RONDES, 8, () => { net = trainStep(net, d, STAP_B); n++; return true; }, () => { if (q('kijk').hidden) { q('kijk').hidden = false; tekenNet(); } else netTeken(); stand(); }, () => { herken = true; say(t('Het netwerk is klaar. Beweeg maar, dan zegt het wat het denkt.')); tekenKies(); tekenDoe(); denkt(); q('kies').scrollIntoView({ block: 'start' }); });
+    stop = speelAf(hier, RONDES, 8, () => { net = trainStep(net, d, STAP_B); n++; return true; }, () => { if (q('kijk').hidden) { q('kijk').hidden = false; tekenNet(); } else netTeken(); stand(); }, () => { herken = true; say(t('Het netwerk is klaar. Beweeg maar, dan zegt het wat het denkt.')); tekenKies(); tekenDoe(); denkt(); deel(0); });
   };
 
   view.oninput = (e) => { const x = e.target as HTMLInputElement; if (x.dataset.naam) { b.namen[+x.dataset.naam] = naam(x.value) || t('Beweging') + ' ' + (+x.dataset.naam + 1); bewaar(); tekenKies(); denkt(); if (n) tekenNet(); } };

@@ -6,7 +6,7 @@ import {
 } from './modellenlab-praat-core';
 import { aantalGetallen, kansenNa, lees, plekken, type Deel, type PraatNet } from './praat-net';
 import { toonTrainen } from './modellenlab-train';
-import { MAX_UITLEG, OORDEEL_KORT, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
+import { blader, deelScherm, MAX_UITLEG, OORDEEL_KORT, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, tabs, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
 import { kijkvak } from './modellenlab-kijkvak';
 import { praatNetSvg } from './modellenlab-net';
 import { fmt } from './ai-motor';
@@ -60,15 +60,16 @@ function stapVraag({ p, vak, bewaar, kan }: Werk<Praat>): void {
 
 function stapGegevens({ p, vak, bewaar, kan }: Werk<Praat>): void {
   let bewerk = -1;
-  vak.innerHTML = '<p class="lead" data-lead></p><form class="ml-velden" data-vorm><label class="field"><span>' + t('Vragen, elk op een eigen regel') + '</span><textarea rows="4" maxlength="' + MAX_TEKENS * MAX_VRAGEN + '" data-vragen></textarea></label><label class="field"><span>' + t('Antwoord') + '</span><input type="text" autocomplete="off" maxlength="' + MAX_TEKENS + '" data-antwoord></label><div class="row" data-knoppen></div></form><p role="status" data-say></p>' +
-    '<p class="note">' + t('Stel dezelfde vraag op drie of vier manieren. Dan leert het model waar het om gaat, en blijft er één manier over voor de toets.') + '</p><ul class="ml-blokken" data-lijst></ul>' +
-    '<details class="card fold"><summary>' + t('Een heel gesprek plakken') + '</summary><label class="field"><span>' + t('Zet elke vraag op een regel en het antwoord eronder, met een streepje ervoor.') + '</span><textarea rows="5" data-plaktekst placeholder="' + t('Hoe laat begint de training?&#10;Wanneer is de training?&#10;- De training begint om zeven uur.') + '"></textarea></label><div class="row"><button type="button" class="btn" data-plak>' + icon('paste') + t('Zet erbij') + '</button><button type="button" class="btn" data-alles>' + icon('trash') + t('Alles weg') + '</button></div></details>';
+  vak.innerHTML = '<div data-delen></div><p role="status" data-say></p><div class="stack" data-luik="0"><p class="lead" data-lead></p><div data-lijst></div></div><div class="stack" data-luik="1"><form class="ml-velden" data-vorm><label class="field"><span>' + t('Vragen, elk op een eigen regel') + '</span><textarea rows="4" maxlength="' + MAX_TEKENS * MAX_VRAGEN + '" data-vragen></textarea></label><label class="field"><span>' + t('Antwoord') + '</span><input type="text" autocomplete="off" maxlength="' + MAX_TEKENS + '" data-antwoord></label><div class="row" data-knoppen></div></form>' +
+    '<p class="note">' + t('Stel dezelfde vraag op drie of vier manieren. Dan leert het model waar het om gaat, en blijft er één manier over voor de toets.') + '</p></div><div class="stack" data-luik="2">' +
+    '<label class="field"><span>' + t('Zet elke vraag op een regel en het antwoord eronder, met een streepje ervoor.') + '</span><textarea rows="5" data-plaktekst placeholder="' + t('Hoe laat begint de training?&#10;Wanneer is de training?&#10;- De training begint om zeven uur.') + '"></textarea></label><div class="row"><button type="button" class="btn" data-plak>' + icon('paste') + t('Zet erbij') + '</button><button type="button" class="btn" data-alles>' + icon('trash') + t('Alles weg') + '</button></div></div>';
+  const deel = deelScherm(vak, vak.querySelector<HTMLElement>('[data-delen]')!, [t('Antwoorden'), t('Eentje erbij'), t('Veel tegelijk')], p.blokken.length ? 0 : 1);
   const vragen = vak.querySelector<HTMLTextAreaElement>('[data-vragen]')!, antwoord = vak.querySelector<HTMLInputElement>('[data-antwoord]')!, say = (s: string): void => { vak.querySelector('[data-say]')!.textContent = s; };
   const teken = () => {
     const g = praatGebrek(p);
     vak.querySelector('[data-lead]')!.textContent = vul(t('Je hebt {n} antwoorden met samen {k} vragen.'), { n: p.blokken.length, k: p.blokken.reduce((s, b) => s + b.v.length, 0) });
     vak.querySelector('[data-knoppen]')!.innerHTML = '<button type="submit" class="btn">' + icon(bewerk < 0 ? 'plus' : 'check') + (bewerk < 0 ? t('Zet erbij') : t('Bewaar')) + '</button>' + (bewerk < 0 ? '' : '<button type="button" class="btn" data-weg>' + icon('trash') + t('Haal weg') + '</button><button type="button" class="btn" data-niet>' + icon('x') + t('Laat zo') + '</button>');
-    vak.querySelector('[data-lijst]')!.innerHTML = p.blokken.map((b, i) => '<li' + (i === bewerk ? ' class="nu"' : '') + '><div><small>' + b.v.map(esc).join(' · ') + '</small><b>' + esc(b.a) + '</b></div><button type="button" class="btn icon-only" data-pas="' + i + '" aria-label="' + t('Aanpassen') + ': ' + esc(b.a) + '">' + icon('pencil') + '</button></li>').join('');
+    blader(vak.querySelector<HTMLElement>('[data-lijst]')!, p.blokken.map((b, i) => '<li' + (i === bewerk ? ' class="nu"' : '') + '><div><small>' + b.v.map(esc).join(' · ') + '</small><b>' + esc(b.a) + '</b></div><button type="button" class="btn icon-only" data-pas="' + i + '" aria-label="' + t('Aanpassen') + ': ' + esc(b.a) + '">' + icon('pencil') + '</button></li>'), 4, (rij) => '<ul class="ml-blokken">' + rij + '</ul>');
     bewaar();
     kan(g === 'weinig' ? vul(t('Zet er minstens {n} antwoorden in.'), { n: MIN_BLOKKEN }) : g === 'toets' ? t('Geef minstens twee antwoorden drie of meer vragen. Dan is er iets om op te toetsen.') : '');
   };
@@ -77,15 +78,16 @@ function stapGegevens({ p, vak, bewaar, kan }: Werk<Praat>): void {
     e.preventDefault();
     const b = maakBlok(vragen.value, antwoord.value);
     if (!b) return say(t('Vul minstens één vraag en een antwoord in.'));
-    if (bewerk >= 0) p.blokken[bewerk] = b; else if (p.blokken.length >= MAX_BLOKKEN) return say(t('De lijst is vol. Haal eerst iets weg.')); else p.blokken.unshift(b);
+    if (bewerk >= 0) { p.blokken[bewerk] = b; say(''); klaar(); deel(0); return; }
+    if (p.blokken.length >= MAX_BLOKKEN) return say(t('De lijst is vol. Haal eerst iets weg.')); else p.blokken.unshift(b);
     say(''); klaar(); vragen.focus();
   };
   vak.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!b) return;
-    if (b.dataset.pas) { bewerk = +b.dataset.pas; vragen.value = p.blokken[bewerk].v.join('\n'); antwoord.value = p.blokken[bewerk].a; teken(); vak.querySelector('[data-vorm]')!.scrollIntoView({ block: 'center' }); }
-    else if (b.dataset.weg !== undefined) { p.blokken.splice(bewerk, 1); klaar(); }
-    else if (b.dataset.niet !== undefined) { bewerk = -1; vragen.value = ''; antwoord.value = ''; teken(); }
+    if (b.dataset.pas) { bewerk = +b.dataset.pas; vragen.value = p.blokken[bewerk].v.join('\n'); antwoord.value = p.blokken[bewerk].a; teken(); deel(1); vragen.focus({ preventScroll: true }); }
+    else if (b.dataset.weg !== undefined) { p.blokken.splice(bewerk, 1); klaar(); deel(0); }
+    else if (b.dataset.niet !== undefined) { bewerk = -1; vragen.value = ''; antwoord.value = ''; teken(); deel(0); }
     else if (b.dataset.alles !== undefined) { p.blokken = []; klaar(); }
     else if (b.dataset.plak !== undefined) {
       const area = vak.querySelector<HTMLTextAreaElement>('[data-plaktekst]')!, erbij = leesGesprek(area.value).slice(0, MAX_BLOKKEN - p.blokken.length);
@@ -128,9 +130,11 @@ function stapToetsen({ p, vak, kan }: Werk<Praat>): void {
     matig: t('Een deel van de nieuwe vragen gaat goed. Bij de andere pakt het model het antwoord van een vraag die erop lijkt. Meer manieren om iets te vragen helpt, of meer getallen per woord.'),
     gok: t('Nieuwe vragen gaan bijna nooit goed. Train verder, of geef bij elk antwoord meer verschillende vragen.'),
   }, o = praatOordeel(p);
-  vak.innerHTML = '<p class="lead">' + vul(t('Deze {n} vragen zag het model nog nooit. Geeft het toch het goede antwoord?'), { n: d.toets.length }) + '</p>' + oordeelHtml(o === 'goed', OORDEEL[o]) +
+  vak.innerHTML = '<div data-delen></div><div class="stack" data-luik="0"><p class="lead">' + vul(t('Deze {n} vragen zag het model nog nooit. Geeft het toch het goede antwoord?'), { n: d.toets.length }) + '</p>' + oordeelHtml(o === 'goed', OORDEEL[o]) +
     '<p class="ml-kop">' + t('Precies het goede antwoord') + '</p><ul class="ml-balken">' + balk(t('Vragen van het oefenen'), m.o, procent(m.o), 'oefen') + balk(t('Nieuwe vragen'), m.t, procent(m.t), 'toets') + balk(t('Steeds hetzelfde antwoord'), gok, procent(gok), 'gok') + '</ul>' +
-    '<ul class="ml-blokken">' + d.toets.map((x) => { const ok = klopt(l, x); return '<li class="' + (ok ? 'ok' : 'mis') + '"><div><small>' + esc(x.vraag) + '</small><b>' + esc(zeg(l, x.vraag).tekst || '…') + '</b>' + (ok ? '' : '<small>' + t('Goed was:') + ' ' + esc(x.antwoord) + '</small>') + '</div>' + icon(ok ? 'check' : 'x') + '</li>'; }).join('') + '</ul>';
+    '</div><div data-luik="1" data-vragenlijst></div>';
+  blader(vak.querySelector<HTMLElement>('[data-vragenlijst]')!, d.toets.map((x) => { const ok = klopt(l, x); return '<li class="' + (ok ? 'ok' : 'mis') + '"><div><small>' + esc(x.vraag) + '</small><b>' + esc(zeg(l, x.vraag).tekst || '…') + '</b>' + (ok ? '' : '<small>' + t('Goed was:') + ' ' + esc(x.antwoord) + '</small>') + '</div>' + icon(ok ? 'check' : 'x') + '</li>'; }), 4, (rij) => '<ul class="ml-blokken">' + rij + '</ul>');
+  deelScherm(vak, vak.querySelector<HTMLElement>('[data-delen]')!, [t('Uitslag'), t('Vraag voor vraag')]);
   kan('');
 }
 
@@ -243,7 +247,7 @@ function kap({ p, vak }: { p: Praat; vak: HTMLElement }): void {
     cel();
   }
   const teken = (focus?: string) => {
-    q('[data-kies]').innerHTML = chips('kap', t('Bekijk'), [t('Aandacht'), t('Woorden'), t('Onderdelen'), t('Het netwerk')].map((x, i) => chip('kap', i, i === blad, x)).join(''));
+    q('[data-kies]').innerHTML = tabs('kap', t('Bekijk'), [t('Aandacht'), t('Woorden'), t('Onderdelen'), t('Netwerk')], blad);
     [aandacht, woorden, onderdelen, netwerk][blad]();
     if (focus) vak.querySelector<HTMLElement>(focus)?.focus();
   };

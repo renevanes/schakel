@@ -4,7 +4,7 @@
  * Elke stap is één scherm met een eigen adres: #modellenlab/<nummer>/<stap>.
  */
 import { MAX_NIET, MAX_PROJECTEN, noteer, type Run } from './modellenlab-basis';
-import { STAPPEN, esc, kaartHtml, vul, type Bank, type Stap } from './modellenlab-gemeen';
+import { STAPPEN, esc, kaartHtml, vul, type Bank, type Stap, deelScherm } from './modellenlab-gemeen';
 import { renderBeweeg } from './modellenlab-beweeg';
 import { GETAL } from './modellenlab-getal';
 import { NAAM } from './modellenlab-naam';
@@ -53,11 +53,11 @@ function overzicht(): void {
   let weg: [string, string] | null = null;
   const teken = () => {
     const mijn = alle();
-    view.innerHTML = '<a class="back" href="#pad-ai">' + t('← Hoe AI werkt') + '</a><section class="stack"><h1>' + t('Modellenlab') + '</h1><p class="lead">' + t('Maak een model met je eigen gegevens. Je traint het, toetst het en gebruikt het daarna zelf.') + '</p>' +
+    view.innerHTML = '<a class="back" href="#pad-ai">' + t('← Hoe AI werkt') + '</a><section class="stack ml-begin-lab"><h1>' + t('Modellenlab') + '</h1><p class="lead">' + t('Maak een model met je eigen gegevens. Je traint het, toetst het en gebruikt het daarna zelf.') + '</p>' +
       '<h2>' + t('Kijk eerst rond') + '</h2><ul class="tiles">' + tegel('#modellenlab/netwerk', 'netwerk', t('Kijk in een neuraal netwerk'), t('Zie de neuronen, gewichten en parameters terwijl het leert')) + tegel('#modellenlab/proeven', 'test', t('Acht korte proeven'), t('Voorspel eerst zelf wat er gebeurt')) + tegel('#modellenlab/galerij', 'galerij', t('Galerij met modellen'), t('Probeer wat anderen trainden en stuur je eigen model in')) + '</ul><h2>' + t('Wat wil je maken?') + '</h2><ul class="tiles">' +
       Object.entries(BANKEN).map(([k, b]) => tegel('#modellenlab/nieuw/' + k, b.icoon, b.titel(), b.sub())).join('') +
       tegel('#modellenlab/bewegen', 'bewegen', t('Bewegingen herkennen'), t('Schud of draai je telefoon, of beweeg je muis')) +
-      tegel('#modellenlab/bordje', 'pico', t('Meten met je bordje'), t('Een model dat leert van sensoren, echt of nagebootst')) +
+      tegel('#modellenlab/bordje', 'versie', t('Meten met je bordje'), t('Een model dat leert van sensoren, echt of nagebootst')) +
       tegel('#modellenlab/spelen', 'spelen', t('Leren door te spelen'), t('Een robot die zelf de weg vindt, met beloning en straf')) +
       tegel('#modellenlab/tekenen', 'bouwen', t('Tekeningen herkennen'), t('Teken iets en zie waar het netwerk op let')) + '</ul></section>' +
       '<section class="stack"' + (mijn.length || weg ? '' : ' hidden') + '><h2>' + t('Jouw modellen') + '</h2><ul class="ml-mijn">' +
@@ -95,8 +95,8 @@ function project(id: string, stap: Stap): void {
   if (!p) { location.replace('#modellenlab'); return; }
   const b = bankVan(p), nr = STAPPEN.indexOf(stap), basis = '#modellenlab/' + id + '/';
   if (nr > b.ver(p)) { location.replace(basis + STAPPEN[b.ver(p)]); return; }
-  view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm"><nav aria-label="' + t('Stappen') + '"><ol class="ml-stappen"></ol></nav><div class="ml-titel"><h1>' + STAPNAAM()[stap] + '</h1><a class="btn" href="' + basis + 'uitleg-' + stap + '">' + icon('info') + (stap === 'trainen' ? t('Wanneer is het fout?') : t('Meer uitleg')) + '</a></div><div class="ml-vak"><div class="stack" data-vak></div><div data-extra></div>' +
-    (stap === 'gebruiken' ? '<section class="card stack ml-over"><h2>' + t('Over dit model') + '</h2>' + kaartHtml(b.kaart(p)) + '<label class="field ml-niet"><span>' + t('Gebruik het niet voor') + '</span><input type="text" autocomplete="off" maxlength="' + MAX_NIET + '" data-niet value="' + esc(p.niet ?? '') + '" placeholder="' + t('Bijvoorbeeld: ritten in de sneeuw') + '"></label></section><div class="row"><button type="button" class="btn" data-deel>' + icon('share') + t('Deel je model') + '</button><a class="btn" href="' + basis + 'motorkap">' + icon('chip') + t('Onder de motorkap') + '</a>' + (p.bank === 'getal' || p.bank === 'soort' ? '<a class="btn" href="' + basis + 'programma">' + icon('screen') + t('Als programma') + '</a>' : '') + '</div><div data-paneel></div>' : stap === 'toetsen' ? '<div class="row"><a class="btn" href="' + basis + 'logboek">' + icon('list') + t('Logboek') + '</a><a class="btn" href="' + basis + 'motorkap">' + icon('chip') + t('Onder de motorkap') + '</a></div>' : '') +
+  view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm"><nav aria-label="' + t('Stappen') + '"><ol class="ml-stappen"></ol></nav><div class="ml-titel"><h1>' + STAPNAAM()[stap] + '</h1><a class="btn" href="' + basis + 'uitleg-' + stap + '">' + icon('info') + (stap === 'trainen' ? t('Wanneer is het fout?') : t('Meer uitleg')) + '</a></div><div class="ml-vak">' + (stap === 'gebruiken' ? '<div data-delen></div>' : '') + '<div data-luik="0"><div class="stack" data-vak></div><div data-extra></div></div>' +
+    (stap === 'gebruiken' ? '<div data-luik="1"><section class="card stack ml-over"><h2>' + t('Over dit model') + '</h2>' + kaartHtml(b.kaart(p)) + '<label class="field ml-niet"><span>' + t('Gebruik het niet voor') + '</span><input type="text" autocomplete="off" maxlength="' + MAX_NIET + '" data-niet value="' + esc(p.niet ?? '') + '" placeholder="' + t('Bijvoorbeeld: ritten in de sneeuw') + '"></label></section><div class="row"><button type="button" class="btn" data-deel>' + icon('share') + t('Deel je model') + '</button><a class="btn" href="' + basis + 'motorkap">' + icon('chip') + t('Onder de motorkap') + '</a>' + (p.bank === 'getal' || p.bank === 'soort' ? '<a class="btn" href="' + basis + 'programma">' + icon('screen') + t('Als programma') + '</a>' : '') + '</div><div data-paneel></div></div>' : stap === 'toetsen' ? '<div class="row"><a class="btn" href="' + basis + 'logboek">' + icon('list') + t('Logboek') + '</a><a class="btn" href="' + basis + 'motorkap">' + icon('chip') + t('Onder de motorkap') + '</a></div>' : '') +
     '</div><p class="note ml-reden" data-reden aria-live="polite"></p>' +
     '<div class="row ml-nav"><a class="btn" href="' + (nr ? basis + STAPPEN[nr - 1] : '#modellenlab') + '">' + icon('back') + t('Terug') + '</a><button type="button" class="btn primary" data-nav>' + (nr < 4 ? t('Verder') + icon('next') : icon('check') + t('Klaar')) + '</button></div></section>';
   const balk = () => { const ver = b.ver(p); $('.ml-stappen').innerHTML = STAPPEN.map((s, i) => '<li>' + (i <= ver ? '<a href="' + basis + s + '"' + (i === nr ? ' aria-current="step"' : '') + '>' : '<span>') + '<b>' + (i + 1) + '</b>' + STAPNAAM()[s] + (i <= ver ? '</a>' : '</span>') + '</li>').join(''); };
@@ -105,6 +105,9 @@ function project(id: string, stap: Stap): void {
   if ((p.bank === 'getal' || p.bank === 'soort') && (stap === 'gegevens' || stap === 'gebruiken')) $('[data-extra]').innerHTML = '<div class="row"><a class="btn" href="' + basis + 'meten">' + icon('chip') + t('Meet met je bordje') + '</a></div>';
   const doe = () => b.stappen[stap]({ p, vak: $('[data-vak]'), bewaar: () => bewaar(id, p), kan: (r) => { const el = $('[data-reden]'); if (el.textContent !== r) el.textContent = r; knop.disabled = !!r; balk(); } });
   if (nr > 1) klaar(b, p, $('[data-vak]'), doe); else doe();
+  if (stap === 'gebruiken') deelScherm($('.ml-vak'), $('[data-delen]'), [t('Probeer'), t('Over dit model')]);
+  /* Een stap die zelf tabjes heeft, geeft de knop voor het bordje een plek. */
+  const plek = view.querySelector('[data-bordplek]'); if (plek) plek.append($('[data-extra]'));
   if (stap === 'toetsen' && noteer(p, b.run(p))) bewaar(id, p);
   const niet = view.querySelector<HTMLInputElement>('[data-niet]');
   if (niet) niet.oninput = () => { p.niet = niet.value; bewaar(id, p); };

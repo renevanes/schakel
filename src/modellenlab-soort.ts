@@ -6,7 +6,7 @@ import {
   type Soort, type Stip,
 } from './modellenlab-soort-core';
 import { copyNet, forward, lossOf, paramCount, type Net } from './ai-nn';
-import { MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
+import { deelScherm, MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
 import { metPunt, toonTrainen, type FoutPunt } from './modellenlab-train';
 import { telling, toonNet, type Verbinding } from './modellenlab-kap';
 import { lijnenUitleg, toonNetwerk, type NetBron } from './modellenlab-net';
@@ -69,11 +69,12 @@ function stapVraag({ p, vak, bewaar, kan }: Werk<Soort>): void {
 
 function stapGegevens({ p, vak, bewaar, kan }: Werk<Soort>): void {
   let soort: 0 | 1 = 0;
-  vak.innerHTML = '<p class="lead">' + t('Tik in het vlak om een voorbeeld neer te zetten. Tik op een stip om hem weg te halen.') + '</p><div data-kies></div><div class="ml-tik" data-vlak></div><p data-tel role="status"></p>' +
-    '<div class="row"><button type="button" class="btn" data-laatste>' + icon('undo') + t('Laatste weg') + '</button><button type="button" class="btn" data-alles>' + icon('trash') + t('Alles weg') + '</button></div>' +
-    '<details class="card fold"><summary>' + t('Met getallen invullen') + '</summary><form class="ml-rij" data-vorm>' + p.assen.map((a, i) => getalVeld('data-c="' + i + '"', esc(a.naam))).join('') + '<div class="row"><button type="submit" class="btn">' + icon('plus') + t('Zet erbij') + '</button></div></form><p role="status" data-say></p></details>';
+  vak.innerHTML = '<div data-delen></div><div class="stack" data-luik="0"><p class="lead">' + t('Tik in het vlak om een voorbeeld neer te zetten. Tik op een stip om hem weg te halen.') + '</p><div data-kies></div><div class="ml-tik" data-vlak></div><p data-tel role="status"></p>' +
+    '<div class="row"><button type="button" class="btn" data-laatste>' + icon('undo') + t('Laatste weg') + '</button><button type="button" class="btn" data-alles>' + icon('trash') + t('Alles weg') + '</button></div></div>' +
+    '<div class="stack" data-luik="1"><p class="lead">' + t('Weet je de getallen precies? Vul ze in en kies welke soort het is.') + '</p><div data-kies></div><form class="ml-rij" data-vorm>' + p.assen.map((a, i) => getalVeld('data-c="' + i + '"', esc(a.naam))).join('') + '<div class="row"><button type="submit" class="btn">' + icon('plus') + t('Zet erbij') + '</button></div></form><p role="status" data-say></p><div data-bordplek></div></div>';
+  deelScherm(vak, vak.querySelector<HTMLElement>('[data-delen]')!, [t('Tikken'), t('Met getallen')]);
   const teken = () => {
-    vak.querySelector('[data-kies]')!.innerHTML = chips('soort', t('Dit voorbeeld is een'), ([0, 1] as const).map((k) => chip('soort', k, k === soort, '<svg viewBox="0 0 14 14" class="ml-vlak" aria-hidden="true">' + vorm(7, 7, k) + '</svg>' + esc(p.soorten[k]))).join(''));
+    vak.querySelectorAll('[data-kies]').forEach((el, nr) => { el.innerHTML = chips('soort' + (nr || ''), t('Dit voorbeeld is een'), ([0, 1] as const).map((k) => chip('soort', k, k === soort, '<svg viewBox="0 0 14 14" class="ml-vlak" aria-hidden="true">' + vorm(7, 7, k) + '</svg>' + esc(p.soorten[k]))).join('')); });
     vak.querySelector('[data-vlak]')!.innerHTML = vlak(p, p.stippen, null);
     vak.querySelector('[data-tel]')!.innerHTML = ([0, 1] as const).map((k) => esc(p.soorten[k]) + ': <b>' + aantal(p.stippen, k) + '</b>').join(' · ');
     vak.querySelectorAll<HTMLButtonElement>('[data-laatste],[data-alles]').forEach((b) => { b.disabled = !p.stippen.length; });
@@ -82,7 +83,7 @@ function stapGegevens({ p, vak, bewaar, kan }: Werk<Soort>): void {
   const erbij = (x: number, y: number): void => { if (p.stippen.length >= MAX_STIPPEN) { kan(t('Het vlak is vol. Haal eerst een stip weg.')); return; } p.stippen.push([x, y, soort]); delete p.m; teken(); };
   vak.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button'), svg = (e.target as Element).closest<SVGElement>('[data-vlak] svg');
-    if (b?.dataset.soort) { soort = +b.dataset.soort as 0 | 1; teken(); vak.querySelector<HTMLElement>('[data-soort="' + soort + '"]')!.focus(); }
+    if (b?.dataset.soort) { soort = +b.dataset.soort as 0 | 1; const hier = b.closest('[data-luik]')!; teken(); hier.querySelector<HTMLElement>('[data-soort="' + soort + '"]')!.focus(); }
     else if (b?.dataset.laatste !== undefined) { p.stippen.pop(); delete p.m; teken(); }
     else if (b?.dataset.alles !== undefined) { p.stippen = []; delete p.m; teken(); }
     else if (svg) {
@@ -97,7 +98,7 @@ function stapGegevens({ p, vak, bewaar, kan }: Werk<Soort>): void {
     e.preventDefault();
     const velden = [...vak.querySelectorAll<HTMLInputElement>('[data-c]')], v = velden.map((x) => getal(x.value)), mis = v.findIndex((x, i) => !(x >= p.assen[i].van && x <= p.assen[i].tot)), say = vak.querySelector('[data-say]')!;
     if (mis >= 0) { say.textContent = vul(t('Vul bij {naam} een getal in van {van} tot {tot}.'), { naam: p.assen[mis].naam, van: fmt(p.assen[mis].van, 3), tot: fmt(p.assen[mis].tot, 3) }); velden[mis].focus(); return; }
-    say.textContent = ''; erbij(v[0], v[1]); velden.forEach((x) => { x.value = ''; }); velden[0].focus();
+    say.textContent = p.stippen.length < MAX_STIPPEN ? t('Het voorbeeld staat erbij.') : ''; erbij(v[0], v[1]); velden.forEach((x) => { x.value = ''; }); velden[0].focus();
   };
   teken();
 }
@@ -167,9 +168,10 @@ function stapToetsen({ p, vak, kan }: Werk<Soort>): void {
     gok: t('Het netwerk is niet beter dan steeds dezelfde soort noemen. Train verder, geef het meer neuronen of kies andere metingen.'),
     onthouden: t('Bij het oefenen gaat bijna alles goed, bij de toets veel minder. Het netwerk leerde de oefenvoorbeelden uit het hoofd. Meer voorbeelden of minder neuronen kan helpen.'),
   };
-  vak.innerHTML = '<p class="lead">' + vul(t('Deze {n} voorbeelden zag het netwerk nog nooit. Een rode ring is een fout.'), { n: d.toets.length }) + '</p>' + oordeelHtml(u.oordeel === 'goed', OORDEEL[u.oordeel]) +
-    '<p class="ml-kop">' + t('Zoveel gaat er goed') + '</p><ul class="ml-balken">' + balk(t('Bij het oefenen'), u.oefen, procent(u.oefen), 'oefen') + balk(t('Bij de toets'), u.toets, procent(u.toets), 'toets') + balk(t('Steeds dezelfde soort noemen'), u.gok, procent(u.gok), 'gok') + '</ul>' +
-    legenda(p) + vlak(p, d.toets, netVan(p), { fout: true }) + '<p>' + u.per.map(([g, n], k) => esc(p.soorten[k]) + ': <b>' + g + '</b> ' + t('van') + ' ' + n + ' ' + t('goed')).join(' · ') + '</p>';
+  vak.innerHTML = '<div data-delen></div><div class="stack" data-luik="0"><p class="lead">' + vul(t('Deze {n} voorbeelden zag het netwerk nog nooit. Een rode ring is een fout.'), { n: d.toets.length }) + '</p>' + oordeelHtml(u.oordeel === 'goed', OORDEEL[u.oordeel]) +
+    '<p class="ml-kop">' + t('Zoveel gaat er goed') + '</p><ul class="ml-balken">' + balk(t('Bij het oefenen'), u.oefen, procent(u.oefen), 'oefen') + balk(t('Bij de toets'), u.toets, procent(u.toets), 'toets') + balk(t('Steeds dezelfde soort noemen'), u.gok, procent(u.gok), 'gok') + '</ul></div><div class="stack" data-luik="1">' +
+    legenda(p) + vlak(p, d.toets, netVan(p), { fout: true }) + '<p>' + u.per.map(([g, n], k) => esc(p.soorten[k]) + ': <b>' + g + '</b> ' + t('van') + ' ' + n + ' ' + t('goed')).join(' · ') + '</p></div>';
+  deelScherm(vak, vak.querySelector<HTMLElement>('[data-delen]')!, [t('Uitslag'), t('In het vlak')]);
   kan('');
 }
 
@@ -261,7 +263,7 @@ export const SOORT: Bank<Soort> = {
 /** Een netwerk om meteen in te kijken, zonder eerst zelf gegevens te verzamelen. bewaar maakt er een eigen model van. */
 export function toonKijknet(view: HTMLElement, bewaar: (p: Soort) => void): void {
   const p: Soort = { ...vanSoortVoorbeeld(SOORT_VOORBEELDEN.find((v) => v.sleutel === 'plant')!, w), laag2: 4 };
-  view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm"><h1>' + t('Kijk in een neuraal netwerk') + '</h1><p>' + t('Dit netwerk leert of een plant goed groeit, aan het water en het licht. Elke lijn is een gewicht: een getal dat het netwerk zelf leert.') + '</p><div class="ml-vak"><div class="stack" data-vak></div></div><div class="row"><button type="button" class="btn primary" data-houd>' + icon('save') + t('Bewaar dit model') + '</button></div><p role="status" data-vol></p></section>';
+  view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm ml-kijkpagina"><h1>' + t('Kijk in een neuraal netwerk') + '</h1><p>' + t('Dit netwerk leert of een plant goed groeit. Elke lijn is een gewicht: een getal dat het zelf leert.') + '</p><div class="ml-vak"><div class="stack" data-vak></div></div><div class="row"><button type="button" class="btn primary" data-houd>' + icon('save') + t('Bewaar dit model') + '</button></div><p role="status" data-vol></p></section>';
   stapTrainen({ p, vak: view.querySelector<HTMLElement>('[data-vak]')!, bewaar: () => undefined, kan: () => undefined }, true);
   view.querySelector<HTMLElement>('[data-houd]')!.onclick = () => bewaar(p);
 }
