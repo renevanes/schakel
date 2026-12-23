@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.122",
+    "date": "2026-12-23",
+    "changes": [
+      "De lessen van Hoe apparaten werken hebben op elk uitlegscherm meer tekst, met een vergelijking, een voorbeeld of de reden erachter."
+    ]
+  },
+  {
     "version": "1.121",
     "date": "2026-12-23",
     "changes": [
