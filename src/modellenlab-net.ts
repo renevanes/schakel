@@ -6,6 +6,8 @@ import { forward, type Net } from './ai-nn';
 import { fmt } from './ai-motor';
 import { t } from './i18n';
 import { esc, procent, vul } from './modellenlab-gemeen';
+import { kijkvak } from './modellenlab-kijkvak';
+import type { Beeld3, Lijn3 } from './net3d-core';
 import { kansenNa, lees, plekken, type PraatNet } from './praat-net';
 
 const kort = (v: number): string => fmt(v, 2), rood = (v: number): string => (v < 0 ? 'min' : 'plus');
@@ -50,21 +52,34 @@ function somHtml(n: Net, x: number[], b: NetBron, [l, j]: Kies): string {
     '<tr class="nu"><td>' + t('Alles bij elkaar') + '</td><td></td><td></td><td><b>' + kort(f.s[l - 1][j]) + '</b></td></tr></tbody></table></div><p>' + vul(l === L ? t('De bocht (sigmoïde) maakt daar {n} van. Dat is het antwoord: {p} kans.') : t('De bocht (sigmoïde) maakt daar {n} van. Dat gaat door naar de volgende laag.'), { n: '<b>' + kort(f.a[l][j]) + '</b>', p: procent(f.a[l][j]) }) + '</p>';
 }
 
-/** Tekent het netwerk in vak en de som van het gekozen neuron in som. Geeft een functie die opnieuw tekent. */
-export function toonNetwerk(vak: HTMLElement, som: HTMLElement, b: NetBron): () => void {
+/** Hetzelfde netwerk voor het 3D-beeld. */
+export function netBeeld(n: Net, x: number[], b: Pick<NetBron, 'in' | 'uit'>, [kl, kj]: Kies): Beeld3 {
+  const L = n.w.length, a = forward(n, x).a, lijnen: Lijn3[] = [];
+  n.w.forEach((laag, l) => laag.forEach((g, j) => [...g, n.b[l][j]].forEach((v, i) => { const nu = l + 1 === kl && j === kj; lijnen.push({ laag: l, van: i, naar: j, v, dik: Math.min(1, Math.abs(v) / 8), nu, tekst: nu ? kort(v) : undefined }); })));
+  return { lijnen, lagen: n.sizes.map((s, l) => ({
+    kop: laagNaam(l, L), sub: l ? vul(t('{n} parameters'), { n: s * (n.sizes[l - 1] + 1) }) : '',
+    bollen: [...a[l].map((v, i) => ({ aan: Math.abs(v), tekst: kort(v), naam: l === 0 ? b.in[i].split(',')[0] : l === L ? b.uit : undefined, kies: l ? l + ',' + i : undefined, nu: l === kl && i === kj })), ...(l < L ? [{ aan: 0, vast: true, tekst: '1' }] : [])],
+  })) };
+}
+
+/** Tekent het netwerk in vak en de som van het gekozen neuron in som, plat of in 3D. Geeft een functie die opnieuw tekent. */
+export function toonNetwerk(vak: HTMLElement, som: HTMLElement, b: NetBron, drie = false): () => void {
   let kies: Kies = [1, 0];
+  const neem = (d: string): void => { kies = d.split(',').map(Number) as Kies; teken(); };
+  const k = kijkvak({ drie, kies: neem, plat: (el) => { el.innerHTML = netSvg(b.net(), b.invoer(), b, kies, breedte(vak)); }, beeld: () => netBeeld(b.net(), b.invoer(), b, kies) });
   const teken = () => {
-    const n = b.net(), x = b.invoer();
+    const n = b.net();
     if (kies[0] > n.w.length || kies[1] >= n.sizes[kies[0]]) kies = [1, 0];
-    vak.innerHTML = netSvg(n, x, b, kies, breedte(vak)); som.innerHTML = somHtml(n, x, b, kies);
+    k.teken(); som.innerHTML = somHtml(n, b.invoer(), b, kies);
   };
-  const neem = (e: Event): void => {
+  vak.replaceChildren(k.el);
+  const tik = (e: Event): void => {
     const d = (e.target as Element).closest('[data-neuron]')?.getAttribute('data-neuron');
     if (!d) return;
-    e.preventDefault(); kies = d.split(',').map(Number) as Kies; teken(); vak.querySelector<SVGElement>('[data-neuron="' + d + '"]')?.focus({ preventScroll: true });
+    e.preventDefault(); neem(d); vak.querySelector<SVGElement>('[data-neuron="' + d + '"]')?.focus({ preventScroll: true });
   };
-  vak.addEventListener('click', neem);
-  vak.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') neem(e); });
+  vak.addEventListener('click', tik);
+  vak.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') tik(e); });
   teken();
   return teken;
 }
@@ -74,20 +89,23 @@ export function toonNetwerk(vak: HTMLElement, som: HTMLElement, b: NetBron): () 
 const PER = 3;
 const sterkste = (n: number, f: (i: number) => number, k: number): number[] => Array.from({ length: n }, (_, i) => i).sort((p, q) => Math.abs(f(q)) - Math.abs(f(p))).slice(0, k);
 /** De laag neuronen van het tekstmodel op plaats plek in de tekst: getallen erin, neuronen, getallen eruit, en de woorden met de meeste kans. */
-export function praatNetSvg(m: PraatNet, code: readonly number[], start: number, plek: number, kies: number, naam: (k: number) => string, W: number): { svg: string; som: number; uit: number; zwaar: [nr: number, gewicht: number, bijdrage: number][] } {
+export function praatNetSvg(m: PraatNet, code: readonly number[], start: number, plek: number, kies: number, naam: (k: number) => string, W: number): { svg: string; beeld: Beeld3; som: number; uit: number; zwaar: [nr: number, gewicht: number, bijdrage: number][] } {
   const { d, w } = m, D = 2 * d, l = lees(m, code, start), P = Object.fromEntries(plekken(m).map((p) => [p.deel, p.van])), h = l.h.subarray(plek * d, plek * d + d), z = l.z.subarray(plek * D, plek * D + D), o = l.o.subarray(plek * d, plek * d + d);
   const kans = kansenNa(m, l, plek), top = [...kans.keys()].sort((a, b) => kans[b] - kans[a]).slice(0, 5), in_ = (j: number, i: number): number => w[P.neuronen + j * d + i], terug = (i: number, j: number): number => w[P.terug + i * D + j];
   const H = 40 + D * 9, X = [14, W * 0.36, W * 0.66, W - 74], Y = (n: number, i: number): number => 36 + ((H - 40) / n) * (i + 0.5);
-  const lijn = (k: number, y1: number, y2: number, v: number, max: number, nu: boolean): string => '<path d="M' + X[k].toFixed(1) + ' ' + y1.toFixed(1) + 'L' + X[k + 1].toFixed(1) + ' ' + y2.toFixed(1) + '" class="' + rood(v) + (nu ? ' nu' : '') + '" stroke-width="' + (0.5 + 2.5 * Math.min(1, Math.abs(v) / max)).toFixed(1) + '"/>';
+  const tal = [d, D, d, 5], lijnen: Lijn3[] = [];
+  const lijn = (k: number, van: number, naar: number, v: number, max: number, nu: boolean): string => { const y1 = Y(tal[k], van), y2 = Y(tal[k + 1], naar), dik = Math.min(1, Math.abs(v) / max); lijnen.push({ laag: k, van, naar, v, dik: dik * 0.6, nu }); return '<path d="M' + X[k].toFixed(1) + ' ' + y1.toFixed(1) + 'L' + X[k + 1].toFixed(1) + ' ' + y2.toFixed(1) + '" class="' + rood(v) + (nu ? ' nu' : '') + '" stroke-width="' + (0.5 + 2.5 * dik).toFixed(1) + '"/>'; };
   let s = '', voor = '';
-  for (let j = 0; j < D; j++) if (z[j] > 0 || j === kies) for (const i of j === kies ? h.keys() : sterkste(d, (q) => in_(j, q) * h[q], PER)) { const r = lijn(0, Y(d, i), Y(D, j), in_(j, i) * h[i], 1.5, j === kies); if (j === kies) voor += r; else s += r; }
-  for (let i = 0; i < d; i++) { const best = sterkste(D, (q) => terug(i, q) * z[q], PER); for (let j = 0; j < D; j++) if (z[j] > 0 && (best.includes(j) || j === kies)) { const r = lijn(1, Y(D, j), Y(d, i), terug(i, j) * z[j], 1.5, j === kies); if (j === kies) voor += r; else s += r; } }
-  for (const [r, k] of top.entries()) for (const i of sterkste(d, (q) => w[k * d + q] * o[q], PER)) s += lijn(2, Y(d, i), Y(5, r), w[k * d + i] * o[i], 3, false);
+  for (let j = 0; j < D; j++) if (z[j] > 0 || j === kies) for (const i of j === kies ? h.keys() : sterkste(d, (q) => in_(j, q) * h[q], PER)) { const r = lijn(0, i, j, in_(j, i) * h[i], 1.5, j === kies); if (j === kies) voor += r; else s += r; }
+  for (let i = 0; i < d; i++) { const best = sterkste(D, (q) => terug(i, q) * z[q], PER); for (let j = 0; j < D; j++) if (z[j] > 0 && (best.includes(j) || j === kies)) { const r = lijn(1, j, i, terug(i, j) * z[j], 1.5, j === kies); if (j === kies) voor += r; else s += r; } }
+  for (const [r, k] of top.entries()) for (const i of sterkste(d, (q) => w[k * d + q] * o[q], PER)) s += lijn(2, i, r, w[k * d + i] * o[i], 3, false);
   const bol = (k: number, n: number, v: (i: number) => number, max: number): string => Array.from({ length: n }, (_, i) => '<circle cx="' + X[k].toFixed(1) + '" cy="' + Y(n, i).toFixed(1) + '" r="4" class="bol"/><circle cx="' + X[k].toFixed(1) + '" cy="' + Y(n, i).toFixed(1) + '" r="4" class="' + rood(v(i)) + '" opacity="' + Math.min(1, Math.abs(v(i)) / max).toFixed(2) + '"/>').join('');
   const kop = (k: number, naam_: string, n: string, c = ''): string => '<text x="' + (k ? (k === 3 ? W - 4 : X[k]) : 4).toFixed(1) + '" y="13" class="kop ' + c + '">' + naam_ + '</text><text x="' + (k ? (k === 3 ? W - 4 : X[k]) : 4).toFixed(1) + '" y="27" class="' + c + '">' + n + '</text>';
   const svg = '<svg class="ml-netwerk ml-praatnet" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + t('De neuronen van het tekstmodel. Kies er een met de knoppen eronder.') + '">' + s + voor + bol(0, d, (i) => h[i], 2) + bol(1, D, (i) => z[i], 2) + bol(2, d, (i) => o[i], 3) +
     '<circle cx="' + X[1].toFixed(1) + '" cy="' + Y(D, kies).toFixed(1) + '" r="7" class="ring"/>' + Array.from({ length: D }, (_, j) => '<rect x="' + (X[1] - 16).toFixed(1) + '" y="' + (Y(D, j) - 4.5).toFixed(1) + '" width="32" height="9" class="raak" data-n="' + j + '"/>').join('') +
     kop(0, t('Erin'), String(d), 'begin') + kop(1, t('Neuronen'), String(D)) + kop(2, t('Eruit'), String(d)) + kop(3, t('Woorden'), String(m.woorden), 'eind') + top.map((k, r) => '<text x="' + (X[3] + 6).toFixed(1) + '" y="' + (Y(5, r) + 1).toFixed(1) + '" class="begin naam">' + esc(naam(k).slice(0, 11)) + '</text><text x="' + (X[3] + 6).toFixed(1) + '" y="' + (Y(5, r) + 15).toFixed(1) + '" class="begin">' + procent(kans[k]) + '</text>').join('') + '</svg>';
   const som = h.reduce((q, v, i) => q + v * in_(kies, i), w[P.drempel + kies]);
-  return { svg, som, uit: z[kies], zwaar: sterkste(d, (i) => in_(kies, i) * h[i], 4).map((i) => [i, in_(kies, i), in_(kies, i) * h[i]]) };
+  const rij = (v: Float32Array, max: number, kies_: boolean): Beeld3['lagen'][number]['bollen'] => [...v].map((q, i) => ({ aan: Math.min(1, Math.abs(q) / max), min: q < 0, kies: kies_ ? String(i) : undefined, nu: kies_ && i === kies }));
+  const beeld: Beeld3 = { klein: true, lijnen, lagen: [{ kop: t('Erin'), sub: String(d), bollen: rij(h, 2, false) }, { kop: t('Neuronen'), sub: String(D), bollen: rij(z, 2, true) }, { kop: t('Eruit'), sub: String(d), bollen: rij(o, 3, false) }, { kop: t('Woorden'), sub: String(m.woorden), bollen: top.map((k) => ({ aan: kans[k], naam: naam(k) + ' ' + procent(kans[k]) })) }] };
+  return { svg, beeld, som, uit: z[kies], zwaar: sterkste(d, (i) => in_(kies, i) * h[i], 4).map((i) => [i, in_(kies, i), in_(kies, i) * h[i]]) };
 }
