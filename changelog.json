@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.114",
+    "date": "2026-12-23",
+    "changes": [
+      "Nieuw in AI van binnen: De bouw van een netwerk, zes lessen over wie de lagen kiest, hoe je de parameters telt en waar 175 miljard getallen vandaan komen.",
+      "Nieuw in AI van binnen: De juiste grootte vinden, zeven lessen over wanneer er een neuron of laag bij komt, wanneer iets weg kan en hoe makers van grote modellen kiezen.",
+      "In het Modellenlab staat nu onder de keuze van neuronen hoe het aantal parameters daaruit volgt, en vijf korte schermen leggen uit hoe je de lagen kiest."
+    ]
+  },
+  {
     "version": "1.113",
     "date": "2026-12-23",
     "changes": [
