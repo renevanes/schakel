@@ -16,7 +16,8 @@ const breedte = (vak: HTMLElement): number => ((vak.clientWidth || 340) < 560 ? 
 const laagNaam = (l: number, L: number): string => (l === 0 ? t('Invoer') : l === L ? t('Uitvoer') : L === 2 ? t('Verborgen laag') : vul(t('Laag {n}'), { n: l }));
 export const lijnenUitleg = (): string => '<p class="ml-legenda ml-lijnen"><span><i class="plus"></i>' + t('telt erbij op') + '</span><span><i class="min"></i>' + t('trekt eraf') + '</span><span>' + t('dikker is een groter gewicht') + '</span></p>';
 
-export interface NetBron { net: () => Net; invoer: () => number[]; /** Namen van de metingen, en van wat eruit komt. */ in: string[]; uit: string }
+export interface NetBron { net: () => Net; invoer: () => number[]; /** Namen van de metingen, en van wat eruit komt. */ in: string[]; /** Eén naam, of een naam per uitgang. */ uit: string | string[] }
+const uitNaam = (b: Pick<NetBron, 'uit'>, i: number): string => (typeof b.uit === 'string' ? b.uit : b.uit[i]);
 /** Welk neuron gekozen is: laag (vanaf 1) en nummer. */
 type Kies = [laag: number, nr: number];
 
@@ -38,7 +39,7 @@ export function netSvg(n: Net, x: number[], b: Pick<NetBron, 'in' | 'uit'>, [kl,
       const bol = '<circle cx="' + cx + '" cy="' + cy.toFixed(1) + '" r="15" class="' + (vast ? 'vast' : 'bol') + '"/>' + (vast ? '' : '<circle cx="' + cx + '" cy="' + cy.toFixed(1) + '" r="15" class="aan" opacity="' + (Math.min(1, Math.abs(v)) * 0.6).toFixed(2) + '"/>') + '<text x="' + cx + '" y="' + (cy + 4).toFixed(1) + '">' + (vast ? '1' : kort(v)) + '</text>';
       k += l && !vast ? '<g class="neuron' + (nu ? ' nu' : '') + '" role="button" tabindex="0" data-neuron="' + l + ',' + i + '" aria-pressed="' + nu + '" aria-label="' + laagNaam(l, L) + ', ' + t('neuron') + ' ' + (i + 1) + '">' + bol + '</g>' : bol;
       if (!l && !vast) k += '<text x="4" y="' + (cy + 28).toFixed(1) + '" class="begin naam">' + esc(b.in[i]) + '</text>';
-      if (l === L) k += '<text x="' + (W - 4) + '" y="' + (cy + 30).toFixed(1) + '" class="eind naam">' + esc(b.uit) + '</text>';
+      if (l === L) k += '<text x="' + (W - 4) + '" y="' + (cy + 30).toFixed(1) + '" class="eind naam">' + esc(uitNaam(b, i)) + '</text>';
     }
     return k;
   }).join('');
@@ -48,7 +49,7 @@ export function netSvg(n: Net, x: number[], b: Pick<NetBron, 'in' | 'uit'>, [kl,
 /** Hoe het gekozen neuron rekent, met alle gewichten die erbij horen. */
 function somHtml(n: Net, x: number[], b: NetBron, [l, j]: Kies): string {
   const L = n.w.length, f = forward(n, x), g = n.w[l - 1][j], van = (i: number): string => (l === 1 ? esc(b.in[i]) : t('Neuron') + ' ' + (i + 1)), rij = (naam: string, in_: number, w: number): string => '<tr><td>' + naam + '</td><td>' + kort(in_) + '</td><td><b class="' + rood(w) + '">' + kort(w) + '</b></td><td>' + kort(in_ * w) + '</td></tr>';
-  return '<h2>' + laagNaam(l, L) + (l === L ? '' : ', ' + t('neuron') + ' ' + (j + 1)) + '</h2><div class="ml-tabel"><table class="groei-tabel ml-log"><thead><tr><th>' + t('Van') + '</th><th>' + t('Krijgt') + '</th><th>× ' + t('gewicht') + '</th><th>=</th></tr></thead><tbody>' + g.map((w, i) => rij(van(i), f.a[l - 1][i], w)).join('') + rij(t('Extraatje (bias)'), 1, n.b[l - 1][j]) +
+  return '<h2>' + laagNaam(l, L) + (l === L ? (typeof b.uit === 'string' ? '' : ': ' + esc(b.uit[j])) : ', ' + t('neuron') + ' ' + (j + 1)) + '</h2><div class="ml-tabel"><table class="groei-tabel ml-log"><thead><tr><th>' + t('Van') + '</th><th>' + t('Krijgt') + '</th><th>× ' + t('gewicht') + '</th><th>=</th></tr></thead><tbody>' + g.map((w, i) => rij(van(i), f.a[l - 1][i], w)).join('') + rij(t('Extraatje (bias)'), 1, n.b[l - 1][j]) +
     '<tr class="nu"><td>' + t('Alles bij elkaar') + '</td><td></td><td></td><td><b>' + kort(f.s[l - 1][j]) + '</b></td></tr></tbody></table></div><p>' + vul(l === L ? t('De bocht (sigmoïde) maakt daar {n} van. Dat is het antwoord: {p} kans.') : t('De bocht (sigmoïde) maakt daar {n} van. Dat gaat door naar de volgende laag.'), { n: '<b>' + kort(f.a[l][j]) + '</b>', p: procent(f.a[l][j]) }) + '</p>';
 }
 
@@ -58,7 +59,7 @@ export function netBeeld(n: Net, x: number[], b: Pick<NetBron, 'in' | 'uit'>, [k
   n.w.forEach((laag, l) => laag.forEach((g, j) => [...g, n.b[l][j]].forEach((v, i) => { const nu = l + 1 === kl && j === kj; lijnen.push({ laag: l, van: i, naar: j, v, dik: Math.min(1, Math.abs(v) / 8), nu, tekst: nu ? kort(v) : undefined }); })));
   return { lijnen, lagen: n.sizes.map((s, l) => ({
     kop: laagNaam(l, L), sub: l ? vul(t('{n} parameters'), { n: s * (n.sizes[l - 1] + 1) }) : '',
-    bollen: [...a[l].map((v, i) => ({ aan: Math.abs(v), tekst: kort(v), naam: l === 0 ? b.in[i].split(',')[0] : l === L ? b.uit : undefined, kies: l ? l + ',' + i : undefined, nu: l === kl && i === kj })), ...(l < L ? [{ aan: 0, vast: true, tekst: '1' }] : [])],
+    bollen: [...a[l].map((v, i) => ({ aan: Math.abs(v), tekst: kort(v), naam: l === 0 ? b.in[i].split(',')[0] : l === L ? uitNaam(b, i) : undefined, kies: l ? l + ',' + i : undefined, nu: l === kl && i === kj })), ...(l < L ? [{ aan: 0, vast: true, tekst: '1' }] : [])],
   })) };
 }
 

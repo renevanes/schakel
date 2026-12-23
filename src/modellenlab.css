@@ -61,7 +61,7 @@
 .ml-twee { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ml-as { display: grid; grid-template-columns: 1fr 72px 72px; gap: 8px; align-items: end; }
 .ml-vlak rect { shape-rendering: crispEdges; }
-.ml-nav .btn:disabled, .ml-vak .btn:disabled { opacity: .45; cursor: not-allowed; }
+.ml-scherm .btn:disabled { opacity: .45; cursor: not-allowed; }
 /* Namen verzinnen (modellenlab-naam.ts). */
 .ml-woorden textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
 .ml-woorden > span, .ml-begin > span { font-weight: 700; font-size: 0.9375rem; }
@@ -204,3 +204,15 @@ html.ml-vol .buddy-open { visibility: hidden; }
 .ml-schuiven:empty { display: none; }
 .ml-schuiven .field > span { font-weight: 700; font-size: 0.9375rem; }
 .ml-schuiven input { width: 100%; min-height: 44px; margin: 0; accent-color: var(--brand); }
+/* Bewegingen herkennen: het vlak, de strook tijdens het opnemen en de golf */
+.ml-veegvlak { position: relative; aspect-ratio: 4 / 3; max-width: 420px; border: 2px dashed var(--brand); border-radius: 16px; background: var(--surface); display: grid; place-items: center; text-align: center; padding: 12px; box-sizing: border-box; color: var(--muted); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; }
+.ml-veegvlak:active { cursor: grabbing; }
+.ml-veegvlak i { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--hl); pointer-events: none; }
+.ml-scherm [data-kies] { scroll-margin-top: 72px; }
+.ml-strook { height: 10px; max-width: 420px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.ml-strook i { display: block; height: 100%; width: 0; background: var(--hl); }
+.ml-golf { display: block; width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.ml-golf path { fill: none; stroke-width: 2.4; stroke-linejoin: round; } .ml-golf .nul { stroke: var(--line); stroke-width: 1; }
+.ml-golf .g0 { stroke: var(--brand); } .ml-golf .g1 { stroke: var(--hl); } .ml-golf .g2 { stroke: #2e9e5b; }
+.ml-legenda i.g0, .ml-legenda i.g1, .ml-legenda i.g2 { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; background: var(--brand); }
+.ml-legenda i.g1 { background: var(--hl); } .ml-legenda i.g2 { background: #2e9e5b; }

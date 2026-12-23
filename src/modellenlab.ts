@@ -5,6 +5,7 @@
  */
 import { MAX_NIET, MAX_PROJECTEN, noteer, type Run } from './modellenlab-basis';
 import { STAPPEN, esc, kaartHtml, vul, type Bank, type Stap } from './modellenlab-gemeen';
+import { renderBeweeg } from './modellenlab-beweeg';
 import { GETAL } from './modellenlab-getal';
 import { NAAM } from './modellenlab-naam';
 import { PRAAT } from './modellenlab-praat';
@@ -55,6 +56,7 @@ function overzicht(): void {
     view.innerHTML = '<a class="back" href="#pad-ai">' + t('← Hoe AI werkt') + '</a><section class="stack"><h1>' + t('Modellenlab') + '</h1><p class="lead">' + t('Maak een model met je eigen gegevens. Je traint het, toetst het en gebruikt het daarna zelf.') + '</p>' +
       '<h2>' + t('Kijk eerst rond') + '</h2><ul class="tiles">' + tegel('#modellenlab/netwerk', 'netwerk', t('Kijk in een neuraal netwerk'), t('Zie de neuronen, gewichten en parameters terwijl het leert')) + tegel('#modellenlab/proeven', 'test', t('Acht korte proeven'), t('Voorspel eerst zelf wat er gebeurt')) + tegel('#modellenlab/galerij', 'galerij', t('Galerij met modellen'), t('Probeer wat anderen trainden en stuur je eigen model in')) + '</ul><h2>' + t('Wat wil je maken?') + '</h2><ul class="tiles">' +
       Object.entries(BANKEN).map(([k, b]) => tegel('#modellenlab/nieuw/' + k, b.icoon, b.titel(), b.sub())).join('') +
+      tegel('#modellenlab/bewegen', 'bewegen', t('Bewegingen herkennen'), t('Schud of draai je telefoon, of beweeg je muis')) +
       tegel('#modellenlab/bordje', 'pico', t('Meten met je bordje'), t('Een model dat leert van sensoren, echt of nagebootst')) +
       tegel('#modellenlab/spelen', 'spelen', t('Leren door te spelen'), t('Een robot die zelf de weg vindt, met beloning en straf')) +
       tegel('#modellenlab/tekenen', 'bouwen', t('Tekeningen herkennen'), t('Teken iets en zie waar het netwerk op let')) + '</ul></section>' +
@@ -210,6 +212,7 @@ export function renderModellenlab(h: string): void {
   else if (id === 'spelen') renderSpel(view);
   else if (id === 'tekenen') renderTeken(view);
   else if (id === 'galerij') galerij(wat);
+  else if (id === 'bewegen') renderBeweeg(view);
   else if (id === 'bordje') bordje();
   else if (id === 'proeven') renderProeven();
   else if (id === 'proef') renderProef(wat, (p) => { const nr = nieuw(p); if (nr) location.hash = 'modellenlab/' + nr + '/gegevens'; return nr ? '' : VOL(); });
