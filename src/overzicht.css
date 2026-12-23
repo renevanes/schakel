@@ -1,0 +1,28 @@
+/*
+ * Vakjes in een overzicht zijn allemaal even groot (wens Rene, 23 dec 2026).
+ * Elke rij in het raster wordt zo hoog als het hoogste vakje, en het vakje vult zijn plek. Lange titels en
+ * doelen stoppen na een paar regels, zodat één lange tekst niet alle vakjes hoog maakt; de hele tekst staat in de les zelf.
+ * Een nieuw soort overzicht? Zet de klasse van de lijst hieronder erbij. tests/overzicht-vakjes.test.ts bewaakt dit.
+ */
+:root :is(.lesson-rows, .path, .pad-route, .path-cards, .sq-grid, .ow-grid, .ow-chs, .ai-ingangen, .tiles, .term-grid, .bron-lijst, .badge-grid, .gallery, .city, .levels, .concept-grid, .course-outline, .ml-galerij, .kit-parts) { grid-auto-rows: 1fr; }
+:root :is(.lesson-rows, .path, .pad-route, .path-cards, .sq-grid, .ow-grid, .ow-chs, .ai-ingangen, .tiles, .bron-lijst, .concept-grid, .course-outline) > li > :is(a, button):only-child { height: 100%; }
+
+/* Een kaart in een lijst mag niet krimpen tot zijn eigen inhoud. */
+:root :is(.gallery, .city, .badge-grid) > li { align-self: stretch; }
+
+/* Hooguit zoveel regels per tekst. */
+:is(.lesson-row .lr-t > b, .lesson-row .lr-t > small, .route-top b, .route-sub, .term-tile-text > *, .bron-rij b, .bron-rij span > span, .tiles small) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+:is(.lesson-row .lr-t > b, .lesson-row .lr-t > small, .route-top b, .tiles small, .term-tile-text > span) { -webkit-line-clamp: 3; }
+/* Sam legt uit waarom hij een les aanraadt: die zin blijft heel. */
+.buddy-lessen .lesson-row .lr-t > small { -webkit-line-clamp: none; }
+/* Waar een les staat past op één regel. */
+.lib-where, .lesson-row .route-from { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lesson-row .route-from { display: block; }
+.lesson-row .route-from .ic { margin-right: 4px; vertical-align: -2px; }
+
+/* De knop van een wijk in Schakelstad staat onderaan, op dezelfde plek in elke kaart. */
+.city > li > :last-child { margin-top: auto; }
+
+/* De galerij van Samen maken. Stond in code.css, en dat laadt daar niet mee: de kaarten stonden dan los onder elkaar. */
+.gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.gallery h3, .gallery p { margin: 0; }

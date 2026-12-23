@@ -39,6 +39,7 @@ import { levelClick } from './level-switch';
  */
 import './fonts.css';
 import './styles.css';
+import './overzicht.css';
 import { allParts, buzzerTones, hidden, num, type Buzzer, type Led, type Leds, type Seg, type State } from './core';
 import { speel } from './geluid';
 import type { Lesson } from './content/types';

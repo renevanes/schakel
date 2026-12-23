@@ -82,7 +82,7 @@ main { display: flex; flex-direction: column; gap: 16px; }
 .chapter.soon .chead { cursor: default; }
 .chapter.soon .icon { stroke: var(--muted); }
 .shadow { list-style: none; margin: 0; padding: 0 14px 14px 66px; display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 0.9375rem; }
-.path { list-style: none; margin: 0; padding: 0 10px 10px; display: flex; flex-direction: column; gap: 8px; }
+.path { list-style: none; margin: 0; padding: 0 10px 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .path a { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; background: var(--bg); border-radius: 12px; padding: 10px 12px; text-decoration: none; color: inherit; }
 .path .n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 800 1.0625rem var(--display); background: var(--brand); color: var(--brand-ink); }
 .path .done .n { background: var(--ok); color: #fff; }
@@ -294,7 +294,7 @@ button.pill { background: transparent; font-family: inherit; cursor: pointer; }
 .how li { counter-increment: how; display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
 .how li::before { content: counter(how); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 800 1.125rem var(--display); background: var(--hl-soft); color: var(--ink); }
 .how span { color: var(--muted); font-size: 0.9375rem; }
-.tiles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .tiles :is(a, .help-tile) { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; text-decoration: none; color: inherit; min-height: 64px; }
 .tiles :is(a, .help-tile) > span:not(.pill) { flex: 1; }
 .tiles .help-tile { width: 100%; font: inherit; text-align: start; cursor: pointer; }
