@@ -104,7 +104,7 @@ function stapGegevens({ p, vak, bewaar, kan }: Werk<Soort>): void {
 const bron = (p: Soort, net: () => Net, stip: () => Stip): NetBron => ({ net, invoer: () => invoer(p, stip()[0], stip()[1]), in: p.assen.map((a) => a.naam), uit: vul(t('Kans op {naam}'), { naam: p.soorten[1] }) });
 const stipHtml = (p: Soort, s: Stip): string => vul(t('Er gaat één voorbeeld doorheen: {x}. Goed is {naam}.'), { x: p.assen.map((a, i) => esc(a.naam) + ': <b>' + fmt(s[i], 3) + '</b>').join(', '), naam: '<b>' + esc(p.soorten[s[2]]) + '</b>' });
 
-function stapTrainen({ p, vak, bewaar, kan }: Werk<Soort>): void {
+function stapTrainen({ p, vak, bewaar, kan }: Werk<Soort>, drie = false): void {
   const d = verdeel(p), data = samples(p, d.oefen);
   let net = netVan(p), n = p.m?.n ?? 0, stop = (): void => undefined, toonVlak = false, nr = 0;
   vak.innerHTML = '<p class="lead">' + vul(t('Het netwerk oefent op {n} voorbeelden. De andere {k} blijven achter voor de toets.'), { n: d.oefen.length, k: d.toets.length }) + '</p><div data-bekijk></div><div data-netdeel>' + lijnenUitleg() + '<div data-netwerk></div><p data-stip></p></div><div data-vlakdeel>' + legenda(p) + '<div data-vlak></div></div><p class="pc-big" data-fout role="status"></p>' +
@@ -119,7 +119,7 @@ function stapTrainen({ p, vak, bewaar, kan }: Werk<Soort>): void {
     if (focus) vak.querySelector<HTMLElement>(focus)?.focus();
   };
   kies();
-  const tekenNet = toonNetwerk(deel('netwerk'), deel('som'), bron(p, () => net, () => d.oefen[nr]));
+  const tekenNet = toonNetwerk(deel('netwerk'), deel('som'), bron(p, () => net, () => d.oefen[nr]), drie);
   const teken = () => {
     const ok = goed(net, p, d.oefen), goedDeel = ok / d.oefen.length;
     if (toonVlak) deel('vlak').innerHTML = vlak(p, d.oefen, net); else { tekenNet(); deel('stip').innerHTML = stipHtml(p, d.oefen[nr]); }
@@ -250,7 +250,7 @@ export const SOORT: Bank<Soort> = {
 export function toonKijknet(view: HTMLElement, bewaar: (p: Soort) => void): void {
   const p: Soort = { ...vanSoortVoorbeeld(SOORT_VOORBEELDEN.find((v) => v.sleutel === 'plant')!, w), laag2: 4 };
   view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm"><h1>' + t('Kijk in een neuraal netwerk') + '</h1><p>' + t('Dit netwerk leert of een plant goed groeit, aan het water en het licht. Elke lijn is een gewicht: een getal dat het netwerk zelf leert.') + '</p><div class="ml-vak"><div class="stack" data-vak></div></div><div class="row"><button type="button" class="btn primary" data-houd>' + icon('save') + t('Bewaar dit model') + '</button></div><p role="status" data-vol></p></section>';
-  stapTrainen({ p, vak: view.querySelector<HTMLElement>('[data-vak]')!, bewaar: () => undefined, kan: () => undefined });
+  stapTrainen({ p, vak: view.querySelector<HTMLElement>('[data-vak]')!, bewaar: () => undefined, kan: () => undefined }, true);
   view.querySelector('.lead')?.remove();
   view.querySelector<HTMLElement>('[data-houd]')!.onclick = () => bewaar(p);
 }

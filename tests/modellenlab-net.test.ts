@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { paramCount } from '../src/ai-nn';
 import { zuiver } from '../src/modellenlab-pak';
-import { netSvg, praatNetSvg } from '../src/modellenlab-net';
+import { netBeeld, netSvg, praatNetSvg } from '../src/modellenlab-net';
+import { plaatsen, type Beeld3 } from '../src/net3d-core';
 import { SOORT_VOORBEELDEN, begin, bewaarNet, goed, netVan, samples, stap, vanSoortVoorbeeld, verdeel, type Soort } from '../src/modellenlab-soort-core';
 import { PRAAT_VOORBEELDEN, beginPraat, vanPraatVoorbeeld, zeg } from '../src/modellenlab-praat-core';
 
@@ -36,5 +37,20 @@ describe('Modellenlab: het neurale netwerk als tekening', () => {
       expect(r.zwaar).toHaveLength(4);
       expect(r.svg).not.toMatch(/NaN|undefined/);
     }
+  });
+  it('in 3D staat elke parameter ook in beeld, en geen twee bollen op dezelfde plek', () => {
+    const heel = (b: Beeld3): void => {
+      for (const staand of [false, true]) for (const [l, laag] of plaatsen(b, staand).punten.entries()) {
+        expect(laag).toHaveLength(b.lagen[l].bollen.length);
+        for (const [i, p] of laag.entries()) for (const q of laag.slice(i + 1)) expect(Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), 'laag ' + l).toBeGreaterThan(b.klein ? 0.7 : 1.1);
+      }
+      for (const x of b.lijnen) { expect(b.lagen[x.laag].bollen[x.van]).toBeDefined(); expect(b.lagen[x.laag + 1].bollen[x.naar]).toBeDefined(); }
+    };
+    for (const [neuronen, laag2] of [[0, 0], [2, 0], [4, 4], [8, 4]]) {
+      const net = begin({ ...plant(), neuronen, laag2 }), b = netBeeld(net, [0.2, -0.4], { in: ['a', 'b'], uit: 'c' }, [1, 0]);
+      heel(b); expect(b.lijnen).toHaveLength(paramCount(net)); expect(b.lijnen.filter((x) => x.nu)).toHaveLength(3);
+    }
+    const l = beginPraat(vanPraatVoorbeeld(PRAAT_VOORBEELDEN[0], 0)), z = zeg(l, 'wat eet de leeuw');
+    heel(praatNetSvg(l.net, z.code.slice(0, z.start + 1), z.start, z.start, 3, (k) => l.lijst[k], 340).beeld);
   });
 });

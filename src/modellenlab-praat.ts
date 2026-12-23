@@ -6,6 +6,7 @@ import {
 } from './modellenlab-praat-core';
 import { aantalGetallen, kansenNa, lees, plekken, type Deel, type PraatNet } from './praat-net';
 import { MAX_UITLEG, OORDEEL_KORT, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
+import { kijkvak } from './modellenlab-kijkvak';
 import { praatNetSvg } from './modellenlab-net';
 import { fmt } from './ai-motor';
 import { icon } from './icons';
@@ -217,15 +218,19 @@ function kap({ p, vak }: { p: Praat; vak: HTMLElement }): void {
       '<p class="ml-kop">' + vul(t('Hier keek het naar voor {w}'), { w: '<b>' + esc(stappen[nr]) + '</b>' }) + '</p><p class="ml-aandacht">' + code.map((c, s) => '<span style="--k:' + Math.round(rij[s] * 100) + '%">' + esc(s < z.start && c === 0 ? vw[s] : woordVan(c)) + '<small>' + procent(rij[s]) + '</small></span>').join('') + '</p>' +
       '<p class="ml-kop">' + t('Deze woorden kregen de meeste kans') + '</p><ul class="ml-balken">' + k.map(([i, v], j) => balk(esc(woordVan(i)), v, procent(v), j ? 'gok' : 'oefen')).join('') + '</ul>' + (z.onbekend.length ? '<p class="note">' + vul(t('Dit kent het model niet: {w}.'), { w: '<b>' + z.onbekend.map(esc).join(', ') + '</b>' }) + '</p>' : '');
   }
+  /* Eén vak voor alle keren dat dit scherm opnieuw getekend wordt: zo blijft het beeld staan zoals je het gedraaid had. */
+  let beeld: ReturnType<typeof praatNetSvg>;
+  const kijk = kijkvak({ kies: (k) => { neuron = Number(k); teken(); }, plat: (el) => { el.innerHTML = beeld.svg; }, beeld: () => beeld.beeld });
   function netwerk(): void {
     const z = zeg(l, vraag), stappen = [...z.woorden, t('einde')], el = q<HTMLElement>('[data-blad]'); nr = Math.min(nr, stappen.length - 1);
     const code = z.code.slice(0, z.start + nr + 1), maak = (n: number) => praatNetSvg(l.net, code, z.start, z.start + nr, n, woordVan, (el.clientWidth || 340) < 560 ? 340 : 660), D = 2 * l.net.d;
     /* Begin bij het neuron dat het meest doorgeeft: daar valt iets te zien. */
     if (neuron < 0) neuron = Array.from({ length: D }, (_, j) => maak(j).uit).reduce((b, v, j, a) => (v > a[b] ? j : b), 0);
-    const r = maak(neuron);
-    el.innerHTML = '<p>' + vul(t('Na de aandacht gaat elk woord door dit netwerk. Tussen Erin, Neuronen en Eruit zitten {n} gewichten. Je ziet alleen de lijnen die nu het zwaarst tellen.'), { n: fmt(2 * D * l.net.d, 0) }) + '</p>' + vraagVeld() + chips('stap', t('Woord van het antwoord'), stappen.map((x, i) => chip('stap', i, i === nr, esc(x))).join('')) + '<div data-praatnet>' + r.svg + '</div>' +
+    const r = maak(neuron); beeld = r;
+    el.innerHTML = '<p>' + vul(t('Na de aandacht gaat elk woord door dit netwerk. Tussen Erin, Neuronen en Eruit zitten {n} gewichten. Je ziet alleen de lijnen die nu het zwaarst tellen.'), { n: fmt(2 * D * l.net.d, 0) }) + '</p>' + vraagVeld() + chips('stap', t('Woord van het antwoord'), stappen.map((x, i) => chip('stap', i, i === nr, esc(x))).join('')) + '<div data-praatnet></div>' +
       '<section class="card stack"><div class="row"><button type="button" class="btn icon-only" data-neuronop="-1" aria-label="' + t('Vorig neuron') + '">' + icon('back') + '</button><p class="ml-verb"><b>' + t('Neuron') + ' ' + (neuron + 1) + '</b></p><button type="button" class="btn icon-only" data-neuronop="1" aria-label="' + t('Volgend neuron') + '">' + icon('next') + '</button></div><p role="status">' + vul(r.uit > 0 ? t('Alles bij elkaar komt er {s} binnen. Dat is boven nul, dus het neuron geeft {u} door.') : t('Alles bij elkaar komt er {s} binnen. Dat is onder nul, dus het neuron geeft nu niets door.'), { s: '<b>' + fmt(r.som, 2) + '</b>', u: '<b>' + fmt(r.uit, 2) + '</b>' }) + '</p>' +
       '<p class="ml-kop">' + t('Zijn vier zwaarste lijnen') + '</p><div class="ml-tabel"><table class="groei-tabel ml-log"><thead><tr><th>' + t('Van') + '</th><th>' + t('Gewicht') + '</th><th>' + t('Telt mee voor') + '</th></tr></thead><tbody>' + r.zwaar.map(([i, w, b]) => '<tr><td>' + t('Getal') + ' ' + (i + 1) + '</td><td>' + fmt(w, 2) + '</td><td>' + fmt(b, 2) + '</td></tr>').join('') + '</tbody></table></div></section>';
+    q('[data-praatnet]').replaceWith(kijk.el); kijk.teken();
   }
   function woorden(): void {
     const { d } = l.net, r = (k: number): Float32Array => heel.subarray(k * d, (k + 1) * d), lengte = (x: Float32Array): number => Math.hypot(...x) || 1, a = r(woord), top = Math.max(...a.map(Math.abs));
