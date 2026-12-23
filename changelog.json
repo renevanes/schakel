@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.107",
+    "date": "2026-12-23",
+    "changes": [
+      "De 162 nieuwste lessen zijn nagelezen: voorbeeldzinnen en vragen aan een chatbot staan nu tussen aanhalingstekens, zodat je ziet waar ze beginnen en eindigen.",
+      "Vergelijkingen die niet klopten zijn hersteld, zoals hoeveel stroom een vraag aan een chatbot kost, hoe klein een gaatje in een printkop is en hoe groot een kilo uranium is."
+    ]
+  },
+  {
     "version": "1.106",
     "date": "2026-12-23",
     "changes": [
