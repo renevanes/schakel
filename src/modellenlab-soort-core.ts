@@ -77,7 +77,7 @@ export function zuiverSoort(x: unknown): Soort | null {
 /* ---------- Voorbeelden; alle metingen zijn verzonnen ---------- */
 export interface SoortVoorbeeld { sleutel: string; titel: Twee; vraag: Twee; soorten: [Twee, Twee]; assen: [readonly [Twee, number, number], readonly [Twee, number, number]]; stippen: Stip[]; neuronen: number }
 /** Zet n stippen neer op willekeurige plekken; soort zegt welke soort daar hoort, of null als er daar geen stip komt. */
-function strooi(zaad: number, per: number, x: readonly [number, number], y: readonly [number, number], cijfers: readonly [number, number], soort: (x: number, y: number) => 0 | 1 | null): Stip[] {
+export function strooi(zaad: number, per: number, x: readonly [number, number], y: readonly [number, number], cijfers: readonly [number, number], soort: (x: number, y: number) => 0 | 1 | null): Stip[] {
   const r = rng(zaad), uit: Stip[] = [], kort = (v: number, c: number): number => Number(v.toFixed(c));
   for (let i = 0; i < 5000 && uit.length < per * 2; i++) {
     const a = kort(x[0] + r() * (x[1] - x[0]), cijfers[0]), b = kort(y[0] + r() * (y[1] - y[0]), cijfers[1]), k = soort(a, b);

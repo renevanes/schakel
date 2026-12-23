@@ -1,0 +1,3 @@
+Het Modellenlab heeft een galerij met modellen die al getraind zijn, zoals een model dat uitrekent hoe ver het onweer is.
+Je kunt je eigen model met een Schakel-account insturen voor de galerij, net als een schakeling of een programma.
+Een gedeeld model kun je meteen proberen, voordat je het bewaart.

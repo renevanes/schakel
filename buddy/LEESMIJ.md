@@ -99,7 +99,7 @@ Zonder account blijft alles werken zoals eerst.
 
 ### Galerij
 
-Bouwers sturen projecten in vanuit Schakel (`src/gallery.ts`, tabellen in `migrations/0003_galerij.sql`). Een kind stuurt in, de ouder of begeleider van hetzelfde account keurt goed, daarna kijkt Claude de teksten na (bijnaam, titel, uitleg en tekst in het programma). Links, e-mailadressen en telefoonnummers worden altijd afgewezen. Lukt het nakijken niet, dan blijft de inzending wachten en probeert de dagelijkse taak het opnieuw. Alleen bijnamen, geen vrije reacties: wel sterren en "nagebouwd".
+Bouwers sturen projecten in vanuit Schakel (`src/gallery.ts`, tabellen in `migrations/0003_galerij.sql`). Een kind stuurt in, de ouder of begeleider van hetzelfde account keurt goed, daarna kijkt Claude de teksten na (bijnaam, titel, uitleg en alle tekst in het programma, de schakeling of het model). Links, e-mailadressen en telefoonnummers worden altijd afgewezen. Lukt het nakijken niet, dan blijft de inzending wachten en probeert de dagelijkse taak het opnieuw. Alleen bijnamen, geen vrije reacties: wel sterren en "nagebouwd".
 
 | Route | Wie | Wat |
 | --- | --- | --- |

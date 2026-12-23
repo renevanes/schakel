@@ -9,7 +9,7 @@ import { lang, t } from './i18n';
 import { accountState, scoped } from './profiles';
 import { AccountError, accountsOn, me, request } from './schakel-account';
 
-export type GallerySort = 'schakeling' | 'programma' | 'robot';
+export type GallerySort = 'schakeling' | 'programma' | 'robot' | 'model';
 export type GalleryStatus = 'ouder' | 'claude' | 'gepubliceerd' | 'afgewezen';
 export interface GalleryEntry {
   id: string; bijnaam: string; soort: GallerySort; wereld: string | null; titel: string; uitleg: string; code: string;
@@ -33,11 +33,13 @@ export const galleryApi = {
 export function entryLink(e: Pick<GalleryEntry, 'soort' | 'code' | 'wereld'>): string {
   if (e.soort === 'schakeling') return '#proefbord-deel-' + e.code;
   if (e.soort === 'robot') return '#robot-deel-' + e.wereld + '-' + e.code;
+  if (e.soort === 'model') return '#modellenlab-deel-' + e.code;
   return '#code-deel-' + e.code;
 }
 export function kindLabel(e: Pick<GalleryEntry, 'soort' | 'wereld'>): string {
   if (e.soort === 'schakeling') return t('Schakeling');
   if (e.soort === 'programma') return t('Bordje');
+  if (e.soort === 'model') return t('Model uit het Modellenlab');
   const world = ROBOT_WORLDS.find((x) => x.key === e.wereld);
   return t('Robotauto') + (world ? ' · ' + world.name[lang === 'en' ? 1 : 0] : '');
 }
@@ -70,26 +72,27 @@ function setVote(id: string, soort: string, on: boolean): void {
 
 /* ---------- Kaarten in de galerij ---------- */
 function counts(e: GalleryEntry): string {
-  return '<span class="pill">' + icon('star') + ' ' + e.sterren + '</span><span class="pill">' + icon('wrench') + ' ' + e.nagebouwd + t(' keer nagebouwd') + '</span>';
+  return '<span class="pill">' + icon('star') + ' ' + e.sterren + '</span>' + (e.soort === 'model' ? '' : '<span class="pill">' + icon('wrench') + ' ' + e.nagebouwd + t(' keer nagebouwd') + '</span>');
 }
 export function entryCard(e: GalleryEntry): string {
   const mine = votes()[e.id] ?? [], on = (s: string) => String(mine.includes(s));
   const voting = accountState()
     ? '<button type="button" class="btn small" data-vote="ster" aria-pressed="' + on('ster') + '">' + icon('star') + t('Ster') + '</button>' +
-      '<button type="button" class="btn small" data-vote="nagebouwd" aria-pressed="' + on('nagebouwd') + '">' + icon('wrench') + t('Ik heb het nagebouwd') + '</button>'
+      (e.soort === 'model' ? '' : '<button type="button" class="btn small" data-vote="nagebouwd" aria-pressed="' + on('nagebouwd') + '">' + icon('wrench') + t('Ik heb het nagebouwd') + '</button>')
     : '';
-  return '<li class="card stack gallery-entry" data-entry="' + esc(e.id) + '"><p class="eyebrow">' + esc(kindLabel(e)) + '</p><h3>' + esc(e.titel) + '</h3>' +
+  return '<li class="card stack gallery-entry" data-entry="' + esc(e.id) + '" data-soort="' + esc(e.soort) + '"><p class="eyebrow">' + esc(kindLabel(e)) + '</p><h3>' + esc(e.titel) + '</h3>' +
     (e.uitleg ? '<p>' + esc(e.uitleg) + '</p>' : '') + '<p class="note">' + t('Gemaakt door ') + esc(e.bijnaam) + '</p>' +
     '<div class="row pills" data-counts>' + counts(e) + '</div>' +
     '<div class="row"><a class="btn" href="' + esc(entryLink(e)) + '">' + icon('play') + t('Probeer het') + '</a>' + voting + '</div><p class="say" aria-live="polite"></p></li>';
 }
 
-/** Haalt de ingestuurde projecten op en zet ze vóór de voorbeelden in de lijst. */
-export function loadGallery(list: HTMLElement): void {
+/** Haalt de ingestuurde projecten op en zet ze vóór de voorbeelden in de lijst. Met soort komen er alleen projecten van die soort in, na de voorbeelden. */
+export function loadGallery(list: HTMLElement, soort?: GallerySort): void {
   if (!accountsOn) return;
-  void galleryApi.list().then((entries) => {
+  void galleryApi.list().then((alle) => {
+    const entries = soort ? alle.filter((e) => e.soort === soort) : alle;
     if (!list.isConnected || !entries.length) return;
-    list.insertAdjacentHTML('afterbegin', entries.map(entryCard).join(''));
+    list.insertAdjacentHTML(soort ? 'beforeend' : 'afterbegin', entries.map(entryCard).join(''));
     const intro = list.parentElement?.querySelector('[data-gallery-intro]');
     if (intro) intro.textContent = entries.length + ' ' + (entries.length === 1 ? t('project van een bouwer') : t('projecten van bouwers')) + t(' en voorbeelden van Schakel. Open er een, kijk hoe het werkt en maak er je eigen versie van.');
   }).catch(() => { /* geen internet of geen server: de voorbeelden staan er al */ });
@@ -104,7 +107,7 @@ export function loadGallery(list: HTMLElement): void {
     galleryApi.vote(id, soort).then((r) => {
       setVote(id, soort, r.aan);
       b.setAttribute('aria-pressed', String(r.aan));
-      card.querySelector('[data-counts]')!.innerHTML = counts({ sterren: r.sterren, nagebouwd: r.nagebouwd } as GalleryEntry);
+      card.querySelector('[data-counts]')!.innerHTML = counts({ soort: card.dataset.soort, sterren: r.sterren, nagebouwd: r.nagebouwd } as GalleryEntry);
     }).catch((e) => { card.querySelector('.say')!.textContent = problem(e); }).finally(() => { b.disabled = false; });
   });
 }
@@ -180,14 +183,14 @@ export function galleryAccount(parent: HTMLElement, isParent: boolean): void {
         ? '<button type="button" class="btn primary small" data-approve>' + icon('check') + t('Goedkeuren') + '</button><button type="button" class="btn small" data-reject>' + icon('x') + t('Niet plaatsen') + '</button>'
         : '') + '<a class="btn small" href="' + esc(entryLink(e)) + '">' + icon('eye') + t('Bekijk') + '</a><button type="button" class="btn small" data-remove>' + icon('trash') + t('Weghalen') + '</button>';
       return '<li class="card stack" data-entry="' + esc(e.id) + '"><div class="row pills"><b>' + esc(e.titel) + '</b><span class="pill ' + cls + '">' + label + '</span></div>' +
-        '<p class="note">' + esc(kindLabel(e)) + ' · ' + esc(e.bijnaam) + (e.status === 'gepubliceerd' ? ' · ' + icon('star') + ' ' + e.sterren + ' · ' + e.nagebouwd + t(' keer nagebouwd') : '') + '</p>' +
+        '<p class="note">' + esc(kindLabel(e)) + ' · ' + esc(e.bijnaam) + (e.status === 'gepubliceerd' ? ' · ' + icon('star') + ' ' + e.sterren + (e.soort === 'model' ? '' : ' · ' + e.nagebouwd + t(' keer nagebouwd')) : '') + '</p>' +
         (e.uitleg ? '<p>' + esc(e.uitleg) + '</p>' : '') + (e.status === 'afgewezen' && e.reden ? '<p class="note">' + esc(e.reden) + '</p>' : '') +
         '<div class="row">' + buttons + '</div></li>';
     };
     box.innerHTML = '<h2>' + t('Galerij') + '</h2>' +
       (isParent && waiting.length ? '<p><b>' + waiting.length + ' ' + (waiting.length === 1 ? t('project wacht op jouw goedkeuring.') : t('projecten wachten op jouw goedkeuring.')) + '</b> ' + t('Kijk of er geen echte namen of andere persoonlijke dingen in staan. Daarna kijkt Schakel het ook na.') + '</p>' : '') +
       (list.length ? '<ul class="plain stack">' + list.map(row).join('') + '</ul>'
-        : '<p>' + t('Nog niets ingestuurd. Deel een schakeling op het proefbord of een programma in het programmeerlab en kies Stuur naar de galerij.') + '</p>') +
+        : '<p>' + t('Nog niets ingestuurd. Deel een schakeling op het proefbord, een programma in het programmeerlab of een model in het Modellenlab en kies Stuur naar de galerij.') + '</p>') +
       '<div class="row"><a class="btn" href="#samen">' + icon('star') + t('Naar de galerij') + '</a></div><p class="say" aria-live="polite"></p>';
   };
   const load = () => galleryApi.mine().then(draw).catch((e) => { box.querySelector('.muted, .say')!.textContent = problem(e); });

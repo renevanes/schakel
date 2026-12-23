@@ -668,4 +668,13 @@ export const UI_MODELLENLAB: Record<string, string> = {
   "Dit is je hele model als programma. Na het trainen blijft er alleen rekenen met vaste getallen over. Het werkt ook zonder Schakel en zonder internet.": "This is your whole model as a program. After training, all that is left is doing sums with fixed numbers. It also works without Schakel and without internet.",
   "Plak dit in het Arduino-programma op je computer. In de seriële monitor zie je het antwoord van het voorbeeld.": "Paste this into the Arduino program on your computer. The serial monitor shows the answer for the example.",
   "Plak dit in Thonny of een ander Python-programma. Op een Pico of ESP32 met MicroPython werkt het ook.": "Paste this into Thonny or another Python program. It also works on a Pico or ESP32 with MicroPython.",
+  "Galerij met modellen": "Model gallery",
+  "Probeer wat anderen trainden en stuur je eigen model in": "Try what others trained and send in your own model",
+  "Bewaar het om de gegevens te zien, onder de motorkap te kijken en het zelf verder te trainen.": "Save it to see the data, look under the bonnet and train it further yourself.",
+  "← Galerij met modellen": "← Model gallery",
+  "Deze modellen zijn al getraind. Probeer er een, kijk hoe goed het is en maak er je eigen versie van.": "These models are already trained. Try one, see how good it is and make your own version.",
+  "Jouw model in de galerij?": "Your model in the gallery?",
+  "Open een model dat je trainde, ga naar Gebruiken en kies Deel je model. Daar stuur je het in. Schakel kijkt alle teksten na voordat het hier komt.": "Open a model you trained, go to Use and choose Share your model. That is where you send it in. Schakel checks all the text before it appears here.",
+  "Naar je modellen": "To your models",
+  "Model uit het Modellenlab": "Model from the Model lab",
 };

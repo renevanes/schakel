@@ -10,12 +10,14 @@ import { NAAM } from './modellenlab-naam';
 import { PRAAT } from './modellenlab-praat';
 import { SOORT, toonKijknet } from './modellenlab-soort';
 import { inpakken, uitpakken, type LabProject } from './modellenlab-pak';
+import { galleryOffer, loadGallery, wireGalleryOffer } from './galerij';
+import { GALERIJ_MODELLEN } from './modellenlab-galerij-core';
 import { renderProef, renderProeven } from './modellenlab-proef';
 import { renderSpel } from './modellenlab-spel';
 import { renderTeken } from './modellenlab-teken';
 import { toonFouten, toonUitleg } from './modellenlab-uitleg';
 import { icon } from './icons';
-import { t } from './i18n';
+import { lang, t } from './i18n';
 import { linkTo, sharePanel, wireShare } from './share';
 import { save, store, uiIcon, view } from './shared';
 import './ai.css';
@@ -49,7 +51,7 @@ function overzicht(): void {
   const teken = () => {
     const mijn = alle();
     view.innerHTML = '<a class="back" href="#pad-ai">' + t('← Hoe AI werkt') + '</a><section class="stack"><h1>' + t('Modellenlab') + '</h1><p class="lead">' + t('Maak een model met je eigen gegevens. Je traint het, toetst het en gebruikt het daarna zelf.') + '</p>' +
-      '<h2>' + t('Kijk eerst rond') + '</h2><ul class="tiles">' + tegel('#modellenlab/netwerk', 'netwerk', t('Kijk in een neuraal netwerk'), t('Zie de neuronen, gewichten en parameters terwijl het leert')) + tegel('#modellenlab/proeven', 'test', t('Acht korte proeven'), t('Voorspel eerst zelf wat er gebeurt')) + '</ul><h2>' + t('Wat wil je maken?') + '</h2><ul class="tiles">' +
+      '<h2>' + t('Kijk eerst rond') + '</h2><ul class="tiles">' + tegel('#modellenlab/netwerk', 'netwerk', t('Kijk in een neuraal netwerk'), t('Zie de neuronen, gewichten en parameters terwijl het leert')) + tegel('#modellenlab/proeven', 'test', t('Acht korte proeven'), t('Voorspel eerst zelf wat er gebeurt')) + tegel('#modellenlab/galerij', 'galerij', t('Galerij met modellen'), t('Probeer wat anderen trainden en stuur je eigen model in')) + '</ul><h2>' + t('Wat wil je maken?') + '</h2><ul class="tiles">' +
       Object.entries(BANKEN).map(([k, b]) => tegel('#modellenlab/nieuw/' + k, b.icoon, b.titel(), b.sub())).join('') +
       tegel('#modellenlab/spelen', 'spelen', t('Leren door te spelen'), t('Een robot die zelf de weg vindt, met beloning en straf')) +
       tegel('#modellenlab/tekenen', 'bouwen', t('Tekeningen herkennen'), t('Teken iets en zie waar het netwerk op let')) + '</ul></section>' +
@@ -104,8 +106,9 @@ function project(id: string, stap: Stap): void {
   const deel = view.querySelector<HTMLElement>('[data-deel]');
   if (deel) deel.onclick = () => {
     const paneel = $('[data-paneel]');
-    paneel.innerHTML = '<p class="note">' + t('Wie de link opent, krijgt je model met alle gegevens erbij. Er gaat niets naar een server: alles zit in de link.') + '</p>' + sharePanel(linkTo('modellenlab-deel-' + inpakken({ ...p, log: undefined })), titelVan(p));
-    wireShare(paneel);
+    const code = inpakken({ ...p, log: undefined });
+    paneel.innerHTML = '<p class="note">' + t('Wie de link opent, krijgt je model met alle gegevens erbij. Er gaat niets naar een server: alles zit in de link.') + '</p>' + sharePanel(linkTo('modellenlab-deel-' + code), titelVan(p)) + galleryOffer('model', code);
+    wireShare(paneel); wireGalleryOffer(paneel);
   };
 }
 
@@ -148,13 +151,28 @@ function uitleg(id: string, stap: Stap): void {
   if (stap === 'trainen') { view.innerHTML = '<section class="stack" data-vak></section>'; klaar(b, p, $('[data-vak]'), () => toonFouten(terug, b.fouten(p))); } else toonUitleg(terug, STAPNAAM()[stap], stap, b.uitleg(stap));
 }
 
-/** Een model uit een link: eerst zien wat het is, dan pas bewaren. */
+/** Een model van iemand anders: eerst proberen en zien wat het is, dan pas bewaren. */
+function bekijk(p: LabProject, terug: string, wie: string): void {
+  const b = bankVan(p), kaart = (): string => kaartHtml([...b.kaart(p), ...(p.niet ? [[t('Gebruik het niet voor'), p.niet] as [string, string]] : [])]);
+  view.innerHTML = terug + '<section class="stack"><h1>' + esc(titelVan(p)) + '</h1><p class="lead">' + wie + '</p>' + (p.m ? '<div class="card stack" data-vak></div>' : '') +
+    '<section class="card stack"><h2>' + t('Over dit model') + '</h2><div data-kaart>' + kaart() + '</div></section><div class="row"><button type="button" class="btn primary" data-houd>' + icon('save') + t('Bewaar en open') + '</button></div><p class="note">' + t('Bewaar het om de gegevens te zien, onder de motorkap te kijken en het zelf verder te trainen.') + '</p><p role="status" data-say></p></section>';
+  $('[data-houd]').onclick = () => { const id = nieuw(p); if (id) location.hash = 'modellenlab/' + id + '/' + STAPPEN[b.ver(p)]; else $('[data-say]').textContent = VOL(); };
+  if (p.m) { const vak = $('[data-vak]'); klaar(b, p, vak, () => { b.stappen.gebruiken({ p, vak, bewaar: () => undefined, kan: () => undefined }); $('[data-kaart]').innerHTML = kaart(); }); }
+}
 function gedeeld(code: string): void {
-  const p = uitpakken(code), kop = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack"><h1>';
-  if (!p) { view.innerHTML = kop + t('Deze link werkt niet') + '</h1><p class="lead">' + t('Er mist een stuk van de link. Vraag of je hem nog eens kunt krijgen.') + '</p></section>'; return; }
-  const b = bankVan(p);
-  view.innerHTML = kop + esc(titelVan(p)) + '</h1><p class="lead">' + t('Iemand heeft een model met je gedeeld.') + '</p><div class="card">' + kaartHtml([...b.kaart(p), ...(p.niet ? [[t('Gebruik het niet voor'), p.niet] as [string, string]] : [])]) + '</div><div class="row"><button type="button" class="btn primary" data-houd>' + icon('save') + t('Bewaar en open') + '</button></div><p role="status" data-say></p></section>';
-  $('[data-houd]').onclick = () => { const id = nieuw(p); if (id) location.replace('#modellenlab/' + id + '/' + STAPPEN[b.ver(p)]); else $('[data-say]').textContent = VOL(); };
+  const p = uitpakken(code), terug = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a>';
+  if (p) bekijk(p, terug, t('Iemand heeft een model met je gedeeld.'));
+  else view.innerHTML = terug + '<section class="stack"><h1>' + t('Deze link werkt niet') + '</h1><p class="lead">' + t('Er mist een stuk van de link. Vraag of je hem nog eens kunt krijgen.') + '</p></section>';
+}
+
+/** De galerij: modellen van Schakel, die ook zonder internet werken, en daaronder wat anderen instuurden. */
+function galerij(sleutel?: string): void {
+  const taal = lang === 'en' ? 1 : 0, g = GALERIJ_MODELLEN.find((x) => x.sleutel === sleutel);
+  if (g) return bekijk(g.maak(taal), '<a class="back" href="#modellenlab/galerij">' + t('← Galerij met modellen') + '</a>', g.over[taal]);
+  view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack"><h1>' + t('Galerij met modellen') + '</h1><p class="lead">' + t('Deze modellen zijn al getraind. Probeer er een, kijk hoe goed het is en maak er je eigen versie van.') + '</p><ul class="ml-galerij" data-lijst>' +
+    GALERIJ_MODELLEN.map((x) => '<li class="card stack"><p class="eyebrow">' + BANKEN[x.bank].titel() + '</p><h2>' + x.titel[taal] + '</h2><p>' + x.over[taal] + '</p><p class="note">' + t('Gemaakt door ') + 'Schakel</p><div class="row"><a class="btn" href="#modellenlab/galerij/' + x.sleutel + '">' + icon('next') + t('Probeer het') + '</a></div></li>').join('') + '</ul>' +
+    '<section class="card stack"><h2>' + t('Jouw model in de galerij?') + '</h2><p>' + t('Open een model dat je trainde, ga naar Gebruiken en kies Deel je model. Daar stuur je het in. Schakel kijkt alle teksten na voordat het hier komt.') + '</p><div class="row"><a class="btn" href="#modellenlab">' + icon('back') + t('Naar je modellen') + '</a></div></section></section>';
+  loadGallery($('[data-lijst]'), 'model');
 }
 
 export function renderModellenlab(h: string): void {
@@ -165,6 +183,7 @@ export function renderModellenlab(h: string): void {
   else if (id === 'netwerk') toonKijknet(view, (p) => { const nr = nieuw(p); if (nr) location.hash = 'modellenlab/' + nr + '/trainen'; else $('[data-vol]').textContent = VOL(); });
   else if (id === 'spelen') renderSpel(view);
   else if (id === 'tekenen') renderTeken(view);
+  else if (id === 'galerij') galerij(wat);
   else if (id === 'proeven') renderProeven();
   else if (id === 'proef') renderProef(wat, (p) => { const nr = nieuw(p); if (nr) location.hash = 'modellenlab/' + nr + '/gegevens'; return nr ? '' : VOL(); });
   else if (wat === 'logboek') logboek(id);
