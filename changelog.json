@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.113",
+    "date": "2026-12-23",
+    "changes": [
+      "Lange woorden in de begrippenlijst vallen op een smal scherm niet meer buiten beeld, en de tekening van seinen en wissels geeft geen fout meer."
+    ]
+  },
+  {
     "version": "1.112",
     "date": "2026-12-23",
     "changes": [
