@@ -6,7 +6,8 @@ import {
   type Soort, type Stip,
 } from './modellenlab-soort-core';
 import { copyNet, forward, lossOf, paramCount, type Net } from './ai-nn';
-import { MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, procent, speelAf, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
+import { MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
+import { metPunt, toonTrainen, type FoutPunt } from './modellenlab-train';
 import { telling, toonNet, type Verbinding } from './modellenlab-kap';
 import { lijnenUitleg, toonNetwerk, type NetBron } from './modellenlab-net';
 import { fmt } from './ai-motor';
@@ -106,47 +107,56 @@ const bron = (p: Soort, net: () => Net, stip: () => Stip): NetBron => ({ net, in
 const stipHtml = (p: Soort, s: Stip): string => vul(t('Er gaat één voorbeeld doorheen: {x}. Goed is {naam}.'), { x: p.assen.map((a, i) => esc(a.naam) + ': <b>' + fmt(s[i], 3) + '</b>').join(', '), naam: '<b>' + esc(p.soorten[s[2]]) + '</b>' });
 
 function stapTrainen({ p, vak, bewaar, kan }: Werk<Soort>, drie = false): void {
-  const d = verdeel(p), data = samples(p, d.oefen);
-  let net = netVan(p), n = p.m?.n ?? 0, stop = (): void => undefined, toonVlak = false, nr = 0;
-  vak.innerHTML = '<p class="lead">' + vul(t('Het netwerk oefent op {n} voorbeelden. De andere {k} blijven achter voor de toets.'), { n: d.oefen.length, k: d.toets.length }) + '</p><div data-bekijk></div><div data-netdeel>' + lijnenUitleg() + '<div data-netwerk></div><p data-stip></p></div><div data-vlakdeel>' + legenda(p) + '<div data-vlak></div></div><p class="pc-big" data-fout role="status"></p>' +
-    '<div class="row"><button type="button" class="btn" data-train="10">' + icon('step') + t('Tien stappen') + '</button><button type="button" class="btn" data-train="500">' + icon('play') + t('Vijfhonderd stappen') + '</button><button type="button" class="btn" data-opnieuw>' + icon('undo') + t('Begin opnieuw') + '</button></div><p data-say></p><section class="card stack" data-somdeel><div data-som></div><div class="row"><button type="button" class="btn" data-ander>' + icon('redo') + t('Ander voorbeeld') + '</button></div></section><div data-kies></div>';
-  const deel = (s: string): HTMLElement => vak.querySelector<HTMLElement>('[data-' + s + ']')!;
-  const kies = (focus?: string) => {
-    deel('bekijk').innerHTML = chips('toon', t('Bekijk'), chip('toon', 0, !toonVlak, t('Het netwerk')) + chip('toon', 1, toonVlak, t('Wat het denkt')));
-    deel('kies').innerHTML = chips('neuronen', t('Neuronen in de verborgen laag'), NEURONEN.map((x, i) => chip('neuronen', i, x === p.neuronen, x ? String(x) : t('geen'))).join('')) +
+  const d = verdeel(p), data = samples(p, d.oefen), [k0, k1] = p.soorten.map(esc);
+  let net = netVan(p), n = p.m?.n ?? 0, nr = 0, lijn: FoutPunt[] = [];
+  const punt = (): void => { lijn = metPunt(lijn, [n, lossOf(net, data)]); };
+  /* Een bewaard netwerk begon met dezelfde toevalsgetallen: zijn weg is na te rekenen. Bij heel veel stappen duurt dat te lang. */
+  if (n <= 3000) { const nu = net, tot = n; net = begin(p); for (n = 0; n < tot; n++) { if (n % 20 === 0) punt(); net = stap(net, data, p.maat); } net = nu; n = tot; }
+  punt();
+  const el = document.createElement('div');
+  el.className = 'ml-netkijk';
+  el.innerHTML = '<div class="stack">' + lijnenUitleg() + '<div data-netwerk></div></div><section class="card stack"><p data-stip></p><div data-som></div><div class="row"><button type="button" class="btn" data-ander>' + icon('redo') + t('Ander voorbeeld') + '</button></div></section>';
+  const in_ = (s: string): HTMLElement => el.querySelector<HTMLElement>('[data-' + s + ']')!;
+  let tekenNet: (() => void) | null = null;
+  const netwerk = (): void => { if (tekenNet) tekenNet(); else tekenNet = toonNetwerk(in_('netwerk'), in_('som'), bron(p, () => net, () => d.oefen[nr]), drie); in_('stip').innerHTML = stipHtml(p, d.oefen[nr]); };
+  const goedNu = (): number => goed(net, p, d.oefen);
+  const opnieuw = (): void => { p.start = (p.start % 999) + 1; delete p.m; net = begin(p); n = 0; lijn = []; punt(); };
+  const zet = (): void => { if (n) p.m = bewaarNet(net, n); else delete p.m; kan(n ? '' : t('Train eerst het model.')); };
+  toonTrainen({
+    vak, oefent: vul(t('Het netwerk oefent op {n} voorbeelden. De andere {k} blijven achter voor de toets.'), { n: d.oefen.length, k: d.toets.length }),
+    veel: 500, veelNaam: t('500 stappen'), perBeeld: 8, n: () => n,
+    stap: () => { net = stap(net, data, p.maat); n++; if (n % 5 === 0 || lijn.length < 40) punt(); return true; },
+    moment: () => {
+      const s = d.oefen[0], k = kans(net, p, s[0], s[1]);
+      return { raadt: vul(t('Bij {x} zegt het netwerk: {p} kans op {naam}.'), { x: p.assen.map((a, i) => esc(a.naam.split(',')[0]) + ' = ' + fmt(s[i], 2)).join(', '), p: '<b>' + procent(k) + '</b>', naam: k1 }), klopt: vul(s[2] ? t('Goed is {naam}, dus 100% was het beste.') : t('Goed is {naam}, dus 0% was het beste.'), { naam: '<b>' + (s[2] ? k1 : k0) + '</b>' }), uit: procent(k), getallen: [...net.w.flat(2), ...net.b.flat()] };
+    },
+    uitNaam: vul(t('De kans op {naam}'), { naam: k1 }),
+    stand: () => vul(t('Goed: {a} van de {n}.'), { a: '<b>' + goedNu() + '</b>', n: d.oefen.length }),
+    advies: () => {
+      const deel = goedNu() / d.oefen.length;
+      return !n ? vul(t('Dit netwerk heeft {n} getallen (parameters). Ze beginnen als toeval, dus het gokt nog maar wat.'), { n: paramCount(net) })
+        : deel === 1 ? vul(t('Alle oefenvoorbeelden goed. Wat het netwerk leerde, zit in deze {n} getallen.'), { n: paramCount(net) })
+          : n < 1000 ? t('De gewichten schuiven nog. Laat het netwerk verder oefenen.')
+            : deel > 0.9 ? t('Bijna alles goed. Wat overblijft, ligt misschien net aan de verkeerde kant.')
+              : p.neuronen === 0 ? t('Zonder verborgen laag kan het netwerk alleen één rechte grens trekken. Is dat hier genoeg?')
+                : t('Het netwerk komt niet verder. Kies meer neuronen of een andere stap, of begin opnieuw: dan start het met andere getallen.');
+    },
+    kan: { naam: t('Wat het nu denkt'), teken: (vlak_) => { vlak_.innerHTML = vlak(p, d.oefen, net) + legenda(p); } },
+    net: { el, teken: netwerk, eerst: drie },
+    lijn: () => (lijn[lijn.length - 1][0] === n ? lijn : metPunt(lijn, [n, lossOf(net, data)])), lijnNamen: [t('Oefenvoorbeelden')], lijnUitleg: t('Na elke stap telt het netwerk op hoe ver alle antwoorden ernaast zaten. Hoe lager de lijn, hoe beter. Soms gaat hij eerst een stuk vlak en dan ineens omlaag.'),
+    instel: () => [vul(p.neuronen ? t('{n} neuronen, stap {m}') : t('geen neuronen, stap {m}'), { n: p.neuronen + (p.laag2 ? ' + ' + p.laag2 : ''), m: [t('Klein'), t('Middel'), t('Groot')][p.maat].toLowerCase() }),
+      chips('neuronen', t('Neuronen in de verborgen laag'), NEURONEN.map((x, i) => chip('neuronen', i, x === p.neuronen, x ? String(x) : t('geen'))).join('')) +
       (p.neuronen ? chips('laag2', t('Neuronen in een tweede laag'), LAAG2.map((x, i) => chip('laag2', i, x === (p.laag2 ?? 0), x ? String(x) : t('geen'))).join('')) : '') +
-      chips('maat', t('Grootte van de stap'), [t('Klein'), t('Middel'), t('Groot')].map((x, i) => chip('maat', i, i === p.maat, x)).join(''));
-    deel('netdeel').hidden = deel('somdeel').hidden = toonVlak; deel('vlakdeel').hidden = !toonVlak;
-    if (focus) vak.querySelector<HTMLElement>(focus)?.focus();
-  };
-  kies();
-  const tekenNet = toonNetwerk(deel('netwerk'), deel('som'), bron(p, () => net, () => d.oefen[nr]), drie);
-  const teken = () => {
-    const ok = goed(net, p, d.oefen), goedDeel = ok / d.oefen.length;
-    if (toonVlak) deel('vlak').innerHTML = vlak(p, d.oefen, net); else { tekenNet(); deel('stip').innerHTML = stipHtml(p, d.oefen[nr]); }
-    deel('fout').innerHTML = t('Stap ') + '<b>' + n + '</b> · ' + '<b>' + ok + '</b> ' + t('van') + ' ' + d.oefen.length + ' ' + t('goed') + ' · ' + t('gemiddelde fout: ') + '<b>' + fmt(lossOf(net, data), 3) + '</b>';
-    deel('say').textContent = !n ? vul(t('Dit netwerk heeft {n} parameters: de gewichten en de extraatjes (bias). Ze beginnen als toeval, dus het gokt nog maar wat. Laat het oefenen en kijk hoe ze veranderen.'), { n: paramCount(net) })
-      : goedDeel === 1 ? vul(t('Alle oefenvoorbeelden goed. Wat het netwerk leerde, zit in deze {n} getallen.'), { n: paramCount(net) })
-        : n < 1000 ? t('De gewichten schuiven nog. Laat het netwerk verder oefenen.')
-          : goedDeel > 0.9 ? t('Bijna alles goed. Wat overblijft, ligt misschien net aan de verkeerde kant.')
-            : p.neuronen === 0 ? t('Zonder verborgen laag kan het netwerk alleen één rechte grens trekken. Is dat hier genoeg?')
-              : t('Het netwerk komt niet verder. Kies meer neuronen of een andere stap, of begin opnieuw: dan start het met andere getallen.');
-    if (n) p.m = bewaarNet(net, n); else delete p.m;
-    kan(n ? '' : t('Train eerst het model.'));
-  };
-  const opnieuw = () => { stop(); p.start = (p.start % 999) + 1; delete p.m; net = begin(p); n = 0; teken(); bewaar(); };
-  vak.onclick = (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
-    if (!b) return;
-    if (b.dataset.train) { stop(); stop = speelAf(vak, +b.dataset.train, b.dataset.train === '10' ? 1 : 8, () => { net = stap(net, data, p.maat); n++; return true; }, teken, bewaar); }
-    else if (b.dataset.opnieuw !== undefined) opnieuw();
-    else if (b.dataset.ander !== undefined) { nr = (nr + 1) % d.oefen.length; teken(); }
-    else if (b.dataset.toon) { toonVlak = b.dataset.toon === '1'; kies('[data-toon="' + b.dataset.toon + '"]'); teken(); }
-    else if (b.dataset.maat) { p.maat = +b.dataset.maat; opnieuw(); kies('[data-maat="' + p.maat + '"]'); }
-    else if (b.dataset.neuronen) { p.neuronen = NEURONEN[+b.dataset.neuronen]; if (!p.neuronen) delete p.laag2; opnieuw(); kies('[data-neuronen="' + b.dataset.neuronen + '"]'); }
-    else if (b.dataset.laag2) { p.laag2 = LAAG2[+b.dataset.laag2]; if (!p.laag2) delete p.laag2; opnieuw(); kies('[data-laag2="' + b.dataset.laag2 + '"]'); }
-  };
-  teken(); bewaar();
+      chips('maat', t('Grootte van de stap'), [t('Klein'), t('Middel'), t('Groot')].map((x, i) => chip('maat', i, i === p.maat, x)).join('')) + '<p class="note">' + t('Hoe ver de getallen per stap schuiven. Klein gaat langzaam, te groot schiet door.') + '</p>'],
+    kies: (x) => {
+      if (x.ander !== undefined) { nr = (nr + 1) % d.oefen.length; netwerk(); return null; }
+      if (x.maat) p.maat = +x.maat; else if (x.neuronen) { p.neuronen = NEURONEN[+x.neuronen]; if (!p.neuronen) delete p.laag2; } else if (x.laag2) { p.laag2 = LAAG2[+x.laag2]; if (!p.laag2) delete p.laag2; } else return null;
+      opnieuw();
+      return x.maat ? '[data-maat="' + x.maat + '"]' : x.neuronen ? '[data-neuronen="' + x.neuronen + '"]' : '[data-laag2="' + x.laag2 + '"]';
+    },
+    opnieuw, bewaar: () => { zet(); bewaar(); },
+  });
+  zet(); bewaar();
 }
 
 function stapToetsen({ p, vak, kan }: Werk<Soort>): void {
@@ -253,6 +263,5 @@ export function toonKijknet(view: HTMLElement, bewaar: (p: Soort) => void): void
   const p: Soort = { ...vanSoortVoorbeeld(SOORT_VOORBEELDEN.find((v) => v.sleutel === 'plant')!, w), laag2: 4 };
   view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack ml-scherm"><h1>' + t('Kijk in een neuraal netwerk') + '</h1><p>' + t('Dit netwerk leert of een plant goed groeit, aan het water en het licht. Elke lijn is een gewicht: een getal dat het netwerk zelf leert.') + '</p><div class="ml-vak"><div class="stack" data-vak></div></div><div class="row"><button type="button" class="btn primary" data-houd>' + icon('save') + t('Bewaar dit model') + '</button></div><p role="status" data-vol></p></section>';
   stapTrainen({ p, vak: view.querySelector<HTMLElement>('[data-vak]')!, bewaar: () => undefined, kan: () => undefined }, true);
-  view.querySelector('.lead')?.remove();
   view.querySelector<HTMLElement>('[data-houd]')!.onclick = () => bewaar(p);
 }

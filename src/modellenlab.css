@@ -216,3 +216,63 @@ html.ml-vol .buddy-open { visibility: hidden; }
 .ml-golf .g0 { stroke: var(--brand); } .ml-golf .g1 { stroke: var(--hl); } .ml-golf .g2 { stroke: #2e9e5b; }
 .ml-legenda i.g0, .ml-legenda i.g1, .ml-legenda i.g2 { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; background: var(--brand); }
 .ml-legenda i.g1 { background: var(--hl); } .ml-legenda i.g2 { background: #2e9e5b; }
+
+/* Het scherm Trainen: op een breed scherm alles naast elkaar, op een smal scherm de knoppen boven en daaronder één kaart tegelijk.
+   Breder dan de kolom gaat met marges, niet met transform: anders werkt het hele scherm van het kijkvak niet meer. */
+.ml-train { --w: 100%; display: grid; gap: 12px; }
+.ml-train .card { padding: 14px 16px; margin: 0; }
+.ml-train h2 { font-size: 1.0625rem; margin: 0 0 6px; }
+.ml-train p { margin: 0; max-width: none; }
+.ml-rechts { display: grid; gap: 12px; min-width: 0; }
+.ml-stuur .ml-stap b { display: block; font: 700 1.5rem var(--display); }
+.ml-stuur .ml-stap span b { display: inline; font: inherit; font-weight: 700; }
+.ml-knoppen { display: grid; grid-template-columns: 5fr 6fr; gap: 8px; }
+.ml-knoppen .btn { width: 100%; min-width: 0; padding-inline: 6px; gap: 6px; font-size: 0.9375rem; white-space: nowrap; }
+.ml-knoppen .btn[hidden] { display: none; }
+.ml-instel summary { font-size: 0.9375rem; }
+.ml-beats { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; counter-reset: beat; }
+.ml-beats li { position: relative; padding: 8px 10px 8px 42px; border-radius: 10px; background: color-mix(in srgb, var(--brand) 7%, var(--surface)); font-size: 0.9375rem; line-height: 1.4; counter-increment: beat; overflow-wrap: break-word; }
+.ml-beats li > b { margin-right: 4px; }
+.ml-beats li::before { content: counter(beat); position: absolute; left: 10px; top: 8px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; font: 700 14px var(--display); }
+.ml-kromme .voorbij { fill: var(--muted); opacity: .16; }
+.ml-kromme .lbl.eind { text-anchor: end; } .ml-kromme .lbl.begin { text-anchor: start; }
+.ml-kromme .bestnaam { font-weight: 700; fill: var(--ink); }
+.ml-lijnnamen { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.875rem; }
+.ml-lijnnamen span::before { content: ''; display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; background: var(--brand); }
+.ml-lijnnamen .toets::before { background: var(--hl); }
+.ml-train [data-lijn] svg, .ml-train [data-kan] svg { display: block; margin-inline: auto; }
+@media (max-width: 899px) {
+  .ml-train[data-toont="0"] [data-blad]:not([data-blad="0"]), .ml-train[data-toont="1"] [data-blad]:not([data-blad="1"]), .ml-train[data-toont="2"] [data-blad]:not([data-blad="2"]), .ml-train[data-toont="3"] [data-blad]:not([data-blad="3"]) { display: none; }
+}
+@media (min-width: 900px) {
+  /* Zo hoog dat de knoppen, de vier dingen, het resultaat en de lijn samen op een laptopscherm passen. */
+  .ml-train { --w: min(1180px, 100vw - 64px); --beeld: clamp(150px, calc((100dvh - 420px) / 2), 270px); width: var(--w); margin-inline: calc((100% - var(--w)) / 2); grid-template-columns: 292px minmax(0, 1fr); grid-template-areas: 'stuur rechts' 'onder rechts'; grid-template-rows: auto 1fr; align-items: start; font-size: 0.9375rem; }
+  .ml-stuur { grid-area: stuur; } .ml-rechts { grid-area: rechts; } .ml-onder { grid-area: onder; }
+  .ml-train .ml-smal { display: none; }
+  .ml-train .ml-bladen { display: none; }
+  .ml-rechts { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  .ml-train :is([data-kan], .ml-naast) :is(p, .ml-formule) { font-size: 0.875rem; }
+  .ml-instap { grid-row: 1 / span 2; }
+  .ml-rechts > [data-blad="0"], .ml-rechts > [data-blad="1"] { grid-column: 2; }
+  .ml-netblad { grid-column: 1 / -1; }
+  .ml-netblad .ml-netkijk { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .ml-train[data-toont="3"] :is([data-blad="0"], [data-blad="1"], [data-blad="2"]), .ml-train:not([data-toont="3"]) [data-blad="3"] { display: none; }
+  .ml-train .card { padding: 12px 14px; }
+  .ml-train [data-lijn] svg, .ml-train [data-kan] svg { max-height: var(--beeld); }
+  .ml-train .ml-gesprek { max-height: none; }
+  .ml-scherm:has(.ml-train) .ml-stappen :is(a, span) { flex-direction: row; justify-content: center; gap: 8px; min-height: 40px; }
+  #view .ml-scherm:has(.ml-train) { margin-top: -14px; }
+  .ml-train .groei-namen { min-height: 0; }
+}
+.ml-knoppen .heel { grid-column: 1 / -1; }
+@media (min-width: 1160px) {
+  .ml-naast, .ml-train [data-kan]:has(> svg) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 4px 14px; align-content: start; }
+  .ml-train [data-kan] > svg { grid-row: 1 / span 6; }
+}
+.ml-netkijk { display: grid; gap: 12px; }
+@media (max-width: 899px) { .ml-train .ml-wijd { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .ml-beats.loopt li { animation: ml-beat .5s both; }
+  .ml-beats.loopt li:nth-child(2) { animation-delay: .5s; } .ml-beats.loopt li:nth-child(3) { animation-delay: 1s; } .ml-beats.loopt li:nth-child(4) { animation-delay: 1.5s; }
+}
+@keyframes ml-beat { from { opacity: .15; } 60% { opacity: 1; box-shadow: 0 0 0 2px var(--brand); } to { opacity: 1; } }
