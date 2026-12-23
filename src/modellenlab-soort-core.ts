@@ -12,11 +12,13 @@ export interface Soort {
   bank: 'soort'; titel: string; soorten: [string, string]; assen: [As, As]; stippen: Stip[];
   /** Hoeveel neuronen er in de verborgen laag zitten; 0 is geen verborgen laag. */
   neuronen: number; maat: number;
+  /** Neuronen in een tweede verborgen laag; weggelaten is geen tweede laag. */
+  laag2?: number;
   /** Met welke toevalsgetallen het netwerk begint. */
   start: number;
   m?: { w: number[][][]; b: number[][]; n: number };
 }
-export const NEURONEN = [0, 2, 4, 8], STAPPEN = [0.5, 5, 50], MIN_SOORT = 6, MAX_STIPPEN = 120;
+export const NEURONEN = [0, 2, 4, 8], LAAG2 = [0, 4], STAPPEN = [0.5, 5, 50], MIN_SOORT = 6, MAX_STIPPEN = 120;
 
 /* ---------- Oefenen en toetsen ---------- */
 /** Van elke soort blijft elk vierde voorbeeld achter, zodat beide soorten in de toets zitten. */
@@ -29,12 +31,13 @@ export const aantal = (d: readonly Stip[], soort: 0 | 1): number => d.filter((s)
 export const genoeg = (p: Soort): boolean => aantal(p.stippen, 0) >= MIN_SOORT && aantal(p.stippen, 1) >= MIN_SOORT;
 
 /* ---------- Het netwerk ---------- */
-const sizes = (n: number): number[] => (n ? [2, n, 1] : [2, 1]);
-const acts = (n: number): ('sigmoid')[] => (n ? ['sigmoid', 'sigmoid'] : ['sigmoid']);
-export const begin = (p: Soort): Net => makeNet(sizes(p.neuronen), acts(p.neuronen), p.start);
-export const netVan = (p: Soort): Net => (p.m ? { sizes: sizes(p.neuronen), acts: acts(p.neuronen), w: p.m.w, b: p.m.b } : begin(p));
+type Bouw = Pick<Soort, 'neuronen' | 'laag2'>;
+const sizes = ({ neuronen, laag2 }: Bouw): number[] => [2, ...(neuronen ? [neuronen] : []), ...(neuronen && laag2 ? [laag2] : []), 1];
+const acts = (p: Bouw): 'sigmoid'[] => sizes(p).slice(1).map(() => 'sigmoid');
+export const begin = (p: Soort): Net => makeNet(sizes(p), acts(p), p.start);
+export const netVan = (p: Soort): Net => (p.m ? { sizes: sizes(p), acts: acts(p), w: p.m.w, b: p.m.b } : begin(p));
 /** Beide metingen op een schaal van −1 tot 1. */
-const invoer = (p: Soort, x: number, y: number): number[] => [x, y].map((v, i) => ((v - p.assen[i].van) / (p.assen[i].tot - p.assen[i].van)) * 2 - 1);
+export const invoer = (p: Soort, x: number, y: number): number[] => [x, y].map((v, i) => ((v - p.assen[i].van) / (p.assen[i].tot - p.assen[i].van)) * 2 - 1);
 /** De kans op de tweede soort, van 0 tot 1. */
 export const kans = (n: Net, p: Soort, x: number, y: number): number => predict(n, invoer(p, x, y))[0];
 export const samples = (p: Soort, d: readonly Stip[]): Sample[] => d.map((s) => ({ x: invoer(p, s[0], s[1]), t: [s[2]] }));
@@ -61,12 +64,12 @@ export function zuiverSoort(x: unknown): Soort | null {
   const p = x as Partial<Soort> | null;
   if (!p || p.bank !== 'soort' || !Array.isArray(p.soorten) || p.soorten.length !== 2 || !Array.isArray(p.assen) || p.assen.length !== 2 || !Array.isArray(p.stippen) || p.stippen.length > MAX_STIPPEN) return null;
   const a = as(p.assen[0]), b = as(p.assen[1]);
-  if (!a || !b || !NEURONEN.includes(p.neuronen!)) return null;
+  if (!a || !b || !NEURONEN.includes(p.neuronen!) || (p.laag2 !== undefined && !LAAG2.includes(p.laag2))) return null;
   if (!p.stippen.every((s) => Array.isArray(s) && s.length === 3 && [a, b].every((q, i) => goedGetal(s[i]) && s[i] >= q.van && s[i] <= q.tot) && (s[2] === 0 || s[2] === 1))) return null;
-  const n = p.neuronen!, m = p.m, lagen = sizes(n);
+  const n = p.neuronen!, m = p.m, l2 = n && p.laag2 ? p.laag2 : 0, lagen = sizes({ neuronen: n, laag2: l2 });
   const heel = m && Array.isArray(m.w) && Array.isArray(m.b) && m.w.length === lagen.length - 1 && m.b.length === m.w.length && m.w.every((l, i) => vorm(l, lagen[i + 1], lagen[i])) && m.b.every((l, i) => vorm([l], 1, lagen[i + 1])) && Number.isInteger(m.n) && m.n > 0;
   return {
-    bank: 'soort', titel: naam(p.titel), soorten: [naam(p.soorten[0]), naam(p.soorten[1])], assen: [a, b], stippen: p.stippen.map((s) => [...s] as Stip), neuronen: n,
+    bank: 'soort', titel: naam(p.titel), soorten: [naam(p.soorten[0]), naam(p.soorten[1])], assen: [a, b], stippen: p.stippen.map((s) => [...s] as Stip), neuronen: n, ...(l2 ? { laag2: l2 } : {}),
     maat: [0, 1, 2].includes(p.maat as number) ? p.maat! : 1, start: Number.isInteger(p.start) && p.start! > 0 && p.start! < 1000 ? p.start! : 1, ...(heel ? { m: { w: m.w, b: m.b, n: m.n } } : {}),
   };
 }
@@ -98,6 +101,6 @@ export const SOORT_VOORBEELDEN: SoortVoorbeeld[] = [
 ];
 export function vanSoortVoorbeeld(v: SoortVoorbeeld, taal: 0 | 1): Soort {
   const a = v.assen.map(([n, van, tot]) => ({ naam: n[taal], van, tot })) as [As, As];
-  return { bank: 'soort', titel: v.titel[taal], soorten: [v.soorten[0][taal], v.soorten[1][taal]], assen: a, stippen: v.stippen.map((s) => [...s] as Stip), neuronen: 0, maat: 1, start: 1 };
+  return { bank: 'soort', titel: v.titel[taal], soorten: [v.soorten[0][taal], v.soorten[1][taal]], assen: a, stippen: v.stippen.map((s) => [...s] as Stip), neuronen: 4, maat: 1, start: 1 };
 }
-export const leegSoort = (): Soort => ({ bank: 'soort', titel: '', soorten: ['', ''], assen: [{ naam: '', van: 0, tot: 10 }, { naam: '', van: 0, tot: 10 }], stippen: [], neuronen: 0, maat: 1, start: 1 });
+export const leegSoort = (): Soort => ({ bank: 'soort', titel: '', soorten: ['', ''], assen: [{ naam: '', van: 0, tot: 10 }, { naam: '', van: 0, tot: 10 }], stippen: [], neuronen: 4, maat: 1, start: 1 });

@@ -133,3 +133,15 @@
 .ml-wacht { width: 100%; max-width: 420px; height: 14px; accent-color: var(--brand); }
 .ml-gesprek:empty { display: none; }
 .ml-delen li { flex-wrap: wrap; } .ml-delen li > .stack { flex: 1 0 100%; min-width: 0; } .ml-delen li p { margin: 0; }
+/* Het neurale netwerk (modellenlab-net.ts). */
+.ml-netwerk { display: block; width: 100%; max-width: 720px; height: auto; }
+.ml-netwerk path { fill: none; opacity: .32; } .ml-netwerk path.nu { opacity: 1; }
+.ml-netwerk path.plus { stroke: #2f74c4; } .ml-netwerk path.min { stroke: #d9443a; }
+.ml-netwerk circle { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; } .ml-netwerk .vast { stroke-dasharray: 3 2; } .ml-netwerk .aan { fill: var(--hl); stroke: none; }
+.ml-netwerk .neuron { cursor: pointer; outline: none; } .ml-netwerk .neuron.nu circle:first-child { stroke: var(--brand); stroke-width: 4; } .ml-netwerk .neuron:focus-visible circle:first-child { stroke: var(--hl); stroke-width: 5; }
+.ml-netwerk text { font: 600 11px var(--body); fill: var(--ink); text-anchor: middle; pointer-events: none; } .ml-netwerk g text { font: 700 10.5px var(--mono); }
+.ml-netwerk .kop { font-weight: 700; font-size: 12px; } .ml-netwerk .begin { text-anchor: start; } .ml-netwerk .eind { text-anchor: end; }
+.ml-netwerk :is(.gewicht, .naam) { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; } .ml-netwerk .gewicht { font: 700 11px var(--mono); }
+.ml-praatnet circle { stroke-width: .8; } .ml-praatnet circle.plus { fill: #2f74c4; stroke: none; } .ml-praatnet circle.min { fill: #d9443a; stroke: none; } .ml-praatnet .ring { fill: none; stroke: var(--hl); stroke-width: 2.5; } .ml-praatnet .raak { fill: transparent; cursor: pointer; }
+.ml-log b.plus { color: #1f5ea8; } .ml-log b.min { color: #b3261e; }
+[data-theme="dark"] .ml-log b.plus { color: #8fbdf0; } [data-theme="dark"] .ml-log b.min { color: #ff9d94; }
