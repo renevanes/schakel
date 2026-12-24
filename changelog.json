@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.135",
+    "date": "2026-12-24",
+    "changes": [
+      "Lessen begint met de onderwerpen als plaatjes, en elke les en elk hoofdstuk heeft in de overzichten een groter plaatje.",
+      "Lange lijsten zijn weg: met Vorige en Volgende blader je op dezelfde plek door lessen, hoofdstukken, paden, routes, begrippen en bronnen.",
+      "Een onderwerp en Ontdekken hebben tabs, zodat je minder hoeft te scrollen.",
+      "De zoekpagina toont de treffers per soort, met een plaatje erbij."
+    ]
+  },
+  {
     "version": "1.134",
     "date": "2026-12-24",
     "changes": [
