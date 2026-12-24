@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.149",
+    "date": "2026-12-24",
+    "changes": [
+      "Nieuw hoofdstuk Van score naar kans in AI van binnen: vier lessen over hoe een neuron rekent, hoe een model zijn zekerheid bepaalt en hoe een duwtje doorwerkt tot in de fout."
+    ]
+  },
+  {
     "version": "1.148",
     "date": "2026-12-24",
     "changes": [
