@@ -24,6 +24,7 @@ import { ZIEN_WIDGETS } from './ai-zien';
 import { EIND_WIDGETS, importProject } from './ai-eind';
 import { FIETS_WIDGETS } from './ai-fiets';
 import { GROEI_WIDGETS } from './ai-groei';
+import { GEWICHT_WIDGETS } from './ai-gewicht';
 import { VORM_WIDGETS } from './ai-vorm';
 import { SOFTWARE_WIDGETS } from './ai-software';
 import { OS_WIDGETS } from './os';
@@ -62,6 +63,7 @@ const WIDGETS: Record<string, Widget> = {
   ...FIETS_WIDGETS,
   ...GROEI_WIDGETS,
   ...VORM_WIDGETS,
+  ...GEWICHT_WIDGETS,
   ...VERHAAL_AI_WIDGETS,
   ...OMJEHEEN_WIDGETS,
   ...SOFTWARE_WIDGETS,

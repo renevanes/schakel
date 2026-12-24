@@ -444,13 +444,6 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     uitwerking: ['Eén robot doet 60 pogingen per uur. 60 × 4000 = 240000 pogingen. Een echte robot zou daar jaren over doen, en vaak kapotgaan. De getallen zijn een voorbeeld.', 'One robot makes 60 attempts per hour. 60 × 4000 = 240000 attempts. A real robot would need years for that, and would often break. The numbers are an example.'],
   },
   /* ---------- AI van binnen (keuze Rene, 21 dec 2026) ---------- */
-  'ai-binnen/17-1': {
-    titel: ['Hoe fout is fout?', 'How wrong is wrong?'],
-    vraag: ['Een netwerk voorspelt 7, maar het goede antwoord is 10. De fout meet je als het verschil keer zichzelf. Hoe groot is de fout?', 'A network predicts 7, but the right answer is 10. You measure the error as the difference times itself. How big is the error?'],
-    antwoord: 9,
-    hints: [['Hoeveel zit het netwerk ernaast?', 'How far off is the network?'], ['Het verschil is 3. Doe 3 keer 3.', 'The difference is 3. Do 3 times 3.']],
-    uitwerking: ['Het verschil is 10 − 7 = 3, en 3 × 3 = 9. Door te kwadrateren telt een grote fout veel zwaarder dan een kleine: 2 ernaast geeft 4, maar 6 ernaast al 36.', 'The difference is 10 − 7 = 3, and 3 × 3 = 9. By squaring, a big error counts much more heavily than a small one: 2 off gives 4, but 6 off already 36.'],
-  },
   'ai-binnen/17-2': {
     titel: ['Een tabel vol woorden', 'A table full of words'],
     vraag: ['Een taalmodel kent 50 000 stukjes tekst, en geeft elk stukje een rij van 1000 getallen. Hoeveel miljoen getallen staan er in die tabel?', 'A language model knows 50,000 pieces of text, and gives each piece a row of 1000 numbers. How many million numbers are in that table?'],

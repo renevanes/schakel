@@ -75,7 +75,9 @@ export const SOFTWARE_PARTS: typeof AI_PARTS = [
   { title: ['Besturingssysteem van binnen', 'Inside the operating system'], sub: ['Op Technisch niveau: systeemaanroepen, beurten verdelen, geheugen in pagina’s, bestanden, onderdelen aansturen en programma’s afschermen', 'At Technical level: system calls, sharing turns, memory in pages, files, driving the parts and shielding programs'], first: 'ai-os-apps-vragen-het-systeem' },
 ];
 export const AI_TECH_PARTS: typeof AI_PARTS = [
-  { title: ['Leren van dichtbij', 'Learning up close'], sub: ['Van fout en leersnelheid naar lagen, filters en terugrekenen', 'From errors and learning rates to layers, filters and backpropagation'], first: 'ai-hoe-fout-is-fout' },
+  /* Wat een gewicht doet en hoe het met de fout samenhangt, vóór het leren zelf (keuze Rene, 24 dec 2026). Met een eigen nummer, zodat de sleutels van de andere delen blijven. */
+  { title: ['Van gewicht naar fout', 'From weight to error'], sub: ['Wat een gewicht met het antwoord doet, hoe je de fout meet en welke kant een gewicht op moet', 'What a weight does to the answer, how you measure the error and which way a weight should go'], first: 'ai-van-gewicht-naar-antwoord', nr: 22 },
+  { title: ['Leren van dichtbij', 'Learning up close'], sub: ['Van de helling en de leersnelheid naar lagen, filters en terugrekenen', 'From the slope and the learning rate to layers, filters and backpropagation'], first: 'ai-bergafwaarts-lopen' },
   { title: ['Grote modellen, andere toepassingen', 'Large models, other applications'], sub: ['Rekenen met woorden, aandacht, blokken, modelgrootte, beloning en beeld', 'Calculating with words, attention, blocks, model size, reward and images'], first: 'ai-rekenen-met-woorden' },
   { title: ['De wiskunde onder AI', 'The maths under AI'], sub: ['Op Technisch niveau: rijen en tabellen, hellingen, kansen en verlies, terugrekenen, filters en aandacht', 'At Technical level: rows and tables, slopes, probabilities and loss, backpropagation, filters and attention'], first: 'ai-vak-rekenen-met-rijen-en-tabellen' },
   /* Deep dive (keuze Rene, 18 dec 2026): delen 6 tot en met 10, in ai-diep/index.ts. */
