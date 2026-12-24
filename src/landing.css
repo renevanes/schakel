@@ -126,6 +126,9 @@
 .path-card:hover, .path-card:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px #0002; }
 .path-card-art { position: relative; display: block; background: color-mix(in srgb, var(--pad) 16%, var(--surface)); padding: 10px 16px 0; border-bottom: 4px solid var(--pad); }
 .path-art { display: block; width: 100%; max-width: 320px; margin: 0 auto; height: auto; aspect-ratio: 5 / 3; }
+/* De tekening van een AI-pad kleurt het hele vak, ook in het donkere thema (ai-ingang-art.ts). */
+.path-card-art:has(> .ai-tekening) { overflow: hidden; }
+.ai-tekening { overflow: visible; }
 .path-art.beeld-schema text { font-family: var(--mono); }
 /* Zo klein is tekst in een schema niet te lezen: dan staat alleen de tekening er. */
 #paden .more-paths .path-art text { display: none; }
@@ -589,7 +592,7 @@ a.series-link { color: var(--brand); min-height: 32px; }
 .ai-ingang:is(:hover, :focus-visible) { border-color: var(--pad); }
 /* Het plaatje vult de linkerkant van de kaart, of met meer kolommen de bovenkant. De achtergrond hoort bij de tekening en blijft ook in het donkere thema licht. */
 .ai-ingang-art { align-self: stretch; position: relative; min-height: 104px; background: #f7fafb; overflow: hidden; }
-.ai-art { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: block; height: 100%; aspect-ratio: 5 / 3; overflow: visible; }
+.ai-art { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: block; height: 100%; aspect-ratio: 5 / 3; }
 .ai-art.beeld-schema text { font-family: var(--mono); }
 .ai-ingang-tekst { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ai-ingang-tekst b { font: 700 1rem/1.25 var(--display); }

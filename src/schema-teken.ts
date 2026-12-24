@@ -18,3 +18,6 @@ export const label = (x: number, y: number, w: number, h: number, s: string, hot
 export const papier = (w: number, h: number): string => `<rect width="${w}" height="${h}" rx="4" fill="#f7fafb" stroke="none"/><path d="${
   Array.from({ length: w / 10 - 1 }, (_, i) => `M${(i + 1) * 10} 0v${h}`).join('') + Array.from({ length: h / 10 - 1 }, (_, i) => `M0 ${(i + 1) * 10}h${w}`).join('')
 }" stroke="#dde6ec" stroke-width=".5"/>`;
+/** Een schema op ruitjespapier, in de maat van de plaatjes bij paden en routes. */
+export const schemaSvg = (cls: string, body: string): string =>
+  '<svg class="' + cls + ' beeld-schema" viewBox="0 0 200 120" fill="none" stroke="#2a3946" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" font-family="monospace" aria-hidden="true" focusable="false">' + papier(200, 120) + body + '</svg>';

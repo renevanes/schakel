@@ -6,7 +6,8 @@
 import type { PadKleur } from './paths';
 import { huidigBeeld } from './beeld';
 import { PAD_SCHEMA } from './path-art-schema';
-import { papier } from './schema-teken';
+import { schemaSvg } from './schema-teken';
+import { aiPadArt, isAiPad, type AiPad } from './ai-ingang-art';
 
 const leds = (xs: number[], y: number, colors: string[]): string => xs.map((x, i) =>
   '<g class="glow" style="animation-delay:' + (i * 0.35).toFixed(2) + 's"><circle cx="' + x + '" cy="' + y + '" r="9" fill="' + colors[i % colors.length] + '" opacity=".28"/><circle cx="' + x + '" cy="' + y + '" r="5" fill="' + colors[i % colors.length] + '"/></g>').join('');
@@ -17,7 +18,7 @@ const holes = (x0: number, y0: number, cols: number, rows: number, step = 8): st
   return s;
 };
 
-const ART: Record<Exclude<PadKleur, 'maken'>, string> = {
+const ART: Record<Exclude<PadKleur, 'maken' | AiPad>, string> = {
   /* Een prikbord met blokjes, draadjes en een rij brandende lampjes. */
   computer:
     '<rect x="14" y="22" width="172" height="86" rx="8" fill="#efe9dc" stroke="#cfc6b3"/>' +
@@ -65,51 +66,6 @@ const ART: Record<Exclude<PadKleur, 'maken'>, string> = {
     '<rect x="140" y="18" width="46" height="92" rx="8" fill="#22262b"/><rect x="145" y="26" width="36" height="72" rx="3" fill="#e6f4f3"/>' +
     '<rect x="150" y="34" width="26" height="6" rx="2" fill="#b9c4c6"/><rect x="150" y="46" width="18" height="5" rx="2" fill="#b9c4c6"/>' +
     '<rect x="150" y="74" width="26" height="14" rx="4" fill="#2f9e57"/>' + leds([163], 60, ['#ffc23a']),
-  /* Een klein netwerk van neuronen: drie ingangen, twee lagen en één uitgang die gloeit, met een tekstballon. */
-  ai:
-    '<rect x="128" y="10" width="62" height="34" rx="10" fill="#e6f4f3" stroke="#0f7c86" stroke-width="2"/><path d="M140 44l-6 10 14-10" fill="#e6f4f3" stroke="#0f7c86" stroke-width="2" stroke-linejoin="round"/>' +
-    '<path d="M138 22h40M138 32h26" stroke="#0f7c86" stroke-width="3" stroke-linecap="round"/>' +
-    '<g stroke="#9aa7b3" stroke-width="1.6" opacity=".8">' + [40, 70, 100].flatMap((y1) => [52, 88].map((y2) => '<path d="M30 ' + y1 + 'L80 ' + y2 + '"/>')).join('') + [52, 88].map((y) => '<path d="M80 ' + y + 'L130 70"/>').join('') + '</g>' +
-    [40, 70, 100].map((y) => '<circle cx="30" cy="' + y + '" r="9" fill="#2b3640"/>').join('') + [52, 88].map((y) => '<circle cx="80" cy="' + y + '" r="10" fill="#0f7c86"/>').join('') +
-    leds([130], 70, ['#ffc23a']),
-  /* AI goed gebruiken: een chatvenster met een vraag, een antwoord met vinkje en een vergrootglas. */
-  'ai-gebruiken':
-    '<rect x="18" y="14" width="120" height="92" rx="10" fill="#f6eff9" stroke="#8a4b9e" stroke-width="2"/>' +
-    '<rect x="62" y="26" width="66" height="16" rx="8" fill="#8a4b9e"/><rect x="28" y="50" width="84" height="14" rx="7" fill="#e5d3ec"/><rect x="28" y="70" width="60" height="14" rx="7" fill="#e5d3ec"/>' +
-    '<circle cx="112" cy="88" r="11" fill="#2f9e57"/><path d="M106 88l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<circle cx="168" cy="62" r="20" fill="none" stroke="#2b3640" stroke-width="5"/><path d="M182 77l16 16" stroke="#2b3640" stroke-width="7" stroke-linecap="round"/>' +
-    leds([168], 62, ['#ffc23a']),
-  /* AI in je werk: een werktas met een chatballon erboven. */
-  'ai-werk':
-    '<rect x="40" y="52" width="110" height="62" rx="8" fill="#e6f0f6" stroke="#2c6e8f" stroke-width="2.5"/>' +
-    '<path d="M76 52V42a6 6 0 0 1 6-6h26a6 6 0 0 1 6 6v10M40 76h110" fill="none" stroke="#2c6e8f" stroke-width="2.5"/>' +
-    '<rect x="86" y="70" width="18" height="12" rx="2" fill="#2c6e8f"/>' +
-    '<path d="M150 14h56a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6h-34l-12 10v-10h-10a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#fff" stroke="#2b3640" stroke-width="2"/>' +
-    '<path d="M160 28h40M160 38h28" stroke="#2c6e8f" stroke-width="3" stroke-linecap="round"/>' +
-    leds([178], 33, ['#ffc23a']),
-  /* AI en de wereld: een wereldbol met een weegschaal ervoor. */
-  'ai-wereld':
-    '<circle cx="84" cy="62" r="44" fill="#fbefe8" stroke="#a0522d" stroke-width="2.5"/>' +
-    '<path d="M40 62h88M84 18c-14 12-20 27-20 44s6 32 20 44M84 18c14 12 20 27 20 44s-6 32-20 44M48 40h72M48 84h72" fill="none" stroke="#a0522d" stroke-width="1.6" opacity=".7"/>' +
-    '<path d="M168 30v66M150 104h36M140 42h56" stroke="#2b3640" stroke-width="4" stroke-linecap="round"/>' +
-    '<path d="M140 42l-12 24h24zM196 42l-12 24h24z" fill="#e8c9b8" stroke="#2b3640" stroke-width="2" stroke-linejoin="round"/>' +
-    leds([168], 30, ['#ffc23a']),
-  /* AI van binnen: een rooster van getallen tussen twee lagen neuronen, met een vergrootglas. */
-  'ai-binnen':
-    '<g stroke="#9aa7b3" stroke-width="1.4" opacity=".8">' + [30, 60, 90].flatMap((y1) => [30, 60, 90].map((y2) => '<path d="M30 ' + y1 + 'L150 ' + y2 + '"/>')).join('') + '</g>' +
-    '<rect x="62" y="22" width="56" height="76" rx="6" fill="#eef6f8" stroke="#155e75" stroke-width="2"/>' +
-    ['0,4', '-1,2', '0,9', '2,1', '-0,3', '1,7'].map((v, i) => '<text x="90" y="' + (38 + i * 11) + '" text-anchor="middle" font-size="9" font-family="monospace" fill="#155e75">' + v + '</text>').join('') +
-    [30, 60, 90].map((y) => '<circle cx="30" cy="' + y + '" r="9" fill="#2b3640"/>').join('') + [30, 60, 90].map((y) => '<circle cx="150" cy="' + y + '" r="9" fill="#155e75"/>').join('') +
-    '<circle cx="168" cy="92" r="16" fill="none" stroke="#2b3640" stroke-width="4"/><path d="M180 104l12 12" stroke="#2b3640" stroke-width="6" stroke-linecap="round"/>' +
-    leds([150], 30, ['#ffc23a']),
-  /* AI bouwen en inzetten: een chatvenster met een tandwiel, een moersleutel en een vinkje. */
-  'ai-bouwen':
-    '<rect x="20" y="16" width="110" height="88" rx="10" fill="#f1f7f3" stroke="#2d7a4f" stroke-width="2"/><rect x="20" y="16" width="110" height="16" rx="8" fill="#2d7a4f"/>' +
-    '<rect x="32" y="42" width="62" height="12" rx="6" fill="#d5e9dc"/><rect x="56" y="62" width="62" height="12" rx="6" fill="#2d7a4f"/><rect x="32" y="82" width="46" height="12" rx="6" fill="#d5e9dc"/>' +
-    '<circle cx="160" cy="44" r="18" fill="#2b3640"/><circle cx="160" cy="44" r="7" fill="#f1f7f3"/>' +
-    [0, 45, 90, 135, 180, 225, 270, 315].map((a) => '<rect x="156" y="20" width="8" height="8" rx="1" fill="#2b3640" transform="rotate(' + a + ' 160 44)"/>').join('') +
-    '<path d="M146 106l28-28" stroke="#c4501b" stroke-width="7" stroke-linecap="round"/><circle cx="178" cy="74" r="8" fill="none" stroke="#c4501b" stroke-width="5"/>' +
-    '<circle cx="118" cy="98" r="11" fill="#2f9e57"/><path d="M112 98l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
   /* Een open pc-kast met moederbord, geheugenlatjes, een koeler en een schroevendraaier. */
   samenstellen:
     '<rect x="30" y="12" width="96" height="100" rx="6" fill="#2b3640"/><rect x="38" y="20" width="80" height="84" rx="3" fill="#1f5c45"/>' +
@@ -170,8 +126,7 @@ export const pathArt = (key: PadKleur): string => {
   const k = key === 'maken' ? 'programmeren' : key, schema = huidigBeeld() === 'schema' ? PAD_SCHEMA[k] : undefined;
   /* Technisch tekent een schema (path-art-schema.ts); Speels en Helder tonen allebei dit tafereel. Zie beeld.ts. */
   if (schema) return schemaSvg('path-art', schema());
+  /* De AI-paden tonen dezelfde tekening als de ingangen op Start. */
+  if (isAiPad(k)) return aiPadArt(k, 'path-art');
   return '<svg class="path-art" viewBox="0 0 200 120" aria-hidden="true" focusable="false">' + ART[k] + '</svg>';
 };
-/** Een schema op ruitjespapier, in de maat van de plaatjes bij paden en routes. */
-export const schemaSvg = (cls: string, body: string): string =>
-  '<svg class="' + cls + ' beeld-schema" viewBox="0 0 200 120" fill="none" stroke="#2a3946" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" font-family="monospace" aria-hidden="true" focusable="false">' + papier(200, 120) + body + '</svg>';

@@ -6,7 +6,7 @@
  */
 
 import { huidigBeeld } from './beeld';
-import { schemaSvg } from './path-art';
+import { schemaSvg } from './schema-teken';
 import { ROUTE_SCHEMA } from './path-art-schema';
 
 const glow = (x: number, y: number, c: string, i = 0): string =>

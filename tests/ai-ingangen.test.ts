@@ -5,6 +5,7 @@ import { PATHS, pathTabs } from '../src/paths';
 import { routeOf } from '../src/content/leerroutes';
 import { aiIngangArt } from '../src/ai-ingang-art';
 import { BEELDEN } from '../src/beeld';
+import { pathArt } from '../src/path-art';
 
 /** Alles over AI op Start (keuze Rene, 21 dec 2026): zes ingangen die elk naar bestaande lessen wijzen. */
 describe('Alles over AI', () => {
@@ -31,5 +32,10 @@ describe('Alles over AI', () => {
       for (const svg of svgs) { expect(svg).toContain('aria-hidden="true"'); expect(svg, i.key).not.toMatch(/undefined|NaN|<image|href=/); }
       expect(aiIngangArt(i, 'speels'), i.key).not.toContain('<text');
     }
+  });
+
+  it('toont op de padkaart van een AI-pad dezelfde tekening als op Start', () => {
+    const inhoud = (svg: string): string => svg.replace(/^<svg[^>]*>/, '');
+    for (const i of AI_INGANGEN) expect(inhoud(pathArt(i.pad)), i.key).toBe(inhoud(aiIngangArt(i)));
   });
 });
