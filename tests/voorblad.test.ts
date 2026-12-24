@@ -21,14 +21,14 @@ describe('het voorblad van een les (Rene, 14 dec 2026)', () => {
       for (const line of src(f).split('\n').filter((l) => /class="badge[ "]/.test(l))) expect(line, f).toContain('tipAttrs(');
     expect(src('visuals.ts').match(/class="badge[ "']/g)).toHaveLength(1);
   });
-  it('toont moeilijkheid als meter, niet als het trapje van het knopje Uitleg', () => {
+  it('toont moeilijkheid als meter, niet als het icoon van het knopje Uitleg', () => {
     expect(fn('visuals.ts', 'export function levelGauge')).toContain('class="gauge"');
     for (const f of ['visuals.ts', 'exercises.ts']) expect(src(f), f).not.toContain('class="lvl"');
   });
-  it('heeft een niveaulabel met hetzelfde trapje als bovenin, aan te tikken voor uitleg', () => {
+  it('heeft een niveaulabel met hetzelfde icoon als bovenin, aan te tikken voor uitleg', () => {
     const pill = fn('levels.ts', 'export function levelPill');
     expect(pill).toContain('<button type="button" class="pill level-pill"');
-    expect(pill).toContain('levelBars(l)');
+    expect(pill).toContain('levelIcon(l)');
     expect(pill).toContain('tipAttrs(');
   });
   it('zet Start de les en Meer in één lage balk onderin', () => {

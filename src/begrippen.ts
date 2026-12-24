@@ -25,7 +25,7 @@ import { alsUitstap, anderPad } from './uitstapjes';
 import { kruimelTekst, thuisVan } from './les-plek';
 import { artThumb, termArt, termSvg } from './term-art';
 import { buildThumb, codeThumb, kijkThumb } from './item-art';
-import { LEVELS, levelBars } from './levels';
+import { LEVELS, levelIcon } from './levels';
 import { $, C, icon as pathIcon, linkTerms, view } from './shared';
 import { les } from './les-laden';
 import { activeRouteSlugs, homeOf, kijkLesson } from './paths';
@@ -47,8 +47,8 @@ const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', 
 /** Waar een les staat, zoals boven de titel van de les: pad › hoofdstuk. */
 const plekVan = (slug: string): string => { const th = thuisVan(C, slug); return th ? kruimelTekst(th) : ''; };
 const lessonLink = (L: Lesson, cls = 'term-les'): string => '<a class="' + cls + '" href="#les-' + L.id + '">' + icon('wrench') + L.title + '</a>';
-/** Het labeltje Met vakwoorden of Technisch: hetzelfde trapje als het niveauknopje in de les. */
-const levelTag = (S: TermSpot): string => (S.level ? '<span class="term-lvl lvl-' + S.level + '">' + levelBars(S.level) + LEVELS.find((x) => x.key === S.level)!.short + '</span>' : '');
+/** Het labeltje Met vakwoorden of Technisch: hetzelfde icoon als op het niveauknopje in de les. */
+const levelTag = (S: TermSpot): string => (S.level ? '<span class="term-lvl lvl-' + S.level + '">' + levelIcon(S.level) + LEVELS.find((x) => x.key === S.level)!.short + '</span>' : '');
 /** Het plaatje van een les: dezelfde tekening als op de padpagina. */
 const spotThumb = (S: TermSpot): string => { const fb = pathIcon(S.icon ?? 'story'); return S.lesson ? buildThumb(S.lesson) : S.code ? codeThumb(S.code, fb) : kijkThumb(S.slug, fb); };
 /** Een les als rij: plaatje, lesnaam met hoofdstuk eronder, en rechts het niveaulabel. */

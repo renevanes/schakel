@@ -536,7 +536,7 @@ p.q { font: 600 1.125rem var(--display); margin: 0; }
 .badge svg { width: 18px; height: 18px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .badge span:empty { display: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* Moeilijkheid als meter (levelGauge): bewust anders dan het trapje van het knopje Uitleg. */
+/* Moeilijkheid als meter (levelGauge): bewust anders dan het icoon van het knopje Uitleg. */
 .gauge { flex: none; }
 .badge svg.gauge, .legend svg.gauge { width: 22px; height: 14px; }
 .badge .gauge path, .pill .gauge path, .legend .gauge path { stroke: var(--line); stroke-width: 3.4; stroke-linecap: round; fill: none; }
@@ -546,7 +546,7 @@ p.q { font: 600 1.125rem var(--display); margin: 0; }
 .gauge circle { fill: var(--ink); stroke: none; }
 .pill .gauge { width: 18px; height: 12px; vertical-align: -1px; }
 .level-pill { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; }
-.level-pill .level-bars { width: 14px; height: 14px; color: var(--brand); }
+.level-pill .level-ic { width: 17px; height: 17px; color: var(--brand); }
 .path .badges { margin-top: 4px; }
 .path .badge { padding: 2px 8px; font-size: 0.75rem; background: var(--surface); }
 .path .badge svg { width: 15px; height: 15px; }
@@ -1063,7 +1063,7 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 /* Het knopje Uitleg bovenaan elke les, met een menu van drie standen */
 .level-switch { position: relative; flex: none; margin-left: auto; }
 .level-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 700 0.875rem var(--body); cursor: pointer; }
-.level-btn .level-bars { width: 20px; height: 20px; color: var(--brand); }
+.level-btn .level-ic { width: 20px; height: 20px; color: var(--brand); }
 .level-btn[aria-expanded="true"] { border-color: var(--brand); background: var(--hl-soft); }
 .level-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: min(320px, calc(100vw - 24px)); display: grid; gap: 6px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
 .level-menu[hidden] { display: none; }
@@ -1237,7 +1237,9 @@ body.lesmodus .head, body.lesmodus .dock { display: none; }
 .les-tool:focus-visible, .les-tools .level-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
 .les-tools .level-switch { margin-left: 0; }
 .les-tools .level-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.les-tools .level-btn .level-bars { width: 19px; height: 19px; }
+.les-tools .level-btn .level-ic { width: 22px; height: 22px; margin: 0; }
+/* Is er plaats, dan staat de naam van het gekozen niveau naast het icoon (wens Rene, 24 dec 2026). */
+@media (min-width: 760px) { .les-tools .level-btn { display: inline-flex; width: auto; padding: 0 12px 0 9px; border-radius: 99px; } .les-tools .level-btn span { position: static; width: auto; height: auto; overflow: visible; clip: auto; color: var(--ink); } }
 .display-switch { position: relative; flex: none; }
 .les-tool[data-display-open][aria-expanded="true"] { border-color: var(--brand); background: var(--hl-soft); }
 .display-row { display: grid; gap: 4px; margin: 0 4px; }
@@ -1247,7 +1249,7 @@ body.lesmodus .head, body.lesmodus .dock { display: none; }
 .les-tool-say { position: absolute; right: 0; top: calc(100% + 4px); z-index: 9; padding: 6px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font: 700 0.8125rem var(--body); opacity: 0; pointer-events: none; transition: opacity .2s; }
 .les-tool-say:empty { display: none; }
 .les-tool-say.show { opacity: 1; }
-@media (max-width: 400px) { .lestop-row { gap: 6px; } .les-tools { gap: 4px; } .les-tool, .les-tools .level-btn, .les-close { width: 34px; height: 34px; } .les-tool .ic, .les-tools .level-btn .level-bars { width: 17px; height: 17px; } }
+@media (max-width: 400px) { .lestop-row { gap: 6px; } .les-tools { gap: 4px; } .les-tool, .les-tools .level-btn, .les-close { width: 34px; height: 34px; } .les-tool .ic { width: 17px; height: 17px; } .les-tools .level-btn .level-ic { width: 20px; height: 20px; } }
 @media (max-width: 360px) { .les-title { display: none; } }
 /* Delen, zoeken en account in de lesbalk: vanaf 600 px los in de rij, daaronder achter het Meer-knopje (⋯). */
 a.les-tool { text-decoration: none; }
@@ -1525,7 +1527,7 @@ fieldset.field-group .check { font-weight: 400; }
 .term-row .lthumb.wide { width: 72px; height: 40px; }
 .term-row.main .lthumb.wide { width: 104px; height: 56px; }
 .term-lvl { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; justify-self: end; border: 1px solid currentColor; }
-.term-lvl .level-bars { width: 14px; height: 14px; }
+.term-lvl .level-ic { width: 16px; height: 16px; }
 .term-lvl.lvl-bouwer { color: var(--brand); background: color-mix(in srgb, var(--brand) 12%, var(--surface)); }
 .term-lvl.lvl-maker { color: var(--min); background: color-mix(in srgb, var(--min) 12%, var(--surface)); }
 .note .term-lvl { margin-left: 4px; vertical-align: 1px; }

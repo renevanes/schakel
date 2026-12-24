@@ -43,6 +43,10 @@ const P: Record<string, string> = {
   screen: 'M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 20h6M12 16v4',
   book: 'M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4',
   chat: 'M4 5h16v11H9l-5 4z',
+  /* De drie niveaus van uitleg (levels.ts): gewoon praten, een open boek vol vakwoorden, en een tandwiel. */
+  gewoon: 'M4 4h16v13H11l-5 4v-4H4zM9 8.5h.01M15 8.5h.01M8.5 11.5a4.2 4.2 0 0 0 7 0',
+  vakboek: 'M12 6.5C10 4.8 7 4.3 3 4.5v14c4-.2 7 .3 9 2 2-1.7 5-2.2 9-2v-14c-4-.2-7 .3-9 2zM12 6.5v14M6 9c1.2 0 2.2.2 3 .5M6 13c1.2 0 2.2.2 3 .5M18 9c-1.2 0-2.2.2-3 .5M18 13c-1.2 0-2.2.2-3 .5',
+  tandwiel: 'M10.4 5.2L10.5 2.3L13.5 2.3L13.6 5.2L15.7 6.1L17.8 4.1L19.9 6.2L17.9 8.3L18.8 10.4L21.7 10.5L21.7 13.5L18.8 13.6L17.9 15.7L19.9 17.8L17.8 19.9L15.7 17.9L13.6 18.8L13.5 21.7L10.5 21.7L10.4 18.8L8.3 17.9L6.2 19.9L4.1 17.8L6.1 15.7L5.2 13.6L2.3 13.5L2.3 10.5L5.2 10.4L6.1 8.3L4.1 6.2L6.2 4.1L8.3 6.1zM12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
   /* Een vraag met antwoorden: twee rondjes met een regel, zoals de antwoordknoppen. */
   quiz: 'M4 4h16v16H4zM8.5 9m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M12 9h5M8.5 15m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M12 15h5',
   question: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9.6 9a2.5 2.5 0 1 1 4.1 2c-1 .7-1.7 1.2-1.7 2.5M12 17h.01',

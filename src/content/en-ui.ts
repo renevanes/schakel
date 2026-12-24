@@ -2431,7 +2431,7 @@ export const ui: Record<string, string> = {
   "Hoe wil je de uitleg?": "How would you like it explained?",
   "Wissel zo vaak als je wilt. Deze les onthoudt je keuze.": "Switch as often as you like. This lesson remembers your choice.",
   "Zeg het makkelijker": "Say it more simply",
-  "Wissel met het trapje bovenaan, zo vaak als je wilt.": "Switch with the steps button at the top, as often as you like.",
+  "Wissel met hetzelfde icoon bovenaan de les, zo vaak als je wilt.": "Switch with the same icon at the top of the lesson, as often as you like.",
   "wissel in elke les": "switch in any lesson",
   "Hoe klinkt de uitleg?": "How should it be explained?",
   "Kies hoe Schakel tegen je praat. De lessen, het bouwen en het nakijken blijven hetzelfde; alleen de uitleg verandert. Er is geen goed of fout: kies wat prettig leest.": "Choose how Schakel talks to you. The lessons, the building and the checking stay the same; only the explanations change. There is no right or wrong: pick what reads well for you.",

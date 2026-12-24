@@ -101,7 +101,7 @@ const tool = (name: string, label: string, attrs: string): string =>
 
 /**
  * De balk bovenin het lesscherm: sluiten, de titel en een vaste rij icoontjes die in elke les terugkomt:
- * uitlegniveau (trapje), weergave en taal (half licht, half donker), vraag het Sam (?), voorlezen,
+ * uitlegniveau (het icoon van je keuze), weergave en taal (half licht, half donker), vraag het Sam (?), voorlezen,
  * zoeken (begrippen in de les, en lessen, theorie en onderdelen), en dan deze stap delen, taal en je account, zoals in de kop.
  * Het hoofdmenu is in een les weg. Onder 600 px breed staan delen, taal en account achter een Meer-knopje (⋯), zodat de rij op 320 px past (keuzes Rene, 14 dec 2026).
  */
