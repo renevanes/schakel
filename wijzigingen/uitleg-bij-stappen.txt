@@ -1,1 +1,0 @@
-Bij elke stap in de bouwlessen en codelessen staat nu een langere uitleg: waarom je dit doet en wat er dan gebeurt. Bouw of programmeer je op het scherm, dan staat die uitleg meteen onder de opdracht.
