@@ -2,6 +2,7 @@ import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, useLessonLinks
 import { lesBronnen } from './bronnen-link';
 import { alsoInNote } from './komt-ook-voor';
 import { klaarScreen } from './klaar';
+import { verderKijken } from './verder-kijken';
 import { markLooked, markViewed, plekEinde, questionCounts, viewSummary } from './lesson-progress';
 import { artTeaser, mountArtTeaser } from './lesson-teaser';
 /**
@@ -535,7 +536,7 @@ export function renderCodeLesson(slug: string): void {
     view.querySelectorAll<HTMLElement>('.code-phase').forEach((x) => { x.hidden = x.dataset.phase !== k; });
     if (k === 'test') check();
     if (k === 'extra') {
-      more.innerHTML = linkTerms(klaarScreen(L.slug, w(L.title), w(lv?.learn ?? L.learn), solved ? 0 : -1, true, plekKop(plek, false))) + plekEinde(plek) + (quiz.length ? reviewSlot() : '') + linkTerms(verderHtml(L, lv, solved, level));
+      more.innerHTML = linkTerms(klaarScreen(L.slug, w(L.title), w(lv?.learn ?? L.learn), solved ? 0 : -1, true, plekKop(plek, false))) + plekEinde(plek) + verderKijken(L.slug) + (quiz.length ? reviewSlot() : '') + linkTerms(verderHtml(L, lv, solved, level));
       if (quiz.length) mountReview(more.querySelector<HTMLElement>('[data-lesson-review]')!, questionBank, quiz, { offerFirst: true, autoRetry: true });
     }
     if (k !== 'probeer') bench.stop();

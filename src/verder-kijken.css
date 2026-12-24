@@ -1,0 +1,9 @@
+/* Drie verwante lessen aan het eind van een les en bij een begrip. */
+.verder-kijken h3 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.verder-kijken .lesson-rows { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) {
+  .verder-kijken .lesson-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .verder-kijken .lesson-row { flex-direction: column; }
+  .verder-kijken .lesson-row .lthumb { width: 100%; }
+  .verder-kijken .lr-t { width: 100%; flex: none; }
+}

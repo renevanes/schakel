@@ -108,6 +108,18 @@ export function termSpots(content: Content, modules: TheoryModule[], lang: Lang,
   return { home, all };
 }
 
+/**
+ * Drie lessen om verder te kijken bij een begrip: eerst lessen met het begrip in de titel, dan lessen waar het in het doel staat,
+ * dan waar het in de gewone tekst staat, en zo veel mogelijk elk uit een ander pad. De les die het begrip uitlegt staat er al boven.
+ */
+export function termVerder(spots: TermSpots, id: string, content: Content, lang: Lang, doel: (slug: string) => string, max = 3): string[] {
+  const home = spots.home.get(id)?.slug, lijst = (spots.all.get(id) ?? []).filter((s) => !s.level && s.slug !== home);
+  const punt = (s: TermSpot): number => (inTitle(id, s.title, content, lang) ? 2 : 0) + (inTitle(id, doel(s.slug), content, lang) ? 1 : 0);
+  const rij = lijst.map((s) => ({ s, p: punt(s) })).sort((a, b) => b.p - a.p), out: TermSpot[] = [];
+  for (const nieuwPad of [true, false]) for (const { s } of rij) if (out.length < max && !out.includes(s) && !(nieuwPad && out.some((x) => x.path === s.path))) out.push(s);
+  return out.map((s) => s.slug);
+}
+
 /** Per les de begrippen in de gewone tekst (niet alleen in Met vakwoorden of Technisch). */
 export function lessonTerms(spots: TermSpots): Map<string, string[]> {
   const out = new Map<string, string[]>();

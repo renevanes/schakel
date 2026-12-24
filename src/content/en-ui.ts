@@ -4789,4 +4789,5 @@ export const ui: Record<string, string> = {
   "Wat wil je weten?": "What do you want to know?",
   "Schrijf een programma voor een bordje en zie meteen wat het doet": "Write a program for a board and see right away what it does",
   "Programmeer een robotauto die over je scherm rijdt": "Program a robot car that drives across your screen",
+  "Verder kijken": "Explore further",
 };
