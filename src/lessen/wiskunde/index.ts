@@ -3,7 +3,8 @@ import { LESSEN as VERHOUDINGEN } from './verhoudingen';
 import { LESSEN as MACHTEN } from './machten';
 import { LESSEN as GRAFIEKEN } from './grafieken';
 import { LESSEN as KANS } from './kans';
+import { LESSEN as ACHTER_AI } from './achter-ai';
 import type { Les } from '../les';
 
-export { VERHOUDINGEN, MACHTEN, GRAFIEKEN, KANS };
-export const WISKUNDE_LESSEN: Les[] = [...VERHOUDINGEN, ...MACHTEN, ...GRAFIEKEN, ...KANS];
+export { VERHOUDINGEN, MACHTEN, GRAFIEKEN, KANS, ACHTER_AI };
+export const WISKUNDE_LESSEN: Les[] = [...VERHOUDINGEN, ...MACHTEN, ...GRAFIEKEN, ...KANS, ...ACHTER_AI];
