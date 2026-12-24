@@ -149,6 +149,7 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   '13-8': 'mediawijsheid google-ranking ap-cookies',
   '13-4': 'submarine-map antennebureau intronetworks',
   '13-10': 'cbs-datacenters google-pue iea-ai',
+  '13-14': 'hpbn intronetworks bufferbloat',
   '13-5': 'sre-book cloudflare-learning',
   '13-7': 'intronetworks rfc-ip rfc-tcp',
   '13-9': 'intronetworks antennebureau shannon',
@@ -211,6 +212,7 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   '46-3': 'openstax-algebra openstax-statistics cleveland-mcgill',
   '46-4': 'openstax-statistics literary-digest matthews-ooievaars',
   '46-5': 'nielsen openstax-algebra',
+  '46-6': 'openstax-precalculus openstax-algebra',
 });
 
 /** Bronnen bij één les: een onderzoek dat de les noemt, of de afspraak, meting of maker waar de les over gaat. */
@@ -432,6 +434,7 @@ export const LES_BRONNEN: Record<string, string[]> = lijst({
   'pc-twee-keer-zoveel': 'wiki-amdahl',
   'wis-wat-een-kans-is': 'monte-carlo-1913',
   'wis-ai-verrassing-als-getal': 'shannon',
+  'wis-diepte-op-een-plat-scherm': 'scratchapixel',
   'wis-steekproef': 'literary-digest',
   'wis-test-die-het-mis-heeft': 'rivm-borstkanker',
   'wis-verband-of-toeval': 'matthews-ooievaars',

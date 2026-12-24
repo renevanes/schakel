@@ -597,6 +597,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['2 tot de macht 3 is 2 × 2 × 2.', '2 to the power 3 is 2 × 2 × 2.'], ['Is het kleiner dan 33, dan is dat al de rest.', 'If it is smaller than 33, that is already the remainder.']],
     uitwerking: ['2 × 2 × 2 = 8, en 8 is kleiner dan 33, dus de rest is 8. Alleen wie de geheime sleutel 7 heeft, rekent 8 tot de macht 7 met rest uit en krijgt weer 2.', '2 × 2 × 2 = 8, and 8 is smaller than 33, so the remainder is 8. Only someone with the secret key 7 works out 8 to the power 7 with remainder and gets 2 back.'],
   },
+  'netwerk/13-14': {
+    titel: ["De film en de file", "The film and the jam"],
+    vraag: ["Je kijkt een film die 6 megabit per seconde nodig heeft. Er is al 90 megabit voorraad binnen. Door drukte komt er nu nog maar 3 megabit per seconde bij. Na hoeveel seconden hapert het beeld?", "You are watching a film that needs 6 megabits per second. There are already 90 megabits in supply. Because it is busy only 3 megabits per second now come in. After how many seconds does the picture stutter?"],
+    antwoord: 30, eenheid: ["seconden", "seconds"],
+    hints: [["Reken eerst uit hoeveel de voorraad elke seconde kleiner wordt.", "First work out how much smaller the supply gets every second."], ["Er gaat 6 uit en er komt 3 bij.", "6 goes out and 3 comes in."]],
+    uitwerking: ["De voorraad krimpt met 6 − 3 = 3 megabit per seconde, en 90 ÷ 3 = 30 seconden. Een slimme speler wacht daar niet op: hij vraagt op tijd om een beeld dat maar 3 megabit nodig heeft, en dan hapert er niets.", "The supply shrinks by 6 − 3 = 3 megabits per second, and 90 ÷ 3 = 30 seconds. A clever player does not wait for that: in good time it asks for a picture that needs only 3 megabits, and then nothing stutters."],
+  },
   'netwerk/13-4': {
     titel: ['Licht onder de oceaan', 'Light under the ocean'],
     vraag: ['Licht in glasvezel gaat 200 kilometer per milliseconde. De zeekabel van Nederland naar Amerika is 6000 kilometer lang. Hoeveel milliseconden is een berichtje onderweg?', 'Light in fibre travels 200 kilometres per millisecond. The sea cable from Europe to America is 6000 kilometres long. How many milliseconds is a message on its way?'],
@@ -969,6 +976,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     antwoord: 36, eenheid: ['megabyte', 'megabytes'],
     hints: [['Hoeveel pixels zijn het samen? En 24 bits is hoeveel bytes?', 'How many pixels is that in total? And 24 bits is how many bytes?'], ['4000 × 3000 = 12 miljoen pixels, elk 3 bytes.', '4000 × 3000 = 12 million pixels, each 3 bytes.']],
     uitwerking: ['4000 × 3000 = 12 miljoen pixels. 24 bits is 3 bytes, dus 12 miljoen × 3 = 36 miljoen bytes: 36 megabyte. Een foto op je telefoon is meestal maar een paar megabyte, omdat hij slim wordt ingepakt.', '4000 × 3000 = 12 million pixels. 24 bits is 3 bytes, so 12 million × 3 = 36 million bytes: 36 megabytes. A photo on your phone is usually only a few megabytes, because it is cleverly compressed.'],
+  },
+  'wiskunde/46-6': {
+    titel: ["De drone naar huis", "The drone goes home"],
+    vraag: ["Een drone hangt op plek (3, 2) en zijn laadplek ligt op (12, 14). De getallen zijn meters. Hij vliegt 3 meter per seconde, in een rechte lijn. Hoeveel seconden doet hij erover?", "A drone hovers at place (3, 2) and its charging spot is at (12, 14). The numbers are metres. It flies 3 metres per second, in a straight line. How many seconds does it take?"],
+    antwoord: 5, eenheid: ["seconden", "seconds"],
+    hints: [["Kijk eerst hoeveel het opzij en omhoog verschilt: 9 en 12.", "First see how much it differs across and up: 9 and 12."], ["De rechte afstand volgt uit 9 × 9 + 12 × 12 = 225.", "The straight distance follows from 9 × 9 + 12 × 12 = 225."]],
+    uitwerking: ["9 × 9 + 12 × 12 = 81 + 144 = 225, en 15 × 15 is 225. De drone is dus 15 meter ver. Met 3 meter per seconde duurt dat 15 ÷ 3 = 5 seconden. Eerst opzij en dan omhoog zou 21 meter zijn, dus 7 seconden.", "9 × 9 + 12 × 12 = 81 + 144 = 225, and 15 × 15 is 225. So the drone is 15 metres away. At 3 metres per second that takes 15 ÷ 3 = 5 seconds. First across and then up would be 21 metres, so 7 seconds."],
   },
   'wiskunde/46-5': {
     titel: ["De juiste tip", "The right tip"],

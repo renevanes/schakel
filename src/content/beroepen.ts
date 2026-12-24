@@ -54,7 +54,7 @@ export const BEROEP_PER_DEEL: Record<string, Record<string, BeroepKey[]>> = {
   energie: { '*': ['energie', 'installatie'], '42-10': ['energie'], '42-9': ['installatie'], '42-3': ['energie', 'elektronica'], '42-6': ['energie', 'installatie', 'elektronica'] },
   beveiliging: { '*': ['cyber'], '35-4': ['cyber', 'ict'], '35-5': ['cyber', 'ict'], '35-7': ['cyber', 'ict'], '35-8': ['cyber', 'ict'] },
   ruimtevaart: { '*': ['ruimtevaart'], 37: [] },
-  wiskunde: { '*': ['data-ai'], 45: [], '46-1': ['elektronica', 'installatie'], '46-2': ['ict', 'software'], '46-3': ['data-ai'], '46-4': ['data-ai', 'zorg'], '46-5': ['data-ai', 'software'] },
+  wiskunde: { '*': ['data-ai'], 45: [], '46-1': ['elektronica', 'installatie'], '46-2': ['ict', 'software'], '46-3': ['data-ai'], '46-4': ['data-ai', 'zorg'], '46-5': ['data-ai', 'software'], '46-6': ['software', 'elektronica'] },
 };
 
 /** Lessen die ook bij een ander beroep horen dan hun deel. */

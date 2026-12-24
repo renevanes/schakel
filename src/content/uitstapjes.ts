@@ -9,6 +9,22 @@ import type { Words } from './pc-lessen';
 export interface Uitstapje { from: string; card: number; to: string; p: Words }
 
 export const UITSTAPJES: Uitstapje[] = [
+  /* Wachttijd op internet (24 dec 2026). */
+  { from: 'net-heen-en-terug', card: 1, to: 'app-licht-buigt-af',
+    p: ['Waarom gaat licht in glas langzamer, en waarom blijft het in de kabel? In Hoe apparaten werken volg je een straal door een glasvezel.', 'Why does light go more slowly in glass, and why does it stay in the cable? In How devices work you follow a ray through a glass fibre.'] },
+  { from: 'net-haperen-en-opvangen', card: 3, to: 'wis-kansen-bij-elkaar',
+    p: ['Hoe reken je uit dat het honderd keer achter elkaar goed gaat? In Wiskunde achter techniek zet je kansen bij elkaar.', 'How do you work out that it goes well a hundred times in a row? In The maths behind technology you combine chances.'] },
+  { from: 'app-muziek-streamen', card: 1, to: 'net-haperen-en-opvangen',
+    p: ['Hoe groot moet zo’n voorraad zijn, en wat gebeurt er als er een pakketje kwijtraakt? In Netwerk en internet reken je het uit.', 'How large should such a supply be, and what happens if a packet gets lost? In Networks and the internet you work it out.'] },
+  /* Hoeken en afstanden (24 dec 2026). */
+  { from: 'app-gps-en-satellieten', card: 1, to: 'wis-afstand-en-plek',
+    p: ['Hoe maak je van drie afstanden één plek? In Wiskunde achter techniek teken je de cirkels en reken je het punt uit waar ze kruisen.', 'How do you turn three distances into one place? In The maths behind technology you draw the circles and work out the point where they cross.'] },
+  { from: 'verhaal-robots-waar-ben-ik', card: 1, to: 'wis-hoeken-en-draaien',
+    p: ['Hoe ver rolt een wiel, en hoeveel moet het draaien voor een bocht? In deze les reken je het uit, en zie je hoe een kleine fout groeit.', 'How far does a wheel roll, and how much must it turn for a bend? In this lesson you work it out, and see how a small error grows.'] },
+  { from: 'app-hoog-en-laag', card: 1, to: 'wis-sinus-als-wiel',
+    p: ['Waarom heeft een zuivere toon precies deze vorm? In deze les zie je dat de golf een draaiend wiel is, uitgetekend in de tijd.', 'Why does a pure tone have exactly this shape? In this lesson you see that the wave is a turning wheel, drawn out over time.'] },
+  { from: 'pc-scherm-en-videokaart', card: 1, to: 'wis-diepte-op-een-plat-scherm',
+    p: ['Wat rekent een videokaart eigenlijk uit? In deze les volg je één punt van de wereld in een spel tot op je scherm.', 'What does a graphics card actually work out? In this lesson you follow one point from the world of a game to your screen.'] },
   /* Kracht en beweging, en Licht en lenzen (24 dec 2026). */
   { from: 'app-kracht-en-massa', card: 3, to: 'ruimte-reken-het-snelheidsbudget',
     p: ['Hoeveel vaart krijgt een raket als hij gas weggooit? In Ruimtevaart reken je uit hoeveel brandstof er voor een reis nodig is.', 'How much speed does a rocket gain by throwing gas away? In Space travel you work out how much fuel a journey takes.'] },

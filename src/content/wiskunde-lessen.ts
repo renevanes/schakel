@@ -1,6 +1,6 @@
 /**
  * Pad Wiskunde achter techniek (keuze Rene, 20 dec 2026): de wiskunde die je overal in techniek tegenkomt.
- * Verhoudingen en procenten, machten en grote getallen, grafieken lezen, kans en toeval, en de wiskunde achter AI. Eén hoofdstuk met delen (WISKUNDE_PARTS), net als Energie en elektriciteit.
+ * Verhoudingen en procenten, machten en grote getallen, grafieken lezen, kans en toeval, hoeken en afstanden, en de wiskunde achter AI. Eén hoofdstuk met delen (WISKUNDE_PARTS), net als Energie en elektriciteit.
  * De rekenlessen die al in andere paden staan blijven daar, en horen via onderwerpen.ts ook bij het onderwerp Wiskunde.
  * De lessen staan per deel in src/lessen/wiskunde/; hier staan de getallen voor de proefjes (wiskunde.ts) en komen de delen samen.
  * Teksten als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
@@ -13,16 +13,17 @@ export const WISKUNDE_CHAPTER_ID = 46;
 export const WISKUNDE_CHAPTER = {
   key: String(WISKUNDE_CHAPTER_ID),
   title: ['Wiskunde achter techniek', 'The maths behind technology'] as Words,
-  sub: ['Verhoudingen en procenten, machten en grote getallen, grafieken lezen, kans en toeval, en de wiskunde achter AI', 'Ratios and percentages, powers and big numbers, reading graphs, chance and coincidence, and the maths behind AI'] as Words,
+  sub: ['Verhoudingen en procenten, machten en grote getallen, grafieken lezen, kans en toeval, hoeken en afstanden, en de wiskunde achter AI', 'Ratios and percentages, powers and big numbers, reading graphs, chance and coincidence, angles and distances, and the maths behind AI'] as Words,
   icon: 'scales',
 };
 
-/** De delen van het hoofdstuk, elk met een eigen mijlpaal op de padpagina (sleutel '46-1' tot en met '46-5'). */
+/** De delen van het hoofdstuk, elk met een eigen mijlpaal op de padpagina (sleutel '46-1' tot en met '46-6'). */
 export const WISKUNDE_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
   { title: ['Verhoudingen en procenten', 'Ratios and percentages'], sub: ['Verhouding en schaal, procenten en rendement, evenredig, omgekeerd evenredig en eenheden omrekenen', 'Ratio and scale, percentages and efficiency, proportional, inversely proportional and converting units'], first: 'wis-verhouding-en-schaal', nr: 1 },
   { title: ['Machten en grote getallen', 'Powers and big numbers'], sub: ['Machten van 2 en van 10, voorvoegsels, wetenschappelijke notatie, groeien met een vast getal en logaritmen', 'Powers of 2 and of 10, prefixes, scientific notation, growing by a fixed factor and logarithms'], first: 'wis-machten-van-twee', nr: 2 },
   { title: ['Grafieken lezen', 'Reading graphs'], sub: ['Assen en eenheden, de rechte lijn en de helling, krommen en pieken, gemiddelde en uitschieters, en grafieken die misleiden', 'Axes and units, the straight line and the slope, curves and peaks, average and outliers, and graphs that mislead'], first: 'wis-assen-en-eenheden', nr: 3 },
   { title: ['Kans en toeval', 'Chance and coincidence'], sub: ['Wat een kans is, kansen bij elkaar, een steekproef, een test die het mis heeft en het verschil tussen verband en toeval', 'What a chance is, chances combined, a sample, a test that gets it wrong and the difference between connection and coincidence'], first: 'wis-wat-een-kans-is', nr: 4 },
+  { title: ['Hoeken en afstanden', 'Angles and distances'], sub: ['Een plek als getallen, hoeken en draaien, sinus als draaiend wiel en hoe een spel diepte tekent', 'A place as numbers, angles and turning, sine as a turning wheel and how a game draws depth'], first: 'wis-afstand-en-plek', nr: 6 },
   { title: ['De wiskunde achter AI', 'The maths behind AI'], sub: ['Een formule lezen, rijen getallen als pijlen, een verandering doorgeven en verrassing als getal', 'Reading a formula, rows of numbers as arrows, passing on a change and surprise as a number'], first: 'wis-ai-formule-lezen', nr: 5 },
 ];
 

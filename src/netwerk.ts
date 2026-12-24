@@ -5,6 +5,7 @@
 import { proefSpellen } from './proef-spel';
 import { OPLICHTING_PROEVEN } from './content/oplichting-proeven';
 import { SLIM_HUIS_PROEVEN } from './content/slim-huis-proeven';
+import { WACHTTIJD_PROEVEN } from './content/wachttijd-proeven';
 import { DEVICES, MESSAGES, NET_CHAPTER, NET_LESSONS, PACKETS, PACKET_START, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from './content/netwerk-lessen';
 import type { Words } from './content/pc-lessen';
 import { adressenIn, bitsBijSnr, dbmOpAfstand, kanalenVrij, kortsteWeg, downloadSec, glasMs, satMs, slotTijd, pariteit, serversNodig, uitUren, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
@@ -55,6 +56,7 @@ function grafSvg(): string {
 const WIDGETS: Record<string, Widget> = {
   ...proefSpellen(OPLICHTING_PROEVEN),
   ...proefSpellen(SLIM_HUIS_PROEVEN),
+  ...proefSpellen(WACHTTIJD_PROEVEN),
   serieel: {
     html: () => '<div class="net-wave" data-wave aria-hidden="true"></div><div class="bitrow net-bits" data-bits></div><p class="pc-big" data-read></p><p class="pc-big net-word" data-word></p>',
     mount: (root, done) => {

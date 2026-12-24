@@ -199,6 +199,11 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  jitter: 'net-haperen-en-opvangen',
+  latency: 'net-heen-en-terug',
+  cosinus: 'wis-sinus-als-wiel',
+  coordinaten: 'wis-afstand-en-plek',
+  pythagoras: 'wis-afstand-en-plek',
   lichtbreking: 'app-licht-buigt-af',
   brandpunt: 'app-lens-en-brandpunt',
   /* Basisbegrippen die nog geen eigen uitleg hadden (24 dec 2026): vaktermen/ai-basis.ts en techniek-basis.ts. */
