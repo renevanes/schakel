@@ -4,8 +4,8 @@
  * doelen stoppen na een paar regels, zodat één lange tekst niet alle vakjes hoog maakt; de hele tekst staat in de les zelf.
  * Een nieuw soort overzicht? Zet de klasse van de lijst hieronder erbij. tests/overzicht-vakjes.test.ts bewaakt dit.
  */
-:root :is(.lesson-rows, .path, .pad-route, .path-cards, .sq-grid, .ow-grid, .ow-chs, .ai-ingangen, .tiles, .term-grid, .bron-lijst, .badge-grid, .gallery, .city, .levels, .concept-grid, .course-outline, .ml-galerij, .kit-parts, .plek-tegels, .plek-lijst, .lib-hoofdstukken) { grid-auto-rows: 1fr; }
-:root :is(.lesson-rows, .path, .pad-route, .path-cards, .sq-grid, .ow-grid, .ow-chs, .ai-ingangen, .tiles, .bron-lijst, .concept-grid, .course-outline, .plek-tegels, .plek-lijst) > li > :is(a, button):only-child { height: 100%; }
+:root :is(.lesson-rows, .path, .pad-route, .path-cards, .sq-grid, .ow-grid, .ow-chs, .ai-ingangen, .tiles, .term-grid, .bron-lijst, .badge-grid, .gallery, .city, .levels, .concept-grid, .course-outline, .ml-galerij, .kit-parts, .plek-tegels, .plek-lijst, .beeld-kaarten, .hits) { grid-auto-rows: 1fr; }
+:root :is(.lesson-rows, .path, .pad-route, .path-cards, .sq-grid, .ow-grid, .ow-chs, .ai-ingangen, .tiles, .bron-lijst, .concept-grid, .course-outline, .plek-tegels, .plek-lijst, .beeld-kaarten, .hits) > li > :is(a, button):only-child { height: 100%; }
 
 /* Een kaart in een lijst mag niet krimpen tot zijn eigen inhoud. */
 :root :is(.gallery, .city, .badge-grid) > li { align-self: stretch; }

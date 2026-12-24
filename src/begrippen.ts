@@ -3,7 +3,7 @@ import { focusTextField } from './text-focus';
  * De begrippenlijst, het scherm per begrip, de zoekfunctie en het uitlegvel dat opent als je op een woord tikt.
  * De rekenkern (welke begrippen waar staan, zoeken) staat in begrippen-core.ts.
  */
-import { didYouMean, fold, newChips, pathLessons, priorTerms, related, search, searchIndexOf, searchItems, snippet, termMap, zoekBreed, zonderVulwoorden, type HitKind, type SearchItem, type TermMap } from './begrippen-core';
+import { didYouMean, fold, newChips, pathLessons, priorTerms, related, search, searchIndexOf, searchItems, snippet, termMap, zoekBreed, zonderVulwoorden, type HitKind, type Hit, type SearchItem, type TermMap } from './begrippen-core';
 import { highlight } from './zoek-core';
 import { zoekPlekken } from './zoek-plekken';
 import { ONDERWERPEN } from './content/onderwerpen';
@@ -18,6 +18,8 @@ import { chipById } from './content/chips';
 import { chipLayers, chipLessonCard, chipPinout, chipShort, pinText } from './chip-view';
 import type { Lesson } from './content/types';
 import { lang, t } from './i18n';
+import { blader, standVan, zetStand } from './blader';
+import { itemThumb } from './pages';
 import { icon } from './icons';
 import { alsUitstap, anderPad } from './uitstapjes';
 import { kruimelTekst, thuisVan } from './les-plek';
@@ -91,25 +93,26 @@ export function renderGlossary(): void {
     '<nav class="letters" aria-label="' + t('Beginletter') + '"><button type="button" data-letter="" aria-pressed="' + (letter === '') + '">' + t('Alle') + '</button>' +
     '<button type="button" data-letter="chips" aria-pressed="' + (letter === 'chips') + '">' + icon('chip') + t('Blokjes') + '</button>' +
     letters.map((l) => '<button type="button" data-letter="' + l + '" aria-pressed="' + (letter === l) + '">' + l + '</button>').join('') + '</nav>' +
-    '<div class="term-grid" id="glist"></div><p class="note" id="gmore"></p></section>';
+    '<div id="glist"></div><p class="note" id="gmore"></p></section>';
   const input = $<HTMLInputElement>('#q');
-  const draw = (): void => {
+  const draw = (begin = true): void => {
     const q = input.value.trim();
     const shown = q ? search(items(), q, lang).filter((h) => h.kind === 'begrip').map((h) => h.key)
       : ids.filter((id) => !letter || (letter === 'chips' ? !!chipById(id) : letterOf(id) === letter));
     const fixed = q && !shown.length ? didYouMean(items(), q, lang) : null;
-    $('#glist').innerHTML = shown.length ? shown.map((id) => termTile(id, !!(q || letter))).join('') : '<p class="note">' + t('Dit woord staat er nog niet in. Probeer een ander woord.') + '</p>' + (fixed ? suggestLink(fixed) : '');
+    if (shown.length) blader($('#glist'), 'begrippen', shown, (deel) => '<div class="term-grid">' + deel.map((id) => termTile(id)).join('') + '</div>', { per: { smal: 6, midden: 12, breed: 20 }, begin });
+    else $('#glist').innerHTML = '<p class="note">' + t('Dit woord staat er nog niet in. Probeer een ander woord.') + '</p>' + (fixed ? suggestLink(fixed) : '');
     $('#gmore').innerHTML = q ? '<a href="#zoeken?q=' + encodeURIComponent(input.value.trim()) + '">' + icon('search') + t('Zoek ook in lessen, theorie en onderdelen') + '</a>' : '';
     view.querySelectorAll<HTMLElement>('[data-letter]').forEach((b) => b.setAttribute('aria-pressed', String(!q && b.dataset.letter === letter)));
   };
-  input.oninput = draw;
+  input.oninput = () => draw();
   $<HTMLFormElement>('[data-search]').onsubmit = (e) => { e.preventDefault(); if (input.value.trim()) location.hash = '#zoeken?q=' + encodeURIComponent(input.value.trim()); };
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-letter]');
     if (!b) return;
     letter = b.dataset.letter!; input.value = ''; draw();
   };
-  draw();
+  draw(false);
 }
 
 /* ================= Eén begrip ================= */
@@ -168,8 +171,8 @@ export function renderTerm(id: string): void {
 }
 
 /* ================= Zoeken ================= */
-const GROUPS: [HitKind, () => string][] = [['les', () => t('Lessen')], ['pad', () => t('Paden, hoofdstukken en routes')], ['lab', () => t('Zelf proberen')], ['begrip', () => t('Begrippen')], ['theorie', () => t('Theorie')], ['onderdeel', () => t('Onderdelen')]];
-const PER_GROUP = 6;
+const HIT_ICON: Record<HitKind, string> = { les: 'eye', pad: 'map', lab: 'wrench', begrip: 'book', theorie: 'book', onderdeel: 'chip' };
+const GROUPS: [HitKind, () => string][] = [['les', () => t('Lessen')], ['pad', () => t('Paden en hoofdstukken')], ['lab', () => t('Zelf proberen')], ['begrip', () => t('Begrippen')], ['theorie', () => t('Theorie')], ['onderdeel', () => t('Onderdelen')]];
 /** Past niet elk woord, dan zeggen we dat erbij. */
 const nietAlles = (): string => '<p class="note">' + t('Niet alle woorden passen samen. Dit komt in de buurt.') + '</p>';
 /** De lessen die bij een zoekvraag in gewone taal passen, de beste eerst. Wacht eerst op loadBouwLessen(). */
@@ -180,7 +183,6 @@ const nietsGevonden = (): string => '<p class="note">' + t('Niets gevonden. Prob
   '<div class="row">' + (buddyConfig.url && !ZONDER_DIENSTEN ? '<a class="btn" href="#chat">' + icon('question') + t('Vraag het Sam') + '</a>' : '') + '<a class="btn" href="#begrippen">' + icon('book') + t('Alle begrippen') + '</a></div>';
 export function renderSearch(): void {
   const q0 = decodeURIComponent(/[?&]q=([^&]*)/.exec(location.hash)?.[1] ?? '');
-  const open = new Set<HitKind>();
   view.innerHTML = '<section class="stack"><h1>' + t('Zoeken') + '</h1>' + searchBox(q0, t('Wat wil je weten?')) + '<div id="sresults" class="stack" aria-live="polite"></div></section>';
   const input = $<HTMLInputElement>('#q');
   const draw = (): void => {
@@ -190,20 +192,26 @@ export function renderSearch(): void {
     /* Alleen een voorstel als niets precies past: bij geen treffer, of als alles via een tikfout gevonden is. */
     const fixed = !hits.length || hits.every((h) => h.how === 'vergevend') ? didYouMean(items(), q, lang) : null;
     if (!hits.length) { $('#sresults').innerHTML = (fixed ? suggestLink(fixed) : '') + nietsGevonden(); return; }
-    $('#sresults').innerHTML = (fixed ? suggestLink(fixed) : '') + (precies ? '' : nietAlles()) + GROUPS.map(([kind, name]) => {
-      const list = hits.filter((h) => h.kind === kind);
-      if (!list.length) return '';
-      const show = open.has(kind) ? list : list.slice(0, PER_GROUP);
-      return '<section class="card stack search-group"><h2>' + name() + ' <span class="pill">' + list.length + '</span></h2>' +
-        show.map((h) => '<a class="hit" href="' + h.href + '"><b>' + h.title + '</b>' + (h.kind === 'les' && plekVan(h.key) ? '<small>' + plekVan(h.key) + '</small>' : h.sub ? '<small>' + h.sub + '</small>' : '') + '<span>' + marked(snippet(h.kind === 'begrip' ? C.glossary[h.key].s : h.body, licht, 110, lang), licht) + '</span></a>').join('') +
-        (list.length > show.length ? '<button class="link" type="button" data-all="' + kind + '">' + t('Toon alle ') + list.length + '</button>' : '') + '</section>';
-    }).join('');
+    /* Per soort een tab, en daarbinnen steeds evenveel treffers met hun plaatje: geen lange pagina. */
+    const beeld = (h: Hit): string => {
+      if (h.kind === 'begrip') return tileArt(h.key);
+      const les = h.kind === 'les' ? homeOf(C, h.key) : undefined;
+      return les ? itemThumb(les.path, les.item) : '<span class="term-tile-art ic-only">' + icon(HIT_ICON[h.kind]) + '</span>';
+    };
+    const treffer = (h: Hit): string => '<li><a class="hit" href="' + h.href + '">' + beeld(h) + '<span class="hit-t"><b>' + h.title + '</b>' + (h.kind === 'les' && plekVan(h.key) ? '<small>' + plekVan(h.key) + '</small>' : h.sub ? '<small>' + h.sub + '</small>' : '') + '<span>' + marked(snippet(h.kind === 'begrip' ? C.glossary[h.key].s : h.body, licht, 110, lang), licht) + '</span></span></a></li>';
+    const soorten = GROUPS.map(([kind, name]) => ({ kind, name: name(), list: hits.filter((h) => h.kind === kind) })).filter((x) => x.list.length);
+    const wil = standVan<string>('zoeksoort', ''), nu = soorten.find((x) => x.kind === wil) ?? soorten[0];
+    $('#sresults').innerHTML = (fixed ? suggestLink(fixed) : '') + (precies ? '' : nietAlles()) + '<div class="row chips search-soorten" role="group" aria-label="' + t('Soort') + '">' +
+      soorten.map((x) => '<button type="button" class="chip" data-soort="' + x.kind + '" aria-pressed="' + (x === nu) + '">' + x.name + ' <small>' + x.list.length + '</small></button>').join('') + '</div><div id="streffers"></div>';
+    blader($('#streffers'), 'treffers-' + nu.kind, nu.list, (deel) => '<ol class="hits">' + deel.map(treffer).join('') + '</ol>', { per: { smal: 5, midden: 8, breed: 10 } });
   };
-  input.oninput = () => { open.clear(); history.replaceState(null, '', '#zoeken' + (input.value.trim() ? '?q=' + encodeURIComponent(input.value.trim()) : '')); draw(); };
+  input.oninput = () => { history.replaceState(null, '', '#zoeken' + (input.value.trim() ? '?q=' + encodeURIComponent(input.value.trim()) : '')); draw(); };
   $<HTMLFormElement>('[data-search]').onsubmit = (e) => { e.preventDefault(); input.blur(); };
   view.onclick = (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-all]');
-    if (b) { open.add(b.dataset.all as HitKind); draw(); }
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-soort]');
+    if (!b) return;
+    zetStand('zoeksoort', b.dataset.soort); draw();
+    view.querySelector<HTMLElement>('[data-soort="' + b.dataset.soort + '"]')?.focus({ preventScroll: true });
   };
   draw();
   /* De zoekindex alvast bouwen terwijl je nog niets typt, zodat de eerste letter meteen resultaat geeft. */
