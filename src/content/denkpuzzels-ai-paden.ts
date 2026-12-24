@@ -198,6 +198,20 @@ export const AI_PADEN_PUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Een biljoen is duizend miljard: 15 biljoen heeft twaalf nullen achter de 15.', 'A trillion is a thousand billion: 15 trillion has twelve zeros after the 15.'], ['Deel 15 biljoen door 100 000.', 'Divide 15 trillion by 100,000.']],
     uitwerking: ['15 000 000 000 000 ÷ 100 000 = 150 000 000, dus 150 miljoen boeken. Dat is meer dan in alle bibliotheken van Nederland samen staan.', '15,000,000,000,000 ÷ 100,000 = 150,000,000, so 150 million books. That is more than all the libraries in the Netherlands hold together.'],
   },
+  'ai-binnen/17-22': {
+    titel: ['Hoe fout is fout?', 'How wrong is wrong?'],
+    vraag: ['Een netwerk voorspelt 7, maar het goede antwoord is 10. De fout meet je als het verschil keer zichzelf. Hoe groot is de fout?', 'A network predicts 7, but the right answer is 10. You measure the error as the difference times itself. How big is the error?'],
+    antwoord: 9,
+    hints: [['Hoeveel zit het netwerk ernaast?', 'How far off is the network?'], ['Het verschil is 3. Doe 3 keer 3.', 'The difference is 3. Do 3 times 3.']],
+    uitwerking: ['Het verschil is 10 − 7 = 3, en 3 × 3 = 9. Door te kwadrateren telt een grote fout veel zwaarder dan een kleine: 2 ernaast geeft 4, maar 6 ernaast al 36.', 'The difference is 10 − 7 = 3, and 3 × 3 = 9. By squaring, a big error counts much more heavily than a small one: 2 off gives 4, but 6 off already 36.'],
+  },
+  'ai-binnen/17-1': {
+    titel: ['Eén stap bergaf', 'One step downhill'],
+    vraag: ['Een gewicht staat op 10. De helling is daar +6 en de leersnelheid is 0,5. Het nieuwe gewicht is het oude gewicht min leersnelheid keer helling. Waar staat het gewicht na één stap?', 'A weight is set to 10. The slope there is +6 and the learning rate is 0.5. The new weight is the old weight minus learning rate times slope. Where is the weight after one step?'],
+    antwoord: 7,
+    hints: [['Reken eerst de stap uit: leersnelheid keer helling.', 'First work out the step: learning rate times slope.'], ['De stap is 0,5 keer 6, dus 3.', 'The step is 0.5 times 6, so 3.']],
+    uitwerking: ['De stap is 0,5 × 6 = 3. De helling is plus, dus het gewicht moet kleiner: 10 − 3 = 7. Was de helling −6 geweest, dan was het gewicht 13 geworden.', 'The step is 0.5 × 6 = 3. The slope is plus, so the weight has to get smaller: 10 − 3 = 7. If the slope had been −6, the weight would have become 13.'],
+  },
   'ai-binnen/17-20': {
     titel: ['Welk getal komt eruit?', 'Which number comes out?'],
     vraag: ['Een netwerk heeft 5 ingangen, één verborgen laag van 8 neuronen en 2 uitgangen. Elk neuron heeft een gewicht per ingang en een drempel. Hoeveel parameters zijn dat samen?', 'A network has 5 inputs, one hidden layer of 8 neurons and 2 outputs. Every neuron has a weight per input and a threshold. How many parameters is that together?'],

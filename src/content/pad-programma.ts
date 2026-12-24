@@ -205,8 +205,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     doel: ['Je begrijpt hoe een AI-model van binnen rekent en leert, van één leerstap tot een taalmodel dat eerst nadenkt.', 'You understand how an AI model calculates and learns inside, from one learning step to a language model that thinks first.'],
     kort: ['Eerst het verhaal: een model is een berg getallen. Dan kijk je van dichtbij hoe een netwerk leert en hoe een taalmodel met woorden rekent. Bij Verdieping ga je tot op Technisch niveau: wiskunde, leren door te spelen, beelden maken, nadenken, zien en horen, veilig houden, in een model kijken en lange teksten.', 'First the story: a model is a mountain of numbers. Then you look up close at how a network learns and how a language model calculates with words. In Deeper you go down to Technical level: maths, learning by playing, making images, thinking, seeing and hearing, keeping it safe, looking inside a model and long texts.'],
     intro: [
-      'Dit pad is voor wie wil weten wat er écht in een AI-model gebeurt. Je begint bij de getallen: hoe een netwerk zijn fout meet, bergaf loopt naar een beter antwoord en die fout terugrekent door zijn lagen. Daarna zie je hoe woorden getallen worden, hoe aandacht werkt en hoe een transformerblok in elkaar zit. Wie verder wil, gaat bij Verdieping tot op Technisch niveau.',
-      'This path is for anyone who wants to know what really happens inside an AI model. You start with the numbers: how a network measures its error, walks downhill to a better answer and passes that error back through its layers. Then you see how words become numbers, how attention works and how a transformer block is built. If you want more, you go down to Technical level in Deeper.',
+      'Dit pad is voor wie wil weten wat er écht in een AI-model gebeurt. Je begint bij de getallen: wat een gewicht doet, hoe een netwerk zijn fout meet, bergaf loopt naar een beter antwoord en die fout terugrekent door zijn lagen. Daarna zie je hoe woorden getallen worden, hoe aandacht werkt en hoe een transformerblok in elkaar zit. Wie verder wil, gaat bij Verdieping tot op Technisch niveau.',
+      'This path is for anyone who wants to know what really happens inside an AI model. You start with the numbers: what a weight does, how a network measures its error, walks downhill to a better answer and passes that error back through its layers. Then you see how words become numbers, how attention works and how a transformer block is built. If you want more, you go down to Technical level in Deeper.',
     ],
     kun: [
       ['Uitleggen dat een model een berg getallen is en hoe die getallen bij het trainen schuiven.', 'Explain that a model is a mountain of numbers and how those numbers shift during training.'],
@@ -223,6 +223,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     verder: ['ai-bouwen', 'wiskunde'],
     reis: [
       { titel: ['Je weet wat er in een model zit en hoe die binnenkant groeide', 'You know what is inside a model and how that inside grew'], hoofdstuk: '47', les: 'verhaal-ai-binnen-waarom-van-binnen' },
+      { titel: ['Je draait aan een gewicht en ziet de fout meebewegen', 'You turn a weight and see the error move along'], hoofdstuk: '17-22', les: 'ai-een-gewicht-veel-fouten' },
       { titel: ['Je rekent zelf een fout terug door de lagen van een netwerk', 'You pass an error back through the layers of a network yourself'], hoofdstuk: '17-1', les: 'ai-terugrekenen' },
       { titel: ['Je volgt een woord door een transformerblok', 'You follow a word through a transformer block'], hoofdstuk: '17-2', les: 'ai-het-transformerblok' },
       { titel: ['Je rekent aandacht uit met rijen en tabellen', 'You work out attention with rows and tables'], hoofdstuk: '17-3', les: 'ai-vak-aandacht-uitgerekend' },
@@ -241,6 +242,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     ],
     vragen: {
       '47': ['Wat zit er eigenlijk in een AI-model?', 'What is actually inside an AI model?'],
+      '17-22': ['Wat doet een gewicht, en hoe weet je of het goed staat?', 'What does a weight do, and how do you know whether it is set right?'],
       '17-1': ['Hoe wordt een fout een betere set getallen?', 'How does a mistake become a better set of numbers?'],
       '17-2': ['Hoe rekent een groot model met woorden?', 'How does a large model calculate with words?'],
       '17-3': ['Welke wiskunde zit er onder leren en aandacht?', 'Which maths lies under learning and attention?'],
