@@ -4782,4 +4782,11 @@ export const ui: Record<string, string> = {
   "Een pad begint bij het begin en bouwt les voor les op.": "A path starts at the beginning and builds up lesson by lesson.",
   "Hoofdstukken over dit onderwerp uit de paden.": "Chapters about this topic from the paths.",
   "Een route combineert lessen uit meerdere paden rond één vraag.": "A route combines lessons from several paths around one question.",
+  "Paden, hoofdstukken en routes": "Paths, chapters and routes",
+  "Niet alle woorden passen samen. Dit komt in de buurt.": "Not all the words match together. This comes close.",
+  "Niets gevonden. Probeer een ander of korter woord, of kies een onderwerp.": "Nothing found. Try another or shorter word, or choose a topic.",
+  "Zoek in gewone woorden, bijvoorbeeld hoe werkt wifi. Je vindt er alle lessen en begrippen mee, ook zonder internet. Een tikfout mag.": "Search in plain words, for example how does wifi work. It finds all lessons and terms, even without internet. A typo is fine.",
+  "Wat wil je weten?": "What do you want to know?",
+  "Schrijf een programma voor een bordje en zie meteen wat het doet": "Write a program for a board and see right away what it does",
+  "Programmeer een robotauto die over je scherm rijdt": "Program a robot car that drives across your screen",
 };
