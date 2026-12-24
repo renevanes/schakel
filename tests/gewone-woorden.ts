@@ -440,6 +440,7 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  'MYCIN',
   /* namen van makers en titels in de bronnenlijst (src/content/bronnen.json) */
   'AIVD', 'DeepMind', 'EBI', 'ECMWF’s', 'EMBL', 'ESA', 'FIDO', 'HAI', 'IEEE', 'IPSJ', 'IceStorm', 'MASAI', 'MDN', 'MacTutor', 'OpenID', 'PQC', 'SN74HC00', 'UNITAR',
   /* netwerk ronde 1 namen */
