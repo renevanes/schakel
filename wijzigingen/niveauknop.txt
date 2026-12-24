@@ -1,1 +1,0 @@
-De knop voor het niveau van de uitleg laat nu zien wat je koos: een lachende tekstballon voor Gewone woorden, een open boek voor Met vakwoorden en een tandwiel voor Technisch. Op een breed scherm staat de naam ernaast.

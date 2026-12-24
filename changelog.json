@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.145",
+    "date": "2026-12-24",
+    "changes": [
+      "De knop voor het niveau van de uitleg laat nu zien wat je koos: een lachende tekstballon voor Gewone woorden, een open boek voor Met vakwoorden en een tandwiel voor Technisch. Op een breed scherm staat de naam ernaast.",
+      "Een pad of route begint nu met een plattegrond: alle hoofdstukken met een plaatje bij elkaar, ook op een telefoon.",
+      "Tik op een les en je ziet eerst wat je er leert en hoe lang hij duurt, en je bladert zo door naar de volgende.",
+      "Je kunt zoeken binnen een pad of route, en op een telefoon veeg je van hoofdstuk naar hoofdstuk."
+    ]
+  },
+  {
     "version": "1.144",
     "date": "2026-12-24",
     "changes": [
