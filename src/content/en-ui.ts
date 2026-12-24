@@ -490,7 +490,7 @@ export const ui: Record<string, string> = {
   "geen kat": "not a cat",
   "Goed: ": "Right: ",
   "Kat vanaf een som van ": "Cat from a sum of ",
-  "Gelukt: snorharen tellen mee en blaffen telt tegen.": "Done: whiskers count for and barking counts against.",
+  "Gelukt: snorharen maken de som hoger en blaffen maakt hem lager.": "Done: whiskers make the sum higher and barking makes it lower.",
   " van 8 dagen. Ja vanaf een som van ": " of 8 days. Yes from a sum of ",
   "Gelukt: zon en warm tellen mee, en regen remt zo hard dat hij alles tegenhoudt.": "Done: sun and warm count for, and rain holds back so hard that it stops everything.",
   "Smalle maat": "Narrow size",

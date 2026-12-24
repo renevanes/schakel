@@ -267,7 +267,7 @@ export const STAP_WIDGETS: Record<string, Widget> = {
           const parts = a.x.map((v, i) => (v ? num(wt[i]) : '')).filter(Boolean);
           return '<tr><td>' + w(a.w) + '</td><td>' + (parts.length ? parts.join(' + ').replace(/\+ −/g, '− ') + ' = ' : '') + num(neuronSum(a.x, wt)) + '</td><td>' + (yes ? t('kat') : t('geen kat')) + '</td><td>' + (ok ? '✓' : '✗') + '</td></tr>';
         }).join('');
-        root.querySelector('[data-out]')!.innerHTML = t('Goed: ') + right + t(' van ') + ANIMALS.length + '. ' + t('Kat vanaf een som van ') + CLUE_TH + '.' + (cluesOk(wt) ? '<br>' + t('Gelukt: snorharen tellen mee en blaffen telt tegen.') : '');
+        root.querySelector('[data-out]')!.innerHTML = t('Goed: ') + right + t(' van ') + ANIMALS.length + '. ' + t('Kat vanaf een som van ') + CLUE_TH + '.' + (cluesOk(wt) ? '<br>' + t('Gelukt: snorharen maken de som hoger en blaffen maakt hem lager.') : '');
         if (focus !== undefined) root.querySelector<HTMLElement>('[data-clue="' + focus + '"]')?.focus();
         if (cluesOk(wt)) done();
       };

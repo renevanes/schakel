@@ -33,8 +33,8 @@ export const AI_PADEN_ART: Record<string, Art[]> = {
   'verhaal-ai-binnen-een-berg-getallen': [
     [['Open je een modelbestand, dan zie je alleen getallen.', 'Open a model file and you only see numbers.'],
       box(20, 8, 200, 104, 'code') + nums(34, 30, ['0.0213  -1.402  0.771  0.0049', '-0.338  0.6610  -0.02  1.2180', '0.9154  -0.117  0.403  -0.886', '-0.051  0.2290  1.077  -0.394', '0.6632  -0.708  0.011  0.5521', '…  …  …  …'])],
-    [['Een getal zegt hoe sterk een signaal meetelt: ruim boven 0 telt mee, onder 0 remt af.', 'A number says how strongly a signal counts: well above 0 adds, below 0 holds back.'],
-      dot(40, 40, 'part', 12) + dot(40, 84, 'part', 12) + line(52, 40, 160, 60, 'w hot') + line(52, 84, 160, 64, 'w') + tx(100, 40, '× 1.8', 'mid tiny') + tx(100, 96, '× -0.6', 'mid tiny') + dot(176, 62, 'hot', 14) + tx(176, 100, L('neuron', 'neuron'), 'mid tiny')],
+    [['Snorharen maken de score voor kat hoger, een slurf maakt hem lager.', 'Whiskers make the score for cat higher, a trunk makes it lower.'],
+      dot(40, 40, 'part', 12) + dot(40, 84, 'part', 12) + line(52, 40, 160, 60, 'w hot') + line(52, 84, 160, 64, 'w') + tx(40, 20, L('snorharen', 'whiskers'), 'mid tiny') + tx(40, 112, L('slurf', 'trunk'), 'mid tiny') + tx(106, 40, '+2', 'mid tiny') + tx(106, 94, '−3', 'mid tiny') + dot(176, 62, 'hot', 14) + tx(176, 94, L('kat?', 'cat?'), 'mid tiny')],
     [['Na elk voorbeeld schuiven de getallen een stukje de goede kant op.', 'After every example the numbers shift a little the right way.'],
       line(20, 100, 220, 100) + line(20, 100, 20, 14) + '<path d="M28 24C60 30 70 70 110 78S180 92 216 94" class="sig"/>' + tx(130, 114, L('voorbeelden', 'examples'), 'mid tiny') + tx(64, 22, L('fout', 'error'), 'mid tiny')],
     [['Eén feit zit niet op één plek, maar verspreid over veel getallen.', 'One fact is not in one place, but spread over many numbers.'],

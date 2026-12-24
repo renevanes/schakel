@@ -385,7 +385,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     vraag: ['Een neuron krijgt drie aanwijzingen die alle drie aan staan (1). De gewichten zijn 4, −3 en 2. Wat is de som die het neuron uitrekent?', 'A neuron gets three clues that are all on (1). The weights are 4, −3 and 2. What is the sum the neuron works out?'],
     antwoord: 3,
     hints: [['Vermenigvuldig elke aanwijzing met zijn gewicht.', 'Multiply each clue by its weight.'], ['Alle aanwijzingen zijn 1, dus tel de gewichten op.', 'All clues are 1, so add the weights up.']],
-    uitwerking: ['1 × 4 + 1 × −3 + 1 × 2 = 4 − 3 + 2 = 3. Is de drempel 2, dan vuurt het neuron. Het negatieve gewicht werkt als een aanwijzing tegen.', '1 × 4 + 1 × −3 + 1 × 2 = 4 − 3 + 2 = 3. If the threshold is 2, the neuron fires. The negative weight works as a clue against.'],
+    uitwerking: ['1 × 4 + 1 × −3 + 1 × 2 = 4 − 3 + 2 = 3. Is de drempel 2, dan vuurt het neuron. Het negatieve gewicht haalt 3 van de som af.', '1 × 4 + 1 × −3 + 1 × 2 = 4 − 3 + 2 = 3. If the threshold is 2, the neuron fires. The negative weight takes 3 off the sum.'],
   },
   'ai/10-4': {
     titel: ['Eén leerstap', 'One learning step'],

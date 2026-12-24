@@ -1,0 +1,1 @@
+De lessen over AI leggen een negatief getal in een model nu uit met een voorbeeld: er gaan punten af, zodat een antwoord minder waarschijnlijk wordt.

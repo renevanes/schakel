@@ -162,7 +162,7 @@ export const AI_STAP_ART: Record<string, Art[]> = {
     [['Een foto heeft heel veel puntjes. Geen enkel puntje zegt alleen of er een kat op staat.', 'A photo has very many dots. No single dot says on its own whether there is a cat in it.'],
       grid(20, 14, ['01000010', '01100110', '01111110', '01011010', '01111110', '00111100', '00011000'], 11) + '<rect x="42" y="47" width="11" height="11" fill="none" stroke="#e0a100" stroke-width="3"/>' +
       arrow(116, 52, 140, 52) + tx(188, 48, L('één puntje:', 'one dot:'), 'mid tiny') + tx(188, 64, L('kat? hond?', 'cat? dog?'), 'mid tiny')],
-    [['Puntoren en snorharen tellen voor kat, blaffen telt tegen. Samen beslissen ze.', 'Pointy ears and whiskers count for cat, barking counts against. Together they decide.'],
+    [['Puntoren en snorharen maken de som hoger, blaffen maakt hem lager. Samen beslissen ze.', 'Pointy ears and whiskers make the sum higher, barking makes it lower. Together they decide.'],
       neuron3([L('oren', 'ears'), L('snor', 'whisk.'), L('blaft', 'barks')], ['+1', '+1', '−2'], '2', L('kat', 'cat'), [true, true, false])],
     [['Een zenuwcel krijgt signalen via sterke en zwakke verbindingen en geeft er zelf een door als het genoeg is.', 'A nerve cell receives signals through strong and weak connections and passes one on itself when it is enough.'],
       '<path d="M20 30L90 58M20 60H90M20 92L90 64" class="w"/><path d="M20 30L90 58" class="w hot" stroke-width="4"/>' + '<circle cx="108" cy="60" r="20" class="neuron fire"/>' + '<path d="M128 60H220" class="w hot"/>' +

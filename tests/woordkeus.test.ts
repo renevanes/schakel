@@ -20,6 +20,10 @@ const VERBODEN: [RegExp, string, typeof text][] = [
   // Nalezen 21 dec 2026: dubbel 'zo' voor zo’n.
   // Padronde Pc samenstellen (22 dec 2026): overal het BIOS, niet de BIOS (de BIOS-versie mag wel).
   [/\bde BIOS(?![-\w])/i, 'het BIOS', text],
+  // Wens Rene (24 dec 2026): "dit pleit juist tegen" is raar en legt niets uit. Zeg wat er gebeurt: er gaat iets van de som af.
+  [/\bpleit(?:en)?\b/i, 'een gewone zin: zeg wat er gebeurt of noem de reden', content],
+  [/\btel(?:t|len)\b[^.!?'"]{0,20}\btegen[.,:'"]/i, 'er gaat iets van de som af', text],
+  [/\b(?:argues?|counts?|counting) (?:\w+ )?against\b/i, 'takes something off the sum', text],
   [/\bzo zo[’']n\b/, 'dus zo’n', content],
 ];
 
