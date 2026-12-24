@@ -30,8 +30,18 @@ describe('vaste lesbalk', () => {
     expect(calls.length).toBeGreaterThan(2);
     for (const c of calls) expect(c, c).toMatch(/, levelSwitch\(level\)\)/);
   });
-  it('het niveauknopje is een trapje, geen Aa (leest als lettergrootte, Rene 14 dec)', () => {
-    expect(src('levels.ts')).toContain('levelBars(l)');
+  it('het niveauknopje toont het icoon van het gekozen niveau, hetzelfde als in het menu (Rene, 24 dec 2026)', () => {
+    const vorm = (html: string) => html.match(/<path d="([^"]+)"/)?.[1];
+    expect(new Set(LEVELS.map((l) => vorm(levelIcon(l.key)))).size).toBe(LEVELS.length);
+    for (const l of LEVELS) {
+      const [knop, menu] = levelSwitch(l.key).split('class="level-menu"');
+      expect(vorm(knop), l.name).toBe(vorm(levelIcon(l.key)));
+      expect(knop).toContain('<span>' + l.short + '</span>');
+      for (const x of LEVELS) expect(menu).toContain(levelIcon(x.key));
+      expect(levelPill(l.key)).toContain(levelIcon(l.key));
+    }
+  });
+  it('het niveauknopje is geen Aa (leest als lettergrootte, Rene 14 dec)', () => {
     expect(src('levels.ts')).not.toMatch(/>Aa</);
   });
   it('het weergaveknopje biedt elke beeldinstelling, en Sam staat op een eigen scherm', async () => {
@@ -50,6 +60,7 @@ describe('vaste lesbalk', () => {
 });
 
 /* De niveauknop staat in elke les (keuze Rene, 13 dec 2026), dus elke kijkles in Computer bouwen heeft teksten per niveau. */
+import { LEVELS, levelIcon, levelPill, levelSwitch } from '../src/levels';
 import { KIJK, PATHS } from '../src/paths';
 describe('niveauteksten in Computer bouwen en het AI-pad', () => {
   it('elke uitlegkaart van een kijkles heeft Met vakwoorden en Technisch', () => {
