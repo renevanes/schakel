@@ -9,6 +9,13 @@ import type { Words } from './pc-lessen';
 export interface Uitstapje { from: string; card: number; to: string; p: Words }
 
 export const UITSTAPJES: Uitstapje[] = [
+  /* De wiskunde achter AI en de lessen op Technisch niveau in AI van binnen (24 dec 2026). */
+  { from: 'wis-ai-formule-lezen', card: 4, to: 'ai-vak-rekenen-met-rijen-en-tabellen',
+    p: ['Eén neuron reken je met deze formule uit. In AI van binnen reken je met een tabel een hele laag in één keer uit.', 'With this formula you work out one neuron. In AI from the inside you use a table to work out a whole layer in one go.'] },
+  { from: 'wis-ai-verandering-doorgeven', card: 3, to: 'ai-vak-terugrekenen-door-lagen',
+    p: ['Wil je een hele leerstap met de hand doen? In AI van binnen reken je een netwerk met twee lagen vooruit, terug en bij.', 'Want to do a whole learning step by hand? In AI from the inside you work a network with two layers forward, back and adjust it.'] },
+  { from: 'ai-een-neuron', card: 0, to: 'wis-ai-formule-lezen',
+    p: ['Wat een neuron doet, past in één korte formule. In Wiskunde achter techniek lees je hem teken voor teken en reken je hem uit.', 'What a neuron does fits in one short formula. In The maths behind technology you read it sign by sign and work it out.'] },
   /* Trein en spoor naar Energie (22 dec 2026). */
   { from: 'app-stroom-van-de-bovenleiding', card: 1, to: 'app-het-stroomnet',
     p: ['De bovenleiding krijgt haar stroom van het gewone stroomnet. In Energie zie je hoe dat net in evenwicht blijft, ook als er veel treinen tegelijk optrekken.', 'The overhead line gets its power from the ordinary grid. In Energy you see how that grid stays in balance, even when many trains pull away at once.'] },

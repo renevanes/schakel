@@ -10,11 +10,11 @@ import {
 } from '../src/content/wiskunde-lessen';
 
 describe('pad Wiskunde achter techniek', () => {
-  it('heeft een verhaal en één hoofdstuk met drie delen die elk met een bestaande les beginnen', () => {
+  it('heeft een verhaal en één hoofdstuk met vijf delen die elk met een bestaande les beginnen', () => {
     const p = PATHS.find((x) => x.key === 'wiskunde');
     expect(p?.chapters).toEqual([PAD_VERHAAL_IDS.wiskunde, WISKUNDE_CHAPTER_ID]);
     expect(WISKUNDE_VERHAAL.lessons).toHaveLength(3);
-    expect(WISKUNDE_PARTS).toHaveLength(4);
+    expect(WISKUNDE_PARTS).toHaveLength(5);
     for (const d of WISKUNDE_PARTS) expect(WISKUNDE_LESSONS.some((L) => L.slug === d.first), d.first).toBe(true);
     expect(new Set(WISKUNDE_LESSONS.map((L) => L.slug)).size).toBe(WISKUNDE_LESSONS.length);
   });

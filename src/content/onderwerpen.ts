@@ -148,6 +148,10 @@ export const EXTRA: Record<string, OnderwerpKey[]> = {
   'energie-water-onder-druk': ['natuurkunde'],
   'energie-warm-water': ['natuurkunde'],
   /* Wiskunde: rekenlessen die in een ander pad staan. */
+  'wis-ai-formule-lezen': ['ai'],
+  'wis-ai-rijen-als-pijlen': ['ai'],
+  'wis-ai-verandering-doorgeven': ['ai'],
+  'wis-ai-verrassing-als-getal': ['ai', 'data'],
   'ai-vak-kansen-en-verlies': ['wiskunde'],
   'ai-vak-filters-uitgerekend': ['wiskunde'],
   'ai-vak-aandacht-uitgerekend': ['wiskunde'],

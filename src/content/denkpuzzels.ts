@@ -956,6 +956,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel pixels zijn het samen? En 24 bits is hoeveel bytes?', 'How many pixels is that in total? And 24 bits is how many bytes?'], ['4000 × 3000 = 12 miljoen pixels, elk 3 bytes.', '4000 × 3000 = 12 million pixels, each 3 bytes.']],
     uitwerking: ['4000 × 3000 = 12 miljoen pixels. 24 bits is 3 bytes, dus 12 miljoen × 3 = 36 miljoen bytes: 36 megabyte. Een foto op je telefoon is meestal maar een paar megabyte, omdat hij slim wordt ingepakt.', '4000 × 3000 = 12 million pixels. 24 bits is 3 bytes, so 12 million × 3 = 36 million bytes: 36 megabytes. A photo on your phone is usually only a few megabytes, because it is cleverly compressed.'],
   },
+  'wiskunde/46-5': {
+    titel: ["De juiste tip", "The right tip"],
+    vraag: ["Jouw smaak is de rij (2, 3): actie telt 2 en humor telt 3. Film A is (5, 1) en film B is (2, 4). Hoeveel punten scoort de film die het best past?", "Your taste is the row (2, 3): action counts 2 and humour counts 3. Film A is (5, 1) and film B is (2, 4). How many points does the film that suits you best score?"],
+    antwoord: 16, eenheid: ["punten", "points"],
+    hints: [["Vermenigvuldig getal met getal en tel op, voor elke film apart.", "Multiply number by number and add up, for each film separately."], ["Film A geeft 2 × 5 + 3 × 1 = 13.", "Film A gives 2 × 5 + 3 × 1 = 13."]],
+    uitwerking: ["Film A krijgt 10 + 3 = 13 punten en film B krijgt 4 + 12 = 16 punten. Film B past dus het best, ook al heeft film A meer actie. Een app die films aanraadt, doet zo’n som voor duizenden films tegelijk.", "Film A gets 10 + 3 = 13 points and film B gets 4 + 12 = 16 points. So film B suits you best, even though film A has more action. An app that recommends films does such a sum for thousands of films at once."],
+  },
   'wiskunde/46-4': {
     titel: ["Het poortje dat piept", "The gate that beeps"],
     vraag: ["Van de 1.000 klanten in een winkel nemen er 10 iets mee zonder te betalen. Het poortje piept bij alle 10. Het piept ook bij 30 klanten die netjes betaalden. Hoeveel procent van de keren dat het piept, is terecht?", "Of the 1,000 customers in a shop, 10 take something without paying. The gate beeps for all 10. It also beeps for 30 customers who paid properly. What percentage of the beeps is right?"],
