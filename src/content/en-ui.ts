@@ -4812,6 +4812,5 @@ export const ui: Record<string, string> = {
   "Zoek in deze route": "Search this route",
   "Zoek overal": "Search everywhere",
   "Hier niets gevonden. Probeer een ander woord of zoek in alle lessen.": "Nothing found here. Try another word or search all lessons.",
-  "Vorige les": "Previous lesson",
   " hoofdstuk": " chapter",
 };

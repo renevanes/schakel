@@ -75,7 +75,7 @@ function openBlik(lessen: PlatLes[], begin: number, kleur: string): void {
     d.innerHTML = '<div class="blik-kop"><p>' + [t('Les ') + l.nr, duur(m), m ? SOORT[m.soort]() : ''].filter(Boolean).join(' · ') + '</p><button type="button" class="pg-rond" data-blik-dicht aria-label="' + t('Sluiten') + '">' + icon('x') + '</button></div>' +
       '<div class="blik-in"><span class="bk-art">' + l.plaatje() + '</span><h2 id="blik-h" tabindex="-1">' + l.title + '</h2>' + statusChip(l.slug) + '<p>' + l.goal + '</p>' +
       (punten.length ? '<h3>' + t('Dit leer je') + '</h3><ul>' + punten.map((p) => '<li>' + p + '</li>').join('') + '</ul>' : '') + (l.uit ? '<p class="blik-uit">' + t('uit ') + l.uit + '</p>' : '') + '</div>' +
-      '<div class="blik-voet">' + knop(-1, t('Vorige les'), 'back', i === 0) + '<a class="btn primary" href="' + l.href + '">' + icon('play') + t('Open de les') + '</a>' + knop(1, t('Volgende les'), 'next', i === lessen.length - 1) + '</div>';
+      '<div class="blik-voet">' + knop(-1, t('Vorige'), 'back', i === 0) + '<a class="btn primary" href="' + l.href + '">' + icon('play') + t('Open de les') + '</a>' + knop(1, t('Volgende'), 'next', i === lessen.length - 1) + '</div>';
   };
   const ga = (stap: number): void => {
     if (!lessen[i + stap]) return;
