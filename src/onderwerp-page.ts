@@ -17,6 +17,7 @@ import { questionCard } from './start-questions';
 import { routeCard } from './route-page';
 import { pathCard } from './pages';
 import { AI_INGANGEN, type AiIngang } from './content/ai-ingangen';
+import { aiIngangArt } from './ai-ingang-art';
 
 
 const wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
@@ -65,7 +66,7 @@ function ingangTel(i: AiIngang): number {
 
 /** De zes ingangen van Alles over AI, één per soort bezoeker. */
 function aiIngangen(): string {
-  return '<ul class="ai-ingangen">' + AI_INGANGEN.map((i) => '<li><a class="ai-ingang" href="' + i.href + '"><span class="ai-ingang-ic">' + btnIcon(i.icon) + '</span>' +
+  return '<ul class="ai-ingangen">' + AI_INGANGEN.map((i) => '<li><a class="ai-ingang" href="' + i.href + '"><span class="ai-ingang-art">' + aiIngangArt(i) + '</span>' +
     '<span class="ai-ingang-tekst"><b>' + wd(i.titel) + '</b><small>' + wd(i.voorWie) + '</small></span>' +
     '<span class="ai-ingang-tel">' + lessen(ingangTel(i)) + btnIcon('next') + '</span></a></li>').join('') + '</ul>';
 }
@@ -73,7 +74,7 @@ function aiIngangen(): string {
 /** Start: Alles over AI, direct onder de kop (keuze Rene, 21 dec 2026). */
 export function aiBlok(): string {
   const n = lessenPerOnderwerp().get('ai') ?? 0;
-  return '<section class="ai-start pad-ai" aria-labelledby="ai-start-title"><div class="ai-start-kop"><p class="kicker">' + t('Alles over AI') + '</p>' +
+  return '<section class="ai-start ai-vak pad-ai" aria-labelledby="ai-start-title"><div class="ai-start-kop"><p class="kicker">' + t('Alles over AI') + '</p>' +
     '<h2 class="sec-title" id="ai-start-title">' + t('Leer AI echt begrijpen') + '</h2>' +
     '<p class="sec-lead">' + n + t(' lessen, van je eerste vraag aan een chatbot tot hoe een taalmodel van binnen rekent. Kies waar je begint.') + '</p>' +
     '<a class="series-all" href="#onderwerp-ai">' + btnIcon('list') + t('Alle AI-lessen') + btnIcon('next') + '</a></div>' + aiIngangen() + '</section>';
@@ -97,7 +98,7 @@ export function renderOnderwerp(key: string): void {
   view.innerHTML = '<a class="back" href="#start">' + t('← Start') + '</a>' +
     '<section class="stack ow-head pad-' + o.kleur + '"><p class="kicker">' + t('Onderwerp') + ' · ' + lessen(tel) + '</p><h1>' + wd(info.title) + '</h1><p class="lead">' + wd(info.sub) + '</p>' +
       '<a class="series-all ow-lib" href="#leren?onderwerp=' + o.key + '">' + btnIcon('search') + t('Alle lessen hierover') + btnIcon('next') + '</a></section>' +
-    (o.key === 'ai' ? '<section class="stack pad-ai"><h2>' + t('Waar begin je?') + '</h2>' + aiIngangen() + '</section>' : '') +
+    (o.key === 'ai' ? '<section class="stack ai-vak pad-ai"><h2>' + t('Waar begin je?') + '</h2>' + aiIngangen() + '</section>' : '') +
     '<section class="stack"><h2>' + (o.vragen.length ? t('Begin met een vraag') : t('Begin hier')) + '</h2><ul class="sq-grid ow-vragen">' + vragen + '</ul></section>' +
     (paden ? '<section class="stack"><h2>' + t('Paden') + '</h2><p class="sec-lead">' + t('Een pad begint bij het begin en bouwt les voor les op.') + '</p><ul class="path-cards more-paths">' + paden + '</ul></section>' : '') +
     (hoofdstukken ? '<section class="stack"><h2>' + t('Hoofdstukken') + '</h2><p class="sec-lead">' + t('Hoofdstukken over dit onderwerp uit de paden.') + '</p><ul class="ow-chs">' + hoofdstukken + '</ul></section>' : '') +

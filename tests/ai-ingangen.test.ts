@@ -3,7 +3,8 @@ import { nl } from '../src/content/nl';
 import { AI_INGANGEN } from '../src/content/ai-ingangen';
 import { PATHS, pathTabs } from '../src/paths';
 import { routeOf } from '../src/content/leerroutes';
-import { ICON_NAMES } from '../src/icons';
+import { aiIngangArt } from '../src/ai-ingang-art';
+import { BEELDEN } from '../src/beeld';
 
 /** Alles over AI op Start (keuze Rene, 21 dec 2026): zes ingangen die elk naar bestaande lessen wijzen. */
 describe('Alles over AI', () => {
@@ -19,7 +20,16 @@ describe('Alles over AI', () => {
         expect(tabs.length, i.key).toBeGreaterThan(0);
         expect(i.href === '#pad-' + p.key || tabs.some((x) => i.href === '#pad-' + p.key + '/' + x.id), i.key + ' ' + i.href).toBe(true);
       }
-      expect(ICON_NAMES(), i.key).toContain(i.icon);
+    }
+  });
+
+  it('heeft per ingang een eigen plaatje in elke beeldstijl, zonder tekst in Speels', () => {
+    for (const b of BEELDEN) expect(new Set(AI_INGANGEN.map((i) => aiIngangArt(i, b))).size, b).toBe(6);
+    for (const i of AI_INGANGEN) {
+      const svgs = BEELDEN.map((b) => aiIngangArt(i, b));
+      expect(new Set(svgs).size, i.key).toBe(3);
+      for (const svg of svgs) { expect(svg).toContain('aria-hidden="true"'); expect(svg, i.key).not.toMatch(/undefined|NaN|<image|href=/); }
+      expect(aiIngangArt(i, 'speels'), i.key).not.toContain('<text');
     }
   });
 });

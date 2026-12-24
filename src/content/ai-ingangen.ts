@@ -9,8 +9,8 @@ type Words = readonly [nl: string, en: string];
 
 export interface AiIngang {
   key: 'gebruiken' | 'begrijpen' | 'werk' | 'wereld' | 'bouwen' | 'techniek';
-  /** Een icoon uit src/icons.ts. */
-  icon: string;
+  /** Het pad waar het plaatje bij hoort; Technisch toont het schema ervan (src/ai-ingang-art.ts). */
+  pad: PathKey;
   titel: Words;
   voorWie: Words;
   href: string;
@@ -18,22 +18,22 @@ export interface AiIngang {
 }
 
 export const AI_INGANGEN: AiIngang[] = [
-  { key: 'gebruiken', icon: 'chat', titel: ['Gebruik AI slim', 'Use AI wisely'],
+  { key: 'gebruiken', pad: 'ai-gebruiken', titel: ['Gebruik AI slim', 'Use AI wisely'],
     voorWie: ['Je gebruikt een chatbot en wilt beter vragen, nakijken en veilig blijven.', 'You use a chatbot and want to ask better, check and stay safe.'],
     href: '#pad-ai-gebruiken', bron: { pad: 'ai-gebruiken', hoofdstukken: [''] } },
-  { key: 'begrijpen', icon: 'bulb', titel: ['Snap hoe het werkt', 'See how it works'],
+  { key: 'begrijpen', pad: 'ai', titel: ['Snap hoe het werkt', 'See how it works'],
     voorWie: ['Van één neuron tot een chatbot, in gewone woorden.', 'From one neuron to a chatbot, in plain words.'],
     href: '#pad-ai', bron: { pad: 'ai', hoofdstukken: ['10-'] } },
-  { key: 'werk', icon: 'user', titel: ['AI in je werk', 'AI at work'],
+  { key: 'werk', pad: 'ai-werk', titel: ['AI in je werk', 'AI at work'],
     voorWie: ['Wat AI in je vak verandert en hoe je het veilig inzet.', 'What AI changes in your job and how to use it safely.'],
     href: '#pad-ai-werk', bron: { pad: 'ai-werk', hoofdstukken: [''] } },
-  { key: 'wereld', icon: 'scales', titel: ['AI en de wereld', 'AI and the world'],
+  { key: 'wereld', pad: 'ai-wereld', titel: ['AI en de wereld', 'AI and the world'],
     voorWie: ['Wat AI met eerlijkheid, werk en de aarde doet, en wie de regels maakt.', 'What AI does to fairness, work and the planet, and who makes the rules.'],
     href: '#pad-ai-wereld', bron: { pad: 'ai-wereld', hoofdstukken: [''] } },
-  { key: 'bouwen', icon: 'wrench', titel: ['Zelf met AI bouwen', 'Build with AI'],
+  { key: 'bouwen', pad: 'ai-bouwen', titel: ['Zelf met AI bouwen', 'Build with AI'],
     voorWie: ['Hoe je een AI-hulp maakt, meet en veilig inzet.', 'How to make, measure and safely deploy an AI helper.'],
     href: '#pad-ai-bouwen', bron: { pad: 'ai-bouwen', hoofdstukken: [''] } },
-  { key: 'techniek', icon: 'chip', titel: ['Tot op de bodem', 'All the way down'],
+  { key: 'techniek', pad: 'ai-binnen', titel: ['Tot op de bodem', 'All the way down'],
     voorWie: ['De wiskunde, aandacht, denkmodellen en hoe een model leert.', 'The maths, attention, reasoning models and how a model learns.'],
     href: '#pad-ai-binnen', bron: { pad: 'ai-binnen', hoofdstukken: [''] } },
 ];

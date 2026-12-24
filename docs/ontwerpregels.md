@@ -29,6 +29,7 @@ Welke plaatjes hoe meegaan:
 
 - De vragen op Start hebben drie getekende versies (`start-art.ts`, `start-art-helder.ts`, `start-art-schema.ts`).
 - De plaatjes van paden en routes zijn al getekend zoals Helder het vraagt; Speels toont ze ook. Technisch heeft per pad en route een eigen schema (`path-art-schema.ts`).
+- De zes ingangen van Alles over AI hebben een eigen plaatje in Speels en Helder (`ai-ingang-art.ts`); Technisch toont het schema van het pad. Op een telefoon vallen de zijkanten weg, dus het hoofdonderwerp staat in het midden.
 - De tekeningen in lessen en bij begrippen gaan mee via de opmaak (`term-art.css`): Speels maakt de lijnen dikker, Schema zet ze dun op ruitjespapier. Kleuren en betekenis blijven gelijk.
 
 Tekst in een plaatje is minstens 7 eenheden hoog (op een tekening van 200 breed), staat in `t('…')` en heeft een Engelse vertaling. Is het plaatje zo klein dat tekst niet te lezen is, dan verbergt de opmaak de tekst. `tests/beeldstijl.test.ts` bewaakt dit.
