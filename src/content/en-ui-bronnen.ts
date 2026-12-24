@@ -12,7 +12,7 @@ export const UI_BRONNEN: Record<string, string> = {
   "Museum en geschiedenis": "Museum and history",
   "Nederlandstalig": "In Dutch",
   "De lessen zijn in eigen woorden geschreven. Bij deze bronnen kun je de uitleg nakijken en verder lezen.": "The lessons are written in our own words. With these sources you can check the explanation and read on.",
-  "Hier kun je de uitleg in Schakel nakijken en verder lezen. Tik op een bron en je ziet bij welke lessen hij hoort.": "Here you can check the explanations in Schakel and read on. Tap a source to see which lessons it belongs to.",
+  "De lessen zijn in eigen woorden geschreven. Hier kun je de uitleg nakijken en verder lezen.": "The lessons are written in our own words. Here you can check the explanations and read on.",
   "Zoek een naam of maker": "Search a name or maker",
   "Toon meer": "Show more",
   "1 bron": "1 source",

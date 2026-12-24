@@ -30,3 +30,5 @@
 .plek-ding.aan .plek-nr circle { fill: #ffbf40; }
 @media (min-width: 820px) { .plek-vlak { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } .plek-vlak > .plek-art { position: sticky; top: 76px; } }
 @media (min-width: 1000px) { #od-vragen .beeld-kaarten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.blad-knoppen .od-knop { flex: 0 1 280px; }
+@media (max-width: 699px) { .blad-knoppen .od-knop { flex: 1 1 0; } }

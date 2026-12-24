@@ -52,11 +52,11 @@ const padenVan = (id: string): Set<string> => new Set([...hoofdstukkenMet(id).ma
 function index(): void {
   const alle = [...BRONNEN].sort((a, b) => fold(w(a.naam)).localeCompare(fold(w(b.naam)), lang)), paden = new Map(alle.map((b) => [b.id, padenVan(b.id)]));
   const zoektekst = new Map(alle.map((b) => [b.id, fold([...b.naam, ...b.maker, w(b.wat)].join(' '))]));
-  view.innerHTML = '<section class="stack"><h1>' + t('Bronnen') + '</h1><p class="lead">' + t('Hier kun je de uitleg in Schakel nakijken en verder lezen. Tik op een bron en je ziet bij welke lessen hij hoort.') + '</p>' +
+  view.innerHTML = '<section class="stack"><h1>' + t('Bronnen') + '</h1><p class="lead">' + t('De lessen zijn in eigen woorden geschreven. Hier kun je de uitleg nakijken en verder lezen.') + '</p>' +
     '<form class="search-box" role="search" data-search>' + icon('search') + '<label class="sr" for="bron-q">' + t('Zoeken') + '</label><input class="search" id="bron-q" type="search" enterkeyhint="search" placeholder="' + t('Zoek een naam of maker') + '" autocomplete="off"></form>' +
     '<div class="bron-kies"><label for="bron-soort">' + t('Soort') + '<select class="search" id="bron-soort"><option value="">' + t('Alle soorten') + '</option>' + SOORTEN.map(([k, naam]) => '<option value="' + k + '"' + (k === soort ? ' selected' : '') + '>' + naam + '</option>').join('') + '</select></label>' +
     '<label for="bron-pad">' + t('Pad') + '<select class="search" id="bron-pad"><option value="">' + t('Alle paden') + '</option>' + PATHS.map((p) => '<option value="' + p.key + '"' + (p.key === pad ? ' selected' : '') + '>' + p.title + '</option>').join('') + '</select></label></div>' +
-    '<p class="note" id="bron-aantal" role="status"></p><div id="bron-lijst"></div>' + eigenWoorden() + '</section>';
+    '<p class="note" id="bron-aantal" role="status"></p><div id="bron-lijst"></div></section>';
   const input = $<HTMLInputElement>('#bron-q');
   const teken = (begin = true): void => {
     const woorden = fold(input.value.trim()).split(/\s+/).filter(Boolean);
