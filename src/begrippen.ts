@@ -3,8 +3,12 @@ import { focusTextField } from './text-focus';
  * De begrippenlijst, het scherm per begrip, de zoekfunctie en het uitlegvel dat opent als je op een woord tikt.
  * De rekenkern (welke begrippen waar staan, zoeken) staat in begrippen-core.ts.
  */
-import { didYouMean, fold, newChips, pathLessons, priorTerms, related, search, searchIndexOf, searchItems, snippet, termMap, type HitKind, type SearchItem, type TermMap } from './begrippen-core';
+import { didYouMean, fold, newChips, pathLessons, priorTerms, related, search, searchIndexOf, searchItems, snippet, termMap, zoekBreed, zonderVulwoorden, type HitKind, type SearchItem, type TermMap } from './begrippen-core';
 import { highlight } from './zoek-core';
+import { zoekPlekken } from './zoek-plekken';
+import { ONDERWERPEN } from './content/onderwerpen';
+import buddyConfig from './buddy-config.json';
+import { ZONDER_DIENSTEN } from './pakket';
 import { libraryBase, type LibItem } from './bibliotheek-index';
 import { lessonTerms, ROUTE_TERMS_MAX, routeNewTerms, termSpots, type TermSpot, type TermSpots } from './begrippen-plekken';
 import { VAKTERMEN } from './content/vaktermen';
@@ -29,7 +33,7 @@ const map = (): TermMap => (mapCache ??= termMap(C, modules(), lang));
 /** Alles wat je kunt zoeken, met alle lessen uit de bibliotheek. Komen er lessen van een organisatie bij, dan bouwt hij de lijst opnieuw. */
 const items = (): SearchItem[] => {
   const lessen = libraryBase(C);
-  if (!itemCache || itemLessen !== lessen) { itemCache = searchItems(C, modules(), lang, lessen, les().kijkTerms); itemLessen = lessen; }
+  if (!itemCache || itemLessen !== lessen) { itemCache = [...searchItems(C, modules(), lang, lessen, les().kijkTerms), ...zoekPlekken(C)]; itemLessen = lessen; }
   return itemCache;
 };
 let spotCache: TermSpots | null = null;
@@ -162,26 +166,34 @@ export function renderTerm(id: string): void {
 }
 
 /* ================= Zoeken ================= */
-const GROUPS: [HitKind, () => string][] = [['begrip', () => t('Begrippen')], ['les', () => t('Lessen')], ['theorie', () => t('Theorie')], ['onderdeel', () => t('Onderdelen')]];
+const GROUPS: [HitKind, () => string][] = [['les', () => t('Lessen')], ['pad', () => t('Paden, hoofdstukken en routes')], ['lab', () => t('Zelf proberen')], ['begrip', () => t('Begrippen')], ['theorie', () => t('Theorie')], ['onderdeel', () => t('Onderdelen')]];
 const PER_GROUP = 6;
+/** Past niet elk woord, dan zeggen we dat erbij. */
+const nietAlles = (): string => '<p class="note">' + t('Niet alle woorden passen samen. Dit komt in de buurt.') + '</p>';
+/** De lessen die bij een zoekvraag in gewone taal passen, de beste eerst. Wacht eerst op loadBouwLessen(). */
+export const zoekLessen = (q: string): string[] => zoekBreed(items(), q, lang).hits.filter((h) => h.kind === 'les').map((h) => h.key);
+/** Niets gevonden is geen eindpunt: kies een onderwerp of vraag het Sam. */
+const nietsGevonden = (): string => '<p class="note">' + t('Niets gevonden. Probeer een ander of korter woord, of kies een onderwerp.') + '</p><div class="row chips">' +
+  ONDERWERPEN.map((o) => '<a class="pill term-chip" href="#onderwerp-' + o.key + '">' + o.title[lang === 'en' ? 1 : 0] + '</a>').join('') + '</div>' +
+  '<div class="row">' + (buddyConfig.url && !ZONDER_DIENSTEN ? '<a class="btn" href="#chat">' + icon('question') + t('Vraag het Sam') + '</a>' : '') + '<a class="btn" href="#begrippen">' + icon('book') + t('Alle begrippen') + '</a></div>';
 export function renderSearch(): void {
   const q0 = decodeURIComponent(/[?&]q=([^&]*)/.exec(location.hash)?.[1] ?? '');
   const open = new Set<HitKind>();
-  view.innerHTML = '<section class="stack"><h1>' + t('Zoeken') + '</h1>' + searchBox(q0, t('Zoek een woord, les of onderdeel')) + '<div id="sresults" class="stack" aria-live="polite"></div></section>';
+  view.innerHTML = '<section class="stack"><h1>' + t('Zoeken') + '</h1>' + searchBox(q0, t('Wat wil je weten?')) + '<div id="sresults" class="stack" aria-live="polite"></div></section>';
   const input = $<HTMLInputElement>('#q');
   const draw = (): void => {
     const q = input.value.trim();
-    if (!q) { $('#sresults').innerHTML = '<p class="note">' + t('Zoek in alle begrippen, lessen, theorie en onderdelen. Alles staat in de site zelf, dus het werkt ook zonder internet. Een tikfout mag.') + '</p>'; return; }
-    const hits = search(items(), q, lang);
+    if (!q) { $('#sresults').innerHTML = '<p class="note">' + t('Zoek in gewone woorden, bijvoorbeeld hoe werkt wifi. Je vindt er alle lessen en begrippen mee, ook zonder internet. Een tikfout mag.') + '</p>'; return; }
+    const { hits, precies } = zoekBreed(items(), q, lang), licht = zonderVulwoorden(q, lang);
     /* Alleen een voorstel als niets precies past: bij geen treffer, of als alles via een tikfout gevonden is. */
     const fixed = !hits.length || hits.every((h) => h.how === 'vergevend') ? didYouMean(items(), q, lang) : null;
-    if (!hits.length) { $('#sresults').innerHTML = '<p class="note">' + t('Niets gevonden. Probeer een ander of korter woord.') + '</p>' + (fixed ? suggestLink(fixed) : '') + '<a class="btn" href="#begrippen">' + t('Bekijk alle begrippen') + '</a>'; return; }
-    $('#sresults').innerHTML = (fixed ? suggestLink(fixed) : '') + GROUPS.map(([kind, name]) => {
+    if (!hits.length) { $('#sresults').innerHTML = (fixed ? suggestLink(fixed) : '') + nietsGevonden(); return; }
+    $('#sresults').innerHTML = (fixed ? suggestLink(fixed) : '') + (precies ? '' : nietAlles()) + GROUPS.map(([kind, name]) => {
       const list = hits.filter((h) => h.kind === kind);
       if (!list.length) return '';
       const show = open.has(kind) ? list : list.slice(0, PER_GROUP);
       return '<section class="card stack search-group"><h2>' + name() + ' <span class="pill">' + list.length + '</span></h2>' +
-        show.map((h) => '<a class="hit" href="' + h.href + '"><b>' + h.title + '</b>' + (h.kind === 'les' && plekVan(h.key) ? '<small>' + plekVan(h.key) + '</small>' : h.sub ? '<small>' + h.sub + '</small>' : '') + '<span>' + marked(snippet(h.kind === 'begrip' ? C.glossary[h.key].s : h.body, q, 110, lang), q) + '</span></a>').join('') +
+        show.map((h) => '<a class="hit" href="' + h.href + '"><b>' + h.title + '</b>' + (h.kind === 'les' && plekVan(h.key) ? '<small>' + plekVan(h.key) + '</small>' : h.sub ? '<small>' + h.sub + '</small>' : '') + '<span>' + marked(snippet(h.kind === 'begrip' ? C.glossary[h.key].s : h.body, licht, 110, lang), licht) + '</span></a>').join('') +
         (list.length > show.length ? '<button class="link" type="button" data-all="' + kind + '">' + t('Toon alle ') + list.length + '</button>' : '') + '</section>';
     }).join('');
   };
@@ -244,7 +256,7 @@ export function lessonTermsSheet(): string {
 export function showTermHits(box: HTMLElement, query: string): void {
   const q = query.trim();
   if (!q) { box.innerHTML = ''; return; }
-  const terms = matchTerms(query), hits = search(items(), q, lang).filter((h) => h.kind !== 'begrip');
+  const terms = matchTerms(query), hits = zoekBreed(items(), q, lang).hits.filter((h) => h.kind !== 'begrip');
   const groups = GROUPS.filter(([kind]) => kind !== 'begrip').map(([kind, name]) => {
     const list = hits.filter((h) => h.kind === kind).slice(0, 4);
     return list.length ? '<div class="stack search-group"><p class="note">' + name() + '</p>' +

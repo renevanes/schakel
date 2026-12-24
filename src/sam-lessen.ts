@@ -5,22 +5,17 @@
  */
 import { libraryItems, termWords, type LibItem } from './bibliotheek-core';
 import { plain } from './buddy-knowledge';
+import { VULWOORDEN } from './content/zoekwoorden';
 import type { Content } from './content/types';
 import { lang } from './i18n';
 import { kaartTekst } from './kaart-tekst';
 import { readLessonAddress } from './lesson-links';
 import { codeSet, kijkLesson, kijkOf, loadKijk } from './paths';
 import type { Level } from './levels';
-import { buildSearchIndex, queryWords, searchIndex, type SearchIndex, type ZoekTaal } from './zoek-core';
+import { buildSearchIndex, queryWords, searchIndex, type SearchIndex } from './zoek-core';
 
 /** Een les zoals de chatserver hem krijgt: het adres zonder #. */
 export interface LesHint { adres: string; titel: string; doel: string; pad: string }
-
-/** Woorden die in elke vraag kunnen staan en niets over het onderwerp zeggen. */
-const STOP: Record<ZoekTaal, Set<string>> = {
-  nl: new Set('plaatje tekening zien anders past passen passende help iets kies kiezen kort korte kortere makkelijk makkelijke makkelijkere zoek zoeken blijf blijft soms vind vindt vinden gebeurt ding dingen af al de er in is me nu om op te uw we ze zo aan alle als ben bent bij beter bijvoorbeeld daar dan dat deze die dit doe doen doet dus een eens eerst eigenlijk elke en even ga gaat geef geen graag goed had heb hebben hebt heeft hem het hier hij hoe hoeveel ik ja je jij jou jouw kan kun kunnen kunt laat leer leren leg les lessen maar maken maak mag meer mee met mij mijn moet naar nee niet nog of ook oefenen oefenvragen over sam snap snappen stel toch toe tot uit uitleggen van vertel veel voor vraag vragen waar waarom wanneer want was wat weet welke werk werken werkt weten wie wil word worden wordt zelf zijn zit zo zou'.split(' ')),
-  en: new Set('picture drawing see choose suit fit different easier easy pick shorter something an as at be by do he if in is it me my no of on or so to up us we about all am and any are ask because but can could did does doing explain for from get give goes good had has have help her him his how into its just know learn lesson lessons let like make many may mean more much must need not now off one our out please practice question questions sam should show some stay stays sometimes find finds happen happens thing things tell than that the them then there these they this those too understand use very want was way were what when where which who why will with work works would you your'.split(' ')),
-};
 
 export type LesIndex = SearchIndex<LibItem>;
 export function lesIndex(c: Content): LesIndex {
@@ -35,7 +30,7 @@ export function lesIndex(c: Content): LesIndex {
 export function zoekLessen(ix: LesIndex, vraag: string, n: number): LibItem[] {
   const score = new Map<LibItem, number>();
   for (const w of queryWords(vraag)) {
-    if (w.length < 2 || STOP[ix.lang].has(w)) continue;
+    if (w.length < 2 || VULWOORDEN[ix.lang].has(w)) continue;
     const hits = searchIndex(ix, w).filter((h) => h.how !== 'vergevend' || w.length >= 6);
     const weight = Math.log(1 + ix.items.length / (hits.length || 1));
     for (const h of hits) score.set(h.item, (score.get(h.item) ?? 0) + Math.min(h.score, 160) * weight);

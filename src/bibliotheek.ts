@@ -4,7 +4,7 @@
  * tonen de paden en routes zoals eerder op Lessen. De filterstaat staat in het adres (#leren?duur=kort&q=batterij), zodat je
  * een gefilterde lijst kunt delen; filteren past het adres aan met history.replaceState, zonder dat de pagina opnieuw tekent.
  * Bij het openen laadt niets extra: de lijst komt uit bibliotheek-index.ts, de tekeningen via loadLessonArt (eerst een leeg vakje).
- * Pas als iemand zoekt, laden de begrippen per les erbij, zodat je ook op begrip vindt.
+ * Pas als iemand zoekt, laadt de zoeklijst van de zoekknop erbij, zodat je ook in gewone taal en op begrip vindt.
  */
 import { C, loadBouwLessen, store, view } from './shared';
 import { lang, t } from './i18n';
@@ -15,6 +15,7 @@ import { BEROEPEN } from './content/beroepen';
 import { DUREN, LESVORMEN, NIVEAUS, SCHAKEL, beroepText, libraryBase, onderwerpText, registerLibItems, type LibItem } from './bibliotheek-index';
 import { bibItems } from './bibliotheek-bron';
 import { DIMS, countLib, emptyFilters, filterLib, hasFilters, libHash, parseLibHash, presentValues, type Dim, type LibState, type LibTab } from './bibliotheek-filter';
+import { zoekLessen } from './begrippen';
 import { itemThumb, learnPaths, statusChip } from './pages';
 import { routeSection } from './route-page';
 import './bibliotheek.css';
@@ -48,12 +49,18 @@ const ORDER: Record<Dim, () => readonly string[]> = {
   onderwerp: () => ONDERWERPEN.map((o) => o.key), niveau: () => NIVEAUS, duur: () => DUREN, vorm: () => LESVORMEN, beroep: () => BEROEPEN.map((b) => b.key), maker: () => [SCHAKEL],
 };
 
-/* Begrippen per les: pas laden als iemand zoekt. */
-let terms: Map<string, string> | undefined, termsLoading: Promise<void> | undefined;
-function loadTerms(then: () => void): void {
-  if (terms) return;
-  termsLoading ??= Promise.all([loadBouwLessen(), import('./bibliotheek-core')]).then(([, m]) => { terms = m.termWords(C); });
-  void termsLoading.then(then, () => { /* zonder begrippen zoekt het gewoon op titel en doel */ });
+/* Zoeken in gewone taal, met dezelfde zoekmachine als de zoekknop: pas laden als iemand zoekt. */
+let geladen = false, bezig: Promise<void> | undefined, laatste: { q: string; m: Map<string, number> } | undefined;
+function loadZoek(then: () => void): void {
+  if (geladen) return;
+  bezig ??= loadBouwLessen().then(() => { geladen = true; });
+  void bezig.then(then, () => { /* zonder de zoeklijst zoekt het gewoon op titel en doel */ });
+}
+/** De lessen bij de zoektekst met hun plek in de uitslag, of niets zolang de zoeklijst nog laadt. */
+function gevonden(q: string): Map<string, number> | undefined {
+  if (!geladen || !q.trim()) return undefined;
+  if (laatste?.q !== q) laatste = { q, m: new Map(zoekLessen(q).map((slug, n) => [slug, n])) };
+  return laatste.m;
 }
 
 /** Een les als tegel, zoals in de andere lesoverzichten: plaatje, titel, doel, waar hij staat, duur en lesvorm, en je voortgang. */
@@ -93,7 +100,7 @@ export function renderLearn(): void {
   }).join('');
   const valuePanel = (): string => {
     if (!open) return '';
-    const d = open, n = countLib(items, s, d, terms);
+    const d = open, n = countLib(items, s, d, gevonden(s.q));
     return '<p class="lib-vals-head"><b>' + DIM_NAME[d]() + '</b><button type="button" class="lib-close" data-close' + tipAttrs(t('Sluiten'), t('Sluit deze keuzes. Wat je gekozen hebt blijft staan.'), true) + ' aria-label="' + esc(t('Sluiten')) + '">' + btnIcon('x') + '</button></p>' +
       '<div class="lib-chips">' + values[d].map((v) => {
         const on = s.f[d].includes(v), k = n.get(v) ?? 0;
@@ -107,7 +114,7 @@ export function renderLearn(): void {
       '<button type="button" class="btn lib-clear" data-clear>' + btnIcon('eraser') + t('Wis filters') + '</button>';
   };
   const results = (): string => {
-    const list = filterLib(items, s, terms);
+    const list = filterLib(items, s, gevonden(s.q));
     if (!list.length) return '<p class="lib-count" role="status">' + lessen(0) + '</p><div class="card stack lib-empty"><p>' + t('Geen lessen met deze keuze. Haal een filter weg of zoek op een ander woord.') + '</p>' +
       '<div class="row"><button type="button" class="btn" data-clear>' + btnIcon('eraser') + t('Wis filters') + '</button></div></div>';
     return '<p class="lib-count" role="status">' + lessen(list.length) + '</p><ol class="lesson-rows lib-rows">' + list.slice(0, shown).map((i) => tile(i)).join('') + '</ol>' +
@@ -141,11 +148,11 @@ export function renderLearn(): void {
       clearTimeout(timer);
       timer = window.setTimeout(() => {
         s.q = input.value; shown = PAGE; keep(); update();
-        if (s.q.trim()) loadTerms(() => { if (s.tab === 'lessen' && view.contains(input)) update(); });
+        if (s.q.trim()) loadZoek(() => { if (s.tab === 'lessen' && view.contains(input)) update(); });
       }, 200);
     });
     panel.querySelector('form')!.addEventListener('submit', (e) => { e.preventDefault(); input.blur(); });
-    if (s.q.trim()) loadTerms(() => { if (s.tab === 'lessen' && view.contains(input)) update(); });
+    if (s.q.trim()) loadZoek(() => { if (s.tab === 'lessen' && view.contains(input)) update(); });
   };
   drawPanel();
 

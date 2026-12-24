@@ -82,19 +82,23 @@ function matchesFilters(i: LibItem, f: Record<Dim, string[]>, skip?: Dim): boole
   return DIMS.every((d) => d === skip || !f[d].length || valuesOf(i, d).some((v) => f[d].includes(v)));
 }
 
-/** De lessen die bij de zoektekst en de filters passen, in de volgorde van de paden. */
-export function filterLib(items: LibItem[], s: LibState, terms?: Map<string, string>): LibItem[] {
-  return items.filter((i) => matchesFilters(i, s.f) && matchesQuery(i, s.q, terms));
+/** Past de les bij de zoektekst? gevonden: de treffers van het zoeken in gewone taal, zodra dat geladen is; tot dan tellen de letterlijke woorden. */
+const past = (i: LibItem, q: string, gevonden?: ReadonlyMap<string, number>): boolean => (q.trim() && gevonden ? gevonden.has(i.slug) : matchesQuery(i, q));
+
+/** De lessen die bij de zoektekst en de filters passen: de beste treffers eerst, en zonder zoektekst in de volgorde van de paden. */
+export function filterLib(items: LibItem[], s: LibState, gevonden?: ReadonlyMap<string, number>): LibItem[] {
+  const list = items.filter((i) => matchesFilters(i, s.f) && past(i, s.q, gevonden));
+  return s.q.trim() && gevonden ? list.sort((a, b) => gevonden.get(a.slug)! - gevonden.get(b.slug)!) : list;
 }
 
 /**
  * Per waarde van een filter: hoeveel lessen je krijgt als je hem erbij kiest. De andere filters en de zoektekst tellen mee,
  * dit filter zelf niet, zodat je ziet wat er nog te kiezen is.
  */
-export function countLib(items: LibItem[], s: LibState, d: Dim, terms?: Map<string, string>): Map<string, number> {
+export function countLib(items: LibItem[], s: LibState, d: Dim, gevonden?: ReadonlyMap<string, number>): Map<string, number> {
   const n = new Map<string, number>();
   for (const i of items) {
-    if (!matchesFilters(i, s.f, d) || !matchesQuery(i, s.q, terms)) continue;
+    if (!matchesFilters(i, s.f, d) || !past(i, s.q, gevonden)) continue;
     for (const v of new Set(valuesOf(i, d))) n.set(v, (n.get(v) ?? 0) + 1);
   }
   return n;

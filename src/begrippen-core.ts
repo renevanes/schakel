@@ -10,7 +10,8 @@ import { CHIP_INFO, chipById, chipByType } from './content/chips';
 import { VAKTERMEN } from './content/vaktermen';
 import { PROEVEN } from './content/proberen';
 import type { TheoryModule } from './content/theorie';
-import { bestPlace, buildSearchIndex, foldText, plainText, searchIndex, suggestQuery, type MatchKind, type SearchIndex } from './zoek-core';
+import { bestPlace, buildSearchIndex, foldText, plainText, searchIndex, suggestQuery, matchWord, queryWords, type IndexHit, type MatchKind, type SearchIndex } from './zoek-core';
+import { ANDERE_WOORDEN, VULWOORDEN } from './content/zoekwoorden';
 import type { Content, Lesson } from './content/types';
 
 export type Lang = 'nl' | 'en';
@@ -176,7 +177,8 @@ export function related(id: string, glossary: Content['glossary']): string[] {
 }
 
 /* ---------- Zoeken ---------- */
-export type HitKind = 'begrip' | 'les' | 'theorie' | 'onderdeel';
+/** pad: een pad, hoofdstuk of route. lab: een plek om zelf te proberen, zoals het Modellenlab. */
+export type HitKind = 'begrip' | 'les' | 'theorie' | 'onderdeel' | 'pad' | 'lab';
 export interface SearchItem {
   kind: HitKind; key: string; title: string; sub: string; href: string; words: string; body: string;
   /** Andere schrijfwijzen, elk apart: NOR-poort, NOF-poort, NOR. */
@@ -228,11 +230,63 @@ export function searchIndexOf(items: SearchItem[], lang: Lang = 'nl'): SearchInd
  * Exact gaat voor begin en begin voor vergevend; treffers in de naam tellen zwaarder dan in de tekst; begrippen komen bij gelijke stand eerst.
  */
 export function search(items: SearchItem[], query: string, lang: Lang = 'nl'): Hit[] {
-  const rank: Record<HitKind, number> = { begrip: 3, les: 2, theorie: 1, onderdeel: 0 };
+  const rank: Record<HitKind, number> = { begrip: 3, les: 2, pad: 2, lab: 2, theorie: 1, onderdeel: 0 };
   /* Een chip komt na het begrip zelf: wie anders zoekt, wil eerst de ANDERS-poort en dan pas het blokje. */
   return searchIndex(searchIndexOf(items, lang), query)
     .map((h) => ({ ...h.item, how: h.how, inName: h.inName, score: h.score * 10 + rank[h.item.kind] - (h.item.kind === 'begrip' && chipById(h.item.key) ? 1.5 : 0) }))
     .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
+}
+
+/** De zoekvraag zonder vulwoorden, om op te laten lichten in een treffer. */
+export const zonderVulwoorden = (query: string, lang: Lang = 'nl'): string => queryWords(query).filter((w) => !VULWOORDEN[lang].has(w)).join(' ') || query;
+
+/**
+ * Zoeken in gewone taal, voor de zoekschermen. Vulwoorden (hoe werkt een …) hoeven niet te passen, en een woord past ook via
+ * een ander woord voor hetzelfde (touchscreen en aanraakscherm, content/zoekwoorden.ts). Past er geen les bij alle woorden, dan
+ * komen de lessen die bij het belangrijkste deel passen, met precies: false. Een woord dat weinig voorkomt telt zwaarder.
+ */
+export function zoekBreed(items: SearchItem[], query: string, lang: Lang = 'nl'): { hits: Hit[]; precies: boolean } {
+  const ix = searchIndexOf(items, lang), alle = queryWords(query), vul = VULWOORDEN[lang];
+  const inhoud = alle.filter((w) => !vul.has(w)), woorden = inhoud.length ? inhoud : alle;
+  /* Alleen vulwoorden (niet, en, of): dat zijn ook namen van poorten, dus gewoon zoeken. */
+  if (!inhoud.length) return { hits: search(items, query, lang), precies: true };
+  const anders = (w: string): string[] => [w, ...(ANDERE_WOORDEN[lang].get(w) ?? [])];
+  const per = woorden.map((w) => {
+    const best = new Map<SearchItem, IndexHit<SearchItem>>();
+    anders(w).forEach((a, n) => {
+      for (const h of searchIndex(ix, a)) {
+        const score = h.score / queryWords(a).length * (n ? 0.9 : 1), was = best.get(h.item);
+        if (!was || was.score < score) best.set(h.item, { ...h, score });
+      }
+    });
+    /* Een tikfout telt alleen als niets beter past. */
+    const goed = [...best].filter(([, h]) => h.how !== 'vergevend');
+    return new Map(goed.length ? goed : best);
+  });
+  const som = new Map<SearchItem, { n: number; score: number; how: MatchKind; inName: boolean }>();
+  const zwakst: MatchKind[] = ['exact', 'begin', 'vergevend'];
+  for (const m of per) {
+    const gewicht = Math.log(2 + items.length / (m.size || 1));
+    for (const [it, h] of m) {
+      const s = som.get(it) ?? { n: 0, score: 0, how: 'exact' as MatchKind, inName: true };
+      som.set(it, { n: s.n + 1, score: s.score + h.score * gewicht, how: zwakst[Math.max(zwakst.indexOf(s.how), zwakst.indexOf(h.how))], inName: s.inName && h.inName });
+    }
+  }
+  /* Hoeveel van de titel de vraag dekt, ook met de vulwoorden: ai op het werk past beter op Regels voor AI op het werk dan op Stroom voor AI. */
+  const vraag = [...new Set(woorden.flatMap(anders).flatMap(queryWords))];
+  const dekking = (it: SearchItem): number => {
+    const t = queryWords(it.title);
+    return t.length ? t.filter((w) => alle.includes(w) || vraag.some((q) => matchWord(q, w, lang) >= 8)).length / t.length : 0;
+  };
+  const maken = (list: [SearchItem, { n: number; score: number; how: MatchKind; inName: boolean }][]): Hit[] => list
+    .map(([it, s]) => ({ ...it, how: s.how, inName: s.inName, score: s.score * (1 + dekking(it)) - (it.kind === 'begrip' && chipById(it.key) ? 1.5 : 0) }))
+    .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
+  const vol = maken([...som].filter(([, s]) => s.n === woorden.length));
+  const lessen = vol.filter((h) => h.kind === 'les').length;
+  if (woorden.length === 1 || lessen >= 3) return { hits: vol, precies: true };
+  /* Weinig of geen lessen bij alle woorden: daarna komt wat bij een deel van de woorden past. */
+  const heel = new Set(vol.map((h) => h.kind + h.key));
+  return { hits: [...vol, ...maken([...som]).filter((h) => !heel.has(h.kind + h.key))], precies: vol.length > 0 };
 }
 
 /** Bedoelde je …? Een verbeterde zoekopdracht die wel iets vindt, of null. */
