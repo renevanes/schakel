@@ -4813,4 +4813,10 @@ export const ui: Record<string, string> = {
   "Kies een onderwerp of zoek een les. Liever een vaste volgorde? Kies een pad of een route.": "Choose a topic or search for a lesson. Prefer a fixed order? Choose a path or a route.",
   "Paden en hoofdstukken": "Paths and chapters",
   "Zoek": "Search",
+  "Open de les": "Open lesson",
+  "Zoek in dit pad": "Search this path",
+  "Zoek in deze route": "Search this route",
+  "Zoek overal": "Search everywhere",
+  "Hier niets gevonden. Probeer een ander woord of zoek in alle lessen.": "Nothing found here. Try another word or search all lessons.",
+  " hoofdstuk": " chapter",
 };
