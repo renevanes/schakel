@@ -5,6 +5,7 @@ import { focusTextField } from './text-focus';
  */
 import { didYouMean, fold, newChips, pathLessons, priorTerms, related, search, searchIndexOf, searchItems, snippet, termMap, type HitKind, type SearchItem, type TermMap } from './begrippen-core';
 import { highlight } from './zoek-core';
+import { libraryBase, type LibItem } from './bibliotheek-index';
 import { lessonTerms, ROUTE_TERMS_MAX, routeNewTerms, termSpots, type TermSpot, type TermSpots } from './begrippen-plekken';
 import { VAKTERMEN } from './content/vaktermen';
 import { TERM_MODULE } from './content/term-links';
@@ -23,9 +24,14 @@ import { les } from './les-laden';
 import { activeRouteSlugs, kijkLesson } from './paths';
 
 const modules = () => les().theory.theoryParts().flatMap((p) => p.modules);
-let mapCache: TermMap | null = null, itemCache: SearchItem[] | null = null;
+let mapCache: TermMap | null = null, itemCache: SearchItem[] | null = null, itemLessen: LibItem[] | null = null;
 const map = (): TermMap => (mapCache ??= termMap(C, modules(), lang));
-const items = (): SearchItem[] => (itemCache ??= searchItems(C, modules(), lang));
+/** Alles wat je kunt zoeken, met alle lessen uit de bibliotheek. Komen er lessen van een organisatie bij, dan bouwt hij de lijst opnieuw. */
+const items = (): SearchItem[] => {
+  const lessen = libraryBase(C);
+  if (!itemCache || itemLessen !== lessen) { itemCache = searchItems(C, modules(), lang, lessen, les().kijkTerms); itemLessen = lessen; }
+  return itemCache;
+};
 let spotCache: TermSpots | null = null;
 /** Waar elk begrip staat in alle lessen, ook de kijk- en programmeerlessen. Rekent Schakel uit de lessen zelf uit. */
 const spots = (): TermSpots => (spotCache ??= termSpots(C, modules(), lang, map(), les().kijkTerms));

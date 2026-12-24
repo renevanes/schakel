@@ -3,10 +3,13 @@ import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { theoryModules } from '../src/content/theorie';
 import { didYouMean, search, searchIndexOf, searchItems, snippet } from '../src/begrippen-core';
+import { libraryBase } from '../src/bibliotheek-index';
+import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen';
+import { lang } from '../src/i18n';
 import { buildSearchIndex, editDistance, highlight, matchWord, searchIndex, stems, suggestQuery, tokenize } from '../src/zoek-core';
 
-const items = searchItems(nl, theoryModules(), 'nl');
-const enItems = searchItems(en, theoryModules(), 'en');
+const items = searchItems(nl, theoryModules(), 'nl', libraryBase(nl), KIJK_TERMS);
+const enItems = searchItems(en, theoryModules(), 'en', libraryBase(en), KIJK_TERMS);
 const top = (q: string, list = items, lang: 'nl' | 'en' = 'nl') => search(list, q, lang)[0];
 
 describe('de bouwstenen', () => {
@@ -35,6 +38,26 @@ describe('de bouwstenen', () => {
     expect(suggestQuery(ix, 'pear')).toBe('peer');
     expect(matchWord('peren', 'peer', 'nl')).toBeGreaterThan(0);
     expect(highlight('Een rode appel.', 'apel', 'nl').filter((p) => p.hit).map((p) => p.text)).toEqual(['appel']);
+  });
+});
+
+describe('alle lessen zijn te vinden', () => {
+  it('heeft elke les van de bibliotheek precies één keer in de zoeklijst', () => {
+    for (const [list, c] of [[items, nl], [enItems, en]] as const) {
+      const keys = list.filter((i) => i.kind === 'les').map((i) => i.key);
+      expect(keys.length).toBe(new Set(keys).size);
+      expect(new Set(keys)).toEqual(new Set(libraryBase(c).map((i) => i.slug)));
+    }
+  });
+  it('vindt elke les op zijn eigen titel', () => {
+    const mis = libraryBase(nl).filter((l) => !search(items, l.title).some((h) => h.kind === 'les' && h.key === l.slug)).map((l) => l.title);
+    expect(mis).toEqual([]);
+  }, 60_000);
+  it('zet de les met het zoekwoord in de titel bovenaan de lessen', () => {
+    /* De titels in de bibliotheek staan in de taal van de site; in Node is dat Engels. */
+    for (const [slug, q] of [['app-de-magnetron', ['magnetron', 'microwave']], ['app-inductiekoken', ['inductiekoken', 'induction']], ['app-de-dynamo', ['dynamo', 'dynamo']]] as const) {
+      expect(search(items, q[lang === 'en' ? 1 : 0]).find((h) => h.kind === 'les')?.key, slug).toBe(slug);
+    }
   });
 });
 
@@ -87,7 +110,7 @@ describe('vergevend zoeken in Schakel', () => {
     expect(snippet('Een heel lang verhaal over van alles en nog wat, en dan ergens de traplamp die twee schakelaars heeft en nog veel meer tekst erachter.', 'traplmap', 60)).toContain('traplamp');
   });
   it('is snel genoeg voor een telefoon', () => {
-    const fresh = searchItems(nl, theoryModules(), 'nl');
+    const fresh = searchItems(nl, theoryModules(), 'nl', libraryBase(nl), KIJK_TERMS);
     let t = performance.now();
     searchIndexOf(fresh, 'nl');
     const build = performance.now() - t;

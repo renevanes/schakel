@@ -1,3 +1,4 @@
+import { libraryBase } from '../src/bibliotheek-index';
 import { describe, expect, it } from 'vitest';
 import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen';
 import { nl } from '../src/content/nl';
@@ -80,7 +81,7 @@ describe('de woordenlijst zelf', () => {
 });
 
 describe('zoeken', () => {
-  const items = searchItems(nl, modules, 'nl');
+  const items = searchItems(nl, modules, 'nl', libraryBase(nl), KIJK_TERMS);
   it('vindt een begrip ook via het gewone woord, met het begrip bovenaan', () => {
     expect(search(items, 'stroomrem')[0].key).toBe('weerstand');
     expect(search(items, 'anders')[0]).toMatchObject({ kind: 'begrip', key: 'xor' });
