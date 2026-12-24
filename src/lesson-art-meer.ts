@@ -255,10 +255,12 @@ export const MEER_ART: Record<string, Art[]> = {
       graph([[24, 14], [34, 52], [50, 72], [80, 86], [130, 96], [228, 104]]) + tx(124, 116, L('kans op goed antwoord', 'chance of right answer'), 'mid tiny') + tx(28, 12, L('fout', 'error'), 'tiny')],
   ],
   'ai-bergafwaarts-lopen': [
-    [['Bij w = 5 loopt de helling omhoog naar rechts, dus w moet omlaag.', 'At w = 5 the slope rises to the right, so w has to go down.'],
-      graph([[30, 20], [60, 62], [90, 88], [120, 98], [150, 88], [180, 62], [210, 20]], 'sig') + dot(180, 62, 'hot', 4) + line('M160 74L200 50', 'w hot') + arrow(176, 70, 150, 86) + tx(120, 116, 'w = 3', 'mid tiny') + tx(196, 70, 'w = 5', 'tiny')],
-    [['Een dal met een kleine kuil en een diepere bodem.', 'A valley with a small hollow and a deeper bottom.'],
-      graph([[20, 20], [50, 70], [70, 60], [90, 76], [110, 50], [150, 98], [190, 60], [228, 24]], 'sig') + dot(90, 76, 'part', 4) + dot(150, 98, 'hot', 4) + tx(90, 94, L('kuil', 'hollow'), 'mid tiny') + tx(176, 108, L('bodem', 'bottom'), 'mid tiny')],
+    [['Bij gewicht 5 gaat het naar rechts omhoog, dus moet het gewicht kleiner worden.', 'At weight 5 it goes up to the right, so the weight has to get smaller.'],
+      graph([[30, 20], [60, 62], [90, 88], [120, 98], [150, 88], [180, 62], [210, 20]], 'sig') + dot(180, 62, 'hot', 4) + line('M160 74L200 50', 'w hot') + arrow(176, 70, 150, 86) + tx(120, 116, L('gewicht 3', 'weight 3'), 'mid tiny') + tx(190, 78, L('gewicht 5', 'weight 5'), 'tiny')],
+    [['Is de helling steil, dan zet je een grote stap. Is hij bijna vlak, dan een klein stapje. Op de bodem blijf je staan.', 'If the slope is steep, you take a big step. If it is almost flat, a small step. At the bottom you stand still.'],
+      '<path d="M20 20Q120 190 220 20" class="w thick"/>' + [[40, 46], [74, 82], [100, 98], [116, 102]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="5" class="pixel on"/>').join('') + '<path d="M44 50Q60 70 70 78M78 86Q90 94 96 97" class="arrow"/>'],
+    [['Elke stap is half zo groot als de vorige.', 'Each step is half the size of the one before.'],
+      line('M' + Array.from({ length: 25 }, (_, k) => { const w = 0.6 + k * 0.2; return (120 + (w - 3) * 42).toFixed(1) + ' ' + (92 - (w - 3) ** 2 * 13.5).toFixed(1); }).join('L')) + [5, 4, 3.5, 3.25].map((w) => dot(120 + (w - 3) * 42, 92 - (w - 3) ** 2 * 13.5, w < 3.4 ? 'on' : 'hot', 4)).join('') + tx(120, 112, L('gewicht 5 → 4 → 3,5 → 3,25', 'weight 5 → 4 → 3.5 → 3.25'), 'mid tiny')],
   ],
   'ai-hoe-groot-zijn-je-stapjes': [
     [['Leersnelheid 0,1: kleine stap. 0,5: meteen op de bodem. 1,2: eroverheen.', 'Learning rate 0.1: small step. 0.5: straight to the bottom. 1.2: overshoot.'],

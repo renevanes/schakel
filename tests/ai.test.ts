@@ -179,7 +179,7 @@ describe('AI onder de motorkap: de proefjes', () => {
     let w = VALLEY_START, k = 0;
     while (!atBottom(w) && k < 10) { w = valleyStep(w, downhill(w)); k++; }
     expect(atBottom(w)).toBe(true);
-    expect(valleyStep(VALLEY_START, -1)).toBeLessThan(VALLEY_START);
+    expect(valleyStep(VALLEY_START, 1)).toBeGreaterThan(VALLEY_START);
   });
   it('de leersnelheden laten elk gedrag zien, en precies één is het snelst', async () => {
     const { LEARN_RATES, rateResult, fastestRate } = await import('../src/ai-core');

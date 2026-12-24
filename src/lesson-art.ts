@@ -380,12 +380,14 @@ const AI: Record<string, Art[]> = {
       layers([3, 4, 1], 20, 100) + '<path d="M130 60h20m-6-6 6 6-6 6" class="arrow"/>' + '<rect x="158" y="36" width="66" height="48" rx="8" class="code"/>' + tx(191, 66, '0,8', 'mid codetx')],
   ],
   'ai-bergafwaarts-lopen': [
-    [['Elke stand van de gewichten geeft een fout. Samen vormen die fouten een dal, en de bodem is de kleinste fout.', 'Every setting of the weights gives a mistake. Together those mistakes form a valley, and the bottom is the smallest mistake.'],
-      '<path d="M20 14Q120 190 220 14" class="w thick"/>' + '<circle cx="120" cy="102" r="6" class="pixel on"/>' + tx(120, 118, L('bodem', 'bottom'), 'mid tiny') + tx(26, 112, L('gewicht →', 'weight →'), 'tiny')],
+    [['Het gewicht maakt het antwoord. Het verschil met de echte tijd geeft de fout.', 'The weight makes the answer. The difference from the real time gives the error.'],
+      '<rect x="6" y="14" width="62" height="34" rx="6" class="part"/>' + tx(37, 28, L('rit', 'ride'), 'mid tiny') + tx(37, 41, '1 km', 'mid tiny') + '<rect x="88" y="14" width="64" height="34" rx="6" class="code"/>' + tx(120, 28, L('gewicht', 'weight'), 'mid tiny codetx') + tx(120, 41, '× 5', 'mid tiny codetx') + '<rect x="172" y="14" width="62" height="34" rx="6" class="part"/>' + tx(203, 28, L('model zegt', 'model says'), 'mid tiny') + tx(203, 41, '5 min', 'mid tiny') +
+      '<path d="M69 31H86M153 31H170" class="arrow"/>' + tx(120, 78, L('echt: 3 min, dus 2 ernaast', 'really: 3 min, so 2 off'), 'mid tiny') + tx(120, 104, L('fout = 2 × 2 = 4', 'error = 2 × 2 = 4'), 'mid small bad')],
+    [['Bij elk gewicht hoort een fout. Samen vormen de punten een dal, met de bodem bij gewicht 3.', 'Every weight has its error. Together the points form a valley, with the bottom at weight 3.'],
+      '<path d="M20 98H228M20 98V10" class="w fine"/>' + '<path d="M' + Array.from({ length: 21 }, (_, i) => { const w = 1 + i * 0.2; return (48 + (w - 1) * 38).toFixed(1) + ' ' + (94 - (w - 3) ** 2 * 17).toFixed(1); }).join('L') + '" class="w thick"/>' +
+      [1, 2, 3, 4, 5].map((w) => { const f = (w - 3) ** 2, x = 48 + (w - 1) * 38, y = 94 - f * 17; return '<circle cx="' + x + '" cy="' + y + '" r="5" class="pixel on"/>' + tx(x + (w < 3 ? 12 : w > 3 ? -12 : 0), y - (w === 3 ? 10 : -4), String(f), 'mid tiny bad') + tx(x, 110, String(w), 'mid tiny'); }).join('') + tx(26, 18, L('fout', 'error'), 'tiny') + tx(120, 20, L('onderaan: het gewicht', 'at the bottom: the weight'), 'mid tiny')],
     [['In de mist voel je met je voeten welke kant het omlaag gaat.', 'In the fog you feel with your feet which way goes down.'],
       '<path d="M20 20Q120 190 220 20" class="w thick"/><rect x="10" y="10" width="220" height="60" rx="10" class="fog"/>' + '<circle cx="62" cy="68" r="8" class="pixel on"/><path d="M76 74l22 12m-8 0 8 0-2-8" class="arrow"/>'],
-    [['Is de helling steil, dan zet je een grote stap. Is hij bijna vlak, dan een klein stapje. Op de bodem blijf je staan.', 'If the slope is steep, you take a big step. If it is almost flat, a small step. At the bottom you stand still.'],
-      '<path d="M20 20Q120 190 220 20" class="w thick"/>' + [[40, 46], [74, 82], [100, 98], [116, 102]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="5" class="pixel on"/>').join('') + '<path d="M44 50Q60 70 70 78M78 86Q90 94 96 97" class="arrow"/>'],
   ],
   'ai-hoe-groot-zijn-je-stapjes': [
     [['De stap is leersnelheid keer helling. De makers kiezen de leersnelheid.', 'The step is learning rate times slope. The makers choose the learning rate.'],
