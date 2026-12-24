@@ -17,15 +17,13 @@ import { questionCard } from './start-questions';
 import { routeCard } from './route-page';
 import { pathCard } from './pages';
 import { alleHoofdstukken } from './ontdekken-core';
-import { hoofdstukKaart } from './hoofdstuk-kaart';
+import { aantalLessen as lessen, beeldKaart, beeldLijst, hoofdstukKaart } from './beeld-kaart';
+import { blader, tabbladen, type Tab } from './blader';
 import { AI_INGANGEN, type AiIngang } from './content/ai-ingangen';
 import { aiIngangArt } from './ai-ingang-art';
 
 
 const wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
-/** Zoveel hoofdstukken staan er eerst, en komen er steeds bij. */
-const HOOFDSTUKKEN = 8;
-const lessen = (n: number): string => n + (n === 1 ? t(' les') : t(' lessen'));
 
 /** Hoeveel lessen er per onderwerp zijn, zoals in de bibliotheek: de onderwerpen van het hoofdstuk, plus EXTRA per les. */
 let telling: Map<OnderwerpKey, number> | undefined;
@@ -61,6 +59,9 @@ export function onderwerpTegels(): string {
     '<a class="series-all" href="#ontdekken">' + btnIcon('star') + t('Ontdekken') + btnIcon('next') + '</a></div></section>';
 }
 
+/** De onderwerpen als vakjes met een plaatje, voor Lessen. */
+export const onderwerpKaarten = (): string => beeldLijst(START_ONDERWERPEN.map((o) => beeldKaart({ href: '#onderwerp-' + o.key, kleur: o.kleur, plaatje: questionArt(questionByKey(o.vraag)!.art), titel: wd(onderwerpOf(o.key).title), sub: lessen(lessenPerOnderwerp().get(o.key) ?? 0) })), true);
+
 /** Hoeveel lessen achter een ingang van Alles over AI zitten. */
 function ingangTel(i: AiIngang): number {
   if ('route' in i.bron) { const r = routeOf(i.bron.route); return r ? routeProgress(C, store, r, routeMaat(r.key)).total : 0; }
@@ -89,29 +90,25 @@ export function renderOnderwerp(key: string): void {
   const o = START_ONDERWERPEN.find((x) => x.key === key);
   if (!o) { location.replace('#start'); return; }
   const info = onderwerpOf(o.key), tel = lessenPerOnderwerp().get(o.key) ?? 0;
-  const vragen = [o.vraag, ...o.vragen].map((k) => questionByKey(k)).filter((q) => !!q).map((q) => '<li>' + questionCard(C, q!) + '</li>').join('');
-  const paden = o.paden.map((k) => PATHS.find((p) => p.key === k)).filter((p): p is PathDef => !!p).map((p) => pathCard(p, 'leren', p.key === o.begin)).join('');
+  const vragen = '<ul class="sq-grid ow-vragen">' + [o.vraag, ...o.vragen].map((k) => questionByKey(k)).filter((q) => !!q).map((q) => '<li>' + questionCard(C, q!) + '</li>').join('') + '</ul>';
+  const paden = o.paden.map((k) => PATHS.find((p) => p.key === k)).filter((p): p is PathDef => !!p).map((p) => pathCard(p, 'leren', p.key === o.begin));
   /* De hoofdstukken over dit onderwerp, eerst die van de paden die erbij horen (het beginpad voorop), dan de rest. */
   const plek = (pad: string): number => { const i = o.paden.indexOf(pad as PathDef['key']); return pad === o.begin ? -1 : i < 0 ? 99 : i; };
   const lijst = alleHoofdstukken(C).filter((h) => h.onderwerpen.includes(o.key) || o.hoofdstukken.includes(h.id)).map((h, i) => ({ h, i })).sort((x, y) => plek(x.h.pad.key) - plek(y.h.pad.key) || x.i - y.i).map((x) => x.h);
-  let toon = HOOFDSTUKKEN;
-  const kaarten = (): string => '<ol class="lesson-rows od-vragen ow-hoofdstukken">' + lijst.slice(0, toon).map((h) => hoofdstukKaart(h, true)).join('') + '</ol>' +
-    (lijst.length > toon ? '<div class="row"><button type="button" class="btn" data-meer-hs>' + btnIcon('plus') + t('Meer hoofdstukken') + '</button></div>' : '');
-  const routes = o.routes.map(routeOf).filter((r) => !!r).map((r) => routeCard(r!)).join('');
+  const routes = o.routes.map(routeOf).filter((r) => !!r).map((r) => routeCard(r!));
   view.innerHTML = '<a class="back" href="#start">' + t('← Start') + '</a>' +
     '<section class="stack ow-head pad-' + o.kleur + '"><p class="kicker">' + t('Onderwerp') + ' · ' + lessen(tel) + '</p><h1>' + wd(info.title) + '</h1><p class="lead">' + wd(info.sub) + '</p>' +
-      '<a class="series-all ow-lib" href="#leren?onderwerp=' + o.key + '">' + btnIcon('search') + t('Alle lessen hierover') + btnIcon('next') + '</a></section>' +
-    (o.key === 'ai' ? '<section class="stack ai-vak pad-ai"><h2>' + t('Waar begin je?') + '</h2>' + aiIngangen() + '</section>' : '') +
-    '<section class="stack"><h2>' + t('Hoofdstukken') + '</h2><p class="sec-lead">' + lijst.length + t(' hoofdstukken, elk met de vraag die het beantwoordt.') + '</p><div data-hs>' + kaarten() + '</div></section>' +
-    '<section class="stack"><h2>' + (o.vragen.length ? t('Begin met een vraag') : t('Begin hier')) + '</h2><ul class="sq-grid ow-vragen">' + vragen + '</ul></section>' +
-    (paden ? '<section class="stack"><h2>' + t('Paden') + '</h2><p class="sec-lead">' + t('Een pad begint bij het begin en bouwt les voor les op.') + '</p><ul class="path-cards more-paths">' + paden + '</ul></section>' : '') +
-    (routes ? '<section class="stack"><h2>' + t('Routes') + '</h2><p class="sec-lead">' + t('Een route combineert lessen uit meerdere paden rond één vraag.') + '</p><ul class="path-cards route-cards">' + routes + '</ul></section>' : '');
-  view.onclick = (e) => {
-    if (!(e.target as HTMLElement).closest('[data-meer-hs]')) return;
-    toon += HOOFDSTUKKEN;
-    view.querySelector<HTMLElement>('[data-hs]')!.innerHTML = kaarten();
-    view.querySelectorAll<HTMLElement>('.ow-hoofdstukken a')[toon - HOOFDSTUKKEN]?.focus({ preventScroll: true });
-  };
+      '<a class="series-all ow-lib" href="#leren?onderwerp=' + o.key + '">' + btnIcon('search') + t('Zoek in deze lessen') + btnIcon('next') + '</a></section><div data-delen></div>';
+  /* Eén deel tegelijk, zodat het scherm kort blijft. */
+  const zin = (s: string): string => '<p class="sec-lead">' + s + '</p>';
+  const tabs: Tab[] = [
+    { id: 'hoofdstukken', naam: t('Hoofdstukken'), icoon: 'list', vul: (el) => { blader(el, 'hoofdstukken', lijst, (deel) => beeldLijst(deel.map(hoofdstukKaart))); } },
+    { id: 'vragen', naam: t('Vragen'), icoon: 'question', vul: (el) => { el.innerHTML = zin(t('Begin met een vraag')) + vragen; } },
+  ];
+  if (o.key === 'ai') tabs.splice(0, 2, { id: 'begin', naam: t('Begin'), icoon: 'star', vul: (el) => { el.className = 'stack blad-vak ai-vak pad-ai'; el.innerHTML = aiIngangen(); } }, ...tabs.slice(0, 2));
+  if (paden.length) tabs.push({ id: 'paden', naam: t('Paden'), icoon: 'map', vul: (el) => { el.innerHTML = zin(t('Een pad begint bij het begin en bouwt les voor les op.')) + '<ul class="path-cards more-paths">' + paden.join('') + '</ul>'; } });
+  if (routes.length) tabs.push({ id: 'routes', naam: t('Routes'), icoon: 'route', vul: (el) => { el.innerHTML = zin(t('Een route combineert lessen uit meerdere paden rond één vraag.')) + '<ul class="path-cards route-cards">' + routes.join('') + '</ul>'; } });
+  tabbladen(view.querySelector('[data-delen]')!, 'onderwerp', wd(info.title), tabs);
 }
 
 /** #routes: alle routes op een eigen scherm. */

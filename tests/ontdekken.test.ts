@@ -1,6 +1,6 @@
 /** Ontdekken (src/ontdekken.ts): hoofdstukvragen, plekken om je heen en Verras me. */
 import { describe, expect, it } from 'vitest';
-import { HANDVOL, NIET_LOS, alleHoofdstukken, hoofdstukVragen, kiesVragen, verrassing } from '../src/ontdekken-core';
+import { HANDVOL, NIET_LOS, PROEF_LESSEN, alleHoofdstukken, hoofdstukVragen, kiesVragen, verrassing } from '../src/ontdekken-core';
 import { PLEKKEN } from '../src/content/plekken';
 import { ONDERWERPEN } from '../src/content/onderwerpen';
 import { PAD_PROGRAMMA } from '../src/content/pad-programma';
@@ -30,6 +30,7 @@ describe('Ontdekken', () => {
     expect(new Set(een.map((x) => x.pad.key)).size).toBe(HANDVOL);
     expect(twee.filter((x) => een.includes(x))).toEqual([]);
   });
+  it('heeft bij Proberen plaatjes van lessen die bestaan', () => { for (const s of PROEF_LESSEN) expect(homeOf(nl, s), s).toBeTruthy(); });
   it('verrast met een les die bestaat', () => {
     for (let i = 0; i < 50; i++) expect(homeOf(nl, verrassing(nl, {}))).toBeTruthy();
     const alles = Object.fromEntries(PATHS.flatMap((p) => pathItems(nl, p).map((x) => [x.slug, 1]))), { 'app-de-magnetron': _, ...rest } = alles;

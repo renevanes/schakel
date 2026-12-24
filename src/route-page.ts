@@ -38,13 +38,6 @@ export function routeCard(r: LeerRoute): string {
     '<span class="path-card-go" aria-hidden="true">' + btnIcon('next') + '</span></a></li>';
 }
 
-/** Kies je route: op Lessen. */
-export function routeSection(h: 'h2' | 'h3'): string {
-  return '<section class="stack" id="routes"><' + h + ' class="sec-title">' + t('Kies je route') + '</' + h + '><p class="sec-lead">' +
-    t('Een route combineert lessen uit meerdere paden rond één vraag. Afgeronde lessen tellen meteen mee.') + '</p>' +
-    '<ul class="path-cards route-cards">' + LEER_ROUTES.map(routeCard).join('') + '</ul></section>';
-}
-
 /** #route-<key>: de routepagina. */
 export function renderRoute(key: string): void {
   const [routeKey, sub] = key.split('/'), r = routeOf(routeKey);

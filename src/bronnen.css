@@ -3,6 +3,9 @@
 .bron-rij { display: flex; align-items: center; gap: 10px; padding: 10px 12px; min-height: 56px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; }
 .bron-rij:hover { border-color: var(--brand); }
 .bron-rij > .ic { flex: none; width: 20px; height: 20px; color: var(--brand); }
+.bron-beeld { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; color: var(--brand); background: color-mix(in srgb, var(--brand) 12%, var(--surface)); }
+.bron-beeld .ic { width: 26px; height: 26px; margin: 0; }
+@media (min-width: 1000px) { #bron-lijst .bron-lijst { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .bron-tekst { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: break-word; }
 .bron-tekst b { line-height: 1.25; }
 .bron-tekst small { color: var(--muted); }

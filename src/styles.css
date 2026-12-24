@@ -1538,6 +1538,17 @@ fieldset.field-group .check { font-weight: 400; }
 .prior .ic { width: 18px; height: 18px; color: var(--brand); }
 .search-group h2 { font-size: 1.0625rem; margin: 0; display: flex; align-items: center; gap: 8px; }
 .hit { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+/* De zoekpagina: per soort een knop, en elke treffer met zijn plaatje. */
+.hits { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .hits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hits .hit { flex-direction: row; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.hits .hit:hover { border-color: var(--brand); }
+:root .hits .hit > :first-child { flex: none; width: 88px; height: 56px; display: grid; place-items: center; border-radius: 8px; background: var(--bg); }
+.hit-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: break-word; }
+.hits .hit-t { font-size: 1rem; color: var(--ink); }
+.hits .hit-t > :is(small, span) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.hits .hit-t > small { -webkit-line-clamp: 1; }
+.search-soorten .chip small { opacity: .75; font-variant-numeric: tabular-nums; }
 .hit small { color: var(--muted); }
 .hit span { font-size: 0.875rem; color: var(--muted); }
 .hit mark { background: color-mix(in srgb, var(--brand) 18%, transparent); color: var(--ink); border-radius: 3px; padding: 0 1px; }
