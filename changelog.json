@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.141",
+    "date": "2026-12-24",
+    "changes": [
+      "Op Met vakwoorden en Technisch zie je nu overal eerst de gewone uitleg en daaronder een aanvulling, ook aan het eind van bouw- en codelessen; ongeveer 400 schermen kregen meer tekst."
+    ]
+  },
+  {
     "version": "1.140",
     "date": "2026-12-24",
     "changes": [
