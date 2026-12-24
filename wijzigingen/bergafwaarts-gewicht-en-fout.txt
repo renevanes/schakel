@@ -1,2 +1,0 @@
-De les Bergafwaarts lopen begint nu met wat een gewicht is en wat de fout is, en rekent alles voor met één fietsrit.
-In het proefje van Bergafwaarts lopen zie je bij elk gewicht wat het model zegt en hoe groot de fout is.

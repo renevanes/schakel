@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.146",
+    "date": "2026-12-24",
+    "changes": [
+      "De les Bergafwaarts lopen begint nu met wat een gewicht is en wat de fout is, en rekent alles voor met één fietsrit.",
+      "In het proefje van Bergafwaarts lopen zie je bij elk gewicht wat het model zegt en hoe groot de fout is."
+    ]
+  },
+  {
     "version": "1.145",
     "date": "2026-12-24",
     "changes": [
