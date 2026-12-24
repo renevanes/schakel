@@ -64,7 +64,8 @@ export function applyLevel(c: Content, texts: LevelTexts, level: Level | ((slug:
   }
 }
 
-const attr = (s: string) => s.replace(/<[^>]*>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+/** Niveaunamen en korte schermteksten in een attribuut: zonder opmaak, dus alleen de bijzondere tekens omzetten. */
+const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /**
  * Het knopje bovenaan elk lesscherm: hoe klinkt de uitleg? Tik om de drie standen te zien en te wisselen.
