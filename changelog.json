@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.137",
+    "date": "2026-12-24",
+    "changes": [
+      "De perceptron heeft een eigen begrip en een eigen uitlegscherm in de les Een neuron.",
+      "De begrippenlijst heeft 87 nieuwe begrippen, zoals gewicht, overleren, Turingtest, algemene AI, relais, wet van Ohm, radar en zwart gat."
+    ]
+  },
+  {
     "version": "1.136",
     "date": "2026-12-24",
     "changes": [
