@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.128",
+    "date": "2026-12-24",
+    "changes": [
+      "De zoekknop bovenaan vindt nu alle lessen. Eerst zocht hij alleen in de bouwlessen, zodat je bijvoorbeeld De magnetron niet vond."
+    ]
+  },
+  {
     "version": "1.127",
     "date": "2026-12-24",
     "changes": [
