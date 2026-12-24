@@ -12,6 +12,8 @@ import { VEILIG_VAKTERMEN } from './vaktermen/veilig';
 import { DATA_VAKTERMEN } from './vaktermen/data';
 import { SOFTWARE_VAKTERMEN } from './vaktermen/software';
 import { AI_VAKTERMEN } from './vaktermen/ai';
+import { AI_BASIS_VAKTERMEN } from './vaktermen/ai-basis';
+import { TECHNIEK_BASIS_VAKTERMEN } from './vaktermen/techniek-basis';
 import { GEHEIMSCHRIFT_VAKTERMEN } from './vaktermen/geheimschrift';
 import { DRAADLOOS_VAKTERMEN } from './vaktermen/draadloos';
 import { ENERGIE_VAK_VAKTERMEN } from './vaktermen/energie-vak';
@@ -87,7 +89,7 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   minterm: { nl: ['Minterm', 'één rij van de tabel', 'Een EN van alle ingangen, gewoon of omgekeerd, die precies bij één rij van de waarheidstabel 1 is.', 'Bij twee ingangen zijn er vier: ¬A·¬B, A·¬B, ¬A·B en A·B. Een decoder maakt elke minterm als eigen uitgang. Elke schakeling kun je schrijven als een OF van mintermen.'], w: { nl: ['minterm', 'mintermen'], en: ['minterm', 'minterms'] } },
   karnaugh: { nl: ['Karnaugh-kaart', 'puzzel om een formule kleiner te maken', 'Een waarheidstabel in een raster, zodat je ziet welke enen je samen kunt nemen.', 'Vakjes naast elkaar verschillen maar in één ingang. Een blok enen dat naast elkaar ligt, wordt één korte EN-term. Zo heb je minder poorten nodig voor hetzelfde gedrag.'], w: { nl: ['Karnaugh-kaart', 'Karnaugh-kaarten'], en: ['Karnaugh map', 'Karnaugh maps'] } },
   aoi: { nl: ['AOI', 'EN, dan OF, dan NIET', 'Een poortvorm die eerst EN doet, dan OF, en het antwoord omkeert, in één stap.', 'AND-OR-Invert. In CMOS en RTL is dat goedkoop: transistors in serie maken de EN, parallel de OF, en de omkering krijg je gratis. Een ANDERS-poort is zo te bouwen.'], w: { nl: ['AOI', 'AOI-structuur', 'AND-OR-Invert'], en: ['AOI', 'AOI structure', 'AND-OR-Invert'] } },
-  drempelpoort: { nl: ['Drempelpoort', 'poort die stemmen telt', 'Een poort die zijn ingangen optelt, elk met een gewicht, en 1 geeft vanaf een drempel.', 'Met drie ingangen, gewicht 1 en drempel 2 krijg je de meerderheid van drie. Een neuron in een neuraal netwerk werkt zo. Een perceptron is zo’n drempelpoort waarvan de computer zelf de gewichten leert.'], w: { nl: ['drempelpoort', 'drempelpoorten', 'meerderheidsfunctie', 'perceptron', 'threshold logic'], en: ['threshold gate', 'threshold gates', 'threshold logic', 'majority function', 'perceptron'] } },
+  drempelpoort: { nl: ['Drempelpoort', 'poort die stemmen telt', 'Een poort die zijn ingangen optelt, elk met een gewicht, en 1 geeft vanaf een drempel.', 'Met drie ingangen, gewicht 1 en drempel 2 krijg je de meerderheid van drie. Een neuron in een neuraal netwerk werkt zo. Een perceptron is zo’n drempelpoort waarvan de computer zelf de gewichten leert.'], w: { nl: ['drempelpoort', 'drempelpoorten', 'meerderheidsfunctie', 'threshold logic'], en: ['threshold gate', 'threshold gates', 'threshold logic', 'majority function'] } },
   flank: { nl: ['Flank', 'het moment van omschakelen', 'Het moment dat een signaal verandert. Van 0 naar 1 is een stijgende flank, van 1 naar 0 een dalende.', 'Een flankgestuurde (flankgetriggerde) flip-flop kijkt alleen op de flank van de klok naar zijn ingang. Flankdetectie in een programma betekent: opletten dat een knop nu ingedrukt is en daarnet niet.'], w: { nl: ['flank', 'flanken', 'klokflank', 'klokflanken', 'flankgestuurd', 'flankgestuurde', 'flankgetriggerd', 'flankgetriggerde', 'flankdetectie'], en: ['clock edge', 'clock edges', 'rising edge', 'falling edge', 'edge-triggered', 'edge detection'] } },
   synchroon: { nl: ['Synchroon en asynchroon', 'in de maat of los', 'Synchroon: alles gebeurt tegelijk op de tik van één klok. Asynchroon: iets gebeurt meteen, zonder op de klok te wachten.', 'Een synchrone teller zet al zijn flip-flops op dezelfde klokflank om, zodat er geen tussenstanden ontstaan. Een asynchrone reset wist meteen, ook tussen twee tikken in.'], w: { nl: ['synchroon', 'synchrone', 'asynchroon', 'asynchrone'], en: ['synchronous', 'synchronously', 'asynchronous', 'asynchronously'] } },
   setuphold: { nl: ['Setup- en hold-tijd', 'even stilhouden', 'Hoe lang de ingang van een flip-flop stil moet staan vóór en na de klokflank.', 'Verandert de ingang precies op de flank, dan weet de flip-flop niet wat hij moet onthouden en kan hij metastabiel worden. Bij de 74HC74 gaat het om een paar nanoseconden.'], w: { nl: ['setup-tijd', 'hold-tijd', 'setup- en hold-tijd'], en: ['setup time', 'hold time', 'setup and hold time'] } },
@@ -374,6 +376,8 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   ...ENERGIE_THUIS_VAKTERMEN,
   ...WISKUNDE_VAKTERMEN,
   ...GATEN_VAKTERMEN,
+  ...AI_BASIS_VAKTERMEN,
+  ...TECHNIEK_BASIS_VAKTERMEN,
   ...HOOFDSTUK_VAKTERMEN,
   ...AI_SCHAAL_VAKTERMEN,
   ...AI_DIEP_VAKTERMEN,
