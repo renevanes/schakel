@@ -13,7 +13,7 @@ export default theorie({
     },
     {
       kop: ["Gewichten", "Weights"],
-      tekst: ["Elke ingang heeft een gewicht. Het neuron rekent ingang keer gewicht en telt alles op. Een gewicht van 2 telt dubbel, 0 telt niet mee. Zo kan een belangrijke ingang de doorslag geven, zoals de stem van een scheidsrechter meer telt dan die van een toeschouwer. Een gewicht onder nul kan ook: dan houdt die ingang het ja juist tegen.", "Every input has a weight. The neuron calculates input times weight and adds everything up. A weight of 2 counts double, 0 does not count. That way an important input can decide, just as a referee’s voice counts for more than a spectator’s. A weight below zero is possible too: then that input holds the yes back."]
+      tekst: ["Elke ingang heeft een gewicht. Het neuron rekent ingang keer gewicht en telt alles op. Een gewicht van 2 telt dubbel, 0 telt niet mee. Zo kan een belangrijke ingang de doorslag geven, zoals de stem van een scheidsrechter meer telt dan die van een toeschouwer. Een gewicht onder nul kan ook: dan gaat er iets van de som af als die ingang aan staat, en wordt een ja minder waarschijnlijk.", "Every input has a weight. The neuron calculates input times weight and adds everything up. A weight of 2 counts double, 0 does not count. That way an important input can decide, just as a referee’s voice counts for more than a spectator’s. A weight below zero is possible too: then something is taken off the sum when that input is on, and a yes becomes less likely."]
     },
     {
       kop: ["Van neuron naar AI", "From neuron to AI"],

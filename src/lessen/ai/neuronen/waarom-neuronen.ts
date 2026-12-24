@@ -14,8 +14,8 @@ export default les({
     },
     {
       kop: ["Veel aanwijzingen samen wegen", "Weighing many clues together"],
-      tekst: ["Hoe zie jij dat een dier een kat is? Je let op puntoren, snorharen en vacht. Blaft het, dan is het vast geen kat. Geen van die dingen beslist alleen, maar samen wel. Een neuron doet precies dat: het telt de aanwijzingen op, en laat elke aanwijzing zwaarder of lichter meetellen. Blaffen telt zelfs tegen. Eén ontbrekende aanwijzing is dan ook niet erg: een kat met één oor blijft een kat.", "How do you see that an animal is a cat? You look at pointy ears, whiskers and fur. If it barks, it is surely not a cat. None of these things decides alone, but together they do. A neuron does exactly that: it adds up the clues, and lets each clue count more or less. Barking even counts against. One missing clue is then not a problem either: a cat with one ear is still a cat."],
-      bouwer: ["De aanwijzingen zijn de ingangen van het neuron. Hoe zwaar een aanwijzing meetelt, heet het gewicht. Een aanwijzing die tegen spreekt krijgt een negatief gewicht. Vanaf een bepaalde som, de drempel, zegt het neuron ja.", "The clues are the inputs of the neuron. How heavily a clue counts is called the weight. A clue that argues against gets a negative weight. From a certain sum, the threshold, the neuron says yes."],
+      tekst: ["Hoe zie jij dat een dier een kat is? Je let op puntoren, snorharen en vacht. Blaft het, dan is het vast geen kat. Geen van die dingen beslist alleen, maar samen wel. Een neuron doet precies dat: het telt de aanwijzingen op, en laat elke aanwijzing zwaarder of lichter meetellen. Blaffen maakt de som juist lager, want een kat blaft niet. Eén ontbrekende aanwijzing is dan ook niet erg: een kat met één oor blijft een kat.", "How do you see that an animal is a cat? You look at pointy ears, whiskers and fur. If it barks, it is surely not a cat. None of these things decides alone, but together they do. A neuron does exactly that: it adds up the clues, and lets each clue count more or less. Barking makes the sum lower, because a cat does not bark. One missing clue is then not a problem either: a cat with one ear is still a cat."],
+      bouwer: ["De aanwijzingen zijn de ingangen van het neuron. Hoe zwaar een aanwijzing meetelt, heet het gewicht. Een aanwijzing die het antwoord minder waarschijnlijk maakt, zoals blaffen bij een kat, krijgt een negatief gewicht: die gaat van de som af. Vanaf een bepaalde som, de drempel, zegt het neuron ja.", "The clues are the inputs of the neuron. How heavily a clue counts is called the weight. A clue that makes the answer less likely, such as barking for a cat, gets a negative weight: it is taken off the sum. From a certain sum, the threshold, the neuron says yes."],
       maker: ["Wiskundig: y = [Σ wᵢ·xᵢ ≥ θ]. Zo’n gewogen som is een lineaire functie van de kenmerken. Bij kenmerken die je zelf kiest, zoals puntoren, heet dit feature engineering. Het bijzondere van diepe netwerken is dat de eerste lagen zelf leren welke kenmerken nuttig zijn.", "Mathematically: y = [Σ wᵢ·xᵢ ≥ θ]. Such a weighted sum is a linear function of the features. With features you choose yourself, like pointy ears, this is called feature engineering. What is special about deep networks is that the first layers learn by themselves which features are useful."]
     },
     {
@@ -82,13 +82,13 @@ export default les({
     {
       q: ["Blaffen heeft gewicht −2 in een katneuron. Wat betekent dat?", "Barking has weight −2 in a cat neuron. What does that mean?"],
       opts: [
-        ["Blaffen telt flink tegen kat", "Barking counts strongly against cat"],
+        ["Blaffen haalt 2 van de som af", "Barking takes 2 off the sum"],
         ["Blaffen telt dubbel voor kat", "Barking counts double for cat"],
         ["Blaffen telt niet mee", "Barking does not count"],
         ["Het dier blaft twee keer", "The animal barks twice"]
       ],
       a: 0,
-      why: ["Een negatief gewicht trekt van de som af. Hoe groter het getal, hoe harder het tegen telt.", "A negative weight subtracts from the sum. The bigger the number, the harder it counts against."]
+      why: ["Een negatief gewicht haalt iets van de som af. Blaft het dier, dan wordt de som 2 lager, en is het antwoord kat dus minder waarschijnlijk.", "A negative weight takes something off the sum. If the animal barks, the sum drops by 2, so the answer cat becomes less likely."]
     },
     {
       q: ["Waar komt het idee van een kunstmatig neuron vandaan?", "Where does the idea of an artificial neuron come from?"],
