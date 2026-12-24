@@ -171,6 +171,9 @@ const EERSTE: Record<string, Art[]> = {
     [['Stroomremmen tellen de ingangen, een chip vergelijkt.', 'Brakes add up the inputs, a chip compares.'],
       [20, 50, 80].map((y) => box(30, y - 6, 40, 12, 'part', 2) + line('M10 ' + y + 'H30M70 ' + y + 'H100V60', 'w')).join('') + line('M100 60H130', 'w') +
       '<path d="M130 36V84L180 60Z" class="chip"/>' + line('M180 60H206', 'w') + dot(216, 60, 'hot', 9) + '<circle cx="150" cy="104" r="8" class="paper"/>' + line('M150 96V76', 'w')],
+    [['Fout? Dan gaat er een stapje terug naar de gewichten.', 'Wrong? Then a small step goes back to the weights.'],
+      [24, 50, 76].map((y) => dot(20, y, 'hot', 7) + line('M27 ' + y + 'L88 50', 'w')).join('') + dot(106, 50, 'part', 18) + tx(106, 54, '≥ 2', 'mid tiny') + arrow(124, 50, 158, 50) + tx(190, 54, L('nee: fout', 'no: wrong'), 'mid tiny bad') +
+      line('M190 64V102H56', 'sig hot') + arrow(56, 102, 56, 72) + tx(124, 96, L('stapje', 'step'), 'mid tiny')],
   ],
   'ai-reken-een-neuron-na': [
     [['0,8 × 3 − 0,5 − 0,4 = 1,5: net onder de drempel.', '0.8 × 3 − 0.5 − 0.4 = 1.5: just below the threshold.'],

@@ -32,7 +32,7 @@ export default les({
     },
     {
       kop: ["Het echte neuron in je hoofd", "The real neuron in your head"],
-      tekst: ["De naam komt uit je hersenen. Een zenuwcel krijgt via veel uitlopers signalen van andere cellen. Sommige verbindingen zijn sterk, andere zwak, en sommige remmen juist af. Komt er genoeg binnen, dan stuurt de cel zelf een signaal door. Een neuron in een computer is een heel eenvoudige rekenversie van dat idee. Je hersenen hebben er zo’n 86 miljard.", "The name comes from your brain. A nerve cell receives signals from other cells through many branches. Some connections are strong, others weak, and some actually hold back. If enough comes in, the cell sends a signal on by itself. A neuron in a computer is a very simple calculating version of that idea. Your brain has about 86 billion of them."],
+      tekst: ["De naam komt uit je hersenen. Een zenuwcel krijgt via veel uitlopers signalen van andere cellen. Sommige verbindingen (synapsen) zijn sterk, andere zwak, en sommige remmen juist af. Komt er genoeg binnen, dan stuurt de cel zelf een signaal door. Een neuron in een computer is een heel eenvoudige rekenversie van dat idee. Je hersenen hebben er zo’n 86 miljard.", "The name comes from your brain. A nerve cell receives signals from other cells through many branches. Some connections (synapses) are strong, others weak, and some actually hold back. If enough comes in, the cell sends a signal on by itself. A neuron in a computer is a very simple calculating version of that idea. Your brain has about 86 billion of them."],
       bouwer: ["Een biologisch neuron ontvangt signalen via dendrieten en geeft een puls door via het axon als de spanning in de cel boven een drempel komt. De verbindingen (synapsen) kunnen sterker of zwakker worden: dat is leren in de hersenen.", "A biological neuron receives signals through dendrites and passes a pulse on through the axon when the voltage in the cell goes above a threshold. The connections (synapses) can get stronger or weaker: that is learning in the brain."],
       maker: ["McCulloch en Pitts beschreven het drempelneuron in 1943. Echte neuronen zijn veel ingewikkelder: ze werken met tijd en pulsen, en één cel kan zelf al rekenen als een klein netwerk. Neurale netwerken zijn geïnspireerd door de hersenen, maar geen kopie ervan.", "McCulloch and Pitts described the threshold neuron in 1943. Real neurons are much more complicated: they work with time and pulses, and a single cell can already calculate like a small network. Neural networks are inspired by the brain, but not a copy of it."]
     },
@@ -47,6 +47,12 @@ export default les({
       tekst: ["Een neuron hoeft niet in een computer te zitten. Je kunt er een maken met stroom. Elke ingang stuurt stroom door een stroomrem: een kleine rem laat veel stroom door en telt zwaar, een grote rem telt licht. Alle stroompjes komen samen. Een chip vergelijkt het totaal met een drempel die je met een draaiknop instelt. Draai je aan de knop, dan wordt het neuron strenger of soepeler.", "A neuron does not have to be inside a computer. You can make one with electricity. Every input sends current through a brake: a small brake lets a lot through and counts heavily, a big brake counts lightly. All the little currents come together. A chip compares the total with a threshold you set with a turning knob. Turn the knob, and the neuron becomes stricter or more relaxed."],
       bouwer: ["Zo’n neuron kun je in Computer bouwen zelf op je prikbord zetten, met stroomremmen, een draaiknop en een vergelijkerchip. Het lampje aan de uitgang laat zien of het neuron ja zegt.", "In the path about building a computer you can put such a neuron on your board yourself, with brakes, a turning knob and a comparator chip. The light at the output shows whether the neuron says yes."],
       maker: ["De bouwles gebruikt de LM393 · twee spanningsvergelijkers. De stroomremmen vormen samen een gewogen spanning, de potmeter levert de drempelspanning. Chips die zo analoog rekenen, worden onderzocht om AI met veel minder stroom te draaien.", "The building lesson uses the LM393 · two voltage comparators. The brakes together form a weighted voltage, the potentiometer supplies the threshold voltage. Chips that calculate like this in analogue are being researched to run AI with much less power."]
+    },
+    {
+      kop: ["De perceptron: een neuron dat zelf leert", "The perceptron: a neuron that learns by itself"],
+      tekst: ["In 1958 liet de Amerikaan Frank Rosenblatt de perceptron zien: één neuron dat zijn eigen gewichten zoekt. Het krijgt een voorbeeld en zegt ja of nee. Is dat goed, dan verandert er niets. Is het fout, dan schuiven de gewichten van de ingangen die aan stonden een stapje. Na genoeg voorbeelden klopt het bijna altijd. Niemand vertelt dus welke gewichten goed zijn. Zo leren de grote netwerken van nu nog steeds: proberen, fout, stapje.", "In 1958 the American Frank Rosenblatt showed the perceptron: one neuron that finds its own weights. It gets an example and says yes or no. If that is right, nothing changes. If it is wrong, the weights of the inputs that were on move a step. After enough examples it is almost always right. So nobody tells it which weights are good. The big networks of today still learn that way: try, mistake, small step."],
+      bouwer: ["Een perceptron trekt één rechte grens tussen ja en nee. Liggen de voorbeelden zo dat zo’n lijn bestaat, dan vindt hij die altijd. Een ANDERS-poort (XOR) lukt niet: ja bij precies één ingang aan past niet aan één kant van een lijn. Daarvoor heb je een laag neuronen meer nodig.", "A perceptron draws one straight border between yes and no. If the examples lie so that such a line exists, it always finds it. An XOR gate does not work: yes when exactly one input is on does not fit on one side of a line. For that you need one more layer of neurons."],
+      maker: ["De perceptronregel: wᵢ ← wᵢ + η · (t − y) · xᵢ, met t het goede antwoord, y de uitvoer en η de leersnelheid. Een netwerk met verborgen lagen heet nog steeds een meerlaagse perceptron (multilayer perceptron, MLP), al gebruikt het geen harde drempel meer maar een functie zonder sprong.", "The perceptron rule: wᵢ ← wᵢ + η · (t − y) · xᵢ, with t the right answer, y the output and η the learning rate. A network with hidden layers is still called a multilayer perceptron (MLP), although it no longer uses a hard threshold but a function without a jump."]
     }
   ],
   proef: {
@@ -88,6 +94,17 @@ export default les({
       ],
       a: 0,
       why: ["Alleen als alle drie aan staan is de som 3.", "Only when all three are on is the sum 3."]
+    },
+    {
+      q: ["Wat doet een perceptron na een fout antwoord?", "What does a perceptron do after a wrong answer?"],
+      opts: [
+        ["Hij schuift de gewichten een stapje", "It moves the weights a small step"],
+        ["Hij gooit het voorbeeld weg", "It throws the example away"],
+        ["Hij vraagt een mens om nieuwe gewichten", "It asks a person for new weights"],
+        ["Hij zet er vanzelf een extra neuron bij", "It adds an extra neuron by itself"]
+      ],
+      a: 0,
+      why: ["Elke fout geeft een kleine bijstelling. Zo vindt het neuron zelf gewichten die passen bij de voorbeelden.", "Every mistake gives a small adjustment. That way the neuron finds weights that fit the examples by itself."]
     }
   ],
   kern: [

@@ -53,8 +53,18 @@ export const TERM_WORDS: Record<string, { nl: string[]; en: string[] }> = {
  * voor het losse woord in TERM_WORDS. tests/it-termen.test.ts bewaakt dat ze werken.
  */
 export const NOT_TERMS: { nl: string[]; en: string[] } = {
-  nl: ['op basis van', 'aan de basis', 'een basis', 'als basis', 'korte basis', 'basis voor', 'basis hoog', 'eén basis, veel', 'de basis van call', 'basis daarvan', 'de basis vormen', 'de basis van DVFS', 'de basis van rekenen', 'basis van het geïntegreerde', 'Z-basis', 'in basis b', 'de basis van JPEG', 'blijft de basis', 'vakkennis de basis', 'met de basis. Zet', 'koppel alle', 'bal stuitert', 'smalle gesloten lus', 'nieuwe generatie', 'generatie chips', 'plaat van glasvezel', 'glasvezel met epoxy', 'gratis training', 'bestand tegen', 'bestand zijn', 'context switch', 'context switches'],
+  nl: [
+    'Mark I Perceptron', 'spoel je', 'spoel dan', 'te spoelen', 'naar spoelen', 'heet een relais',
+    'trekken gewichten', 'som van de gewichten', 'tel de gewichten op van', 'binaire gewichten', 'navigatie werkt de gewichten', 'gewichten tillen', 'de drie gewichten stel',
+    'verlaagt de bias', 'gemengde precisie', 'lage precisie', 'hogere precisie', 'dubbele precisie', 'meer precisie', 'effectieve precisie', 'precisie halen',
+    'congruente generator', 'random generator', 'vaak containers', 'tientallen containers',
+    'op basis van', 'aan de basis', 'een basis', 'als basis', 'korte basis', 'basis voor', 'basis hoog', 'eén basis, veel', 'de basis van call', 'basis daarvan', 'de basis vormen', 'de basis van DVFS', 'de basis van rekenen', 'basis van het geïntegreerde', 'Z-basis', 'in basis b', 'de basis van JPEG', 'blijft de basis', 'vakkennis de basis', 'met de basis. Zet', 'koppel alle', 'bal stuitert', 'smalle gesloten lus', 'nieuwe generatie', 'generatie chips', 'plaat van glasvezel', 'glasvezel met epoxy', 'gratis training', 'bestand tegen', 'bestand zijn', 'context switch', 'context switches'],
   en: [
+    'Mark I Perceptron', 'weights at the masts', 'sum of the weights', 'up the weights of the bits', 'binary weights', 'updates the weights with live', 'lifting weights', 'tune the three weights',
+    'reduces the bias', 'mixed precision', 'low precision', 'higher precision', 'double precision', 'more precision', 'effective precision', 'digits of precision', 'text precision', 'precision potentiometers', 'precision circuits', 'precision from speed', 'active recall',
+    'through a relay', 'separate relay', 'relays on mains', 'via a relay', 'relay attack', 'relay address', 'NTLM relay', 'called a relay', 'relay satellites', 'relay satellite',
+    'kind of conductor', 'return conductor', 'random generator', 'random generators', 'tone generator', 'known generators', 'new generators', 'fixed generator',
+    'often containers', 'around the containers', 'dozens of containers', 'VHD containers', 'Pixel phones',
     'carry it out', 'carry out instructions', 'carry on', 'can carry', 'they carry', 'frequencies carry', 'to carry the', 'pylons carry', 'carry data', 'does it carry', 'now carry', 'that carry', 'to carry only', 'together carry',
     'a bit more', 'a bit less', 'a bit further', 'a bit different', 'a bit longer', 'a bit better', 'a bit extra', 'a bit warmer', 'a bit bigger', 'a bit smaller', 'a bit of', 'quite a bit', 'wait a bit',
     'voltage loss', 'with loss', 'without loss', 'at a loss', 'less loss', 'packet loss', 'power loss', 'energy loss', 'hearing loss', 'data loss', 'some loss', 'more loss', 'the loss in the wire', 'waiting for loss',
@@ -189,6 +199,23 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  /* Basisbegrippen die nog geen eigen uitleg hadden (24 dec 2026): vaktermen/ai-basis.ts en techniek-basis.ts. */
+  perceptron: 'ai-een-neuron', gewicht: 'ai-wat-is-een-gewicht', terugrekenen: 'ai-terugrekenen', leersnelheid: 'ai-hoe-groot-zijn-je-stapjes',
+  overfitting: 'ai-oefenen-en-toetsen', verborgenlaag: 'ai-lagen-van-neuronen', aitemperatuur: 'ai-kiezen-met-temperatuur', lora: 'ai-vak-finetunen',
+  precisierecall: 'ai-vak-evalueren', gesuperviseerd: 'ai-wat-is-ai', onbegeleid: 'ai-wat-is-ai', verkennen: 'ai-vak-verkennen-of-benutten',
+  watermerk: 'ai-plaatjes-maken-uit-ruis', aiverordening: 'ai-wereld-de-europese-regels', auteursrecht: 'ai-wereld-makers-en-auteursrecht', zwartedoos: 'ai-wereld-de-toeslagenaffaire',
+  turingtest: 'ai-verhaal-van-schaakcomputer-tot-chatbot', expertsysteem: 'ai-verhaal-van-schaakcomputer-tot-chatbot', aiwinter: 'ai-verhaal-van-schaakcomputer-tot-chatbot', agi: 'ai-wereld-risicos-van-krachtige-ai',
+  servo: 'app-stappenmotor-en-servo', stappenmotor: 'app-stappenmotor-en-servo', printplaat: 'vak-printplaten', spoel: 'app-stroom-maakt-een-magneet',
+  vergelijker: 'vak-de-opamp', opamp: 'vak-de-opamp', kortsluiting: 'app-veilig-met-stroom-thuis', wetvanohm: 'vak-de-wetten-van-stroom',
+  isolator: 'energie-geleiding', wisselstroom: 'app-stroom-uit-het-stopcontact', omvormer: 'app-het-zonnepaneel', dynamo: 'app-de-dynamo',
+  turbine: 'energie-kerncentrale', zonnepaneel: 'app-het-zonnepaneel', magneetveld: 'app-stroom-maakt-een-magneet', infrarood: 'app-de-afstandsbediening',
+  radar: 'app-echo-sonar-en-radar', lidar: 'app-radar-en-cameras-in-de-auto', sonar: 'app-echo-sonar-en-radar', atoom: 'energie-uit-een-atoomkern',
+  broeikaseffect: 'verhaal-energie-bronnen-die-opraken', lithografie: 'diep-zo-maak-je-een-chip', qubit: 'toekomst-de-quantumcomputer', zwartgat: 'ruimte-wat-sterlicht-vertelt',
+  poortnummer: 'net-vak-pakket-in-lagen', container: 'ai-os-programmas-in-hun-eigen-hok', deadlock: 'pc-werk-verdelen', chipset: 'pc-moederbord',
+  pixel: 'ai-een-plaatje-is-getallen', callstack: 'idee-een-opdracht-die-zichzelf-aanroept', zeroday: 'net-updates', bufferoverflow: 'net-te-veel-in-een-vakje',
+  ssh: 'bev-wireguard-van-binnen', priemgetal: 'bev-rsa-een-sleutelpaar-maken',
+  relais: 'diep-een-poort-van-relais', bayes: 'wis-test-die-het-mis-heeft', ttl: 'net-een-adres-opzoeken', raid: 'net-dubbel-bewaren', deltav: 'ruimte-reken-het-snelheidsbudget',
+  foutcorrectie: 'app-vak-hoeveel-bits-erdoor-passen', standaardafwijking: 'wis-gemiddelde-en-uitschieters', warmtewisselaar: 'energie-warm-water', synaps: 'ai-een-neuron',
   treinbeinvloeding: 'app-een-trein-die-zelf-remt',
   spoorwissel: 'app-seinen-en-wissels',
   bovenleiding: 'app-stroom-van-de-bovenleiding',
