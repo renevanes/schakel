@@ -15,9 +15,10 @@ const MIN = { nl: 140, en: 125 };
 /** Een stap blijft op een telefoon te overzien. */
 const MAX = 450;
 
-const kaal = (html: string) => html.replace(/<[^>]+>/g, '');
+/** Het aantal tekens dat je leest: de stukken buiten de opmaak, dus om en om tussen < en >. */
+const leesLengte = (html: string) => html.split(/[<>]/).filter((_, i) => i % 2 === 0).join('').length;
 const fout = (naam: string, tekst: string, taal: 'nl' | 'en') => {
-  const n = kaal(tekst).length;
+  const n = leesLengte(tekst);
   return n < MIN[taal] || n > MAX ? [`${naam} (${taal}): ${n} tekens`] : [];
 };
 
