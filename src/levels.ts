@@ -17,7 +17,7 @@ export type Level = 'ontdekker' | 'bouwer' | 'maker';
 export const LEVELS: { key: Level; name: string; short: string; sub: string; icon: string }[] = [
   { key: 'ontdekker', name: t('Gewone woorden'), short: t('Gewoon'), sub: t('Alles in gewone woorden. Het vakwoord komt pas als je het snapt.'), icon: 'chat' },
   { key: 'bouwer', name: t('Met vakwoorden'), short: t('Vakwoorden'), sub: t('Het vakwoord staat er meteen bij, en je rekent een beetje mee.'), icon: 'book' },
-  { key: 'maker', name: t('Technisch'), short: t('Technisch'), sub: t('Beknopt en technisch: formules, typenummers en waarom het zo ontworpen is.'), icon: 'bulb' },
+  { key: 'maker', name: t('Technisch'), short: t('Technisch'), sub: t('Alles erbij: formules, typenummers en waarom het zo ontworpen is.'), icon: 'bulb' },
 ];
 /** Waar je begint zolang je niets kiest. Een pakket is voor organisaties: daar begin je Met vakwoorden. */
 export const START_LEVEL: Level = ZONDER_DIENSTEN ? 'bouwer' : 'ontdekker';
@@ -43,9 +43,13 @@ export function levelText(texts: LevelTexts, slug: string, level: Level): LevelT
   return level === 'maker' ? x?.maker ?? x?.bouwer : x?.bouwer;
 }
 
+/** De uitleg van een niveau als eigen alinea onder de gewone uitleg, met de naam van het niveau ervoor. */
+export const snapExtra = (text: string, level: Level): string => '<p class="snap-extra"><b>' + levelName(level) + ':</b> ' + text + '</p>';
+
 const originals = new WeakMap<Lesson, { learn: string; snap: string }>();
 /**
- * Zet de teksten van een niveau in de lessen. Kan vaker worden aangeroepen: de gewone tekst blijft bewaard.
+ * Zet de teksten van een niveau in de lessen. De uitleg na het bouwen (snap) is een aanvulling: eerst de gewone tekst,
+ * dan op een nieuwe regel die van het niveau (wens Rene, 24 dec 2026). snapExtra zet er de naam van het niveau voor. Kan vaker worden aangeroepen: de gewone tekst blijft bewaard.
  * Geef één niveau voor alle lessen, of een functie die per les het niveau geeft.
  */
 export function applyLevel(c: Content, texts: LevelTexts, level: Level | ((slug: string) => Level)): void {
@@ -56,7 +60,7 @@ export function applyLevel(c: Content, texts: LevelTexts, level: Level | ((slug:
     if (!o) { o = { learn: l.intro.learn, snap: l.snap }; originals.set(l, o); }
     const x = levelText(texts, l.slug, typeof level === 'function' ? level(l.slug) : level);
     l.intro = { ...l.intro, learn: x?.learn ?? o.learn };
-    l.snap = x?.snap ?? o.snap;
+    l.snap = x ? o.snap + '\n' + x.snap : o.snap;
   }
 }
 

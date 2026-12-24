@@ -26,7 +26,7 @@ import { samPanel, wireSam } from './sam-schrijft';
 import { flashButton, flashNote, runFlash } from './board-flash';
 import { icon } from './icons';
 import { lang, t } from './i18n';
-import { easierButton, levelPill, levelOf, levelSwitch, type Level } from './levels';
+import { easierButton, levelPill, levelOf, levelSwitch, snapExtra, type Level } from './levels';
 import { levelClick } from './level-switch';
 import { earn } from './rewards';
 import { extraQuestions, mountReview, reviewSlot } from './question-view';
@@ -465,7 +465,7 @@ export function renderCodeLesson(slug: string): void {
   const lvOf = () => level === 'ontdekker' ? null : L.levels[level];
   let lv = lvOf();
   const doelLearn = () => w(lv?.learn ?? L.learn);
-  const uitlegLearn = () => lv ? '' : linkTerms('<p><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>');
+  const uitlegLearn = () => linkTerms('<p><b>' + t('Dit leer je: ') + '</b>' + doelLearn() + '</p>');
   const program = saved(L.slug); store.code![L.slug] = program;
   const done = ticked.get(L.slug) ?? new Set<number>(); ticked.set(L.slug, done);
   const names: Record<CodePhase, string> = { doel: t('Lesdoel'), uitleg: t('Uitleg en opdracht'), probeer: t('Programmeren'), test: t('Nakijken'), extra: t('Verder') };
@@ -616,7 +616,7 @@ function checkWhy(L: CodeLessonDef, program: Program): [string, string] | null {
 
 /** Het scherm Verder: zo zit het, probeer ook, en hoe je het op je echte bordje zet. */
 function verderHtml(L: CodeLessonDef, lv: { snap: [string, string] } | null, solved: boolean, level: Level): string {
-  return     '<div class="card stack"><h2>' + icon('bulb') + t('Zo zit het') + '</h2><p>' + w(lv ? lv.snap : L.snap) + '</p>' + easierButton(level) + '</div>' +
+  return     '<div class="card stack"><h2>' + icon('bulb') + t('Zo zit het') + '</h2><p>' + w(L.snap) + '</p>' + (lv ? snapExtra(w(lv.snap), level) : '') + easierButton(level) + '</div>' +
     '<div class="card stack"><h2>' + icon('star') + t('Probeer ook') + '</h2><p>' + w(L.challenge) + '</p></div>' +
     (isEsp32(L.kit) ? esp32Real(L) : isPico(L.kit) ? picoReal(L) :
     '<div class="card stack real"><h3>' + icon('wrench') + t('Op je echte bordje') + '</h3><ol class="plain"><li>' + t('Kopieer de Python-code met de knop hieronder.') + '</li><li>' + t('Open op een computer de Python-editor van micro:bit en plak de code erin.') + '</li><li>' + t('Sluit je bordje aan met een USB-kabel en kies Send to micro:bit.') + '</li></ol>' +

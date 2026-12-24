@@ -70,7 +70,7 @@ export const NOT_TERMS: { nl: string[]; en: string[] } = {
     'voltage loss', 'with loss', 'without loss', 'at a loss', 'less loss', 'packet loss', 'power loss', 'energy loss', 'hearing loss', 'data loss', 'some loss', 'more loss', 'the loss in the wire', 'waiting for loss',
     'copper base', 'a base', 'base near the ice', 'base on the ground', 'as the base', 'with base', 'base 10', 'base 2', 'called the base', 'knowledge base', 'base plate', 'you base', 'filament bulb', 'one base, many', 'metal of the base', 'the base has layers', 'base is made of metal', 'the base often has', 'the whole base', 'base speed', 'base load', 'base station', 'in base b', 'base case', 'base block', 'every base', 'base stations', 'base rates', 'base addresses', 'base high', 'base picture', 'flat base', 'of the base', 'ferromagnetic base', 'base model', 'base frequency', 'times base', 'base-2', 'base-two', 'data leakage', 'information gain', 'you gain',
     'context switch', 'context switches', 'new generation', 'guitar string', 'guitar strings', 'gas valve', 'water valve', 'million fibres', 'a scratch', 'each update', 'and update it', 'navigation updates', 'update the world', 'backup route', 'into account', 'bank account', 'free training', 'in sync', 'hardware shop', 'hardware shops',
-    'a node with two branches', 'becomes a node', 'every node receives', 'no node needs', 'every node has',
+    'a node with two branches', 'question is called a node', 'becomes a node', 'every node receives', 'no node needs', 'every node has',
   ],
 };
 

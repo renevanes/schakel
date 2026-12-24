@@ -9,10 +9,9 @@ import type { Point } from '../content/kernpunten';
 
 /**
  * Eén uitlegscherm: kop, gewone tekst, en de tekst voor Met vakwoorden (bouwer) en Technisch (maker).
- * Een niveautekst is een aanvulling: de lezer ziet eerst de gewone tekst en daaronder de aanvulling. Vertelt een niveautekst
- * alles opnieuw in andere woorden, zet hem dan in `heel`: dan komt hij in de plaats van de gewone tekst.
+ * Een niveautekst is altijd een aanvulling: de lezer ziet eerst de gewone tekst en daaronder de aanvulling. Hij vervangt dus nooit iets.
  */
-export interface Kaart { kop: Words; tekst: Words; bouwer?: Words; maker?: Words; heel?: ('bouwer' | 'maker')[] }
+export interface Kaart { kop: Words; tekst: Words; bouwer?: Words; maker?: Words }
 
 export interface Les {
   slug: string;
@@ -44,7 +43,7 @@ export const naarKijkles = (l: Les): PcLesson => ({
   title: l.titel,
   goal: l.doel,
   learn: l.leer,
-  cards: l.kaarten.map((k) => ({ h: k.kop, p: k.tekst, ...(k.bouwer || k.maker ? { levels: { ...(k.bouwer ? { bouwer: k.bouwer } : {}), ...(k.maker ? { maker: k.maker } : {}) }, erbij: (['bouwer', 'maker'] as const).filter((n) => k[n] && !k.heel?.includes(n)) } : {}) })),
+  cards: l.kaarten.map((k) => ({ h: k.kop, p: k.tekst, ...(k.bouwer || k.maker ? { levels: { ...(k.bouwer ? { bouwer: k.bouwer } : {}), ...(k.maker ? { maker: k.maker } : {}) }, erbij: (['bouwer', 'maker'] as const).filter((n) => k[n]) } : {}) })),
   widget: { w: l.proef.w, h: l.proef.kop, p: l.proef.tekst, goal: l.proef.opdracht },
   quiz: l.vragen,
   ...(l.plek ? { spot: l.plek } : {}),

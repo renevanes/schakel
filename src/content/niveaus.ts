@@ -1,7 +1,8 @@
 /**
  * Teksten per leeftijd. Ontdekker (8-11) is de gewone les uit nl.ts en en.ts.
- * Bouwer (12-15) noemt de vakwoorden meteen en rekent een beetje. Maker (volwassen) is beknopt en technisch.
+ * Bouwer (12-15) noemt de vakwoorden meteen en rekent een beetje. Maker is technisch: formules, typenummers en ontwerpkeuzes.
  * Per les en per niveau: learn (wat je leert, bij het lesbegin) en snap (de uitleg na het bouwen).
+ * De snap staat onder de gewone uitleg, dus hij hoeft die niet te herhalen.
  * De schakeling, de stappen en het nakijken zijn op elk niveau hetzelfde. Zie applyLevel in src/levels.ts.
  */
 export interface LevelText { learn: string; snap: string }

@@ -27,6 +27,11 @@ const MAX_SAMEN = 900;
 const MIN_UITGEBREID = { nl: 340, en: 300 };
 /** Een theoriekaart heeft vaak een proefje onder de tekst; daar mag de tekst iets korter zijn. */
 const MIN_THEORIE = { nl: 240, en: 230 };
+/**
+ * Een hoger niveau heeft nooit minder tekst dan Gewone woorden (wens Rene, 24 dec 2026): de niveautekst is een aanvulling
+ * eronder, van een paar zinnen, en samen zijn ze minstens zo lang.
+ */
+const MIN_NIVEAU = { nl: 480, en: 440 }, MIN_AANVULLING = { nl: 105, en: 95 };
 
 describe('uitleg vóór de vragen', () => {
   const lessons = KIJK_DATA.flatMap((c) => c.lessons);
@@ -77,5 +82,19 @@ describe('uitleg vóór de vragen', () => {
     });
     expect(samen).toBeGreaterThan(1000);
     expect([...new Set(lang)]).toEqual([]);
+  });
+  it('geeft ook Met vakwoorden en Technisch genoeg tekst, als aanvulling op de gewone uitleg', async () => {
+    const kort: string[] = [];
+    for (const load of Object.values(KIJK_LOAD)) for (const l of await load()) l.cards.forEach((c, i) => {
+      for (const n of ['bouwer', 'maker'] as const) for (const [k, taal] of [[0, 'nl'], [1, 'en']] as const) {
+        const extra = c.levels?.[n]?.[k], plek = l.slug + ':' + i + ' ' + n + ' ' + taal + ' ';
+        if (!extra) continue;
+        if (!c.erbij?.includes(n)) kort.push(plek + 'vervangt de gewone tekst');
+        if (extra.length < MIN_AANVULLING[taal]) kort.push(plek + 'aanvulling ' + extra.length);
+        const samen = kaartTekst(c, n)[k].length;
+        if (samen < MIN_NIVEAU[taal]) kort.push(plek + 'samen ' + samen);
+      }
+    });
+    expect([...new Set(kort)]).toEqual([]);
   });
 });

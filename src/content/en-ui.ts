@@ -2418,7 +2418,7 @@ export const ui: Record<string, string> = {
   "Bezig": "In progress",
   "Echt gebouwd": "Built for real",
   "Het vakwoord staat er meteen bij, en je rekent een beetje mee.": "The technical word is right there, and you do a bit of maths.",
-  "Beknopt en technisch: formules, typenummers en waarom het zo ontworpen is.": "Brief and technical: formulas, part numbers and why it is designed that way.",
+  "Alles erbij: formules, typenummers en waarom het zo ontworpen is.": "Everything included: formulas, part numbers and why it is designed that way.",
   "Dit leer je: ": "What you learn: ",
   "Gewone woorden": "Plain words",
   "Gewoon": "Plain",

@@ -63,7 +63,7 @@ import { alsoInNote } from './komt-ook-voor';
 import { markViewed, plekEinde, questionCounts, viewSummary } from './lesson-progress';
 import { renderSamen } from './samen';
 import { renderGroups } from './groep';
-import { easierButton, levelPill, levelSwitch } from './levels';
+import { easierButton, levelPill, levelSwitch, snapExtra, type Level } from './levels';
 import { renderPuzzle } from './puzzle';
 import { renderOnderwerp, renderRoutes } from './onderwerp-page';
 import { renderLearn } from './bibliotheek';
@@ -127,10 +127,11 @@ let ticker = 0, fastTicker = 0, tapTimer = 0;
 const FAST_BATCH = 28, FAST_MS = 40;
 
 /** De uitleg in losse zinnen: de eerste groot, de rest als genummerde stapjes. Eén idee per regel leest makkelijker. */
-function snapSteps(text: string): string {
+function snapSteps(all: string, level: Level): string {
+  const [text, extra] = all.split('\n'), onder = extra ? snapExtra(extra, level) : '';
   const parts = text.match(/[^.!?]+[.!?]+(\s|$)/g)?.map((x) => x.trim()) ?? [text];
-  if (parts.length < 3) return '<p class="key">' + text + '</p>';
-  return '<p class="key">' + parts[0] + '</p><ol class="idea">' + parts.slice(1).map((x) => '<li>' + x + '</li>').join('') + '</ol>';
+  if (parts.length < 3) return '<p class="key">' + text + '</p>' + onder;
+  return '<p class="key">' + parts[0] + '</p><ol class="idea">' + parts.slice(1).map((x) => '<li>' + x + '</li>').join('') + '</ol>' + onder;
 }
 
 /** Een bouwstap als afvinklijstje: één handeling per regel. Afvinken helpt je bij te houden waar je bent. */
@@ -458,7 +459,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
             : '<div class="row"><button class="btn" type="button" data-help="no">' + t('Nee') + '</button><button class="btn primary" type="button" data-help="yes">' + t('Ja, dat zit goed') + '</button></div>') + '</div>';
       case 'snap': {
         const extra = (scene ? storyFigure(L) || ioFigure(L) : '') || loopFigure(L);
-        return buildReward + '<h2>' + t('Zo zit het') + '</h2>' + extra + snapSteps(L.snap) + easierButton(level) +
+        return buildReward + '<h2>' + t('Zo zit het') + '</h2>' + extra + snapSteps(L.snap, level) + easierButton(level) +
           '<h3>' + t('Zo heet het echt') + '</h3><p class="note">' + t('Tik op een kaartje om het echte woord te zien.') + '</p><div class="flips">' +
           L.names.map((n) => { const g = C.glossary[n]; return '<details class="flip"><summary><span>' + (g.kid ?? g.t) + '</span><b aria-hidden="true">?</b></summary><strong>' + g.t + '</strong><span>' + g.s + '</span><button class="link" type="button" data-term="' + n + '">' + icon('info') + t('Meer weten') + '</button></details>'; }).join('') +
           '</div><p class="note">' + t('Deze les heet in vaktaal: ') + L.tech + '.</p><div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-done>' + icon('next') + t('Verder') + '</button></div>';
