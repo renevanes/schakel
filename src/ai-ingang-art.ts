@@ -2,12 +2,12 @@
  * De plaatjes bij de zes ingangen van Alles over AI (wens Rene, 24 dec 2026): op Start en op het onderwerpscherm AI.
  * Net als de startvragen in drie beeldstijlen (beeld.ts): Speels en Helder staan hier, Technisch toont het schema van het pad.
  * Het hoofdonderwerp staat in het midden (x 40 tot 160): op een telefoon snijdt de opmaak de zijkanten eraf.
- * De achtergrond loopt links en rechts door, zodat een breed vak ook gevuld is.
+ * De achtergrond loopt aan alle kanten door, zodat elk vak helemaal gevuld is; het vak zelf snijdt hem af (landing.css).
  */
 import { huidigBeeld, type Beeld } from './beeld';
 import type { AiIngang } from './content/ai-ingangen';
 import { PAD_SCHEMA } from './path-art-schema';
-import { schemaSvg } from './path-art';
+import { schemaSvg } from './schema-teken';
 
 type Key = AiIngang['key'];
 const I = '#183347', W = '#fff', G = '#f2b440', Q = '#5f7886', S2 = '#c4d6de', OK = '#2f9e57';
@@ -71,7 +71,7 @@ const HELDER: Record<Key, (tint: string, a: string) => string> = {
     <path d="M154 32h6" stroke="${G}" stroke-width="4"/><rect x="163" y="18" width="30" height="28" rx="7" fill="${W}"/><path d="M172.5 27q5-5 9.5 0 1.5 4-9.5 11h11" stroke="${I}" stroke-width="3"/>
     <rect x="163" y="54" width="30" height="13" rx="5" fill="${t}" stroke="none"/><rect x="163" y="82" width="30" height="13" rx="5" fill="${t}" stroke="none"/>`,
   /* Een werkplek: AI vult een stuk van het verslag in, jij keurt het goed. */
-  werk: (t, a) => `<path d="M-200 101h600v19h-600Z" fill="${t}" stroke="none"/><path d="M-200 101h600" stroke="${a}" opacity=".5"/>
+  werk: (t, a) => `<path d="M-600 101h1400v620H-600Z" fill="${t}" stroke="none"/><path d="M-600 101h1400" stroke="${a}" opacity=".5"/>
     <path d="M12 101V72h16v29Z" fill="${W}"/><path d="M20 72V50m0 14q-11-2-11-13 11 1 11 13Zm0-8q11-2 11-14-11 2-11 14Z" fill="#8cc79d" stroke="#3d8a5a"/>
     <rect x="48" y="15" width="104" height="76" rx="6" fill="${I}"/><rect x="53" y="20" width="94" height="66" rx="2" fill="${W}" stroke="none"/><path d="M36 92h128l-7 9H43Z" fill="${S2}"/><path d="M89 92h22" stroke="${I}" stroke-width="3"/>
     ${regel(60, 29, 30, I, 4)}${regel(60, 38, 45, S2, 3)}${regel(60, 45, 38, S2, 3)}<rect x="57" y="51" width="54" height="28" rx="3" fill="${t}" stroke="${a}" stroke-width="1.6"/>${regel(63, 58, 41, a, 3)}${regel(63, 65, 36, a, 3)}${regel(63, 72, 24, a, 3)}
@@ -107,7 +107,7 @@ const SPEELS: Record<Key, (tint: string, a: string) => string> = {
     ${loep(134, 79, 16, `<path d="M126 79l6 6 10-11" stroke="${OK}" stroke-width="5"/>`)}<circle cx="24" cy="40" r="8" fill="${t}"/><circle cx="184" cy="66" r="6" fill="${t}"/>`,
   begrijpen: (t, a) => `${netwerk(a, '#8fbcc2', 10)}${LAGEN.map((ys, l) => gezicht(X[l], ys[ROUTE[l]])).join('')}
     <circle cx="20" cy="60" r="10" fill="${t}"/><path d="M168 32h6"/><circle cx="184" cy="32" r="10" fill="${G}"/><path d="M180 32l3 3 5-6"/>`,
-  werk: (t, a) => `<path d="M-200 100h600v20h-600Z" fill="${t}" stroke="none"/><path d="M-200 100h600"/>${robot(126, 50, a)}<path d="M104 100q0-24 22-24t22 24Z" fill="${a}"/>
+  werk: (t, a) => `<path d="M-600 100h1400v620H-600Z" fill="${t}" stroke="none"/><path d="M-600 100h1400"/>${robot(126, 50, a)}<path d="M104 100q0-24 22-24t22 24Z" fill="${a}"/>
     <path d="M52 100q0-30 24-30t24 30Z" fill="${G}"/><circle cx="76" cy="50" r="18" fill="#f3c9a5"/><path d="M58 48q-2-20 18-20t18 20q-8-9-18-9t-18 9Z" fill="${I}"/><path d="M70 50v3m12-3v3M71 59q5 5 10 0"/>
     <path d="M80 82h40l4 22H76Z" fill="${W}"/><circle cx="100" cy="93" r="3" fill="${a}" stroke="none"/><path d="M170 82h15v12q0 6-7.5 6t-7.5-6Zm15 3q8 0 0 9" fill="${W}"/>`,
   wereld: (t, a) => `${bol('#bfe6f5', '#7ecb8f')}<path d="M86 60v5m28-5v5M90 77q10 9 20 0" stroke-width="4"/>
@@ -121,9 +121,17 @@ const SPEELS: Record<Key, (tint: string, a: string) => string> = {
     <path d="M150 62q12-8 0-20m0 0 6 1m-6-1 1 6M50 24q-12 8 0 20m0 0-6-1m6 1-1-6" stroke="${a}"/><circle cx="24" cy="80" r="8" fill="${t}"/><circle cx="178" cy="24" r="8" fill="${G}"/>`,
 };
 
-export const aiIngangArt = (i: AiIngang, beeld: Beeld = huidigBeeld()): string => {
-  if (beeld === 'schema') return schemaSvg('ai-art', PAD_SCHEMA[i.pad]());
-  const [achter, tint, accent] = KLEUR[i.key], speels = beeld === 'speels';
-  return `<svg class="ai-art beeld-${beeld}" viewBox="0 0 200 120" fill="none" stroke="${I}" stroke-width="${speels ? 2.6 : 1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">` +
-    `<rect x="-200" width="600" height="120" fill="${achter}" stroke="none"/><circle cx="100" cy="60" r="56" fill="${W}" opacity=".5" stroke="none"/>${(speels ? SPEELS : HELDER)[i.key](tint, accent)}</svg>`;
+/** De paden achter de ingangen: hun padkaart en padpagina tonen dezelfde tekening. */
+const PAD = { 'ai-gebruiken': 'gebruiken', ai: 'begrijpen', 'ai-werk': 'werk', 'ai-wereld': 'wereld', 'ai-bouwen': 'bouwen', 'ai-binnen': 'techniek' } as const satisfies Record<string, Key>;
+export type AiPad = keyof typeof PAD;
+export const isAiPad = (k: string): k is AiPad => k in PAD;
+
+const teken = (key: Key, cls: string, beeld: Beeld): string => {
+  const [achter, tint, accent] = KLEUR[key], speels = beeld === 'speels';
+  return `<svg class="${cls} ai-tekening beeld-${beeld}" viewBox="0 0 200 120" fill="none" stroke="${I}" stroke-width="${speels ? 2.6 : 1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">` +
+    `<rect x="-600" y="-600" width="1400" height="1320" fill="${achter}" stroke="none"/><circle cx="100" cy="60" r="56" fill="${W}" opacity=".5" stroke="none"/>${(speels ? SPEELS : HELDER)[key](tint, accent)}</svg>`;
 };
+/** De tekening van een AI-pad; het schema voor Technisch kiest path-art.ts zelf. */
+export const aiPadArt = (k: AiPad, cls: string, beeld: Beeld = huidigBeeld()): string => teken(PAD[k], cls, beeld);
+export const aiIngangArt = (i: AiIngang, beeld: Beeld = huidigBeeld()): string =>
+  beeld === 'schema' ? schemaSvg('ai-art', PAD_SCHEMA[i.pad]()) : teken(i.key, 'ai-art', beeld);
