@@ -433,6 +433,8 @@ export const GEWOON: string[] = [
   'aangroeien', 'aannamen', 'avoidable', 'begingewichten', 'benadeel', 'bevries', 'broers', 'cures', 'damage', 'deelnetwerk', 'dertienduizend', 'doorgeefluik', 'genoemde', 'ijle', 'ijlheid', 'inbedding', 'lastigs', 'leercurve', 'linkeronderrand', 'logistisch', 'loterijhypothese', 'meezitten', 'niet-parametrisch', 'nₗ', 'onderpassen', 'ongestructureerd', 'overdragen', 'parametrisch', 'paretofront', 'plaatsinformatie', 'plateaus', 'roomier', 'siblings', 'soortgelijke', 'stapeltje', 'subnetwork', 'toverformule', 'trainingsronde', 'tussenruimten', 'unfold', 'unstructured', 'verbreden', 'vermeerderen', 'vermijdbare', 'vertekend', 'verzadigde', 'vijftigduizend', 'wandeling', 'widening', 'winnend', 'w²', 'wélke', 'σₗ', 'ℝ¹³', 'ℝʰ', 'ℝʰ²', 'ℝʰ¹', 'ℝʰˣⁿ', 'ℝᵏ', 'ℝᵏˣʰ',
   /* De wiskunde achter AI (24 dec 2026). */
   'geodriehoek', 'heenweg', 'inproducten', 'keerteken', 'naamkaartjes', 'onware', 'protractor', 'puntkomma', 'semicolon',
+  /* Kracht en beweging, en Licht en lenzen (24 dec 2026). */
+  'Leiden', 'Rolweerstand', 'Snellius', 'beeldafstand', 'bond', 'buiging', 'cameralens', 'candela', 'diffraction', 'dimples', 'dioptre', 'dioptrie', 'escaping', 'golf', 'golfbal', 'grenshoek', 'havenmond', 'heron', 'ijsvogel', 'inward', 'kingfisher', 'kleverige', 'langgerekte', 'lensformule', 'lensje', 'lichtsterkte', 'luchtweerstandswaarde', 'luwte', 'meegewist', 'mgh', 'mv²', 'nepsteen', 'oppose', 'overtightened', 'prescribed', 'raakvlak', 'reiger', 'schroefkrik', 'servomotortje', 'strooit', 'telelens', 'telephoto', 'uitwaaiert', 'veertigste', 'veiligheidshesjes', 'vests', 'voorgeschreven', 'voorwerpafstand', 'wielmoer', 'wielrenners', 'wijdte', 'wrijvingskracht',
 ];
 
 /**

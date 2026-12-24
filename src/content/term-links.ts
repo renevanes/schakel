@@ -199,6 +199,8 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  lichtbreking: 'app-licht-buigt-af',
+  brandpunt: 'app-lens-en-brandpunt',
   /* Basisbegrippen die nog geen eigen uitleg hadden (24 dec 2026): vaktermen/ai-basis.ts en techniek-basis.ts. */
   perceptron: 'ai-een-neuron', gewicht: 'ai-wat-is-een-gewicht', terugrekenen: 'ai-terugrekenen', leersnelheid: 'ai-hoe-groot-zijn-je-stapjes',
   overfitting: 'ai-oefenen-en-toetsen', verborgenlaag: 'ai-lagen-van-neuronen', aitemperatuur: 'ai-kiezen-met-temperatuur', lora: 'ai-vak-finetunen',

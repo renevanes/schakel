@@ -443,7 +443,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'licht', title: ['Licht', 'Light'], sub: ['Ogen, kleur, camera en zonnestroom', 'Eyes, colour, camera and solar power'],
         vraag: ['Wat is licht, en hoe maken je oog en een camera er een beeld van?', 'What is light, and how do your eye and a camera turn it into a picture?'],
         eind: ['Je weet hoe kleur uit rood, groen en blauw ontstaat en hoe licht stroom kan worden.', 'You know how colour comes from red, green and blue and how light can become current.'],
-        lessen: [['app-hoe-je-oog-ziet', 'kort'], ['app-kleur-uit-rgb', 'volledig'], ['app-het-zonnepaneel', 'volledig'], ['app-een-camera-van-binnen', 'vak'], ['net-koper-en-glasvezel', 'vak']],
+        lessen: [['app-hoe-je-oog-ziet', 'kort'], ['app-kleur-uit-rgb', 'volledig'], ['app-het-zonnepaneel', 'volledig'], ['app-een-camera-van-binnen', 'vak'], ['net-koper-en-glasvezel', 'vak'], ['app-licht-buigt-af', 'vak'], ['app-lens-en-brandpunt', 'vak'], ['app-kleur-als-golf', 'vak']],
       },
       {
         id: 'warmte', title: ['Warmte', 'Heat'], sub: ['Verwarmen, koelen en warmte wegwerken', 'Heating, cooling and getting rid of heat'],
@@ -461,7 +461,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'beweging', title: ['Kracht en beweging', 'Force and motion'], sub: ['Wielen, motoren en precies draaien', 'Wheels, motors and turning precisely'],
         vraag: ['Hoe maak je van stroom een beweging die precies doet wat je wilt?', 'How do you turn current into a movement that does exactly what you want?'],
         eind: ['Je weet hoe twee wielen elke kant op sturen en hoe een motor op een precieze stand stopt.', 'You know how two wheels steer in any direction and how a motor stops at a precise position.'],
-        lessen: [['verhaal-robots-twee-wielen', 'kort'], ['app-stappenmotor-en-servo', 'volledig']],
+        lessen: [['verhaal-robots-twee-wielen', 'kort'], ['app-stappenmotor-en-servo', 'volledig'], ['app-kracht-en-massa', 'vak'], ['app-hefboom-en-tandwiel', 'vak'], ['app-wrijving-en-lucht', 'vak'], ['app-energie-van-beweging', 'vak']],
       },
     ],
   },

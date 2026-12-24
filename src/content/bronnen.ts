@@ -165,6 +165,8 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   '29-15': 'radiologyinfo openstax-physics',
   '29-16': 'nhtsa-geschiedenis openstax-physics',
   '29-17': 'nasa-draagkracht openstax-physics nasa-turbofan',
+  '29-20': 'openstax-physics hyperphysics',
+  '29-21': 'openstax-physics hyperphysics nasa-ems',
   '29-19': 'railengineer-detectie prorail-ertms nos-140',
   '29-18': 'ets-inktprinter ets-laserprinter first-slicer',
   '29-11': 'dspguide hyperphysics shannon',

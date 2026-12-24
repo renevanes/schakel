@@ -533,7 +533,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     voorkennis: ['Niets. Je begint bij het verhaal van wat een signaal is.', 'Nothing. You start with the story of what a signal is.'],
     verder: ['energie', 'netwerk', 'ai'],
     doel: ['Je begrijpt hoe een apparaat een trilling, een golf of licht omzet in een signaal, het verstuurt en er weer geluid of beeld van maakt.', 'You understand how a device turns a vibration, a wave or light into a signal, sends it and turns it back into sound or pictures.'],
-    kort: ['Je begint met wat een signaal is en volgt geluid, radio en beeld van de bron tot je oor of je scherm. Daarna ontdek je hoe apparaten in huis, GPS en je telefoon werken.', 'You start with what a signal is and follow sound, radio and pictures from the source to your ear or your screen. Then you find out how appliances at home, GPS and your phone work.'],
+    kort: ['Je begint met wat een signaal is en volgt geluid, radio en beeld van de bron tot je oor of je scherm. Daarna ontdek je hoe apparaten in huis, GPS en je telefoon werken, en welke natuurkunde erachter zit: kracht, beweging en licht.', 'You start with what a signal is and follow sound, radio and pictures from the source to your ear or your screen. Then you find out how appliances at home, GPS and your phone work, and which physics is behind it: force, motion and light.'],
     reis: [
       { titel: ['Je weet wat een signaal is en waarom apparaten met getallen werken', 'You know what a signal is and why devices work with numbers'], hoofdstuk: '28', les: 'verhaal-apparaten-van-golf-naar-getallen' },
       { titel: ['Je legt uit hoe je stem uit een luidspreker komt', 'You explain how your voice comes out of a loudspeaker'], hoofdstuk: '29-1', les: 'app-versterker' },
@@ -549,6 +549,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je legt uit waarom een vliegtuig vliegt, hoe een drone stil hangt en wat de automatische piloot doet', 'You explain why an aeroplane flies, how a drone hovers and what the autopilot does'], hoofdstuk: '29-17', les: 'app-de-automatische-piloot' },
       { titel: ['Je legt uit hoe een trein aan stroom komt, hoe het spoor hem voelt en waarom hij zelf kan remmen', 'You explain how a train gets its power, how the track feels it and why it can brake by itself'], hoofdstuk: '29-19', les: 'app-een-trein-die-zelf-remt' },
       { titel: ['Je legt uit hoe inkt, poeder en plastic een afdruk worden, en waarom een 3D-print soms steun nodig heeft', 'You explain how ink, powder and plastic become a print, and why a 3D print sometimes needs support'], hoofdstuk: '29-18', les: 'app-van-tekening-naar-laagjes' },
+      { titel: ['Je rekent uit hoeveel kracht iets nodig heeft, en je legt uit hoe tandwielen, wrijving en snelheid samenhangen', 'You work out how much force something needs, and you explain how gears, friction and speed are connected'], hoofdstuk: '29-20', les: 'app-energie-van-beweging' },
+      { titel: ['Je legt uit wat een spiegel, een glasvezel, een lens en een bril met licht doen, en wat kleur is', 'You explain what a mirror, a glass fibre, a lens and a pair of glasses do with light, and what colour is'], hoofdstuk: '29-21', les: 'app-kleur-als-golf' },
       { titel: ['Je rekent met decibel, spectrum, filters, bandbreedte en de grens van Shannon', 'You calculate with decibels, spectrum, filters, bandwidth and Shannon’s limit'], hoofdstuk: '29-11', les: 'app-vak-beeld-in-blokjes' },
     ],
     vragen: {
@@ -564,6 +566,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '29-11': ['Hoe reken je uit wat een signaal doet, en hoeveel er door een verbinding kan?', 'How do you work out what a signal does, and how much a connection can carry?'],
       '29-16': ['Hoe rijdt, remt en beschermt een auto, en hoe praten zijn computers met elkaar?', 'How does a car drive, brake and protect you, and how do its computers talk to each other?'],
       '29-17': ['Hoe blijft iets dat zwaarder is dan lucht toch in de lucht, en hoe stuur je het?', 'How does something heavier than air stay in the air, and how do you steer it?'],
+      '29-20': ['Waarom kost sneller, zwaarder of hoger altijd meer kracht, en hoe rekent een ontwerper dat uit?', 'Why does faster, heavier or higher always take more force, and how does a designer work that out?'],
+      '29-21': ['Hoe laten een spiegel, een glasvezel en een lens het licht precies gaan waar jij het wilt hebben?', 'How do a mirror, a glass fibre and a lens make light go exactly where you want it?'],
       '29-19': ['Hoe rijden honderden treinen veilig over hetzelfde spoor, terwijl ze niet kunnen uitwijken?', 'How do hundreds of trains run safely on the same tracks, when they cannot swerve?'],
       '29-18': ['Hoe maakt een printer een letter, een foto of een heel voorwerp uit losse stipjes en laagjes?', 'How does a printer make a letter, a photo or a whole object from separate dots and layers?'],
       '29-15': ['Hoe kijkt een ziekenhuis in je lichaam zonder te opereren, en hoe helpt techniek je oor en hart?', 'How does a hospital look inside your body without operating, and how does technology help your ear and heart?'],
