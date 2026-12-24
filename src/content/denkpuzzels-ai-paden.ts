@@ -205,6 +205,13 @@ export const AI_PADEN_PUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel zit het netwerk ernaast?', 'How far off is the network?'], ['Het verschil is 3. Doe 3 keer 3.', 'The difference is 3. Do 3 times 3.']],
     uitwerking: ['Het verschil is 10 − 7 = 3, en 3 × 3 = 9. Door te kwadrateren telt een grote fout veel zwaarder dan een kleine: 2 ernaast geeft 4, maar 6 ernaast al 36.', 'The difference is 10 − 7 = 3, and 3 × 3 = 9. By squaring, a big error counts much more heavily than a small one: 2 off gives 4, but 6 off already 36.'],
   },
+  'ai-binnen/17-23': {
+    titel: ['Het strenge spamfilter', 'The strict spam filter'],
+    vraag: ['Een neuron begint bij −5. Elke link in een mail telt voor 2 punten, en een bekende afzender haalt er 4 af. Een mail van een bekende moet boven nul komen. Hoeveel links moeten er minstens in staan?', 'A neuron starts at −5. Each link in an email counts for 2 points, and a known sender takes 4 off. An email from someone you know has to get above zero. How many links must it contain at least?'],
+    antwoord: 5,
+    hints: [['Waar staat de score voordat je links telt? Neem de beginwaarde en de afzender samen.', 'Where is the score before you count links? Take the start value and the sender together.'], ['Je begint bij −9. Hoe vaak moet er 2 bij om boven nul te komen?', 'You start at −9. How many times must 2 be added to get above zero?']],
+    uitwerking: ['−5 − 4 = −9. Met 4 links kom je op −9 + 8 = −1, nog net onder nul. Met 5 links is het −9 + 10 = 1. Er moeten dus minstens 5 links in staan.', '−5 − 4 = −9. With 4 links you get to −9 + 8 = −1, just below zero. With 5 links it is −9 + 10 = 1. So it must contain at least 5 links.'],
+  },
   'ai-binnen/17-1': {
     titel: ['Eén stap bergaf', 'One step downhill'],
     vraag: ['Een gewicht staat op 10. De helling is daar +6 en de leersnelheid is 0,5. Het nieuwe gewicht is het oude gewicht min leersnelheid keer helling. Waar staat het gewicht na één stap?', 'A weight is set to 10. The slope there is +6 and the learning rate is 0.5. The new weight is the old weight minus learning rate times slope. Where is the weight after one step?'],

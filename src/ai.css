@@ -250,3 +250,9 @@ ul.ai-calc { list-style: none; padding-left: 0; }
 .gw-ritten i { display: block; height: 14px; border-radius: 4px; background: var(--brand); transition: width .25s; }
 .gw-ritten b { text-align: right; } .gw-ritten .raak i { background: var(--ok); }
 .gw-kies { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; } .gw-kies .chip { min-width: 36px; min-height: 40px; padding: 0; text-align: center; justify-content: center; } .gw-kies .chip::before, .gw-kies .chip svg { display: none; }
+.sk-mails { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 12px 0; }
+.sk-mail { display: grid; gap: 4px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; } .sk-mail.raak { border-color: var(--ok); }
+.sk-mail .sk-som { font-family: var(--mono, monospace); font-size: .9em; }
+.sk-kans small { display: block; font-weight: 400; } .sk-kans li { grid-template-columns: 7.4em 1fr 4.6em; }
+.sk-ketting { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 1.25rem; margin: 12px 0; }
+.sk-ketting b { padding: 6px 12px; border: 2px solid var(--brand); border-radius: 999px; } .sk-ketting span { min-width: 1.6em; text-align: center; font-weight: 700; }

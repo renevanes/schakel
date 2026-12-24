@@ -1,0 +1,1 @@
+Nieuw hoofdstuk Van score naar kans in AI van binnen: vier lessen over hoe een neuron rekent, hoe een model zijn zekerheid bepaalt en hoe een duwtje doorwerkt tot in de fout.

@@ -7,6 +7,7 @@ import { UI_ENERGIE_VAK } from './en-ui-energie-vak';
 import { UI_ENERGIE } from './en-ui-energie';
 import { UI_WISKUNDE } from './en-ui-wiskunde';
 import { UI_AI_GEWICHT } from './en-ui-ai-gewicht';
+import { UI_AI_SCORE } from './en-ui-ai-score';
 import { UI_GATEN } from './en-ui-gaten';
 import { UI_MODELLENLAB } from './en-ui-modellenlab';
 import { UI_WEB } from './en-ui-web';
@@ -30,6 +31,7 @@ export const ui: Record<string, string> = {
   ...UI_ENERGIE,
   ...UI_WISKUNDE,
   ...UI_AI_GEWICHT,
+  ...UI_AI_SCORE,
   ...UI_GATEN,
   ...UI_MODELLENLAB,
   ...UI_WEB,
