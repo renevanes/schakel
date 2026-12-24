@@ -401,8 +401,8 @@ const EERSTE: Record<string, Art[]> = {
       Array.from({ length: 32 }, (_, i) => box(14 + i * 6.6, 30, 5, 18, 'bar strong', 1)).join('') + Array.from({ length: 16 }, (_, i) => box(14 + i * 6.6, 70, 5, 18, 'bar strong', 1)).join('') + tx(14, 24, '32 bits', 'tiny') + tx(14, 64, '16 bits', 'tiny')],
   ],
   'ai-terugrekenen': [
-    [['Na één stap zegt het netwerk 1,96 in plaats van 1.', 'After one step the network says 1.96 instead of 1.'],
-      tag(14, 20, 96, 'a = 1,4') + tag(14, 60, 96, 'b = 1,4') + arrow(116, 50, 140, 50) + tag(146, 38, 80, '1,96', 'code')],
+    [['Na één stap zegt het netwerk ongeveer 5 in plaats van 6.', 'After one step the network says about 5 instead of 6.'],
+      tag(14, 20, 96, L('a = 1,76', 'a = 1.76')) + tag(14, 60, 96, L('b = 2,84', 'b = 2.84')) + arrow(116, 50, 140, 50) + tag(146, 38, 80, '≈ 5', 'code')],
     [['Het programma loopt zijn lijst met sommen achterstevoren af.', 'The program walks its list of sums backwards.'],
       Array.from({ length: 4 }, (_, i) => box(14 + i * 56, 24, 44, 26, 'paper', 3)).join('') + Array.from({ length: 3 }, (_, i) => arrow(58 + i * 56, 37, 70 + i * 56, 37)).join('') + line('M214 70H26', 'sig hot') + arrow(40, 70, 24, 70)],
   ],

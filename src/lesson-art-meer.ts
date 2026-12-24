@@ -276,9 +276,9 @@ export const MEER_ART: Record<string, Art[]> = {
       line('M20 100H228M124 14V108', 'w fine') + line('M20 98C90 98 100 20 124 56C148 92 158 16 228 16', 'w fine dash') + line('M20 98C100 98 100 16 228 16', 'sig') + tx(130, 60, L('0,5', '0.5'), 'tiny') + tx(228, 30, '1', 'end tiny')],
   ],
   'ai-terugrekenen': [
-    [['De fout −4 loopt terug langs b en a; allebei omhoog.', 'The error −4 travels back past b and a; both go up.'],
-      dot(24, 60, 'part', 10) + tx(24, 64, '1', 'mid tiny') + arrow(36, 60, 76, 60) + tx(56, 52, 'a', 'mid tiny') + dot(90, 60, 'part', 12) + arrow(104, 60, 144, 60) + tx(124, 52, 'b', 'mid tiny') + dot(160, 60, 'part', 12) + tx(160, 64, '1', 'mid tiny') + tx(206, 64, L('moet 3', 'should be 3'), 'mid tiny') +
-      line('M150 86H40', 'arrow hot') + tx(96, 104, L('−4 terug', '−4 back'), 'mid tiny')],
+    [['De helling 4 loopt terug langs b en a; allebei omlaag.', 'The slope 4 travels back past b and a; both go down.'],
+      dot(24, 60, 'part', 10) + tx(24, 64, '1', 'mid tiny') + arrow(36, 60, 76, 60) + tx(56, 52, '× 2', 'mid tiny') + dot(90, 60, 'part', 12) + tx(90, 64, '2', 'mid tiny') + arrow(104, 60, 144, 60) + tx(124, 52, '× 3', 'mid tiny') + dot(160, 60, 'part', 12) + tx(160, 64, '6', 'mid tiny') + tx(206, 64, L('moet 4', 'should be 4'), 'mid tiny') +
+      line('M150 86H40', 'arrow hot') + tx(96, 104, L('a: 12 ← b: 8 ← 4', 'a: 12 ← b: 8 ← 4'), 'mid tiny')],
     [['Trainen kost acht keer zoveel geheugen als de gewichten alleen.', 'Training takes eight times as much memory as the weights alone.'],
       bars([[L('gebruiken', 'using'), 16, '2 B'], [L('trainen', 'training'), 128, '16 B', 'weak']], 30, 36)],
   ],

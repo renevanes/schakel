@@ -26,6 +26,13 @@ describe('begrippen in de lessen', () => {
     expect([...findTerms('ANDERS geeft het cijfer, EN zegt wat je onthoudt.', nl.glossary, 'nl')].sort()).toEqual(['and', 'xor']);
     expect(findTerms('Dit en dat, of anders iets niet.', nl.glossary, 'nl').size).toBe(0);
   });
+  it('houdt moe en een bibliotheek met boeken buiten de begrippen', () => {
+    expect(findTerms('Het was de kat, want hij was moe.', nl.glossary, 'nl').has('moe')).toBe(false);
+    expect(findTerms('Dit is een MoE.', nl.glossary, 'nl').has('moe')).toBe(true);
+    expect(findTerms('Denk aan een bibliotheek: de vraag is wat je zoekt.', nl.glossary, 'nl').has('bibliotheek')).toBe(false);
+    expect(findTerms('Think of a library: the query is what you want.', en.glossary, 'en').has('bibliotheek')).toBe(false);
+    expect(findTerms('Zulke gedeelde code heet een bibliotheek.', nl.glossary, 'nl').has('bibliotheek')).toBe(true);
+  });
   it('toont bij Optellen met lampjes dat je EN en ANDERS al kent, uit eerdere lessen', () => {
     const prior = priorTerms(map, les('optellen-met-lampjes'), lessons);
     const where = Object.fromEntries(prior.map((p) => [p.term, p.lesson.slug]));

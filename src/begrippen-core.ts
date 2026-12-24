@@ -18,8 +18,12 @@ export type Lang = 'nl' | 'en';
 
 /* ---------- Begrippen in een tekst ---------- */
 const matchers = new Map<string, { re: RegExp; key: Map<string, string>; original: Map<string, string> }>();
-/** Hoofdletterwoorden (NOR, EN, LED) tellen alleen in hoofdletters, zodat het Nederlandse "en" of "of" in een zin niet meedoet. */
-export const caseOk = (found: string, form: string): boolean => (form === form.toUpperCase() && /\p{Lu}/u.test(form) ? found === form : true);
+/**
+ * Hoofdletterwoorden (NOR, EN, LED) tellen alleen in hoofdletters, zodat het Nederlandse "en" of "of" in een zin niet meedoet.
+ * Dat geldt ook voor een korte afkorting met een hoofdletter achteraan, zoals MoE: wie moe is, is geen mengsel van experts.
+ */
+export const caseOk = (found: string, form: string): boolean =>
+  ((form === form.toUpperCase() && /\p{Lu}/u.test(form)) || /^\p{Lu}\p{Ll}\p{Lu}$/u.test(form) ? found === form : true);
 
 const esc = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /**
