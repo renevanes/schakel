@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.130",
+    "date": "2026-12-24",
+    "changes": [
+      "Zoeken snapt nu gewone taal: typ bijvoorbeeld hoe werkt een touchscreen, whatsapp of stroomuitval en je vindt de les erover.",
+      "Bij Zoeken staan de lessen nu bovenaan, en je vindt ook paden, hoofdstukken, routes en labs zoals het Modellenlab.",
+      "Vind je niets, dan kun je meteen een onderwerp kiezen of het Sam vragen.",
+      "Het zoekveld bij Lessen zoekt nu net zo ruim als de zoekknop bovenaan, met de beste les eerst."
+    ]
+  },
+  {
     "version": "1.129",
     "date": "2026-12-24",
     "changes": [
