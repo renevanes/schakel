@@ -28,6 +28,7 @@ Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 - Een knop heeft een korte tekst: hooguit vier woorden, zoals Ga verder of Alle lessen. Een lesnaam, chipnaam of uitleg staat als gewone tekst boven de knop, niet erin. `tests/knoppen.test.ts` bewaakt dit.
 - Knoppen krijgen waar het kan een icoon. Elk icoon zonder tekst legt zichzelf uit als je erop tikt (`tipAttrs` in `src/tips.ts`). Een icoon betekent iets: geen waarschuwingsvorm als het geen waarschuwing is.
 - Gebruik eigen tekeningen en animaties (SVG, in de code), geen foto's of video's van buiten. Toon alleen iets als uitnodiging als het echt overtuigt.
+- Hoofdmenu (keuze Rene, 24 dec 2026): Start, Ontdekken, Lessen, Begrippen en Meer; Bestellen staat onder Meer. Ontdekken (`src/ontdekken.ts`) begint met de hoofdstukvragen uit `pad-programma.ts`, daaronder Om je heen (`src/content/plekken.ts`, tekeningen in `src/plek-art.ts`), Verras me en Zelf proberen. Een hoofdstukvraag is dus ook los te lezen. Aan het eind van elke les en bij elk begrip staat Verder kijken; `scripts/lijsten/verder.ts` rekent die lessen uit, en `src/content/verder-kies.ts` is voor een keuze met de hand. Geen aanbevelingen op gedrag.
 - Alle paden hebben dezelfde opbouw: dezelfde padpagina, dezelfde lesfasen en dezelfde soort vragen. Alleen de inhoud verschilt. Nieuwe stof komt liever in een bestaand pad, als hoofdstuk in Kern of Verdieping, dan in een nieuw pad.
 - Meerkeuzevragen gebruiken `answerButton` uit `src/icons.ts`.
 - Vragen gaan altijd over de inhoud: hoe iets werkt, waarom, en voorbeelden. Nooit over de les, het pad of de lesstructuur zelf (geen "Wat leer je in les 8?", "Waarmee begin je in dit pad?" of de volgorde van de fasen). `tests/vragen-inhoud.test.ts` bewaakt dit voor alle lesvragen, theorievragen, oefeningen en leerdoelvragen, ook in het Engels.
@@ -48,7 +49,7 @@ Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 
 - Wie een fout vindt, herstelt hem niet alleen op die plek. Zoek dezelfde fout op de hele site en voeg waar het kan een test toe die hem voortaan tegenhoudt.
 - Bekijk elke schermwijziging zelf op 320, 390, 820 en 1366 pixels breed (Playwright, taal nl-NL), ook in de lesmodus. Op een telefoon gaat het toetsenbord pas open als iemand zelf een invoerveld aantikt.
-- "Alles nakijken" betekent de hele site: Start, padpagina's, lessen, Meer en Bestellen.
+- "Alles nakijken" betekent de hele site: Start, Ontdekken, padpagina's, lessen, Begrippen, Meer en Bestellen.
 
 - Draai voor elke push `npm test` en `npm run build`. Beide moeten slagen.
 - Elke schakeling wordt nagerekend door `checkCircuit` in `src/core.ts`. Een nieuwe les is pas klaar als hij daar zonder fouten doorheen komt en uitleg heeft bij het lesbegin en bij elke stap.

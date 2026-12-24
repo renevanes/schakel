@@ -800,6 +800,7 @@ export function renderMore(): void {
     item('#groep', t('Groepen'), t('Voor een club of gezin: deel lessen of een route, zonder accounts'), 'voortgang') +
     (inApp ? '' : item('#lesmaker', t('Lesmaker'), t('Schrijf lessen voor je eigen organisatie en kijk ze meteen na'), 'bouwen')) +
     reactionsTile(item) +
+    item('#bestellen', t('Bestellen'), t('De onderdelen per les, met prijzen en winkels, en je bestellijst'), 'bestellen') +
     '</ul><h2 class="more-head">' + t('Hulp en informatie') + '</h2><ul class="tiles">' +
 (config.url ? item('#chat', t('Vraag het Sam'), t('Stel een vraag of laat je oefenvragen stellen'), 'begrippen') :
     '<li><button type="button" class="help-tile" data-lesson-help aria-haspopup="dialog" aria-controls="buddy">' + uiIcon('begrippen') +

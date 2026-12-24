@@ -1,0 +1,34 @@
+/* Ontdekken: vragen, plekken, verras me. */
+.od-kop { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 16px; }
+.od-kop h2 { margin: 0; }
+.od-kies { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; }
+.od-kies select { width: auto; min-height: 44px; padding: 8px 12px; }
+.od-vragen { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+/* Een vraag staat er altijd helemaal; op een telefoon vier tegelijk, dan blijft de pagina kort. */
+.od-vragen .lesson-row .lr-t > b { display: block; overflow: visible; }
+@media (max-width: 639px) { .od-vragen > li:nth-child(n + 5) { display: none; } }
+.od-verras .lesson-rows { max-width: 560px; }
+.plek-tegels { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.plek-tegel { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); color: var(--ink); text-decoration: none; }
+.plek-tegel:is(:hover, :focus-visible) { border-color: var(--brand); }
+.plek-tegel > span { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 12px; }
+.plek-tegel small { color: var(--muted); font-size: .875rem; line-height: 1.35; }
+.plek-art { display: block; width: 100%; height: auto; }
+@media (min-width: 820px) { .plek-tegels { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Eén plek: de tekening met de lijst eronder, op een breed scherm ernaast. */
+.plek-vlak { display: grid; gap: 16px; }
+.plek-vlak > .plek-art { border-radius: 16px; border: 1px solid var(--line); }
+.plek-lijst { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
+.plek-lijst a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.plek-lijst a > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.plek-lijst small { color: var(--muted); font-size: .9rem; line-height: 1.35; }
+.plek-lijst a.aan { border-color: var(--brand); }
+.plek-n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); font: 700 14px var(--display); }
+.plek-ding { cursor: pointer; outline: none; }
+.plek-vak { stroke: transparent; }
+.plek-ding.aan .plek-vak { stroke: #ff795d; stroke-width: 2.4; fill: rgb(255 255 255 / .35); }
+.plek-nr text { font: 700 11px var(--display); fill: #183347; stroke: none; }
+.plek-ding.aan .plek-nr circle { fill: #ffbf40; }
+@media (min-width: 820px) { .plek-vlak { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } .plek-vlak > .plek-art { position: sticky; top: 76px; } }
+@media (min-width: 640px) { :root .od-vragen .lesson-row .lthumb.wide { width: 92px; height: 56px; } }

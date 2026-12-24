@@ -1,5 +1,6 @@
 import { buildThumb, loadLessonArt } from './item-art';
 import { klaarScreen } from './klaar';
+import { renderOntdekken, renderPlek } from './ontdekken';
 import { verderKijken } from './verder-kijken';
 import { mountVenster, vensterBalk } from './venster';
 import { isPinned, loadNotes, saveNotes, togglePin } from './notities';
@@ -815,6 +816,8 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   werktafel: { tab:'leren', render:renderField },
   projecten: { tab: 'leren', render: renderProjects },
   start: { tab: 'start', render: renderHome },
+  ontdekken: { tab: 'ontdekken', render: renderOntdekken },
+  plek: { tab: 'ontdekken', render: () => renderPlek(location.hash.replace(/^#plek-/, '')) },
   vragen: { tab: 'start', render: renderQuestions },
   onderwerp: { tab: 'start', render: () => renderOnderwerp(location.hash.replace(/^#onderwerp-/, '')) },
   routes: { tab: 'leren', render: renderRoutes },
@@ -832,8 +835,8 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   oefenen: { tab: 'leren', render: () => renderPractice() },
   herhalen: { tab: 'leren', render: () => renderPractice() },
   proefbord: { tab: 'leren', render: renderProefbord },
-  bestellen: { tab: 'bestellen', render: renderOrder },
-  onderdelen: { tab: 'bestellen', render: renderOrder },
+  bestellen: { tab: 'meer', render: renderOrder },
+  onderdelen: { tab: 'meer', render: renderOrder },
   begrippen: { tab: 'begrippen', render: renderGlossary },
   zoeken: { tab: 'begrippen', render: renderSearch },
   bronnen: { tab: 'begrippen', render: () => renderBronnen('bronnen') },
@@ -930,7 +933,7 @@ const renderSensorDataLesson = (h: string): void => later(kijk(() => import('./s
  * Laden per pad (keuze Rene, 18 dec 2026): deze schermen hebben genoeg aan de lijst van de bouwlessen.
  * Alle andere schermen wachten eerst tot de bouwlessen zelf binnen zijn (loadBouwLessen).
  */
-const LICHT = /^#?(start|modellenlab([-\/].*)?|leren|vragen|routes|onderwerp-.*|kaart|keuze|stad|meer|chat|over|over-.*|nieuw|bronnen|bronnen-.*|bron-.*|bestellen|bestellen-.*|spullen-.*|pad-.*|route-.*|(pc|ai|pcb|net|reken|diep|vak|verhaal|geschiedenis|toekomst|idee|prog|app|data|ruimte|energie|wis)-.*)?$/;
+const LICHT = /^#?(start|modellenlab([-\/].*)?|leren|ontdekken|plek-.*|vragen|routes|onderwerp-.*|kaart|keuze|stad|meer|chat|over|over-.*|nieuw|bronnen|bronnen-.*|bron-.*|bestellen|bestellen-.*|spullen-.*|pad-.*|route-.*|(pc|ai|pcb|net|reken|diep|vak|verhaal|geschiedenis|toekomst|idee|prog|app|data|ruimte|energie|wis)-.*)?$/;
 let routeNr = 0;
 function route(): void {
   const nr = ++routeNr;
@@ -962,7 +965,7 @@ function routeNow(): void {
   /* Start, Lessen en de padpagina's zijn op een groot scherm breder, met de padkaarten naast elkaar. */
   view.classList.toggle('broad', /^#?(start|chat|vragen|vraag-.*|onderwerp-.*|routes|leren|kaart|keuze|stad|pad-.*|route-.*|over-.*|spullen-.*|organisatie(\/.*)?|lesmaker-bekijk(\/.*)?)?$/.test(location.hash.split('?')[0]));
   const raw = (location.hash || '#start').slice(1), addr = readLessonAddress(raw);
-  const h = raw.includes('?') && (addr.via || new URLSearchParams(raw.split('?', 2)[1]).has('stap')) && /^(code-|pc-|ai-|pcb-|net-|reken-|diep-|vak-|verhaal-|geschiedenis-|toekomst-|idee-|prog-|app-|data-|bev-|ruimte-|energie-|wis-|eigen-|bib-|lesmaker-les-)/.test(addr.base) ? addr.base : raw, m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : /^(organisatie|eigen-|bib-)/.test(h) ? PAGES.leren : h.startsWith('lesmaker') ? PAGES.meer : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('route-') || h.startsWith('over-') || h.startsWith('spullen-') || h.startsWith('verhaal-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('reken-') || h.startsWith('diep-') || h.startsWith('vak-') || h.startsWith('geschiedenis-') || h.startsWith('toekomst-') || h.startsWith('app-') || h.startsWith('energie-') || h.startsWith('wis-') || h.startsWith('data-') || h.startsWith('bev-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h.startsWith('denkpuzzel-') || h === 'samen' || h.startsWith('groep') || h.startsWith('modellenlab') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('geleerd-') || h.startsWith('diploma-') ? PAGES.geleerd : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('bron-') || h.startsWith('bronnen-') ? PAGES.bronnen : h.startsWith('zoeken') ? PAGES.zoeken : h.startsWith('reacties-') ? PAGES.reacties : h.startsWith('onderwerp-') ? PAGES.onderwerp : PAGES[h] ?? (h.startsWith('leren?') ? PAGES.leren : undefined)) ?? PAGES.start;
+  const h = raw.includes('?') && (addr.via || new URLSearchParams(raw.split('?', 2)[1]).has('stap')) && /^(code-|pc-|ai-|pcb-|net-|reken-|diep-|vak-|verhaal-|geschiedenis-|toekomst-|idee-|prog-|app-|data-|bev-|ruimte-|energie-|wis-|eigen-|bib-|lesmaker-les-)/.test(addr.base) ? addr.base : raw, m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : /^(organisatie|eigen-|bib-)/.test(h) ? PAGES.leren : h.startsWith('lesmaker') ? PAGES.meer : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('route-') || h.startsWith('over-') || h.startsWith('spullen-') || h.startsWith('verhaal-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('reken-') || h.startsWith('diep-') || h.startsWith('vak-') || h.startsWith('geschiedenis-') || h.startsWith('toekomst-') || h.startsWith('app-') || h.startsWith('energie-') || h.startsWith('wis-') || h.startsWith('data-') || h.startsWith('bev-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h.startsWith('denkpuzzel-') || h === 'samen' || h.startsWith('groep') || h.startsWith('modellenlab') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('geleerd-') || h.startsWith('diploma-') ? PAGES.geleerd : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('bron-') || h.startsWith('bronnen-') ? PAGES.bronnen : h.startsWith('zoeken') ? PAGES.zoeken : h.startsWith('reacties-') ? PAGES.reacties : h.startsWith('onderwerp-') ? PAGES.onderwerp : h.startsWith('plek-') ? PAGES.plek : PAGES[h] ?? (h.startsWith('leren?') ? PAGES.leren : undefined)) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
   const board = /^proefbord-(les|bewerk)-(.+)$/.exec(h), boardLesson = board ? C.lessons.find((l) => l.slug === board[2]) : undefined;

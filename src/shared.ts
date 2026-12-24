@@ -154,6 +154,7 @@ export const icon = (name: string): string => '<svg class="icon" viewBox="0 0 40
 const UI: Record<string, string> = {
   start: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
   bouwen: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7.5 10h.01M12 10h.01M16.5 10h.01M7.5 14h.01M12 14h.01M16.5 14h.01"/>',
+  ontdekken: '<circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/>',
   leren: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',
   bestellen: '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.5 12h11.5l2-8H6.2"/>',
   begrippen: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/>',
