@@ -1,6 +1,6 @@
 import { t, lang } from './i18n';
 import { icon } from './icons';
-import { SPEECH_RATES, canSpeak, getSpeech, onVoices, saveSpeech, speakSample, voiceChoices, type SpeechRate } from './speech';
+import { SPEECH_RATES, canSpeak, getSpeech, onSpeechProblem, onVoices, saveSpeech, speakSample, speechState, voiceChoices, type SpeechRate, type SpeechState } from './speech';
 
 /**
  * Keuzes voor voorlezen: tempo en stem. Staan in het menu Weergave in de les en op Meer > Weergave en leesbaarheid,
@@ -22,8 +22,35 @@ export function voiceOptions(): string {
 /** Ververs de stemmenlijsten op het scherm: het toestel geeft zijn stemmen soms pas later. */
 export function refreshVoices(root: ParentNode = document): void {
   root.querySelectorAll<HTMLSelectElement>('select[data-speech-voice]').forEach((s) => { if (document.activeElement !== s) s.innerHTML = voiceOptions(); });
+  root.querySelectorAll<HTMLElement>('[data-speech-why]').forEach((p) => showWhy(p, speechState(code())));
 }
-if (typeof document !== 'undefined') onVoices(() => refreshVoices());
+
+/** Waarom voorlezen hier niet lukt, en wat je dan doet. Leeg als het gewoon werkt. */
+export function speechWhy(state: SpeechState, android = deviceKind(navigator.userAgent, navigator.maxTouchPoints ?? 0) === 'android'): string {
+  if (state === 'geen-voorlezen') return t('Deze browser kan niet voorlezen.') + ' ' + (android ? t('Open Schakel in Chrome of Firefox, of gebruik de Android-app (bij Meer).') : t('Open Schakel in een andere browser, zoals Chrome, Edge, Firefox of Safari.'));
+  if (state === 'geen-stem') return t('Er staat nog geen Nederlandse stem op dit toestel.') + ' <a href="#betere-stem">' + t('Zo zet je hem erop') + '</a>';
+  if (state === 'start-niet') return t('Het voorlezen start niet in deze browser. Probeer het nog eens, of open Schakel in een andere browser.');
+  return '';
+}
+function showWhy(p: HTMLElement, state: SpeechState): void {
+  const text = speechWhy(state);
+  if (p.innerHTML !== text) p.innerHTML = text;
+  p.hidden = !text;
+}
+const whyLine = (): string => { const why = speechWhy(speechState(code())); return '<p class="note speech-why" data-speech-why role="status"' + (why ? '' : ' hidden') + '>' + why + '</p>'; };
+
+if (typeof document !== 'undefined') {
+  onVoices(() => refreshVoices());
+  /* Lukt het voorlezen niet, dan gaat het menu weer open met de reden erin. */
+  onSpeechProblem((state, button) => {
+    const sw = button?.closest('.speak-switch') ?? null;
+    if (sw) {
+      sw.querySelector<HTMLElement>('.speak-menu')!.hidden = false;
+      sw.querySelector('[data-speak-open]')?.setAttribute('aria-expanded', 'true');
+    }
+    (sw ?? document).querySelectorAll<HTMLElement>('[data-speech-why]').forEach((p) => showWhy(p, state));
+  });
+}
 
 const sample = () => t('Hallo! Zo klinkt voorlezen in Schakel. Een schakelaar opent of sluit de stroomkring.');
 
@@ -31,12 +58,17 @@ const sample = () => t('Hallo! Zo klinkt voorlezen in Schakel. Een schakelaar op
  * Het luidsprekertje in de vaste lesbalk (keuze Rene, 14 dec 2026: instellingen bij het luidsprekertje).
  * Een tik opent een klein menu: bovenaan Lees voor (of Stop), daaronder tempo en stem.
  * De knop Lees voor heeft data-speak; de les zelf weet welke kaart hij voorleest.
+ * Het luidsprekertje staat er altijd, ook als deze browser niet kan voorlezen: het menu zegt dan waarom, en wat wel werkt.
  */
 export function speakSwitch(): string {
-  if (!canSpeak()) return '';
+  if (!canSpeak()) {
+    const name = t('Voorlezen');
+    return '<div class="speak-switch"><button type="button" class="les-tool" data-speak-open aria-expanded="false" aria-haspopup="true" aria-label="' + attr(name) + '" title="' + attr(name) + '">' + icon('speak') + '</button>' +
+      '<div class="level-menu speak-menu" hidden><p class="level-menu-head">' + name + '</p>' + whyLine() + '</div></div>';
+  }
   const now = getSpeech(), label = t('Voorlezen: tik voor tempo en stem');
   return '<div class="speak-switch"><button type="button" class="les-tool" data-speak-open aria-expanded="false" aria-haspopup="true" aria-label="' + attr(label) + '" title="' + attr(label) + '">' + icon('speak') + '</button>' +
-    '<div class="level-menu speak-menu" hidden>' +
+    '<div class="level-menu speak-menu" hidden>' + whyLine() +
     '<button type="button" class="btn primary speak-go" data-speak aria-pressed="false">' + icon('play') + '<span class="speak-start">' + t('Lees voor') + '</span>' + icon('stop') + '<span class="speak-stop">' + t('Stop') + '</span></button>' +
     '<div class="display-row" role="radiogroup" aria-label="' + attr(t('Tempo van voorlezen')) + '"><span>' + t('Tempo') + '</span><div class="display-seg">' +
     SPEECH_RATES.map((r) => '<button type="button" role="radio" data-speech-rate="' + r + '" aria-checked="' + (now.rate === r) + '">' + rateLabels()[r] + '</button>').join('') +
@@ -71,9 +103,9 @@ if (typeof document !== 'undefined') {
 
 /** Een deel voor op Meer > Sam en voorlezen. */
 export function speechSettingsCard(): string {
-  if (!canSpeak()) return '<div class="card stack"><h2>' + t('Voorlezen') + '</h2><p>' + t('Dit toestel kan niet voorlezen.') + '</p></div>';
+  if (!canSpeak()) return '<div class="card stack"><h2>' + t('Voorlezen') + '</h2><p>' + speechWhy('geen-voorlezen') + '</p></div>';
   const now = getSpeech();
-  return '<div class="card stack speech-settings"><h2>' + t('Voorlezen') + '</h2>' +
+  return '<div class="card stack speech-settings"><h2>' + t('Voorlezen') + '</h2>' + whyLine() +
     '<label class="display-setting" for="speech-rate"><span>' + t('Tempo') + '</span><select class="search" id="speech-rate" data-speech-rate-select>' +
     SPEECH_RATES.map((r) => '<option value="' + r + '"' + (now.rate === r ? ' selected' : '') + '>' + rateLabels()[r] + '</option>').join('') + '</select></label>' +
     '<label class="display-setting" for="speech-voice"><span>' + t('Stem') + '</span><select class="search" id="speech-voice" data-speech-voice>' + voiceOptions() + '</select></label>' +
@@ -165,9 +197,10 @@ export function renderVoiceHelp(): void {
   const list = (d: { steps: string[] }) => '<ol class="voice-steps">' + d.steps.map((s) => '<li>' + s + '</li>').join('') + '</ol>';
   const others = (Object.keys(all) as Device[]).filter((d) => d !== here && d !== 'other');
   document.querySelector<HTMLElement>('#view')!.innerHTML = '<section class="stack voice-help"><h1>' + t('Een mooiere stem') + '</h1><p class="lead">' +
-    t('Schakel leest voor met een stem die op je toestel staat. Zo werkt het ook zonder internet en blijft wat je leest op je toestel. Veel toestellen hebben een mooiere stem die je er gratis bij kunt zetten.') + '</p>' +
+    t('Schakel leest voor met een stem die op je toestel staat. Zo werkt het ook zonder internet en blijft wat je leest op je toestel. Veel toestellen hebben een mooiere stem die je er gratis bij kunt zetten.') + '</p><p>' +
+    t('Hoor je een stem in de verkeerde taal? Dan staat er nog geen Nederlandse stem op je toestel. Dit zijn de stappen.') + '</p>' +
     '<div class="card stack"><h2>' + mine.name + '</h2>' + list(mine) +
-    (canSpeak() ? '<div class="row"><button type="button" class="btn" data-speech-try>' + icon('speak') + t('Probeer') + '</button><a class="btn" href="#sam">' + icon('back') + t('Terug') + '</a></div>' : '') +
+    (canSpeak() ? '<div class="row"><button type="button" class="btn" data-speech-try>' + icon('speak') + t('Probeer') + '</button><a class="btn" href="#sam">' + icon('back') + t('Terug') + '</a></div>' + whyLine() : '') +
     '</div><details class="card"><summary>' + t('Een ander toestel') + '</summary>' +
     others.map((d) => '<h3>' + all[d].name + '</h3>' + list(all[d])).join('') + '</details></section>';
 }
