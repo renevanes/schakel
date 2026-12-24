@@ -27,7 +27,7 @@ describe('Versie en informatie in de navigatie', () => {
   it('houdt alle vijf tabs bedienbaar en geeft de huidige tab een zichtbaar teken', () => {
     const dock = html.match(/<div class="dock">([\s\S]*?)<\/div>/)?.[1];
     expect([...dock?.matchAll(/data-tab="([^"]+)"/g) ?? []].map((link) => link[1]))
-      .toEqual(['start', 'leren', 'bestellen', 'begrippen', 'meer']);
+      .toEqual(['start', 'ontdekken', 'leren', 'begrippen', 'meer']);
     const tab = css.match(/\.tabs a \{([^}]+)\}/)?.[1] ?? '';
     for (const axis of ['width', 'height']) {
       const px = Number(tab.match(new RegExp('min-' + axis + ': (\\d+)px'))?.[1]);
