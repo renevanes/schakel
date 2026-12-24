@@ -435,6 +435,10 @@ export const GEWOON: string[] = [
   'geodriehoek', 'heenweg', 'inproducten', 'keerteken', 'naamkaartjes', 'onware', 'protractor', 'puntkomma', 'semicolon',
   /* Kracht en beweging, en Licht en lenzen (24 dec 2026). */
   'Leiden', 'Rolweerstand', 'Snellius', 'beeldafstand', 'bond', 'buiging', 'cameralens', 'candela', 'diffraction', 'dimples', 'dioptre', 'dioptrie', 'escaping', 'golf', 'golfbal', 'grenshoek', 'havenmond', 'heron', 'ijsvogel', 'inward', 'kingfisher', 'kleverige', 'langgerekte', 'lensformule', 'lensje', 'lichtsterkte', 'luchtweerstandswaarde', 'luwte', 'meegewist', 'mgh', 'mv²', 'nepsteen', 'oppose', 'overtightened', 'prescribed', 'raakvlak', 'reiger', 'schroefkrik', 'servomotortje', 'strooit', 'telelens', 'telephoto', 'uitwaaiert', 'veertigste', 'veiligheidshesjes', 'vests', 'voorgeschreven', 'voorwerpafstand', 'wielmoer', 'wielrenners', 'wijdte', 'wrijvingskracht',
+  /* Hoeken en afstanden (24 dec 2026). */
+  'Zeelui', 'bricklayer', 'cosinusregel', 'gestrekt', 'metselaar', 'motorised', 'sin²', 'verdwijnpunt', 'Δx', 'Δy', 'Δy²',
+  /* Wachttijd op internet (24 dec 2026). */
+  'Jacobson', 'aankomsten', 'arrivals', 'begroet', 'bezetting', 'gelijklopen', 'greets', 'netneutraliteit', 'occupancy', 'opdrachtje', 'quality', 'rondreis', 'rondreistijd', 'servicelijn', 'speedtest', 'verzendtijd', 'volplannen',
 ];
 
 /**

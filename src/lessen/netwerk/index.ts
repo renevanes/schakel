@@ -9,8 +9,9 @@ import { LESSEN as DATACENTERS } from './datacenters';
 import { LESSEN as ALTIJD_AAN } from './altijd-aan';
 import { LESSEN as PROTOCOLLEN } from './protocollen';
 import { LESSEN as DRAADLOOS } from './draadloos';
+import { LESSEN as WACHTTIJD } from './wachttijd';
 import type { Les } from '../les';
 
-export { BITS, WEB, THUIS, SLIM_HUIS, PRIVACY, BINNEN, DATACENTERS, ALTIJD_AAN, PROTOCOLLEN, DRAADLOOS };
+export { BITS, WEB, THUIS, SLIM_HUIS, PRIVACY, BINNEN, DATACENTERS, WACHTTIJD, ALTIJD_AAN, PROTOCOLLEN, DRAADLOOS };
 
-export const NET_LESSEN: Les[] = [...BITS, ...WEB, ...THUIS, ...SLIM_HUIS, ...PRIVACY, ...BINNEN, ...DATACENTERS, ...ALTIJD_AAN, ...PROTOCOLLEN, ...DRAADLOOS];
+export const NET_LESSEN: Les[] = [...BITS, ...WEB, ...THUIS, ...SLIM_HUIS, ...PRIVACY, ...BINNEN, ...DATACENTERS, ...WACHTTIJD, ...ALTIJD_AAN, ...PROTOCOLLEN, ...DRAADLOOS];

@@ -12,6 +12,7 @@ import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { keuzeRondes, matchWidget, twoWayWidget } from './kijk-widgets';
 import { KANS_PROEVEN } from './content/kans-proeven';
 import { WIS_AI_PROEVEN } from './content/wis-ai-proeven';
+import { HOEKEN_PROEVEN } from './content/hoeken-proeven';
 import { proefSpellen } from './proef-spel';
 import { lang, t } from './i18n';
 import './apparaten.css';
@@ -217,7 +218,7 @@ const wisAs: Widget = {
 
 const WISKUNDE_SET: KijkSet = {
   lessons: WISKUNDE_LESSONS, chapter: WISKUNDE_CHAPTER, home: '#pad-wiskunde',
-  widgets: { wisVerhouding, wisProcent, wisEvenredig, wisOmgekeerd, wisEenheden, wisBits, wisVoorvoegsel, wisNotatie, wisGroei, wisLogaritme, wisAflezen, wisHelling, wisPiek, wisGemiddelde, wisAs, ...proefSpellen(KANS_PROEVEN), ...proefSpellen(WIS_AI_PROEVEN) },
+  widgets: { wisVerhouding, wisProcent, wisEvenredig, wisOmgekeerd, wisEenheden, wisBits, wisVoorvoegsel, wisNotatie, wisGroei, wisLogaritme, wisAflezen, wisHelling, wisPiek, wisGemiddelde, wisAs, ...proefSpellen(KANS_PROEVEN), ...proefSpellen(WIS_AI_PROEVEN), ...proefSpellen(HOEKEN_PROEVEN) },
   cover: () => '',
   end: t('Je weet nu hoe je met verhoudingen, procenten en machten rekent, hoe je een grafiek goed leest en wat een kans zegt.'),
 };

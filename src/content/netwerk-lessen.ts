@@ -26,6 +26,7 @@ export const NET_PARTS: Part[] = [
   { title: ['Informatie en privacy', 'Information and privacy'], sub: ['Zoekmachines, bronnen en nepbeeld nakijken, wat apps over je weten en versleuteling van begin tot eind', 'Search engines, checking sources and fake images, what apps know about you and end-to-end encryption'], first: 'net-hoe-een-zoekmachine-kiest', nr: 8 },
   { title: ['Het internet van binnen', 'Inside the internet'], sub: ['Koper en glasvezel, zeekabels, zendmasten, bellen en satellieten', 'Copper and fibre, sea cables, phone masts, calling and satellites'], first: 'net-koper-en-glasvezel', nr: 4 },
   { title: ['Datacenters en de cloud', 'Data centres and the cloud'], sub: ['Wat er in een datacenter staat, koelen en stroom, de cloud en wat er gebeurt na een tik op Verstuur', 'What is inside a data centre, cooling and power, the cloud and what happens after one tap on Send'], first: 'net-wat-er-in-een-datacenter-staat', nr: 10 },
+  { title: ['Wachttijd op internet', 'Delay on the internet'], sub: ['Heen en weer met de snelheid van het licht, breed of snel, files en waarom beeld hapert, met de sommen erbij', 'There and back at the speed of light, wide or fast, traffic jams and why video stutters, with the sums'], first: 'net-heen-en-terug', nr: 14 },
   { title: ['Altijd aan', 'Always on'], sub: ['Dubbel bewaren, uitvallen en overnemen, verdelen en kopieën dichtbij', 'Storing twice, failing and taking over, spreading out and copies close by'], first: 'net-dubbel-bewaren', nr: 5 },
   { title: ['Protocollen en routering', 'Protocols and routing'], sub: ['Op Technisch niveau: lagen, blokken adressen, de kortste weg en hoe TCP niets kwijtraakt', 'At Technical level: layers, blocks of addresses, the shortest route and how TCP loses nothing'], first: 'net-vak-pakket-in-lagen', nr: 7 },
   { title: ['Draadloos uitgerekend', 'Wireless worked out'], sub: ['Op Technisch niveau: kanalen en storing, om de beurt zenden, signaal over afstand en hoe snel het kan', 'At Technical level: channels and interference, taking turns to send, signal over distance and how fast it can go'], first: 'net-vak-kanalen-en-storing', nr: 9 },
@@ -82,7 +83,7 @@ export const SECRET_SHIFT = 3;
 /* De volgorde is de oude volgorde van de hoofdstukken door elkaar: daarop rekent Schakel uit in welke les een begrip het eerst staat. */
 export const NET_LESSONS: PcLesson[] = [
   ...N.BITS, ...V.VEILIG_ONLINE, ...V.OPLICHTING, ...N.WEB, ...N.THUIS, ...N.SLIM_HUIS, ...N.PRIVACY, ...V.INBREKERS, ...V.APPARATEN_BESCHERMEN,
-  ...N.BINNEN, ...N.DATACENTERS, ...N.ALTIJD_AAN, ...V.AANVALLEN, ...N.PROTOCOLLEN, ...N.DRAADLOOS,
+  ...N.BINNEN, ...N.DATACENTERS, ...N.WACHTTIJD, ...N.ALTIJD_AAN, ...V.AANVALLEN, ...N.PROTOCOLLEN, ...N.DRAADLOOS,
 ].map(naarKijkles);
 
 /** De lessen van Jezelf beschermen (pad Beveiliging), in de volgorde van NET_LESSONS. */
