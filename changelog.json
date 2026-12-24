@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.129",
+    "date": "2026-12-24",
+    "changes": [
+      "De kaarten van de zes AI-paden tonen dezelfde nieuwe plaatjes als Start, en er valt geen plaatje meer half buiten beeld."
+    ]
+  },
+  {
     "version": "1.128",
     "date": "2026-12-24",
     "changes": [
