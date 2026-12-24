@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.144",
+    "date": "2026-12-24",
+    "changes": [
+      "De lessen over AI leggen een negatief getal in een model nu uit met een voorbeeld: er gaan punten af, zodat een antwoord minder waarschijnlijk wordt."
+    ]
+  },
+  {
     "version": "1.143",
     "date": "2026-12-24",
     "changes": [
