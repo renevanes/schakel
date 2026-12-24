@@ -25,11 +25,12 @@ describe('de niveaus (hoe de uitleg klinkt)', () => {
   });
   it('wisselt de lesteksten en zet ze weer terug', () => {
     const l = nl.lessons[2], snap = l.snap, learn = l.intro.learn;
+    /* De gewone uitleg blijft staan; die van het niveau komt eronder (wens Rene, 24 dec 2026). */
     applyLevel(nl, niveausNl, 'maker');
-    expect(l.snap).toBe(niveausNl[l.slug].maker.snap);
+    expect(l.snap).toBe(snap + '\n' + niveausNl[l.slug].maker.snap);
     expect(l.intro.learn).toBe(niveausNl[l.slug].maker.learn);
     applyLevel(nl, niveausNl, 'bouwer');
-    expect(l.snap).toBe(niveausNl[l.slug].bouwer.snap);
+    expect(l.snap).toBe(snap + '\n' + niveausNl[l.slug].bouwer.snap);
     applyLevel(nl, niveausNl, 'ontdekker');
     expect(l.snap).toBe(snap);
     expect(l.intro.learn).toBe(learn);
@@ -57,8 +58,8 @@ describe('niveau per les kiezen', () => {
   it('zet per les de tekst van het gekozen niveau', () => {
     const [a, b] = nl.lessons;
     applyLevel(nl, niveausNl, (slug) => (slug === a.slug ? 'maker' : 'ontdekker'));
-    expect(a.snap).toBe(niveausNl[a.slug].maker.snap);
-    expect(b.snap).not.toBe(niveausNl[b.slug].maker.snap);
+    expect(a.snap).toContain(niveausNl[a.slug].maker.snap);
+    expect(b.snap).not.toContain(niveausNl[b.slug].maker.snap);
     applyLevel(nl, niveausNl, 'ontdekker');
   });
   it('Zeg het makkelijker gaat een stand omlaag, en staat niet op Gewone woorden', () => {

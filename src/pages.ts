@@ -526,7 +526,7 @@ export function renderLevel(): void {
   view.innerHTML = '<a class="back" href="#leren">' + t('← Lessen') + '</a><section class="stack"><h1>' + t('Hoe klinkt de uitleg?') + '</h1><p class="lead">' + t('Kies hoe Schakel tegen je praat. De lessen, het bouwen en het nakijken blijven hetzelfde; alleen de uitleg verandert. Er is geen goed of fout: kies wat prettig leest.') + '</p>' +
     '<p>' + t('In elke les wissel je bovenaan met het knopje Uitleg, zo vaak als je wilt. Is iets lastig? Tik op Zeg het makkelijker. Wat je hier kiest geldt voor alle lessen.') + '</p>' +
     '<div class="levels" role="radiogroup" aria-label="' + t('Hoe klinkt de uitleg?') + '">' + LEVELS.map((l) => '<button type="button" role="radio" class="level-card" data-level="' + l.key + '" aria-checked="' + (l.key === now) + '">' + btnIcon(l.icon) + '<span><b>' + l.name + '</b><small>' + l.sub + '</small></span></button>').join('') + '</div></section>' +
-    '<section class="card stack"><h2>' + t('Zo klinkt het') + '</h2><p class="note">' + t('Uit de les ') + sample.title + ':</p><blockquote class="level-sample">' + sample.snap + '</blockquote></section>';
+    '<section class="card stack"><h2>' + t('Zo klinkt het') + '</h2><p class="note">' + t('Uit de les ') + sample.title + ':</p><blockquote class="level-sample">' + sample.snap.split('\n').join('<br>') + '</blockquote></section>';
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-level]');
     if (b) { setLevel(levelOf(b.dataset.level)); renderLevel(); }

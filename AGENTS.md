@@ -44,7 +44,7 @@ Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 - Noem een chip nooit kaal: altijd met wat hij doet, zoals "74HC86 · vier ANDERS-poorten".
 - Poortnamen zijn Nederlands met de Engelse naam erbij: EN (AND), OF (OR), NIET (NOT), ANDERS (XOR), NEN (NAND), NOF (NOR).
 - Een stap in een bouwles of codeles heeft een korte opdracht, met eronder een paar zinnen waarom: waarom je dit doet en wat er dan gebeurt (keuze Rene, 24 dec 2026). Dat waarom is minstens 140 tekens (Engels 125) en staat altijd open. `tests/stap-uitleg.test.ts` bewaakt dit.
-- Een uitlegscherm heeft genoeg tekst (wens Rene, 23 dec 2026): de gewone tekst van een kaart is ongeveer 350 tot 500 tekens, met een voorbeeld of een reden erbij. De teksten voor Met vakwoorden en Technisch zijn een aanvulling die eronder komt (`src/kaart-tekst.ts`); vertelt zo'n tekst alles opnieuw, zet hem dan in `heel`. `tests/uitleg-schermen.test.ts` bewaakt dit.
+- Een uitlegscherm heeft genoeg tekst (wens Rene, 23 dec 2026): de gewone tekst van een kaart is ongeveer 350 tot 500 tekens, met een voorbeeld of een reden erbij. De teksten voor Met vakwoorden en Technisch zijn een aanvulling die eronder komt (`src/kaart-tekst.ts`), nooit een vervanging: wie een hoger niveau kiest, krijgt nooit minder tekst (wens Rene, 24 dec 2026). Zo'n aanvulling is minstens 105 tekens (Engels 95) en samen met de gewone tekst minstens 480 (Engels 440). Dat geldt ook voor het slot van bouw- en codelessen (`snapExtra` in `src/levels.ts`). `tests/uitleg-schermen.test.ts` bewaakt dit.
 
 ## Kwaliteit
 

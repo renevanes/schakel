@@ -439,6 +439,8 @@ export const GEWOON: string[] = [
   'Zeelui', 'bricklayer', 'cosinusregel', 'gestrekt', 'metselaar', 'motorised', 'sin²', 'verdwijnpunt', 'Δx', 'Δy', 'Δy²',
   /* Wachttijd op internet (24 dec 2026). */
   'Jacobson', 'aankomsten', 'arrivals', 'begroet', 'bezetting', 'gelijklopen', 'greets', 'netneutraliteit', 'occupancy', 'opdrachtje', 'quality', 'rondreis', 'rondreistijd', 'servicelijn', 'speedtest', 'verzendtijd', 'volplannen',
+  /* Meer tekst op de hogere niveaus (24 dec 2026). Vaktermen als nulmeting, zadelpunt en postmortem worden in de zin zelf uitgelegd. */
+  'Consument', 'Czochralski', 'Czochralski-methode', 'Psychologen', 'Psychologists', 'Withdrawing', 'avonduren', 'baar', 'beginkristal', 'beginmeting', 'boekhoudprogramma', 'bonuspunten', 'breek', 'bromfietsen', 'citeert', 'comforting', 'conquer', 'deadpan', 'dikst', 'dommer', 'doodt', 'doorwerken', 'drietallen', 'epsilon', 'erkennen', 'erts', 'etches', 'etst', 'fijnst', 'filmde', 'flagging', 'galvanisch', 'gebiedje', 'geldvraag', 'gemeend', 'gezegde', 'griep', 'heers', 'hersencellen', 'hersteloperatie', 'hersteltijd', 'hoofdregel', 'indifferent', 'ingesproken', 'inkijken', 'keukenkastje', 'klikten', 'kommagetalsommen', 'kosten-batenafweging', 'layers', 'lesjes', 'lesmateriaal', 'lettervormen', 'lunch', 'meevalt', 'meevoelt', 'mishears', 'mopeds', 'motiveringsplicht', 'multitasking', 'nakeken', 'nematic', 'newsrooms', 'nulmeting', 'oefenteksten', 'omhooggetrokken', 'onbreekbaar', 'ondoorzichtig', 'oneffenheden', 'onverschillig', 'optimum', 'oranges', 'ore', 'partiële', 'patroonherkenning', 'persbericht', 'polarisatie', 'polarisation', 'porcelain', 'postmortem', 'proefklus', 'randvoorwaarden', 'reactiemoment', 'redacties', 'refinement', 'regressietesten', 'repliceren', 'resetadres', 'rijk', 'rotatievertraging', 'rustcontacten', 'sadness', 'schakelpunten', 'schil', 'signaaldraadje', 'slice', 'spelende', 'spelfout', 'splitser', 'standaardbrief', 'stukmaakte', 'syndroommeting', 'tekencodering', 'terechtkan', 'terugkreeg', 'testtekeningen', 'toes', 'trademark', 'triples', 'troostende', 'unbalanced', 'unevenness', 'upset', 'verfijning', 'verlieslandschap', 'verlof', 'vertaalde', 'werven', 'worried', 'zadelpunt',
 ];
 
 /**
@@ -446,6 +448,8 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  /* registers met een vast nummer of overzicht, in de zin zelf uitgelegd (24 dec 2026) */
+  'BKR', 'DOI', 'ECLI',
   'MYCIN',
   /* namen van makers en titels in de bronnenlijst (src/content/bronnen.json) */
   'AIVD', 'DeepMind', 'EBI', 'ECMWF’s', 'EMBL', 'ESA', 'FIDO', 'HAI', 'IEEE', 'IPSJ', 'IceStorm', 'MASAI', 'MDN', 'MacTutor', 'OpenID', 'PQC', 'SN74HC00', 'UNITAR',
