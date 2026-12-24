@@ -103,6 +103,7 @@ main { display: flex; flex-direction: column; gap: 16px; }
 .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
 .dots i.on { background: var(--hl); }
 .step p b { font: 600 0.92em var(--mono); background: var(--hl-soft); padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
+@media (max-width: 380px) { .step p b { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; } }
 .word { font: inherit; color: var(--brand); background: none; border: 0; border-bottom: 2px dotted var(--brand); padding: 0; }
 .inputs { display: flex; flex-direction: column; gap: 10px; }
 .inputs.row { flex-direction: row; flex-wrap: wrap; }

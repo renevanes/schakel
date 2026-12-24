@@ -12,24 +12,24 @@ export const neuronSum = (s: State): number => ((s.A ? 1 / 10 : 0) + (s.B ? 1 / 
 /** De toon van De toonzoemer: 1k van plus naar pootje 7, het bovenste stuk van de draaiknop naar pootje 6, en 100 nF. */
 export const zoemerHz = (s: State): number => ne555Hz(1000, potTop(s.K), 0.1);
 export const VOEDING: [string, string] = [
-  'De voeding gaat er als laatste op. Zo bouw je nooit aan iets dat al aan staat.',
+  'De voeding gaat er als laatste op. Zo bouw je nooit aan iets dat al aan staat. Zodra hij aangesloten is, gaat de stroom lopen en doet je schakeling meteen wat je gebouwd hebt. Gebeurt er iets vreemds, haal hem er dan eerst weer af.',
   'Zonder voeding gebeurt er niets. Sluit je hem te vroeg aan, dan kan een verkeerd gestoken onderdeel meteen stukgaan.',
 ];
 export const LOS: [string, string] = [
-  'Ongebruikte ingangen mogen niet loshangen. Daarom zet je ze vast op min of plus.',
+  'Ongebruikte ingangen mogen niet loshangen. Daarom zet je ze vast op min of plus. Aan het lampje zie je geen verschil. Maar het blokje blijft er rustig van, en je schakeling doet elke keer hetzelfde.',
   'Een ingang die nergens aan vastzit vangt storing op. Het blokje kan dan warm worden, meer stroom gebruiken of het lampje laten flikkeren.',
 ];
 export const LOS_VAKJE: [string, string] = [
-  'Het tweede vakje gebruik je niet. Zijn ingangen mogen niet loshangen, dus zet je ze vast op plus.',
+  'Het tweede vakje gebruik je niet. Zijn ingangen mogen niet loshangen, dus zet je ze vast op plus. Zo blijft het stil, en kan het je eigen vakje niet storen. Dit doe je bij elk blokje waarvan je maar een deel gebruikt.',
   'Een ingang die nergens aan vastzit vangt storing op. Het blokje kan dan warm worden, meer stroom gebruiken of het lampje laten flikkeren.',
 ];
 export const BLOKJE_STROOM: [string, string] = [
-  'Een blokje heeft eigen stroom nodig: plus rechtsboven, min linksonder. Het draadje onderaan brengt plus naar rechts.',
+  'Een blokje heeft eigen stroom nodig: plus rechtsboven, min linksonder. Het draadje onderaan brengt plus naar rechts. Zodra de voeding aan gaat, wordt het blokje wakker en gaat het naar zijn ingangen kijken. Van buiten zie je daar niets van.',
   'Zonder stroom geeft het blokje geen antwoord en blijft het lampje uit.',
 ];
 export const POWER: Triple = [
   'Connect the power supply: red to plus, black to minus.',
-  'The power supply goes on last. That way you never build on something that is already on.',
+  'The power supply goes on last. That way you never build on something that is already on. As soon as it is connected, current flows and your circuit does what you built. If something odd happens, disconnect it first.',
   'Without the power supply nothing happens. If you connect it too early, a part that is plugged in wrong can break right away.',
 ];
 export const HELP_POWER: Pair = [
@@ -37,15 +37,15 @@ export const HELP_POWER: Pair = [
   'Swap red and black if they are the wrong way round, and switch the power on. Do you have a meter? Hold the probes on the plus row and the minus row: you should see about 5 volts.',
 ];
 export const BLOCK_POWER: [string, string] = [
-  'A block needs its own power: plus top right, minus bottom left. The wire at the bottom brings plus to the right.',
+  'A block needs its own power: plus top right, minus bottom left. The wire at the bottom brings plus to the right. As soon as the power is switched on, the block wakes up and starts looking at its inputs. You cannot see that from the outside.',
   'Without power the block gives no answer and the light stays off.',
 ];
 export const LOOSE: [string, string] = [
-  'Unused inputs must not dangle loose. So you fix them at minus or plus.',
+  'Unused inputs must not dangle loose. So you fix them at minus or plus. You see no difference in the light. But it keeps the block calm, and your circuit does the same thing every time.',
   'An input that is not connected to anything picks up noise. The block can then get warm, use more current or make the light flicker.',
 ];
 export const LOOSE_BOX: [string, string] = [
-  'You don’t use the second box. Its inputs must not dangle loose, so you fix them at plus.',
+  'You don’t use the second box. Its inputs must not dangle loose, so you fix them at plus. That keeps it quiet, so it cannot disturb the box you use. You do this with every block of which you only use a part.',
   LOOSE[1],
 ];
 export const HELP_BUTTON: Pair = [

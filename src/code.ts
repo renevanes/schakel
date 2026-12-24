@@ -475,9 +475,12 @@ export function renderCodeLesson(slug: string): void {
   const links = useLessonLinks('code-' + L.slug, address => open(address.step), plek.via?.waarde);
   const hrefFor = (n: number) => links.href(keyOf(n));
   const itemKey = (ticks: boolean, n: number) => stepKey(ticks ? 'opdracht' : 'uitleg-opdracht', n);
-  const stepList = (ticks: boolean, why: boolean) => '<ol class="code-steps">' + L.steps.map((st, n) => '<li data-lesson-item="' + itemKey(ticks, n) + '"' + (ticks && done.has(n) ? ' class="is-done"' : '') + '>' +
+  /* Tijdens het programmeren staat het waarom alleen bij de stap die nu aan de beurt is: de eerste die nog niet is afgevinkt. */
+  const nowStep = () => L.steps.findIndex((_, n) => !done.has(n));
+  const stepClass = (n: number) => done.has(n) ? 'is-done' : n === nowStep() ? 'is-now' : '';
+  const stepList = (ticks: boolean) => '<ol class="code-steps' + (ticks ? ' is-doing' : '') + '">' + L.steps.map((st, n) => '<li data-lesson-item="' + itemKey(ticks, n) + '"' + (ticks ? ' class="' + stepClass(n) + '"' : '') + '>' +
     (ticks ? '<button type="button" class="step-tick" data-tick="' + n + '" aria-pressed="' + done.has(n) + '" aria-label="' + t('Stap ') + (n + 1) + t(' gedaan') + '">' + icon('check') + '</button>' : '') +
-    '<span>' + w(st.text) + (why ? '<small>' + w(st.why) + '</small>' : '') + '</span>' + '</li>').join('') + '</ol>';
+    '<span>' + w(st.text) + '<small>' + w(st.why) + '</small>' + '</span>' + '</li>').join('') + '</ol>';
   const paceCard = () => paceChoice(pace(), t('Meteen naar de blokken'));
   const preview = previewArt(L);
   document.body.classList.add('lesmodus');
@@ -500,9 +503,9 @@ export function renderCodeLesson(slug: string): void {
       ], quiz.length ? questionCounts(questionBank, quiz) : undefined, hrefFor(CODE_PHASES.indexOf('extra')))) + lesBronnen(L.slug),
     }) + '</div>' +
     '<div class="stack code-phase" data-phase="uitleg" hidden><h2>' + t('Wat je maakt') + '</h2>' + linkTerms('<p>' + w(L.what) + '</p>') + '<div data-lv-uitleg>' + uitlegLearn() + '</div>' +
-      preview + '<div class="card stack"><h2>' + icon('wrench') + t('De opdracht') + '</h2>' + stepList(false, true) + '</div></div>' +
+      preview + '<div class="card stack"><h2>' + icon('wrench') + t('De opdracht') + '</h2>' + stepList(false) + '</div></div>' +
     '<div class="stack code-phase" data-phase="probeer" hidden>' +
-      '<details class="card fold opdracht" open><summary>' + t('Opdracht') + ' <span class="step-count"></span></summary>' + stepList(true, false) + '</details><div id="bench"></div></div>' +
+      '<details class="card fold opdracht" open><summary>' + t('Opdracht') + ' <span class="step-count"></span></summary>' + stepList(true) + '</details><div id="bench"></div></div>' +
     '<div class="stack code-phase" data-phase="test" hidden><h2>' + t('Doet je programma wat de opdracht vraagt?') + '</h2><div id="code-result" aria-live="polite"></div></div>' +
     '<div class="stack code-phase" data-phase="extra" hidden><div id="code-more"></div></div>' +
     '<div class="row code-nav"></div></section>';
@@ -592,7 +595,7 @@ export function renderCodeLesson(slug: string): void {
     else if (b.dataset.tick !== undefined) {
       const n = +b.dataset.tick;
       if (done.has(n)) done.delete(n); else done.add(n);
-      b.setAttribute('aria-pressed', String(done.has(n))); b.closest('li')!.classList.toggle('is-done', done.has(n)); show(ph, n);
+      b.setAttribute('aria-pressed', String(done.has(n))); view.querySelectorAll('.is-doing > li').forEach((li, k) => { li.className = stepClass(k); }); show(ph, n);
     } else if (b.dataset.example !== undefined) {
       undo = JSON.parse(JSON.stringify(program)) as Program;
       Object.assign(program, JSON.parse(JSON.stringify(L.solution)) as Program); save(); bench.restart();
