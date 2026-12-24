@@ -116,8 +116,8 @@ class Layout {
       text: title[this.lang] + '<ul class="plain"><li>' + text.join('</li><li>') + '</li></ul>',
       why: why[this.lang],
       without: (without ?? [
-        'Zonder deze verbindingen lukt deze proef niet. ' + why[0],
-        'Without these connections this test cannot work. ' + why[1],
+        'Dan mist er een verbinding en lukt deze proef niet. De lampjes geven dan een verkeerd antwoord, of helemaal geen antwoord.',
+        'Then a connection is missing and this test cannot work. The lights give a wrong answer, or no answer at all.',
       ])[this.lang],
       add: parts,
     };
@@ -199,8 +199,8 @@ export function workshop(id: number, lang: Language): Lesson {
     step(
       [chips[i / 3][0] + ' van stroom voorzien', 'Power ' + chips[i / 3][0]],
       [
-        'Het kleine emmertje (condensator) tussen de voedingspootjes vangt korte schommelingen op. Beide richtingen zijn goed.',
-        'The small bucket (capacitor) between the supply pins smooths brief changes. Either orientation works.',
+        'Het kleine emmertje (condensator) tussen de voedingspootjes vangt korte schommelingen op. Beide richtingen zijn goed. Schakelt een blokje om, dan vraagt het heel even extra stroom. Die komt nu van vlakbij, zodat de rest van het bord er niets van merkt.',
+        'The small bucket (capacitor) between the supply pins smooths brief changes. Either orientation works. When a block switches, it briefly needs extra current. That now comes from close by, so the rest of the board does not notice.',
       ],
       supply.slice(i, i + 3),
     );
@@ -208,8 +208,8 @@ export function workshop(id: number, lang: Language): Lesson {
     step(
       ['Verbind de voedingsrails.', 'Join the supply rails.'],
       [
-        'Straks kies je met elk los ingangsdraadje tussen plus en min rechts.',
-        'Each input wire will select either the positive or the negative rail on the right.',
+        'Straks kies je met elk los ingangsdraadje tussen plus en min rechts. Vanaf nu ligt aan beide kanten van het bord plus en min klaar. Een draadje dat je verzet, hoeft dan nooit ver te reiken.',
+        'Each input wire will select either the positive or the negative rail on the right. From now on plus and minus are ready on both sides of the board. A wire you move never has to reach far.',
       ],
       [W(L.rail('+'), 'R+:1'), W(L.rail('-'), 'R-:1')],
     );
@@ -217,8 +217,8 @@ export function workshop(id: number, lang: Language): Lesson {
       step(
         ['Bouw eerst de kolom van één.', 'Build the ones column first.'],
         [
-          'Twee enen maken hier nul en geven een één door aan de volgende kolom.',
-          'Two ones make zero here and send a one to the next column.',
+          'Twee enen maken hier nul en geven een één door aan de volgende kolom. Dat is net als op papier: kom je boven wat er in één kolom past, dan schuift er een één door naar links.',
+          'Two ones make zero here and send a one to the next column. That is just like on paper: when a column gets more than it can hold, a one moves on to the left.',
         ],
         [
           input('X.9', 'A1'),
@@ -231,8 +231,8 @@ export function workshop(id: number, lang: Language): Lesson {
       step(
         ['Laat het tussenantwoord zien.', 'Light up the intermediate answer.'],
         [
-          'De lamp K zit direct op het draadje dat de één doorgeeft. Tel K niet nog eens bij de uitkomst op.',
-          'Lamp K taps the carry wire itself. Do not add K to the displayed answer a second time.',
+          'De lamp K zit direct op het draadje dat de één doorgeeft. Tel K niet nog eens bij de uitkomst op. Zie je K branden, dan is er net een één onderweg. Zo kun je het rekenen halverwege volgen, op een plek die je anders niet ziet.',
+          'Lamp K taps the carry wire itself. Do not add K to the displayed answer a second time. If K is on, a one is on its way. That lets you follow the calculation halfway, in a place you normally cannot see.',
         ],
         [...L.lamp('X.8', 'e28', 'S', '1'), ...L.lamp('G.3', 'f28', 'K', 'K')],
       );
@@ -240,8 +240,8 @@ export function workshop(id: number, lang: Language): Lesson {
     step(
       ['Kies de twee cijfers.', 'Choose the two digits.'],
       [
-        'De eerste poort zegt ja bij twee verschillende cijfers. De tweede geeft juist nul als beide cijfers één zijn. Dat gebruiken we straks voor het doorgeven.',
-        'The first gate detects different inputs. The second detects the case where both are on, with its output inverted.',
+        'De eerste poort zegt ja bij twee verschillende cijfers. De tweede geeft juist nul als beide cijfers één zijn. Dat gebruiken we straks voor het doorgeven. Samen weten ze genoeg om A en B op te tellen.',
+        'The first gate detects different inputs. The second detects the case where both are on, with its output inverted. Together they know enough to add A and B.',
       ],
       [
         input('X.1', pair ? 'A2' : 'A'),
@@ -253,8 +253,8 @@ export function workshop(id: number, lang: Language): Lesson {
     step(
       ['Voeg de meegenomen één toe.', 'Add the incoming carry.'],
       [
-        'Deze ingang is de één die van een eerdere kolom komt. Het somlampje wisselt zodra deze ingang wisselt.',
-        'This is the one carried in from a previous column. Changing it flips the sum light.',
+        'Deze ingang is de één die van een eerdere kolom komt. Het somlampje wisselt zodra deze ingang wisselt. Zo tel je drie cijfers op in plaats van twee: A, B en wat er van rechts binnenkomt. Dat heet een volle opteller.',
+        'This is the one carried in from a previous column. Changing it flips the sum light. That way you add three digits instead of two: A, B and what comes in from the right. That is called a full adder.',
       ],
       [
         ...(!pair ? [input('X.5', 'C')] : []),
@@ -266,8 +266,8 @@ export function workshop(id: number, lang: Language): Lesson {
     step(
       ['Maak de uitgang voor de volgende kolom.', 'Build the outgoing carry.'],
       [
-        'Een paar enen bij de eerste optelling of bij de tweede is genoeg om een één door te geven.',
-        'A pair of ones in either addition is enough to carry a one.',
+        'Een paar enen bij de eerste optelling of bij de tweede is genoeg om een één door te geven. Lees de lampen samen: de ene is 1 waard, de andere 2. Bij drie enen branden ze allebei, en 1 plus 2 is 3.',
+        'A pair of ones in either addition is enough to carry a one. Read the lamps together: one is worth 1, the other 2. With three ones both are on, and 1 plus 2 is 3.',
       ],
       [
         wire('N.3', 'N.9'),
@@ -279,8 +279,8 @@ export function workshop(id: number, lang: Language): Lesson {
     step(
       ['Geef ongebruikte ingangen een vaste stand.', 'Give spare inputs a defined level.'],
       [
-        'Zo reageren de overgebleven ingangen niet op je hand in de buurt van het bord. Laat ongebruikte uitgangen vrij.',
-        'This keeps unused inputs from responding to a nearby hand. Leave unused outputs disconnected.',
+        'Zo reageren de overgebleven ingangen niet op je hand in de buurt van het bord. Laat ongebruikte uitgangen vrij. Aan de som verandert dit niets. Het zorgt er alleen voor dat de poorten die je wel gebruikt rustig kunnen werken.',
+        'This keeps unused inputs from responding to a nearby hand. Leave unused outputs disconnected. This changes nothing about the sum. It only makes sure the gates you do use can work undisturbed.',
       ],
       ground([
         'X.12',
@@ -294,8 +294,8 @@ export function workshop(id: number, lang: Language): Lesson {
     step(
       ['Maak de stapknop.', 'Build the step button.'],
       [
-        'De knop trekt de ingang naar min. De stroomrem en het emmertje (condensator) zorgen voor een rustig signaal als het metaal even natrilt.',
-        'The button pulls the input low. The brake (resistor) and the bucket (capacitor) smooth out contact bounce.',
+        'De knop trekt de ingang naar min. De stroomrem en het emmertje (condensator) zorgen voor een rustig signaal als het metaal even natrilt. Eén keer drukken wordt zo één tik, en de teller gaat precies één opdracht verder. Zo bepaal jij het tempo van het programma.',
+        'The button pulls the input low. The brake (resistor) and the bucket (capacitor) smooth out contact bounce. That way one press becomes one tick, and the counter moves exactly one instruction on. You set the pace of the program.',
       ],
       [
         BTN(48, 'K'),
@@ -310,16 +310,16 @@ export function workshop(id: number, lang: Language): Lesson {
     step(
       ['Maak een herstartdraad.', 'Add a reset wire.'],
       [
-        'Zet R even op plus en terug op min voordat je begint. De teller wijst nu naar de startpositie. De eerste druk kiest opdracht één.',
-        'Touch R to positive and return it to negative before starting. The counter now points to the starting position. The first press selects instruction one.',
+        'Zet R even op plus en terug op min voordat je begint. De teller wijst nu naar de startpositie. De eerste druk kiest opdracht één. Zonder dat begin zou het programma op een willekeurige plek starten. Een echte computer krijgt bij het aanzetten ook eerst zo’n seintje.',
+        'Touch R to positive and return it to negative before starting. The counter now points to the starting position. The first press selects instruction one. Without that start the program would begin in a random place. A real computer also gets a signal like this first when it is switched on.',
       ],
       [W(L.rail('+'), 'R+:1'), W(L.rail('-'), 'R-:1'), input('U1.15', 'R')],
     );
     step(
       ['Steek opdracht 1: laad het getal twee.', 'Patch instruction 1: load two.'],
       [
-        'Dit ene programmadraadje kiest laden. Het lage vakje wordt nul, het hoge één. Beide lampjes van de aparte aflezing worden gewist.',
-        'This program wire selects load. It clears the low bit, sets the high bit and clears the separate display register.',
+        'Dit ene programmadraadje kiest laden. Het lage vakje wordt nul, het hoge één. Beide lampjes van de aparte aflezing worden gewist. Hier zie je wat een programma eigenlijk is: een draadje dat op het juiste moment aan staat en iets anders in gang zet.',
+        'This program wire selects load. It clears the low bit, sets the high bit and clears the separate display register. Here you see what a program really is: a wire that is on at the right moment and sets something else in motion.',
       ],
       [
         wire('U1.2', 'U2.3'),
@@ -330,16 +330,16 @@ export function workshop(id: number, lang: Language): Lesson {
     step(
       ['Bouw de rekenregel voor één erbij.', 'Build the add-one rule.'],
       [
-        'Het laagste vakje keert altijd om. Het hoge vakje wisselt alleen als het lage eerst één was. Zo loopt het getal van 0 naar 1, 2, 3 en terug naar 0.',
-        'The low bit always flips. The high bit flips only if the old low bit was one. This counts from zero through three and wraps around.',
+        'Het laagste vakje keert altijd om. Het hoge vakje wisselt alleen als het lage eerst één was. Zo loopt het getal van 0 naar 1, 2, 3 en terug naar 0. De machine telt er dus niet echt een getal bij op. Hij volgt een regel, en die regel komt altijd goed uit.',
+        'The low bit always flips. The high bit flips only if the old low bit was one. This counts from zero through three and wraps around. So the machine does not really add a number. It follows a rule, and that rule always works out.',
       ],
       [wire('U3.6', 'U3.2'), wire('U3.5', 'U5.1'), wire('U3.9', 'U5.2'), wire('U5.3', 'U3.12')],
     );
     step(
       ['Steek opdracht 2: tel één erbij.', 'Patch instruction 2: add one.'],
       [
-        'Dit programmadraadje geeft de rekenvakjes een tik. De kleine vertraging geeft de vorige opdracht tijd om los te laten.',
-        'This instruction clocks the working register. The short delay lets the previous load signal settle first.',
+        'Dit programmadraadje geeft de rekenvakjes een tik. De kleine vertraging geeft de vorige opdracht tijd om los te laten. Staat er 2 in de vakjes, dan staat er na deze tik 3. Het antwoord zie je nog niet: dat komt pas bij de volgende opdracht.',
+        'This instruction clocks the working register. The short delay lets the previous load signal settle first. If the cells hold 2, they hold 3 after this tick. You do not see the answer yet: that comes with the next instruction.',
       ],
       [
         wire('U1.4', 'e53'),
@@ -352,16 +352,16 @@ export function workshop(id: number, lang: Language): Lesson {
     step(
       ['Steek opdracht 3: toon het getal.', 'Patch instruction 3: show the number.'],
       [
-        'De aflezing heeft twee eigen geheugenvakjes. Alleen bij de opdracht TOON nemen ze het rekenantwoord over.',
-        'The display has two memory cells of its own. Only SHOW copies the working answer into them.',
+        'De aflezing heeft twee eigen geheugenvakjes. Alleen bij de opdracht TOON nemen ze het rekenantwoord over. Tot dan blijven de lampjes van het antwoord uit, ook al is het rekenen klaar. Rekenen en laten zien zijn twee aparte opdrachten.',
+        'The display has two memory cells of its own. Only SHOW copies the working answer into them. Until then the answer lights stay off, even though the calculation is done. Calculating and showing are two separate instructions.',
       ],
       [wire('U3.5', 'U4.2'), wire('U3.9', 'U4.12'), ...net('U1.7', 'U4.3', 'U4.11')],
     );
     step(
       ['Steek opdracht 4: stop.', 'Patch instruction 4: stop.'],
       [
-        'De vierde uitgang gaat naar de rem van de teller. Alle volgende drukken laten hetzelfde antwoord staan, tot je R gebruikt.',
-        'The fourth output goes to the counter inhibit input. Further presses hold the result until you reset.',
+        'De vierde uitgang gaat naar de rem van de teller. Alle volgende drukken laten hetzelfde antwoord staan, tot je R gebruikt. Zo houdt de machine zichzelf tegen. Zonder stop zou hij na opdracht vier gewoon doorlopen naar plekken waar niets staat.',
+        'The fourth output goes to the counter inhibit input. Further presses hold the result until you reset. That way the machine stops itself. Without a stop it would run on after instruction four, to places where there is nothing.',
       ],
       [wire('U1.10', 'U1.13')],
     );
@@ -372,32 +372,32 @@ export function workshop(id: number, lang: Language): Lesson {
           ['LOAD', 'ADD', 'SHOW', 'STOP'][i] + ' indicator',
         ],
         [
-          'Aan dit lampje zie je welke opdracht aan de beurt is.',
-          'This light shows which instruction is currently selected.',
+          'Aan dit lampje zie je welke opdracht aan de beurt is. Er brandt er steeds maar één. Druk je op de knop, dan gaat hij uit en gaat het lampje van de volgende opdracht aan.',
+          'This light shows which instruction is currently selected. Only one of them is on at a time. Press the button and it goes off, and the light of the next instruction comes on.',
         ],
         L.lamp(p, 'f' + (52 + i), 'P' + (i + 1), String(i + 1)),
       );
     step(
       ['Bekijk het werkgetal.', 'Read the working register.'],
       [
-        'Deze twee lampjes tonen het getal waarmee de machine rekent. Plak er een etiket 1 en 2 naast.',
-        'These two lights show the working number. Label them 1 and 2.',
+        'Deze twee lampjes tonen het getal waarmee de machine rekent. Plak er een etiket 1 en 2 naast. Na opdracht 1 zie je 2, na opdracht 2 zie je 3. Zo kun je stap voor stap controleren of het rekenen klopt.',
+        'These two lights show the working number. Label them 1 and 2. After instruction 1 you see 2, after instruction 2 you see 3. That lets you check step by step whether the calculation is right.',
       ],
       [...L.lamp('U3.5', 'e56', 'A0', 'A·1'), ...L.lamp('U3.9', 'f56', 'A1', 'A·2')],
     );
     step(
       ['Bekijk de aflezing.', 'Read the display.'],
       [
-        'Deze twee lampjes samen zijn je antwoord. Als beide branden, lees je één plus twee: drie.',
-        'These lights are your output. Both lit means one plus two, or three.',
+        'Deze twee lampjes samen zijn je antwoord. Als beide branden, lees je één plus twee: drie. Ze gaan pas aan bij opdracht 3. Vergelijk ze met het werkgetal: na die opdracht staat op beide plekken hetzelfde.',
+        'These lights are your output. Both lit means one plus two, or three. They only come on at instruction 3. Compare them with the working number: after that instruction both places show the same.',
       ],
       [...L.lamp('U4.5', 'e57', 'D0', 'D·1'), ...L.lamp('U4.9', 'f57', 'D1', 'D·2')],
     );
     step(
       ['Zet de reserve-ingangen op min.', 'Tie spare inputs to negative.'],
       [
-        'Alle ongebruikte ingangen van de poorten krijgen een vaste waarde. De ongebruikte uitgangen van de teller blijven vrij.',
-        'Unused gate inputs need a defined level. Unused counter outputs stay disconnected.',
+        'Alle ongebruikte ingangen van de poorten krijgen een vaste waarde. De ongebruikte uitgangen van de teller blijven vrij. Je programma doet er niet meer door. Het zorgt er wel voor dat elke druk op de knop steeds hetzelfde oplevert.',
+        'Unused gate inputs need a defined level. Unused counter outputs stay disconnected. It does not make your program do more. But it does make sure every press of the button gives the same result.',
       ],
       ground(['U2.11', 'U2.13', 'U5.4', 'U5.5', 'U5.9', 'U5.10', 'U5.12', 'U5.13']),
     );
@@ -405,8 +405,8 @@ export function workshop(id: number, lang: Language): Lesson {
   step(
     ['Sluit de voeding als laatste aan.', 'Connect power last.'],
     [
-      'Vergelijk eerst de plus en min met de tekening. Gebruik een geregelde voeding van 5 volt.',
-      'Check positive and negative against the drawing first. Use a regulated 5 volt supply.',
+      'Vergelijk eerst de plus en min met de tekening. Gebruik een geregelde voeding van 5 volt. Klopt alles, sluit hem dan aan. Kies een stand, bedenk eerst zelf wat je verwacht en kijk daarna pas naar de lampen.',
+      'Check positive and negative against the drawing first. Use a regulated 5 volt supply. If everything is right, connect it. Choose a setting, first think for yourself what you expect, and only then look at the lamps.',
     ],
     [PWR('L')],
   );

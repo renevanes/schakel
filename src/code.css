@@ -61,7 +61,8 @@
 .code-steps li { display: flex; gap: 10px; align-items: flex-start; counter-increment: stap; }
 .code-steps li > span::before { content: counter(stap) '. '; font-weight: 700; }
 .code-steps li.is-done > span { color: var(--muted); }
-.code-steps small { display: block; color: var(--muted); font-size: 14px; }
+.code-steps small { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
+.is-doing li:not(.is-now) small { display: none; }
 /* Een stap afvinken: een rond vakje van 36 px, groot genoeg voor een vinger. */
 .step-tick { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); color: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; }
 .step-tick .ic { width: 20px; height: 20px; }
