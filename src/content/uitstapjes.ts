@@ -9,6 +9,15 @@ import type { Words } from './pc-lessen';
 export interface Uitstapje { from: string; card: number; to: string; p: Words }
 
 export const UITSTAPJES: Uitstapje[] = [
+  /* Kracht en beweging, en Licht en lenzen (24 dec 2026). */
+  { from: 'app-kracht-en-massa', card: 3, to: 'ruimte-reken-het-snelheidsbudget',
+    p: ['Hoeveel vaart krijgt een raket als hij gas weggooit? In Ruimtevaart reken je uit hoeveel brandstof er voor een reis nodig is.', 'How much speed does a rocket gain by throwing gas away? In Space travel you work out how much fuel a journey takes.'] },
+  { from: 'verhaal-robots-twee-wielen', card: 1, to: 'app-hefboom-en-tandwiel',
+    p: ['Een motortje draait snel maar is zwak. Met tandwielen ruil je snelheid om voor kracht, en in deze les reken je uit hoeveel.', 'A little motor turns fast but is weak. With gears you trade speed for force, and in this lesson you work out how much.'] },
+  { from: 'net-koper-en-glasvezel', card: 1, to: 'app-licht-buigt-af',
+    p: ['Waarom blijft licht in een glasvezel zitten, ook in een bocht? In deze les zie je hoe licht afbuigt en wanneer het niet meer kan ontsnappen.', 'Why does light stay inside a glass fibre, even round a bend? In this lesson you see how light bends and when it can no longer escape.'] },
+  { from: 'app-kleur-als-golf', card: 3, to: 'app-het-zonnepaneel',
+    p: ['Hoe maakt een heel paneel stroom, en hoeveel levert een dak op? Dat lees je in Energie en elektriciteit.', 'How does a whole panel make electricity, and how much does a roof yield? You can read that in Energy and electricity.'] },
   /* De wiskunde achter AI en de lessen op Technisch niveau in AI van binnen (24 dec 2026). */
   { from: 'wis-ai-formule-lezen', card: 4, to: 'ai-vak-rekenen-met-rijen-en-tabellen',
     p: ['Eén neuron reken je met deze formule uit. In AI van binnen reken je met een tabel een hele laag in één keer uit.', 'With this formula you work out one neuron. In AI from the inside you use a table to work out a whole layer in one go.'] },

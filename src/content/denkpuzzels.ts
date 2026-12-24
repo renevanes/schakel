@@ -821,6 +821,20 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel komt het vooruit als het 1 kilometer zakt?', 'How far forwards does it go when it sinks 1 kilometre?'], ['17 kilometer per kilometer hoogte, en er zijn er 10.', '17 kilometres per kilometre of height, and there are 10.']],
     uitwerking: ['10 × 17 = 170 kilometer, ongeveer van Groningen naar Utrecht. De vleugels dragen het toestel ook zonder motor, zolang het genoeg vaart houdt.', '10 × 17 = 170 kilometres, about from Groningen to Utrecht. The wings carry the aircraft without an engine too, as long as it keeps enough speed.'],
   },
+  'apparaten/29-20': {
+    titel: ["De zware koffer", "The heavy suitcase"],
+    vraag: ["Een koffer op wieltjes rust op zijn as. De spullen wegen 24 kilo en hun midden ligt 30 centimeter van de as. Jij trekt aan het handvat, 90 centimeter van de as. Hoeveel kilo voel je in je hand?", "A suitcase on wheels rests on its axle. The contents weigh 24 kilos and their middle is 30 centimetres from the axle. You pull the handle, 90 centimetres from the axle. How many kilos do you feel in your hand?"],
+    antwoord: 8, eenheid: ["kilo", "kilos"],
+    hints: [["De koffer is een hefboom met de as als draaipunt.", "The suitcase is a lever with the axle as its pivot."], ["Gewicht keer afstand moet aan allebei de kanten gelijk zijn: 24 × 30 = ? × 90.", "Weight times distance must be the same on both sides: 24 × 30 = ? × 90."]],
+    uitwerking: ["24 × 30 = 720, en 720 ÷ 90 = 8 kilo. De andere 16 kilo rusten op de wieltjes. Een langer handvat maakt het nog lichter, maar dan moet je je hand ook verder optillen.", "24 × 30 = 720, and 720 ÷ 90 = 8 kilos. The other 16 kilos rest on the wheels. A longer handle makes it lighter still, but then you also have to lift your hand further."],
+  },
+  'apparaten/29-21': {
+    titel: ["Licht op het bureau", "Light on the desk"],
+    vraag: ["Een lamp geeft 450 lux op 1 meter afstand. Hoeveel lux valt er op een bureau dat 3 meter van de lamp staat?", "A lamp gives 450 lux at a distance of 1 metre. How many lux fall on a desk that is 3 metres from the lamp?"],
+    antwoord: 50, eenheid: ["lux", "lux"],
+    hints: [["Op 3 meter is het licht over een groter vlak verdeeld: 3 keer zo breed en 3 keer zo hoog.", "At 3 metres the light is spread over a larger area: 3 times as wide and 3 times as high."], ["Dat vlak is 9 keer zo groot.", "That area is 9 times as large."]],
+    uitwerking: ["450 ÷ 9 = 50 lux. Dat is genoeg om niet te struikelen, maar te weinig om fijn te lezen. Zet je dezelfde lamp op 1 meter, dan heb je 9 keer zoveel licht zonder dat hij meer stroom gebruikt.", "450 ÷ 9 = 50 lux. That is enough not to trip, but too little for comfortable reading. If you put the same lamp at 1 metre, you have 9 times as much light without it using more electricity."],
+  },
   'apparaten/29-19': {
     titel: ["Drie tellen te laat", "Three seconds late"],
     vraag: ["Een trein rijdt 144 kilometer per uur. De machinist ziet het gele sein en begint na 3 seconden te remmen. Hoeveel meter rijdt de trein in die 3 seconden?", "A train is doing 144 kilometres per hour. The driver sees the yellow signal and starts braking after 3 seconds. How many metres does the train travel in those 3 seconds?"],

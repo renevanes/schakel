@@ -24,7 +24,7 @@ export const ONDERWERPEN: Onderwerp[] = [
   { key: 'data', icon: 'grid', title: ['Data', 'Data'], sub: ['Hoe tekst, beeld en metingen getallen worden, en wat je eruit haalt', 'How text, pictures and measurements become numbers, and what you get out of them'] },
   { key: 'energie', icon: 'bolt', title: ['Energie', 'Energy'], sub: ['Wat energie is, warmte, batterijen en hoe stroom je huis in komt', 'What energy is, heat, batteries and how electricity gets into your home'] },
   { key: 'wiskunde', icon: 'scales', title: ['Wiskunde', 'Maths'], sub: ['Verhoudingen, machten, grafieken en de sommen achter techniek', 'Ratios, powers, graphs and the sums behind technology'] },
-  { key: 'natuurkunde', icon: 'atom', title: ['Natuurkunde', 'Physics'], sub: ['Hoe stroom, magneten, golven, licht en warmte apparaten laten werken', 'How current, magnets, waves, light and heat make devices work'] },
+  { key: 'natuurkunde', icon: 'atom', title: ['Natuurkunde', 'Physics'], sub: ['Hoe stroom, magneten, golven, licht, warmte en krachten apparaten laten werken', 'How current, magnets, waves, light, heat and forces make devices work'] },
 ];
 
 /** Per pad de onderwerpen van een hoofdstuk; '*' geldt voor elk hoofdstuk zonder eigen regel. */
@@ -129,6 +129,14 @@ export const EXTRA: Record<string, OnderwerpKey[]> = {
   'app-sturen-in-de-lucht': ['natuurkunde'],
   'app-de-straalmotor': ['natuurkunde', 'energie'],
   'app-de-laserprinter': ['natuurkunde'],
+  'app-kracht-en-massa': ['natuurkunde'],
+  'app-hefboom-en-tandwiel': ['natuurkunde', 'wiskunde'],
+  'app-wrijving-en-lucht': ['natuurkunde'],
+  'app-energie-van-beweging': ['natuurkunde', 'energie'],
+  'app-licht-kaatst-terug': ['natuurkunde'],
+  'app-licht-buigt-af': ['natuurkunde'],
+  'app-lens-en-brandpunt': ['natuurkunde', 'wiskunde'],
+  'app-kleur-als-golf': ['natuurkunde'],
   'app-stroom-van-de-bovenleiding': ['natuurkunde', 'energie'],
   'app-een-trein-die-zelf-remt': ['geschiedenis'],
   'ruimte-terug-door-de-dampkring': ['natuurkunde'],

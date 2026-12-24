@@ -189,6 +189,8 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  lichtbreking: 'app-licht-buigt-af',
+  brandpunt: 'app-lens-en-brandpunt',
   treinbeinvloeding: 'app-een-trein-die-zelf-remt',
   spoorwissel: 'app-seinen-en-wissels',
   bovenleiding: 'app-stroom-van-de-bovenleiding',

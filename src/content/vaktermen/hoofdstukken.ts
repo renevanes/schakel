@@ -47,6 +47,8 @@ export const HOOFDSTUK_VAKTERMEN: Record<string, Vakterm> = {
   bovenleiding: { nl: ["Bovenleiding", "stroomdraad boven het spoor", "De draad boven het spoor waar een elektrische trein zijn stroom van pakt.", "In Nederland staat er meestal 1.500 volt gelijkstroom op. De stroom gaat terug door de wielen en de rails."], w: { nl: ["bovenleiding"], en: ["overhead line"] } },
   spoorwissel: { nl: ["Wissel", "twee puntige rails die kiezen", "Een plek in het spoor waar schuivende rails bepalen welke kant een trein op gaat.", "Een motor schuift de rails om en een slot houdt ze vast. Pas daarna kan het sein groen worden."], w: { nl: ["tientallen wissels", "spoorwissel"], en: ["set of points", "railway switch"] } },
   treinbeinvloeding: { nl: ["Automatische treinbeïnvloeding (ATB)", "de trein kijkt mee en remt", "Techniek die een trein laat remmen als de machinist te hard rijdt en niet ingrijpt.", "Het spoor geeft de snelheid door met een ritme in de rails. De Europese opvolger heet ERTMS."], w: { nl: ["treinbeïnvloeding"], en: ["train protection"] } },
+  brandpunt: { nl: ["Brandpunt", "waar de stralen samenkomen", "Het punt waar een bolle lens evenwijdige lichtstralen bij elkaar brengt.", "De afstand van de lens tot dat punt heet de brandpuntsafstand. Hoe boller de lens, hoe korter die is."], w: { nl: ["brandpunt"], en: ["focal point"] } },
+  lichtbreking: { nl: ["Lichtbreking", "licht maakt een knik", "De knik die licht maakt als het schuin van de ene stof in de andere gaat.", "Het komt doordat licht in water en glas langzamer gaat dan in lucht. Een lens en een regenboog werken ermee."], w: { nl: ["lichtbreking"], en: ["refraction"] } },
 };
 
 export const HOOFDSTUK_VAKTERMEN_EN: Record<string, VaktermText> = {
@@ -91,4 +93,6 @@ export const HOOFDSTUK_VAKTERMEN_EN: Record<string, VaktermText> = {
   bovenleiding: ["Overhead line", "power wire above the track", "The wire above the track that an electric train takes its power from.", "In the Netherlands it usually carries 1,500 volts of direct current. The current returns through the wheels and the rails."],
   spoorwissel: ["Points (railway switch)", "two pointed rails that choose", "A place in the track where sliding rails decide which way a train goes.", "A motor slides the rails over and a lock holds them. Only then can the signal turn green."],
   treinbeinvloeding: ["Automatic train protection", "the train watches and brakes", "Technology that makes a train brake if the driver goes too fast and does not act.", "The track passes on the speed with a rhythm in the rails. The European successor is called ERTMS."],
+  brandpunt: ["Focal point", "where the rays meet", "The point where a convex lens brings parallel light rays together.", "The distance from the lens to that point is called the focal length. The rounder the lens, the shorter it is."],
+  lichtbreking: ["Refraction", "light makes a turn", "The turn light makes when it goes at a slant from one material into another.", "It happens because light goes more slowly in water and glass than in air. A lens and a rainbow work with it."],
 };

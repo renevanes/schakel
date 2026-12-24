@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { VLIEGEN_PROEVEN } from '../src/content/vliegen-proeven';
 import { TREIN_PROEVEN } from '../src/content/trein-proeven';
+import { KRACHT_PROEVEN } from '../src/content/kracht-proeven';
+import { LICHT_PROEVEN } from '../src/content/licht-proeven';
 import { PRINTEN_PROEVEN } from '../src/content/printen-proeven';
 import { describe, expect, it } from 'vitest';
 import { BAND_KEUZES, BAND_RONDES, BLOK_KEUZES, BLOK_RONDES, DB_KEUZES, DB_RONDES, DCT_KEUZES, DCT_RONDES, RC_KEUZES, RC_RONDES, SHANNON_KEUZES, SHANNON_RONDES, ECHO_KEUZES, ECHO_RONDES, FOTO_STAPPEN, GPS_KEUZES, GPS_RONDES, SENSOREN, SENSOR_RONDES, TELEFOON_DELEN, TELEFOON_RONDES, IR_KNOPPEN, IR_RONDES, MAGNETRON_KEUZES, MAGNETRON_RONDES, PANNEN, WAS_OVERGANGEN, WAS_STANDEN, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER_ID, APP_LESSONS, APP_PARTS, BITS_GRENS, DAC_RIJ, MEET_KEUZES, MEET_TONEN, MP3_DELEN, STREAM_AANVOER, KLANK_DOELEN, OOR_GELUIDEN, ONWEER_SECONDEN, TOON_DOELEN, VERSTERKER } from '../src/content/apparaten-lessen';
@@ -27,7 +29,7 @@ describe('pad Hoe apparaten werken', () => {
     const src = readFileSync('src/apparaten.ts', 'utf8');
     const m = src.match(/widgets: \{([^}]*)\}/);
     expect(m).toBeTruthy();
-    const keys = m![1].split(',').map((x) => x.split(':')[0].trim()).concat(Object.keys(VLIEGEN_PROEVEN), Object.keys(PRINTEN_PROEVEN), Object.keys(TREIN_PROEVEN));
+    const keys = m![1].split(',').map((x) => x.split(':')[0].trim()).concat(Object.keys(VLIEGEN_PROEVEN), Object.keys(PRINTEN_PROEVEN), Object.keys(TREIN_PROEVEN), Object.keys(KRACHT_PROEVEN), Object.keys(LICHT_PROEVEN));
     for (const L of APP_LESSONS) expect(keys, L.slug).toContain(L.widget.w);
   });
 
