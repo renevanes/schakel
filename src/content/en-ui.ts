@@ -4774,7 +4774,7 @@ export const ui: Record<string, string> = {
   "Waar ben je nieuwsgierig naar?": "What are you curious about?",
   "Bekijk de kaart": "View the map",
   /* Start als ingang tot alle inhoud (18 dec 2026). */
-  "Kies een onderwerp. Je begint met een vraag en ziet daarna alle paden en routes erover.": "Pick a topic. You start with a question and then see all the paths and routes about it.",
+  "Kies een onderwerp. Je ziet alle hoofdstukken met hun vraag, en daarna de paden en routes.": "Choose a topic. You see all chapters with their question, and then the paths and routes.",
   "Alle routes": "All routes",
   "Leer je voor je werk?": "Learning for work?",
   "Routes rond AI, inloggen en veilig werken, met lessen uit meerdere paden.": "Routes about AI, logging in and working safely, with lessons from several paths.",
@@ -4803,4 +4803,11 @@ export const ui: Record<string, string> = {
   "Tik op iets in de tekening, of kies een vraag uit de lijst.": "Tap something in the drawing, or choose a question from the list.",
   "Andere plekken": "Other places",
   "De onderdelen per les, met prijzen en winkels, en je bestellijst": "The parts per lesson, with prices and shops, and your shopping list",
+  "Meer hoofdstukken": "More chapters",
+  " hoofdstukken, elk met de vraag die het beantwoordt.": " chapters, each with the question it answers.",
+  "Meer filters": "More filters",
+  "Minder filters": "Fewer filters",
+  " in ": " in ",
+  " hoofdstuk": " chapter",
+  "Zoek": "Search",
 };

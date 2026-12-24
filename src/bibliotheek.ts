@@ -17,6 +17,7 @@ import { bibItems } from './bibliotheek-bron';
 import { DIMS, countLib, emptyFilters, filterLib, hasFilters, libHash, parseLibHash, presentValues, type Dim, type LibState, type LibTab } from './bibliotheek-filter';
 import { zoekLessen } from './begrippen';
 import { itemThumb, learnPaths, statusChip } from './pages';
+import { alleHoofdstukken, type HoofdstukVraag } from './ontdekken-core';
 import { routeSection } from './route-page';
 import './bibliotheek.css';
 
@@ -75,6 +76,23 @@ export function tile(i: LibItem, reden?: string): string {
     statusChip(i.slug) + '</span></a></li>';
 }
 
+/** Zoveel hoofdstukken staan er eerst, en komen er steeds bij. */
+const GROEPEN = 6;
+/** Zonder zoekwoord staan de lessen per hoofdstuk, met de vraag van dat hoofdstuk erboven. */
+function perHoofdstuk(list: LibItem[], toon: number): string {
+  const plek = new Map(alleHoofdstukken(C).flatMap((h) => h.tab.list.map((l) => [l.slug, h] as const)));
+  const per = new Map<string, { h?: HoofdstukVraag; titel: string; items: LibItem[] }>();
+  for (const i of list) {
+    const h = i.path ? plek.get(i.slug) : undefined, key = h?.id ?? i.pathTitle + '|' + i.chapter, g = per.get(key);
+    if (g) g.items.push(i); else per.set(key, { h, titel: i.chapter || i.pathTitle, items: [i] });
+  }
+  const regel = (i: LibItem): string => '<li><a href="' + i.href + '"' + (store.done[i.slug] ? ' class="done"' : '') + '>' + btnIcon(store.done[i.slug] ? 'check' : 'next') + '<span>' + i.title + '</span><small>' + (i.min === i.max ? String(i.min) : i.min + '–' + i.max) + t(' min') + '</small></a></li>';
+  const groep = ({ h, titel, items }: { h?: HoofdstukVraag; titel: string; items: LibItem[] }): string => '<li class="card lib-hs' + (h ? ' pad-' + h.pad.key : '') + '"><h2>' + (h ? '<a href="#pad-' + h.pad.key + '/' + h.tab.id + '">' + h.vraag + '</a>' : titel) + '</h2>' +
+    '<p class="lib-where">' + (h ? h.pad.title + ' · ' + h.tab.title : items[0].pathTitle) + '</p><ul class="lib-lessen">' + items.map(regel).join('') + '</ul></li>';
+  return '<p class="lib-count" role="status">' + lessen(list.length) + t(' in ') + per.size + (per.size === 1 ? t(' hoofdstuk') : t(' hoofdstukken')) + '</p><ol class="lib-hoofdstukken">' + [...per.values()].slice(0, toon).map(groep).join('') + '</ol>' +
+    (per.size > toon ? '<div class="row lib-more"><button type="button" class="btn" data-groepen>' + btnIcon('plus') + t('Meer hoofdstukken') + '</button></div>' : '');
+}
+
 /** Lessen: de bibliotheek, met de tabs Alle lessen, Paden en Routes. */
 export function renderLearn(): void {
   const items = libraryBase(C);
@@ -83,7 +101,9 @@ export function renderLearn(): void {
   const values = Object.fromEntries(DIMS.map((d) => [d, presentValues(items, d, ORDER[d]())])) as Record<Dim, string[]>;
   const dims = DIMS.filter((d) => values[d].length > 1);
   for (const d of DIMS) s.f[d] = s.f[d].filter((v) => dims.includes(d) && values[d].includes(v));
-  let open: Dim | null = null, shown = PAGE, timer = 0;
+  let open: Dim | null = null, shown = PAGE, groepen = GROEPEN, timer = 0;
+  /* Alleen Onderwerp staat er meteen; de andere filters achter Meer filters (plan Vinden en ontdekken, 24 dec 2026). */
+  let alles = dims.some((d) => d !== 'onderwerp' && s.f[d].length > 0);
 
   const tabs: [LibTab, string, string][] = [['lessen', 'list', t('Alle lessen')], ['paden', 'map', t('Paden')], ['routes', 'route', t('Routes')]];
   view.innerHTML = '<section class="stack lib-head"><h1>' + t('Lessen') + '</h1><p class="lead">' +
@@ -93,11 +113,11 @@ export function renderLearn(): void {
   const panel = view.querySelector<HTMLElement>('#lib-panel')!;
   const keep = (): void => { history.replaceState(history.state, '', libHash(s)); };
 
-  const filterRow = (): string => dims.map((d) => {
+  const filterRow = (): string => dims.filter((d) => alles || d === 'onderwerp').map((d) => {
     const n = s.f[d].length;
     return '<button type="button" class="chip lib-dim" data-dim="' + d + '" aria-expanded="' + (open === d) + '" aria-controls="lib-vals">' + btnIcon(DIM_ICON[d]) + DIM_NAME[d]() +
       '<b class="lib-n"' + (n ? '' : ' hidden') + '>' + n + '</b>' + btnIcon(open === d ? 'up' : 'down', 'ic lib-caret') + '</button>';
-  }).join('');
+  }).join('') + (dims.length > 1 ? '<button type="button" class="chip lib-dim" data-alles aria-expanded="' + alles + '">' + btnIcon(alles ? 'minus' : 'filter') + (alles ? t('Minder filters') : t('Meer filters')) + '</button>' : '');
   const valuePanel = (): string => {
     if (!open) return '';
     const d = open, n = countLib(items, s, d, gevonden(s.q));
@@ -117,6 +137,7 @@ export function renderLearn(): void {
     const list = filterLib(items, s, gevonden(s.q));
     if (!list.length) return '<p class="lib-count" role="status">' + lessen(0) + '</p><div class="card stack lib-empty"><p>' + t('Geen lessen met deze keuze. Haal een filter weg of zoek op een ander woord.') + '</p>' +
       '<div class="row"><button type="button" class="btn" data-clear>' + btnIcon('eraser') + t('Wis filters') + '</button></div></div>';
+    if (!s.q.trim()) return perHoofdstuk(list, groepen);
     return '<p class="lib-count" role="status">' + lessen(list.length) + '</p><ol class="lesson-rows lib-rows">' + list.slice(0, shown).map((i) => tile(i)).join('') + '</ol>' +
       (list.length > shown ? '<div class="row lib-more"><button type="button" class="btn" data-more>' + btnIcon('plus') + t('Meer lessen') + '</button></div>' : '');
   };
@@ -161,12 +182,14 @@ export function renderLearn(): void {
     if (!b || !view.contains(b)) return;
     const d = b.dataset;
     if (d.libTab) { s.tab = d.libTab as LibTab; open = null; keep(); drawPanel(); return; }
+    if (d.alles !== undefined) { alles = !alles; if (open !== 'onderwerp') open = null; update(); panel.querySelector<HTMLElement>('[data-alles]')?.focus(); return; }
+    if (d.groepen !== undefined) { groepen += GROEPEN; part('.lib-results').innerHTML = results(); return; }
     if (d.dim) { open = open === d.dim ? null : d.dim as Dim; update(); return; }
     if (d.close !== undefined) { open = null; update(); return; }
     const toggle = (raw: string, on: boolean): void => {
       const [dim, v] = raw.split('|') as [Dim, string];
       s.f[dim] = on ? [...s.f[dim], v] : s.f[dim].filter((x) => x !== v);
-      shown = PAGE; keep(); update();
+      shown = PAGE; groepen = GROEPEN; keep(); update();
     };
     if (d.val) { const [dim, v] = d.val.split('|') as [Dim, string]; toggle(d.val, !s.f[dim].includes(v)); return; }
     if (d.off) { toggle(d.off, false); return; }

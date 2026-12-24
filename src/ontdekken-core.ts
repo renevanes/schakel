@@ -13,17 +13,19 @@ export const HANDVOL = 6;
 export const NIET_LOS = ['computer/0', 'computer/2', 'ai/10-9', 'ai-bouwen/60-1'];
 
 export interface HoofdstukVraag { id: string; pad: PathDef; tab: PathTab; vraag: string; onderwerpen: OnderwerpKey[] }
-let vraagCache: HoofdstukVraag[] | undefined;
-/** Alle hoofdstukvragen die los te lezen zijn, met de onderwerpen van de lessen in dat hoofdstuk. */
-export function hoofdstukVragen(C: Content): HoofdstukVraag[] {
-  return (vraagCache ??= PATHS.flatMap((pad) => pathTabs(C, pad).flatMap((tab) => {
+let cache: HoofdstukVraag[] | undefined;
+/** Alle hoofdstukken met hun vraag, in de volgorde van de paden. Een onderwerp telt als minstens de helft van de lessen erover gaat. */
+export function alleHoofdstukken(C: Content): HoofdstukVraag[] {
+  return (cache ??= PATHS.flatMap((pad) => pathTabs(C, pad).flatMap((tab) => {
     const v = PAD_PROGRAMMA[pad.key]?.vragen?.[tab.id], id = pad.key + '/' + tab.id;
-    if (!v || !tab.list.length || NIET_LOS.includes(id)) return [];
+    if (!v || !tab.list.length) return [];
     const tel = new Map<OnderwerpKey, number>();
     for (const l of tab.list) for (const o of onderwerpenVan(pad, l.chapter.key, l.slug)) tel.set(o, (tel.get(o) ?? 0) + 1);
     return [{ id, pad, tab, vraag: wd(v), onderwerpen: [...tel].filter(([, n]) => n * 2 >= tab.list.length).map(([o]) => o) }];
   })));
 }
+/** De hoofdstukvragen die los te lezen zijn. */
+export const hoofdstukVragen = (C: Content): HoofdstukVraag[] => alleHoofdstukken(C).filter((v) => !NIET_LOS.includes(v.id));
 
 /** Kiest een handvol vragen: eerst die je net niet zag, en zo veel mogelijk uit verschillende paden. */
 export function kiesVragen(lijst: HoofdstukVraag[], gezien: ReadonlySet<string>, n = HANDVOL, toeval: () => number = Math.random): HoofdstukVraag[] {

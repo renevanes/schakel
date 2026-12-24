@@ -611,3 +611,18 @@ a.series-link { color: var(--brand); min-height: 32px; }
   .ai-ingang { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; grid-template-areas: 'art art' 'tekst tel'; align-items: start; gap: 10px 8px; padding: 0 0 12px; }
   .ai-ingang-art { grid-area: art; height: 150px; } .ai-ingang-tekst { grid-area: tekst; padding-left: 14px; } .ai-ingang-tel { grid-area: tel; padding-right: 12px; }
 }
+
+/* Start: zoeken staat meteen onder de kop. */
+.start-zoek { display: flex; gap: 8px; max-width: 560px; margin-top: 12px; }
+.start-zoek .search { flex: 1; min-width: 0; }
+.start-zoek .btn { flex: none; }
+/* Alles over AI op een telefoon: zes kleine tegels in plaats van zes brede kaarten (keuze Rene, 24 dec 2026). Een laptop blijft zoals hij was. */
+@media (max-width: 639px) {
+  .ai-start .ai-start-kop .sec-lead { display: none; }
+  .ai-start .ai-ingangen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ai-start .ai-ingang { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+  .ai-start .ai-ingang-art { flex: none; min-height: 0; height: 58px; }
+  .ai-start .ai-ingang-tekst { padding: 7px 8px 9px; }
+  .ai-start .ai-ingang-tekst b { font-size: .875rem; }
+  .ai-start .ai-ingang-tekst small, .ai-start .ai-ingang-tel { display: none; }
+}

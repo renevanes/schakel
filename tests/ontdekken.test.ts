@@ -1,6 +1,6 @@
 /** Ontdekken (src/ontdekken.ts): hoofdstukvragen, plekken om je heen en Verras me. */
 import { describe, expect, it } from 'vitest';
-import { HANDVOL, NIET_LOS, hoofdstukVragen, kiesVragen, verrassing } from '../src/ontdekken-core';
+import { HANDVOL, NIET_LOS, alleHoofdstukken, hoofdstukVragen, kiesVragen, verrassing } from '../src/ontdekken-core';
 import { PLEKKEN } from '../src/content/plekken';
 import { ONDERWERPEN } from '../src/content/onderwerpen';
 import { PAD_PROGRAMMA } from '../src/content/pad-programma';
@@ -19,6 +19,10 @@ describe('Ontdekken', () => {
     const v = hoofdstukVragen(nl);
     expect(v.filter((x) => !x.onderwerpen.length).map((x) => x.id)).toEqual([]);
     expect(ONDERWERPEN.filter((o) => !v.some((x) => x.onderwerpen.includes(o.key))).map((o) => o.key)).toEqual([]);
+  });
+  it('brengt je van Start via een onderwerp en een hoofdstuk bij elke les', () => {
+    const via = new Set(alleHoofdstukken(nl).filter((h) => h.onderwerpen.length).flatMap((h) => h.tab.list.map((l) => l.slug)));
+    expect(PATHS.flatMap((p) => pathItems(nl, p).map((x) => x.slug)).filter((x) => !via.has(x))).toEqual([]);
   });
   it('toont een handvol vragen uit verschillende paden, en daarna andere', () => {
     const v = hoofdstukVragen(nl), een = kiesVragen(v, new Set()), twee = kiesVragen(v, new Set(een.map((x) => x.id)));
