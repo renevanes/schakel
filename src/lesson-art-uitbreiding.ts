@@ -364,10 +364,10 @@ const EERSTE: Record<string, Art[]> = {
       Array.from({ length: 3 }, (_, i) => box(14, 14 + i * 34, 150, 26, 'paper', 4) + box(176, 18 + i * 34, 40, 18, 'code', 9) + dot(206, 27 + i * 34, 'on', 6)).join('')],
   ],
   'ai-bergafwaarts-lopen': [
-    [['Elke stap is half zo groot als de vorige.', 'Each step is half the size of the one before.'],
-      line('M20 14C60 110 180 110 220 14', 'w') + dot(196, 46, 'hot', 5) + dot(172, 74, 'hot', 5) + dot(150, 86, 'hot', 5) + dot(138, 90, 'on', 5) + tx(120, 112, 'w = 5 → 4 → 3,5 → 3,25', 'mid tiny')],
     [['Met twee gewichten loop je schuin het dal in.', 'With two weights you walk into the valley at an angle.'],
       Array.from({ length: 4 }, (_, i) => '<ellipse cx="120" cy="60" rx="' + (100 - i * 24) + '" ry="' + (50 - i * 12) + '" class="w fine" fill="none"/>').join('') + arrow(200, 30, 160, 48) + arrow(160, 48, 132, 58) + dot(120, 60, 'on', 4)],
+    [['Een dal met een kleine kuil en een diepere bodem.', 'A valley with a small hollow and a deeper bottom.'],
+      line('M20 104H228M20 104V12', 'w fine') + line('M' + [[20, 20], [50, 70], [70, 60], [90, 76], [110, 50], [150, 98], [190, 60], [228, 24]].map((p) => p.join(' ')).join('L'), 'sig') + dot(90, 76, 'part', 4) + dot(150, 98, 'hot', 4) + tx(90, 94, L('kuil', 'hollow'), 'mid tiny') + tx(150, 116, L('bodem', 'bottom'), 'mid tiny')],
   ],
   'ai-bochten-in-een-neuron': [
     [['Ver van nul wordt de S bijna plat.', 'Far from zero the S becomes almost flat.'],

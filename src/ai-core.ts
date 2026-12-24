@@ -198,9 +198,9 @@ export function bestLineLoss(): number {
   return best;
 }
 
-/** Bergafwaarts lopen: het dal van fouten f(w) = (w − 3)² + 1, met de bodem bij w = 3. */
-export const VALLEY_MIN = 3, VALLEY_START = -1, VALLEY_LR = 0.25;
-export const valley = (w: number): number => (w - VALLEY_MIN) ** 2 + 1;
+/** Bergafwaarts lopen: een rit van 1 km duurde 3 minuten en het model zegt w minuten. Het dal van fouten is dus f(w) = (w − 3)², met de bodem bij w = 3. */
+export const VALLEY_MIN = 3, VALLEY_START = 7, VALLEY_LR = 0.25;
+export const valley = (w: number): number => (w - VALLEY_MIN) ** 2;
 export const valleySlope = (w: number): number => 2 * (w - VALLEY_MIN);
 /** Een stapje naar links (−1) of rechts (+1), even groot als leersnelheid × helling. */
 export const valleyStep = (w: number, dir: -1 | 1): number => w + dir * VALLEY_LR * Math.abs(valleySlope(w));

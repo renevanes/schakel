@@ -2,7 +2,7 @@
  * AI onder de motorkap: de proefjes van Rekenen met fouten. Ze horen bij de kijklessen van het AI-pad (ai.ts);
  * de rekenregels staan in ai-core.ts en ai-nn.ts.
  */
-import { CHAIN, CHAIN_DONE, LEARN_RATES, LINE_A, LINE_B, LINE_POINTS, LINE_START, LINE_STEP, MAT_GOAL, MAT_MAX, MAT_W, VALLEY_START, atBottom, bestLineLoss, chainCalc, chainLearn, descend, downhill, fastestRate, lineLoss, rateResult, valley, valleySlope, valleyStep, type ChainState } from './ai-core';
+import { CHAIN, CHAIN_DONE, LEARN_RATES, LINE_A, LINE_B, LINE_POINTS, LINE_START, LINE_STEP, MAT_GOAL, MAT_MAX, MAT_W, VALLEY_MIN, VALLEY_START, atBottom, bestLineLoss, chainCalc, chainLearn, descend, downhill, fastestRate, lineLoss, rateResult, valley, valleySlope, valleyStep, type ChainState } from './ai-core';
 import { relu, sigmoid } from './ai-nn';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -15,7 +15,7 @@ const svg = (inner: string, h = 160): string => '<svg class="ai-plot" viewBox="0
 
 /* Het dal van fouten, getekend van w = −3 tot 9. */
 const VX = (w: number): number => 20 + ((w + 3) / 12) * 200;
-const VY = (f: number): number => 150 - Math.min(f - 1, 40) * 3.4;
+const VY = (f: number): number => 150 - Math.min(f, 40) * 3.4;
 const valleyPath = (): string => { let d = ''; for (let w = -3; w <= 9.001; w += 0.25) d += (d ? 'L' : 'M') + VX(w).toFixed(1) + ' ' + VY(valley(w)).toFixed(1); return '<path d="' + d + '" class="curve"/>'; };
 
 export const MOTOR_WIDGETS: Record<string, Widget> = {
@@ -45,14 +45,15 @@ export const MOTOR_WIDGETS: Record<string, Widget> = {
     },
   },
   bergaf: {
-    html: () => '<div data-plot></div><p class="pc-big" data-slope></p><div class="row"><button type="button" class="btn" data-go="-1">' + icon('back') + t('Stap naar links') + '</button><button type="button" class="btn" data-go="1">' + icon('next') + t('Stap naar rechts') + '</button><button type="button" class="btn" data-restart>' + icon('undo') + t('Begin opnieuw') + '</button></div><p data-say role="status"></p>',
+    html: () => '<div data-plot></div><p class="pc-big" data-ans></p><p class="pc-big" data-slope></p><div class="row"><button type="button" class="btn" data-go="-1">' + icon('back') + t('Gewicht kleiner') + '</button><button type="button" class="btn" data-go="1">' + icon('next') + t('Gewicht groter') + '</button><button type="button" class="btn" data-restart>' + icon('undo') + t('Begin opnieuw') + '</button></div><p data-say role="status"></p>',
     mount: (root, done) => {
       let w = VALLEY_START, trail: number[] = [w], wrong = 0;
       const draw = () => {
-        root.querySelector('[data-plot]')!.innerHTML = svg(valleyPath() + trail.map((v, i) => '<circle cx="' + VX(v).toFixed(1) + '" cy="' + VY(valley(v)).toFixed(1) + '" r="' + (i === trail.length - 1 ? 8 : 3) + '" class="' + (i === trail.length - 1 ? 'ball' : 'trail') + '"/>').join(''));
+        root.querySelector('[data-plot]')!.innerHTML = svg('<path d="M20 150H222" class="axis"/>' + [1, 3, 5, 7].map((v) => '<text x="' + VX(v) + '" y="162" class="lbl">' + v + '</text>').join('') + '<text x="212" y="162" class="lbl">' + t('gewicht') + '</text><text x="120" y="24" class="lbl">' + t('hoogte = fout') + '</text>' + valleyPath() + trail.map((v, i) => '<circle cx="' + VX(v).toFixed(1) + '" cy="' + VY(valley(v)).toFixed(1) + '" r="' + (i === trail.length - 1 ? 8 : 3) + '" class="' + (i === trail.length - 1 ? 'ball' : 'trail') + '"/>').join(''), 168);
         const s = valleySlope(w);
+        root.querySelector('[data-ans]')!.innerHTML = t('Gewicht: ') + '<b>' + fmt(w) + '</b> · ' + t('model zegt: ') + '<b>' + fmt(w) + ' min</b> · ' + t('echt: ') + '<b>' + VALLEY_MIN + ' min</b>';
         root.querySelector('[data-slope]')!.innerHTML = t('Helling: ') + '<b>' + fmt(s) + '</b> · ' + t('fout: ') + '<b>' + fmt(valley(w)) + '</b>';
-        root.querySelector('[data-say]')!.textContent = atBottom(w) ? t('Op de bodem. Hier is het vlak: de helling is bijna nul.') : wrong ? t('Dat ging bergop. Kijk naar het teken van de helling.') : t('Is de helling positief, dan gaat het rechts omhoog. Is hij negatief, dan gaat het links omhoog.');
+        root.querySelector('[data-say]')!.textContent = atBottom(w) ? t('Op de bodem. Het model zit er bijna niet meer naast, en de helling is bijna nul.') : wrong ? t('Dat ging bergop: de fout werd groter. Kijk naar het teken van de helling.') : t('Is de helling positief, dan stijgt de fout als het gewicht groter wordt. Is hij negatief, dan daalt de fout juist.');
         if (atBottom(w)) done();
       };
       root.onclick = (e) => {
