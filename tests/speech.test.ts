@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { appVoiceLabel, bestVoice, cleanSpeech, DEFAULT_SPEECH, speechChunks, speechSpans, voicesFor, voiceScore } from '../src/speech';
-import { deviceKind, voiceSteps } from '../src/speech-view';
+import { appVoiceLabel, bestVoice, cleanSpeech, DEFAULT_SPEECH, speechChunks, speechSpans, stateFor, voiceLang, voicesFor, voiceScore } from '../src/speech';
+import { deviceKind, speakSwitch, speechWhy, voiceSteps } from '../src/speech-view';
 
 const v = (name: string, lang: string, def = false) => ({ name, lang, localService: true, default: def });
 
@@ -52,6 +52,30 @@ describe('voorlezen', () => {
     expect(deviceKind('Mozilla/5.0 (Windows NT 10.0; Win64; x64)')).toBe('windows');
     expect(deviceKind('Mozilla/5.0 (X11; CrOS x86_64 14541.0.0)')).toBe('chromebook');
     for (const d of Object.values(voiceSteps())) expect(d.steps.length).toBeGreaterThan(1);
+  });
+});
+
+describe('voorlezen in de gekozen taal', () => {
+  it('herkent een taal hoe het toestel hem ook schrijft', () => {
+    expect(voiceLang('nl_NL')).toBe('nl-nl');
+    expect(voiceLang('nld-NLD-f000')).toBe('nl-nl');
+    expect(voiceLang('eng-GBR-f000')).toBe('en-gb');
+    expect(bestVoice([v('Engels', 'eng-USA-f000'), v('Nederlands', 'nld-NLD-f000')], 'nl-NL')?.name).toBe('Nederlands');
+  });
+  it('leest nooit voor met een stem in een andere taal', () => {
+    expect(stateFor(true, [v('Frank', 'nl-NL')], 'en')).toBe('geen-stem');
+    expect(stateFor(true, [v('Daniel', 'en-GB')], 'nl')).toBe('geen-stem');
+    expect(stateFor(true, [v('Daniel', 'en-GB'), v('Frank', 'nl-NL')], 'nl')).toBe('ok');
+    /* Een lege lijst zegt niets: sommige browsers geven hun stemmen later of nooit. */
+    expect(stateFor(true, [], 'nl')).toBe('ok');
+  });
+  it('laat het luidsprekertje altijd zien en zegt waarom voorlezen niet kan', () => {
+    /* De tests draaien zonder voorleesstem, net als een browser binnen een andere app. */
+    expect(speakSwitch()).toContain('data-speak-open');
+    expect(speakSwitch()).toContain(speechWhy('geen-voorlezen', false));
+    expect(speechWhy('geen-voorlezen', true)).toMatch(/Android.app/);
+    expect(speechWhy('geen-stem', true)).toContain('#betere-stem');
+    expect(speechWhy('ok', true)).toBe('');
   });
 });
 

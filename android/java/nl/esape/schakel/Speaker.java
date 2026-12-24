@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.MissingResourceException;
 
 /**
  * Voorlezen in de app. De WebView van Android kent geen speechSynthesis, dus leest de app zelf voor
@@ -61,13 +62,19 @@ final class Speaker {
         List<Voice> out = new ArrayList<>();
         try {
             for (Voice v : tts.getVoices()) {
-                if (!v.getLocale().getLanguage().equals(want.getLanguage())) continue;
+                if (!same(v.getLocale(), want)) continue;
                 if (v.getFeatures() != null && v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
                 out.add(v);
             }
         } catch (RuntimeException e) { return out; }
         Collections.sort(out, (a, b) -> score(b, want) - score(a, want));
         return out;
+    }
+
+    /** Dezelfde taal, ook als een stem hem in drie letters schrijft (nld in plaats van nl). */
+    private static boolean same(Locale a, Locale b) {
+        if (a.getLanguage().equals(b.getLanguage())) return true;
+        try { return a.getISO3Language().equals(b.getISO3Language()); } catch (MissingResourceException e) { return false; }
     }
 
     private static int score(Voice v, Locale want) {
@@ -77,18 +84,20 @@ final class Speaker {
         return s;
     }
 
-    private void pickVoice(Locale want, String chosen) {
+    /** Kiest de stem. Geeft false als het toestel deze taal niet kan: dan lezen we niet voor met een stem in een andere taal. */
+    private boolean pickVoice(Locale want, String chosen) {
         List<Voice> list = voiceList(want);
         Voice pick = list.isEmpty() ? null : list.get(0);
         for (Voice v : list) if (v.getName().equals(chosen)) pick = v;
-        if (pick != null) tts.setVoice(pick); else tts.setLanguage(want);
+        if (pick != null && tts.setVoice(pick) == TextToSpeech.SUCCESS) return true;
+        return tts.setLanguage(want) >= TextToSpeech.LANG_AVAILABLE;
     }
 
     /** Leest de zinnen na elkaar voor. */
     synchronized void sayParts(List<String> texts, String lang, float rate, String voice) {
         init();
         if (!ready) { pending = () -> sayParts(texts, lang, rate, voice); return; }
-        pickVoice(locale(lang), voice == null ? "" : voice);
+        if (!pickVoice(locale(lang), voice == null ? "" : voice)) { act.js("window.schakelSpeechNoVoice ? window.schakelSpeechNoVoice() : window.schakelSpeechDone && window.schakelSpeechDone()"); return; }
         tts.setSpeechRate(Math.max(0.5f, Math.min(2f, rate)));
         count++;
         parts = texts.size();

@@ -11,10 +11,17 @@ const GOOD = /natural|neural|enhanced|premium|verbeterd|online|wavenet|siri/i;
 /** Oude of robotachtige stemmen die we liever niet kiezen. */
 const POOR = /espeak|compact|novelty|whisper|bad news|bells|bubbles|cellos|zarvox|trinoids|albert|jester|organ|superstar|boing|deranged/i;
 
+/** Firefox op Android en sommige stemmen van Android geven een taal in drie letters: nld-NLD-f000 in plaats van nl-NL. */
+const SHORT: Record<string, string> = { nld: 'nl', dut: 'nl', eng: 'en', bel: 'be', gbr: 'gb', usa: 'us' };
+/** De taal van een stem in één vorm, zoals nl-nl, hoe het toestel hem ook schrijft (nl_NL, nld-NLD-f000). */
+export function voiceLang(lang: string): string {
+  return lang.toLowerCase().split(/[-_]/).slice(0, 2).map((x) => SHORT[x] ?? x).join('-');
+}
+
 /** Een score per stem: eerst de juiste taal en regio, dan de kwaliteit. Hoger is beter, -Infinity is de verkeerde taal. */
 export function voiceScore(v: VoiceLike, lang: string): number {
   const want = lang.toLowerCase(), base = want.split('-')[0];
-  const has = v.lang.toLowerCase().replace('_', '-');
+  const has = voiceLang(v.lang);
   if (has.split('-')[0] !== base) return -Infinity;
   let s = has === want ? 20 : 10;
   if (GOOD.test(v.name)) s += 8;
@@ -120,6 +127,26 @@ export function onVoices(f: () => void): void { listeners.add(f); }
 /** Kan dit toestel voorlezen? */
 export function canSpeak(): boolean { return !!browserSpeech() || !!appSpeech(); }
 
+/**
+ * Kan dit toestel voorlezen in deze taal? 'geen-voorlezen': de browser kent het niet (zoals een browser binnen een andere app).
+ * 'geen-stem': er zijn stemmen, maar geen in deze taal. Voorlezen zou dan met een stem in de verkeerde taal gaan, dus dat doen we niet.
+ * Geeft de browser een lege lijst, dan weten we het niet en proberen we het.
+ */
+export type SpeechState = 'ok' | 'geen-voorlezen' | 'geen-stem' | 'start-niet';
+export function stateFor(able: boolean, list: readonly VoiceLike[], lang: string): SpeechState {
+  if (!able) return 'geen-voorlezen';
+  return list.length && !bestVoice(list, tagOf(lang)) ? 'geen-stem' : 'ok';
+}
+const tagOf = (lang: string): string => lang === 'en' ? 'en-GB' : 'nl-NL';
+export function speechState(lang: string): SpeechState { return stateFor(canSpeak(), browserSpeech() ? voices : [], lang); }
+
+/** Laat weten dat het voorlezen niet lukte, en bij welke knop, zodat het scherm kan zeggen waarom. */
+type Problem = (why: SpeechState, button?: HTMLElement) => void;
+let onProblem: Problem = () => { /* nog geen scherm */ };
+export function onSpeechProblem(f: Problem): void { onProblem = f; }
+/** Zo lang wachten we op de eerste zin. Sommige browsers doen anders niets en zeggen ook niets. */
+const START_MS = 8000;
+
 /** Een stem om uit te kiezen: id is wat we bewaren, label wat je ziet. */
 export interface VoiceChoice { id: string; label: string }
 
@@ -138,7 +165,7 @@ export function voiceChoices(lang: string, t: (s: string) => string): VoiceChoic
     try { ids = JSON.parse(app.voices(lang)) as string[]; } catch { ids = []; }
     return ids.filter((x) => typeof x === 'string').map((id, n) => ({ id, label: appVoiceLabel(id, n, t) }));
   }
-  return voicesFor(voices, lang === 'en' ? 'en-GB' : 'nl-NL').map((v) => ({
+  return voicesFor(voices, tagOf(lang)).map((v) => ({
     id: v.name, label: v.name.replace(/^(Microsoft|Google|Apple)\s+/i, '').replace(/\s+-\s+.*$/, '') + (v.localService ? '' : ' · ' + t('met internet')),
   }));
 }
@@ -170,9 +197,13 @@ function release(): void {
   if (typeof CSS !== 'undefined' && 'highlights' in CSS) CSS.highlights.delete(HIGHLIGHT);
 }
 if (typeof window !== 'undefined') {
-  const w = window as unknown as { schakelSpeechDone?: () => void; schakelSpeechAt?: (n: number) => void };
+  const w = window as unknown as { schakelSpeechDone?: () => void; schakelSpeechAt?: (n: number) => void; schakelSpeechNoVoice?: () => void };
   w.schakelSpeechDone = release;
   w.schakelSpeechAt = (n) => { if (busy) light(n); };
+  /* De app meldt dat Android geen stem in deze taal heeft. */
+  w.schakelSpeechNoVoice = () => { const b = pressed; release(); onProblem('geen-stem', b); };
+  /* Een andere taal kiezen laadt de pagina opnieuw: de stem mag dan niet in de oude taal doorpraten. */
+  window.addEventListener('pagehide', stopSpeaking);
 }
 
 /** Stopt het voorlezen en zet de knop weer uit. */
@@ -201,17 +232,27 @@ function speakSpans(spans: Span[], ranges: Range[] | undefined, el: HTMLElement 
     else app.speak(spans.map((s) => s.text).join(' '), code);
     return true;
   }
-  if (!browser) { release(); return false; }
-  if (!voices.length) loadVoices();
-  const tag = code === 'en' ? 'en-GB' : 'nl-NL';
+  if (!browser) { release(); onProblem('geen-voorlezen', button); return false; }
+  const tag = tagOf(code);
+  if (!bestVoice(voices, tag)) loadVoices();
+  if (speechState(code) !== 'ok') { release(); onProblem('geen-stem', button); return false; }
   const voice = voices.find((v) => v.name === chosen && voiceScore(v, tag) > -Infinity) ?? bestVoice(voices, tag);
+  let started = false;
+  const fail = (why: SpeechState) => { if (me !== session || !busy) return; session++; browser.cancel(); release(); onProblem(why, button); };
+  window.setTimeout(() => { if (!started) fail('start-niet'); }, START_MS);
   spans.forEach((s, n) => {
     const u = new SpeechSynthesisUtterance(s.text);
     u.lang = voice?.lang ?? tag;
     if (voice) u.voice = voice;
     u.rate = rate;
-    u.onstart = () => { if (busy && me === session) light(n); };
-    if (n === spans.length - 1) u.onend = u.onerror = () => { if (me === session) release(); };
+    u.onstart = () => { started = true; if (busy && me === session) light(n); };
+    const last = () => { if (n === spans.length - 1 && me === session) release(); };
+    u.onend = () => { started = true; last(); };
+    u.onerror = (e) => {
+      if (e.error === 'language-unavailable' || e.error === 'voice-unavailable') fail('geen-stem');
+      else if (!started && (e.error === 'synthesis-failed' || e.error === 'synthesis-unavailable')) fail('start-niet');
+      else last();
+    };
     browser.speak(u);
   });
   return true;
