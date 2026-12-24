@@ -10,7 +10,8 @@ import { ONDERWERPEN } from './content/onderwerpen';
 import buddyConfig from './buddy-config.json';
 import { ZONDER_DIENSTEN } from './pakket';
 import { libraryBase, type LibItem } from './bibliotheek-index';
-import { lessonTerms, ROUTE_TERMS_MAX, routeNewTerms, termSpots, type TermSpot, type TermSpots } from './begrippen-plekken';
+import { verderKijken, verderLessen } from './verder-kijken';
+import { lessonTerms, ROUTE_TERMS_MAX, routeNewTerms, termSpots, termVerder, type TermSpot, type TermSpots } from './begrippen-plekken';
 import { VAKTERMEN } from './content/vaktermen';
 import { TERM_MODULE } from './content/term-links';
 import { chipById } from './content/chips';
@@ -25,7 +26,7 @@ import { buildThumb, codeThumb, kijkThumb } from './item-art';
 import { LEVELS, levelBars } from './levels';
 import { $, C, icon as pathIcon, linkTerms, view } from './shared';
 import { les } from './les-laden';
-import { activeRouteSlugs, kijkLesson } from './paths';
+import { activeRouteSlugs, homeOf, kijkLesson } from './paths';
 
 const modules = () => les().theory.theoryParts().flatMap((p) => p.modules);
 let mapCache: TermMap | null = null, itemCache: SearchItem[] | null = null, itemLessen: LibItem[] | null = null;
@@ -151,6 +152,7 @@ export function renderTerm(id: string): void {
     (home ? '<p class="note">' + t('Eerst uitgelegd in ') + spotLink(home) + '</p>' : '') +
     '<div class="term-tabs" role="tablist">' + tabs.map(([k, label]) => '<button type="button" role="tab" data-tab="' + k + '" aria-selected="' + (k === tab) + '">' + label + '</button>').join('') + '</div>' +
     '<div class="card stack" id="tpanel" role="tabpanel"></div>' +
+    (verderLessen(termVerder(spots(), id, C, lang, (slug) => homeOf(C, slug)?.item.goal ?? '')) || (home ? verderKijken(home.slug) : '')) +
     /* De naam van het vorige en volgende begrip staat als gewone tekst boven de knop, zodat een lange naam niet uit de knop loopt. */
     '<nav class="term-nav">' + (prev ? '<div class="term-step"><span class="note">' + C.glossary[prev].t + '</span><a class="btn" href="#begrip-' + prev + '">' + icon('back') + t('Vorige') + '</a></div>' : '<span></span>') +
     (next ? '<div class="term-step next"><span class="note">' + C.glossary[next].t + '</span><a class="btn" href="#begrip-' + next + '">' + t('Volgende') + icon('next') + '</a></div>' : '') + '</nav></section>';

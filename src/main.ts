@@ -1,5 +1,6 @@
 import { buildThumb, loadLessonArt } from './item-art';
 import { klaarScreen } from './klaar';
+import { verderKijken } from './verder-kijken';
 import { mountVenster, vensterBalk } from './venster';
 import { isPinned, loadNotes, saveNotes, togglePin } from './notities';
 import { coverDescription } from './computer-cover';
@@ -466,7 +467,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
         const chapter = C.chapters.find((c) => c.id === L.chapter)!, inChapter = C.lessons.filter((l) => l.chapter === L.chapter);
         const nextRow = '<div class="row"><button class="btn" type="button" ' + (moreExtra ? 'data-screen="klaar"' : 'data-go="-1"') + '>' + icon('back') + t('Terug') + '</button><button class="btn primary" type="button" data-go="next">' + (after ? icon('next') + t('Volgende les') : icon('back') + plek.eindKnop) + '</button></div>';
         /* Klaar is een eigen afsluitscherm met Dit weet je nu; de extra's staan op een eigen scherm Meer bij deze les (keuzes Rene, 15 dec 2026). */
-        if (!moreExtra) return lessonReward + klaarScreen(L.slug, L.title, L.intro.learn, 0, true, plekKop(plek, false)) + plekEinde(plek) +
+        if (!moreExtra) return lessonReward + klaarScreen(L.slug, L.title, L.intro.learn, 0, true, plekKop(plek, false)) + plekEinde(plek) + verderKijken(L.slug) +
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
           reviewSlot() +
           '<div class="card stack klaar-more"><p class="note">' + t('Een uitdaging, oefenvragen, het proefbord en hoe het echt werkt.') + '</p><div class="row"><button class="btn" type="button" data-screen="meer">' + icon('star') + t('Meer bij deze les') + '</button></div></div>' + nextRow;

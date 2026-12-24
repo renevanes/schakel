@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync,
 import { join } from 'node:path';
 import { runnerImport } from 'vite';
 
-const GEN = /^(kijk-(index|data-\d+|begrippen(-\d+)?)|bouw-index)\.gen\.ts$/;
+const GEN = /^(kijk-(index|data-\d+|begrippen(-\d+)?)|bouw-index|verder)\.gen\.ts$/;
 const CACHE = 'node_modules/.cache/schakel-lijsten.json';
 
 /** Een vingerafdruk van alle bronbestanden, behalve de gemaakte lijsten zelf. */

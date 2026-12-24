@@ -31,6 +31,7 @@ import { easierButton, levelPill, levelSwitch, type Level } from './levels';
 import { levelClick } from './level-switch';
 import { markLooked, markViewed, plekEinde, questionCounts, updateLooked, viewSummary } from './lesson-progress';
 import { klaarHead, klaarScreen, klaarSummary } from './klaar';
+import { verderKijken } from './verder-kijken';
 import { kaartTekst } from './kaart-tekst';
 import { leesKop, leesTekst } from './leesbaar';
 import { ookIn, uitstapBlok } from './uitstapjes';
@@ -381,7 +382,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
           vraag >= 0 ? '<button class="btn" type="button" data-strip="' + vraag + '">' + icon('quiz') + t('Naar de vragen') + '</button>' : ''].join('');
         return '<section class="klaar-head read-done"><span class="klaar-mark" aria-hidden="true">' + icon('book') + '</span><div class="klaar-text"><h2 tabindex="-1">' + t('Alles gelezen') + '</h2><p>' + w(L.title) + '</p></div></section>' +
           klaarSummary(L.slug, w(L.learn)) +
-          (more ? '<div class="card stack"><p>' + t('Je las alleen de uitleg. Het proefje en de vragen kun je nu of later doen.') + '</p><div class="row">' + more + '</div></div>' : '') + plekEinde(plek);
+          (more ? '<div class="card stack"><p>' + t('Je las alleen de uitleg. Het proefje en de vragen kun je nu of later doen.') + '</p><div class="row">' + more + '</div></div>' : '') + plekEinde(plek) + verderKijken(L.slug);
       }
       case 'maak': {
         const m = L.make!;
@@ -406,7 +407,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
         if (open) markLooked(L.slug, questionsLeft());
         /* Het eigen afsluitscherm: groene kop en Dit weet je nu, ook als er nog vragen open staan (keuze Rene, 15 dec 2026). */
         return '<div data-question-finish>' + award + '</div>' + klaarScreen(L.slug, w(L.title), w(L.learn), open ? questionsLeft() : 0, true, plekKop(plek, false)) +
-          plekEinde(plek) + reviewSlot() + bouwCard() + builtCard() +
+          plekEinde(plek) + verderKijken(L.slug) + reviewSlot() + bouwCard() + builtCard() +
           (plek.via || set.lessons[set.lessons.indexOf(L) + 1] ? '' : '<div class="card stack"><p>' + set.end + '</p></div>');
       }
     }
