@@ -12,6 +12,7 @@ import { ONDERWERPEN, type OnderwerpKey } from './content/onderwerpen';
 import { PLEKKEN, type Plek } from './content/plekken';
 import { itemThumb } from './pages';
 import { plekArt } from './plek-art';
+import { hoofdstukKaart } from './hoofdstuk-kaart';
 
 import './ontdekken.css';
 
@@ -25,9 +26,6 @@ function nieuweVragen(): void {
   vragen = kiesVragen(lijst, gezien);
   for (const v of vragen) gezien.add(v.id);
 }
-const vraagKaart = (v: HoofdstukVraag): string => '<li><a class="lesson-row has-thumb od-vraag pad-' + v.pad.key + '" href="#pad-' + v.pad.key + '/' + v.tab.id + '">' + itemThumb(v.pad, v.tab.list[0]) +
-  '<span class="lr-t"><b>' + v.vraag + '</b><small>' + v.pad.title + ' · ' + v.tab.list.length + (v.tab.list.length === 1 ? t(' les') : t(' lessen')) + '</small></span></a></li>';
-
 function lesKaart(slug: string): string {
   const h = homeOf(C, slug);
   if (!h) return '';
@@ -54,7 +52,7 @@ export function renderOntdekken(): void {
       lab('#modellenlab', t('Modellenlab'), t('Train een model met je eigen gegevens'), 'voortgang') +
       lab('#samen', t('Samen maken'), t('Uitdagingen en je eigen programma delen met een link of QR-code'), 'profiel') + '</ul></section>';
   const $ = <T extends HTMLElement>(s: string): T => view.querySelector<T>(s)!;
-  const tekenVragen = (): void => { $('#od-vragen').innerHTML = vragen.map(vraagKaart).join(''); };
+  const tekenVragen = (): void => { $('#od-vragen').innerHTML = vragen.map((v) => hoofdstukKaart(v)).join(''); };
   const tekenLes = (): void => {
     $('#od-les').innerHTML = les ? lesKaart(les) : '';
     $('#od-verras').innerHTML = icon('star') + (les ? t('Nog een les') : t('Verras me'));

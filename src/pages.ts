@@ -82,6 +82,7 @@ export function renderHome(): void {
       <div class="hero2-text">
         <h1>${t('Snap hoe techniek werkt')}</h1>
         <p class="hero2-lead">${t('Probeer op je scherm hoe een robot zijn weg vindt, een chatbot schrijft of een liedje uit je telefoon klinkt.')}</p>
+        <form class="search-box start-zoek" role="search" data-start-zoek>${btnIcon('search')}<label class="sr" for="start-q">${t('Wat wil je weten?')}</label><input class="search" id="start-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="${t('Zoek, bijvoorbeeld wifi')}"><button class="btn primary" type="submit">${t('Zoek')}</button></form>
       </div>
       ${resume}
       ${startQuestions(C)}
@@ -103,6 +104,12 @@ export function renderHome(): void {
     </section>` +
     '<p class="parents-line">' + btnIcon('user') + '<span>' + t('Voor iedereen die zelf wil leren: thuis, in een club en op het werk. Je begint als gast, zonder account.') + ' <a href="#over">' + t('Over Schakel') + '</a></span></p>';
   enableConceptZoom(view);
+  /* Zoeken begint op Start zelf (plan Vinden en ontdekken, 24 dec 2026); leeg zoeken opent Ontdekken. */
+  view.querySelector<HTMLFormElement>('[data-start-zoek]')!.onsubmit = (e) => {
+    e.preventDefault();
+    const q = view.querySelector<HTMLInputElement>('#start-q')!.value.trim();
+    location.hash = q ? '#zoeken?q=' + encodeURIComponent(q) : '#ontdekken';
+  };
   wireQuestions(view);
   const planEl = $('#lamp-plan'), preview = $('#lamp-preview'), toggle = $('#lamp-switch'), switchView = $('#lamp-view');
   let plan: BoardPlan | undefined;
