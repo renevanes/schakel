@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.127",
+    "date": "2026-12-24",
+    "changes": [
+      "Alles over AI op Start heeft zes nieuwe plaatjes die laten zien waar elk pad over gaat, in plaats van kleine icoontjes."
+    ]
+  },
+  {
     "version": "1.126",
     "date": "2026-12-23",
     "changes": [
