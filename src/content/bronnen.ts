@@ -109,6 +109,7 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   /* AI van binnen */
   '47': 'nielsen hf-llm llm-biology',
   '17-22': 'ml-crash nielsen',
+  '17-23': 'ml-crash nielsen',
   '17-1': 'nielsen ml-crash d2l',
   '17-2': 'attention slp3 sutton-barto d2l',
   '17-3': 'nielsen d2l slp3',

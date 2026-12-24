@@ -18,10 +18,10 @@ import { BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum
 
 describe('Hoe AI werkt', () => {
   it('behoudt alle kijklessen en voegt één instaples toe met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(241);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(241);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(241);
-    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8') + readFileSync('src/ai-fiets.ts', 'utf8') + readFileSync('src/ai-groei.ts', 'utf8') + readFileSync('src/ai-vorm.ts', 'utf8') + readFileSync('src/ai-gewicht.ts', 'utf8') + readFileSync('src/ai-verhaal.ts', 'utf8') + readFileSync('src/ai-stap.ts', 'utf8') + readFileSync('src/ai-vak.ts', 'utf8') + readFileSync('src/ai-diep.ts', 'utf8') + readFileSync('src/ai-software.ts', 'utf8') + readFileSync('src/os.ts', 'utf8') + readFileSync('src/ai-praktijk.ts', 'utf8') + readFileSync('src/ai-denken.ts', 'utf8') + readFileSync('src/ai-data.ts', 'utf8');
+    expect(AI_LESSONS).toHaveLength(245);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(245);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(245);
+    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8') + readFileSync('src/ai-fiets.ts', 'utf8') + readFileSync('src/ai-groei.ts', 'utf8') + readFileSync('src/ai-vorm.ts', 'utf8') + readFileSync('src/ai-gewicht.ts', 'utf8') + readFileSync('src/ai-score.ts', 'utf8') + readFileSync('src/ai-verhaal.ts', 'utf8') + readFileSync('src/ai-stap.ts', 'utf8') + readFileSync('src/ai-vak.ts', 'utf8') + readFileSync('src/ai-diep.ts', 'utf8') + readFileSync('src/ai-software.ts', 'utf8') + readFileSync('src/os.ts', 'utf8') + readFileSync('src/ai-praktijk.ts', 'utf8') + readFileSync('src/ai-denken.ts', 'utf8') + readFileSync('src/ai-data.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);
       /* AI goed gebruiken en AI en de wereld: sorteer- en volgordespellen uit een beschrijving in content/ai-gebruik-proeven.ts en ai-wereld-proeven.ts. */
@@ -168,6 +168,18 @@ describe('AI onder de motorkap: de rekenkern', () => {
   });
 });
 
+describe('Van score naar kans: de proefjes', () => {
+  it('kan elk proefje af, en rekent hetzelfde als de lessen', async () => {
+    const { GEWICHTEN_BEGIN, KANSEN, KETTINGEN, MAIL_OMA, MAIL_PRIJS, SCORES_BEGIN, aankomst, filterGoed, kansFout, kansenUit, mailScore } = await import('../src/ai-score-core');
+    const les = [1, 2, -4];
+    expect([mailScore(MAIL_PRIJS, les), mailScore(MAIL_OMA, les)]).toEqual([4, -3]);
+    expect([filterGoed(GEWICHTEN_BEGIN), filterGoed(les)]).toEqual([false, true]);
+    expect(kansenUit(SCORES_BEGIN).kans.map((k) => Math.round(k * 100))).toEqual([67, 24, 9]);
+    expect(kansenUit([4, 1, 0]).kans[0]).toBeGreaterThan(0.9);
+    expect(KANSEN.map((p) => Math.round(kansFout(p) * 10) / 10)).toEqual([4.6, 3, 2, 1, 0.5, 0.1, 0]);
+    for (const k of KETTINGEN) expect(k.keuzes.filter((n) => n === aankomst(k.schakels))).toHaveLength(1);
+  });
+});
 describe('Van gewicht naar fout: de proefjes', () => {
   it('kan elk proefje af, en rekent hetzelfde als de lessen', async () => {
     const { DAL_GEWICHTEN, DOEL_MIN, DUW_GEWICHTEN, GEWICHT_BEGIN, GEWICHT_MAX, RITTEN, goedeKant, ritFout, zegt } = await import('../src/ai-gewicht-core');
@@ -305,7 +317,7 @@ describe('AI onder de motorkap: opleiding en eindproject', () => {
   it('heeft zeven hoofddelen (Het verhaal voorop) en twee verdiepingsdelen die elk bij een les beginnen, in volgorde', async () => {
     const { AI_PARTS } = await import('../src/content/ai-lessen');
     expect(AI_PARTS).toHaveLength(12);
-    expect(AI_TECH_PARTS).toHaveLength(16);
+    expect(AI_TECH_PARTS).toHaveLength(17);
     expect(AI_BOUW_PARTS).toHaveLength(9);
     for (const [parts, lessons] of [[AI_PARTS, AI_MAIN_LESSONS], [AI_TECH_PARTS, AI_TECH_LESSONS], [AI_BOUW_PARTS, AI_BOUW_LESSONS]] as const) {
       const at = parts.map((x) => lessons.findIndex((l) => l.slug === x.first));
