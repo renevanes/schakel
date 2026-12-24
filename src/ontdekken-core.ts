@@ -42,3 +42,6 @@ export function verrassing(C: Content, done: Readonly<Record<string, unknown>>, 
   const pad = paden[Math.floor(toeval() * paden.length)], lessen = met.length ? open(pad) : pathItems(C, pad).map((x) => x.slug);
   return lessen[Math.floor(toeval() * lessen.length)];
 }
+
+/** De lessen waarvan het plaatje bij Proberen staat: bij het proefbord, het Modellenlab en Samen maken. */
+export const PROEF_LESSEN = ['je-eerste-lampje', 'ai-fiets-raden', 'kloppend-hart'];

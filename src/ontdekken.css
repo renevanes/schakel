@@ -1,13 +1,11 @@
 /* Ontdekken: vragen, plekken, verras me. */
-.od-kop { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 16px; }
-.od-kop h2 { margin: 0; }
 .od-kies { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; }
 .od-kies select { width: auto; min-height: 44px; padding: 8px 12px; }
-.od-vragen { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
-/* Een vraag staat er altijd helemaal; op een telefoon vier tegelijk, dan blijft de pagina kort. */
-.od-vragen .lesson-row .lr-t > b { display: block; overflow: visible; }
-@media (max-width: 639px) { #od-vragen > li:nth-child(n + 5) { display: none; } }
-.od-verras .lesson-rows { max-width: 560px; }
+/* Op een telefoon vier vragen tegelijk, dan blijft het scherm kort. */
+@media (max-width: 639px) { #od-vragen .beeld-kaarten > li:nth-child(n + 5) { display: none; } }
+.od-les .beeld-kaarten { grid-template-columns: minmax(0, 460px); }
+:root .od-les .bk-art { height: 190px; }
+:root .od-les .bk-art .lthumb { height: 176px; }
 .plek-tegels { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .plek-tegel { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); color: var(--ink); text-decoration: none; }
 .plek-tegel:is(:hover, :focus-visible) { border-color: var(--brand); }
@@ -31,4 +29,4 @@
 .plek-nr text { font: 700 11px var(--display); fill: #183347; stroke: none; }
 .plek-ding.aan .plek-nr circle { fill: #ffbf40; }
 @media (min-width: 820px) { .plek-vlak { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } .plek-vlak > .plek-art { position: sticky; top: 76px; } }
-@media (min-width: 640px) { :root .od-vragen .lesson-row .lthumb.wide { width: 92px; height: 56px; } }
+@media (min-width: 1000px) { #od-vragen .beeld-kaarten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

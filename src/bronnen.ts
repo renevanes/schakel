@@ -12,6 +12,7 @@ import { fold } from './begrippen-core';
 import { $, C, view } from './shared';
 import { icon, nameLinks } from './icons';
 import { lang, t } from './i18n';
+import { blader } from './blader';
 import './bronnen.css';
 
 const w = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
@@ -30,7 +31,7 @@ let hoofdstukCache: Map<string, Hoofdstuk> | null = null;
 const hoofdstukken = (): Map<string, Hoofdstuk> => (hoofdstukCache ??= new Map(PATHS.flatMap((path) => pathTabs(C, path).map((tab): [string, Hoofdstuk] => [tab.id, { path, tab }]))));
 
 /** Eén bron als rij: naam, maker en soort. Een tik opent de bron in Schakel, met waar hij bij hoort. */
-const rij = (b: Bron): string => '<li><a class="bron-rij" href="#bron-' + b.id + '"><span class="bron-tekst"><b>' + esc(w(b.naam)) + '</b><small>' + esc(w(b.maker)) + ' · ' + soortNaam(b) + '</small><span>' + esc(w(b.wat)) + '</span></span>' + icon('next') + '</a></li>';
+const rij = (b: Bron): string => '<li><a class="bron-rij" href="#bron-' + b.id + '"><span class="bron-beeld bron-' + b.soort + '" aria-hidden="true">' + icon(SOORTEN.find(([k]) => k === b.soort)![2]) + '</span><span class="bron-tekst"><b>' + esc(w(b.naam)) + '</b><small>' + esc(w(b.maker)) + ' · ' + soortNaam(b) + '</small><span>' + esc(w(b.wat)) + '</span></span>' + icon('next') + '</a></li>';
 const rijen = (ids: readonly string[]): string => '<ul class="bron-lijst">' + ids.map((id) => rij(bronVan(id)!)).join('') + '</ul>';
 const eigenWoorden = (): string => '<p class="note">' + t('De lessen zijn in eigen woorden geschreven. Bij deze bronnen kun je de uitleg nakijken en verder lezen.') + '</p>';
 
@@ -44,8 +45,6 @@ export function renderBronnen(h: string): void {
 }
 
 /* ================= De index ================= */
-/** Zoveel bronnen tegelijk, zodat de pagina kort blijft. */
-const STAP = 20;
 let soort: BronSoort | '' = '', pad = '';
 /** De paden waarin een bron voorkomt, via een hoofdstuk of een les. */
 const padenVan = (id: string): Set<string> => new Set([...hoofdstukkenMet(id).map((x) => hoofdstukken().get(x)?.path.key), ...lessenMet(id).map((s) => homeOf(C, s)?.path.key)].filter((x) => x !== undefined));
@@ -53,30 +52,23 @@ const padenVan = (id: string): Set<string> => new Set([...hoofdstukkenMet(id).ma
 function index(): void {
   const alle = [...BRONNEN].sort((a, b) => fold(w(a.naam)).localeCompare(fold(w(b.naam)), lang)), paden = new Map(alle.map((b) => [b.id, padenVan(b.id)]));
   const zoektekst = new Map(alle.map((b) => [b.id, fold([...b.naam, ...b.maker, w(b.wat)].join(' '))]));
-  let max = STAP;
   view.innerHTML = '<section class="stack"><h1>' + t('Bronnen') + '</h1><p class="lead">' + t('Hier kun je de uitleg in Schakel nakijken en verder lezen. Tik op een bron en je ziet bij welke lessen hij hoort.') + '</p>' +
     '<form class="search-box" role="search" data-search>' + icon('search') + '<label class="sr" for="bron-q">' + t('Zoeken') + '</label><input class="search" id="bron-q" type="search" enterkeyhint="search" placeholder="' + t('Zoek een naam of maker') + '" autocomplete="off"></form>' +
     '<div class="bron-kies"><label for="bron-soort">' + t('Soort') + '<select class="search" id="bron-soort"><option value="">' + t('Alle soorten') + '</option>' + SOORTEN.map(([k, naam]) => '<option value="' + k + '"' + (k === soort ? ' selected' : '') + '>' + naam + '</option>').join('') + '</select></label>' +
     '<label for="bron-pad">' + t('Pad') + '<select class="search" id="bron-pad"><option value="">' + t('Alle paden') + '</option>' + PATHS.map((p) => '<option value="' + p.key + '"' + (p.key === pad ? ' selected' : '') + '>' + p.title + '</option>').join('') + '</select></label></div>' +
-    '<p class="note" id="bron-aantal" role="status"></p><ul class="bron-lijst" id="bron-lijst"></ul><div class="row"><button class="btn" type="button" id="bron-meer">' + icon('more') + t('Toon meer') + '</button></div>' + eigenWoorden() + '</section>';
-  const input = $<HTMLInputElement>('#bron-q'), meer = $<HTMLButtonElement>('#bron-meer');
-  const teken = (): void => {
+    '<p class="note" id="bron-aantal" role="status"></p><div id="bron-lijst"></div>' + eigenWoorden() + '</section>';
+  const input = $<HTMLInputElement>('#bron-q');
+  const teken = (begin = true): void => {
     const woorden = fold(input.value.trim()).split(/\s+/).filter(Boolean);
     const gevonden = alle.filter((b) => (!soort || b.soort === soort) && (!pad || paden.get(b.id)!.has(pad)) && woorden.every((x) => zoektekst.get(b.id)!.includes(x)));
-    $('#bron-lijst').innerHTML = gevonden.slice(0, max).map(rij).join('');
+    blader($('#bron-lijst'), 'bronnen', gevonden, (deel) => '<ul class="bron-lijst">' + deel.map(rij).join('') + '</ul>', { per: { smal: 5, midden: 8, breed: 12 }, begin });
     $('#bron-aantal').textContent = !gevonden.length ? t('Geen bron gevonden. Probeer een ander woord, of kies alle soorten en alle paden.') : gevonden.length === 1 ? t('1 bron') : gevonden.length + t(' bronnen');
-    meer.hidden = gevonden.length <= max;
   };
-  input.oninput = () => { max = STAP; teken(); };
+  input.oninput = () => { teken(); };
   $<HTMLFormElement>('[data-search]').onsubmit = (e) => { e.preventDefault(); input.blur(); };
-  $<HTMLSelectElement>('#bron-soort').onchange = (e) => { soort = (e.target as HTMLSelectElement).value as BronSoort | ''; max = STAP; teken(); };
-  $<HTMLSelectElement>('#bron-pad').onchange = (e) => { pad = (e.target as HTMLSelectElement).value; max = STAP; teken(); };
-  meer.onclick = () => {
-    const eerste = max;
-    max += STAP; teken();
-    view.querySelectorAll<HTMLElement>('#bron-lijst .bron-rij')[eerste]?.focus({ preventScroll: true });
-  };
-  teken();
+  $<HTMLSelectElement>('#bron-soort').onchange = (e) => { soort = (e.target as HTMLSelectElement).value as BronSoort | ''; teken(); };
+  $<HTMLSelectElement>('#bron-pad').onchange = (e) => { pad = (e.target as HTMLSelectElement).value; teken(); };
+  teken(false);
 }
 
 /* ================= Eén bron ================= */

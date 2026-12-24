@@ -8,7 +8,7 @@ describe('twee hoofdroutes', () => {
   it('zet Computer bouwen en het AI-pad bovenaan bij Lessen (Start toont sinds 18 dec 2026 de onderwerpen)', () => {
     expect(pages).toContain("export const MAIN_ROUTES: string[] = ['computer', 'ai'];");
     for (const key of ['computer', 'ai']) expect(PATHS.some((p) => p.key === key)).toBe(true);
-    expect(pages).toContain("pathGroups('h3', 'leren')");
+    expect(readFileSync('src/bibliotheek.ts', 'utf8')).toContain("blader(vak, 'paden', [...PATHS].sort((a, b) => Number(MAIN_ROUTES.includes(b.key)) - Number(MAIN_ROUTES.includes(a.key)))");
   });
   it('zet nergens een leeftijd in beeld op Start', () => {
     expect(pages).not.toMatch(/[Vv]anaf \d+ jaar/);

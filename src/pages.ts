@@ -190,12 +190,6 @@ export function renderQuestion(key: string): void {
 
 /** De twee hoofdroutes (keuze Rene, 13 dec 2026): Computer bouwen en het AI-pad staan groot bovenaan, de andere paden eronder. */
 export const MAIN_ROUTES: string[] = ['computer', 'ai'];
-function pathGroups(h: 'h2' | 'h3', page: 'start' | 'leren'): string {
-  return '<ul class="path-cards main-routes">' + PATHS.filter((p) => MAIN_ROUTES.includes(p.key)).map((p) => pathCard(p, page)).join('') + '</ul>' +
-    '<' + h + ' class="more-title">' + t('Meer paden') + '</' + h + '>' +
-    '<ul class="path-cards more-paths">' + PATHS.filter((p) => !MAIN_ROUTES.includes(p.key)).map((p) => pathCard(p, page)).join('') + '</ul>';
-}
-
 /** Op Start zie je de inhoud van het pad. Bij Lessen zie je ook je eigen voortgang. */
 export function pathCard(p: PathDef, page: 'start' | 'leren', begin = MAIN_ROUTES.includes(p.key)): string {
   const pr = pathProgress(C, store, p), started = page === 'leren' && pr.done + pr.started > 0;
@@ -223,7 +217,8 @@ export function statusChip(slug: string): string {
 const progressLine = (p: PathProgress): string => p.done + t(' van ') + p.total + t(' lessen klaar') + (p.built ? ' · ' + p.built + ' ' + t('echt gebouwd') : '');
 
 /** Je pad nu: hoe ver je bent en de volgende les. Staat bovenaan Lessen en Mijn voortgang. */
-function pathNowCard(): string {
+export function pathNowCard(): string {
+  if (!Object.keys(store.done).length && !Object.keys(store.at ?? {}).length) return '';
   const now = currentPath(C, store), np = pathProgress(C, store, now), next = np.next ?? { href: '#les-' + nextLesson().id, title: nextLesson().title };
   return '<section class="card stack path-now pad-' + now.key + '"><p class="kicker">' + t('Je pad nu') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
     nextUp(next.title) + '<div class="row">' + goOn(next.href, np.done || np.started ? t('Ga verder') : t('Begin')) + '<a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen') + '</a></div></section>';
@@ -234,14 +229,6 @@ function pathNowCard(): string {
  * Lessen zelf is de bibliotheek (src/bibliotheek.ts); de routes staan in de tab Routes. Herhalen, de puzzel van de dag
  * en je bouwpas staan in Mijn voortgang; Waar begin ik? en de Samenhangskaart zijn opgegaan in de onderwerpen op Start.
  */
-export function learnPaths(): string {
-  return pathNowCard() + '<section class="stack"><h2>' + t('Alle paden') + '</h2>' + pathGroups('h3', 'leren') + '</section>' +
-    '<section class="stack"><h2>' + t('Oefenen en proberen') + '</h2><ul class="tiles">' +
-    '<li><a href="#proefbord">' + uiIcon('bouwen') + '<span><b>' + t('Proefbord') + '</b><small>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</small></span></a></li>' +
-    '<li><a href="#modellenlab">' + uiIcon('voortgang') + '<span><b>' + t('Modellenlab') + '</b><small>' + t('Train een model met je eigen gegevens') + '</small></span></a></li>' +
-    '<li><a href="#samen">' + uiIcon('profiel') + '<span><b>' + t('Samen maken') + '</b><small>' + (ZONDER_DIENSTEN ? t('Uitdagingen en je eigen programma delen met een link of QR-code') : t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code')) + '</small></span></a></li></ul></section>';
-}
-
 /** Je stempels in een pad, met wat je nog moet doen voor de volgende. */
 function stampLine(p: PathDef): string {
   const r = pathStamps(C, store, p);

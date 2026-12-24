@@ -1,0 +1,25 @@
+/* Bladeren door een overzicht, en delen van een scherm als tabs (src/blader.ts). */
+.blad { scroll-margin-top: 72px; }
+.blad-knoppen { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.blad-knoppen .btn { flex: 0 1 150px; justify-content: center; }
+.blad-knoppen .btn .ic { margin: 0; }
+.blad-knoppen .btn { display: inline-flex; align-items: center; gap: 8px; }
+.blad-knoppen span { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.blad-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 4px; }
+.blad-tabs button .ic { margin-right: 0; }
+.blad-vak { margin-top: 16px; }
+@media (max-width: 599px) { .blad-tabs button { flex-direction: column; gap: 2px; min-height: 54px; font-size: .8125rem; flex: 1 1 auto; white-space: nowrap; } }
+@media (max-width: 359px) { .blad-tabs button { font-size: .68rem; padding: 0; } .blad-tabs { gap: 2px; } .blad-knoppen { gap: 6px; } }
+@media (max-width: 420px) { .blad-knoppen .btn { flex: 1 1 0; min-width: 0; padding-inline: 8px; } }
+@media (max-width: 359px) { .blad-knoppen .btn .ic { display: none; } }
+/* Paden en routes op een telefoon: twee naast elkaar, met het plaatje bovenaan. */
+@media (max-width: 599px) {
+  :is(.blad, .blad-vak) .path-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  :is(.blad, .blad-vak) .path-card { flex-direction: column; border-radius: 16px; }
+  :is(.blad, .blad-vak) .path-card-art { width: auto; height: 84px; display: grid; place-items: center; overflow: hidden; padding: 4px; border-right: 0; border-bottom: 3px solid var(--pad); }
+  :is(.blad, .blad-vak) .path-card-art > svg { width: 100%; height: 76px; }
+  :is(.blad, .blad-vak) .path-card-body { padding: 8px 10px 10px; }
+  :is(.blad, .blad-vak) .path-card-body b { font-size: .9375rem; overflow-wrap: break-word; }
+  :is(.blad, .blad-vak) :is(.path-card-body > small, .path-card-go, .route-cards .tip) { display: none; }
+  :is(.blad, .blad-vak) .path-card-meta { padding-top: 2px; font-size: .8125rem; }
+}
