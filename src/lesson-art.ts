@@ -408,10 +408,10 @@ const AI: Record<string, Art[]> = {
       '<path d="M20 100L80 60" class="w thick"/>' + tx(98, 70, '+', 'mid big') + '<path d="M110 100L170 40" class="w thick"/>' + tx(186, 70, '=', 'mid big') + '<path d="M200 100L230 30" class="w thick"/>'],
   ],
   'ai-terugrekenen': [
-    [['De uitgang zegt 1, het moest 3 zijn. Welk gewicht had de schuld?', 'The output says 1, it should have been 3. Which weight was to blame?'],
-      ['x', 'h', 'y'].map((n, i) => '<circle cx="' + (30 + i * 80) + '" cy="60" r="18" class="neuron"/>' + tx(30 + i * 80, 66, n, 'mid small')).join('') + tx(70, 50, 'w1', 'mid tiny') + tx(150, 50, 'w2', 'mid tiny') + '<path d="M48 60H92M128 60H172" class="w"/>' + tx(210, 100, '1 ≠ 3', 'mid tiny bad') + tx(110, 100, '?', 'mid big bad')],
+    [['De uitgang zegt 6, het moest 4 zijn. Welk gewicht had de schuld?', 'The output says 6, it should have been 4. Which weight was to blame?'],
+      ['x', 'h', 'y'].map((n, i) => '<circle cx="' + (30 + i * 80) + '" cy="60" r="18" class="neuron"/>' + tx(30 + i * 80, 66, n, 'mid small')).join('') + tx(70, 50, 'a = 2', 'mid tiny') + tx(150, 50, 'b = 3', 'mid tiny') + '<path d="M48 60H92M128 60H172" class="w"/>' + tx(210, 100, '6 ≠ 4', 'mid tiny bad') + tx(110, 100, '?', 'mid big bad')],
     [['Terugrekenen loopt van de fout aan de uitgang achteruit, en vermenigvuldigt onderweg.', 'Working backwards runs from the mistake at the output backwards, multiplying along the way.'],
-      ['x', 'h', 'y'].map((n, i) => '<circle cx="' + (30 + i * 80) + '" cy="50" r="18" class="neuron"/>' + tx(30 + i * 80, 56, n, 'mid small')).join('') + '<path d="M48 50H92M128 50H172" class="w"/>' + '<path d="M200 90H40" class="arrow"/>' + tx(150, 106, '× w2', 'mid tiny') + tx(70, 106, '× x', 'mid tiny') + tx(214, 94, '!', 'mid bad')],
+      ['x', 'h', 'y'].map((n, i) => '<circle cx="' + (30 + i * 80) + '" cy="50" r="18" class="neuron"/>' + tx(30 + i * 80, 56, n, 'mid small')).join('') + '<path d="M48 50H92M128 50H172" class="w"/>' + '<path d="M200 90H40" class="arrow"/>' + tx(150, 106, '× b', 'mid tiny') + tx(70, 106, '× x', 'mid tiny') + tx(214, 94, '!', 'mid bad')],
     [['Daarna zet elk gewicht een stapje bergaf, en begint het opnieuw.', 'Then every weight takes a step downhill, and it starts again.'],
       '<path d="M120 20a40 40 0 1 1-1 0" class="w thick"/><path d="M114 14l8 6-8 6" class="arrow"/>' + tx(120, 46, L('vooruit', 'forward'), 'mid tiny') + tx(120, 64, L('fout', 'mistake'), 'mid tiny') + tx(120, 82, L('terug', 'back'), 'mid tiny') + tx(120, 100, L('stapje', 'step'), 'mid tiny')],
   ],

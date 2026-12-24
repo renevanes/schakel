@@ -54,12 +54,16 @@ export const TERM_WORDS: Record<string, { nl: string[]; en: string[] }> = {
  */
 export const NOT_TERMS: { nl: string[]; en: string[] } = {
   nl: [
+    'zoeken in een bibliotheek', 'Denk aan een bibliotheek', 'weg of een bibliotheek', 'naar de bibliotheek', 'hulp van de bibliotheek', 'hulp voor de bibliotheek', 'déze bibliotheek', 'pagina’s van de bibliotheek',
+    'Stel: een bibliotheek', 'Kennis uit een bibliotheek', 'computer in de bibliotheek', 'bibliotheek of makerplaats', 'Zo deed een bibliotheek',
     'Mark I Perceptron', 'spoel je', 'spoel dan', 'te spoelen', 'naar spoelen', 'heet een relais',
     'trekken gewichten', 'som van de gewichten', 'tel de gewichten op van', 'binaire gewichten', 'navigatie werkt de gewichten', 'gewichten tillen', 'de drie gewichten stel',
     'verlaagt de bias', 'gemengde precisie', 'lage precisie', 'hogere precisie', 'dubbele precisie', 'meer precisie', 'effectieve precisie', 'precisie halen',
     'congruente generator', 'random generator', 'vaak containers', 'tientallen containers',
     'op basis van', 'aan de basis', 'een basis', 'als basis', 'korte basis', 'basis voor', 'basis hoog', 'eén basis, veel', 'de basis van call', 'basis daarvan', 'de basis vormen', 'de basis van DVFS', 'de basis van rekenen', 'basis van het geïntegreerde', 'Z-basis', 'in basis b', 'de basis van JPEG', 'blijft de basis', 'vakkennis de basis', 'met de basis. Zet', 'koppel alle', 'bal stuitert', 'smalle gesloten lus', 'nieuwe generatie', 'generatie chips', 'plaat van glasvezel', 'glasvezel met epoxy', 'gratis training', 'bestand tegen', 'bestand zijn', 'context switch', 'context switches'],
   en: [
+    'searching in a library', 'Think of a library', 'road or a library', 'to the library', 'the library’s', 'for the library', 'particular library', 'Suppose a library', 'Knowledge from a library',
+    'library computer', 'library or makerspace',
     'Mark I Perceptron', 'weights at the masts', 'sum of the weights', 'up the weights of the bits', 'binary weights', 'updates the weights with live', 'lifting weights', 'tune the three weights',
     'reduces the bias', 'mixed precision', 'low precision', 'higher precision', 'double precision', 'more precision', 'effective precision', 'digits of precision', 'text precision', 'precision potentiometers', 'precision circuits', 'precision from speed', 'active recall',
     'through a relay', 'separate relay', 'relays on mains', 'via a relay', 'relay attack', 'relay address', 'NTLM relay', 'called a relay', 'relay satellites', 'relay satellite',
