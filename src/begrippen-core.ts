@@ -181,7 +181,11 @@ export interface SearchItem {
   kind: HitKind; key: string; title: string; sub: string; href: string; words: string; body: string;
   /** Andere schrijfwijzen, elk apart: NOR-poort, NOF-poort, NOR. */
   forms?: string[];
+  /** Woorden die wel meezoeken maar niet onder de treffer staan, zoals de begrippen van een les. */
+  extra?: string;
 }
+/** Een les uit de bibliotheek zoals het zoeken hem nodig heeft (LibItem uit bibliotheek-index.ts past hierop). */
+export interface ZoekLes { slug: string; href: string; title: string; goal: string; pathTitle: string; chapter: string }
 export interface Hit extends SearchItem {
   score: number;
   /** Exact (ook meervoud of vervoeging), op het begin van een woord, of vergevend (een tikfout). */
@@ -193,10 +197,19 @@ export interface Hit extends SearchItem {
 /** Kleine letters, zonder accenten, zodat "bèta" ook "beta" vindt. */
 export const fold = (s: string): string => foldText(plainText(s));
 
-export function searchItems(content: Content, modules: TheoryModule[], lang: Lang): SearchItem[] {
+export function searchItems(content: Content, modules: TheoryModule[], lang: Lang, lessen: readonly ZoekLes[], kijkTerms: Readonly<Record<string, string[]>>): SearchItem[] {
   const items: SearchItem[] = [];
   for (const [id, g] of Object.entries(content.glossary)) items.push({ kind: 'begrip', key: id, title: g.t, sub: g.kid ?? '', href: '#begrip-' + id, words: [g.t, g.kid ?? '', ...(TERM_WORDS[id]?.[lang] ?? [])].join(' '), forms: TERM_WORDS[id]?.[lang] ?? [], body: g.s + ' ' + g.x });
-  for (const L of pathLessons(content)) items.push({ kind: 'les', key: L.slug, title: L.title, sub: L.tech, href: '#les-' + L.id, words: L.title + ' ' + L.tech, body: lessonText(L, lang) });
+  const bouw = pathLessons(content), gehad = new Set(bouw.map((L) => L.slug));
+  for (const L of bouw) items.push({ kind: 'les', key: L.slug, title: L.title, sub: L.tech, href: '#les-' + L.id, words: L.title + ' ' + L.tech, body: lessonText(L, lang) });
+  /* Alle andere lessen: de kijklessen, de codelessen en de lessen van organisaties. Hun kaarten laden pas in de les, dus hier zoeken titel, doel, plek en begrippen mee. */
+  for (const l of lessen) {
+    if (gehad.has(l.slug)) continue;
+    gehad.add(l.slug);
+    const terms = (kijkTerms[l.slug]?.[lang === 'en' ? 3 : 0] ?? '').split(' ').filter((id) => content.glossary[id]);
+    items.push({ kind: 'les', key: l.slug, title: l.title, sub: l.pathTitle, href: l.href, words: l.title, body: l.goal,
+      extra: [l.pathTitle, l.chapter, ...terms.map((id) => content.glossary[id].t)].join(' ') });
+  }
   for (const m of modules) items.push({ kind: 'theorie', key: m.slug, title: m.title, sub: m.sub, href: '#theorie-' + m.slug, words: m.title + ' ' + m.sub, body: moduleText(m) });
   for (const [id, p] of Object.entries(content.parts)) items.push({ kind: 'onderdeel', key: id, title: p.name, sub: p.spec ?? '', href: '#bestellen-' + id, words: p.name, body: p.what + ' ' + (p.note ?? '') });
   return items;
@@ -207,7 +220,7 @@ const indexes = new WeakMap<SearchItem[], Partial<Record<Lang, SearchIndex<Searc
 export function searchIndexOf(items: SearchItem[], lang: Lang = 'nl'): SearchIndex<SearchItem> {
   const per = indexes.get(items) ?? {};
   indexes.set(items, per);
-  return (per[lang] ??= buildSearchIndex(items, (it) => ({ titles: [it.title, ...(it.kind === 'begrip' && it.sub ? [it.sub] : [])], names: it.forms ?? [it.words, it.sub], body: it.body }), lang));
+  return (per[lang] ??= buildSearchIndex(items, (it) => ({ titles: [it.title, ...(it.kind === 'begrip' && it.sub ? [it.sub] : [])], names: it.forms ?? (it.extra === undefined ? [it.words, it.sub] : []), body: it.extra ? it.body + ' ' + it.extra : it.body }), lang));
 }
 
 /**

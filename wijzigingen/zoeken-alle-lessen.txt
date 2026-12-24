@@ -1,0 +1,1 @@
+De zoekknop bovenaan vindt nu alle lessen. Eerst zocht hij alleen in de bouwlessen, zodat je bijvoorbeeld De magnetron niet vond.
