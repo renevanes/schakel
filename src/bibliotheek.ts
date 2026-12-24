@@ -160,7 +160,7 @@ export function renderLearn(): void {
     if (s.tab !== 'lessen') {
       const paden = s.tab === 'paden';
       panel.innerHTML = (paden ? pathNowCard() : '') + '<p class="sec-lead">' + (paden ? t('Een pad begint bij het begin en bouwt les voor les op.') : t('Een route combineert lessen uit meerdere paden rond één vraag. Afgeronde lessen tellen meteen mee.')) + '</p><div></div>';
-      const vak = panel.querySelector<HTMLElement>(':scope > div')!, per = { smal: 6, midden: 6, breed: 8 };
+      const vak = panel.querySelector<HTMLElement>(':scope > div')!, per = { smal: 6, midden: 6, breed: 9 };
       if (paden) blader(vak, 'paden', [...PATHS].sort((a, b) => Number(MAIN_ROUTES.includes(b.key)) - Number(MAIN_ROUTES.includes(a.key))), (deel) => '<ul class="path-cards more-paths">' + deel.map((p) => pathCard(p, 'leren')).join('') + '</ul>', { per });
       else blader(vak, 'routes', LEER_ROUTES, (deel) => '<ul class="path-cards route-cards">' + deel.map(routeCard).join('') + '</ul>', { per });
       return;

@@ -49,13 +49,13 @@ export function renderOntdekken(): void {
     { id: 'vragen', naam: t('Vragen'), icoon: 'question', vul: (el) => {
       el.innerHTML = '<label class="od-kies"><span>' + t('Onderwerp') + '</span><select class="search" id="od-onderwerp"><option value="">' + t('Alles door elkaar') + '</option>' +
         ONDERWERPEN.map((o) => '<option value="' + o.key + '"' + (o.key === onderwerp ? ' selected' : '') + '>' + wd(o.title) + '</option>').join('') + '</select></label>' +
-        '<div id="od-vragen" aria-live="polite"></div><div class="row"><button class="btn" type="button" id="od-meer">' + icon('again') + t('Andere vragen') + '</button></div>';
+        '<div id="od-vragen" aria-live="polite"></div><div class="blad-knoppen"><button class="btn od-knop" type="button" id="od-meer">' + icon('again') + t('Andere vragen') + '</button></div>';
       tekenVragen();
       $<HTMLSelectElement>('#od-onderwerp').onchange = (e) => { onderwerp = (e.target as HTMLSelectElement).value as OnderwerpKey | ''; gezien = new Set(); nieuweVragen(); tekenVragen(); };
     } },
     { id: 'plekken', naam: t('Om je heen'), icoon: 'eye', vul: (el) => { el.innerHTML = '<p class="sec-lead">' + t('Kies een plek en tik op iets wat je kent.') + '</p><ul class="plek-tegels">' + PLEKKEN.map(plekTegel).join('') + '</ul>'; } },
     { id: 'verras', naam: t('Verras me'), icoon: 'star', vul: (el) => {
-      el.innerHTML = '<p class="sec-lead">' + t('Een les die je nog niet deed, uit alle onderwerpen.') + '</p><div id="od-les" class="od-les" aria-live="polite"></div><div class="row"><button class="btn primary" type="button" id="od-verras">' + icon('again') + t('Nog een les') + '</button></div>';
+      el.innerHTML = '<p class="sec-lead">' + t('Een les die je nog niet deed, uit alle onderwerpen.') + '</p><div id="od-les" class="od-les" aria-live="polite"></div><div class="blad-knoppen"><button class="btn primary od-knop" type="button" id="od-verras">' + icon('again') + t('Nog een les') + '</button></div>';
       tekenLes();
     } },
     { id: 'proberen', naam: t('Proberen'), icoon: 'wrench', vul: (el) => {

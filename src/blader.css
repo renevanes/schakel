@@ -4,14 +4,22 @@
 .blad-knoppen .btn { flex: 0 1 150px; justify-content: center; }
 .blad-knoppen .btn .ic { margin: 0; }
 .blad-knoppen .btn { display: inline-flex; align-items: center; gap: 8px; }
-.blad-knoppen span { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.blad-knoppen [role="status"] { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .blad-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 4px; }
 .blad-tabs button .ic { margin-right: 0; }
 .blad-vak { margin-top: 16px; }
 @media (max-width: 599px) { .blad-tabs button { flex-direction: column; gap: 2px; min-height: 54px; font-size: .8125rem; flex: 1 1 auto; white-space: nowrap; } }
 @media (max-width: 359px) { .blad-tabs button { font-size: .68rem; padding: 0; } .blad-tabs { gap: 2px; } .blad-knoppen { gap: 6px; } }
 @media (max-width: 420px) { .blad-knoppen .btn { flex: 1 1 0; min-width: 0; padding-inline: 8px; } }
-@media (max-width: 359px) { .blad-knoppen .btn .ic { display: none; } }
+/* Sam zweeft rechtsonder. De knoppen om te bladeren staan ernaast, zodat er geen leeg vlak onder hoeft (Rene, 24 dec 2026). */
+@media (max-width: 1399px) {
+  body.has-buddy:has(.blad-knoppen) { padding-bottom: calc(var(--dock-h, 90px) + 12px); }
+  body.has-buddy .blad-knoppen { min-height: 48px; margin-right: 54px; }
+}
+@media (min-width: 1000px) and (max-width: 1399px) { body.has-buddy main:not(.broad) .blad-knoppen { margin-right: 0; } }
+@media (min-width: 1240px) and (max-width: 1399px) { body.has-buddy .blad-knoppen { min-height: 58px; } body.has-buddy main.broad .blad-knoppen { margin-right: 0; } }
+@media (min-width: 350px) and (max-width: 420px) { .blad-knoppen .btn .ic { display: none; } }
+@media (max-width: 349px) { .blad-naam { display: none; } }
 /* Paden en routes op een telefoon: twee naast elkaar, met het plaatje bovenaan. */
 @media (max-width: 599px) {
   :is(.blad, .blad-vak) .path-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -23,3 +31,4 @@
   :is(.blad, .blad-vak) :is(.path-card-body > small, .path-card-go, .route-cards .tip) { display: none; }
   :is(.blad, .blad-vak) .path-card-meta { padding-top: 2px; font-size: .8125rem; }
 }
+#gmore:empty { display: none; }

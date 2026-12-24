@@ -27,7 +27,7 @@ const perBlad = (p: Per): number => (matchMedia('(min-width: 1000px)').matches ?
 export function blader<T>(host: HTMLElement, key: string, lijst: readonly T[], teken: (deel: T[]) => string, { per = VAKJES, begin = false }: { per?: Per; begin?: boolean } = {}): void {
   const n = perBlad(per), bladen = Math.max(1, Math.ceil(lijst.length / n));
   if (begin) zetStand(key, 0);
-  const knop = (stap: number, naam: string, ico: string): string => '<button type="button" class="btn" data-blad="' + stap + '">' + (stap < 0 ? icon(ico) + naam : naam + icon(ico)) + '</button>';
+  const knop = (stap: number, naam: string, ico: string): string => '<button type="button" class="btn" data-blad="' + stap + '" aria-label="' + naam + '">' + (stap < 0 ? icon(ico) : '') + '<span class="blad-naam">' + naam + '</span>' + (stap < 0 ? '' : icon(ico)) + '</button>';
   host.innerHTML = '<div class="blad"></div>' + (bladen > 1 ? '<nav class="blad-knoppen" aria-label="' + t('Bladeren') + '">' + knop(-1, t('Vorige'), 'back') + '<span role="status"></span>' + knop(1, t('Volgende'), 'next') + '</nav>' : '');
   const blad = host.querySelector<HTMLElement>('.blad')!;
   let hoogste = 0;
@@ -35,7 +35,7 @@ export function blader<T>(host: HTMLElement, key: string, lijst: readonly T[], t
     const nr = Math.min(bladen - 1, Math.max(0, standVan(key, 0)));
     blad.innerHTML = teken(lijst.slice(nr * n, (nr + 1) * n));
     if (bladen > 1) {
-      host.querySelector('.blad-knoppen span')!.textContent = nr + 1 + t(' van ') + bladen;
+      host.querySelector('.blad-knoppen [role="status"]')!.textContent = nr + 1 + t(' van ') + bladen;
       host.querySelector<HTMLButtonElement>('[data-blad="-1"]')!.disabled = nr === 0;
       host.querySelector<HTMLButtonElement>('[data-blad="1"]')!.disabled = nr === bladen - 1;
       /* De knoppen blijven op hun plek, ook als een bladzijde korter is. */
