@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.134",
+    "date": "2026-12-24",
+    "changes": [
+      "Bij Lessen staan de lessen per hoofdstuk bij elkaar, met de vraag van het hoofdstuk erboven.",
+      "Bij Lessen zie je eerst alleen het filter Onderwerp; de andere filters staan achter Meer filters.",
+      "Een onderwerp toont nu eerst alle hoofdstukken erover, en daarna de paden en routes.",
+      "Je kunt meteen bovenaan Start zoeken.",
+      "Alles over AI is op een telefoon korter: zes kleine tegels in plaats van zes brede kaarten."
+    ]
+  },
+  {
     "version": "1.133",
     "date": "2026-12-24",
     "changes": [

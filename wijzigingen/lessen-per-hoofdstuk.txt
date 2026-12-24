@@ -1,3 +1,0 @@
-Bij Lessen staan de lessen per hoofdstuk bij elkaar, met de vraag van het hoofdstuk erboven.
-Bij Lessen zie je eerst alleen het filter Onderwerp; de andere filters staan achter Meer filters.
-Een onderwerp toont nu eerst alle hoofdstukken erover, en daarna de paden en routes.
