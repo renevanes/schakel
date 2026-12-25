@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.150",
+    "date": "2026-12-25",
+    "changes": [
+      "De nieuwe lessen over de vorm en de maat van een netwerk leggen het voorbeeld met de planten nu uit voordat ze ermee rekenen, en de schrijfwijze 2-1-1 ook.",
+      "Bij de formules voor luchtweerstand en voor een lens staat nu wat elke letter betekent.",
+      "Verkeerde feiten zijn hersteld, zoals hoeveel velden het oefenbord bij Breder of dieper heeft en van hoe ver een munt precies de maan bedekt.",
+      "In het Engels staat bij het oefenen van een model nu during practice, omdat in practice iets anders betekent."
+    ]
+  },
+  {
     "version": "1.149",
     "date": "2026-12-24",
     "changes": [
