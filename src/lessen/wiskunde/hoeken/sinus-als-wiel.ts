@@ -69,10 +69,10 @@ export default les({
     {
       q: ["Een figuur in een spel loopt schuin, 10 opzij en 10 omhoog per tel. Wat klopt er?", "A character in a game walks diagonally, 10 sideways and 10 up per tick. What is true?"],
       opts: [
-        ["Hij gaat sneller dan rechtdoor met 10", "He goes faster than straight ahead at 10"],
-        ["Hij gaat precies even snel als rechtdoor", "He goes exactly as fast as straight ahead"],
-        ["Hij gaat langzamer dan rechtdoor met 10", "He goes more slowly than straight ahead at 10"],
-        ["Hij staat stil, want de stappen heffen elkaar op", "He stands still, because the steps cancel out"]
+        ["Hij gaat sneller dan rechtdoor met 10", "It goes faster than straight ahead at 10"],
+        ["Hij gaat precies even snel als rechtdoor", "It goes exactly as fast as straight ahead"],
+        ["Hij gaat langzamer dan rechtdoor met 10", "It goes more slowly than straight ahead at 10"],
+        ["Hij staat stil, want de stappen heffen elkaar op", "It stands still, because the steps cancel out"]
       ],
       a: 0,
       why: ["De schuine afstand is de wortel van 200, dus ruim 14.", "The slanted distance is the square root of 200, so over 14."]

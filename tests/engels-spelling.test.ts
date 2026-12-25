@@ -38,6 +38,10 @@ const str = (n: Node | undefined): string | null =>
 /** Alleen zinnen: geen code, CSS of adressen. */
 const zin = (s: string) => /\s/.test(s) && !/[{};=]|var\(|https?:|<\w/.test(s);
 
+/** "Bij het oefenen" is during practice; "in practice" betekent in de praktijk. Met hoofdletter is het een lesnaam (nalezen 25 dec 2026). */
+const oefenFout = (nl: string | null, en: string | null) =>
+  !!nl && !!en && /\bbij (het )?oefenen\b/i.test(nl) && !/\bpraktijk\b/i.test(nl) && /\b[Ii]n practice\b/.test(en);
+
 describe('Engelse spelling', () => {
   it('gebruikt Britse spelling, SAVE en ÷', () => {
     const fout: string[] = [];
@@ -54,11 +58,16 @@ describe('Engelse spelling', () => {
         const node = n as Node;
         if (en) {
           // In en-ui zijn de sleutels Nederlands; kijk alleen naar waarden en losse tekst.
-          if (node.type === 'Property') { walk(node.value); return; }
+          if (node.type === 'Property') {
+            const w = str(node.value as Node);
+            if (oefenFout(str(node.key as Node), w)) fout.push(`${f}: during practice (bij het oefenen): ${w!.slice(0, 80)}`);
+            walk(node.value); return;
+          }
           check(f, str(node));
         } else if (node.type === 'ArrayExpression' && (node.elements as Node[]).length === 2) {
           const [a, b] = (node.elements as Node[]).map(str);
           if (a && b) check(f, b);
+          if (oefenFout(a, b)) fout.push(`${f}: during practice (bij het oefenen): ${b!.slice(0, 80)}`);
         } else if (node.type === 'Property' && (node.key as Node)?.type === 'Identifier' && (node.key as { name: string }).name === 'en') {
           const walkEn = (m: unknown): void => {
             if (!m || typeof m !== 'object') return;

@@ -18,7 +18,7 @@ export const taalmodelGetallen = (lagen: number, breedte: number, woorden = 5025
 const deel = (net: Net, d: readonly Sample[]): number => d.filter((s) => (predict(net, s.x)[0] >= 0.5 ? 1 : 0) === s.t[0]).length / d.length;
 export const deelGoed = deel;
 
-/** Een schaakbord van vier velden: de kleur wisselt in beide richtingen. */
+/** Een schaakbord van vier keer vier velden: de kleur wisselt in beide richtingen. */
 export const bordKleur = (x: number, y: number): number => (Math.sin(x * 4.5) * Math.sin(y * 4.5) > 0 ? 1 : 0);
 const bord = (zaad: number, n: number): Sample[] => { const r = rng(zaad); return Array.from({ length: n }, () => { const x = r() * 2 - 1, y = r() * 2 - 1; return { x: [x, y], t: [bordKleur(x, y)] }; }); };
 export const BORD_OEFEN = bord(1, 120), BORD_TOETS = bord(77, 300);

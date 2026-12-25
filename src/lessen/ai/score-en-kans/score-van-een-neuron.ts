@@ -75,7 +75,7 @@ export default les({
     {
       q: ["Je maakt de beginwaarde van een spamfilter lager, van −3 naar −6. Wat gebeurt er?", "You lower the start value of a spam filter from −3 to −6. What happens?"],
       opts: [
-        ["Elke mail krijgt een hogere score", "Every mail gets a higher score"],
+        ["Elke mail krijgt een hogere score", "Every email gets a higher score"],
         ["Alleen mails met links veranderen van score", "Only emails with links change their score"],
         ["Er komen minder mails boven nul", "Fewer emails get above zero"],
         ["De gewichten worden vanzelf ook lager", "The weights become lower by themselves too"]
