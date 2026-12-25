@@ -20,7 +20,7 @@ export default les({
     },
     {
       kop: ["Tekst: ieder woord kijkt rond", "Text: every word looks around"],
-      tekst: ["Een zin is geen foto. Een woord kan horen bij een ander woord dat tien plekken terug staat. Daarom laat een taalmodel elk woord naar alle eerdere woorden kijken en zelf bepalen welke belangrijk zijn. Dat heet aandacht. Ook hier zijn de gewichten gedeeld: het eerste woord en het duizendste woord gaan door dezelfde tabellen. Zo kan de tekst zo lang worden als je wilt.", "A sentence is not a photo. A word can belong to another word that is ten places back. That is why a language model lets every word look at all earlier words and decide for itself which ones matter. That is called attention. Here too the weights are shared: the first word and the thousandth word go through the same tables. That way the text can be as long as you like."],
+      tekst: ["Een zin is geen foto. Een woord kan horen bij een ander woord dat tien plekken terug staat. Daarom laat een taalmodel elk woord naar alle eerdere woorden kijken en zelf bepalen welke belangrijk zijn. Dat heet aandacht. Ook hier zijn de gewichten gedeeld: het eerste woord en het duizendste woord gaan door dezelfde tabellen. Zo past dezelfde bouw op een korte én op een lange zin.", "A sentence is not a photo. A word can belong to another word that is ten places back. That is why a language model lets every word look at all earlier words and decide for itself which ones matter. That is called attention. Here too the weights are shared: the first word and the thousandth word go through the same tables. That way the same build fits a short sentence and a long one."],
       bouwer: ["Deze architectuur heet transformer. Als maker kies je hoeveel blokken je stapelt, hoe lang het rijtje getallen per woord is en hoeveel aandachtskoppen er per blok zijn. Een langere tekst kost meer rekenwerk, maar geen extra gewichten in de blokken.", "This architecture is called a transformer. As a maker you choose how many blocks you stack, how long the row of numbers per word is and how many attention heads there are per block. A longer text costs more computing work, but no extra weights in the blocks."],
       maker: ["Per blok: vier tabellen van d × d voor vraag, sleutel, waarde en uitgang. Het aantal koppen deelt d op, dus het verandert het aantal parameters niet: h koppen van d/h samen blijven d. Het rekenwerk van aandacht groeit met n² bij n stukjes tekst.", "Per block: four tables of d × d for query, key, value and output. The number of heads divides d, so it does not change the number of parameters: h heads of d/h together remain d. The computing work of attention grows with n² for n pieces of text."]
     },
@@ -50,7 +50,7 @@ export default les({
         ["Het gebruikt overal dezelfde gewichten", "It uses the same weights everywhere"],
         ["Het bekijkt maar één hoek van de hele foto", "It looks at only one corner of the whole photo"],
         ["Het gooit de kleuren eerst helemaal weg", "It throws the colours away completely first"],
-        ["Het slaat elke tweede foto over bij het oefenen", "It skips every second photo in practice"]
+        ["Het slaat elke tweede foto over bij het oefenen", "It skips every second photo during practice"]
       ],
       a: 0,
       why: ["Een venster van 3 bij 3 heeft per kleur 9 gewichten. Die gaan de hele foto over.", "A window of 3 by 3 has 9 weights per colour. Those go across the whole photo."]
