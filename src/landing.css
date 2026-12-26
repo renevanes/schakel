@@ -178,8 +178,22 @@
 @media (max-width: 1099px) { .head-niveau-vraag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 /* Op een smal scherm passen de knoppen niet naast de rest: dan vullen ze de kop tot je weer boven bent. */
 @media (max-width: 859px) {
-  .head.met-niveaus .top > :not(.head-niveaus) { display: none; }
+  .head.met-niveaus:not(.niveau-vast) .top > :not(.head-niveaus) { display: none; }
   .head-niveaus .sq-niveau-rij { flex: 1; max-width: 480px; }
+  /* Op de andere pagina's staat de rest van de kop er altijd bij. Daar is de keuze één knopje met een menu, op de plek van de versie. */
+  .head.niveau-vast .head-niveaus { flex: none; margin-left: auto; }
+  .head.niveau-vast .head-search { margin-left: 0; }
+  .head.niveau-vast :is(.sq-niveau-rij, .head-version) { display: none; }
+  .head.niveau-vast.titled .head-title { display: block; }
+}
+.head-niveaus .level-switch { margin: 0; }
+.head-niveaus .level-btn { min-height: 34px; padding: 0 10px; background: transparent; }
+.head-niveaus .level-menu button[aria-pressed="true"] { border-color: var(--brand); background: var(--hl-soft); }
+@media (max-width: 420px) { .head-niveaus .level-btn { width: 34px; padding: 0; } }
+@media (min-width: 860px) {
+  .head-niveaus .level-switch { display: none; }
+  /* Dezelfde brede kop op elke pagina met de keuze, ook als de pagina zelf smal is. */
+  body:has(.head.niveau-vast) .top { max-width: 1120px; }
 }
 .sq-uitleg { display: grid; line-height: 1.4; }
 .sq-uitleg > span { grid-area: 1 / 1; visibility: hidden; }

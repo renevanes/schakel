@@ -2433,6 +2433,7 @@ export const ui: Record<string, string> = {
   "Technisch": "Technical",
   "Alles in gewone woorden. Het vakwoord komt pas als je het snapt.": "Everything in plain words. The technical word only comes once you get it.",
   "Uitleg: ": "Explanation: ",
+  "Dit geldt voor alle lessen en tekeningen.": "This applies to all lessons and drawings.",
   "Tik om te wisselen.": "Tap to switch.",
   "Hoe wil je de uitleg?": "How would you like it explained?",
   "Wissel zo vaak als je wilt. Deze les onthoudt je keuze.": "Switch as often as you like. This lesson remembers your choice.",

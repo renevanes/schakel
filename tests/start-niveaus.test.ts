@@ -4,8 +4,8 @@ import { nl } from '../src/content/nl';
 import { START_UITLEG } from '../src/content/startvragen-uitleg';
 import { START_QUESTIONS } from '../src/content/startvragen';
 import { lang } from '../src/i18n';
-import { LEVELS } from '../src/levels';
-import { headNiveaus, RONDE, rondeVan, startQuestions } from '../src/start-questions';
+import { headNiveaus, LEVELS } from '../src/levels';
+import { RONDE, rondeVan, startQuestions } from '../src/start-questions';
 
 /* Keuze Rene, 26 dec 2026: Start laat zien dat Schakel op drie niveaus uitlegt, met knoppen boven de grote vraag. */
 describe('Niveaus op Start', () => {
@@ -44,6 +44,14 @@ describe('Niveaus op Start', () => {
     expect(headNiveaus()).not.toContain('aria-pressed="true"');
     expect(headNiveaus('maker')).toContain('data-head-niveau="maker" aria-pressed="true"');
     expect(readFileSync('index.html', 'utf8')).toContain('id="head-niveaus"');
+  });
+
+  it('heeft op de andere pagina\'s ook een menu voor een smal scherm, en niet in de les of bij Bestellen', () => {
+    expect(headNiveaus('bouwer', true).match(/data-head-niveau="bouwer" aria-pressed="true"/g)).toHaveLength(2);
+    expect(headNiveaus(undefined, true)).not.toContain('aria-pressed="true"');
+    const met = new RegExp(/const MET_NIVEAU = \/(.+)\/;/.exec(readFileSync('src/main.ts', 'utf8'))![1]);
+    for (const h of ['#vragen', '#vraag-chat', '#onderwerp-ai', '#routes', '#route-ai', '#leren', '#pad-computer', '#pad-computer/11', '#ontdekken', '#plek-keuken', '#begrippen', '#begrip-bit', '#zoeken']) expect(met.test(h), h).toBe(true);
+    for (const h of ['', '#start', '#bestellen', '#meer', '#les-1', '#ai-een-taalmodel', '#niveau', '#over-computer']) expect(met.test(h), h).toBe(false);
   });
 
   it('bewaart de keuze voor heel Schakel en staat niet in het overzicht van alle vragen', () => {
