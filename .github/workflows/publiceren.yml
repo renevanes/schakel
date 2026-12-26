@@ -50,7 +50,8 @@ jobs:
           node scripts/versie.mjs ${{ inputs.major && '--major' || '' }}
           nieuw=$(node -p "require('./changelog.json')[0].version")
           echo "versie=$nieuw" >> "$GITHUB_OUTPUT"
-          if [ "$oud" != "$nieuw" ]; then echo "nieuw=ja" >> "$GITHUB_OUTPUT"; fi
+          # Elke les die veranderde krijgt ook een eigen nieuwe versie (versies/, zie src/les-versies-core.ts).
+          if [ "$oud" != "$nieuw" ]; then node scripts/les-versies.mjs; echo "nieuw=ja" >> "$GITHUB_OUTPUT"; fi
 
       # Reacties via giscus: zoek de categorieën van GitHub Discussions op (zie vite.config.ts en CONTRIBUTING.md).
       # Staat Discussions nog uit, dan bouwt de site gewoon, zonder het knopje Reageer.
@@ -123,7 +124,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A changelog.json package.json package-lock.json wijzigingen
+          git add -A changelog.json package.json package-lock.json wijzigingen versies
           if [ -d app ]; then git add -A app; fi
           git commit -m "Versie $V"
           git pull --rebase origin main

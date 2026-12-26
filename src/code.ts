@@ -1,5 +1,5 @@
 import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links';
-import { lesBronnen } from './bronnen-link';
+import { lesVoet } from './les-versies-link';
 import { alsoInNote } from './komt-ook-voor';
 import { klaarScreen } from './klaar';
 import { verderKijken } from './verder-kijken';
@@ -501,7 +501,7 @@ export function renderCodeLesson(slug: string): void {
       extra: (solved && !quiz.length ? '' : viewSummary(L.slug, [
         { label: t('Uitleg'), keys: ['uitleg'] }, { label: t('Programmeren'), keys: ['probeer'] },
         { label: t('Klaar'), keys: ['extra'] },
-      ], quiz.length ? questionCounts(questionBank, quiz) : undefined, hrefFor(CODE_PHASES.indexOf('extra')))) + lesBronnen(L.slug),
+      ], quiz.length ? questionCounts(questionBank, quiz) : undefined, hrefFor(CODE_PHASES.indexOf('extra')))) + lesVoet(L.slug),
     }) + '</div>' +
     '<div class="stack code-phase" data-phase="uitleg" hidden><h2>' + t('Wat je maakt') + '</h2>' + linkTerms('<p>' + w(L.what) + '</p>') + '<div data-lv-uitleg>' + uitlegLearn() + '</div>' +
       preview + '<div class="card stack"><h2>' + icon('wrench') + t('De opdracht') + '</h2>' + stepList(false) + '</div></div>' +
