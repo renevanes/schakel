@@ -8,7 +8,7 @@ describe('Start volgens het advies (Rene, 17 dec 2026)', () => {
   /* Sinds 18 dec 2026 (plan startscherm): de carrousel blijft (Rene), daarna de onderwerpen en de seinlamp. Sinds 20 dec 2026
      (plan Schakel 1.0 fase 2) staan de routes voor het werk bij de andere routes, niet in een eigen rij op Start. */
   it('heeft de carrousel, dan de onderwerpen en de seinlamp, en geen uitdaging, rij voor het werk of lijst met routes', () => {
-    const order = ['startQuestions(C)', 'onderwerpTegels()', 'class="try-now"', 'parents-line'].map((x) => home.indexOf(x));
+    const order = ['startQuestions(C,', 'onderwerpTegels()', 'class="try-now"', 'parents-line'].map((x) => home.indexOf(x));
     expect(order.every((x) => x > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(home).not.toMatch(/routeSection|how2|grid2|monthCard|pathGroups|werkRij/);

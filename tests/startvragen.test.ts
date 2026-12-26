@@ -32,7 +32,8 @@ describe('Startvragen in beeld', () => {
     const cards = (s: string) => s.match(/<a class="start-q [^]*?<\/a>/g) ?? [];
     const links = cards(html);
     expect(links).toHaveLength(14);
-    expect(cards(grid)).toEqual(links);
+    /* Op Start staat bij elke vraag ook het korte antwoord per niveau (26 dec 2026); verder zijn de kaarten gelijk. */
+    expect(cards(grid)).toEqual(links.map((x) => x.replace(/<span class="sq-uitleg">.*?<\/span><\/span>/, '')));
     START_QUESTIONS.forEach(({ slug, art, q, topic, lessons }, i) => {
       expect(lessons).toContain(slug);
       expect(lessons.length).toBeGreaterThan(1);

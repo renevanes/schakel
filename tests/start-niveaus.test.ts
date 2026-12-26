@@ -1,0 +1,46 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { nl } from '../src/content/nl';
+import { START_UITLEG } from '../src/content/startvragen-uitleg';
+import { START_QUESTIONS } from '../src/content/startvragen';
+import { lang } from '../src/i18n';
+import { LEVELS } from '../src/levels';
+import { RONDE, rondeVan, startQuestions } from '../src/start-questions';
+
+/* Keuze Rene, 26 dec 2026: Start laat zien dat Schakel op drie niveaus uitlegt, met knoppen boven de grote vraag. */
+describe('Niveaus op Start', () => {
+  const knoppen = (html: string) => html.match(/<button type="button" data-start-niveau[^>]*>/g) ?? [];
+
+  it('heeft bij elke startvraag op elk niveau een kort en eigen antwoord, in twee talen', () => {
+    for (const { art } of START_QUESTIONS) for (const taal of [0, 1]) {
+      const zinnen = LEVELS.map((l) => START_UITLEG[art][l.key][taal]);
+      expect(new Set(zinnen).size, art).toBe(3);
+      for (const z of zinnen) {
+        expect(z.length, z).toBeLessThanOrEqual(115);
+        expect(z, z).toMatch(/\.$/);
+      }
+    }
+  });
+
+  it('zet zonder keuze geen knop aan en loopt langs alle drie de niveaus, te beginnen bij de rustige tekening', () => {
+    const html = startQuestions(nl);
+    expect(knoppen(html)).toHaveLength(3);
+    expect(html).not.toContain('aria-pressed="true"');
+    expect(RONDE[0]).toBe('bouwer');
+    expect([...rondeVan()].sort()).toEqual(LEVELS.map((l) => l.key).sort());
+  });
+
+  it('houdt een gekozen niveau vast', () => {
+    for (const { key } of LEVELS) {
+      const html = startQuestions(nl, false, key);
+      expect(rondeVan(key)).toEqual([key]);
+      expect(knoppen(html).filter((k) => k.includes('aria-pressed="true"'))).toEqual([expect.stringContaining('data-start-niveau="' + key + '"')]);
+      expect(html).toContain('<span data-uitleg="' + key + '" class="on">' + START_UITLEG.chat[key][lang === 'en' ? 1 : 0]);
+    }
+  });
+
+  it('bewaart de keuze voor heel Schakel en staat niet in het overzicht van alle vragen', () => {
+    expect(readFileSync('src/pages.ts', 'utf8')).toMatch(/wireQuestions\(view, store\.level, \(level\) => \{ setLevel\(level\);/);
+    expect(startQuestions(nl, true)).not.toMatch(/data-start-niveau|sq-uitleg/);
+  });
+});
