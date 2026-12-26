@@ -147,7 +147,7 @@ export const nl: Content = {
     { id: AI_TECH_CHAPTER_ID, title: 'AI van binnen', sub: 'Van rekenen met fouten tot aandacht in een taalmodel, denkmodellen en de wiskunde onder AI', icon: 'brain' },
     { id: AI_GEBRUIK_CHAPTER_ID, title: 'AI goed gebruiken', sub: 'Duidelijk vragen, antwoorden nakijken, veilig blijven en slim leren en maken met AI', icon: 'chat' },
     { id: AI_WERK_CHAPTER_ID, title: 'AI in je werk', sub: 'Slim inzetten, veilig en volgens de regels, AI in zorg, kantoor en techniek, en samen veranderen', icon: 'briefcase' },
-    { id: AI_WERELD_CHAPTER_ID, title: 'AI en de wereld', sub: 'Eerlijkheid, werk en geld, wat AI de aarde kost, en de regels en wie de macht heeft', icon: 'globe' },
+    { id: AI_WERELD_CHAPTER_ID, title: 'AI en de wereld', sub: 'Eerlijkheid, werk en geld, wat AI de aarde kost, wie de macht heeft, en de geschiedenis van AI', icon: 'globe' },
     { id: AI_BOUW_CHAPTER_ID, title: 'AI bouwen en inzetten', sub: 'Een model meten, trainen en bewaken, er een hulp mee bouwen, en het klein of in het groot laten draaien', icon: 'brain' },
     { id: SOFTWARE_CHAPTER_ID, title: 'Van computer tot software', sub: 'Hoe woorden opdrachten worden, apps samen één processor delen en een spel een wereld tekent', icon: 'computer' },
     { id: PCB_CHAPTER_ID, title: 'Pc samenstellen', sub: 'Zelf een echte pc in elkaar zetten, stap voor stap', icon: 'tools' },

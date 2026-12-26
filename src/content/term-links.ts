@@ -203,6 +203,13 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  gan: 'ai-hist-van-praten-naar-doen',
+  lstm: 'ai-hist-van-vertalen-naar-chatten',
+  combiexplosie: 'ai-hist-twee-winters',
+  heuristiek: 'ai-hist-een-zomer-vol-plannen',
+  bittereles: 'ai-hist-van-regels-naar-kansen',
+  imagenet: 'ai-hist-de-fotowedstrijd',
+  elizaeffect: 'ai-hist-praten-met-eliza',
   jitter: 'net-haperen-en-opvangen',
   latency: 'net-heen-en-terug',
   cosinus: 'wis-sinus-als-wiel',

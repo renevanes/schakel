@@ -9,6 +9,13 @@ import type { Words } from './pc-lessen';
 export interface Uitstapje { from: string; card: number; to: string; p: Words }
 
 export const UITSTAPJES: Uitstapje[] = [
+  /* De geschiedenis van AI (26 dec 2026). */
+  { from: 'ai-verhaal-van-schaakcomputer-tot-chatbot', card: 0, to: 'ai-hist-dromen-van-denkende-machines',
+    p: ['Wie dacht er al voor Turing aan slimme machines? In AI en de wereld lees je over een mechanische eend, Ada Lovelace en het eerste neuron op papier.', 'Who thought of smart machines before Turing? In AI and the world you read about a mechanical duck, Ada Lovelace and the first neuron on paper.'] },
+  { from: 'ai-verhaal-van-schaakcomputer-tot-chatbot', card: 4, to: 'ai-hist-twee-winters',
+    p: ['Wat ging er precies mis in die winters? In AI en de wereld volg je het geld, de beloftes en een programma van zeshonderd regels voor artsen.', 'What exactly went wrong in those winters? In AI and the world you follow the money, the promises and a program of six hundred rules for doctors.'] },
+  { from: 'verhaal-ai-binnen-van-neuron-tot-transformer', card: 1, to: 'ai-hist-wie-bleef-geloven',
+    p: ['Wie werkten er door toen bijna niemand in netwerken geloofde? In AI en de wereld lees je hoe hun ideeën tientallen jaren later een Nobelprijs kregen.', 'Who carried on when hardly anyone believed in networks? In AI and the world you read how their ideas received a Nobel Prize decades later.'] },
   /* Wachttijd op internet (24 dec 2026). */
   { from: 'net-heen-en-terug', card: 1, to: 'app-licht-buigt-af',
     p: ['Waarom gaat licht in glas langzamer, en waarom blijft het in de kabel? In Hoe apparaten werken volg je een straal door een glasvezel.', 'Why does light go more slowly in glass, and why does it stay in the cable? In How devices work you follow a ray through a glass fibre.'] },

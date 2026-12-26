@@ -346,7 +346,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
   },
   'ai-wereld': {
     doel: ['Je kunt meepraten over wat AI met de wereld doet: eerlijkheid, werk en geld, de aarde, en de regels en wie de macht heeft.', 'You can join the conversation about what AI does to the world: fairness, work and money, the planet, and the rules and who holds power.'],
-    kort: ['Eerst het verhaal: waar AI overal meedoet, hoe snel het ging en welke grote vragen het oproept. Daarna zes hoofdstukken in gewone woorden: eerlijk of niet, werk en geld, de aarde, regels en macht, wat AI goed kan doen, en de grote vragen.', 'First the story: where AI plays a part, how fast it went and which big questions it raises. Then six chapters in plain words: fair or not, work and money, the planet, rules and power, what AI can do well, and the big questions.'],
+    kort: ['Eerst het verhaal: waar AI overal meedoet, hoe snel het ging en welke grote vragen het oproept. Daarna acht hoofdstukken in gewone woorden: eerlijk of niet, werk en geld, de aarde, regels en macht, wat AI goed kan doen, de grote vragen, en de geschiedenis van AI in twee delen.', 'First the story: where AI plays a part, how fast it went and which big questions it raises. Then eight chapters in plain words: fair or not, work and money, the planet, rules and power, what AI can do well, the big questions, and the history of AI in two parts.'],
     intro: [
       'Dit pad is voor iedereen die wil snappen wat AI met de samenleving doet, ook als je zelf nooit een chatbot gebruikt. Je ontdekt hoe een model oneerlijk kan worden en wat er misging bij de toeslagen, welke rechten je hebt bij een besluit van een computer, wat AI met banen en geld doet, wat het kost aan stroom, water en grondstoffen, en welke regels er gelden voor AI, makers en verkiezingen.',
       'This path is for anyone who wants to understand what AI does to society, even if you never use a chatbot yourself. You discover how a model can become unfair and what went wrong with the childcare benefits, which rights you have with a decision by a computer, what AI does to jobs and money, what it costs in electricity, water and raw materials, and which rules apply to AI, makers and elections.',
@@ -357,6 +357,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Uitleggen waarom AI eerder taken dan hele banen overneemt, en wie eraan verdient.', 'Explain why AI takes over tasks rather than whole jobs, and who earns from it.'],
       ['Het stroom- en waterverbruik van AI eerlijk vergelijken en zuinig kiezen.', 'Compare the electricity and water use of AI fairly and choose economically.'],
       ['Uitleggen wat de Europese AI-regels verbieden en eisen, en nep rond verkiezingen herkennen.', 'Explain what the European AI rules ban and require, and recognise fakes around elections.'],
+      ['Vertellen hoe AI ontstond en doorbrak, en een grote belofte van nu vergelijken met die van vroeger.', 'Tell how AI came about and broke through, and compare a big promise of today with those of the past.'],
     ],
     zo: [
       'Elke les heeft korte kaarten, een proefje en vragen, en alles kan op het scherm. Alles is in gewone woorden; wie meer wil, zet het niveau op Met vakwoorden of Technisch. Waar experts het oneens zijn, zie je beide kanten.',
@@ -372,6 +373,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je kent de regels voor AI en herkent nep rond verkiezingen', 'You know the rules for AI and recognise fakes around elections'], hoofdstuk: '62-4', les: 'ai-wereld-nep-en-verkiezingen' },
       { titel: ['Je weet hoe AI helpt in zorg, wetenschap en bij rampen, en waar het ophoudt', 'You know how AI helps in healthcare, science and disasters, and where it stops'], hoofdstuk: '62-5', les: 'ai-wereld-ai-voor-natuur-en-rampen' },
       { titel: ['Je kunt meepraten over macht, risico’s en de toekomst van AI', 'You can join the conversation about power, risks and the future of AI'], hoofdstuk: '62-6', les: 'ai-wereld-wie-beslist-over-de-toekomst' },
+      { titel: ['Je weet hoe het idee van AI ontstond en waarom het twee keer bijna verdween', 'You know how the idea of AI came about and why it almost disappeared twice'], hoofdstuk: '62-7', les: 'ai-hist-wie-bleef-geloven' },
+      { titel: ['Je vertelt hoe AI doorbrak, van tellen en spelen tot chatbots die zelf werken', 'You tell how AI broke through, from counting and playing to chatbots that work by themselves'], hoofdstuk: '62-8', les: 'ai-hist-van-praten-naar-doen' },
     ],
     vragen: {
       '50': ['Waar beslist AI mee over mensen, en waarom gaat dat iedereen aan?', 'Where does AI help decide about people, and why does that concern everyone?'],
@@ -381,6 +384,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '62-4': ['Welke regels gelden er voor AI, en wie bepaalt ze?', 'Which rules apply to AI, and who sets them?'],
       '62-5': ['Waar maakt AI de wereld beter, en waarom blijft een mens nodig?', 'Where does AI make the world better, and why is a person still needed?'],
       '62-6': ['Wie heeft de macht over AI, en wie beslist over de toekomst?', 'Who holds power over AI, and who decides about the future?'],
+      '62-7': ['Hoe ontstond het idee van een denkende machine, en waarom lukte het eerst niet?', 'How did the idea of a thinking machine come about, and why did it fail at first?'],
+      '62-8': ['Waardoor lukte het vanaf 2012 ineens wel, en wat ging eraan vooraf?', 'Why did it suddenly work from 2012, and what came before that?'],
     },
   },
   'ai-bouwen': {

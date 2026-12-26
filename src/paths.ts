@@ -84,7 +84,7 @@ export const PATHS: PathDef[] = [
   },
   {
     /* Zes AI-paden (keuze Rene, 21 dec 2026): AI en de wereld gaat over wat AI met mensen, werk, de aarde en de macht doet, in gewone woorden. */
-    key: 'ai-wereld', title: t('AI en de wereld'), sub: t('Eerlijkheid, werk en geld, wat AI de aarde kost, en de regels en wie de macht heeft'), icon: 'globe',
+    key: 'ai-wereld', title: t('AI en de wereld'), sub: t('Eerlijkheid, werk en geld, wat AI de aarde kost, wie de macht heeft, en de geschiedenis van AI'), icon: 'globe',
     chapters: [PV['ai-wereld'], AI_WERELD_CHAPTER_ID], planned: [],
     needs: t('Alles kan op het scherm. Je hebt geen spullen nodig en geen voorkennis.'),
     learn: t('Waar AI oneerlijk kan uitpakken en hoe je bezwaar maakt, wat AI met werk en geld doet, wat het kost aan stroom, water en grondstoffen, en welke regels er gelden voor AI, makers en verkiezingen.'), after: [],

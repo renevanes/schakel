@@ -443,6 +443,8 @@ export const GEWOON: string[] = [
   'Jacobson', 'aankomsten', 'arrivals', 'begroet', 'bezetting', 'gelijklopen', 'greets', 'netneutraliteit', 'occupancy', 'opdrachtje', 'quality', 'rondreis', 'rondreistijd', 'servicelijn', 'speedtest', 'verzendtijd', 'volplannen',
   /* Meer tekst op de hogere niveaus (24 dec 2026). Vaktermen als nulmeting, zadelpunt en postmortem worden in de zin zelf uitgelegd. */
   'Consument', 'Czochralski', 'Czochralski-methode', 'Psychologen', 'Psychologists', 'Withdrawing', 'avonduren', 'baar', 'beginkristal', 'beginmeting', 'boekhoudprogramma', 'bonuspunten', 'breek', 'bromfietsen', 'citeert', 'comforting', 'conquer', 'deadpan', 'dikst', 'dommer', 'doodt', 'doorwerken', 'drietallen', 'epsilon', 'erkennen', 'erts', 'etches', 'etst', 'fijnst', 'filmde', 'flagging', 'galvanisch', 'gebiedje', 'geldvraag', 'gemeend', 'gezegde', 'griep', 'heers', 'hersencellen', 'hersteloperatie', 'hersteltijd', 'hoofdregel', 'indifferent', 'ingesproken', 'inkijken', 'keukenkastje', 'klikten', 'kommagetalsommen', 'kosten-batenafweging', 'layers', 'lesjes', 'lesmateriaal', 'lettervormen', 'lunch', 'meevalt', 'meevoelt', 'mishears', 'mopeds', 'motiveringsplicht', 'multitasking', 'nakeken', 'nematic', 'newsrooms', 'nulmeting', 'oefenteksten', 'omhooggetrokken', 'onbreekbaar', 'ondoorzichtig', 'oneffenheden', 'onverschillig', 'optimum', 'oranges', 'ore', 'partiële', 'patroonherkenning', 'persbericht', 'polarisatie', 'polarisation', 'porcelain', 'postmortem', 'proefklus', 'randvoorwaarden', 'reactiemoment', 'redacties', 'refinement', 'regressietesten', 'repliceren', 'resetadres', 'rijk', 'rotatievertraging', 'rustcontacten', 'sadness', 'schakelpunten', 'schil', 'signaaldraadje', 'slice', 'spelende', 'spelfout', 'splitser', 'standaardbrief', 'stukmaakte', 'syndroommeting', 'tekencodering', 'terechtkan', 'terugkreeg', 'testtekeningen', 'toes', 'trademark', 'triples', 'troostende', 'unbalanced', 'unevenness', 'upset', 'verfijning', 'verlieslandschap', 'verlof', 'vertaalde', 'werven', 'worried', 'zadelpunt',
+  /* De geschiedenis van AI (26 dec 2026). */
+  'aangehaalde', 'acted', 'alarminstallatie', 'backgammon', 'beaten', 'beledigende', 'beoordeelden', 'beroepsspelers', 'bestuurde', 'blended', 'bronwoord', 'broos', 'computertaal', 'connectionism', 'connectionisme', 'creativiteit', 'creativity', 'decomposition', 'deftig', 'disputed', 'dominee', 'emulated', 'fries', 'frisian', 'hondenras', 'hoofden', 'hoopten', 'insulting', 'kennisknelpunt', 'kings', 'kleuter', 'leersignaal', 'linguist', 'machtswetten', 'mengde', 'medeschrijver', 'meubel', 'microwereld', 'microworld', 'middenscore', 'naïef', 'neocognitron', 'nokken', 'objection', 'onderzoeksgroepen', 'ontleding', 'opgeleverd', 'oprichten', 'oversees', 'overtook', 'overziet', 'posh', 'quizvraag', 'reasoned', 'reassembly', 'redeneerde', 'regelmaat', 'regularity', 'schaakstellingen', 'sloeg', 'struck', 'taalkundige', 'tekenwijze', 'toddler', 'toponderzoek', 'verrasten', 'voorloper', 'vraagtekens', 'waarschuwden', 'werkstation', 'wisselde', 'woorddrietallen',
 ];
 
 /**
@@ -551,7 +553,7 @@ export const NAMEN: string[] = [
   'Haag', 'Hague', 'IJsselmeer',
   /* Quantumcomputers van binnen (18-6) */
   'Bloch', 'Felix', 'Josephson', 'Lov', 'Pauli', 'Wolfgang', 'Rydberg',
-  'Pentium', 'Moravec', 'Yann', 'LeCun', 'AlphaFold', 'Baker', 'David', 'Demis', 'Hassabis', 'Jumper', 'Saemangeum', 'Seawall', 'Stanford',
+  'Pentium', 'Moravec', 'Yann', 'LeCun', 'LeCun’s', 'AlphaFold', 'Baker', 'David', 'Demis', 'Hassabis', 'Jumper', 'Saemangeum', 'Seawall', 'Stanford',
   /* Kwaadaardige software (gaten in de paden) */
   'WannaCry', 'FineWeb', 'Common', 'Crawl', 'Brain', 'Emotet', 'Melissa', 'Mirai', 'Netflix', 'YouTube', 'Twitter', 'Stuxnet',
   /* De naam van de licentie van de bibliotheek, CC BY-SA 4.0: het scherm Insturen legt hem in gewone woorden uit (20 dec 2026). */
@@ -661,4 +663,6 @@ export const NAMEN: string[] = [
   'Betuweroute', 'ERTMS', 'GoA', 'Robinson',
   /* De bouw van een netwerk en De juiste grootte vinden (23 dec 2026). */
   'Carbin', 'Cybenko', 'Goodfellow', 'Hornik', 'Kaplan', 'Pareto', 'Shlens',
+  /* De geschiedenis van AI (26 dec 2026). */
+  'ALPAC', 'Activity', 'Bahdanau', 'CASP', 'CUDA', 'Calculus', 'Cho', 'DEC', 'Doolittle', 'ELIZA', 'ELIZA’s', 'Eliza', 'Hopfield', 'Hopfieldnet', 'Hubel', 'Ideas', 'Immanent', 'Lady', 'LeCun', 'LeCun’s', 'Lisp', 'Lisp-machines', 'Logical', 'Markov', 'Markovmodel', 'McCarthy', 'McCarthy’s', 'Nervous', 'Reason', 'Roger', 'SHRDLU', 'Schank', 'Sejnowski', 'Simons', 'Stockfish', 'Terrence', 'Wiesel', 'WordNet', 'XCON',
 ];

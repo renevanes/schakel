@@ -23,7 +23,7 @@ export const UI_AI_START: Record<string, string> = {
   "Het Vraagplein": "Question Square",
   "Je weet nu hoe je AI duidelijk vraagt, nakijkt en veilig gebruikt. Kies een ander hoofdstuk of kijk in Hoe AI werkt hoe het van binnen werkt.": "You now know how to ask AI clearly, check it and use it safely. Choose another chapter or see in How AI works how it works inside.",
   "AI en de wereld": "AI and the world",
-  "Eerlijkheid, werk en geld, wat AI de aarde kost, en de regels en wie de macht heeft": "Fairness, work and money, what AI costs the planet, and the rules and who holds power",
+  "Eerlijkheid, werk en geld, wat AI de aarde kost, wie de macht heeft, en de geschiedenis van AI": "Fairness, work and money, what AI costs the planet, who holds power, and the history of AI",
   "Alles kan op het scherm. Je hebt geen spullen nodig en geen voorkennis.": "Everything works on screen. You need no parts and no prior knowledge.",
   "Waar AI oneerlijk kan uitpakken en hoe je bezwaar maakt, wat AI met werk en geld doet, wat het kost aan stroom, water en grondstoffen, en welke regels er gelden voor AI, makers en verkiezingen.": "Where AI can turn out unfair and how you object, what AI does to work and money, what it costs in electricity, water and raw materials, and which rules apply to AI, makers and elections.",
   "Het Forum": "The Forum",
