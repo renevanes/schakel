@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.155",
+    "date": "2026-12-26",
+    "changes": [
+      "De keuze voor de uitleg staat nu ook in de kop bij Ontdekken, Lessen, Begrippen, Zoeken en op de pagina's van paden, routes, onderwerpen en vragen."
+    ]
+  },
+  {
     "version": "1.154",
     "date": "2026-12-26",
     "changes": [
