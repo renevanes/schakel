@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.151",
+    "date": "2026-12-26",
+    "changes": [
+      "Elke les heeft nu een eigen versienummer met datum op het voorblad; een tik erop laat zien wat er per versie veranderde."
+    ]
+  },
+  {
     "version": "1.150",
     "date": "2026-12-25",
     "changes": [
