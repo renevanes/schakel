@@ -5,7 +5,7 @@ import { START_UITLEG } from '../src/content/startvragen-uitleg';
 import { START_QUESTIONS } from '../src/content/startvragen';
 import { lang } from '../src/i18n';
 import { LEVELS } from '../src/levels';
-import { RONDE, rondeVan, startQuestions } from '../src/start-questions';
+import { headNiveaus, RONDE, rondeVan, startQuestions } from '../src/start-questions';
 
 /* Keuze Rene, 26 dec 2026: Start laat zien dat Schakel op drie niveaus uitlegt, met knoppen boven de grote vraag. */
 describe('Niveaus op Start', () => {
@@ -37,6 +37,13 @@ describe('Niveaus op Start', () => {
       expect(knoppen(html).filter((k) => k.includes('aria-pressed="true"'))).toEqual([expect.stringContaining('data-start-niveau="' + key + '"')]);
       expect(html).toContain('<span data-uitleg="' + key + '" class="on">' + START_UITLEG.chat[key][lang === 'en' ? 1 : 0]);
     }
+  });
+
+  it('heeft dezelfde drie knoppen voor in de kop, met alleen een gekozen niveau aan', () => {
+    expect(headNiveaus().match(/data-head-niveau=/g)).toHaveLength(3);
+    expect(headNiveaus()).not.toContain('aria-pressed="true"');
+    expect(headNiveaus('maker')).toContain('data-head-niveau="maker" aria-pressed="true"');
+    expect(readFileSync('index.html', 'utf8')).toContain('id="head-niveaus"');
   });
 
   it('bewaart de keuze voor heel Schakel en staat niet in het overzicht van alle vragen', () => {

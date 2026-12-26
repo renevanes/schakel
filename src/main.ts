@@ -77,6 +77,7 @@ import { proefCard } from './proberen';
 import { diagramDelen, diagramDoos, diagramFor, diagramLegend, diagramSvg, groupLegend } from './poorten';
 import { lampOrder, proefDone, proefHints, proevenFor, stepState } from './proberen-core';
 import { bouwKlaar } from './bouw-laden';
+import { headNiveaus } from './start-questions';
 import { loadBouwLessen, levelFor, algemeenBeeld, lesBeeld, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { REPLACED_LESSONS } from './progress-core';
 import { lessonTermsSheet, newChipNote, noteBox, notesBar, priorKnowledge, routeTermsNote, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
@@ -1007,22 +1008,43 @@ function reviewDot(): void {
 const dock = document.querySelector<HTMLElement>('.dock');
 if (dock) new ResizeObserver(() => document.documentElement.style.setProperty('--dock-h', dock.offsetHeight + 'px')).observe(dock);
 const head = $('#head'), headTitle = $('#head-title');
-let lastY = window.scrollY, titleWatch: IntersectionObserver | null = null;
+let lastY = window.scrollY, titleWatch: IntersectionObserver | null = null, niveauWatch: IntersectionObserver | null = null;
 function showHead(on: boolean): void { head.classList.toggle('away', !on); document.body.classList.toggle('head-on', on); }
 window.addEventListener('scroll', () => {
   const y = window.scrollY, dy = y - lastY;
-  if (y < 60 || dy < -6) showHead(true); else if (dy > 6 && !head.contains(document.activeElement)) showHead(false);
+  if (y < 60 || dy < -6) showHead(true); else if (dy > 6 && !niveauWatch && !head.contains(document.activeElement)) showHead(false);
   head.classList.toggle('scrolled', y > 4);
   if (Math.abs(dy) > 6 || y < 60) lastY = y;
 }, { passive: true });
 head.addEventListener('focusin', () => showHead(true));
 function watchTitle(): void {
   titleWatch?.disconnect(); head.classList.remove('titled'); showHead(true); lastY = 0;
+  watchNiveaus();
   const h1 = view.querySelector('h1');
   headTitle.textContent = h1?.textContent ?? '';
   if (!h1 || view.querySelector('.landing-hero') || !('IntersectionObserver' in window)) return;
   titleWatch = new IntersectionObserver(([e]) => head.classList.toggle('titled', !e.isIntersecting && e.boundingClientRect.top < 0));
   titleWatch.observe(h1);
+}
+/** Op Start blijft de kop staan. Scrol je voorbij de niveauknoppen, dan staan ze in de kop (wens Rene, 26 dec 2026). */
+function watchNiveaus(): void {
+  const box = $('#head-niveaus'), keuze = view.querySelector('.sq-niveaus');
+  niveauWatch?.disconnect(); niveauWatch = null;
+  head.classList.remove('met-niveaus'); box.innerHTML = '';
+  if (!keuze || !('IntersectionObserver' in window)) return;
+  box.innerHTML = headNiveaus(store.level);
+  const sync = (): void => box.querySelectorAll<HTMLElement>('[data-head-niveau]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.headNiveau === store.level)));
+  box.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-head-niveau]');
+    if (!b) return;
+    keuze.querySelector<HTMLElement>('[data-start-niveau="' + b.dataset.headNiveau + '"]')?.click();
+    sync();
+  };
+  niveauWatch = new IntersectionObserver(([e]) => {
+    sync();
+    head.classList.toggle('met-niveaus', !e.isIntersecting && e.boundingClientRect.top < head.offsetHeight);
+  }, { rootMargin: '-' + head.offsetHeight + 'px 0px 0px' });
+  niveauWatch.observe(keuze);
 }
 
 /* Taal: de vaste teksten van de pagina en de knop om te wisselen. */
