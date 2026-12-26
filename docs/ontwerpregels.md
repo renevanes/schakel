@@ -25,7 +25,7 @@ De plaatjes volgen het niveau dat je het laatst koos (keuze Rene, 21 dec 2026). 
 | Met vakwoorden (en nog niets gekozen) | Helder | Echte verhoudingen, geen gezichtjes, inkt met één rustig accent. Hooguit twee korte labels in de gewone letter. |
 | Technisch | Schema | Dunne lijn op ruitjespapier, één accentkleur. Onderdelen benoemd, met een getal of formule, in de monoletter. |
 
-Start laat dit zien (keuze Rene, 26 dec 2026): boven de grote vraag staan drie knoppen, en bij elke vraag staat een kort antwoord per niveau (`src/content/startvragen-uitleg.ts`). Wie nog niets koos, ziet elke vraag vanzelf langs de drie niveaus lopen; daarna komt de volgende vraag. Een aangetikt niveau blijft staan en geldt voor heel Schakel. `tests/start-niveaus.test.ts` bewaakt dit.
+Start laat dit zien (keuze Rene, 26 dec 2026): boven de grote vraag staan drie knoppen, en bij elke vraag staat een kort antwoord per niveau (`src/content/startvragen-uitleg.ts`). Wie nog niets koos, ziet elke vraag vanzelf langs de drie niveaus lopen; daarna komt de volgende vraag. Een aangetikt niveau blijft staan en geldt voor heel Schakel. Scrol je voorbij de knoppen, dan staan ze in de kop, en die blijft op Start staan. `tests/start-niveaus.test.ts` bewaakt dit.
 
 Welke plaatjes hoe meegaan:
 

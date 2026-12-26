@@ -168,6 +168,19 @@
 .sq-niveau-rij button:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
 .sq-niveau-rij button.nu { background: var(--surface); border-color: var(--brand); }
 .sq-niveau-rij button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+/* Dezelfde knoppen in de kop, zodra je voorbij de keuze scrolt. Niet hoger dan de kop zelf, zodat de pagina niet verspringt. */
+.head-niveaus { display: none; }
+.head.met-niveaus .head-niveaus { display: flex; flex: 1; align-items: center; justify-content: center; gap: 12px; min-width: 0; }
+.head.met-niveaus .top :is(.tag, .head-title) { display: none; }
+.head-niveau-vraag { font-weight: 700; white-space: nowrap; }
+.head-niveaus .sq-niveau-rij { padding: 0; border-radius: 11px; }
+.head-niveaus .sq-niveau-rij button { min-height: 40px; padding: 0 12px; }
+@media (max-width: 1099px) { .head-niveau-vraag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+/* Op een smal scherm passen de knoppen niet naast de rest: dan vullen ze de kop tot je weer boven bent. */
+@media (max-width: 859px) {
+  .head.met-niveaus .top > :not(.head-niveaus) { display: none; }
+  .head-niveaus .sq-niveau-rij { flex: 1; max-width: 480px; }
+}
 .sq-uitleg { display: grid; line-height: 1.4; }
 .sq-uitleg > span { grid-area: 1 / 1; visibility: hidden; }
 .sq-item.on .sq-uitleg > .on { visibility: visible; }
