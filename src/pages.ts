@@ -86,12 +86,11 @@ export function renderHome(): void {
         <form class="search-box start-zoek" role="search" data-start-zoek>${btnIcon('search')}<label class="sr" for="start-q">${t('Wat wil je weten?')}</label><input class="search" id="start-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="${t('Zoek, bijvoorbeeld wifi')}"><button class="btn primary" type="submit">${t('Zoek')}</button></form>
       </div>
       ${resume}
-      ${startQuestions(C)}
+      ${startQuestions(C, false, store.level)}
       <ul class="facts">${[t('Gratis'), t('Zonder account'), t('Ook offline')].map((x) => '<li>' + btnIcon('check') + x + '</li>').join('')}</ul>
     </section>
     ${orgBlok()}
-    ${aiBlok()}
-    ${onderwerpTegels()}
+    <div class="start-tegels" data-start-tegels>${aiBlok()}${onderwerpTegels()}</div>
     <section class="try-now" aria-labelledby="try-title">
       <div class="try-text"><h2 class="sec-title" id="try-title">${t('Probeer het meteen')}</h2>
         <p class="sec-lead">${t('Druk op de knop en het lampje gaat aan. In de les bouw je het zelf, eerst op je scherm en daarna echt als je wilt.')}</p></div>
@@ -111,7 +110,8 @@ export function renderHome(): void {
     const q = view.querySelector<HTMLInputElement>('#start-q')!.value.trim();
     location.hash = q ? '#zoeken?q=' + encodeURIComponent(q) : '#ontdekken';
   };
-  wireQuestions(view);
+  /* Kies je een niveau, dan geldt dat voor heel Schakel en veranderen ook de andere tekeningen op Start (keuze Rene, 26 dec 2026). */
+  wireQuestions(view, store.level, (level) => { setLevel(level); view.querySelector('[data-start-tegels]')!.innerHTML = aiBlok() + onderwerpTegels(); });
   const planEl = $('#lamp-plan'), preview = $('#lamp-preview'), toggle = $('#lamp-switch'), switchView = $('#lamp-view');
   let plan: BoardPlan | undefined;
   function show(pressed: boolean) {

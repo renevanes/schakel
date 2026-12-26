@@ -158,6 +158,21 @@
 .sq-stage { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border-radius: 16px; touch-action: pan-y; }
 .sq-item { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; }
 .sq-item.on { visibility: visible; opacity: 1; }
+/* Start: kies hoe je de uitleg wilt. Het niveau dat vanzelf voorbijkomt heeft een rand, een gekozen niveau is gevuld. */
+.start-tegels { display: contents; }
+.sq-niveaus { display: grid; gap: 6px; }
+.sq-niveaus p { margin: 0; font-weight: 700; }
+.sq-niveau-rij { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: color-mix(in srgb, var(--brand) 12%, var(--bg)); }
+.sq-niveau-rij button { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 6px; border: 2px solid transparent; border-radius: 11px; background: none; color: var(--ink); font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; }
+.sq-niveau-rij .level-ic { flex: none; width: 20px; height: 20px; }
+.sq-niveau-rij button:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.sq-niveau-rij button.nu { background: var(--surface); border-color: var(--brand); }
+.sq-niveau-rij button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.sq-uitleg { display: grid; line-height: 1.4; }
+.sq-uitleg > span { grid-area: 1 / 1; visibility: hidden; }
+.sq-item.on .sq-uitleg > .on { visibility: visible; }
+@media (min-width: 760px) { .sq-niveaus { grid-template-columns: auto minmax(0, 480px); align-items: center; gap: 16px; } }
+@media (max-width: 359px) { .sq-niveau-rij .level-ic { display: none; } }
 .sq-dots { display: flex; flex: 1; gap: 4px; min-width: 0; }
 .sq-dots i { position: relative; flex: 1; height: 4px; border-radius: 2px; overflow: hidden; background: var(--line); }
 .sq-dots i.on { background: var(--brand); }
