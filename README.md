@@ -62,6 +62,7 @@ npm run build:organisatie   # pakket voor organisaties: zip in dist-pakketten/ (
 | `vite.config.ts` | De build, met de stap die de site offline bruikbaar maakt. |
 | `tests/` | De tests voor schakelingen, inhoud, bestellijst, overzetcode en versies. |
 | `changelog.json`, `wijzigingen/` | De versies en de regels voor de volgende versie. |
+| `versies/` | De versies van elke les en wat er veranderde; de workflow Publiceren werkt dit bij. |
 | `docs/ontwerpregels.md` | De ontwerpregels, de vijf lesfasen en het onderzoek erachter. |
 
 Eén beschrijving van een schakeling voedt het 3D-beeld, de simulatie, het stroompad en de tests. Een fout kan zo niet op één plek goed staan en op een andere plek fout.

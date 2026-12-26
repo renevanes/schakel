@@ -15,6 +15,7 @@ Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 - Elke wijziging die een gebruiker merkt krijgt een eigen bestand in `wijzigingen/`: één regel per wijziging, eindigend op een punt. Zie `wijzigingen/LEESMIJ.md`.
 - Pas `changelog.json` en het versienummer in `package.json` nooit met de hand aan. De workflow Publiceren doet dat bij een push naar `main`: hij verhoogt het versienummer, zet de tag `versie-<nummer>`, maakt een release met de wijzigingen en zet de site live.
 - Schakel is sinds 20 december 2026 versie 1 en heet geen bèta meer (keuze Rene). Een volgende hoofdversie komt alleen op keuze van Rene, via Run workflow met Hoofdversie omhoog.
+- Elke les heeft een eigen versie (keuze Rene, 26 dec 2026), geteld vanaf Schakel 1.0. Het voorblad toont nummer en datum, en `#versies-<les>` wat er per versie veranderde. Publiceren rekent dat zelf uit (`scripts/les-versies.mjs`) en legt het vast in `versies/`; pas die map nooit met de hand aan. Verander je de vingerafdruk (`scripts/versies/inhoud.ts`), volg dan de uitleg over `--stand` in dat script. `tests/les-versies.test.ts` bewaakt dit.
 - Controleer na een push of de run Publiceren geslaagd is en meld het nieuwe versienummer.
 
 ## Voor wie en hoe het eruitziet

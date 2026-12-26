@@ -35,7 +35,7 @@ import { verderKijken } from './verder-kijken';
 import { kaartTekst } from './kaart-tekst';
 import { leesKop, leesTekst } from './leesbaar';
 import { ookIn, uitstapBlok } from './uitstapjes';
-import { lesBronnen } from './bronnen-link';
+import { lesVoet } from './les-versies-link';
 import { routeTermsNote } from './begrippen';
 import { alsoInNote } from './komt-ook-voor';
 import './pc.css';
@@ -369,7 +369,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
           groups, href: hrefFor, detail: computer ? undefined : { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }, extra: (store.done[L.slug] ? '' : viewSummary(L.slug, [
             { label: t('Uitleg'), keys: screens.filter(x => x.kind === 'uitleg').map(x => keyOf(x)!) },
             { label: set.tryLabel ?? (L.make ? t('Maken') : t('Proberen')), keys: screens.filter(x => x.kind === 'maak' || x.kind === 'probeer').map(x => keyOf(x)!) },
-          ], questionCounts(L.slug, questions), questionsHref())) + builtCard() + extraLink + related() + ookIn(L.slug) + lesBronnen(L.slug),
+          ], questionCounts(L.slug, questions), questionsHref())) + builtCard() + extraLink + related() + ookIn(L.slug) + lesVoet(L.slug),
         });
       }
       case 'uitleg': case 'lees': {
