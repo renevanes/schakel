@@ -29,14 +29,6 @@ const niveauKnoppen = (chosen: Level | undefined, nu: Level): string => `<div cl
     <div class="sq-niveau-rij" role="group" aria-labelledby="sq-niveau-kop">${LEVELS.map((l) =>
       `<button type="button" data-start-niveau="${l.key}" aria-pressed="${l.key === chosen}"${l.key === nu ? ' class="nu"' : ''}>${levelIcon(l.key)}${l.short}</button>`).join('')}</div></div>`;
 
-/**
- * Dezelfde keuze in de kop, zodra je op Start voorbij de knoppen scrolt (wens Rene, 26 dec 2026). Hier staat alleen een gekozen
- * niveau aan: de tekening die vanzelf wisselt is dan niet in beeld. main.ts zet hem neer en geeft een tik door aan de knop op Start.
- */
-export const headNiveaus = (chosen?: Level): string => `<span class="head-niveau-vraag" id="head-niveau-kop">${t('Hoe wil je de uitleg?')}</span>
-  <span class="sq-niveau-rij" role="group" aria-labelledby="head-niveau-kop">${LEVELS.map((l) =>
-    `<button type="button" data-head-niveau="${l.key}" aria-pressed="${l.key === chosen}">${levelIcon(l.key)}${l.short}</button>`).join('')}</span>`;
-
 /** Eén vraag als kaart: tekening, onderwerp, vraag en hoeveel lessen erbij horen. */
 export function questionCard(content: Content, question: StartQuestion, uitleg?: Level): string {
   const language = lang === 'en' ? 1 : 0;

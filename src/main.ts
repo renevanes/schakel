@@ -77,8 +77,8 @@ import { proefCard } from './proberen';
 import { diagramDelen, diagramDoos, diagramFor, diagramLegend, diagramSvg, groupLegend } from './poorten';
 import { lampOrder, proefDone, proefHints, proevenFor, stepState } from './proberen-core';
 import { bouwKlaar } from './bouw-laden';
-import { headNiveaus } from './start-questions';
-import { loadBouwLessen, levelFor, algemeenBeeld, lesBeeld, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
+import { headNiveaus, levelOf } from './levels';
+import { loadBouwLessen, setLevel, levelFor, algemeenBeeld, lesBeeld, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { REPLACED_LESSONS } from './progress-core';
 import { lessonTermsSheet, newChipNote, noteBox, notesBar, priorKnowledge, routeTermsNote, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
@@ -1012,7 +1012,7 @@ let lastY = window.scrollY, titleWatch: IntersectionObserver | null = null, nive
 function showHead(on: boolean): void { head.classList.toggle('away', !on); document.body.classList.toggle('head-on', on); }
 window.addEventListener('scroll', () => {
   const y = window.scrollY, dy = y - lastY;
-  if (y < 60 || dy < -6) showHead(true); else if (dy > 6 && !niveauWatch && !head.contains(document.activeElement)) showHead(false);
+  if (y < 60 || dy < -6) showHead(true); else if (dy > 6 && !kopStaat && !head.contains(document.activeElement)) showHead(false);
   head.classList.toggle('scrolled', y > 4);
   if (Math.abs(dy) > 6 || y < 60) lastY = y;
 }, { passive: true });
@@ -1026,25 +1026,55 @@ function watchTitle(): void {
   titleWatch = new IntersectionObserver(([e]) => head.classList.toggle('titled', !e.isIntersecting && e.boundingClientRect.top < 0));
   titleWatch.observe(h1);
 }
-/** Op Start blijft de kop staan. Scrol je voorbij de niveauknoppen, dan staan ze in de kop (wens Rene, 26 dec 2026). */
+/** Pagina's buiten de les waar de tekeningen meegaan met het niveau: daar staat de keuze altijd in de kop (wens Rene, 26 dec 2026). */
+const MET_NIVEAU = /^#(vragen|vraag-.*|onderwerp-.*|routes|route-.*|leren|hoofdstuk-.*|pad-.*|ontdekken|plek-.*|begrippen|begrip-.*|zoeken)$/;
+/** Deze pagina's tekenen een ander plaatje per niveau. Op de andere verandert alleen de opmaak van de tekening, via data-beeld. */
+const HERTEKEN = /^#(vragen|vraag-|onderwerp-|route|leren|hoofdstuk-|pad-)/;
+let kopStaat = false;
+/** Op Start komen de niveauknoppen in de kop zodra je er voorbij scrolt, op de andere pagina's staan ze er meteen. De kop blijft daar staan. */
 function watchNiveaus(): void {
   const box = $('#head-niveaus'), keuze = view.querySelector('.sq-niveaus');
   niveauWatch?.disconnect(); niveauWatch = null;
-  head.classList.remove('met-niveaus'); box.innerHTML = '';
-  if (!keuze || !('IntersectionObserver' in window)) return;
-  box.innerHTML = headNiveaus(store.level);
-  const sync = (): void => box.querySelectorAll<HTMLElement>('[data-head-niveau]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.headNiveau === store.level)));
+  const vast = !keuze && MET_NIVEAU.test(location.hash.split('?')[0]) && !document.body.classList.contains('lesmodus');
+  kopStaat = vast || !!keuze;
+  head.classList.toggle('met-niveaus', vast); head.classList.toggle('niveau-vast', vast);
+  const teken = (): void => { box.innerHTML = kopStaat ? headNiveaus(store.level, vast) : ''; };
+  teken();
+  if (!kopStaat) return;
   box.onclick = (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-head-niveau]');
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!b) return;
-    keuze.querySelector<HTMLElement>('[data-start-niveau="' + b.dataset.headNiveau + '"]')?.click();
-    sync();
+    if ('levelOpen' in b.dataset) {
+      const menu = b.nextElementSibling as HTMLElement;
+      menu.hidden = !menu.hidden;
+      b.setAttribute('aria-expanded', String(!menu.hidden));
+      return;
+    }
+    const level = levelOf(b.dataset.headNiveau), inMenu = !!b.closest('.level-menu');
+    if (keuze) keuze.querySelector<HTMLElement>('[data-start-niveau="' + level + '"]')?.click();
+    else {
+      setLevel(level);
+      if (HERTEKEN.test(location.hash)) hertekenPagina();
+    }
+    teken();
+    box.querySelector<HTMLElement>(inMenu ? '[data-level-open]' : '[data-head-niveau="' + level + '"]')?.focus({ preventScroll: true });
   };
+  if (!keuze || !('IntersectionObserver' in window)) return;
   niveauWatch = new IntersectionObserver(([e]) => {
-    sync();
+    teken();
     head.classList.toggle('met-niveaus', !e.isIntersecting && e.boundingClientRect.top < head.offsetHeight);
   }, { rootMargin: '-' + head.offsetHeight + 'px 0px 0px' });
   niveauWatch.observe(keuze);
+}
+/** Teken dezelfde pagina opnieuw op dezelfde plek. Tabs, bladzijden en filters staan in de geschiedenis en blijven dus staan. */
+function hertekenPagina(): void {
+  const y = window.scrollY;
+  view.style.minHeight = view.offsetHeight + 'px';
+  route();
+  const terug = (): void => window.scrollTo(0, y);
+  terug();
+  /* De tekeningen vullen zich vlak na het tekenen; daarna mag de pagina weer zijn eigen hoogte hebben. */
+  requestAnimationFrame(() => requestAnimationFrame(() => { view.style.minHeight = ''; terug(); }));
 }
 
 /* Taal: de vaste teksten van de pagina en de knop om te wisselen. */

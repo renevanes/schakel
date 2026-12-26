@@ -98,3 +98,19 @@ export function levelPill(l: Level): string {
   const d = LEVELS.find((x) => x.key === l)!;
   return '<button type="button" class="pill level-pill"' + tipAttrs(t('Uitleg: ') + d.name, d.sub + ' ' + t('Wissel met hetzelfde icoon bovenaan de les, zo vaak als je wilt.')) + '>' + levelIcon(l) + d.name + '</button>';
 }
+
+/**
+ * De keuze voor de uitleg in de kop, op elke pagina waar de tekeningen meegaan met het niveau (wens Rene, 26 dec 2026).
+ * Op een breed scherm drie knoppen. menu: op een smal scherm één knopje met hetzelfde menu als in de les; Start heeft dat
+ * niet nodig, want daar vullen de drie knoppen de kop. Zolang er niets gekozen is, staat er ook niets aan.
+ */
+export function headNiveaus(chosen?: Level, menu = false): string {
+  const d = LEVELS.find((x) => x.key === chosen);
+  return '<span class="head-niveau-vraag" id="head-niveau-kop">' + t('Hoe wil je de uitleg?') + '</span>' +
+    '<span class="sq-niveau-rij" role="group" aria-labelledby="head-niveau-kop">' + LEVELS.map((l) =>
+      '<button type="button" data-head-niveau="' + l.key + '" aria-pressed="' + (l.key === chosen) + '">' + levelIcon(l.key) + l.short + '</button>').join('') + '</span>' +
+    (menu ? '<div class="level-switch"><button type="button" class="level-btn" data-level-open aria-expanded="false" aria-haspopup="true" aria-label="' + attr(d ? t('Uitleg: ') + d.name + '. ' + t('Tik om te wisselen.') : t('Hoe wil je de uitleg?')) + '">' + (d ? levelIcon(d.key) : icon('chat', 'ic level-ic')) + '<span>' + (d ? d.short : t('Uitleg')) + '</span></button>' +
+      '<div class="level-menu" role="group" aria-label="' + attr(t('Hoe wil je de uitleg?')) + '" hidden><p class="level-menu-head">' + t('Hoe wil je de uitleg?') + '</p>' +
+      LEVELS.map((x) => '<button type="button" data-head-niveau="' + x.key + '" aria-pressed="' + (x.key === chosen) + '">' + levelIcon(x.key) + '<span><b>' + x.name + '</b><small>' + x.sub + '</small></span></button>').join('') +
+      '<p class="note">' + t('Dit geldt voor alle lessen en tekeningen.') + '</p></div></div>' : '');
+}
