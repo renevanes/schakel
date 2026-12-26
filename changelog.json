@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.154",
+    "date": "2026-12-26",
+    "changes": [
+      "Scrol je op Start naar beneden, dan staat de keuze voor de uitleg bovenaan in de kop, zodat je altijd kunt wisselen."
+    ]
+  },
+  {
     "version": "1.153",
     "date": "2026-12-26",
     "changes": [
