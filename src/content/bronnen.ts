@@ -106,6 +106,8 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   '62-4': 'ai-act ap-ai auteurswet isdatechtzo',
   '62-5': 'who-ai alphafold ecmwf-aifs',
   '62-6': 'ai-safety-report hai-index rathenau',
+  '62-7': 'coe-ai ieee-70 sep-turing',
+  '62-8': 'ieee-70 coe-ai mit-chatgpt',
   /* AI van binnen */
   '47': 'nielsen hf-llm llm-biology',
   '17-22': 'ml-crash nielsen',
@@ -220,6 +222,15 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
 /** Bronnen bij één les: een onderzoek dat de les noemt, of de afspraak, meting of maker waar de les over gaat. */
 export const LES_BRONNEN: Record<string, string[]> = lijst({
   'ai-verhaal-van-schaakcomputer-tot-chatbot': 'history-schaakmachine scientias-99',
+  'ai-hist-dromen-van-denkende-machines': 'sep-turing scientias-99',
+  'ai-hist-een-zomer-vol-plannen': 'chinook-samuel ieee-70',
+  'ai-hist-praten-met-eliza': 'eliza-herstart',
+  'ai-hist-wie-bleef-geloven': 'nobel-natuurkunde-2024',
+  'ai-hist-van-regels-naar-kansen': 'bitext bittere-les',
+  'ai-hist-spelletjes-als-meetlat': 'alphago ibm-watson alphazero',
+  'ai-hist-de-fotowedstrijd': 'imagenet-qz',
+  'ai-hist-van-vertalen-naar-chatten': 'attention gpt3 instructgpt mit-chatgpt',
+  'ai-hist-van-praten-naar-doen': 'imo-2025 metr-lang alphafold ddpm',
   'prog-taal-een-taal-voor-elke-klus': 'booth hamilton sparck-jones scientias-69',
   'wis-eenheden-omrekenen': 'nist-meter scientias-100',
   /* Computer bouwen */

@@ -33,7 +33,7 @@ export const AI_GEBRUIK_CHAPTER = { key: String(AI_GEBRUIK_CHAPTER_ID), title: [
 
 /** Pad AI en de wereld (keuze Rene, 21 dec 2026): Kern in gewone woorden over eerlijkheid, werk, de aarde en regels. */
 export const AI_WERELD_CHAPTER_ID = 62;
-export const AI_WERELD_CHAPTER = { key: String(AI_WERELD_CHAPTER_ID), title: ['AI en de wereld', 'AI and the world'] as Words, sub: ['Eerlijkheid, werk en geld, wat AI de aarde kost, en de regels en wie de macht heeft', 'Fairness, work and money, what AI costs the planet, and the rules and who holds power'] as Words, icon: 'globe' };
+export const AI_WERELD_CHAPTER = { key: String(AI_WERELD_CHAPTER_ID), title: ['AI en de wereld', 'AI and the world'] as Words, sub: ['Eerlijkheid, werk en geld, wat AI de aarde kost, wie de macht heeft, en de geschiedenis van AI', 'Fairness, work and money, what AI costs the planet, who holds power, and the history of AI'] as Words, icon: 'globe' };
 
 /** Pad AI in je werk (keuze Rene, 21 dec 2026): Kern in gewone woorden over slim inzetten, veilig werken, AI in je vak en samen veranderen. */
 export const AI_WERK_CHAPTER_ID = 63;
@@ -121,7 +121,7 @@ export const AI_GEBRUIK_PARTS: typeof AI_PARTS = [
   { title: ['AI en jij', 'AI and you'], sub: ['Als een chatbot je gelijk geeft, een chatbot als gesprekspartner, en zelf blijven denken', 'When a chatbot agrees with you, a chatbot as a conversation partner, and keep thinking yourself'], first: 'ai-gebruik-naar-de-mond-praten' },
 ];
 
-/** De zes delen van AI en de wereld: sleutels '62-1' tot en met '62-6'. */
+/** De acht delen van AI en de wereld: sleutels '62-1' tot en met '62-8'. */
 export const AI_WERELD_PARTS: typeof AI_PARTS = [
   { title: ['Eerlijk of niet', 'Fair or not'], sub: ['Vooroordelen in data, wat er misging bij de toeslagen, en uitleg en bezwaar', 'Bias in data, what went wrong with the childcare benefits, and explanation and objection'], first: 'ai-wereld-vooroordelen-in-data' },
   { title: ['Werk en geld', 'Work and money'], sub: ['Taken in plaats van banen, nieuw werk, en wie er geld aan verdient', 'Tasks instead of jobs, new work, and who earns money from it'], first: 'ai-wereld-taken-niet-banen' },
@@ -129,6 +129,9 @@ export const AI_WERELD_PARTS: typeof AI_PARTS = [
   { title: ['Regels en macht', 'Rules and power'], sub: ['De Europese AI-regels, makers en auteursrecht, en nep rond verkiezingen', 'The European AI rules, makers and copyright, and fakes around elections'], first: 'ai-wereld-de-europese-regels' },
   { title: ['Wat AI goed kan doen', 'What AI can do well'], sub: ['AI in de zorg, in de wetenschap, en voor natuur en rampen', 'AI in healthcare, in science, and for nature and disasters'], first: 'ai-wereld-ai-in-de-zorg' },
   { title: ['De grote vragen', 'The big questions'], sub: ['Wie de macht heeft, de risico’s van krachtige AI, en wie over de toekomst beslist', 'Who holds the power, the risks of powerful AI, and who decides about the future'], first: 'ai-wereld-wie-heeft-de-macht' },
+  /* De geschiedenis van AI (wens Rene, 26 dec 2026). */
+  { title: ['Hoe AI ontstond', 'How AI came about'], sub: ['Van een mechanische eend en Alan Turing tot ELIZA, twee winters en de mensen die bleven geloven in netwerken', 'From a mechanical duck and Alan Turing to ELIZA, two winters and the people who kept believing in networks'], first: 'ai-hist-dromen-van-denkende-machines' },
+  { title: ['Hoe AI doorbrak', 'How AI broke through'], sub: ['Van regels naar kansen, schaken en go, de fotowedstrijd van 2012, van vertalen naar chatten en van praten naar doen', 'From rules to probabilities, chess and go, the photo contest of 2012, from translating to chatting and from talking to doing'], first: 'ai-hist-van-regels-naar-kansen' },
 ];
 
 /** De zes delen van AI in je werk: sleutels '63-1' tot en met '63-6'. */

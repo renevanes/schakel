@@ -4,7 +4,9 @@ import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { AI_BOUW_LESSONS, AI_BOUW_PARTS, AI_GEBRUIK_LESSONS, AI_WERELD_LESSONS, AI_WERK_LESSONS, AI_CHAPTER_ID, AI_START, AI_LESSONS, AI_MAIN_LESSONS, AI_TECH_CHAPTER_ID, AI_TECH_LESSONS, AI_TECH_PARTS, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from '../src/content/ai-lessen';
 import { AI_GEBRUIK_PROEVEN } from '../src/content/ai-gebruik-proeven';
-import { AI_WERELD_PROEVEN } from '../src/content/ai-wereld-proeven';
+import { AI_WERELD_PROEVEN as WERELD_PROEVEN } from '../src/content/ai-wereld-proeven';
+import { AI_ONTSTAAN_PROEVEN } from '../src/content/ai-ontstaan-proeven';
+import { AI_DOORBRAAK_PROEVEN } from '../src/content/ai-doorbraak-proeven';
 import { AI_WERK_PROEVEN } from '../src/content/ai-werk-proeven';
 import { AI_BOUW_PROEVEN } from '../src/content/ai-bouw-proeven';
 import { AI_MEER_PROEVEN } from '../src/content/ai-meer-proeven';
@@ -16,11 +18,13 @@ import { BAD_WRITE, FILE_BYTES, TARGET_TRIANGLES, TRIANGLE_STEPS, asPixels, asTe
 import { CHATBOT_START, CHATBOT_STEPS, FIT_TEST, FIT_TRAIN, LAYER_START, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, oneNeuronXor, pixelFires, shapeGrid } from '../src/ai-core';
 import { BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, followers, isMajority, learnStep, learnedRight, osStats, runLines, schedule } from '../src/ai-core';
 
+const AI_WERELD_PROEVEN = { ...WERELD_PROEVEN, ...AI_ONTSTAAN_PROEVEN, ...AI_DOORBRAAK_PROEVEN };
+
 describe('Hoe AI werkt', () => {
   it('behoudt alle kijklessen en voegt één instaples toe met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(245);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(245);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(245);
+    expect(AI_LESSONS).toHaveLength(255);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(255);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(255);
     const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8') + readFileSync('src/ai-fiets.ts', 'utf8') + readFileSync('src/ai-groei.ts', 'utf8') + readFileSync('src/ai-vorm.ts', 'utf8') + readFileSync('src/ai-gewicht.ts', 'utf8') + readFileSync('src/ai-score.ts', 'utf8') + readFileSync('src/ai-verhaal.ts', 'utf8') + readFileSync('src/ai-stap.ts', 'utf8') + readFileSync('src/ai-vak.ts', 'utf8') + readFileSync('src/ai-diep.ts', 'utf8') + readFileSync('src/ai-software.ts', 'utf8') + readFileSync('src/os.ts', 'utf8') + readFileSync('src/ai-praktijk.ts', 'utf8') + readFileSync('src/ai-denken.ts', 'utf8') + readFileSync('src/ai-data.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);

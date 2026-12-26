@@ -72,6 +72,20 @@ export const AI_PADEN_PUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Na 1 jaar 4 keer, na 2 jaar 4 keer 4.', 'After 1 year 4 times, after 2 years 4 times 4.'], ['4 × 4 × 4.', '4 × 4 × 4.']],
     uitwerking: ['4 × 4 × 4 = 64 keer zo groot. Zo’n groei kunnen maar weinig bedrijven betalen, en daarom ligt de macht bij een paar spelers. De getallen zijn een voorbeeld.', '4 × 4 × 4 = 64 times as large. Few companies can pay for growth like that, which is why the power lies with a few players. The numbers are an example.'],
   },
+  'ai-wereld/62-7': {
+    titel: ['Eén blok erbij', 'One more block'],
+    vraag: ['Vier blokken kun je op 24 manieren op een rij leggen. Hoeveel manieren zijn het met vijf blokken?', 'You can put four blocks in a row in 24 ways. How many ways are there with five blocks?'],
+    antwoord: 120, eenheid: ['manieren', 'ways'],
+    hints: [['Het vijfde blok kan in elke rij op vijf plekken.', 'The fifth block can go in five places in every row.'], ['5 × 24.', '5 × 24.']],
+    uitwerking: ['5 × 24 = 120. Met zes blokken is het 6 × 120 = 720. Daarom liepen programma’s uit de jaren zeventig vast zodra hun wereld iets groter werd.', '5 × 24 = 120. With six blocks it is 6 × 120 = 720. That is why programs from the 1970s got stuck as soon as their world grew a little.'],
+  },
+  'ai-wereld/62-8': {
+    titel: ['Een klus die groeit', 'A job that grows'],
+    vraag: ['Stel dat een agent nu klussen van 1 uur aankan, en dat dit elke 7 maanden verdubbelt. Hoeveel uur is het na 28 maanden?', 'Suppose an agent can now handle jobs of 1 hour, and that this doubles every 7 months. How many hours is it after 28 months?'],
+    antwoord: 16, eenheid: ['uur', 'hours'],
+    hints: [['Hoe vaak past 7 in 28?', 'How many times does 7 fit in 28?'], ['Vier keer verdubbelen: 2, 4, 8, …', 'Double four times: 2, 4, 8, …']],
+    uitwerking: ['28 ÷ 7 = 4 keer verdubbelen: 1, 2, 4, 8, 16 uur. Of zo’n lijn echt doorloopt, weet niemand. In de geschiedenis van AI vlakte de groei vaker af.', '28 ÷ 7 = 4 doublings: 1, 2, 4, 8, 16 hours. Nobody knows whether such a line really continues. In the history of AI growth has levelled off more than once.'],
+  },
   'ai-gebruiken/61-1': {
     titel: ['Vragen tellen', 'Counting questions'],
     vraag: ['Een vage vraag kost je gemiddeld 4 rondes heen en weer voor het antwoord past, een duidelijke vraag 1 ronde. Elke ronde kost 2 minuten. Hoeveel minuten scheelt een duidelijke vraag bij 10 vragen per week?', 'A vague question costs you on average 4 rounds back and forth before the answer fits, a clear question 1 round. Each round takes 2 minutes. How many minutes does a clear question save with 10 questions a week?'],

@@ -5,6 +5,8 @@
 import { AI_BOUW_CHAPTER, AI_BOUW_LESSONS, AI_GEBRUIK_CHAPTER, AI_GEBRUIK_LESSONS, AI_WERELD_CHAPTER, AI_WERELD_LESSONS, AI_WERK_CHAPTER, AI_WERK_LESSONS, AI_CHAPTER, AI_FIRST, AI_MAIN_LESSONS, AI_TECH_CHAPTER, AI_TECH_LESSONS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from './content/ai-lessen';
 import { AI_GEBRUIK_PROEVEN } from './content/ai-gebruik-proeven';
 import { AI_WERELD_PROEVEN } from './content/ai-wereld-proeven';
+import { AI_ONTSTAAN_PROEVEN } from './content/ai-ontstaan-proeven';
+import { AI_DOORBRAAK_PROEVEN } from './content/ai-doorbraak-proeven';
 import { AI_WERK_PROEVEN } from './content/ai-werk-proeven';
 import { AI_BOUW_PROEVEN } from './content/ai-bouw-proeven';
 import { AI_MEER_PROEVEN } from './content/ai-meer-proeven';
@@ -305,7 +307,7 @@ const AI_GEBRUIK_SET: KijkSet = { ...AI_SET, lessons: AI_GEBRUIK_LESSONS, chapte
   widgets: Object.fromEntries(Object.entries(AI_GEBRUIK_PROEVEN).map(([k, p]) => [k, proefSpel(p)])),
   end: t('Je weet nu hoe je AI duidelijk vraagt, nakijkt en veilig gebruikt. Kies een ander hoofdstuk of kijk in Hoe AI werkt hoe het van binnen werkt.') };
 const AI_WERELD_SET: KijkSet = { ...AI_SET, lessons: AI_WERELD_LESSONS, chapter: AI_WERELD_CHAPTER, home: '#pad-ai-wereld', tryFirst: undefined,
-  widgets: Object.fromEntries(Object.entries(AI_WERELD_PROEVEN).map(([k, p]) => [k, proefSpel(p)])),
+  widgets: Object.fromEntries(Object.entries({ ...AI_WERELD_PROEVEN, ...AI_ONTSTAAN_PROEVEN, ...AI_DOORBRAAK_PROEVEN }).map(([k, p]) => [k, proefSpel(p)])),
   end: t('Je weet nu wat AI met eerlijkheid, werk, de aarde en de macht doet. Kies een ander hoofdstuk of kijk in AI goed gebruiken hoe je het zelf slim inzet.') };
 const AI_WERK_SET: KijkSet = { ...AI_SET, lessons: AI_WERK_LESSONS, chapter: AI_WERK_CHAPTER, home: '#pad-ai-werk', tryFirst: undefined,
   widgets: Object.fromEntries(Object.entries(AI_WERK_PROEVEN).map(([k, p]) => [k, proefSpel(p)])),
