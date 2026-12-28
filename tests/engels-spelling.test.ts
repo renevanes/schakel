@@ -29,6 +29,8 @@ const REGELS: [RegExp, string][] = [
   [/\bvideo cards?\b/i, 'graphics card'],
   // Nalezen 21 dec 2026: een Nederlands woord tussen haakjes in het Engels.
   [/\(stroomrem\)/i, 'brake (resistor)'],
+  // Nalezen 28 dec 2026: datacenter is twee woorden.
+  [/\bdatacent(re|er)s?\b/i, 'data centre'],
 ];
 
 type Node = { type?: string; [k: string]: unknown };
@@ -37,6 +39,9 @@ const str = (n: Node | undefined): string | null =>
     : n?.type === 'TemplateLiteral' && (n.expressions as unknown[]).length === 0 ? ((n.quasis as { value: { cooked: string } }[])[0].value.cooked) : null;
 /** Alleen zinnen: geen code, CSS of adressen. */
 const zin = (s: string) => /\s/.test(s) && !/[{};=]|var\(|https?:|<\w/.test(s);
+
+/** Een Engelse zin waarin een stukje Nederlands is blijven staan, zoals ‘Kom gen je’ (nalezen 28 dec 2026). Een rijtje van twee Nederlandse zinnen telt niet mee. */
+const nogNederlands = (s: string) => /\b(je|jij|jouw|het|een|niet|wordt|zijn|voor|naar|maar)\b/.test(s) && /\b(the|and|you|with|this)\b/i.test(s);
 
 /** "Bij het oefenen" is during practice; "in practice" betekent in de praktijk. Met hoofdletter is het een lesnaam (nalezen 25 dec 2026). */
 const oefenFout = (nl: string | null, en: string | null) =>
@@ -48,6 +53,7 @@ describe('Engelse spelling', () => {
     const check = (f: string, s: string | null) => {
       if (!s || !zin(s)) return;
       for (const [re, goed] of REGELS) if (re.test(s)) fout.push(`${f}: ${goed}: ${s.slice(0, 80)}`);
+      if (nogNederlands(s)) fout.push(`${f}: er staat nog Nederlands in: ${s.slice(0, 80)}`);
     };
     for (const dir of ['src/content', 'src/lessen']) for (const f of readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((x) => x.endsWith('.ts'))) {
       const en = /^en[.-]/.test(f);

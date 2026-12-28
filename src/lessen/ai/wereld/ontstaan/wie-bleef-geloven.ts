@@ -4,7 +4,7 @@ export default les({
   slug: "ai-hist-wie-bleef-geloven",
   titel: ["Wie bleef er geloven?", "Who kept believing?"],
   doel: ["Ontdek hoe een kleine groep doorwerkte aan neurale netwerken toen bijna niemand erin geloofde, en wat dat veertig jaar later opleverde.", "Discover how a small group kept working on neural networks when hardly anyone believed in them, and what that led to forty years later."],
-  leer: ["Bijna alles wat een netwerk van nu gebruikt, is tussen 1970 en 1997 bedacht: kijken in stukjes, de fout terugrekenen en onthouden. Er waren alleen nog te weinig voorbeelden en te trage computers.", "Almost everything a network uses today was thought up between 1970 and 1997: looking in small pieces, passing back the error and remembering. There were just too few examples and computers that were too slow."],
+  leer: ["Veel van wat een netwerk van nu gebruikt, is tussen 1970 en 1997 bedacht: kijken in stukjes, de fout terugrekenen en onthouden. Er waren alleen nog te weinig voorbeelden en te trage computers.", "Much of what a network uses today was thought up between 1970 and 1997: looking in small pieces, passing back the error and remembering. There were just too few examples and computers that were too slow."],
   kaarten: [
     {
       kop: ["Een netwerk dat kijkt als een oog", "A network that sees like an eye"],
@@ -79,7 +79,7 @@ export default les({
     }
   ],
   kern: [
-    ["De belangrijkste ideeën voor netwerken zijn van voor 1998.", "The main ideas for networks date from before 1998."],
+    ["Veel belangrijke ideeën voor netwerken zijn van voor 1998.", "Many important ideas for networks date from before 1998."],
     ["Terugrekenen vertelt elk gewicht welke kant het op moet.", "Backpropagation tells every weight which way to go."],
     ["Een goed idee kan tientallen jaren wachten op data en rekenkracht.", "A good idea can wait for decades for data and computing power."]
   ]
