@@ -79,7 +79,7 @@ export function chapterDeeper(L: Lesson): string {
  * Een scherm krijgt hoogstens drie kaartjes en ongeveer 650 tekens, zodat het op een telefoon past.
  */
 export function theoryScreens(items: TheoryItem[]): TheoryItem[] {
-  const size = (item: TheoryItem) => item.html.replace(/<[^>]+>/g, '').length;
+  const size = (item: TheoryItem) => item.html.split(/<[^>]+>/).join('').length;
   const out: TheoryItem[][] = [];
   for (const item of items) {
     const last = out.at(-1), total = last ? last.reduce((sum, x) => sum + size(x), 0) : 0;

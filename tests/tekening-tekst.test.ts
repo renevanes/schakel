@@ -20,7 +20,7 @@ function overflow(svg: string): string[] {
     if (m[0].startsWith('<g')) { skip.push(/transform=|t-(slide|carry)\b/.test(m[1] ?? '')); continue; }
     if (skip.includes(true)) continue;
     const [, , xs, ys, c, raw] = m;
-    const cls = c.split(/\s+/), fs = size(cls), s = raw.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '&');
+    const cls = c.split(/\s+/), fs = size(cls), s = raw.split(/<[^>]+>/).join('').replace(/&[a-z]+;/g, '&');
     const w = [...s].length * fs * (cls.includes('t-note') ? 0.5 : 0.6) + (cls.includes('t-lcdtx') ? 2 * [...s].length : 0);
     const x = +xs, y = +ys, x0 = cls.includes('t-mid') ? x - w / 2 : cls.includes('t-end') ? x - w : x;
     if (x0 < -1 || x0 + w > W + 1 || y - fs * 0.75 < -1 || y + fs * 0.2 > H + 1) out.push(JSON.stringify(s) + ' x ' + x0.toFixed(0) + '..' + (x0 + w).toFixed(0) + ' y ' + y);

@@ -572,17 +572,17 @@ export function renderOrder(): void {
     return (lines.length < all.length ? '<p class="note">' + lines.length + t(' van de ') + all.length + t(' onderdelen te zien.') + '</p>' : '') +
       (lines.length ? '<ul class="card need orows">' + lines.map((l) => {
         const p = C.parts[l.id], other = choicesOf(C, l.id).filter((c) => c.shop && c.url && c.shop !== l.pick.shop);
-        return '<li><label><input type="checkbox" id="have-' + l.id + '" data-have="' + l.id + '" aria-label="' + esc(t('Heb ik al')) + '"' + (store.have[l.id] ? ' checked' : '') + '>' + thumb(l.id) + '<span><b>' + p.name + '</b><small>' + p.spec + (l.pick.shop ? ' · ' + (l.pick.url ? '<a href="' + l.pick.url + '" target="_blank" rel="noopener">' + l.pick.shop + ' ↗</a>' : l.pick.shop) : '') + (l.pick.checked && l.pick.price !== null ? ' · ' + t('prijs van ') + dateText(l.pick.checked, lang, true) : '') + (l.pick.soldOut ? ' · <b class="owarn">' + t('niet op voorraad') + '</b>' : '') + (changed[l.id] !== undefined ? ' · <b class="owarn">' + t('was ') + euro(changed[l.id] * l.n) + '</b>' : '') + ((store.extra?.[l.id] ?? 0) > 0 ? ' · ' + (baseN(l.id) ? '+' + store.extra![l.id] + t(' extra') : t('los toegevoegd')) : (store.extra?.[l.id] ?? 0) < 0 ? ' · ' + store.extra![l.id] + t(' minder') : '') + ' · </small><details class="what"><summary>' + t('meer') + '</summary><small>' + p.what + (p.note ? ' ' + p.note : '') + '</small>' +
+        return '<li><label><input type="checkbox" id="have-' + esc(l.id) + '" data-have="' + esc(l.id) + '" aria-label="' + esc(t('Heb ik al')) + '"' + (store.have[l.id] ? ' checked' : '') + '>' + thumb(l.id) + '<span><b>' + p.name + '</b><small>' + p.spec + (l.pick.shop ? ' · ' + (l.pick.url ? '<a href="' + l.pick.url + '" target="_blank" rel="noopener">' + l.pick.shop + ' ↗</a>' : l.pick.shop) : '') + (l.pick.checked && l.pick.price !== null ? ' · ' + t('prijs van ') + dateText(l.pick.checked, lang, true) : '') + (l.pick.soldOut ? ' · <b class="owarn">' + t('niet op voorraad') + '</b>' : '') + (changed[l.id] !== undefined ? ' · <b class="owarn">' + t('was ') + euro(changed[l.id] * l.n) + '</b>' : '') + ((store.extra?.[l.id] ?? 0) > 0 ? ' · ' + (baseN(l.id) ? '+' + store.extra![l.id] + t(' extra') : t('los toegevoegd')) : (store.extra?.[l.id] ?? 0) < 0 ? ' · ' + store.extra![l.id] + t(' minder') : '') + ' · </small><details class="what"><summary>' + t('meer') + '</summary><small>' + p.what + (p.note ? ' ' + p.note : '') + '</small>' +
           (p.mpn ? '<small>' + t('Typenummer: ') + (p.maker ? p.maker + ' ' : '') + p.mpn + '</small>' : '') +
           (other.length ? '<small class="also">' + t('Ook te koop bij: ') + other.map((o) => '<a href="' + o.url + '" target="_blank" rel="noopener">' + o.shop + (o.price === null ? '' : ' ' + euro(o.price * l.n)) + '</a>').join(', ') + '</small>' : '') + '</details></span></label>' +
-          '<span class="oright"><span class="price">' + (l.pick.price === null ? t('zie winkel') : euro(l.pick.price * l.n)) + '</span><span class="ostep"><button type="button" data-step="-1" data-id="' + l.id + '" aria-label="' + esc(t('Eén minder')) + '">' + btnIcon('minus') + '</button><b>' + l.n + '</b><button type="button" data-step="1" data-id="' + l.id + '" aria-label="' + esc(t('Eén extra')) + '">' + btnIcon('plus') + '</button></span></span></li>';
+          '<span class="oright"><span class="price">' + (l.pick.price === null ? t('zie winkel') : euro(l.pick.price * l.n)) + '</span><span class="ostep"><button type="button" data-step="-1" data-id="' + esc(l.id) + '" aria-label="' + esc(t('Eén minder')) + '">' + btnIcon('minus') + '</button><b>' + l.n + '</b><button type="button" data-step="1" data-id="' + esc(l.id) + '" aria-label="' + esc(t('Eén extra')) + '">' + btnIcon('plus') + '</button></span></span></li>';
       }).join('') + '</ul>' : '<p class="note">' + t('Niets gevonden met deze filters.') + '</p>') +
       (missing.length ? '<label class="oadd">' + t('Los onderdeel toevoegen') + '<select class="search" id="oadd">' + option('', t('Kies een onderdeel'), true) + missing.map((id) => option(id, C.parts[id].name, false)).join('') + '</select></label>' : '') +
       (store.extra && Object.keys(store.extra).length ? '<button class="chip" type="button" id="oextra-reset">' + btnIcon('again') + t('Aantallen terugzetten zoals de lessen') + '</button>' : '');
   };
   const shopsHtml = (): string => {
     const gs = groups();
-    if (!gs.length) return '<p class="note">' + t('Je hebt alles al in huis, of je hebt nog geen les gekozen.') + '</p>' + (arrived().length ? '<p class="note">' + t('Binnen: ') + arrived().map(([s, o]) => s + ' (' + dateText(o.at, lang, true) + ')').join(', ') + '.</p>' : '');
+    if (!gs.length) return '<p class="note">' + t('Je hebt alles al in huis, of je hebt nog geen les gekozen.') + '</p>' + (arrived().length ? '<p class="note">' + t('Binnen: ') + arrived().map(([s, o]) => esc(s) + ' (' + dateText(o.at, lang, true) + ')').join(', ') + '.</p>' : '');
     const open = gs.reduce((s, g) => s + g.open, 0);
     return '<p class="note">' + (gs.length === 1 ? t('Alles komt uit één winkel.') : t('Je bestelt bij ') + gs.length + t(' winkels. Elke winkel rekent zijn eigen verzendkosten.')) + '</p>' +
       gs.map((g, i) => {
@@ -597,7 +597,7 @@ export function renderOrder(): void {
           '<div class="row ostatus">' + (st ? '<button class="btn primary" type="button" data-arrived="' + i + '">' + btnIcon('inbox') + t('Alles is binnen') + '</button><button class="btn" type="button" data-unorder="' + esc(g.shop) + '">' + btnIcon('x') + t('Toch niet besteld') + '</button>'
             : g.shop === noShop ? '' : '<button class="btn" type="button" data-ordered="' + esc(g.shop) + '">' + btnIcon('check') + t('Ik heb hier besteld') + '</button>') + '</div></details>';
       }).join('') +
-      (arrived().length ? '<p class="note">' + t('Binnen: ') + arrived().map(([s, o]) => s + ' (' + dateText(o.at, lang, true) + ')').join(', ') + '.</p>' : '') +
+      (arrived().length ? '<p class="note">' + t('Binnen: ') + arrived().map(([s, o]) => esc(s) + ' (' + dateText(o.at, lang, true) + ')').join(', ') + '.</p>' : '') +
       '<p class="note">' + t('Richtprijzen inclusief btw. Bij elk onderdeel staat wanneer de prijs is nagekeken. Verzendkosten zijn de goedkoopste manier naar een adres in Nederland.') + (open ? ' ' + open + (open === 1 ? t(' onderdeel heeft') : t(' onderdelen hebben')) + t(' nog geen prijs.') : '') + '</p><div class="row"><button class="btn" type="button" id="ocopy">' + btnIcon('copy') + t('Kopieer de lijst') + '</button></div><p class="say" id="omsg" aria-live="polite"></p><textarea class="search" id="otext" rows="8" readonly hidden></textarea>';
   };
   const arrived = () => Object.entries(store.orders ?? {}).filter(([, o]) => o.status === 'binnen');
@@ -698,7 +698,7 @@ export function renderOrder(): void {
   view.onchange = (e) => {
     const el = e.target as HTMLInputElement;
     if (el.id === 'choose-kit') { store.kit = el.checked; save(); drawList(); drawShops(); return; }
-    if (el.id === 'oadd') { if (el.value) { store.extra = { ...(store.extra ?? {}), [el.value]: (store.extra?.[el.value] ?? 0) + 1 }; save(); drawList(); drawShops(); } return; }
+    if (el.id === 'oadd') { if (Object.hasOwn(C.parts, el.value)) { store.extra = { ...(store.extra ?? {}), [el.value]: (store.extra?.[el.value] ?? 0) + 1 }; save(); drawList(); drawShops(); } return; }
     if (el.id === 'okind') f.kind = el.value as Kind | '';
     else if (el.id === 'oshop') f.shop = el.value;
     else if (el.id === 'olesson') f.lesson = el.value;
