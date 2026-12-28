@@ -1,7 +1,7 @@
-import { START_QUESTIONS, type StartQuestion } from './content/startvragen';
-import type { Content } from './content/types';
-import { lessonHref } from './lesson-links';
-import { homeOf, kijkEstimate, kijkLesson, lessonStatus, type ProgressStore } from './paths';
+import { START_QUESTIONS, type StartQuestion } from './content/startvragen.ts';
+import type { Content } from './content/types.ts';
+import { lessonHref } from './lesson-links.ts';
+import { homeOf, kijkEstimate, kijkLesson, lessonStatus, type ProgressStore } from './paths.ts';
 
 export const questionByKey = (key?: string) => START_QUESTIONS.find((q) => q.art === key);
 

@@ -3,10 +3,10 @@
  * een muur om elke app in het geheugen, en hoeveel beeldjes per seconde een spel haalt.
  * De rekenregels staan in ai-software-core.ts, de teksten in content/software-route-lessen.ts.
  */
-import { APP_RANGES, BAD_WRITE, FILE_BYTES, MEMORY_SIZE, READINGS, TARGET_FPS, TRIANGLE_STEPS, asPixels, asSound, asText, fps, gameGoal, msPerFrame, ownerOf, writeAs, type App, type Drawer, type Reading } from './ai-software-core';
-import { icon } from './icons';
-import { lang, t } from './i18n';
-import type { Widget } from './pc';
+import { APP_RANGES, BAD_WRITE, FILE_BYTES, MEMORY_SIZE, READINGS, TARGET_FPS, TRIANGLE_STEPS, asPixels, asSound, asText, fps, gameGoal, msPerFrame, ownerOf, writeAs, type App, type Drawer, type Reading } from './ai-software-core.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 const num = (n: number, digits = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: digits });
 const count = (n: number): string => n >= 1e6 ? num(n / 1e6, 1) + t(' miljoen') : num(n / 1e3) + t(' duizend');

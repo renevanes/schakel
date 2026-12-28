@@ -1,4 +1,4 @@
-import type { Circuit, Leds, Part, State } from '../core';
+import type { Circuit, Leds, Part, State } from '../core.ts';
 
 /** Een onderdeel dat je kunt kopen. */
 /**
@@ -31,7 +31,7 @@ export interface Lesson extends Circuit {
   /** Vaste naam van de les, voor adressen en opgeslagen voortgang. Verandert niet als de volgorde verandert. */
   slug: string;
   /** Geschatte duur in minuten. */
-  estimate: ReturnType<typeof import('./lesson-guide').lessonEstimate>;
+  estimate: ReturnType<typeof import('./lesson-guide.ts').lessonEstimate>;
   chapter: number;
   /** Wat je maakt. Dit is de naam die de leerling ziet. */
   title: string;

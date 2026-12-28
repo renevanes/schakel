@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { nl } from '../src/content/nl';
-import { bedoelJe, controleerMap, meldingenAlsTekst } from '../src/organisatie/controle';
-import { leesInhoud, type Bestanden } from '../src/organisatie/lezen';
-import { schakelLessen } from '../src/organisatie/schakel';
-import { naarKijkles, orgItems, type Bron } from '../src/organisatie/bron';
-import { opHunPlek } from '../src/organisatie/lezen';
-import { crc32, leesZip, maakZip } from '../src/organisatie/zip';
+import { nl } from '../src/content/nl.ts';
+import { bedoelJe, controleerMap, meldingenAlsTekst } from '../src/organisatie/controle.ts';
+import { leesInhoud, type Bestanden } from '../src/organisatie/lezen.ts';
+import { schakelLessen } from '../src/organisatie/schakel.ts';
+import { naarKijkles, orgItems, type Bron } from '../src/organisatie/bron.ts';
+import { opHunPlek } from '../src/organisatie/lezen.ts';
+import { crc32, leesZip, maakZip } from '../src/organisatie/zip.ts';
 
 /* Eigen lessen en indeling van een organisatie (docs/organisaties.md): lezen en nakijken. */
 const leesMap = (dir: string): Bestanden => {

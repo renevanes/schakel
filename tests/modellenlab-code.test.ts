@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { spawnSync } from 'node:child_process';
-import { VOORBEELDEN, beste, oefenRijen, uitkomst, vanVoorbeeld } from '../src/modellenlab-core';
-import { SOORT_VOORBEELDEN, begin, kans, samples, stap, vanSoortVoorbeeld, verdeel } from '../src/modellenlab-soort-core';
-import { codeGetal, codeSoort, variabelen } from '../src/modellenlab-code';
+import { VOORBEELDEN, beste, oefenRijen, uitkomst, vanVoorbeeld } from '../src/modellenlab-core.ts';
+import { SOORT_VOORBEELDEN, begin, kans, samples, stap, vanSoortVoorbeeld, verdeel } from '../src/modellenlab-soort-core.ts';
+import { codeGetal, codeSoort, variabelen } from '../src/modellenlab-code.ts';
 
 /** Draait de Python-code echt, als er Python is. */
 const draai = (code: string): number | null => { const r = spawnSync('python3', ['-I', '-c', code], { encoding: 'utf8' }); if (r.error) return null; expect(r.stderr).toBe(''); return Number(r.stdout); };

@@ -1,15 +1,15 @@
 import { readFileSync } from 'node:fs';
-import { VLIEGEN_PROEVEN } from '../src/content/vliegen-proeven';
-import { TREIN_PROEVEN } from '../src/content/trein-proeven';
-import { KRACHT_PROEVEN } from '../src/content/kracht-proeven';
-import { LICHT_PROEVEN } from '../src/content/licht-proeven';
-import { PRINTEN_PROEVEN } from '../src/content/printen-proeven';
+import { VLIEGEN_PROEVEN } from '../src/content/vliegen-proeven.ts';
+import { TREIN_PROEVEN } from '../src/content/trein-proeven.ts';
+import { KRACHT_PROEVEN } from '../src/content/kracht-proeven.ts';
+import { LICHT_PROEVEN } from '../src/content/licht-proeven.ts';
+import { PRINTEN_PROEVEN } from '../src/content/printen-proeven.ts';
 import { describe, expect, it } from 'vitest';
-import { BAND_KEUZES, BAND_RONDES, BLOK_KEUZES, BLOK_RONDES, DB_KEUZES, DB_RONDES, DCT_KEUZES, DCT_RONDES, RC_KEUZES, RC_RONDES, SHANNON_KEUZES, SHANNON_RONDES, ECHO_KEUZES, ECHO_RONDES, FOTO_STAPPEN, GPS_KEUZES, GPS_RONDES, SENSOREN, SENSOR_RONDES, TELEFOON_DELEN, TELEFOON_RONDES, IR_KNOPPEN, IR_RONDES, MAGNETRON_KEUZES, MAGNETRON_RONDES, PANNEN, WAS_OVERGANGEN, WAS_STANDEN, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER_ID, APP_LESSONS, APP_PARTS, BITS_GRENS, DAC_RIJ, MEET_KEUZES, MEET_TONEN, MP3_DELEN, STREAM_AANVOER, KLANK_DOELEN, OOR_GELUIDEN, ONWEER_SECONDEN, TOON_DOELEN, VERSTERKER } from '../src/content/apparaten-lessen';
-import { OPLADEN_MAG, POWERBANKS, POWERBANK_KEUZES, POWERBANK_MAX, THUIS_ACCU, THUIS_DAGEN, THUIS_KEUZES, CLIP_DOELEN, DYNAMO_DOEL, MOTOR_HALVE_SLAGEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, CEL_VOLT, KWH_APPARATEN, KWH_KEUZES, NET_RONDES, NET_STAPPEN, OPSLAG_DUUR, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES } from '../src/content/energie-lessen';
-import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
-import { bandbreedte, blokSterkte, dbErbij, kantelHz, shannonMax, echoAfstand, gpsKm, bitsNaarPauzes, magnetronSec, pauzesNaarBits, volgendeStand, motorRichting, paperclips, stappenVoor, accuUren, wattuur, vanHetNet, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, nodigePixels, oogPuntje, scherpKeuze, verschil, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, golflengte, DAC_WAARDEN, dacGetal, dacVolt, grootsteFout, haperingen, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, vangtToon, afronden, besteVersterking, afgeplat, isToon, onweerKm, oorVeilig, schuifNaarHz, uitTop, veiligeUren, zelfdeKlank, zelfdeToon } from '../src/apparaten-core';
-import { PATHS } from '../src/paths';
+import { BAND_KEUZES, BAND_RONDES, BLOK_KEUZES, BLOK_RONDES, DB_KEUZES, DB_RONDES, DCT_KEUZES, DCT_RONDES, RC_KEUZES, RC_RONDES, SHANNON_KEUZES, SHANNON_RONDES, ECHO_KEUZES, ECHO_RONDES, FOTO_STAPPEN, GPS_KEUZES, GPS_RONDES, SENSOREN, SENSOR_RONDES, TELEFOON_DELEN, TELEFOON_RONDES, IR_KNOPPEN, IR_RONDES, MAGNETRON_KEUZES, MAGNETRON_RONDES, PANNEN, WAS_OVERGANGEN, WAS_STANDEN, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER_ID, APP_LESSONS, APP_PARTS, BITS_GRENS, DAC_RIJ, MEET_KEUZES, MEET_TONEN, MP3_DELEN, STREAM_AANVOER, KLANK_DOELEN, OOR_GELUIDEN, ONWEER_SECONDEN, TOON_DOELEN, VERSTERKER } from '../src/content/apparaten-lessen.ts';
+import { OPLADEN_MAG, POWERBANKS, POWERBANK_KEUZES, POWERBANK_MAX, THUIS_ACCU, THUIS_DAGEN, THUIS_KEUZES, CLIP_DOELEN, DYNAMO_DOEL, MOTOR_HALVE_SLAGEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, CEL_VOLT, KWH_APPARATEN, KWH_KEUZES, NET_RONDES, NET_STAPPEN, OPSLAG_DUUR, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES } from '../src/content/energie-lessen.ts';
+import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal.ts';
+import { bandbreedte, blokSterkte, dbErbij, kantelHz, shannonMax, echoAfstand, gpsKm, bitsNaarPauzes, magnetronSec, pauzesNaarBits, volgendeStand, motorRichting, paperclips, stappenVoor, accuUren, wattuur, vanHetNet, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, nodigePixels, oogPuntje, scherpKeuze, verschil, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, golflengte, DAC_WAARDEN, dacGetal, dacVolt, grootsteFout, haperingen, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, vangtToon, afronden, besteVersterking, afgeplat, isToon, onweerKm, oorVeilig, schuifNaarHz, uitTop, veiligeUren, zelfdeKlank, zelfdeToon } from '../src/apparaten-core.ts';
+import { PATHS } from '../src/paths.ts';
 
 describe('pad Hoe apparaten werken', () => {
   it('heeft lessen met kaarten, niveaus en vragen', () => {
@@ -221,8 +221,8 @@ describe('pad Hoe apparaten werken', () => {
 
 describe('Energie uitgerekend', () => {
   it('rekent accu, kabel, motor en zonnepaneel goed uit, en elk goed antwoord staat tussen de keuzes', async () => {
-    const c = await import('../src/apparaten-core');
-    const d = await import('../src/content/apparaten/vakroute-energie');
+    const c = await import('../src/apparaten-core.ts');
+    const d = await import('../src/content/apparaten/vakroute-energie.ts');
     expect(d.VAK_ACCU_RONDES.map(c.accuVak)).toEqual([15, 5, 504, 2]);
     for (const r of d.VAK_ACCU_RONDES) expect(d.VAK_ACCU_KEUZES).toContain(c.accuVak(r));
     expect(c.stroomBij(23000, 230)).toBe(100);

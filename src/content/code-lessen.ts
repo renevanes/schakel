@@ -4,10 +4,10 @@
  * of uitleg in beide talen wat er gebeurt en wat je kunt doen.
  * solution is een voorbeeldprogramma; de tests halen het door check.
  */
-import { type Program, type Runner, type World, type Kit, type Omgeving } from '../code-core';
-import { naarCodeles } from '../lessen/codeles';
-import { LESSEN } from '../lessen/maken/code-microbit';
-export { seen, digitOn } from '../lessen/maken/code-microbit/hulp';
+import { type Program, type Runner, type World, type Kit, type Omgeving } from '../code-core.ts';
+import { naarCodeles } from '../lessen/codeles.ts';
+import { LESSEN } from '../lessen/maken/code-microbit/index.ts';
+export { seen, digitOn } from '../lessen/maken/code-microbit/hulp.ts';
 
 
 type W = [nl: string, en: string];

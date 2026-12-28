@@ -1,7 +1,7 @@
 /* Voor scripts/pakket.mjs scorm: kiest de onderdelen en schrijft imsmanifest.xml. Draait in de module runner van Vite. */
-import { LEER_ROUTES, MATEN, type Maat } from '../../src/content/leerroutes';
-import { leesInhoud, type Bestanden } from '../../src/organisatie/lezen';
-import { maakManifest, type Onderdeel } from '../../src/scorm-manifest';
+import { LEER_ROUTES, MATEN, type Maat } from '../../src/content/leerroutes.ts';
+import { leesInhoud, type Bestanden } from '../../src/organisatie/lezen.ts';
+import { maakManifest, type Onderdeel } from '../../src/scorm-manifest.ts';
 
 /**
  * Met een map organisatie/: elk eigen hoofdstuk is een onderdeel. Anders, of met routes erbij: de routes (alle, of de gekozen).

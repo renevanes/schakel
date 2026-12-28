@@ -3,13 +3,13 @@
  * het bouwwerk van de vorige les. De gaatjes worden uitgedeeld zoals in De grote rekenmachine (rekenmachine.ts).
  * Wat de leerling per les leest staat in computer-uitleg.ts.
  */
-import { CAP, LCD_START, PWR, R, W, lcdApply, lcdLeds, num, numState, onBoard, type LcdState, type Leds, type Part, type State, type Wire } from '../core';
-import { Plan, kit, lessonOf, type Meta, type Spec, type Words } from './rekenmachine';
-import type { Lesson } from './types';
-import { geheugenDatBlijft, geheugenchip, halenEnDoen, hetLettervenster, hetToetsenbord, jouwProgramma, programmateller, rekenen, springAlsNul, springen, vertaler } from './computer-uitleg';
+import { CAP, LCD_START, PWR, R, W, lcdApply, lcdLeds, num, numState, onBoard, type LcdState, type Leds, type Part, type State, type Wire } from '../core.ts';
+import { Plan, kit, lessonOf, type Meta, type Spec, type Words } from './rekenmachine.ts';
+import type { Lesson } from './types.ts';
+import { geheugenDatBlijft, geheugenchip, halenEnDoen, hetLettervenster, hetToetsenbord, jouwProgramma, programmateller, rekenen, springAlsNul, springen, vertaler } from './computer-uitleg.ts';
 
-export { COMPUTER_CHAPTER } from './bouw';
-import { COMPUTER_CHAPTER } from './bouw';
+export { COMPUTER_CHAPTER } from './bouw.ts';
+import { COMPUTER_CHAPTER } from './bouw.ts';
 
 /* ---------- Wat de schakeling doet ---------- */
 

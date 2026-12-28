@@ -2,8 +2,8 @@
  * Tekeningen bij Pc samenstellen, hoofdstuk Kiezen en vergelijken (content/kiezen-lessen.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { etiket as tag, L, pad as line, streep as arrow, vakRond as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { etiket as tag, L, pad as line, streep as arrow, vakRond as box, type Art } from './teken-hulp.ts';
 
 const vink = (x: number, y: number): string => line('M' + x + ' ' + y + 'l4 4l8 -9');
 const kruis = (x: number, y: number): string => line('M' + x + ' ' + y + 'l10 10M' + (x + 10) + ' ' + y + 'l-10 10', 'w hot');

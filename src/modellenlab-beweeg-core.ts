@@ -3,8 +3,8 @@
  * richtingen, of de plek van je vinger of muis in een vlak. Daar rekent Schakel per golf twee getallen uit: hoeveel hij beweegt en
  * hoe vaak hij omkeert. Alleen die getallen gaan het netwerk in. Het scherm staat in modellenlab-beweeg.ts.
  */
-import { makeNet, predict, rng, type Net, type Sample } from './ai-nn';
-import { gem, isToets, naam } from './modellenlab-basis';
+import { makeNet, predict, rng, type Net, type Sample } from './ai-nn.ts';
+import { gem, isToets, naam } from './modellenlab-basis.ts';
 
 export type Bron = 'telefoon' | 'vlak';
 export const PUNTEN = 50, DUUR = 2000, MIN_OPNAMES = 4, MAX_OPNAMES = 20, SOORTEN = 3, NEURONEN_B = 6, STAP_B = 2;

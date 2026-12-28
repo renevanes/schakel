@@ -2,13 +2,13 @@
  * Hoe AI werkt, vakroute: de proefjes van de wiskunde onder AI (keuze Rene, 14 dec 2026).
  * De rekenregels staan in ai-vak-core.ts, de teksten in content/ai-vak-lessen.ts.
  */
-import { QUANT_WEIGHTS, loraOk, loraParams, loraShare, modelGB, quantOk, quantize, MAILS, confusion, evalOk, ATT_K, ATT_Q, ATT_WORDS, LINE_IMG, LOSS_GOAL, LOSS_START, MATRIX_START, MATRIX_W, TINY_GOAL, TINY_RATE, VALLEY_START, attOk, attend, convolve, kernelOk, tinyPass, tinyStep, type Tiny, crossEntropy, descend, lossOk, matVec, matrixOk, relu, scoreSlopes, softmax, valleyLoss, valleyOk, valleySlope } from './ai-vak-core';
-import { icon } from './icons';
-import { keuzeRondes, orderWidget } from './kijk-widgets';
-import { GEHEUGEN_KEUZES, GEHEUGEN_RONDES, INZET_KEUZES, INZET_RONDES, SCHAAL_KEUZES, SCHAAL_RONDES, UITROL_START, UITROL_STAPPEN } from './content/ai-schaal-lessen';
-import { euroPerMiljoen, kaartUren, kaartenNodig, kvGB, schaalTokens, trainGB } from './ai-vak-core';
-import { lang, t } from './i18n';
-import type { Widget } from './pc';
+import { QUANT_WEIGHTS, loraOk, loraParams, loraShare, modelGB, quantOk, quantize, MAILS, confusion, evalOk, ATT_K, ATT_Q, ATT_WORDS, LINE_IMG, LOSS_GOAL, LOSS_START, MATRIX_START, MATRIX_W, TINY_GOAL, TINY_RATE, VALLEY_START, attOk, attend, convolve, kernelOk, tinyPass, tinyStep, type Tiny, crossEntropy, descend, lossOk, matVec, matrixOk, relu, scoreSlopes, softmax, valleyLoss, valleyOk, valleySlope } from './ai-vak-core.ts';
+import { icon } from './icons.ts';
+import { keuzeRondes, orderWidget } from './kijk-widgets.ts';
+import { GEHEUGEN_KEUZES, GEHEUGEN_RONDES, INZET_KEUZES, INZET_RONDES, SCHAAL_KEUZES, SCHAAL_RONDES, UITROL_START, UITROL_STAPPEN } from './content/ai-schaal-lessen.ts';
+import { euroPerMiljoen, kaartUren, kaartenNodig, kvGB, schaalTokens, trainGB } from './ai-vak-core.ts';
+import { lang, t } from './i18n.ts';
+import type { Widget } from './pc.ts';
 import './ai-vak.css';
 
 const num = (n: number, digits = 2): string => {

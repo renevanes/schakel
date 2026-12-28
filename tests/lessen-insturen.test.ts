@@ -7,14 +7,14 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } f
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
-import { nl } from '../src/content/nl';
-import { schakelLessen } from '../src/organisatie/schakel';
-import { controleerBibliotheek, leesMakerTekst } from '../src/bibliotheek-insturen';
-import { meldingenAlsTekst } from '../src/organisatie/controle';
-import type { Bestanden } from '../src/organisatie/lezen';
-import { bibSlug, controleerInzending, eigenLessen, mapNaam, naarBibliotheek, type Inzending } from '../src/organisatie/naar-bibliotheek';
-import { createAccounts, type Db } from '../buddy/src/accounts';
-import { LESSON_LIMITS, createLessons, lessonOf, readSubmission } from '../buddy/src/lessen';
+import { nl } from '../src/content/nl.ts';
+import { schakelLessen } from '../src/organisatie/schakel.ts';
+import { controleerBibliotheek, leesMakerTekst } from '../src/bibliotheek-insturen.ts';
+import { meldingenAlsTekst } from '../src/organisatie/controle.ts';
+import type { Bestanden } from '../src/organisatie/lezen.ts';
+import { bibSlug, controleerInzending, eigenLessen, mapNaam, naarBibliotheek, type Inzending } from '../src/organisatie/naar-bibliotheek.ts';
+import { createAccounts, type Db } from '../buddy/src/accounts.ts';
+import { LESSON_LIMITS, createLessons, lessonOf, readSubmission } from '../buddy/src/lessen.ts';
 // @ts-expect-error: script zonder types
 import { magBestand, uitpakken } from '../scripts/inzendingen.mjs';
 

@@ -2,7 +2,7 @@
  * Vaktermen uit het pad Beveiliging, deel Vingerafdrukken en sleutelparen, en woorden uit Geheimschrift.
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const SLEUTEL_VAKTERMEN: Record<string, Vakterm> = {
   sha: { nl: ["SHA-256 en SHA-3", "vingerafdrukken van nu", "De rekenregels die nu als vingerafdruk (hash) gebruikt worden: SHA-256 uit de SHA-2-familie, en SHA-3.", "SHA-256 maakt van elk bestand 256 bits. Oudere vingerafdrukken zijn gebroken: van MD5 kun je in seconden twee bestanden met dezelfde uitkomst maken, en bij SHA-1 lukte dat in 2017. SHA-3 werkt heel anders van binnen, zodat er een reserve is als SHA-2 ooit valt."], w: { nl: ["SHA-256", "SHA-384", "SHA-2", "SHA-3", "SHA-1", "SHA1", "SHA", "MD5"], en: ["SHA-256", "SHA-384", "SHA-2", "SHA-3", "SHA-1", "SHA1", "SHA", "MD5"] } },

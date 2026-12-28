@@ -2,7 +2,7 @@
  * Nog dieper: de rekenregels van de proefjes, zonder scherm. De gegevens staan in content/diep-lessen.ts.
  * Het zijn eenvoudige modellen om te snappen wat er gebeurt; echte potloodstrepen en spoelen verschillen sterk.
  */
-import { BATTERY_OHM, COIL_OHM_PER_TURN, HOT_AMP, PENCIL_OHM_PER_CM, PULL_AT } from './content/diep-lessen';
+import { BATTERY_OHM, COIL_OHM_PER_TURN, HOT_AMP, PENCIL_OHM_PER_CM, PULL_AT } from './content/diep-lessen.ts';
 
 /** Een potloodstreep: lengte in centimeter, laag = hoe vaak je eroverheen kleurt. */
 export const pencilOhm = (cm: number, layers: number): number => (PENCIL_OHM_PER_CM * cm) / layers;

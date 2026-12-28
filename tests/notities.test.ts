@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanNotes, emptyNotes, isPinned, togglePin } from '../src/notities';
+import { cleanNotes, emptyNotes, isPinned, togglePin } from '../src/notities.ts';
 
 describe('mijn notities', () => {
   it('pint een begrip vast en maakt het weer los, zonder de aantekening te bewaren', () => {

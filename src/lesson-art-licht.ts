@@ -1,5 +1,5 @@
 /** Tekeningen bij Hoe apparaten werken, deel Licht en lenzen (29-21). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, lijn, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
+import { bij, lijn, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp.ts';
 
 /** Een bolle lens van opzij, rond (x, y) en 2h hoog. */
 const lens = (x: number, y: number, h: number, cls = 'part'): string => pad('M' + x + ' ' + (y - h) + 'Q' + (x + h * 0.55) + ' ' + y + ' ' + x + ' ' + (y + h) + 'Q' + (x - h * 0.55) + ' ' + y + ' ' + x + ' ' + (y - h) + 'Z', cls);

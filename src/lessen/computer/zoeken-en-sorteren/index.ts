@@ -1,8 +1,8 @@
 /* Zoeken en sorteren: de lessen in volgorde. */
-import watEenAlgoritmeIs from './wat-een-algoritme-is';
-import sorteren from './sorteren';
-import raadHetGetal from './raad-het-getal';
-import deKortsteRoute from './de-kortste-route';
-import type { Les } from '../../les';
+import watEenAlgoritmeIs from './wat-een-algoritme-is.ts';
+import sorteren from './sorteren.ts';
+import raadHetGetal from './raad-het-getal.ts';
+import deKortsteRoute from './de-kortste-route.ts';
+import type { Les } from '../../les.ts';
 
 export const LESSEN: Les[] = [watEenAlgoritmeIs, sorteren, raadHetGetal, deKortsteRoute];

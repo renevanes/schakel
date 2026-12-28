@@ -2,14 +2,14 @@
  * Rekenen met lampjes: de proefjes op het scherm en de Rekenspeelplaats (#reken-speelplaats).
  * Het lesscherm zelf is renderKijkLesson uit pc.ts. Teksten staan in content/reken-lessen.ts, de rekenregels in reken-core.ts.
  */
-import { DELEN_TASK, KEER_TASK, MIN_TASK, NUMBER_TARGETS, PLUS_TASK, REKEN_CHAPTER, REKEN_CHAPTER_ID, REKEN_LESSONS } from './content/reken-lessen';
-import { addColumns, calc, divideSteps, fromLamps, lampOn, lampValues, shiftLeft, shiftRight, subColumns, toLamps, type Op } from './reken-core';
-import { twoSwitches } from './lesson-art';
-import { artThumb } from './term-art';
-import { icon, nameLinks } from './icons';
-import { t, w } from './i18n';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { view } from './shared';
+import { DELEN_TASK, KEER_TASK, MIN_TASK, NUMBER_TARGETS, PLUS_TASK, REKEN_CHAPTER, REKEN_CHAPTER_ID, REKEN_LESSONS } from './content/reken-lessen.ts';
+import { addColumns, calc, divideSteps, fromLamps, lampOn, lampValues, shiftLeft, shiftRight, subColumns, toLamps, type Op } from './reken-core.ts';
+import { twoSwitches } from './lesson-art.ts';
+import { artThumb } from './term-art.ts';
+import { icon, nameLinks } from './icons.ts';
+import { t, w } from './i18n.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
+import { view } from './shared.ts';
 import './reken.css';
 
 

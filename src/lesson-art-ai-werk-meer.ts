@@ -2,9 +2,9 @@
  * Tekeningen bij de delen 5 en 6 van AI in je werk (21 dec 2026), één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { fout as nee, goed as ok, L, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp';
-import { bot, chipje, doc, drie, foto, golf, jij, kromme, label, loep, munt, persoon, slot } from './teken-ai';
+import { tx } from './term-art.ts';
+import { fout as nee, goed as ok, L, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp.ts';
+import { bot, chipje, doc, drie, foto, golf, jij, kromme, label, loep, munt, persoon, slot } from './teken-ai.ts';
 
 
 export const AI_WERK_MEER_ART: Record<string, Art[]> = {

@@ -4,10 +4,10 @@
  * je dat idee terugziet in wat je in Schakel bouwt (built). Teksten staan als [Nederlands, Engels]; levels:
  * bouwer = Met vakwoorden, maker = Technisch. De rekenregels van de proefjes staan in geschiedenis-core.ts.
  */
-import { WERELD_TIJD } from './geschiedenis-wereld';
-import type { PcLesson, Words } from './pc-lessen';
-import { GESCHIEDENIS_LESSEN } from '../lessen/computer';
-import { naarKijkles } from '../lessen/les';
+import { WERELD_TIJD } from './geschiedenis-wereld.ts';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import { GESCHIEDENIS_LESSEN } from '../lessen/computer/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
 
 export const GESCHIEDENIS_CHAPTER_ID = 26;
 export const GESCHIEDENIS_CHAPTER = {

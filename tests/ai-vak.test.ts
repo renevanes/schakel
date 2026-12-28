@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { METEN, TRAINEN, WISKUNDE } from '../src/lessen/ai';
-import { naarKijkles } from '../src/lessen/les';
-import { AI_BOUW_LESSONS, AI_BOUW_PARTS, AI_TECH_LESSONS } from '../src/content/ai-lessen';
-import { GEHEUGEN_KEUZES, GEHEUGEN_RONDES, INZET_KEUZES, SCHAAL_KEUZES, SCHAAL_RONDES, UITROL_START, UITROL_STAPPEN } from '../src/content/ai-schaal-lessen';
-import { euroPerMiljoen, kaartUren, kaartenNodig, kvGB, schaalTokens, trainGB } from '../src/ai-vak-core';
-import { loraOk, loraParams, loraShare, modelGB, quantOk, quantize, confusion, evalOk, stdErr, ATT_Q, LINE_IMG, TINY_START, attOk, attend, convParams, convSize, convolve, kernelOk, tinyPass, tinyStep, MATRIX_START, MATRIX_W, VALLEY_START, chainSlope, crossEntropy, descend, dot, layerParams, lossOk, matVec, matrixOk, mse, relu, scoreSlopes, softmax, valleyLoss, valleyOk } from '../src/ai-vak-core';
+import { METEN, TRAINEN, WISKUNDE } from '../src/lessen/ai/index.ts';
+import { naarKijkles } from '../src/lessen/les.ts';
+import { AI_BOUW_LESSONS, AI_BOUW_PARTS, AI_TECH_LESSONS } from '../src/content/ai-lessen.ts';
+import { GEHEUGEN_KEUZES, GEHEUGEN_RONDES, INZET_KEUZES, SCHAAL_KEUZES, SCHAAL_RONDES, UITROL_START, UITROL_STAPPEN } from '../src/content/ai-schaal-lessen.ts';
+import { euroPerMiljoen, kaartUren, kaartenNodig, kvGB, schaalTokens, trainGB } from '../src/ai-vak-core.ts';
+import { loraOk, loraParams, loraShare, modelGB, quantOk, quantize, confusion, evalOk, stdErr, ATT_Q, LINE_IMG, TINY_START, attOk, attend, convParams, convSize, convolve, kernelOk, tinyPass, tinyStep, MATRIX_START, MATRIX_W, VALLEY_START, chainSlope, crossEntropy, descend, dot, layerParams, lossOk, matVec, matrixOk, mse, relu, scoreSlopes, softmax, valleyLoss, valleyOk } from '../src/ai-vak-core.ts';
 
 const AI_VAK_LESSONS = [...WISKUNDE, ...METEN].map(naarKijkles);
 const AI_SCHAAL_LESSONS = TRAINEN.map(naarKijkles);

@@ -3,8 +3,8 @@
  * Wat al in een eerdere doos zat, zit er niet nog eens in. Dit is de basis voor een latere webshop:
  * de build zet dezelfde gegevens in startdozen.json. Geen DOM; draait ook in de tests en in de build.
  */
-import type { Content } from './content/types';
-import { orderList } from './order';
+import type { Content } from './content/types.ts';
+import { orderList } from './order.ts';
 
 export interface Kit { id: string; chapter: number; title: string; lessons: string[]; items: { part: string; n: number }[]; cost: number; open: number }
 

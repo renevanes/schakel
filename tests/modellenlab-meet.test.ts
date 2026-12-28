@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { FlashProblem, volg, type PortLike } from '../src/board-serial';
-import { MAX_NAAM } from '../src/modellenlab-basis';
-import { beste, toets as toetsGetal, type Getal } from '../src/modellenlab-core';
-import { IDEEEN, SENSOREN, gemeten, isVol, kolommen, leesMeting, meetCode, neemOp, zegtNu, type Meetbaar } from '../src/modellenlab-meet-core';
-import { inpakken, uitpakken } from '../src/modellenlab-pak';
-import { begin, bewaarNet, samples, stap, toets, verdeel, type Soort } from '../src/modellenlab-soort-core';
+import { FlashProblem, volg, type PortLike } from '../src/board-serial.ts';
+import { MAX_NAAM } from '../src/modellenlab-basis.ts';
+import { beste, toets as toetsGetal, type Getal } from '../src/modellenlab-core.ts';
+import { IDEEEN, SENSOREN, gemeten, isVol, kolommen, leesMeting, meetCode, neemOp, zegtNu, type Meetbaar } from '../src/modellenlab-meet-core.ts';
+import { inpakken, uitpakken } from '../src/modellenlab-pak.ts';
+import { begin, bewaarNet, samples, stap, toets, verdeel, type Soort } from '../src/modellenlab-soort-core.ts';
 
 const idee = (k: string): Meetbaar => IDEEEN.find((x) => x.sleutel === k)!.maak(0);
 

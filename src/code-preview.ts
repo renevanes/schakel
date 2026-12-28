@@ -3,11 +3,11 @@
  * en tekenen we wat er gebeurt. Bij het lichtscherm de beelden om de beurt, bij een bordje met onderdelen
  * de lampjes, motoren en metingen, bij Zet in grafiek de lijn, en bij de robotauto het spoor dat hij rijdt.
  */
-import { AARDVELD, magneetVeld, Runner, type Kit, type KitPart, type Program, type World } from './code-core';
-import { seen, type CodeInput, type CodeLessonDef } from './content/code-lessen';
-import { artFigure, turns } from './term-art';
-import { symbol } from './icons';
-import { t } from './i18n';
+import { AARDVELD, magneetVeld, Runner, type Kit, type KitPart, type Program, type World } from './code-core.ts';
+import { seen, type CodeInput, type CodeLessonDef } from './content/code-lessen.ts';
+import { artFigure, turns } from './term-art.ts';
+import { symbol } from './icons.ts';
+import { t } from './i18n.ts';
 import './lesson-art.css';
 import './code-preview.css';
 

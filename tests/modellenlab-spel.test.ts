@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { rng } from '../src/ai-nn';
-import { BREED, GROOT, KLEIN, KUIL, MODDER, NIEUWSGIERIG, VAKKEN, VELDEN, bereikbaar, doel, leegKennis, leerstap, loop, naar, toets, vanVeld, zuiverVeld, type Kennis, type Veld } from '../src/modellenlab-spel-core';
+import { rng } from '../src/ai-nn.ts';
+import { BREED, GROOT, KLEIN, KUIL, MODDER, NIEUWSGIERIG, VAKKEN, VELDEN, bereikbaar, doel, leegKennis, leerstap, loop, naar, toets, vanVeld, zuiverVeld, type Kennis, type Veld } from '../src/modellenlab-spel-core.ts';
 
 const leer = (veld: Veld, n: number, zaad: number): [Kennis, () => number] => { const k = leegKennis(), r = rng(zaad); for (let i = 0; i < n; i++) loop(veld, k, r, true); return [k, r]; };
 const eind = (veld: Veld, n: number, zaad: number): number => { const [k, r] = leer(veld, n, zaad), { pad } = loop(veld, k, r, false); return veld.v[pad[pad.length - 1]]; };

@@ -2,10 +2,10 @@
  * Proefjes die meer kijklessen gebruiken: kiezen uit een lijst, in volgorde zetten en per regel één van twee kiezen.
  * Elke fabriek krijgt zijn gegevens mee en geeft een Widget voor renderKijkLesson (pc.ts).
  */
-import type { Words } from './content/pc-lessen';
-import { icon } from './icons';
-import { t, w } from './i18n';
-import type { Widget } from './pc';
+import type { Words } from './content/pc-lessen.ts';
+import { icon } from './icons.ts';
+import { t, w } from './i18n.ts';
+import type { Widget } from './pc.ts';
 import './pcbouw.css';
 
 

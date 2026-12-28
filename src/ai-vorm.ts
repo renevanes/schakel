@@ -1,18 +1,18 @@
 /** De proefjes van De bouw van een netwerk (17-20) en De juiste grootte vinden (17-21). De rekenregels staan in ai-vorm-core.ts. */
-import { PX, PY, kiezer, speelAf, vlak } from './ai-groei';
-import { PLANTEN, plantKans } from './ai-groei-core';
-import { fmt, stepper } from './ai-motor';
-import { paramCount, predict, type Net, type Sample } from './ai-nn';
+import { PX, PY, kiezer, speelAf, vlak } from './ai-groei.ts';
+import { PLANTEN, plantKans } from './ai-groei-core.ts';
+import { fmt, stepper } from './ai-motor.ts';
+import { paramCount, predict, type Net, type Sample } from './ai-nn.ts';
 import {
   BORD_OEFEN, BORD_STAPPEN, BORD_TOETS, KRING_AANTAL, KRING_MATEN, KRING_STAPPEN, KRING_TOETS, VORMEN,
   bordNet, bordStap, deelGoed, gewichten, kring, kringNet, kringStap, neuronErbij, perLaag, plantGoed, plantNet, plantStap, snoei, snoeiMasker, snoeiStap, taalmodelGetallen, tekstBij, telParameters, type Masker,
-} from './ai-vorm-core';
-import { AI_MAAT_PROEVEN } from './content/ai-maat-proeven';
-import { AI_VORM_PROEVEN } from './content/ai-vorm-proeven';
-import { lang, t } from './i18n';
-import { icon } from './icons';
-import type { Widget } from './pc';
-import { proefSpellen } from './proef-spel';
+} from './ai-vorm-core.ts';
+import { AI_MAAT_PROEVEN } from './content/ai-maat-proeven.ts';
+import { AI_VORM_PROEVEN } from './content/ai-vorm-proeven.ts';
+import { lang, t } from './i18n.ts';
+import { icon } from './icons.ts';
+import type { Widget } from './pc.ts';
+import { proefSpellen } from './proef-spel.ts';
 
 /** Een tekening van een netwerk: elke laag een kolom. De lijn van neuron i in laag l naar neuron j ernaast wordt dikker met zijn gewicht; null laat hem weg. */
 function netTekening(lagen: readonly number[], wat: string, lijn: (l: number, j: number, i: number) => number | null = () => 1): string {

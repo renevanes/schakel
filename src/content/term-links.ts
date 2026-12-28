@@ -3,8 +3,8 @@
  * dat nergens wordt uitgelegd. Per begrip de schrijfwijzen in het Nederlands en het Engels.
  * Gewone lesnamen (lampje, knop) staan er bewust niet in: die zijn al bekend.
  */
-import { chipWords } from './chips';
-import { vaktermWords } from './vaktermen';
+import { chipWords } from './chips.ts';
+import { vaktermWords } from './vaktermen.ts';
 
 export const TERM_WORDS: Record<string, { nl: string[]; en: string[] }> = {
   ...chipWords(),

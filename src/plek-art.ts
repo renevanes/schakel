@@ -2,7 +2,7 @@
  * De tekeningen van Om je heen (src/content/plekken.ts): vier plekken met dingen waar je op tikt.
  * Elk ding is een eigen groep met dezelfde sleutel als in plekken.ts. Als tegel (zonder links) is het dezelfde tekening.
  */
-import type { Plek, PlekKey } from './content/plekken';
+import type { Plek, PlekKey } from './content/plekken.ts';
 
 const ink = '#183347', aqua = '#52dec5', gold = '#ffbf40', coral = '#ff795d', blue = '#65bafa', lilac = '#b39bff', wit = '#fff', grijs = '#c9d6dd', groen = '#6cc48a';
 const r = (x: number, y: number, w: number, h: number, fill: string, rx = 4, extra = ''): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + rx + '" fill="' + fill + '"' + extra + '/>';

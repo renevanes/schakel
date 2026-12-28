@@ -1,5 +1,5 @@
 /** De proefjes van Netwerk en internet, deel Het slimme huis (13-13). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const SLIM_HUIS_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'net-lamp-eigen-netwerk-p': { soort: 'sorteer', vraag: ["Welke radio past hier het best?", "Which radio fits best here?"], bakken: [["Wifi", "Wifi"], ["Zuinige radio", "Thrifty radio"]], items: [

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
-import { createAccounts, type Db } from '../buddy/src/accounts';
-import { createGallery, decodeCode, isModel, obviousProblem, readEntry, readVerdict, textsIn, type Verdict } from '../buddy/src/gallery';
-import { encodeProgram } from '../src/code-core';
-import { encodeBoard } from '../src/board-share';
+import { createAccounts, type Db } from '../buddy/src/accounts.ts';
+import { createGallery, decodeCode, isModel, obviousProblem, readEntry, readVerdict, textsIn, type Verdict } from '../buddy/src/gallery.ts';
+import { encodeProgram } from '../src/code-core.ts';
+import { encodeBoard } from '../src/board-share.ts';
 
 function setup(verdict: (texts: string[]) => Verdict | null = () => ({ ok: true, reden: '' })) {
   const file = new DatabaseSync(':memory:');

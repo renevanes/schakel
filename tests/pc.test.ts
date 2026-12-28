@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { nl } from '../src/content/nl';
-import { BOARD_SPOTS, PC_CHAPTER_ID, PC_LESSONS } from '../src/content/pc-lessen';
-import { COMPUTER_CHAPTER } from '../src/content/computer';
-import { SOFTWARE_LESSONS } from '../src/content/ai-lessen';
-import { PATHS, PC_AFTER, currentPath, pathItems } from '../src/paths';
-import { BOOT_START, BOOT_STEPS, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick } from '../src/pc-core';
+import { nl } from '../src/content/nl.ts';
+import { BOARD_SPOTS, PC_CHAPTER_ID, PC_LESSONS } from '../src/content/pc-lessen.ts';
+import { COMPUTER_CHAPTER } from '../src/content/computer.ts';
+import { SOFTWARE_LESSONS } from '../src/content/ai-lessen.ts';
+import { PATHS, PC_AFTER, currentPath, pathItems } from '../src/paths.ts';
+import { BOOT_START, BOOT_STEPS, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick } from '../src/pc-core.ts';
 
 describe('Van jouw computer naar je laptop', () => {
   it('heeft vijftien lessen met een vaste naam, uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
@@ -63,7 +63,7 @@ describe('de proefjes', () => {
     expect(valueOf(x.map(readBit))).toBe(0);
   });
   it('rekent het grootste getal en het aan te wijzen werkgeheugen per aantal bits uit', async () => {
-    const { BITS_DOEL, addressable, biggest } = await import('../src/pc-core');
+    const { BITS_DOEL, addressable, biggest } = await import('../src/pc-core.ts');
     expect(biggest(8)).toBe(255n);
     expect(biggest(32)).toBe(4294967295n);
     expect(biggest(64)).toBe(18446744073709551615n);
@@ -97,7 +97,7 @@ describe('de proefjes', () => {
 
 describe('het lekkende emmertje', () => {
   it('rekent na zonder fouten en brandt na tot het emmertje leeg is', async () => {
-    const { checkCircuit, settle, BUCKET_TICKS } = await import('../src/core');
+    const { checkCircuit, settle, BUCKET_TICKS } = await import('../src/core.ts');
     const L = nl.lessons.find((l) => l.slug === 'het-lekkende-emmertje')!;
     expect(checkCircuit(L)).toEqual([]);
     let mem = {}, on: number[] = [];
@@ -110,7 +110,7 @@ describe('het lekkende emmertje', () => {
 
 describe('microcode', () => {
   it('heeft per opdracht een eigen woord, en Laad staat als voorbeeld al goed', async () => {
-    const { MICRO_OPS, MICRO_LINES, MICRO_START, microRight, microWord } = await import('../src/pc-core');
+    const { MICRO_OPS, MICRO_LINES, MICRO_START, microRight, microWord } = await import('../src/pc-core.ts');
     const words = MICRO_OPS.map((op) => microWord(op.on));
     expect(new Set(words).size).toBe(MICRO_OPS.length);
     for (const op of MICRO_OPS) for (const k of op.on) expect(k).toBeLessThan(MICRO_LINES.length);

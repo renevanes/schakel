@@ -3,7 +3,7 @@
  * De onderdelen worden ingepakt (deflate) als het toestel dat kan, anders gewoon als tekst.
  * Een link begint met z (ingepakt) of j (tekst).
  */
-import type { Part } from './core';
+import type { Part } from './core.ts';
 
 const b64 = (bytes: Uint8Array): string => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64 = (s: string): Uint8Array => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));

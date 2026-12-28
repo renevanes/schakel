@@ -1,4 +1,4 @@
-import type { State } from './core';
+import type { State } from './core.ts';
 
 const bits = (prefix: string, n: number, width = 8): State =>
   Object.fromEntries(Array.from({ length: width }, (_, i) => [prefix + (i + 1), !!(n & (1 << i))]));

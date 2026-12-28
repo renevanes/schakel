@@ -1,35 +1,35 @@
-import { focusTextField } from './text-focus';
+import { focusTextField } from './text-focus.ts';
 /**
  * De begrippenlijst, het scherm per begrip, de zoekfunctie en het uitlegvel dat opent als je op een woord tikt.
  * De rekenkern (welke begrippen waar staan, zoeken) staat in begrippen-core.ts.
  */
-import { didYouMean, fold, newChips, pathLessons, priorTerms, related, search, searchIndexOf, searchItems, snippet, termMap, zoekBreed, zonderVulwoorden, type HitKind, type Hit, type SearchItem, type TermMap } from './begrippen-core';
-import { highlight } from './zoek-core';
-import { zoekPlekken } from './zoek-plekken';
-import { ONDERWERPEN } from './content/onderwerpen';
-import buddyConfig from './buddy-config.json';
-import { ZONDER_DIENSTEN } from './pakket';
-import { libraryBase, type LibItem } from './bibliotheek-index';
-import { verderKijken, verderLessen } from './verder-kijken';
-import { lessonTerms, ROUTE_TERMS_MAX, routeNewTerms, termSpots, termVerder, type TermSpot, type TermSpots } from './begrippen-plekken';
-import { VAKTERMEN } from './content/vaktermen';
-import { TERM_MODULE } from './content/term-links';
-import { chipById } from './content/chips';
-import { chipLayers, chipLessonCard, chipPinout, chipShort, pinText } from './chip-view';
-import type { Lesson } from './content/types';
-import { lang, t } from './i18n';
-import { blader, standVan, zetStand } from './blader';
-import { itemThumb } from './pages';
-import { icon } from './icons';
-import { alsUitstap, anderPad } from './uitstapjes';
-import { kruimelTekst, thuisVan } from './les-plek';
-import { artThumb, termArt, termSvg } from './term-art';
-import { buildThumb, codeThumb, kijkThumb } from './item-art';
-import { LEVELS, levelIcon } from './levels';
-import { $, C, icon as pathIcon, linkTerms, view } from './shared';
-import { les } from './les-laden';
-import { activeRouteSlugs, homeOf, kijkLesson } from './paths';
-import { esc } from './html';
+import { didYouMean, fold, newChips, pathLessons, priorTerms, related, search, searchIndexOf, searchItems, snippet, termMap, zoekBreed, zonderVulwoorden, type HitKind, type Hit, type SearchItem, type TermMap } from './begrippen-core.ts';
+import { highlight } from './zoek-core.ts';
+import { zoekPlekken } from './zoek-plekken.ts';
+import { ONDERWERPEN } from './content/onderwerpen.ts';
+import buddyConfig from './buddy-config.json' with { type: 'json' };
+import { ZONDER_DIENSTEN } from './pakket.ts';
+import { libraryBase, type LibItem } from './bibliotheek-index.ts';
+import { verderKijken, verderLessen } from './verder-kijken.ts';
+import { lessonTerms, ROUTE_TERMS_MAX, routeNewTerms, termSpots, termVerder, type TermSpot, type TermSpots } from './begrippen-plekken.ts';
+import { VAKTERMEN } from './content/vaktermen.ts';
+import { TERM_MODULE } from './content/term-links.ts';
+import { chipById } from './content/chips.ts';
+import { chipLayers, chipLessonCard, chipPinout, chipShort, pinText } from './chip-view.ts';
+import type { Lesson } from './content/types.ts';
+import { lang, t } from './i18n.ts';
+import { blader, standVan, zetStand } from './blader.ts';
+import { itemThumb } from './pages.ts';
+import { icon } from './icons.ts';
+import { alsUitstap, anderPad } from './uitstapjes.ts';
+import { kruimelTekst, thuisVan } from './les-plek.ts';
+import { artThumb, termArt, termSvg } from './term-art.ts';
+import { buildThumb, codeThumb, kijkThumb } from './item-art.ts';
+import { LEVELS, levelIcon } from './levels.ts';
+import { $, C, icon as pathIcon, linkTerms, view } from './shared.ts';
+import { les } from './les-laden.ts';
+import { activeRouteSlugs, homeOf, kijkLesson } from './paths.ts';
+import { esc } from './html.ts';
 
 const modules = () => les().theory.theoryParts().flatMap((p) => p.modules);
 let mapCache: TermMap | null = null, itemCache: SearchItem[] | null = null, itemLessen: LibItem[] | null = null;

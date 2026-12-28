@@ -1,11 +1,11 @@
-import { selectTextField } from './text-focus';
+import { selectTextField } from './text-focus.ts';
 /**
  * Delen zonder server: een link waar alles in zit, met een QR-code om over te nemen met een telefoon.
  * Geen pop-ups of nieuwe vensters (ook goed in de Android-app): het deelblok verschijnt gewoon in de pagina.
  */
-import { icon } from './icons';
-import { t } from './i18n';
-import { qrSvg } from './qr';
+import { icon } from './icons.ts';
+import { t } from './i18n.ts';
+import { qrSvg } from './qr.ts';
 import './share.css';
 
 /** Het adres van de site zonder het deel na #, met een eigen route erachter. */

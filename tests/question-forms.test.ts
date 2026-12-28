@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { extraLessonQuestions } from '../src/content/lesson-questions-extra';
-import { AI_LESSONS } from '../src/content/ai-lessen';
-import { PC_LESSONS } from '../src/content/pc-lessen';
-import { NET_LESSONS } from '../src/content/netwerk-lessen';
-import { REKEN_LESSONS } from '../src/content/reken-lessen';
-import { correctQuestion, localQuestion, questionKey, questionOrder, validQuestion } from '../src/question-core';
+import { extraLessonQuestions } from '../src/content/lesson-questions-extra.ts';
+import { AI_LESSONS } from '../src/content/ai-lessen.ts';
+import { PC_LESSONS } from '../src/content/pc-lessen.ts';
+import { NET_LESSONS } from '../src/content/netwerk-lessen.ts';
+import { REKEN_LESSONS } from '../src/content/reken-lessen.ts';
+import { correctQuestion, localQuestion, questionKey, questionOrder, validQuestion } from '../src/question-core.ts';
 
 describe('afwisselende vragen op bestaande lesroutes', () => {
   const sources = [...AI_LESSONS, ...PC_LESSONS, ...NET_LESSONS, ...REKEN_LESSONS];

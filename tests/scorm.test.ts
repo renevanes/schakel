@@ -3,10 +3,10 @@
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { MAG_MELDEN, doelPagina, doelParameters, leesDoel, scormSessie, scormTijd, zoekApi, type ScormApi, type Venster } from '../src/scorm-core';
-import { maakManifest } from '../src/scorm-manifest';
-import { manifest } from '../scripts/scorm/manifest';
-import { LEER_ROUTES } from '../src/content/leerroutes';
+import { MAG_MELDEN, doelPagina, doelParameters, leesDoel, scormSessie, scormTijd, zoekApi, type ScormApi, type Venster } from '../src/scorm-core.ts';
+import { maakManifest } from '../src/scorm-manifest.ts';
+import { manifest } from '../scripts/scorm/manifest.ts';
+import { LEER_ROUTES } from '../src/content/leerroutes.ts';
 
 function nepLms(status = 'not attempted', init = 'true') {
   const data: Record<string, string> = { 'cmi.core.lesson_status': status };

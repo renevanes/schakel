@@ -2,16 +2,16 @@
  * Hoe de computer ontstond: de proefjes op het scherm en de tijdlijn op het voorblad (#geschiedenis-*).
  * Het lesscherm zelf is renderKijkLesson uit pc.ts. Teksten staan in content/geschiedenis-lessen.ts, de rekenregels in geschiedenis-core.ts.
  */
-import { WERELD_BRONNEN } from './content/geschiedenis-wereld';
-import { flashWereld, muziekWereld, parametronWereld, trommelWereld } from './geschiedenis-wereld';
-import { CHIPS_MOORE, GESCHIEDENIS_CHAPTER, GESCHIEDENIS_LESSONS, ACCU_WH, AANKOMST, DAG_UUR, LETTER_A, PAKKETJES, RINGKERN_DOEL, RUIT, TIJD, TURING_START, VOORPANEEL } from './content/geschiedenis-lessen';
-import { OPDRACHTEN, PROGRAMMA_START, batteryHours, booleLamp, postAsk, postStart, postTap, rowValue, coresValue, machineStart, machineStep, mooreCount, readCores, sameCard, tapeValue, turingStart, turingStep, turnWheel, writeCores, type Machine, type Opdracht, type Turing } from './geschiedenis-core';
-import { APPARATEN, BLOKKEN, KERNEN, LICHT, LIJN_NM, SOMMEN, TOEKOMST_CHAPTER, TOEKOMST_LESSONS } from './content/toekomst-lessen';
-import { blokkenKeuze, halveDraai, isZeker, kansen, lichtScherp, meet, omdraaien, rekenTijd, smalsteLijn, type Qubit } from './geschiedenis-core';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import type { PcLesson } from './content/pc-lessen';
-import { icon } from './icons';
-import { lang, t, w } from './i18n';
+import { WERELD_BRONNEN } from './content/geschiedenis-wereld.ts';
+import { flashWereld, muziekWereld, parametronWereld, trommelWereld } from './geschiedenis-wereld.ts';
+import { CHIPS_MOORE, GESCHIEDENIS_CHAPTER, GESCHIEDENIS_LESSONS, ACCU_WH, AANKOMST, DAG_UUR, LETTER_A, PAKKETJES, RINGKERN_DOEL, RUIT, TIJD, TURING_START, VOORPANEEL } from './content/geschiedenis-lessen.ts';
+import { OPDRACHTEN, PROGRAMMA_START, batteryHours, booleLamp, postAsk, postStart, postTap, rowValue, coresValue, machineStart, machineStep, mooreCount, readCores, sameCard, tapeValue, turingStart, turingStep, turnWheel, writeCores, type Machine, type Opdracht, type Turing } from './geschiedenis-core.ts';
+import { APPARATEN, BLOKKEN, KERNEN, LICHT, LIJN_NM, SOMMEN, TOEKOMST_CHAPTER, TOEKOMST_LESSONS } from './content/toekomst-lessen.ts';
+import { blokkenKeuze, halveDraai, isZeker, kansen, lichtScherp, meet, omdraaien, rekenTijd, smalsteLijn, type Qubit } from './geschiedenis-core.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
+import type { PcLesson } from './content/pc-lessen.ts';
+import { icon } from './icons.ts';
+import { lang, t, w } from './i18n.ts';
 import './verhaal.css';
 import './geschiedenis.css';
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { SELF_BUILD } from '../src/content/zelf-bouwen';
+import { nl } from '../src/content/nl.ts';
+import { SELF_BUILD } from '../src/content/zelf-bouwen.ts';
 
 describe('zelf bouwen', () => {
   it('wijst vanuit een les met een blokje naar bestaande lessen in Eigen chips', () => {
@@ -15,7 +15,7 @@ describe('zelf bouwen', () => {
   });
 });
 
-import { INSIDE, twinOf } from '../src/content/zelf-bouwen';
+import { INSIDE, twinOf } from '../src/content/zelf-bouwen.ts';
 describe('met blokje of van binnen', () => {
   it('koppelt elke les met blokje aan een les van binnen in Eigen chips, en terug', () => {
     for (const [chip, inside] of Object.entries(INSIDE)) {

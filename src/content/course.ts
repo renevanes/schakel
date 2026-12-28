@@ -1,5 +1,5 @@
 /** De doorlopende route. Bestaande bouw- en theoriekaarten blijven de practicum- en naslaglaag. */
-import { ZONDER_DIENSTEN } from '../pakket';
+import { ZONDER_DIENSTEN } from '../pakket.ts';
 export type Words = readonly [nl: string, en: string];
 export const levels = ['begrijpen', 'verklaren', 'ontwerpen'] as const;
 export type Level = typeof levels[number];

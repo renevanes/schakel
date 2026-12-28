@@ -5,7 +5,7 @@
  * (vak-lessen.ts, deel 18-4). De proefjes staan in src/analoog.ts. Teksten als [Nederlands, Engels];
  * levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 /* ---------------------------------------------------------------- Gegevens voor de proefjes */

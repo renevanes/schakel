@@ -1,7 +1,7 @@
-import { VOEDING_PROEVEN, uitkomstVoeding, type ProefNaam } from './content/voeding-lessen';
-import type { Words } from './content/pc-lessen';
-import { lang } from './i18n';
-import type { Widget } from './pc';
+import { VOEDING_PROEVEN, uitkomstVoeding, type ProefNaam } from './content/voeding-lessen.ts';
+import type { Words } from './content/pc-lessen.ts';
+import { lang } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 const w = (words: Words): string => words[lang === 'en' ? 1 : 0];
 export const VOEDING_WIDGETS: Record<string, Widget> = Object.fromEntries(

@@ -2,8 +2,8 @@
  * Tekeningen bij Een nepstem of nepbeeld bij fraude (content/ai-nepstem.ts): één per uitlegkaart.
  * viewBox 240 × 120, in de stijl van de andere lestekeningen.
  */
-import { tx } from './term-art';
-import { ballon as bubble, L, poppetje as person, streep as arrow, telefoonVak as phone, vakPapier as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { ballon as bubble, L, poppetje as person, streep as arrow, telefoonVak as phone, vakPapier as box, type Art } from './teken-hulp.ts';
 
 /** Een geluidsgolf als rij streepjes van verschillende hoogte. */
 const wave = (x: number, y: number, n: number, cls = 'w'): string => Array.from({ length: n }, (_, i) => { const h = 6 + ((i * 7) % 5) * 5; return '<path d="M' + (x + i * 6) + ' ' + (y - h / 2) + 'v' + h + '" class="' + cls + '"/>'; }).join('');

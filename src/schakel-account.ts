@@ -3,16 +3,18 @@
  * Een account is er voor een ouder of begeleider; kinderen zijn bouwers eronder. Alles werkt ook zonder account.
  * Zonder serveradres in buddy-config.json bestaat het account niet en verandert er niets aan de site.
  */
-import config from './buddy-config.json';
-import { ZONDER_DIENSTEN } from './pakket';
-import { accountState, setAccountState, type AccountState, type Profile } from './profiles';
-import { afterSave, exportCode, importCode, loadProfile } from './shared';
+import config from './buddy-config.json' with { type: 'json' };
+import { ZONDER_DIENSTEN } from './pakket.ts';
+import { accountState, setAccountState, type AccountState, type Profile } from './profiles.ts';
+import { afterSave, exportCode, importCode, loadProfile } from './shared.ts';
 
 const base = config.url.replace(/\/$/, '');
 export const accountsOn = !ZONDER_DIENSTEN && Boolean(base);
 
 export class AccountError extends Error {
-  constructor(public code: string, public status: number) { super(code); }
+  public code: string;
+  public status: number;
+  constructor(code: string, status: number) { super(code); this.code = code; this.status = status; }
 }
 
 export const api = <T = Record<string, unknown>>(method: string, path: string, body?: unknown, token = accountState()?.token): Promise<T> =>

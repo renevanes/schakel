@@ -2,9 +2,9 @@
  * Tekeningen bij de Kern-delen AI die maakt en AI die beweegt van Hoe AI werkt (21 dec 2026), één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { fout as nee, goed as ok, L, lijnDun as line, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp';
-import { bar, chipje, doc, foto, golf, jij, klok, kromme, label, loep, persoon, phone } from './teken-ai';
+import { tx } from './term-art.ts';
+import { fout as nee, goed as ok, L, lijnDun as line, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp.ts';
+import { bar, chipje, doc, foto, golf, jij, klok, kromme, label, loep, persoon, phone } from './teken-ai.ts';
 
 
 export const AI_KERN_MEER_ART: Record<string, Art[]> = {

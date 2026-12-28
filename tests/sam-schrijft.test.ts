@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { cleanProgram, Runner, toPython } from '../src/code-core';
-import { GALLERY } from '../src/content/galerij';
-import { PROGRAM_SCHEMA, programMessage, programPrompt, readProgramAnswer, readProgramRequest } from '../buddy/src/program';
-import { readSam } from '../src/sam-schrijft';
+import { cleanProgram, Runner, toPython } from '../src/code-core.ts';
+import { GALLERY } from '../src/content/galerij.ts';
+import { PROGRAM_SCHEMA, programMessage, programPrompt, readProgramAnswer, readProgramRequest } from '../buddy/src/program.ts';
+import { readSam } from '../src/sam-schrijft.ts';
 
 describe('een programma van Sam nakijken', () => {
   it('laat een goed programma heel', () => {

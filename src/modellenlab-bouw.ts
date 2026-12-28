@@ -1,9 +1,9 @@
 /** Het Modellenlab, hoe de lagen en parameters bepaald worden: vijf korte schermen met het eigen netwerk. */
-import { perLaag, telParameters } from './ai-vorm-core';
-import { icon } from './icons';
-import { t } from './i18n';
-import { vul } from './modellenlab-gemeen';
-import { view } from './shared';
+import { perLaag, telParameters } from './ai-vorm-core.ts';
+import { icon } from './icons.ts';
+import { t } from './i18n.ts';
+import { vul } from './modellenlab-gemeen.ts';
+import { view } from './shared.ts';
 
 /** Vijf schermen over de bouw. */
 export function toonBouw(terug: string, naam: string, lagen: readonly number[]): void {

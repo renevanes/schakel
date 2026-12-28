@@ -1,9 +1,9 @@
 /** Tekenhulpjes voor de tekeningen bij uitgebreide lessen (lesson-art-uitbreiding*.ts). */
-import { tx } from './term-art';
-import { pad as line } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { pad as line } from './teken-hulp.ts';
 
-export { L, pad as line, stip as dot, streep as arrow } from './teken-hulp';
-export type { Art, Words } from './teken-hulp';
+export { L, pad as line, stip as dot, streep as arrow } from './teken-hulp.ts';
+export type { Art, Words } from './teken-hulp.ts';
 export const box = (x: number, y: number, w: number, h: number, cls = 'part', r = 5): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" class="' + cls + '"/>';
 export const tag = (x: number, y: number, w: number, s: string, cls = 'part'): string => box(x, y, w, 22, cls, 4) + tx(x + w / 2, y + 15, s, 'mid tiny' + (cls === 'code' ? ' codetx' : cls === 'chip' ? ' chiptx' : ''));
 export const bars = (rows: [label: string, w: number, value: string, cls?: string][], y0 = 14, gap = 32): string =>

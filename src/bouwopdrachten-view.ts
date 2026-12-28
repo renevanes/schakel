@@ -1,7 +1,7 @@
 /** De bouwopdrachten als lijst, voor de padpagina Computer bouwen en Samen maken. Elke opdracht opent het vrije proefbord. */
-import { boardGoals, goalSlug } from './bouwopdrachten';
-import { t } from './i18n';
-import { store } from './shared';
+import { boardGoals, goalSlug } from './bouwopdrachten.ts';
+import { t } from './i18n.ts';
+import { store } from './shared.ts';
 
 export function goalsSection(): string {
   const goals = boardGoals(), done = goals.filter((g) => store.done[goalSlug(g)]).length;

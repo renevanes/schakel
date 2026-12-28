@@ -1,9 +1,9 @@
 /* Informatie en privacy: de lessen in volgorde. */
-import hoeEenZoekmachineKiest from './hoe-een-zoekmachine-kiest';
-import eenBronNakijken from './een-bron-nakijken';
-import eenFotoNakijken from './een-foto-nakijken';
-import watAppsOverJeWeten from './wat-apps-over-je-weten';
-import vanBeginTotEindVersleuteld from './van-begin-tot-eind-versleuteld';
-import type { Les } from '../../les';
+import hoeEenZoekmachineKiest from './hoe-een-zoekmachine-kiest.ts';
+import eenBronNakijken from './een-bron-nakijken.ts';
+import eenFotoNakijken from './een-foto-nakijken.ts';
+import watAppsOverJeWeten from './wat-apps-over-je-weten.ts';
+import vanBeginTotEindVersleuteld from './van-begin-tot-eind-versleuteld.ts';
+import type { Les } from '../../les.ts';
 
 export const LESSEN: Les[] = [hoeEenZoekmachineKiest, eenBronNakijken, eenFotoNakijken, watAppsOverJeWeten, vanBeginTotEindVersleuteld];

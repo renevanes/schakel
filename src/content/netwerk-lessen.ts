@@ -3,10 +3,10 @@
  * Zes kijklessen met uitleg, een proefje op het scherm en vragen; de bouwles staat in src/lessen/computer/bouw (hoofdstuk NET_CHAPTER_ID).
  * Teksten staan als [Nederlands, Engels], net als in pc-lessen.ts.
  */
-import type { PcLesson, Words } from './pc-lessen';
-import * as N from '../lessen/netwerk';
-import * as V from '../lessen/beveiliging';
-import { naarKijkles } from '../lessen/les';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import * as N from '../lessen/netwerk/index.ts';
+import * as V from '../lessen/beveiliging/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
 
 export const NET_CHAPTER_ID = 13;
 export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en internet', 'Networks and the internet'] as Words, sub: ['Hoe computers met elkaar praten, van één draad tot zeekabels en datacenters', 'How computers talk to each other, from one wire to sea cables and data centres'] as Words, icon: 'wifi' };

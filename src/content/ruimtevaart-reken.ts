@@ -4,7 +4,7 @@
  * signaal van ver en stroom ver van de zon. Hoort bij RUIMTE_LESSONS; de proefjes staan in src/ruimtevaart-reken.ts.
  * Teksten als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /* ---------------------------------------------------------------- Gegevens voor de proefjes */
 /** Hoe zwaar vol tegen leeg (keer), bij gas dat 3 km per seconde uit de motor komt; goed = km per seconde erbij. */

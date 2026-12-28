@@ -1,5 +1,5 @@
 /** De proefjes van Wiskunde achter techniek, deel Hoeken en afstanden (46-6). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const HOEKEN_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'wis-afstand-en-plek-p': { soort: 'sorteer', vraag: ["Hoe lang is de schuine weg?", "How long is the slanted way?"], bakken: [["10 of minder", "10 or less"], ["Meer dan 10", "More than 10"]], items: [

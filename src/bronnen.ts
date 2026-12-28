@@ -5,16 +5,16 @@
  * - #bronnen-<hoofdstuk> en #bronnen-<les>: de bronnen bij een hoofdstuk of bij een les.
  * De bronnen en waar ze bij horen staan in content/bronnen.ts.
  */
-import { BRONNEN, bronVan, HOOFDSTUK_BRONNEN, hoofdstukkenMet, LES_BRONNEN, lessenMet, type Bron, type BronSoort } from './content/bronnen';
-import { chapterOf, homeOf, PATHS, pathTabs, type PathDef, type PathTab } from './paths';
-import { lesAdres } from './bronnen-link';
-import { fold } from './begrippen-core';
-import { $, C, view } from './shared';
-import { icon, nameLinks } from './icons';
-import { lang, t, w } from './i18n';
-import { blader } from './blader';
+import { BRONNEN, bronVan, HOOFDSTUK_BRONNEN, hoofdstukkenMet, LES_BRONNEN, lessenMet, type Bron, type BronSoort } from './content/bronnen.ts';
+import { chapterOf, homeOf, PATHS, pathTabs, type PathDef, type PathTab } from './paths.ts';
+import { lesAdres } from './bronnen-link.ts';
+import { fold } from './begrippen-core.ts';
+import { $, C, view } from './shared.ts';
+import { icon, nameLinks } from './icons.ts';
+import { lang, t, w } from './i18n.ts';
+import { blader } from './blader.ts';
 import './bronnen.css';
-import { esc } from './html';
+import { esc } from './html.ts';
 
 
 const SOORTEN: [BronSoort, string, string][] = [

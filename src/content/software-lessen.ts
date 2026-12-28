@@ -4,9 +4,9 @@
  * Zelf leren programmeren is niet het doel (AGENTS.md); begrijpen wel. Ze staan ook in de route Hoe software werkt.
  * De proefjes staan in software.ts. Teksten als [Nederlands, Engels].
  */
-import { naarKijkles } from '../lessen/les';
-import { SOFTWARE } from '../lessen/maken';
-import type { PcLesson, Words } from './pc-lessen';
+import { naarKijkles } from '../lessen/les.ts';
+import { SOFTWARE } from '../lessen/maken/index.ts';
+import type { PcLesson, Words } from './pc-lessen.ts';
 
 export const SOFT_CHAPTER_ID = 32;
 export const SOFT_CHAPTER = {

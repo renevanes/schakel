@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { nl } from '../src/content/nl';
-import { PATHS, pathItems } from '../src/paths';
-import { lessonBadges, pathStamps } from '../src/stempels';
+import { nl } from '../src/content/nl.ts';
+import { PATHS, pathItems } from '../src/paths.ts';
+import { lessonBadges, pathStamps } from '../src/stempels.ts';
 
 describe('stempels en badges', () => {
   const robots = PATHS.find((p) => p.key === 'maken')!, slugs = pathItems(nl, robots).map((i) => i.slug);

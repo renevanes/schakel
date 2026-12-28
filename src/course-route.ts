@@ -1,4 +1,4 @@
-import { course, levels, type CourseChapter, type Level } from './content/course';
+import { course, levels, type CourseChapter, type Level } from './content/course.ts';
 
 export const coursePages = ['intro', 'uitleg-1', 'uitleg-2', 'uitleg-3', 'proberen', 'checkvraag', 'opdracht', 'verdieping', 'afronding'] as const;
 export type CoursePage = typeof coursePages[number];

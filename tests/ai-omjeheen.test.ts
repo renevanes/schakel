@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { AGENT_START, AGENT_STEPS, FEED_SIZE, SOUND_HEARD, SOUND_WORDS, WHERE_CASES, fairScores, feed, feedShare, soundDiff, soundGuess } from '../src/content/ai-omjeheen';
-import { AI_PARTS, AI_MAIN_LESSONS } from '../src/content/ai-lessen';
+import { AGENT_START, AGENT_STEPS, FEED_SIZE, SOUND_HEARD, SOUND_WORDS, WHERE_CASES, fairScores, feed, feedShare, soundDiff, soundGuess } from '../src/content/ai-omjeheen.ts';
+import { AI_PARTS, AI_MAIN_LESSONS } from '../src/content/ai-lessen.ts';
 
 describe('AI om je heen', () => {
   it('staat als eigen deel in de hoofdroute, voor Verantwoord gebruiken', () => {

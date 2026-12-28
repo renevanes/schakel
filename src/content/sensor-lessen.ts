@@ -4,9 +4,9 @@
  * onderdelen net als echt: een pomp maakt de grond natter, een servo draait, een ventilator gaat rond.
  * Geen van deze lessen is al met echte onderdelen nagebouwd; dat staat ook in de les.
  */
-import { type CodeChapterDef, type CodeLessonDef } from './code-lessen';
-import { naarCodeles } from '../lessen/codeles';
-import { LESSEN } from '../lessen/maken/code-sensoren';
+import { type CodeChapterDef, type CodeLessonDef } from './code-lessen.ts';
+import { naarCodeles } from '../lessen/codeles.ts';
+import { LESSEN } from '../lessen/maken/code-sensoren/index.ts';
 
 
 type W = [string, string];

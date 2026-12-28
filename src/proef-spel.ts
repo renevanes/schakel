@@ -2,11 +2,11 @@
  * Twee eenvoudige proefjes zonder eigen code: een sorteerspel en een volgordespel, uit een beschrijving (Proef in content/pad-verhaal.ts).
  * Gebruikt door de verhalen vooraan elk pad (verhaal.ts) en door de AI-paden in gewone woorden (ai.ts).
  */
-import type { Proef } from './content/pad-verhaal';
-import type { Widget } from './pc';
-import { t, w } from './i18n';
+import type { Proef } from './content/pad-verhaal.ts';
+import type { Widget } from './pc.ts';
+import { t, w } from './i18n.ts';
 import './verhaal.css';
-import { esc } from './html';
+import { esc } from './html.ts';
 
 /** Een vaste, door elkaar gehusselde volgorde (elke keer hetzelfde), nooit de goede volgorde zelf; gelijk aan shuffled in content/pad-verhaal.ts. */
 function shuffled(n: number): number[] {

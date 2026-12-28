@@ -4,7 +4,7 @@
  * ANDERE_WOORDEN: wat mensen typen, en de woorden die Schakel zelf gebruikt. Alleen als de site er echt over gaat;
  * een zoekwoord zonder les blijft zonder treffer. tests/zoekvragen.test.ts kijkt na dat gewone vragen een passende les geven.
  */
-import type { ZoekTaal } from '../zoek-core';
+import type { ZoekTaal } from '../zoek-core.ts';
 
 export const VULWOORDEN: Record<ZoekTaal, ReadonlySet<string>> = {
   nl: new Set('plaatje tekening zien anders past passen passende help iets kies kiezen kort korte kortere makkelijk makkelijke makkelijkere zoek zoeken blijf blijft soms vind vindt vinden gebeurt ding dingen af al de er in is me nu om op te uw we ze zo aan alle als ben bent bij beter bijvoorbeeld daar dan dat deze die dit doe doen doet dus een eens eerst eigenlijk elke en even ga gaat geef geen graag goed had heb hebben hebt heeft hem het hier hij hoe hoeveel ik ja je jij jou jouw kan kun kunnen kunt laat leer leren leg les lessen maar maken maak mag meer mee met mij mijn moet naar nee niet nog of ook oefenen oefenvragen over sam snap snappen stel toch toe tot uit uitleggen van vertel veel voor vraag vragen waar waarom wanneer want was wat weet welke werk werken werkt weten wie wil word worden wordt zelf zijn zit zo zou'.split(' ')),

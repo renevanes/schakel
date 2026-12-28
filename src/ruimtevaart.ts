@@ -2,20 +2,20 @@
  * Het pad Ruimtevaart, hoofdstuk Naar de ruimte en terug: de proefjes bij de kijklessen. Het lesscherm zelf is
  * renderKijkLesson uit pc.ts; de lessen staan in src/lessen/ruimtevaart/, de gegevens van de proefjes in content/ruimtevaart-*.ts.
  */
-import { proefSpellen } from './proef-spel';
-import { MAAN_PROEVEN } from './content/maan-proeven';
+import { proefSpellen } from './proef-spel.ts';
+import { MAAN_PROEVEN } from './content/maan-proeven.ts';
 import {
   AFTELLEN, AFTELLEN_START, BAAN_KEUZES, BAAN_RONDES, GPS_KEUZES, GPS_RONDES, ISS_RIJEN, LANDEN, LANDEN_START,
   RAKET_DELEN, RAKET_RIJEN, RUIMTE_CHAPTER, RUIMTE_LESSONS, SAT_BANEN, SAT_RIJEN, SIGNAAL_KEUZES, SIGNAAL_RONDES,
-} from './content/ruimtevaart-lessen';
+} from './content/ruimtevaart-lessen.ts';
 import {
   LICHTTIJD_KEUZES, LICHTTIJD_RONDES, OPENING_KEUZES, OPENING_RONDES, OVERGANG_KEUZES, OVERGANG_RONDES, STERLICHT_LABELS, STERLICHT_RIJEN, WAAR_LABELS, WAAR_RIJEN,
-} from './content/ruimtevaart-heelal';
-import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { t, w, num } from './i18n';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { REKEN_WIDGETS } from './ruimtevaart-reken';
-import { OGEN, OGEN_RIJEN, PUIN_KEUZES, PUIN_RONDES, TERUG, TERUG_START, WEER_RIJEN, WEER_SATS } from './content/ruimtevaart-aarde';
+} from './content/ruimtevaart-heelal.ts';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { t, w, num } from './i18n.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
+import { REKEN_WIDGETS } from './ruimtevaart-reken.ts';
+import { OGEN, OGEN_RIJEN, PUIN_KEUZES, PUIN_RONDES, TERUG, TERUG_START, WEER_RIJEN, WEER_SATS } from './content/ruimtevaart-aarde.ts';
 
 
 const WIDGETS: Record<string, Widget> = {

@@ -7,14 +7,14 @@ import {
   LOG_KEUZES, LOG_RONDES, METINGEN, METING_KEUZES, METING_RONDES, NOTATIE_KEUZES, NOTATIE_RONDES, OMGEKEERD_DOELEN, OMGEKEERD_MAX, OMGEKEERD_MIN, OMGEKEERD_STAP, OMGEKEERD_WATT,
   PIEK_DOELEN, PIEK_KW, PROCENT_KEUZES, PROCENT_RONDES, STAVEN, VERHOUDING_MAX, VERHOUDING_RONDES, VERHOUDING_STAP, VOORVOEGSELS, VOORVOEGSEL_RIJEN,
   WISKUNDE_CHAPTER, WISKUNDE_LESSONS, gewoneGroei, verdubbelGroei, zonKw,
-} from './content/wiskunde-lessen';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { keuzeRondes, matchWidget, twoWayWidget } from './kijk-widgets';
-import { KANS_PROEVEN } from './content/kans-proeven';
-import { WIS_AI_PROEVEN } from './content/wis-ai-proeven';
-import { HOEKEN_PROEVEN } from './content/hoeken-proeven';
-import { proefSpellen } from './proef-spel';
-import { lang, t, w } from './i18n';
+} from './content/wiskunde-lessen.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
+import { keuzeRondes, matchWidget, twoWayWidget } from './kijk-widgets.ts';
+import { KANS_PROEVEN } from './content/kans-proeven.ts';
+import { WIS_AI_PROEVEN } from './content/wis-ai-proeven.ts';
+import { HOEKEN_PROEVEN } from './content/hoeken-proeven.ts';
+import { proefSpellen } from './proef-spel.ts';
+import { lang, t, w } from './i18n.ts';
 import './apparaten.css';
 
 const num = (n: number, d = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: d });

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { beginner } from '../src/content/course-beginner';
-import { programState } from '../src/course-demo';
-import { course, levels } from '../src/content/course';
-import { courseHash, coursePages, parseCourseHash, parseLessonHash } from '../src/course-route';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { theory } from '../src/content/theorie';
+import { beginner } from '../src/content/course-beginner.ts';
+import { programState } from '../src/course-demo.ts';
+import { course, levels } from '../src/content/course.ts';
+import { courseHash, coursePages, parseCourseHash, parseLessonHash } from '../src/course-route.ts';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { theory } from '../src/content/theorie.ts';
 
 describe('leerlijn naast de bouwopdrachten', () => {
   it('loopt van stroomkring tot programma met drie niveaus in twee talen', () => {

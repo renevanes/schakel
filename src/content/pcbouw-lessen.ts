@@ -3,9 +3,9 @@
  * Elf kijklessen met uitleg, een proefje op het scherm en vragen. Zonder winkels of prijzen: het gaat om soorten en passen.
  * Teksten staan als [Nederlands, Engels], net als in pc-lessen.ts.
  */
-import type { PcLesson, Words } from './pc-lessen';
-import { PCB_LESSEN } from '../lessen/pc-samenstellen';
-import { naarKijkles } from '../lessen/les';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import { PCB_LESSEN } from '../lessen/pc-samenstellen/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
 
 export const PCB_CHAPTER_ID = 11;
 export const PCB_CHAPTER = { key: String(PCB_CHAPTER_ID), title: ['Pc samenstellen', 'Building a PC'] as Words, sub: ['Zelf een echte pc in elkaar zetten, stap voor stap', 'Put a real PC together yourself, step by step'] as Words, icon: 'tools' };

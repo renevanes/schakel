@@ -2,8 +2,8 @@
  * Tekeningen bij uitgebreide lessen van Pc samenstellen. Zelfgetekende SVG, viewBox 240 × 120.
  * lesson-art-uitbreiding.ts voegt dit samen met de andere delen.
  */
-import { L, arrow, bars, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp';
-import { tx } from './term-art';
+import { L, arrow, bars, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp.ts';
+import { tx } from './term-art.ts';
 
 const schroef = (x: number, y: number, r: number, cls = 'part'): string => dot(x, y, cls, r) + line('M' + (x - r / 2) + ' ' + y + 'h' + r + 'M' + x + ' ' + (y - r / 2) + 'v' + r, 'w fine');
 

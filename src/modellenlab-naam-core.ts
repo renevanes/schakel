@@ -3,8 +3,8 @@
  * Het rekent met het lettermodel uit ai-groei-core.ts. Van een getraind model bewaren we alleen het aantal stappen:
  * de training is elke keer precies hetzelfde, dus het model is daarmee zo weer uit te rekenen.
  */
-import { PLAATSEN, letterFout, letterKansen, letterNet, letterStap, voorbeelden, type Lettermodel } from './ai-groei-core';
-import { isToets, naam, type Twee } from './modellenlab-basis';
+import { PLAATSEN, letterFout, letterKansen, letterNet, letterStap, voorbeelden, type Lettermodel } from './ai-groei-core.ts';
+import { isToets, naam, type Twee } from './modellenlab-basis.ts';
 
 export interface Naam { bank: 'naam'; titel: string; woorden: string[]; /** Hoeveel letters het model terugkijkt. */ terug: number; m?: { n: number } }
 export const MIN_WOORDEN = 20, MAX_WOORDEN = 200, MAX_LETTERS = 14, MAX_STAPPEN = 300, STAP = 10, WARMTE = [0.4, 0.7, 1.2];

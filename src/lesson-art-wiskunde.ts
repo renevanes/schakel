@@ -3,8 +3,8 @@
  * Verhoudingen en procenten, Machten en grote getallen en Grafieken lezen.
  * viewBox 240 × 120, één tekening per uitlegkaart, in de stijl van de andere lestekeningen (lesson-art-energie.ts).
  */
-import { tx } from './term-art';
-import { L, lampje as lamp, lijn as line, pad as path, pijlRecht as pijl, rond as dot, vakPapier as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { L, lampje as lamp, lijn as line, pad as path, pijlRecht as pijl, rond as dot, vakPapier as box, type Art } from './teken-hulp.ts';
 
 /** Een staaf in een staafdiagram, onderkant op y. */
 const staaf = (x: number, y: number, w: number, h: number, cls = 'bar'): string => '<rect x="' + x + '" y="' + (y - h).toFixed(1) + '" width="' + w + '" height="' + h.toFixed(1) + '" class="' + cls + '"/>';

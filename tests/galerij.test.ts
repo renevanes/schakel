@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { Runner, decodeProgram, encodeProgram, toPython } from '../src/code-core';
-import { GALLERY } from '../src/content/galerij';
-import { robotWorld, ROBOT_WORLDS } from '../src/content/robot-lessen';
+import { Runner, decodeProgram, encodeProgram, toPython } from '../src/code-core.ts';
+import { GALLERY } from '../src/content/galerij.ts';
+import { robotWorld, ROBOT_WORLDS } from '../src/content/robot-lessen.ts';
 
 describe('de galerij', () => {
   it.each(GALLERY.map((g) => [g.key, g] as const))('%s: draait zonder vast te lopen en past in een deellink', (_, g) => {

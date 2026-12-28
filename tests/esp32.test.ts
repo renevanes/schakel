@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { ESP32_MA, Runner, averageMa, emptyProgram, fillWifi, pair, toPython } from '../src/code-core';
-import { ESP32_CHAPTERS, ESP32_LESSONS } from '../src/content/esp32-lessen';
-import { PATHS, findCodeLesson, pathItems } from '../src/paths';
-import { nl } from '../src/content/nl';
-import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+import { ESP32_MA, Runner, averageMa, emptyProgram, fillWifi, pair, toPython } from '../src/code-core.ts';
+import { ESP32_CHAPTERS, ESP32_LESSONS } from '../src/content/esp32-lessen.ts';
+import { PATHS, findCodeLesson, pathItems } from '../src/paths.ts';
+import { nl } from '../src/content/nl.ts';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal.ts';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 const lesson = (slug: string) => ESP32_LESSONS.find((l) => l.slug === slug)!;

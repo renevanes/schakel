@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { theory } from '../src/content/theorie';
-import { nl } from '../src/content/nl';
-import { skipped } from '../src/lesson-kind';
+import { theory } from '../src/content/theorie.ts';
+import { nl } from '../src/content/nl.ts';
+import { skipped } from '../src/lesson-kind.ts';
 
 describe('één les met theorie en bouwen', () => {
   it('hangt elke theoriemodule aan een bestaande les', () => {

@@ -2,8 +2,8 @@
  * Tekeningen bij uitgebreide lessen van Ruimtevaart. Zelfgetekende SVG, viewBox 240 × 120.
  * lesson-art-uitbreiding.ts voegt dit samen met de andere delen.
  */
-import { L, arrow, bars, bit, box, dot, line, wave, type Art } from './lesson-art-uitbreiding-hulp';
-import { tx } from './term-art';
+import { L, arrow, bars, bit, box, dot, line, wave, type Art } from './lesson-art-uitbreiding-hulp.ts';
+import { tx } from './term-art.ts';
 
 const aarde = (x: number, y: number, r = 26): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="part"/>';
 const baan = (x: number, y: number, rx: number, ry: number): string => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" class="w fine"/>';

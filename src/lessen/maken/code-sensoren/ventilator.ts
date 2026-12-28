@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { KIT_FAN, P, lv, moreThan } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { KIT_FAN, P, lv, moreThan } from './hulp.ts';
 
 export default codeles({
   slug: 'ventilator', hoofdstuk: 'schakelen', kit: KIT_FAN, invoer: ['temperatuur'],

@@ -1,5 +1,5 @@
-import config from './firebase-config.json';
-import { currentUser } from './google-account';
+import config from './firebase-config.json' with { type: 'json' };
+import { currentUser } from './google-account.ts';
 
 export type ReviewState = 'open' | 'review' | 'ready';
 export interface Review { state: ReviewState; note: string; revision?: string }

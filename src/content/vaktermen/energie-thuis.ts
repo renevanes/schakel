@@ -3,7 +3,7 @@
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  * De les waar elk begrip in de gewone tekst staat, wijst TERM_LESSON in ../term-links.ts aan.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const ENERGIE_THUIS_VAKTERMEN: Record<string, Vakterm> = {
   energielabel: { nl: ['Energielabel', 'hoe zuinig een apparaat is', 'Een sticker op een nieuw apparaat met een letter van A, heel zuinig, tot G, en het verbruik in kilowattuur per jaar.', 'Sinds 2021 gebruikt Europa een strengere schaal zonder A+ en A++. Op het label staat een QR-code naar de Europese databank met alle meetgegevens.'], w: { nl: ['energielabel', 'energielabels'], en: ['energy label', 'energy labels'] } },

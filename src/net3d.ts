@@ -3,8 +3,8 @@
  * Hier staat alleen het tekenen; wat er te zien is, komt uit modellenlab-net.ts. Dit bestand laadt pas als iemand 3D kiest.
  */
 import * as T from 'three';
-import { reducedMotion } from './display-settings';
-import { MAX_STIP, plaatsen, type Beeld3 } from './net3d-core';
+import { reducedMotion } from './display-settings.ts';
+import { MAX_STIP, plaatsen, type Beeld3 } from './net3d-core.ts';
 
 const BLAUW = 0x3b82d6, ROOD = 0xe0483d, AMBER = 0xf0a400, OP = new T.Vector3(0, 1, 0);
 /** Zo lang doet het voorbeeld over één laag, in milliseconden. */
@@ -41,7 +41,9 @@ export class Net3D {
   /** Gaat aan als het scherm weg is en alles is opgeruimd. */
   weg = false;
 
-  constructor(private kies: (sleutel: string) => void) {
+  private kies: (sleutel: string) => void;
+  constructor(kies: (sleutel: string) => void) {
+    this.kies = kies;
     this.renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.el.className = 'ml-net3d'; this.tekst.className = 'ml-net3d-tekst'; this.tekst.setAttribute('aria-hidden', 'true');

@@ -1,4 +1,4 @@
-import type { BilingualQuestion } from '../question-core';
+import type { BilingualQuestion } from '../question-core.ts';
 
 type Words = readonly [string, string];
 type Option = readonly [id: string, nl: string, en: string];

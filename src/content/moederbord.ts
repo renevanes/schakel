@@ -1,5 +1,5 @@
 /** De plekken op de plaat van het moederbord (pc-lessen). Apart bestand, zodat pc.ts ze kan gebruiken zonder alle pc-lessen te laden. */
-import type { BoardSpot, Words } from './pc-lessen';
+import type { BoardSpot, Words } from './pc-lessen.ts';
 
 /** Namen van de plekken op het moederbord, met wat ze doen. */
 export const BOARD_SPOTS: Record<BoardSpot, { name: Words; what: Words }> = {

@@ -3,7 +3,7 @@
  * en de les Hoe een website werkt in deel 1. Kabels, glasvezel, zeekabels, zendmasten, bellen, satellieten en datacenters.
  * De proefjes staan in internet.ts, de rekenregels in netwerk-core.ts. Teksten als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Hoe een website werkt: de stappen van adres tot pagina. */

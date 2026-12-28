@@ -1,6 +1,6 @@
-import { codeles } from '../../codeles';
-import { P, RADIO, is, lv, num, off, on, send, set, v, wait } from './hulp';
-import { pair } from '../../../code-core';
+import { codeles } from '../../codeles.ts';
+import { P, RADIO, is, lv, num, off, on, send, set, v, wait } from './hulp.ts';
+import { pair } from '../../../code-core.ts';
 
 export default codeles({
   slug: 'bericht-esp32', hoofdstuk: 'kennen', kit: RADIO, invoer: [],

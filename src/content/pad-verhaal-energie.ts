@@ -3,9 +3,9 @@
  * het grote idee van het pad: bijna alle energie komt van de zon, mensen leerden er steeds meer mee doen, en sommige bronnen raken op.
  * Staat in PAD_VERHALEN (pad-verhaal.ts). Teksten staan als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import { naarKijkles } from '../lessen/les';
-import { LESSEN as VERHAAL } from '../lessen/energie/verhaal';
-import type { PadVerhaal } from './pad-verhaal';
+import { naarKijkles } from '../lessen/les.ts';
+import { LESSEN as VERHAAL } from '../lessen/energie/verhaal/index.ts';
+import type { PadVerhaal } from './pad-verhaal.ts';
 
 export const ENERGIE_VERHAAL: PadVerhaal = {
   pad: 'energie', id: 41, titel: ['Waar energie vandaan komt', 'Where energy comes from'],

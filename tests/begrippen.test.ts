@@ -1,13 +1,13 @@
-import { libraryBase } from '../src/bibliotheek-index';
+import { libraryBase } from '../src/bibliotheek-index.ts';
 import { describe, expect, it } from 'vitest';
-import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { theoryModules } from '../src/content/theorie';
-import { VAKTERMEN } from '../src/content/vaktermen';
-import { TERM_INTRO, TERM_LESSON, TERM_MODULE, TERM_RELATED, TERM_WORDS } from '../src/content/term-links';
-import { termSpots } from '../src/begrippen-plekken';
-import { findTerms, pathLessons, priorTerms, related, search, searchItems, snippet, termMap, usedTooEarly } from '../src/begrippen-core';
+import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen.ts';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { theoryModules } from '../src/content/theorie.ts';
+import { VAKTERMEN } from '../src/content/vaktermen.ts';
+import { TERM_INTRO, TERM_LESSON, TERM_MODULE, TERM_RELATED, TERM_WORDS } from '../src/content/term-links.ts';
+import { termSpots } from '../src/begrippen-plekken.ts';
+import { findTerms, pathLessons, priorTerms, related, search, searchItems, snippet, termMap, usedTooEarly } from '../src/begrippen-core.ts';
 
 const modules = theoryModules();
 const map = termMap(nl, modules, 'nl');

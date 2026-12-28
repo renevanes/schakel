@@ -1,4 +1,4 @@
-import type { State } from '../core';
+import type { State } from '../core.ts';
 
 /**
  * De proeven in de fase Proberen van elke les (wens Rene, 14 dec 2026: "geef meer diepgang").

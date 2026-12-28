@@ -1,10 +1,10 @@
-import { kindTag, workModes } from './lesson-kind';
-import { settle, type State, type Mem, type Leds } from './core';
-import { t } from './i18n';
-import { projects } from './project-routes';
-import { tasks } from './field-tasks';
-import { expectedLights } from './field-model';
-import { C, view } from './shared';
+import { kindTag, workModes } from './lesson-kind.ts';
+import { settle, type State, type Mem, type Leds } from './core.ts';
+import { t } from './i18n.ts';
+import { projects } from './project-routes.ts';
+import { tasks } from './field-tasks.ts';
+import { expectedLights } from './field-model.ts';
+import { C, view } from './shared.ts';
 
 export function renderField(): void {
   const [,key,number] = location.hash.slice(1).split('-');

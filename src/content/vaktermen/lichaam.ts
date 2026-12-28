@@ -2,7 +2,7 @@
  * Vaktermen uit Hoe apparaten werken, deel Kijken in je lichaam (plan verdieping, 18 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const LICHAAM_VAKTERMEN: Record<string, Vakterm> = {
   rontgen: { nl: ['Röntgenstraling', 'licht dat door je heen gaat', 'Onzichtbaar licht met zoveel energie dat het door zacht weefsel gaat; bot en metaal houden het tegen. Zo maak je een schaduwfoto van je botten.', 'Het ontstaat in een buis waarin elektronen met 50 tot 120 kilovolt op metaal botsen. Het is ioniserende straling: het kan cellen beschadigen, dus de dosis (in millisievert) blijft zo laag mogelijk. Een CT-scan maakt foto’s rondom en rekent er plakjes uit.'], w: { nl: ['röntgenstraling', 'röntgenfoto', 'röntgenfoto’s'], en: ['X-rays', 'X-ray'] } },

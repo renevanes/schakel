@@ -1,7 +1,7 @@
 /** Het knopje Reageer in de lesbalk (los van reacties.ts, zodat de lesbalk geen schermcode laadt). */
-import { icon } from './icons';
-import { t } from './i18n';
-import { GISCUS, category, lessonKey } from './reacties-core';
+import { icon } from './icons.ts';
+import { t } from './i18n.ts';
+import { GISCUS, category, lessonKey } from './reacties-core.ts';
 
 export const TITLE_KEY = 'schakel.reactie-les';
 

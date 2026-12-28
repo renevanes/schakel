@@ -2,7 +2,7 @@
  * Het verhaal van het AI-pad (keuze Rene, 13 dec 2026): drie korte kijklessen zonder spullen vooraan, net als bij Computer bouwen.
  * Wat AI om je heen doet, waar het op draait en hoe het in zeventig jaar veranderde. Proefjes in src/ai-verhaal.ts, teksten als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 /** De eerste les van het AI-pad. */

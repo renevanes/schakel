@@ -1,11 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import changelog from '../changelog.json';
-import { en } from '../src/content/en';
-import { ui } from '../src/content/en-ui';
-import { nl } from '../src/content/nl';
-import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, byShop, cartLink, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder } from '../src/order';
-import { decode, encode } from '../src/transfer';
+import changelog from '../changelog.json' with { type: 'json' };
+import { en } from '../src/content/en.ts';
+import { ui } from '../src/content/en-ui.ts';
+import { nl } from '../src/content/nl.ts';
+import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, byShop, cartLink, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder } from '../src/order.ts';
+import { decode, encode } from '../src/transfer.ts';
 
 const slug = (title: string) => nl.lessons.find((l) => l.title === title)!.slug;
 
@@ -198,7 +198,7 @@ describe('de Engelse versie', () => {
 
 describe('de startdozen', () => {
   it('bevatten samen precies alles wat alle lessen nodig hebben, zonder dubbele onderdelen', async () => {
-    const { kits } = await import('../src/kits');
+    const { kits } = await import('../src/kits.ts');
     const boxes = kits(nl), total = new Map<string, number>();
     for (const b of boxes) for (const i of b.items) total.set(i.part, (total.get(i.part) ?? 0) + i.n);
     const want = new Map(orderList(nl, nl.lessons.map((l) => l.slug)).map((l) => [l.id, l.n] as const));
@@ -210,8 +210,8 @@ describe('de startdozen', () => {
 
 describe('het proefbord', () => {
   it('rekent een zelfgebouwd lampje met knop na, met dezelfde simulatie als de lessen', async () => {
-    const { proefbordCircuit } = await import('../src/proefbord-core');
-    const { BTN, LED, R, W, settle } = await import('../src/core');
+    const { proefbordCircuit } = await import('../src/proefbord-core.ts');
+    const { BTN, LED, R, W, settle } = await import('../src/core.ts');
     const c = proefbordCircuit([W('L+:3', 'a3'), BTN(3, 'K1'), R('b5', 'b9', 220), LED('a9', 'L-:9', 'red', 'D1')]);
     expect(settle(c, {}).leds.D1).toBe(0);
     expect(settle(c, { K1: true }).leds.D1).toBe(1);

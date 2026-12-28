@@ -4,13 +4,13 @@
  * Deze pagina's hebben een echte titel, een omschrijving en een korte samenvatting, en een knop die de les in de app opent.
  * Ze zijn Nederlands (de bron) en halen niets van buiten op. vite.config.ts schrijft ze weg; tests/vindbaar.test.ts kijkt ze na.
  */
-import type { Content } from './content/types';
-import { PATHS, codeSet, kijkLesson, KIJK, pathItems, pathTabs, type PathDef } from './paths';
-import { LEER_ROUTES, type LeerRoute } from './content/leerroutes';
-import { KERNPUNTEN } from './content/kernpunten';
-import { BRONNEN, HOOFDSTUK_BRONNEN, LES_BRONNEN, type BronSoort } from './content/bronnen';
-import { plain } from './buddy-knowledge';
-import { esc } from './html';
+import type { Content } from './content/types.ts';
+import { PATHS, codeSet, kijkLesson, KIJK, pathItems, pathTabs, type PathDef } from './paths.ts';
+import { LEER_ROUTES, type LeerRoute } from './content/leerroutes.ts';
+import { KERNPUNTEN } from './content/kernpunten.ts';
+import { BRONNEN, HOOFDSTUK_BRONNEN, LES_BRONNEN, type BronSoort } from './content/bronnen.ts';
+import { plain } from './buddy-knowledge.ts';
+import { esc } from './html.ts';
 
 export const SITE = 'https://renevanes.github.io/schakel/';
 

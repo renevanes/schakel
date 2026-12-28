@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import jsQR from 'jsqr';
-import { qrMatrix, qrSvg } from '../src/qr';
+import { qrMatrix, qrSvg } from '../src/qr.ts';
 
 /** Lees een QR-code terug zoals een telefoon dat doet: teken hem als plaatje en laat jsQR hem ontcijferen. */
 function read(text: string): string | undefined {

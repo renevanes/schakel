@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { draaiTrommel, flashBegin, flashGelukt, flashStap, golfSom, pulsenPerSeconde, trommelVak } from '../src/geschiedenis-wereld';
-import { WERELD_BRONNEN } from '../src/content/geschiedenis-wereld';
+import { draaiTrommel, flashBegin, flashGelukt, flashStap, golfSom, pulsenPerSeconde, trommelVak } from '../src/geschiedenis-wereld.ts';
+import { WERELD_BRONNEN } from '../src/content/geschiedenis-wereld.ts';
 
 describe('internationale geschiedenisproefjes', () => {
   it('leest vakken cyclisch langs de vaste kop', () => {

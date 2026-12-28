@@ -6,7 +6,7 @@
  * Voor elk woord op plaats t: x = woordgetallen + plaatsgetallen; aandacht kijkt terug naar plaats 0 tot en met t;
  * daarna een laagje neuronen; de uitkomst wordt vergeleken met de woordgetallen van elk woord.
  */
-import { rng } from './ai-nn';
+import { rng } from './ai-nn.ts';
 
 /** woorden: grootte van de woordenlijst; d: getallen per woord; lang: het langste stuk tekst in woorden. */
 export interface PraatMaat { woorden: number; d: number; lang: number }

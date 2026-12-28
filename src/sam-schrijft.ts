@@ -1,13 +1,13 @@
-import { focusTextField } from './text-focus';
+import { focusTextField } from './text-focus.ts';
 /**
  * Sam schrijft een programma in het programmeer- en robotlab. Jij beschrijft wat het moet doen, Sam zet de blokken neer
  * en legt per plek uit wat ze doen. Jouw eigen blokken kun je altijd terugzetten. Zonder server is het blok er niet.
  */
-import config from './buddy-config.json';
-import { cleanProgram, SLOTS, type Program, type Slot } from './code-core';
-import { icon } from './icons';
-import { lang, t } from './i18n';
-import { esc } from './html';
+import config from './buddy-config.json' with { type: 'json' };
+import { cleanProgram, SLOTS, type Program, type Slot } from './code-core.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
+import { esc } from './html.ts';
 
 const base = config.url.replace(/\/$/, '');
 export const samWritesOn = Boolean(base);

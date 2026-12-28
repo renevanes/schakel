@@ -1,10 +1,10 @@
 /** Wat Ontdekken (src/ontdekken.ts) kiest: de hoofdstukvragen, een handvol daarvan, en de les van Verras me. Geen DOM. */
-import type { Content } from './content/types';
-import { w as wd } from './i18n';
-import { PATHS, pathItems, pathTabs, type PathDef, type PathTab } from './paths';
-import { PAD_PROGRAMMA } from './content/pad-programma';
-import type { OnderwerpKey } from './content/onderwerpen';
-import { onderwerpenVan } from './bibliotheek-index';
+import type { Content } from './content/types.ts';
+import { w as wd } from './i18n.ts';
+import { PATHS, pathItems, pathTabs, type PathDef, type PathTab } from './paths.ts';
+import { PAD_PROGRAMMA } from './content/pad-programma.ts';
+import type { OnderwerpKey } from './content/onderwerpen.ts';
+import { onderwerpenVan } from './bibliotheek-index.ts';
 
 /** Zoveel vragen staan er tegelijk. */
 export const HANDVOL = 6;

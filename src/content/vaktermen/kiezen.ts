@@ -2,7 +2,7 @@
  * Vaktermen uit Pc samenstellen, hoofdstuk Kiezen en vergelijken (plan verdieping, 18 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const KIEZEN_VAKTERMEN: Record<string, Vakterm> = {
   benchmark: { nl: ['Benchmark', 'een eerlijke snelheidstest', 'Een vaste test waarbij twee computers of onderdelen dezelfde klus doen, zodat je kunt meten welke sneller is.', 'Er zijn tests met één kern en met alle kernen, synthetische tests met een kunstmatige klus en tests met echte programma’s. Een eerlijke vergelijking gebruikt dezelfde koeling, hetzelfde geheugen en hetzelfde stroomverbruik.'], w: { nl: ['benchmark', 'benchmarks'], en: ['benchmark', 'benchmarks'] } },

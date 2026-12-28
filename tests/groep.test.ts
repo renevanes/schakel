@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { LEER_ROUTES, routeOf } from '../src/content/leerroutes';
+import { LEER_ROUTES, routeOf } from '../src/content/leerroutes.ts';
 import { readFileSync } from 'node:fs';
-import { cleanName, decodeGroup, encodeGroup, newGroupId, routeChapters, routeGroup } from '../src/groep-core';
+import { cleanName, decodeGroup, encodeGroup, newGroupId, routeChapters, routeGroup } from '../src/groep-core.ts';
 
 const g = { id: 'abc23xyz', name: 'Robotclub', lessons: ['je-eerste-lampje', 'hallo-bordje', 'rij-naar-de-vlag'] };
 

@@ -2,8 +2,8 @@
  * De computer van Schakel: wat de leerling per les leest, met verhaal, uitleg, vragen en wat er op het bord gebeurt.
  * De onderdelen en draadjes per les zet computer() in computer.ts neer.
  */
-import { num, numState, type Leds, type State } from '../core';
-import { press, type Language, type Meta, type Words } from './rekenmachine';
+import { num, numState, type Leds, type State } from '../core.ts';
+import { press, type Language, type Meta, type Words } from './rekenmachine.ts';
 
 const at = (place: number, value: number, extra: State = {}): State => ({ ...numState('P', place, 4), ...numState('D', value), ...extra });
 const write = (place: number, value: number): State[] => press(at(place, value), 'S');

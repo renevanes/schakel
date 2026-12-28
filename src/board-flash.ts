@@ -1,7 +1,7 @@
 /** De knop Zet op mijn bordje en wat hij laat zien. De verbinding zelf staat in board-serial.ts. */
-import { FlashProblem, flash, pickPort, serialSupported, type BoardKind } from './board-serial';
-import { icon } from './icons';
-import { t } from './i18n';
+import { FlashProblem, flash, pickPort, serialSupported, type BoardKind } from './board-serial.ts';
+import { icon } from './icons.ts';
+import { t } from './i18n.ts';
 
 const inApp = (): boolean => !!(window as unknown as { SchakelApp?: unknown }).SchakelApp;
 export const canFlash = (): boolean => serialSupported() && !inApp();

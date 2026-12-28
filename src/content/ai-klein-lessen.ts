@@ -4,7 +4,7 @@
  * een rekencentrum. AI_TECH_PARTS nr 15. Minder bits en kleine leerlingen staan in Zuinig rekenen (nr 4). Proefjes in src/ai-denken.ts.
  * Teksten als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 /* ---------------------------------------------------------------- Gegevens voor de proefjes */

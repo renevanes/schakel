@@ -1,11 +1,11 @@
-import type { Lesson } from './content/types';
-import { terminals, type Part } from './core';
-import { thumb } from './art';
-import { C } from './shared';
-import { lang, t } from './i18n';
-import { chipShort, chipTag } from './chip-view';
-import { chipByType } from './content/chips';
-import { icon } from './icons';
+import type { Lesson } from './content/types.ts';
+import { terminals, type Part } from './core.ts';
+import { thumb } from './art.ts';
+import { C } from './shared.ts';
+import { lang, t } from './i18n.ts';
+import { chipShort, chipTag } from './chip-view.ts';
+import { chipByType } from './content/chips.ts';
+import { icon } from './icons.ts';
 
 const chips: Record<string, string> = {
   '74HC00': 'c00',

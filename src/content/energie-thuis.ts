@@ -5,7 +5,7 @@
  * Bronnen: CBS De energierekening januari 2026 (1747 kWh, 928 m³), CBS Watergebruik thuis 2021 (129 liter, douche 7,4 min × 7,7 l),
  * Vewin Kerngegevens drinkwater 2025 (bronnen, 0,51 kWh per m³, 122.000 km leiding), Rijksoverheid juni 2026 (118 liter, doel 100).
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /** Waar de energie in huis blijft: posten per jaar in kilowattuur, van groot naar klein. */
 export const VERBRUIK_POSTEN: Words[] = [

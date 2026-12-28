@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { ONBOARD, P, blinks, lv, off, on, wait } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { ONBOARD, P, blinks, lv, off, on, wait } from './hulp.ts';
 
 export default codeles({
   slug: 'hallo-pico', hoofdstuk: 'kennen', kit: ONBOARD, invoer: [],

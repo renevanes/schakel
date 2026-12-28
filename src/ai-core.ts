@@ -2,9 +2,9 @@
  * De rekenregels achter de proefjes van Hoe AI werkt. Geen DOM; draait ook in de tests.
  * De compiler en de AI-controle maken echte programma's voor de computer van Schakel (cpu8.ts).
  */
-import type { Words } from './content/pc-lessen';
-import { run } from './cpu8';
-import { makeNet, predict, rng, train, type Net, type Sample } from './ai-nn';
+import type { Words } from './content/pc-lessen.ts';
+import { run } from './cpu8.ts';
+import { makeNet, predict, rng, train, type Net, type Sample } from './ai-nn.ts';
 
 /* ---------- De compiler ---------- */
 export type Op = '+' | '-';

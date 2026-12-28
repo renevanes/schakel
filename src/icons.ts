@@ -1,4 +1,4 @@
-import { t } from './i18n';
+import { t } from './i18n.ts';
 
 /**
  * Kleine iconen voor knoppen, allemaal zelf getekend zodat er niets van buiten nodig is.

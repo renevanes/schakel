@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { REBUILT } from '../src/content/nagebouwd';
-import { nl } from '../src/content/nl';
-import { PATHS, codeSet } from '../src/paths';
+import { REBUILT } from '../src/content/nagebouwd.ts';
+import { nl } from '../src/content/nl.ts';
+import { PATHS, codeSet } from '../src/paths.ts';
 
 describe('nagebouwde lessen', () => {
   const slugs = new Set([...nl.lessons.map((l) => l.slug), ...PATHS.filter((p) => p.code).flatMap((p) => codeSet(p.key).lessons.map((l) => l.slug))]);

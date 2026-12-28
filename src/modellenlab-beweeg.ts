@@ -2,15 +2,15 @@
  * Het Modellenlab, bewegingen herkennen (#modellenlab/bewegen). Op een telefoon meet de bewegingssensor, na een tik en alleen zolang dit
  * scherm open is. Op elk ander toestel beweeg je met je muis of vinger in een vlak. Alles blijft op het toestel.
  */
-import { lossOf, trainStep, type Net } from './ai-nn';
-import { fmt } from './ai-motor';
-import { icon } from './icons';
-import { t } from './i18n';
-import { MAX_NAAM, naam } from './modellenlab-basis';
-import { DUUR, MAAT, MAX_OPNAMES, MIN_OPNAMES, STAP_B, aantalVan, gelijk, goedB, invoerB, kenmerken, klaarOmTeLeren, nieuwNetB, samplesB, verdeelB, voorbeeldenB, zegtB, zuiverB, type Beweging, type Bron, type Punt } from './modellenlab-beweeg-core';
-import { balk, chip, chips, deelScherm, esc, procent, speelAf, vul } from './modellenlab-gemeen';
-import { lijnenUitleg, toonNetwerk } from './modellenlab-net';
-import { scoped } from './profiles';
+import { lossOf, trainStep, type Net } from './ai-nn.ts';
+import { fmt } from './ai-motor.ts';
+import { icon } from './icons.ts';
+import { t } from './i18n.ts';
+import { MAX_NAAM, naam } from './modellenlab-basis.ts';
+import { DUUR, MAAT, MAX_OPNAMES, MIN_OPNAMES, STAP_B, aantalVan, gelijk, goedB, invoerB, kenmerken, klaarOmTeLeren, nieuwNetB, samplesB, verdeelB, voorbeeldenB, zegtB, zuiverB, type Beweging, type Bron, type Punt } from './modellenlab-beweeg-core.ts';
+import { balk, chip, chips, deelScherm, esc, procent, speelAf, vul } from './modellenlab-gemeen.ts';
+import { lijnenUitleg, toonNetwerk } from './modellenlab-net.ts';
+import { scoped } from './profiles.ts';
 
 const OPSLAG = 'schakel.labbeweging', RONDES = 400;
 const lees = (): Record<string, unknown> => { try { return JSON.parse(localStorage.getItem(scoped(OPSLAG)) || '{}') as Record<string, unknown>; } catch { return {}; } };

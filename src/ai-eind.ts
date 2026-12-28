@@ -2,15 +2,15 @@
  * Het eindproject van het AI-pad: teken je eigen voorbeelden, deel ze in oefenen en toetsen, train een netwerk
  * en verklaar de uitslag. Het project staat in store.aiProject en is te delen met een link.
  */
-import { PROJ_HIDDEN, PROJ_MIN_TEST, PROJ_MIN_TRAIN, PROJ_NAMES, PROJ_RATES, PROJ_ROUNDS, gridToPx, projCounts, projDecode, projEncode, projGuess, projReady, projScore, projTrain, pxToGrid, type Project } from './ai-core';
-import type { Net } from './ai-nn';
-import { fmt } from './ai-motor';
-import { icon } from './icons';
-import { lang, t } from './i18n';
-import type { Widget } from './pc';
-import { linkTo, sharePanel, wireShare } from './share';
-import { save, store } from './shared';
-import { esc } from './html';
+import { PROJ_HIDDEN, PROJ_MIN_TEST, PROJ_MIN_TRAIN, PROJ_NAMES, PROJ_RATES, PROJ_ROUNDS, gridToPx, projCounts, projDecode, projEncode, projGuess, projReady, projScore, projTrain, pxToGrid, type Project } from './ai-core.ts';
+import type { Net } from './ai-nn.ts';
+import { fmt } from './ai-motor.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
+import type { Widget } from './pc.ts';
+import { linkTo, sharePanel, wireShare } from './share.ts';
+import { save, store } from './shared.ts';
+import { esc } from './html.ts';
 
 const fresh = (): Project => ({ names: PROJ_NAMES.map((x) => x[lang === 'en' ? 1 : 0]), ex: [] });
 /** Het project van deze gebruiker, of een nieuw. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FlashProblem, flash, writeCommands, type PortLike } from '../src/board-serial';
+import { FlashProblem, flash, writeCommands, type PortLike } from '../src/board-serial.ts';
 
 /** Een nagebootst bordje met MicroPython: het antwoordt zoals de raw REPL en bewaart main.py. */
 function fakeBoard(opts: { micropython?: boolean; failOn?: string } = {}) {

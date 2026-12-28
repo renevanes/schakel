@@ -3,16 +3,16 @@
  * De vaste kennis van Sam (buddy-knowledge.ts) heeft alleen de bouwlessen helemaal; alle andere lessen komen hiervandaan.
  * Zo kent Sam elke les zonder dat elke vraag duurder wordt. Het scherm laadt dit bestand pas bij de eerste vraag. Geen DOM.
  */
-import { libraryItems, termWords, type LibItem } from './bibliotheek-core';
-import { plain } from './buddy-knowledge';
-import { VULWOORDEN } from './content/zoekwoorden';
-import type { Content } from './content/types';
-import { lang } from './i18n';
-import { kaartTekst } from './kaart-tekst';
-import { readLessonAddress } from './lesson-links';
-import { codeSet, kijkLesson, kijkOf, loadKijk } from './paths';
-import type { Level } from './levels';
-import { buildSearchIndex, queryWords, searchIndex, type SearchIndex } from './zoek-core';
+import { libraryItems, termWords, type LibItem } from './bibliotheek-core.ts';
+import { plain } from './buddy-knowledge.ts';
+import { VULWOORDEN } from './content/zoekwoorden.ts';
+import type { Content } from './content/types.ts';
+import { lang } from './i18n.ts';
+import { kaartTekst } from './kaart-tekst.ts';
+import { readLessonAddress } from './lesson-links.ts';
+import { codeSet, kijkLesson, kijkOf, loadKijk } from './paths.ts';
+import type { Level } from './levels.ts';
+import { buildSearchIndex, queryWords, searchIndex, type SearchIndex } from './zoek-core.ts';
 
 /** Een les zoals de chatserver hem krijgt: het adres zonder #. */
 export interface LesHint { adres: string; titel: string; doel: string; pad: string }

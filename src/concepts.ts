@@ -1,4 +1,4 @@
-import { t } from './i18n';
+import { t } from './i18n.ts';
 import lamp from './concepts/seinlamp.webp';
 import lock from './concepts/slot.webp';
 import calculator from './concepts/rekenen.webp';

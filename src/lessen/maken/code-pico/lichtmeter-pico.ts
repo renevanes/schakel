@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { LIGHT, P, lv, wait } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { LIGHT, P, lv, wait } from './hulp.ts';
 
 export default codeles({
   slug: 'lichtmeter-pico', hoofdstuk: 'meten', kit: LIGHT, invoer: [],

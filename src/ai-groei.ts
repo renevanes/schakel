@@ -2,12 +2,12 @@
 import {
   KANS_START, NAMEN_DOEL, NEURONEN, PLAATSEN, PLAATS_OEFEN, PLAATS_TOETS, PLANTEN, VRUCHTEN, WIND_OEFEN, WIND_TOETS,
   kansCitroen, kansFout, kansGoed, kansStap, letterFout, letterGetallen, letterNet, letterStap, plantGoed, plantKans, plantNet, plantStap, trainWind, twijfelt, verzinVijf, voorbeelden, windFout, type Invoer,
-} from './ai-groei-core';
-import { paramCount } from './ai-nn';
-import { fmt, stepper } from './ai-motor';
-import { icon } from './icons';
-import { t } from './i18n';
-import type { Widget } from './pc';
+} from './ai-groei-core.ts';
+import { paramCount } from './ai-nn.ts';
+import { fmt, stepper } from './ai-motor.ts';
+import { icon } from './icons.ts';
+import { t } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 const rustig = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** Zet n leerstappen, een paar per beeld, zodat je het model ziet leren. Geeft een functie om te stoppen. */

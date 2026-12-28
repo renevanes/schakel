@@ -3,13 +3,13 @@
  * en op het voorblad Komt ook voor in. De verbanden staan in content/uitstapjes.ts.
  * Geen nieuwe vensters: Dieper is een gewone link. Waar je vandaan kwam staat in het adres als ingang (?via=les-…, src/les-plek.ts).
  */
-import { UITSTAPJES, type Uitstapje } from './content/uitstapjes';
-import { homeOf, type PathDef } from './paths';
-import { metVia, slugVanAdres, uitstapWaarde } from './les-plek';
-import { readLessonAddress } from './lesson-links';
-import { C, icon as pathIcon } from './shared';
-import { icon, nameLinks } from './icons';
-import { lang, t } from './i18n';
+import { UITSTAPJES, type Uitstapje } from './content/uitstapjes.ts';
+import { homeOf, type PathDef } from './paths.ts';
+import { metVia, slugVanAdres, uitstapWaarde } from './les-plek.ts';
+import { readLessonAddress } from './lesson-links.ts';
+import { C, icon as pathIcon } from './shared.ts';
+import { icon, nameLinks } from './icons.ts';
+import { lang, t } from './i18n.ts';
 
 import './uitstapjes.css';
 

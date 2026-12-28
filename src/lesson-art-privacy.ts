@@ -2,8 +2,8 @@
  * Tekeningen bij Informatie en privacy (content/privacy-lessen.ts): één per uitlegkaart.
  * viewBox 240 × 120, in de stijl van de andere lestekeningen.
  */
-import { tx } from './term-art';
-import { ballon as bubble, L, lijnVlak as line, poppetje as person, serverBreed as server, streep as arrow, telefoonVak as phone, vakPapier as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { ballon as bubble, L, lijnVlak as line, poppetje as person, serverBreed as server, streep as arrow, telefoonVak as phone, vakPapier as box, type Art } from './teken-hulp.ts';
 
 /** Een webpagina met een paar regels tekst. */
 const page = (x: number, y: number, w = 40, h = 50, rows = 4, cls = 'paper'): string => box(x, y, w, h, cls) + Array.from({ length: rows }, (_, i) => line(x + 6, y + 12 + i * 9, w - 12 - (i % 2) * 8)).join('');

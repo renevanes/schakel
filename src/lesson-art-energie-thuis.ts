@@ -2,8 +2,8 @@
  * Tekeningen bij het pad Energie en elektriciteit, delen Energie thuis (42-8) en Water in huis (42-9).
  * viewBox 240 × 120, één tekening per uitlegkaart, in de stijl van lesson-art-energie.ts.
  */
-import { tx } from './term-art';
-import { huisje as huis, klein as lab, L, pad as path, pijlRecht as pijl, rond as dot, staaf, streep as arrow, vakPapier as box, warmte, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { huisje as huis, klein as lab, L, pad as path, pijlRecht as pijl, rond as dot, staaf, streep as arrow, vakPapier as box, warmte, type Art } from './teken-hulp.ts';
 
 /** Een meter met een venstertje en een getal. */
 const meter = (x: number, y: number, s: string): string => box(x, y, 56, 40, 'part') + box(x + 6, y + 8, 44, 14, 'paper') + lab(x + 28, y + 19, s);

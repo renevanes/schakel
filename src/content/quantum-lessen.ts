@@ -2,7 +2,7 @@
  * Computer bouwen, deel Quantumcomputers van binnen (18-6): de gegevens van de proefjes. De lessen zelf staan in
  * src/lessen/computer/quantum/, de rekenregels in quantum-core.ts en de proefjes in quantum.ts. Teksten als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /** Kansen uitrekenen: hoeveelheid bij 0 en bij 1, en de kans op 1 in procenten. */
 export const KANS_RONDES: { a: number; b: number; goed: number }[] = [

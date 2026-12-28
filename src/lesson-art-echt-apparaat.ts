@@ -1,5 +1,5 @@
 /** Tekeningen bij Zelf apparaten maken, deel Van prikbord naar echt apparaat. Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, goed, groot, kader, lijn, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
+import { bij, fout, goed, groot, kader, lijn, pad, pijl, rij, rond, vak, type Art } from './teken-hulp.ts';
 
 /** Een soldeerbout; (x, y) is de punt, schuin naar rechtsboven. */
 const bout = (x: number, y: number): string => lijn(x, y, x + 24, y - 22, 'w thick') + pad('M' + (x + 22) + ' ' + (y - 27) + 'l8 9l28 -24l-8 -9Z', 'chip');

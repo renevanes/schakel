@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { KIT_NOISY, P, lv, sensor, spread, v } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { KIT_NOISY, P, lv, sensor, spread, v } from './hulp.ts';
 
 export default codeles({
   slug: 'vochtgrafiek', hoofdstuk: 'data', kit: KIT_NOISY, invoer: [],

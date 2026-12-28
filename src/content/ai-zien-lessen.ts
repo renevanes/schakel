@@ -4,7 +4,7 @@
  * Het maken van beeld en geluid en het knippen in tegels staan al in ai-diep/beeld-en-geluid.ts (nr 9). Proefjes in src/ai-denken.ts.
  * Teksten als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 /* ---------------------------------------------------------------- Gegevens voor de proefjes */

@@ -1,4 +1,4 @@
-import { theorie } from '../../../theorie';
+import { theorie } from '../../../theorie.ts';
 
 export default theorie({
   slug: "het-rekenhart-van-de-computer",

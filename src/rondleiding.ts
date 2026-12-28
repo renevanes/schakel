@@ -1,7 +1,7 @@
-import { t } from './i18n';
-import { store, save } from './shared';
-import { reducedMotion } from './display-settings';
-import { TOUR, TOUR_PARTS, unseenParts, type TourPart, type TourStop } from './rondleiding-core';
+import { t } from './i18n.ts';
+import { store, save } from './shared.ts';
+import { reducedMotion } from './display-settings.ts';
+import { TOUR, TOUR_PARTS, unseenParts, type TourPart, type TourStop } from './rondleiding-core.ts';
 
 /* De rondleiding op het scherm. De lijst met stops staat in rondleiding-core.ts. */
 const shown = (el: Element): boolean => {

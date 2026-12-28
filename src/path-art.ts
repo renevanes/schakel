@@ -3,11 +3,11 @@
  * Eén getekend tafereel per pad, met vaste kleuren zodat het in licht en donker hetzelfde oogt.
  * De lampjes gloeien zacht (class="glow"); met minder beweging aan staan ze stil.
  */
-import type { PadKleur } from './paths';
-import { huidigBeeld } from './beeld';
-import { PAD_SCHEMA } from './path-art-schema';
-import { schemaSvg } from './schema-teken';
-import { aiPadArt, isAiPad, type AiPad } from './ai-ingang-art';
+import type { PadKleur } from './paths.ts';
+import { huidigBeeld } from './beeld.ts';
+import { PAD_SCHEMA } from './path-art-schema.ts';
+import { schemaSvg } from './schema-teken.ts';
+import { aiPadArt, isAiPad, type AiPad } from './ai-ingang-art.ts';
 
 const leds = (xs: number[], y: number, colors: string[]): string => xs.map((x, i) =>
   '<g class="glow" style="animation-delay:' + (i * 0.35).toFixed(2) + 's"><circle cx="' + x + '" cy="' + y + '" r="9" fill="' + colors[i % colors.length] + '" opacity=".28"/><circle cx="' + x + '" cy="' + y + '" r="5" fill="' + colors[i % colors.length] + '"/></g>').join('');

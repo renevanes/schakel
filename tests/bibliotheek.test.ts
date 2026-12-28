@@ -3,14 +3,14 @@
  * Elke les van elk pad staat er precies één keer in, met minstens één onderwerp, een soort en een duur.
  */
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { PATHS, pathItems } from '../src/paths';
-import { EXTRA, ONDERWERPEN, PER_HOOFDSTUK } from '../src/content/onderwerpen';
-import { LEER_ROUTES } from '../src/content/leerroutes';
-import { DUREN, LESVORMEN, NIVEAUS, SCHAKEL, SOORTEN, beroepText, duurVan, lessenVanOnderwerp, libraryBase, libraryItems, onderwerpText, registerLibItems } from '../src/bibliotheek-core';
-import { BEROEPEN, BEROEP_EXTRA, BEROEP_PER_DEEL } from '../src/content/beroepen';
-import { DIMS, countLib, emptyState, filterLib, libHash, matchesQuery, parseLibHash, presentValues } from '../src/bibliotheek-filter';
-import { sectionKey } from '../src/paths';
+import { nl } from '../src/content/nl.ts';
+import { PATHS, pathItems } from '../src/paths.ts';
+import { EXTRA, ONDERWERPEN, PER_HOOFDSTUK } from '../src/content/onderwerpen.ts';
+import { LEER_ROUTES } from '../src/content/leerroutes.ts';
+import { DUREN, LESVORMEN, NIVEAUS, SCHAKEL, SOORTEN, beroepText, duurVan, lessenVanOnderwerp, libraryBase, libraryItems, onderwerpText, registerLibItems } from '../src/bibliotheek-core.ts';
+import { BEROEPEN, BEROEP_EXTRA, BEROEP_PER_DEEL } from '../src/content/beroepen.ts';
+import { DIMS, countLib, emptyState, filterLib, libHash, matchesQuery, parseLibHash, presentValues } from '../src/bibliotheek-filter.ts';
+import { sectionKey } from '../src/paths.ts';
 
 const items = libraryItems(nl);
 const slugs = new Set(PATHS.flatMap((p) => pathItems(nl, p).map((i) => i.slug)));

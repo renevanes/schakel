@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { en } from '../src/content/en';
-import { nl } from '../src/content/nl';
-import { dailyCards, dailyWins, lessonCards, practiceRetry, recordAnswer } from '../src/practice-core';
+import { en } from '../src/content/en.ts';
+import { nl } from '../src/content/nl.ts';
+import { dailyCards, dailyWins, lessonCards, practiceRetry, recordAnswer } from '../src/practice-core.ts';
 
 describe('oefenrondes',()=>{
   it('geeft voor elke les drie verschillende oefeningen met een geldig antwoord in beide talen',()=>{

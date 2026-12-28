@@ -2,8 +2,8 @@
  * Tekeningen bij Hoe apparaten werken, deel Kijken in je lichaam (content/apparaten/kijken-in-je-lichaam.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { L, pad as line, rond as circ, streep as arrow, vakRond as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { L, pad as line, rond as circ, streep as arrow, vakRond as box, type Art } from './teken-hulp.ts';
 
 /** Een bot: staafje met knobbels. */
 const bot = (x: number, y: number, len: number, cls = 'paper'): string => circ(x, y - 4, 6, cls) + circ(x, y + 4, 6, cls) + circ(x + len, y - 4, 6, cls) + circ(x + len, y + 4, 6, cls) + box(x, y - 5, len, 10, cls);

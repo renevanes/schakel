@@ -1,5 +1,5 @@
 /** Tekeningen bij Beveiliging, deel Oplichting en je telefoon (39-5). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, goed, groot, kader, lijn, mens, pad, pijl, rij, rond, telefoon, vak, type Art } from './teken-hulp';
+import { bij, fout, goed, groot, kader, lijn, mens, pad, pijl, rij, rond, telefoon, vak, type Art } from './teken-hulp.ts';
 
 /** Een bankpas; (x, y) is linksboven. */
 const pas = (x: number, y: number): string => vak(x, y, 44, 28, 'chip') + vak(x + 6, y + 9, 9, 7, 'hot') + lijn(x + 6, y + 22, x + 30, y + 22, 'w fine');

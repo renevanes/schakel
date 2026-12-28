@@ -1,17 +1,17 @@
-import { SOFTWARE_LESSONS } from '../src/content/ai-lessen';
-import { DIEP_LESSONS } from '../src/content/diep-lessen';
-import { VAK_LESSONS } from '../src/content/vak-lessen';
-import { TOEKOMST_LESSONS } from '../src/content/toekomst-lessen';
-import { IDEEEN_LESSONS } from '../src/content/ideeen-lessen';
-import { GESCHIEDENIS_LESSONS } from '../src/content/geschiedenis-lessen';
-import { PC_LESSONS } from '../src/content/pc-lessen';
+import { SOFTWARE_LESSONS } from '../src/content/ai-lessen.ts';
+import { DIEP_LESSONS } from '../src/content/diep-lessen.ts';
+import { VAK_LESSONS } from '../src/content/vak-lessen.ts';
+import { TOEKOMST_LESSONS } from '../src/content/toekomst-lessen.ts';
+import { IDEEEN_LESSONS } from '../src/content/ideeen-lessen.ts';
+import { GESCHIEDENIS_LESSONS } from '../src/content/geschiedenis-lessen.ts';
+import { PC_LESSONS } from '../src/content/pc-lessen.ts';
 import { describe, expect, it } from 'vitest';
-import { REKEN_LESSONS } from '../src/content/reken-lessen';
-import { VERHAAL_LESSONS } from '../src/content/verhaal-lessen';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { OUDE_HOOFDSTUKKEN, OUDE_PADEN, PATHS, currentPath, pathOf, lessonStatus, pathItems, pathLessons, pathOfLesson, pathProgress, pathTabs } from '../src/paths';
-import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+import { REKEN_LESSONS } from '../src/content/reken-lessen.ts';
+import { VERHAAL_LESSONS } from '../src/content/verhaal-lessen.ts';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { OUDE_HOOFDSTUKKEN, OUDE_PADEN, PATHS, currentPath, pathOf, lessonStatus, pathItems, pathLessons, pathOfLesson, pathProgress, pathTabs } from '../src/paths.ts';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal.ts';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('de leerpaden', () => {
@@ -77,7 +77,7 @@ describe('de leerpaden', () => {
 
 describe('het opleidingsprogramma per pad', () => {
   it('geeft elk pad een uitgebreide omschrijving in twee talen, zonder leeftijden', async () => {
-    const { PAD_PROGRAMMA } = await import('../src/content/pad-programma');
+    const { PAD_PROGRAMMA } = await import('../src/content/pad-programma.ts');
     for (const p of PATHS) {
       const g = PAD_PROGRAMMA[p.key];
       expect(g, p.key).toBeTruthy();
@@ -97,7 +97,7 @@ describe('het opleidingsprogramma per pad', () => {
 
 describe('de blauwdruk van een padpagina', () => {
   it('geeft Computer bouwen een leerdoel, een korte samenvatting, een reis en een vraag per hoofdstuk', async () => {
-    const { PAD_PROGRAMMA } = await import('../src/content/pad-programma');
+    const { PAD_PROGRAMMA } = await import('../src/content/pad-programma.ts');
     const p = PATHS.find((x) => x.key === 'computer')!, g = PAD_PROGRAMMA.computer;
     for (const x of [g.doel!, g.kort!]) for (const s of x) { expect(s.length).toBeGreaterThan(40); expect(s.trim()).toMatch(/[.?!]$/); }
     /* Elk hoofdstuk van de hoofdroute eindigt met één mijlpaal (keuze Rene, 14 dec 2026). De les van de mijlpaal hoort bij dat hoofdstuk. */
@@ -111,8 +111,8 @@ describe('de blauwdruk van een padpagina', () => {
 
 describe('alle spullen voor een pad', () => {
   it('zet per hoofdstuk alleen wat er nieuw bijkomt, en samen is dat alles wat de lessen nodig hebben', async () => {
-    const { chapterKits } = await import('../src/kits');
-    const { orderList } = await import('../src/order');
+    const { chapterKits } = await import('../src/kits.ts');
+    const { orderList } = await import('../src/order.ts');
     const p = PATHS.find((x) => x.key === 'computer')!;
     const ks = chapterKits(nl, p.chapters);
     expect(ks.length).toBeGreaterThan(5);
@@ -125,7 +125,7 @@ describe('alle spullen voor een pad', () => {
 
 describe('Les x van y', () => {
   it('telt de hoofdroute door en een extra route apart', async () => {
-    const { lessonNumber } = await import('../src/paths');
+    const { lessonNumber } = await import('../src/paths.ts');
     expect(lessonNumber(nl, VERHAAL_LESSONS[0].slug)).toMatchObject({ n: 1 });
     expect(lessonNumber(nl, 'je-spullen')).toMatchObject({ n: 4 });
     const main = lessonNumber(nl, 'je-eerste-lampje')!, extra = lessonNumber(nl, REKEN_LESSONS[0].slug)!;
@@ -134,7 +134,7 @@ describe('Les x van y', () => {
   });
 
   it('geeft elke les in een pad een duur en moeilijkheid, ook kijklessen', async () => {
-    const { kijkEstimate, kijkLesson } = await import('../src/paths');
+    const { kijkEstimate, kijkLesson } = await import('../src/paths.ts');
     for (const p of PATHS.filter((x) => !x.code)) for (const it of pathItems(nl, p)) {
       if (it.lesson) continue;
       const k = kijkLesson(it.slug);
@@ -154,7 +154,7 @@ describe('Les x van y', () => {
   });
   /* Rene (14 dec 2026): een mijlpaal is geen doel op zich en geen toets, maar iets moois dat je maakt of begrijpt. */
   it('maakt van een mijlpaal nooit een toets of examen', async () => {
-    const { PAD_PROGRAMMA } = await import('../src/content/pad-programma');
+    const { PAD_PROGRAMMA } = await import('../src/content/pad-programma.ts');
     for (const g of Object.values(PAD_PROGRAMMA)) for (const r of g.reis ?? []) {
       expect(r.titel[0], r.titel[0]).not.toMatch(/\b(toets|toetsen|examen|test|quiz|overhoring)\b/i);
       expect(r.titel[1], r.titel[1]).not.toMatch(/\b(test|exam|quiz)\b/i);
@@ -162,8 +162,8 @@ describe('Les x van y', () => {
     }
   });
   it('geeft elk pad de blauwdruk: leerdoel, samenvatting, en per hoofdstuk een vraag en één mijlpaal', async () => {
-    const { PAD_PROGRAMMA } = await import('../src/content/pad-programma');
-    const { KIJK } = await import('../src/paths');
+    const { PAD_PROGRAMMA } = await import('../src/content/pad-programma.ts');
+    const { KIJK } = await import('../src/paths.ts');
     for (const p of PATHS) {
       const its = pathItems(nl, p);
       if (!its.length) continue;

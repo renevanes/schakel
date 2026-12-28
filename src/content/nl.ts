@@ -6,16 +6,16 @@
  * Opmaak in teksten: <b>a5</b> markeert een gaatje, [[stroomrem|weerstand]] maakt
  * van het gewone woord een knop die de echte naam en uitleg laat zien.
  */
-import { bouwHulzen, COMPUTER_CHAPTER } from './bouw';
-import { AI_BOUW_CHAPTER_ID, AI_GEBRUIK_CHAPTER_ID, AI_WERELD_CHAPTER_ID, AI_WERK_CHAPTER_ID, AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, VEILIG_CHAPTER_ID, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, ENERGIE_CHAPTER_ID, WISKUNDE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './kijk-index.gen';
+import { bouwHulzen, COMPUTER_CHAPTER } from './bouw.ts';
+import { AI_BOUW_CHAPTER_ID, AI_GEBRUIK_CHAPTER_ID, AI_WERELD_CHAPTER_ID, AI_WERK_CHAPTER_ID, AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, VEILIG_CHAPTER_ID, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, ENERGIE_CHAPTER_ID, WISKUNDE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './kijk-index.gen.ts';
 /* Laden per pad: de hoofdstuknamen komen uit de lijst, niet uit de lessen zelf. */
 const kijkChapter = (id: number) => KIJK_DATA.find((k) => k.id === id)!.chapter;
 const GESCHIEDENIS_CHAPTER = kijkChapter(GESCHIEDENIS_CHAPTER_ID), TOEKOMST_CHAPTER = kijkChapter(TOEKOMST_CHAPTER_ID), IDEEEN_CHAPTER = kijkChapter(IDEEEN_CHAPTER_ID), APP_CHAPTER = kijkChapter(APP_CHAPTER_ID), BEV_CHAPTER = kijkChapter(BEV_CHAPTER_ID), RUIMTE_CHAPTER = kijkChapter(RUIMTE_CHAPTER_ID), ENERGIE_CHAPTER = kijkChapter(ENERGIE_CHAPTER_ID), WISKUNDE_CHAPTER = kijkChapter(WISKUNDE_CHAPTER_ID);
 const PAD_VERHALEN = KIJK_DATA.filter((k) => k.mod === 'verhalen').map((k) => ({ id: k.id, titel: k.chapter.title, sub: k.chapter.sub }));
-import type { Content, PartInfo, Term } from './types';
-import { withShops, checkedSince } from './catalogus';
-import { chipGlossary } from './chips';
-import { nlVaktermen } from './vaktermen';
+import type { Content, PartInfo, Term } from './types.ts';
+import { withShops, checkedSince } from './catalogus.ts';
+import { chipGlossary } from './chips.ts';
+import { nlVaktermen } from './vaktermen.ts';
 
 /** De teksten van de onderdelen. Naam, winkels, prijzen, merk en typenummer staan in catalogus.json. */
 const parts: Record<string, PartInfo> = withShops({

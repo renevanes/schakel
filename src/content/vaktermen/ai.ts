@@ -2,7 +2,7 @@
  * Vaktermen over AI: de woorden uit het nieuws, zoals neuraal netwerk, taalmodel en generatieve AI.
  * VAKTERMEN in ../vaktermen.ts neemt ze op; daar staat ook de uitleg van de vorm.
  */
-import type { Vakterm } from '../vaktermen';
+import type { Vakterm } from '../vaktermen.ts';
 
 export const AI_VAKTERMEN: Record<string, Vakterm> = {
   /* AI-woorden uit het nieuws (17 dec 2026). */

@@ -3,15 +3,15 @@
  * iedereen leert op een eigen toestel. Hoe ver iemand is blijft op dat toestel: er is geen overzicht van anderen
  * (plan Schakel 1.0 fase 2, keuze Rene 20 dec 2026: geen functies voor leraren of managers). Oude standlinks sturen door.
  */
-import { cleanName, decodeGroup, encodeGroup, newGroupId, routeGroup, type GroupDef, type GroupRoute } from './groep-core';
-import { LEER_ROUTES, MATEN, routeOf, type Maat } from './content/leerroutes';
-import { icon } from './icons';
-import { t, w as wd } from './i18n';
-import { statusChip } from './pages';
-import { MAAT_NAMES, PATHS, pathItems, setRouteMaat } from './paths';
-import { linkTo, sharePanel, wireShare } from './share';
-import { $, C, save, store, view } from './shared';
-import { esc } from './html';
+import { cleanName, decodeGroup, encodeGroup, newGroupId, routeGroup, type GroupDef, type GroupRoute } from './groep-core.ts';
+import { LEER_ROUTES, MATEN, routeOf, type Maat } from './content/leerroutes.ts';
+import { icon } from './icons.ts';
+import { t, w as wd } from './i18n.ts';
+import { statusChip } from './pages.ts';
+import { MAAT_NAMES, PATHS, pathItems, setRouteMaat } from './paths.ts';
+import { linkTo, sharePanel, wireShare } from './share.ts';
+import { $, C, save, store, view } from './shared.ts';
+import { esc } from './html.ts';
 
 /* Groepen van vóór 20 dec 2026 hebben nog members, nick en who; die worden niet meer gebruikt. */
 interface OwnGroup { name: string; lessons: string[]; made: string; route?: GroupRoute }

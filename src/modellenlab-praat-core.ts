@@ -4,11 +4,11 @@
  * In de opslag van het model staan alleen de tekst en het aantal stappen. De gewichten staan apart op dit toestel; zijn ze er niet,
  * bijvoorbeeld na het openen van een link, dan traint het toestel het model opnieuw.
  */
-import { rng } from './ai-nn';
-import { controle, isToets, naam } from './modellenlab-basis';
-import { DIEREN_GIDS, SCHAKEL_HULP } from './modellenlab-praat-voorbeelden';
-import type { Twee } from './modellenlab-basis';
-import { MAX_VRAAG, fout, kansenNa, leerStap, lees, maakPraat, nieuwGeheugen, type Leergeheugen, type PraatNet, type Stuk } from './praat-net';
+import { rng } from './ai-nn.ts';
+import { controle, isToets, naam } from './modellenlab-basis.ts';
+import { DIEREN_GIDS, SCHAKEL_HULP } from './modellenlab-praat-voorbeelden.ts';
+import type { Twee } from './modellenlab-basis.ts';
+import { MAX_VRAAG, fout, kansenNa, leerStap, lees, maakPraat, nieuwGeheugen, type Leergeheugen, type PraatNet, type Stuk } from './praat-net.ts';
 
 /** Een antwoord met de vragen die erbij horen. */
 export interface Blok { v: string[]; a: string }

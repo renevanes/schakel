@@ -4,15 +4,15 @@
  * Dit bestand gebruikt kijk-begrippen.gen.ts en de tekst van de bouwlessen, dus het scherm laadt het pas als iemand zoekt
  * (met import() en na loadBouwLessen()). tests/bibliotheek.test.ts kijkt de index na.
  */
-import type { Content } from './content/types';
-import { codeSet, kijkLesson } from './paths';
-import { KIJK_TERMS } from './content/kijk-begrippen.gen';
-import { findTerms, lessonText, type Lang } from './begrippen-core';
-import { TERM_INTRO } from './content/term-links';
-import { lang } from './i18n';
-import { libraryBase, type LibItem } from './bibliotheek-index';
+import type { Content } from './content/types.ts';
+import { codeSet, kijkLesson } from './paths.ts';
+import { KIJK_TERMS } from './content/kijk-begrippen.gen.ts';
+import { findTerms, lessonText, type Lang } from './begrippen-core.ts';
+import { TERM_INTRO } from './content/term-links.ts';
+import { lang } from './i18n.ts';
+import { libraryBase, type LibItem } from './bibliotheek-index.ts';
 
-export * from './bibliotheek-index';
+export * from './bibliotheek-index.ts';
 
 const pick = (x: readonly [string, string], lng: Lang): string => x[lng === 'en' ? 1 : 0];
 

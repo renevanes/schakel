@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shouldCount } from '../src/statistiek';
+import { shouldCount } from '../src/statistiek.ts';
 
 describe('bezoekers tellen', () => {
   const base = { token: 'abc', host: 'renevanes.github.io', countMe: true };

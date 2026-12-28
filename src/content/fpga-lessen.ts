@@ -4,7 +4,7 @@
  * van tekst naar chip en wanneer een eigen chip loont. Ze horen bij VAK_LESSONS (vak-lessen.ts, deel 18-5).
  * De proefjes staan in src/fpga.ts. Teksten als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 /* ---------------------------------------------------------------- Gegevens voor de proefjes */

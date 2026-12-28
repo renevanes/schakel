@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { coverDescription } from '../src/computer-cover';
-import { circuitTeaserFrames } from '../src/lesson-teaser';
-import { nl } from '../src/content/nl';
-import { pathItems, pathOf } from '../src/paths';
+import { coverDescription } from '../src/computer-cover.ts';
+import { circuitTeaserFrames } from '../src/lesson-teaser.ts';
+import { nl } from '../src/content/nl.ts';
+import { pathItems, pathOf } from '../src/paths.ts';
 
 describe('Voorblad Computer bouwen', () => {
   it('herhaalt het doel en leerresultaat niet, maar behoudt de uitleg erbij', () => {

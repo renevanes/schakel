@@ -10,9 +10,9 @@
  * - number: lees de lampjes en kies het getal;
  * - plan: zoek de fout in een bouwplan.
  */
-import { BTN, LED, PWR, R, W, settle, type Circuit, type Part, type State } from './core';
-import { lang, t } from './i18n';
-import { addColumns, alu, gate, inputsOf, latch, rng, subtract, toBits, type AluOp, type GateName } from './theory-core';
+import { BTN, LED, PWR, R, W, settle, type Circuit, type Part, type State } from './core.ts';
+import { lang, t } from './i18n.ts';
+import { addColumns, alu, gate, inputsOf, latch, rng, subtract, toBits, type AluOp, type GateName } from './theory-core.ts';
 
 export type Fig = { tableOf: GateName } | { gate: GateName; a: boolean; b: boolean } | { bits: boolean[] } | { gates: [GateName, GateName]; a: boolean; b: boolean; c: boolean };
 export type Exercise =

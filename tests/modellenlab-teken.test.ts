@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { train } from '../src/ai-nn';
-import { projReady } from '../src/ai-core';
-import { plaatsen } from '../src/net3d-core';
-import { LEERSTAP_T, NEURONEN_T, kaart, nieuwNet, oefen, uitslag, voorbeelden } from '../src/modellenlab-teken-core';
+import { train } from '../src/ai-nn.ts';
+import { projReady } from '../src/ai-core.ts';
+import { plaatsen } from '../src/net3d-core.ts';
+import { LEERSTAP_T, NEURONEN_T, kaart, nieuwNet, oefen, uitslag, voorbeelden } from '../src/modellenlab-teken-core.ts';
 
 const namen = ['a', 'b', 'c'], toets = (overal: boolean, neuronen: number, zaad: number): [oefen: number, toets: number] => { const p = voorbeelden(namen, overal), u = uitslag(train(nieuwNet(neuronen, zaad), oefen(p), LEERSTAP_T, 200), p); return [u.oefenen[0] / u.oefenen[1], u.toets[0] / u.toets[1]]; };
 describe('Modellenlab, tekeningen herkennen', () => {

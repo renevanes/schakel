@@ -11,8 +11,8 @@ Een nieuw hoofdstuk raakte in december steeds 19 tot 20 bestanden: de lessen, de
 Elke les staat in `src/lessen/<pad>/<hoofdstuk>/<slug>.ts` en heeft één `export default`:
 
 ```ts
-import { les } from '../../les';
-import { tekening } from './tekeningen';
+import { les } from '../../les.ts';
+import { tekening } from './tekeningen.ts';
 
 export default les({
   slug: 'ruimte-waarom-een-raket-vliegt',

@@ -1,5 +1,5 @@
 /** De proefjes van Ruimtevaart, deel Terug naar de Maan (38-5). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const MAAN_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'ruimte-raketten-die-landen-p': { soort: 'volgorde', stappen: [

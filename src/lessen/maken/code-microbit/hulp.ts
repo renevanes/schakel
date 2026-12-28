@@ -1,5 +1,5 @@
 /* Hulpjes voor de codelessen in deze map: programma's, onderdelen en controles die meer lessen gebruiken. */
-import { isGlyph, screen, type ImageName, type Program, type Runner, type Stmt } from '../../../code-core';
+import { isGlyph, screen, type ImageName, type Program, type Runner, type Stmt } from '../../../code-core.ts';
 
 export const P = (p: Partial<Program>): Program => ({ start: [], steeds: [], knopA: [], knopB: [], schud: [], ...p });
 export const img = (p: ImageName): Stmt => ({ k: 'plaatje', p });

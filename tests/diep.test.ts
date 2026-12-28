@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { CHIP_YEARS, DIEP_CHAPTER_ID, DIEP_LESSONS } from '../src/content/diep-lessen';
-import { VAK_LESSONS } from '../src/content/vak-lessen';
-import { TOEKOMST_LESSONS } from '../src/content/toekomst-lessen';
-import { IDEEEN_LESSONS } from '../src/content/ideeen-lessen';
-import { GESCHIEDENIS_LESSONS } from '../src/content/geschiedenis-lessen';
-import { pathItems, pathOf } from '../src/paths';
-import { coil, conducts, glow, isNpn, pencilMilliamp, pencilOhm, relayLamp, wiringGate } from '../src/diep-core';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { CHIP_YEARS, DIEP_CHAPTER_ID, DIEP_LESSONS } from '../src/content/diep-lessen.ts';
+import { VAK_LESSONS } from '../src/content/vak-lessen.ts';
+import { TOEKOMST_LESSONS } from '../src/content/toekomst-lessen.ts';
+import { IDEEEN_LESSONS } from '../src/content/ideeen-lessen.ts';
+import { GESCHIEDENIS_LESSONS } from '../src/content/geschiedenis-lessen.ts';
+import { pathItems, pathOf } from '../src/paths.ts';
+import { coil, conducts, glow, isNpn, pencilMilliamp, pencilOhm, relayLamp, wiringGate } from '../src/diep-core.ts';
 
 describe('Nog dieper', () => {
   it('heeft acht lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
@@ -56,13 +56,13 @@ describe('Nog dieper', () => {
 
 describe('Nog dieper: lettervenster en EEPROM', () => {
   it('een puntje is donker met spanning, en alleen met bovenste filter', async () => {
-    const { lcdDark, lcdMatches, LCD_L } = await import('../src/diep-core');
+    const { lcdDark, lcdMatches, LCD_L } = await import('../src/diep-core.ts');
     expect([lcdDark(false), lcdDark(true), lcdDark(true, false)]).toEqual([false, true, false]);
     expect(lcdMatches(LCD_L.map((r) => [...r].map((c) => c === '1')))).toBe(true);
     expect(lcdMatches(LCD_L.map((r) => [...r].map(() => false)))).toBe(false);
   });
   it('de EEPROM onthoudt zonder stroom, het werkgeheugen niet', async () => {
-    const { writeBit, switchPower, readEeprom, readSram } = await import('../src/diep-core');
+    const { writeBit, switchPower, readEeprom, readSram } = await import('../src/diep-core.ts');
     let c = writeBit({ eeprom: false, sram: 1, power: true }, 0);
     expect([readEeprom(c), readSram(c)]).toEqual([0, 0]);
     c = switchPower(switchPower(c));

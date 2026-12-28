@@ -2,7 +2,7 @@
  * Vaktermen uit Hoe apparaten werken deel 29-12, Energie uitgerekend (18 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const ENERGIE_VAK_VAKTERMEN: Record<string, Vakterm> = {
   inwendigeweerstand: { nl: ['Inwendige weerstand', 'weerstand in de accu', 'De kleine weerstand binnen in een accu. Hoe meer stroom je trekt, hoe meer spanning daar verloren gaat als warmte.', 'Spanning aan de pootjes = spanning binnenin − stroom × inwendige weerstand. Een koude of oude accu heeft een grotere inwendige weerstand, daarom zakt de spanning bij een stroompiek verder.'], w: { nl: ['inwendige weerstand'], en: ['internal resistance'] } },

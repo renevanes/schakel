@@ -4,10 +4,10 @@
  * naarModule en naarTekst maken er de vormen van die de theoriespeler (theory.ts) nu kent.
  * Geen DOM.
  */
-import type { Words } from '../content/pc-lessen';
-import type { Point } from '../content/kernpunten';
-import type { TheoryModule, Widget } from '../content/theorie';
-import type { TheoryText } from '../content/en-theorie';
+import type { Words } from '../content/pc-lessen.ts';
+import type { Point } from '../content/kernpunten.ts';
+import type { TheoryModule, Widget } from '../content/theorie.ts';
+import type { TheoryText } from '../content/en-theorie.ts';
 
 /** Eén uitlegkaart, met het proefje op de kaart en wat je ermee doet. */
 export interface TheorieKaart { kop: Words; tekst: Words; proef?: Widget; opdracht?: Words }

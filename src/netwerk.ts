@@ -2,28 +2,28 @@
  * Netwerk en veiligheid: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten en gegevens staan in content/netwerk-lessen.ts, de rekenregels in netwerk-core.ts.
  */
-import { proefSpellen } from './proef-spel';
-import { OPLICHTING_PROEVEN } from './content/oplichting-proeven';
-import { SLIM_HUIS_PROEVEN } from './content/slim-huis-proeven';
-import { WACHTTIJD_PROEVEN } from './content/wachttijd-proeven';
-import { DEVICES, MESSAGES, NET_CHAPTER, NET_LESSONS, PACKETS, PACKET_START, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from './content/netwerk-lessen';
-import type { Words } from './content/pc-lessen';
-import { adressenIn, bitsBijSnr, dbmOpAfstand, kanalenVrij, kortsteWeg, downloadSec, glasMs, satMs, slotTijd, pariteit, serversNodig, uitUren, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
-import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, AGENT_STEPS, ATTACKS, ATTACK_GOALS, BACKUPS, NAME_BOX, KNOCKS, PATCH_START, PATCH_STEPS, SITES, WIFI } from './content/beveiliging-lessen';
-import { icon } from './icons';
-import { lang, t, w } from './i18n';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { BEL_STAPPEN, CEL_KEUZES, CEL_MBIT, CEL_RONDES, CLOUD_DINGEN, DC_DINGEN, DC_KEUZES, DC_RONDES, DOWNLOAD_KEUZES, DOWNLOAD_MBIT, DOWNLOAD_RONDES, KABEL_KEUZES, KABEL_RONDES, SAT_KEUZES, SAT_RONDES, WEB_STAPPEN } from './content/internet-lessen';
-import { DICHTBIJ_DINGEN, NEGEN_KEUZES, NEGEN_RONDES, NEGEN_UREN, PER_SERVER, RAID_RONDES, UITVAL_STAPPEN, UITVAL_START, VERDEEL_KEUZES, VERDEEL_RONDES } from './content/altijd-aan-lessen';
-import { DH_A, DH_B, DH_G, DH_KEUZES, DH_P, LOGBOEK, SLOT_CODE } from './content/beveiliging-vak-lessen';
-import { LAGEN, LAGEN_START, SUBNET_KEUZES, SUBNET_RONDES, TCP_KEUZES, TCP_RONDES, VERBINDINGEN, WEG_DOELEN, WEG_KEUZES } from './content/netwerk-vak-lessen';
-import { BEURT_START, BEURT_STAPPEN, DBM_KEUZES, DBM_OP_1M, DBM_RONDES, KANAAL_PAREN, QAM_TABEL, SNELHEID_KEUZES, SNELHEID_RONDES } from './content/netwerk-draadloos-lessen';
-import { APP_VRAGEN, BRON_TEKENS, FOTO_AANWIJZINGEN, MEELEZEN_KEUZES, MEELEZERS, ZOEK_START, ZOEK_STAPPEN } from './content/privacy-lessen';
-import { BEWIJS_CASES, PASSKEY_SITUATIES } from './content/vertrouwen-lessen';
-import { VERSTUUR_STAPPEN, VERSTUUR_START } from './content/keten-lessen';
-import { HERSTEL_START, HERSTEL_STAPPEN, INCIDENT_START, INCIDENT_STAPPEN, KLUIS_KEUZES, PENTEST_KEUZES, ZANDBAK_KEUZES } from './content/beveiliging/veilig-extra';
-import { CHAT_RIJEN, COOKIE_RIJEN, DEKKING_RIJEN, DNS_START, DNS_STAPPEN, GASTEN_RIJEN, KASTJE_RIJEN, MAIL_START, MAIL_STAPPEN, PUSH_START, PUSH_STAPPEN, STATUS_KEUZES, STATUS_RONDES, STORING_START, STORING_STAPPEN, THUISADRES_RIJEN } from './content/web-en-thuis-lessen';
+import { proefSpellen } from './proef-spel.ts';
+import { OPLICHTING_PROEVEN } from './content/oplichting-proeven.ts';
+import { SLIM_HUIS_PROEVEN } from './content/slim-huis-proeven.ts';
+import { WACHTTIJD_PROEVEN } from './content/wachttijd-proeven.ts';
+import { DEVICES, MESSAGES, NET_CHAPTER, NET_LESSONS, PACKETS, PACKET_START, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from './content/netwerk-lessen.ts';
+import type { Words } from './content/pc-lessen.ts';
+import { adressenIn, bitsBijSnr, dbmOpAfstand, kanalenVrij, kortsteWeg, downloadSec, glasMs, satMs, slotTijd, pariteit, serversNodig, uitUren, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core.ts';
+import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, AGENT_STEPS, ATTACKS, ATTACK_GOALS, BACKUPS, NAME_BOX, KNOCKS, PATCH_START, PATCH_STEPS, SITES, WIFI } from './content/beveiliging-lessen.ts';
+import { icon } from './icons.ts';
+import { lang, t, w } from './i18n.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { BEL_STAPPEN, CEL_KEUZES, CEL_MBIT, CEL_RONDES, CLOUD_DINGEN, DC_DINGEN, DC_KEUZES, DC_RONDES, DOWNLOAD_KEUZES, DOWNLOAD_MBIT, DOWNLOAD_RONDES, KABEL_KEUZES, KABEL_RONDES, SAT_KEUZES, SAT_RONDES, WEB_STAPPEN } from './content/internet-lessen.ts';
+import { DICHTBIJ_DINGEN, NEGEN_KEUZES, NEGEN_RONDES, NEGEN_UREN, PER_SERVER, RAID_RONDES, UITVAL_STAPPEN, UITVAL_START, VERDEEL_KEUZES, VERDEEL_RONDES } from './content/altijd-aan-lessen.ts';
+import { DH_A, DH_B, DH_G, DH_KEUZES, DH_P, LOGBOEK, SLOT_CODE } from './content/beveiliging-vak-lessen.ts';
+import { LAGEN, LAGEN_START, SUBNET_KEUZES, SUBNET_RONDES, TCP_KEUZES, TCP_RONDES, VERBINDINGEN, WEG_DOELEN, WEG_KEUZES } from './content/netwerk-vak-lessen.ts';
+import { BEURT_START, BEURT_STAPPEN, DBM_KEUZES, DBM_OP_1M, DBM_RONDES, KANAAL_PAREN, QAM_TABEL, SNELHEID_KEUZES, SNELHEID_RONDES } from './content/netwerk-draadloos-lessen.ts';
+import { APP_VRAGEN, BRON_TEKENS, FOTO_AANWIJZINGEN, MEELEZEN_KEUZES, MEELEZERS, ZOEK_START, ZOEK_STAPPEN } from './content/privacy-lessen.ts';
+import { BEWIJS_CASES, PASSKEY_SITUATIES } from './content/vertrouwen-lessen.ts';
+import { VERSTUUR_STAPPEN, VERSTUUR_START } from './content/keten-lessen.ts';
+import { HERSTEL_START, HERSTEL_STAPPEN, INCIDENT_START, INCIDENT_STAPPEN, KLUIS_KEUZES, PENTEST_KEUZES, ZANDBAK_KEUZES } from './content/beveiliging/veilig-extra.ts';
+import { CHAT_RIJEN, COOKIE_RIJEN, DEKKING_RIJEN, DNS_START, DNS_STAPPEN, GASTEN_RIJEN, KASTJE_RIJEN, MAIL_START, MAIL_STAPPEN, PUSH_START, PUSH_STAPPEN, STATUS_KEUZES, STATUS_RONDES, STORING_START, STORING_STAPPEN, THUISADRES_RIJEN } from './content/web-en-thuis-lessen.ts';
 import './netwerk.css';
 
 const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: 0 });

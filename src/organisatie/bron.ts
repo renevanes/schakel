@@ -7,13 +7,13 @@
  * zodat Verder en Sluiten de indeling volgen (src/les-plek.ts).
  * Geen DOM.
  */
-import type { Content } from '../content/types';
-import type { PcLesson } from '../content/pc-lessen';
-import { t, w } from '../i18n';
-import { lessonHref } from '../lesson-links';
-import { homeOf } from '../paths';
-import { leesInhoud, type Bestanden, type EigenInhoud, type EigenLes } from './lezen';
-import { bibInhoud } from '../bibliotheek-bron';
+import type { Content } from '../content/types.ts';
+import type { PcLesson } from '../content/pc-lessen.ts';
+import { t, w } from '../i18n.ts';
+import { lessonHref } from '../lesson-links.ts';
+import { homeOf } from '../paths.ts';
+import { leesInhoud, type Bestanden, type EigenInhoud, type EigenLes } from './lezen.ts';
+import { bibInhoud } from '../bibliotheek-bron.ts';
 
 export type BronNaam = 'organisatie' | 'lesmaker' | 'bibliotheek';
 export interface Bron {

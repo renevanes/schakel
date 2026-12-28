@@ -2,9 +2,9 @@
  * Tekeningen bij Programmeertalen en Programmeertools en de toekomst (Zelf apparaten maken, 22 dec 2026), één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { fout as nee, goed as ok, klein as kop, L, lijnDun as line, pad, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp';
-import { klok, loep, phone } from './teken-ai';
+import { tx } from './term-art.ts';
+import { fout as nee, goed as ok, klein as kop, L, lijnDun as line, pad, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp.ts';
+import { klok, loep, phone } from './teken-ai.ts';
 
 /** Een vakje met tekst erin. */
 const label = (x: number, y: number, w: number, h: number, s: string, cls = 'part'): string => box(x, y, w, h, cls) + tx(x + w / 2, y + h / 2 + 3, s, 'mid tiny' + (cls === 'chip' ? ' chiptx' : cls === 'code' ? ' codetx' : ''));

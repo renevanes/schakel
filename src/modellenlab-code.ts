@@ -1,8 +1,8 @@
 /** Het Modellenlab: een getraind model als programma, in Python en voor een Arduino. Alles wat het leerde staat erin als vaste getallen. */
-import type { Net } from './ai-nn';
-import { uitkomst, type Getal, type Lijn } from './modellenlab-core';
-import { kans, type Soort } from './modellenlab-soort-core';
-import { t } from './i18n';
+import type { Net } from './ai-nn.ts';
+import { uitkomst, type Getal, type Lijn } from './modellenlab-core.ts';
+import { kans, type Soort } from './modellenlab-soort-core.ts';
+import { t } from './i18n.ts';
 
 export interface Code { taal: string; tekst: string }
 const VAST = new Set('and as assert break class continue def del elif else except false finally for from global if import in is lambda none nonlocal not or pass raise return true try while with yield int float double char bool long short void const static struct switch case do goto auto new delete this public private print map abs min max sum exp round loop setup laag bocht voorspel kans invoer uitvoer s i j'.split(' '));

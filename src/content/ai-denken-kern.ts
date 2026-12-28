@@ -3,7 +3,7 @@
  * AI-assistent heen zit (Rene, 19 dec 2026). De Technische delen staan in ai-denken-lessen.ts en ai-harnas-lessen.ts.
  * Proefjes in src/ai-denken.ts. Teksten als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 export const KERN_DENK_RIJEN: { what: Words; yes: boolean }[] = [

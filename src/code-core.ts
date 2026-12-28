@@ -173,7 +173,11 @@ export class Runner {
   robot: Robot | null;
   /** Het andere bordje, dat ontvangt wat dit bordje stuurt. */
   peer: Runner | null = null;
-  constructor(readonly prog: Program, seed = 1, world?: World, readonly kit?: Kit, readonly omgeving?: Omgeving) {
+  readonly prog: Program;
+  readonly kit?: Kit;
+  readonly omgeving?: Omgeving;
+  constructor(prog: Program, seed = 1, world?: World, kit?: Kit, omgeving?: Omgeving) {
+    this.prog = prog; this.kit = kit; this.omgeving = omgeving;
     this.random = rng(seed); this.noise = rng(seed + 7919); this.gen = this.main(); this.robot = world ? new Robot(world, rng(seed + 7)) : null;
     Object.assign(this.board, omgeving?.begin ?? {});
     this.course();
@@ -471,7 +475,9 @@ export class Robot {
   odo = 0;
   trail: [number, number][] = [];
   private touching = false;
-  constructor(readonly world: World, private readonly random: () => number = rng(1)) { this.x = world.start.x; this.y = world.start.y; this.h = (world.start.h * Math.PI) / 180; this.trail.push([this.x, this.y]); }
+  readonly world: World;
+  private readonly random: () => number;
+  constructor(world: World, random: () => number = rng(1)) { this.world = world; this.random = random; this.x = world.start.x; this.y = world.start.y; this.h = (world.start.h * Math.PI) / 180; this.trail.push([this.x, this.y]); }
   drive(l: number, r: number): void { this.vl = Math.max(-100, Math.min(100, l)); this.vr = Math.max(-100, Math.min(100, r)); }
   get moving(): boolean { return this.vl !== 0 || this.vr !== 0; }
   /** Rijd ms milliseconden verder. Raakt de auto een muur, dan blijft hij staan waar hij was. */

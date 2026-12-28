@@ -1,6 +1,6 @@
 /** Tekeningen bij AI en de wereld, deel Hoe AI doorbrak (62-8). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { L, bij, fout, goed, groot, kader, lijn, mens, ovaal, pad, pijl, rij, rond, telefoon, vak, type Art } from './teken-hulp';
-import { tx } from './term-art';
+import { L, bij, fout, goed, groot, kader, lijn, mens, ovaal, pad, pijl, rij, rond, telefoon, vak, type Art } from './teken-hulp.ts';
+import { tx } from './term-art.ts';
 
 /** Een foto in een lijstje met een kattenkop; (x, y) is linksboven, s de zijde. */
 const katfoto = (x: number, y: number, s: number): string => vak(x, y, s, s, 'part') + pad('M' + (x + s * 0.25) + ' ' + (y + s * 0.2) + 'l' + s * 0.12 + ' ' + s * 0.16 + 'h' + s * 0.26 + 'l' + s * 0.12 + ' ' + -s * 0.16 + 'v' + s * 0.42 + 'q' + -s * 0.25 + ' ' + s * 0.3 + ' ' + -s * 0.5 + ' 0Z', 'chip');

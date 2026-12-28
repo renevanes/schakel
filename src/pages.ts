@@ -1,53 +1,53 @@
-import { reducedMotion } from './display-settings';
-import { selectTextField } from './text-focus';
-import { canResetLocalProgress, progressReset } from './progress-reset';
-import { goalsSection } from './bouwopdrachten-view';
-import { machineTeaser, prepareMachineTeaser } from './course';
-import { enableConceptZoom } from './concepts';
-import { projects } from './project-routes';
-import { pathArt } from './path-art';
-import { BoardPlan } from './board-plan';
-import { scoped } from './profiles';
-import { rewardPanel } from './rewards';
-import { dailyGoal, reviewCard } from './practice';
+import { reducedMotion } from './display-settings.ts';
+import { selectTextField } from './text-focus.ts';
+import { canResetLocalProgress, progressReset } from './progress-reset.ts';
+import { goalsSection } from './bouwopdrachten-view.ts';
+import { machineTeaser, prepareMachineTeaser } from './course.ts';
+import { enableConceptZoom } from './concepts.ts';
+import { projects } from './project-routes.ts';
+import { pathArt } from './path-art.ts';
+import { BoardPlan } from './board-plan.ts';
+import { scoped } from './profiles.ts';
+import { rewardPanel } from './rewards.ts';
+import { dailyGoal, reviewCard } from './practice.ts';
 /** De schermen rond de lessen: start, leerpad, voortgang, bestellen, meer en over. */
-import { thumb } from './art';
-import { buildThumb, codeThumb, kijkThumb } from './item-art';
-import { icon as btnIcon } from './icons';
-import { REKEN_CHAPTER_ID } from './content/kijk-index.gen';
-import { cpu8Sim } from './cpu8';
-import { city, cityLegend, districtSvg } from './stad';
-import { pathStamps, STAMP_ICONS, STAMP_NAMES } from './stempels';
-import { scoped as scopedKey } from './profiles';
-import { solvedToday } from './puzzle';
-import { puzzleBlock } from './denkpuzzel-blok';
-import { hoofdstukBronnen } from './bronnen-link';
-import { chapterKits, kits, mergedKit } from './kits';
-import { dateText, shops } from './content/catalogus';
-import { PAD_PROGRAMMA } from './content/pad-programma';
-import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
-import { bouwKlaar } from './bouw-laden';
-import { loadBouwLessen, setLevel, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
-import { lang, setLang, t } from './i18n';
-import { BRONNEN, heeftOrganisatie } from './organisatie/bron';
-import { startQuestions, wireQuestions } from './start-questions';
-import { aiBlok, onderwerpTegels } from './onderwerp-page';
-import { recentQuestion } from './lesson-links';
-import config from './buddy-config.json';
-import { kruimelTekst, thuisVan } from './les-plek';
-import { questionArt, signalLamp } from './start-art';
-import { questionByKey, questionSeries, seriesProgress } from './question-series';
-import { LEVELS, levelOf } from './levels';
-import { lookedOpen } from './lesson-progress';
-import { OUDE_HOOFDSTUKKEN, OUDE_PADEN, PATHS, type PathDef, isExtra, sectionKey, aboutHours, itemMinutes, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths';
-import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
-import { accountsOn } from './schakel-account';
-import { reactionsTile } from './reacties';
-import { countMe, setCountMe, statsOn } from './statistiek';
-import { weekLine } from './admin-bezoek';
-import { ZONDER_DIENSTEN } from './pakket';
-import { hoofdstukScherm, platKop, vulPlattegrond, type Plattegrond } from './plattegrond';
-import { esc } from './html';
+import { thumb } from './art.ts';
+import { buildThumb, codeThumb, kijkThumb } from './item-art.ts';
+import { icon as btnIcon } from './icons.ts';
+import { REKEN_CHAPTER_ID } from './content/kijk-index.gen.ts';
+import { cpu8Sim } from './cpu8.ts';
+import { city, cityLegend, districtSvg } from './stad.ts';
+import { pathStamps, STAMP_ICONS, STAMP_NAMES } from './stempels.ts';
+import { scoped as scopedKey } from './profiles.ts';
+import { solvedToday } from './puzzle.ts';
+import { puzzleBlock } from './denkpuzzel-blok.ts';
+import { hoofdstukBronnen } from './bronnen-link.ts';
+import { chapterKits, kits, mergedKit } from './kits.ts';
+import { dateText, shops } from './content/catalogus.ts';
+import { PAD_PROGRAMMA } from './content/pad-programma.ts';
+import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order.ts';
+import { bouwKlaar } from './bouw-laden.ts';
+import { loadBouwLessen, setLevel, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared.ts';
+import { lang, setLang, t } from './i18n.ts';
+import { BRONNEN, heeftOrganisatie } from './organisatie/bron.ts';
+import { startQuestions, wireQuestions } from './start-questions.ts';
+import { aiBlok, onderwerpTegels } from './onderwerp-page.ts';
+import { recentQuestion } from './lesson-links.ts';
+import config from './buddy-config.json' with { type: 'json' };
+import { kruimelTekst, thuisVan } from './les-plek.ts';
+import { questionArt, signalLamp } from './start-art.ts';
+import { questionByKey, questionSeries, seriesProgress } from './question-series.ts';
+import { LEVELS, levelOf } from './levels.ts';
+import { lookedOpen } from './lesson-progress.ts';
+import { OUDE_HOOFDSTUKKEN, OUDE_PADEN, PATHS, type PathDef, isExtra, sectionKey, aboutHours, itemMinutes, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths.ts';
+import { highlightMotion, motionMark, motionSnapshot } from './learning-motion.ts';
+import { accountsOn } from './schakel-account.ts';
+import { reactionsTile } from './reacties.ts';
+import { countMe, setCountMe, statsOn } from './statistiek.ts';
+import { weekLine } from './admin-bezoek.ts';
+import { ZONDER_DIENSTEN } from './pakket.ts';
+import { hoofdstukScherm, platKop, vulPlattegrond, type Plattegrond } from './plattegrond.ts';
+import { esc } from './html.ts';
 
 /** Voor Bestellen en Alle spullen: veilig bouwen, zonder leeftijd. */
 const safetyNote = (): string => '<p class="note safety">' + btnIcon('power') + '<span>' + t('Gebruik alleen batterijen of een USB-voeding van 5 volt, nooit het stopcontact. Bouw je voor het eerst? Doe het dan samen met een volwassene.') + '</span></p>';
@@ -572,17 +572,17 @@ export function renderOrder(): void {
     return (lines.length < all.length ? '<p class="note">' + lines.length + t(' van de ') + all.length + t(' onderdelen te zien.') + '</p>' : '') +
       (lines.length ? '<ul class="card need orows">' + lines.map((l) => {
         const p = C.parts[l.id], other = choicesOf(C, l.id).filter((c) => c.shop && c.url && c.shop !== l.pick.shop);
-        return '<li><label><input type="checkbox" id="have-' + l.id + '" data-have="' + l.id + '" aria-label="' + esc(t('Heb ik al')) + '"' + (store.have[l.id] ? ' checked' : '') + '>' + thumb(l.id) + '<span><b>' + p.name + '</b><small>' + p.spec + (l.pick.shop ? ' · ' + (l.pick.url ? '<a href="' + l.pick.url + '" target="_blank" rel="noopener">' + l.pick.shop + ' ↗</a>' : l.pick.shop) : '') + (l.pick.checked && l.pick.price !== null ? ' · ' + t('prijs van ') + dateText(l.pick.checked, lang, true) : '') + (l.pick.soldOut ? ' · <b class="owarn">' + t('niet op voorraad') + '</b>' : '') + (changed[l.id] !== undefined ? ' · <b class="owarn">' + t('was ') + euro(changed[l.id] * l.n) + '</b>' : '') + ((store.extra?.[l.id] ?? 0) > 0 ? ' · ' + (baseN(l.id) ? '+' + store.extra![l.id] + t(' extra') : t('los toegevoegd')) : (store.extra?.[l.id] ?? 0) < 0 ? ' · ' + store.extra![l.id] + t(' minder') : '') + ' · </small><details class="what"><summary>' + t('meer') + '</summary><small>' + p.what + (p.note ? ' ' + p.note : '') + '</small>' +
+        return '<li><label><input type="checkbox" id="have-' + esc(l.id) + '" data-have="' + esc(l.id) + '" aria-label="' + esc(t('Heb ik al')) + '"' + (store.have[l.id] ? ' checked' : '') + '>' + thumb(l.id) + '<span><b>' + p.name + '</b><small>' + p.spec + (l.pick.shop ? ' · ' + (l.pick.url ? '<a href="' + l.pick.url + '" target="_blank" rel="noopener">' + l.pick.shop + ' ↗</a>' : l.pick.shop) : '') + (l.pick.checked && l.pick.price !== null ? ' · ' + t('prijs van ') + dateText(l.pick.checked, lang, true) : '') + (l.pick.soldOut ? ' · <b class="owarn">' + t('niet op voorraad') + '</b>' : '') + (changed[l.id] !== undefined ? ' · <b class="owarn">' + t('was ') + euro(changed[l.id] * l.n) + '</b>' : '') + ((store.extra?.[l.id] ?? 0) > 0 ? ' · ' + (baseN(l.id) ? '+' + store.extra![l.id] + t(' extra') : t('los toegevoegd')) : (store.extra?.[l.id] ?? 0) < 0 ? ' · ' + store.extra![l.id] + t(' minder') : '') + ' · </small><details class="what"><summary>' + t('meer') + '</summary><small>' + p.what + (p.note ? ' ' + p.note : '') + '</small>' +
           (p.mpn ? '<small>' + t('Typenummer: ') + (p.maker ? p.maker + ' ' : '') + p.mpn + '</small>' : '') +
           (other.length ? '<small class="also">' + t('Ook te koop bij: ') + other.map((o) => '<a href="' + o.url + '" target="_blank" rel="noopener">' + o.shop + (o.price === null ? '' : ' ' + euro(o.price * l.n)) + '</a>').join(', ') + '</small>' : '') + '</details></span></label>' +
-          '<span class="oright"><span class="price">' + (l.pick.price === null ? t('zie winkel') : euro(l.pick.price * l.n)) + '</span><span class="ostep"><button type="button" data-step="-1" data-id="' + l.id + '" aria-label="' + esc(t('Eén minder')) + '">' + btnIcon('minus') + '</button><b>' + l.n + '</b><button type="button" data-step="1" data-id="' + l.id + '" aria-label="' + esc(t('Eén extra')) + '">' + btnIcon('plus') + '</button></span></span></li>';
+          '<span class="oright"><span class="price">' + (l.pick.price === null ? t('zie winkel') : euro(l.pick.price * l.n)) + '</span><span class="ostep"><button type="button" data-step="-1" data-id="' + esc(l.id) + '" aria-label="' + esc(t('Eén minder')) + '">' + btnIcon('minus') + '</button><b>' + l.n + '</b><button type="button" data-step="1" data-id="' + esc(l.id) + '" aria-label="' + esc(t('Eén extra')) + '">' + btnIcon('plus') + '</button></span></span></li>';
       }).join('') + '</ul>' : '<p class="note">' + t('Niets gevonden met deze filters.') + '</p>') +
       (missing.length ? '<label class="oadd">' + t('Los onderdeel toevoegen') + '<select class="search" id="oadd">' + option('', t('Kies een onderdeel'), true) + missing.map((id) => option(id, C.parts[id].name, false)).join('') + '</select></label>' : '') +
       (store.extra && Object.keys(store.extra).length ? '<button class="chip" type="button" id="oextra-reset">' + btnIcon('again') + t('Aantallen terugzetten zoals de lessen') + '</button>' : '');
   };
   const shopsHtml = (): string => {
     const gs = groups();
-    if (!gs.length) return '<p class="note">' + t('Je hebt alles al in huis, of je hebt nog geen les gekozen.') + '</p>' + (arrived().length ? '<p class="note">' + t('Binnen: ') + arrived().map(([s, o]) => s + ' (' + dateText(o.at, lang, true) + ')').join(', ') + '.</p>' : '');
+    if (!gs.length) return '<p class="note">' + t('Je hebt alles al in huis, of je hebt nog geen les gekozen.') + '</p>' + (arrived().length ? '<p class="note">' + t('Binnen: ') + arrived().map(([s, o]) => esc(s) + ' (' + dateText(o.at, lang, true) + ')').join(', ') + '.</p>' : '');
     const open = gs.reduce((s, g) => s + g.open, 0);
     return '<p class="note">' + (gs.length === 1 ? t('Alles komt uit één winkel.') : t('Je bestelt bij ') + gs.length + t(' winkels. Elke winkel rekent zijn eigen verzendkosten.')) + '</p>' +
       gs.map((g, i) => {
@@ -597,7 +597,7 @@ export function renderOrder(): void {
           '<div class="row ostatus">' + (st ? '<button class="btn primary" type="button" data-arrived="' + i + '">' + btnIcon('inbox') + t('Alles is binnen') + '</button><button class="btn" type="button" data-unorder="' + esc(g.shop) + '">' + btnIcon('x') + t('Toch niet besteld') + '</button>'
             : g.shop === noShop ? '' : '<button class="btn" type="button" data-ordered="' + esc(g.shop) + '">' + btnIcon('check') + t('Ik heb hier besteld') + '</button>') + '</div></details>';
       }).join('') +
-      (arrived().length ? '<p class="note">' + t('Binnen: ') + arrived().map(([s, o]) => s + ' (' + dateText(o.at, lang, true) + ')').join(', ') + '.</p>' : '') +
+      (arrived().length ? '<p class="note">' + t('Binnen: ') + arrived().map(([s, o]) => esc(s) + ' (' + dateText(o.at, lang, true) + ')').join(', ') + '.</p>' : '') +
       '<p class="note">' + t('Richtprijzen inclusief btw. Bij elk onderdeel staat wanneer de prijs is nagekeken. Verzendkosten zijn de goedkoopste manier naar een adres in Nederland.') + (open ? ' ' + open + (open === 1 ? t(' onderdeel heeft') : t(' onderdelen hebben')) + t(' nog geen prijs.') : '') + '</p><div class="row"><button class="btn" type="button" id="ocopy">' + btnIcon('copy') + t('Kopieer de lijst') + '</button></div><p class="say" id="omsg" aria-live="polite"></p><textarea class="search" id="otext" rows="8" readonly hidden></textarea>';
   };
   const arrived = () => Object.entries(store.orders ?? {}).filter(([, o]) => o.status === 'binnen');
@@ -698,7 +698,7 @@ export function renderOrder(): void {
   view.onchange = (e) => {
     const el = e.target as HTMLInputElement;
     if (el.id === 'choose-kit') { store.kit = el.checked; save(); drawList(); drawShops(); return; }
-    if (el.id === 'oadd') { if (el.value) { store.extra = { ...(store.extra ?? {}), [el.value]: (store.extra?.[el.value] ?? 0) + 1 }; save(); drawList(); drawShops(); } return; }
+    if (el.id === 'oadd') { if (Object.hasOwn(C.parts, el.value)) { store.extra = { ...(store.extra ?? {}), [el.value]: (store.extra?.[el.value] ?? 0) + 1 }; save(); drawList(); drawShops(); } return; }
     if (el.id === 'okind') f.kind = el.value as Kind | '';
     else if (el.id === 'oshop') f.shop = el.value;
     else if (el.id === 'olesson') f.lesson = el.value;

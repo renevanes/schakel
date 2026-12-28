@@ -1,5 +1,5 @@
 /** De proefjes van Computer bouwen, deel Sneller door tegelijk (9-3). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const TEGELIJK_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'pc-lopende-band-p': { soort: 'volgorde', stappen: [

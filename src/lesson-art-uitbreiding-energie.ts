@@ -2,8 +2,8 @@
  * Tekeningen bij uitgebreide lessen van Energie en elektriciteit. Zelfgetekende SVG, viewBox 240 × 120.
  * lesson-art-uitbreiding.ts voegt dit samen met de andere delen.
  */
-import { L, arrow, bars, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp';
-import { tx } from './term-art';
+import { L, arrow, bars, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp.ts';
+import { tx } from './term-art.ts';
 
 const huis = (x: number, y: number, cls = 'paper'): string => line('M' + x + ' ' + (y + 30) + 'L' + (x + 40) + ' ' + y + 'L' + (x + 80) + ' ' + (y + 30), 'w') + box(x + 6, y + 30, 68, 50, cls, 2);
 

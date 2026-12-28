@@ -2,7 +2,7 @@
  * Het Modellenlab, leren door te spelen: een robot loopt over een veld en leert van beloning en straf (Q-leren).
  * Per vak onthoudt hij vier getallen: hoeveel punten hij verwacht als hij omhoog, naar rechts, omlaag of naar links gaat.
  */
-import type { Twee } from './modellenlab-basis';
+import type { Twee } from './modellenlab-basis.ts';
 
 export const BREED = 7, HOOG = 6, VAKKEN = BREED * HOOG;
 /** Wat er op een vak kan liggen. */

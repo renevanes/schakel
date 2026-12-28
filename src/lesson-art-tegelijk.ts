@@ -1,5 +1,5 @@
 /** Tekeningen bij Computer bouwen, deel Sneller door tegelijk (9-3). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, goed, kader, lijn, mens, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
+import { bij, fout, goed, kader, lijn, mens, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp.ts';
 
 /** Een getekende processorkern; (x, y) is het midden. */
 const kern = (x: number, y: number, s = 26, cls = 'chip'): string => vak(x - s / 2, y - s / 2, s, s, cls) + [-1, 0, 1].map((i) => lijn(x + i * s * 0.28, y - s / 2 - 5, x + i * s * 0.28, y - s / 2, 'w') + lijn(x + i * s * 0.28, y + s / 2, x + i * s * 0.28, y + s / 2 + 5, 'w')).join('');

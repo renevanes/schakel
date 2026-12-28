@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { BUTTON, P, lv, off, on } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { BUTTON, P, lv, off, on } from './hulp.ts';
 
 export default codeles({
   slug: 'knop-en-lampje', hoofdstuk: 'knoppen', kit: BUTTON, invoer: [],

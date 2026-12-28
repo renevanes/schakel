@@ -1,5 +1,5 @@
 /** De proefjes van AI en de wereld, deel Hoe AI ontstond (62-7). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const AI_ONTSTAAN_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'ai-hist-dromen-van-denkende-machines-p': { soort: 'volgorde', stappen: [

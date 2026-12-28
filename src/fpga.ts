@@ -1,8 +1,8 @@
 /** Proefjes bij Computer bouwen, deel Programmeerbare chips (18-5). De lessen staan in content/fpga-lessen.ts. */
-import { BOUW_START, BOUW_STAPPEN, OMSLAG_KEUZES, OMSLAG_RONDES, PAST_RIJEN, TABEL_KEUZES, TABEL_RONDES, TEKST_LABELS, TEKST_RIJEN } from './content/fpga-lessen';
-import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { t, w, num } from './i18n';
-import type { Widget } from './pc';
+import { BOUW_START, BOUW_STAPPEN, OMSLAG_KEUZES, OMSLAG_RONDES, PAST_RIJEN, TABEL_KEUZES, TABEL_RONDES, TEKST_LABELS, TEKST_RIJEN } from './content/fpga-lessen.ts';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { t, w, num } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 
 export const FPGA_WIDGETS: Record<string, Widget> = {

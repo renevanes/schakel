@@ -1,14 +1,14 @@
 /** Het Modellenlab, werkbank Namen verzinnen: de vijf schermen. De rekenregels staan in modellenlab-naam-core.ts. */
-import { controle } from './modellenlab-basis';
-import { TEKENS, letterFout, letterGetallen, letterKansen, letterStap, verzinVijf, voorbeelden, type Lettermodel } from './ai-groei-core';
+import { controle } from './modellenlab-basis.ts';
+import { TEKENS, letterFout, letterGetallen, letterKansen, letterStap, verzinVijf, voorbeelden, type Lettermodel } from './ai-groei-core.ts';
 import {
   MAX_LETTERS, MAX_STAPPEN, MAX_WOORDEN, MIN_WOORDEN, NAAM_VOORBEELDEN, STAP, WARMTE, beginLeren, besteStap, leegNaam, leerVerder, leesWoorden, lerenVan, letterKans, oefenWoorden, onthoud, toets, toetsWoorden, vanNaamVoorbeeld, type Naam,
-} from './modellenlab-naam-core';
-import { toonTrainen, type FoutPunt } from './modellenlab-train';
-import { deelScherm, MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
-import { fmt } from './ai-motor';
-import { icon } from './icons';
-import { lang, t } from './i18n';
+} from './modellenlab-naam-core.ts';
+import { toonTrainen, type FoutPunt } from './modellenlab-train.ts';
+import { deelScherm, MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen.ts';
+import { fmt } from './ai-motor.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
 
 /** Vijf verzonnen namen. Een groene rand betekent: dit woord stond al in de lijst. */
 const verzonnen = (p: Naam, m: Lettermodel, warmte = WARMTE[1], begin = ''): string => verzinVijf(m, Math.random, warmte, begin).map((x) => { const echt = p.woorden.includes(x.toLowerCase()); return '<span' + (echt ? ' class="echt"' : '') + '>' + x + (echt ? ' <small>' + t('staat in je lijst') + '</small>' : '') + '</span>'; }).join('');

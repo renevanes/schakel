@@ -3,9 +3,9 @@
  * Hier staat hoe je een onderdeel verschuift en draait, wat er mis is aan een schakeling (en waarom),
  * en hoe ver je bent met het nabouwen van een les.
  */
-import { CHIPS, PWR, W, allParts, buildNets, flowPaths, hidden, onBoard, parseHole, settle, terminals, type Circuit, type Hole, type Leds, type Mem, type Part, type State } from './core';
-import { lang, t } from './i18n';
-import { chipShortOf } from './content/chips';
+import { CHIPS, PWR, W, allParts, buildNets, flowPaths, hidden, onBoard, parseHole, settle, terminals, type Circuit, type Hole, type Leds, type Mem, type Part, type State } from './core.ts';
+import { lang, t } from './i18n.ts';
+import { chipShortOf } from './content/chips.ts';
 
 /** De voeding zit er al op, en plus en min zijn links en rechts onderaan verbonden. */
 export const BASE: Part[] = [PWR('L'), W('L+:30', 'R+:30'), W('L-:29', 'R-:29')];

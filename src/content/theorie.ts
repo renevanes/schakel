@@ -4,8 +4,8 @@
  * De modules staan elk in een eigen bestand in src/lessen/computer/theorie (Nederlands en Engels samen).
  */
 
-import { THEORIE_DELEN } from '../lessen/computer/theorie';
-import { naarModule } from '../lessen/theorie';
+import { THEORIE_DELEN } from '../lessen/computer/theorie/index.ts';
+import { naarModule } from '../lessen/theorie.ts';
 
 /** w: het proefje op de kaart. Zie theory.ts voor wat elk proefje doet. */
 export type Widget =

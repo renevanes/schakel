@@ -5,14 +5,14 @@
  * verandert vanzelf waar een begrip staat. tests/begrippen.test.ts keurt een begrip af dat in geen enkele les staat.
  * Geen DOM.
  */
-import { findTerms, fold, moduleText, type Lang, type TermMap } from './begrippen-core';
-import { TERM_LESSON, TERM_WORDS } from './content/term-links';
-import { niveausNl } from './content/niveaus';
-import { pack } from './lang-pack';
-import type { TheoryModule } from './content/theorie';
-import type { Content, Lesson } from './content/types';
-import type { CodeLessonDef } from './content/code-lessen';
-import { PATHS, codeSet, kijkLesson, pathItems } from './paths';
+import { findTerms, fold, moduleText, type Lang, type TermMap } from './begrippen-core.ts';
+import { TERM_LESSON, TERM_WORDS } from './content/term-links.ts';
+import { niveausNl } from './content/niveaus.ts';
+import { pack } from './lang-pack.ts';
+import type { TheoryModule } from './content/theorie.ts';
+import type { Content, Lesson } from './content/types.ts';
+import type { CodeLessonDef } from './content/code-lessen.ts';
+import { PATHS, codeSet, kijkLesson, pathItems } from './paths.ts';
 
 /** Een les waarin een begrip staat. level: het begrip staat er alleen in de tekst Met vakwoorden (bouwer) of Technisch (maker). */
 export interface TermSpot {

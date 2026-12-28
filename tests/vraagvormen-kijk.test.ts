@@ -3,10 +3,10 @@
  * (voorstel 14 van het inhoudsplan). Elk hoofdstuk heeft minstens één vraag die je ordent of waar meer antwoorden goed zijn.
  */
 import { describe, expect, it } from 'vitest';
-import { KIJK, kijkReviewable } from '../src/paths';
-import { kijkQuestion, validQuestion } from '../src/question-core';
-import { kijkCards } from '../src/herhalen-core';
-import type { PcLesson } from '../src/content/pc-lessen';
+import { KIJK, kijkReviewable } from '../src/paths.ts';
+import { kijkQuestion, validQuestion } from '../src/question-core.ts';
+import { kijkCards } from '../src/herhalen-core.ts';
+import type { PcLesson } from '../src/content/pc-lessen.ts';
 
 /** Een hoofdstuk: een kijkhoofdstuk zonder delen, of één deel (tab) van een hoofdstuk met delen. */
 function hoofdstukken(): { naam: string; lessen: PcLesson[] }[] {

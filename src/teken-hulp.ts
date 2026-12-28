@@ -3,8 +3,8 @@
  * Heeft een tekenbestand een vorm nodig die hier al staat, dan haalt het hem hier op (tests/dubbele-hulp.test.ts bewaakt dat);
  * past de naam niet, dan met `as`. De symbolen van de AI-hoofdstukken staan in teken-ai.ts. Tekst op een donker blokje (chip) krijgt vanzelf een lichte kleur.
  */
-import { tx } from './term-art';
-import { lang } from './i18n';
+import { tx } from './term-art.ts';
+import { lang } from './i18n.ts';
 
 export type Words = readonly [nl: string, en: string];
 export type Art = readonly [caption: Words, svg: string];

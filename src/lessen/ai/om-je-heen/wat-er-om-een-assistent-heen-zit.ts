@@ -1,4 +1,4 @@
-import { les } from '../../les';
+import { les } from '../../les.ts';
 
 export default les({
   slug: "ai-wat-er-om-een-assistent-heen-zit",

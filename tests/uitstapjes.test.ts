@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { UITSTAPJES } from '../src/content/uitstapjes';
-import { APP_LESSONS, APP_PARTS } from '../src/content/apparaten-lessen';
-import { homeOf, kijkLesson } from '../src/paths';
+import { nl } from '../src/content/nl.ts';
+import { UITSTAPJES } from '../src/content/uitstapjes.ts';
+import { APP_LESSONS, APP_PARTS } from '../src/content/apparaten-lessen.ts';
+import { homeOf, kijkLesson } from '../src/paths.ts';
 
 /* Uitstapjes tussen de paden (plan Hoe apparaten werken, Rene 15 dec 2026). */
 const zinnen = (s: string): number => s.split(/(?<=[.!?])\s+/).filter(Boolean).length;

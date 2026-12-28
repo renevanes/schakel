@@ -2,8 +2,8 @@
  * De startvragen in de beeldstijl Schema (Technisch). Een tekening zoals een vakman hem maakt: dunne lijn op ruitjespapier,
  * één accentkleur, onderdelen benoemd en waar het past een getal of formule. Zie beeld.ts.
  */
-import { t } from './i18n';
-import { A, F, L, M, P, arrow, box, m, papier } from './schema-teken';
+import { t } from './i18n.ts';
+import { A, F, L, M, P, arrow, box, m, papier } from './schema-teken.ts';
 
 /** Het tekenvel van een startvraag (200 × 100). */
 export const PAPIER = papier(200, 100);

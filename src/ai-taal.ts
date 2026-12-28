@@ -2,11 +2,11 @@
  * AI onder de motorkap: de proefjes van Netwerken die praten. Ze horen bij de kijklessen van het AI-pad (ai.ts);
  * de rekenregels staan in ai-core.ts.
  */
-import { ATTN_GOAL, ATTN_WORDS, BLOCK_CONTEXT, BLOCK_STAGES, BLOCK_WORDS, STORY, STORY_QUESTION, TEMPS, TEMP_CONTEXT, TEMP_LOGITS, TEMP_WORDS, WINDOWS, WORD_SUM_GOAL, WORD_SUM_START, WORD_VECS, attention, nearestWords, sampleWords, softmax, storyWords, windowAnswer, wordSum } from './ai-core';
-import { fmt } from './ai-motor';
-import { icon } from './icons';
-import { t, w } from './i18n';
-import type { Widget } from './pc';
+import { ATTN_GOAL, ATTN_WORDS, BLOCK_CONTEXT, BLOCK_STAGES, BLOCK_WORDS, STORY, STORY_QUESTION, TEMPS, TEMP_CONTEXT, TEMP_LOGITS, TEMP_WORDS, WINDOWS, WORD_SUM_GOAL, WORD_SUM_START, WORD_VECS, attention, nearestWords, sampleWords, softmax, storyWords, windowAnswer, wordSum } from './ai-core.ts';
+import { fmt } from './ai-motor.ts';
+import { icon } from './icons.ts';
+import { t, w } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 const pct = (p: number): string => Math.round(p * 100) + '%';
 export const bars = (rows: [string, number][], hl = -1): string => '<ul class="ai-bars">' + rows.map(([name, p], i) => '<li class="' + (i === hl ? 'hl' : '') + '"><span>' + name + '</span><i><b style="width:' + Math.max(1, Math.round(p * 100)) + '%"></b></i><em>' + pct(p) + '</em></li>').join('') + '</ul>';

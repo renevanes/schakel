@@ -1,4 +1,4 @@
-import { esc as attr } from './html';
+import { esc as attr } from './html.ts';
 /**
  * Het accountknopje: rechtsboven in de kop en, sinds 14 dec 2026, ook in de vaste lesbalk.
  * headAccount (auth.ts) zet hier wat het knopje toont; lessonTop leest het, en bestaande lesknopjes worden meteen bijgewerkt.

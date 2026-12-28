@@ -1,5 +1,5 @@
 /** Lesvragen bewaren IDs, nooit letters, schermposities of vertalingen. */
-import type { PcQuestion, Words } from './content/pc-lessen';
+import type { PcQuestion, Words } from './content/pc-lessen.ts';
 
 type Text = readonly [string, string];
 type QuestionSpec<S> = {

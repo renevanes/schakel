@@ -5,7 +5,7 @@
  * daaruit haar snelheid kiest. Elke kaart heeft een tekst voor Met vakwoorden (bouwer) en Technisch (maker).
  * Proefjes in netwerk.ts, rekenregels in netwerk-core.ts. Sleutel van het deel: 13-9 (nr in NET_PARTS).
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Paren wifi-kanalen op 2,4 GHz. Het proefje vraagt of ze elkaar storen; het antwoord rekent kanalenVrij() in netwerk-core uit. */

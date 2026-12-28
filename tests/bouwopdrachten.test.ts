@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { BTN, CHIP, LED, R, W, allParts, type Part } from '../src/core';
-import { nl } from '../src/content/nl';
-import { boardGoals, boardSim } from '../src/bouwopdrachten';
+import { BTN, CHIP, LED, R, W, allParts, type Part } from '../src/core.ts';
+import { nl } from '../src/content/nl.ts';
+import { boardGoals, boardSim } from '../src/bouwopdrachten.ts';
 
 const goal = (key: string) => boardGoals().find((g) => g.key === key)!;
 const lessonParts = (title: string): Part[] => allParts(nl.lessons.find((l) => l.title === title)!).filter((p) => p.t !== 'power');

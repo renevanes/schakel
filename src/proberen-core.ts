@@ -1,6 +1,6 @@
-import type { Leds, State } from './core';
-import type { Lesson } from './content/types';
-import { PROEVEN, type Proef } from './content/proberen';
+import type { Leds, State } from './core.ts';
+import type { Lesson } from './content/types.ts';
+import { PROEVEN, type Proef } from './content/proberen.ts';
 
 /** Rekenwerk achter de proeven in de fase Proberen, zonder scherm, zodat de tests het kunnen naspelen. */
 

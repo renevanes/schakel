@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { KIJK_DATA } from '../src/content/kijk-index.gen';
-import { KIJK_LOAD } from '../src/content/kijk-index';
-import { THEORIE_DELEN } from '../src/lessen/computer/theorie';
-import { kaartTekst } from '../src/kaart-tekst';
-import { alineas } from '../src/leesbaar';
+import { KIJK_DATA } from '../src/content/kijk-index.gen.ts';
+import { KIJK_LOAD } from '../src/content/kijk-index.ts';
+import { THEORIE_DELEN } from '../src/lessen/computer/theorie/index.ts';
+import { kaartTekst } from '../src/kaart-tekst.ts';
+import { alineas } from '../src/leesbaar.ts';
 
 /*
  * Meer uitleg vóór de vragen (wens Rene, 18 dec 2026): elke kijkles heeft minstens vijf uitlegschermen,

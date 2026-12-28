@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { PAD_VERHALEN } from '../src/content/pad-verhaal';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { PATHS, pathItems, pathOf } from '../src/paths';
-import { PAD_PROGRAMMA } from '../src/content/pad-programma';
-import { beweging, shuffled } from '../src/content/pad-verhaal';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal.ts';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { PATHS, pathItems, pathOf } from '../src/paths.ts';
+import { PAD_PROGRAMMA } from '../src/content/pad-programma.ts';
+import { beweging, shuffled } from '../src/content/pad-verhaal.ts';
 
 /* Blauwdruk overal (Rene, 14 dec 2026): elk pad begint met Het verhaal, drie korte lessen zonder spullen. */
 describe('Het verhaal in elk pad', () => {

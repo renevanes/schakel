@@ -1,10 +1,10 @@
 /** Het Modellenlab: de lijst met proeven en de twee schermen van een proef, eerst voorspellen en dan kijken. De proeven zelf staan in modellenlab-proeven.ts. */
-import { balk, esc, oordeelHtml } from './modellenlab-gemeen';
-import type { LabProject } from './modellenlab-pak';
-import { PROEVEN } from './modellenlab-proeven';
-import { answerButton, icon } from './icons';
-import { t } from './i18n';
-import { uiIcon, view } from './shared';
+import { balk, esc, oordeelHtml } from './modellenlab-gemeen.ts';
+import type { LabProject } from './modellenlab-pak.ts';
+import { PROEVEN } from './modellenlab-proeven.ts';
+import { answerButton, icon } from './icons.ts';
+import { t } from './i18n.ts';
+import { uiIcon, view } from './shared.ts';
 
 export function renderProeven(): void {
   view.innerHTML = '<a class="back" href="#modellenlab">' + t('← Modellenlab') + '</a><section class="stack"><h1>' + t('Acht korte proeven') + '</h1><p class="lead">' + t('Voorspel eerst wat er gebeurt. Daarna rekent je toestel het echt uit.') + '</p><ul class="tiles">' +

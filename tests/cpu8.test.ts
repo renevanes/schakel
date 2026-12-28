@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EXAMPLES, fresh, run, tick } from '../src/cpu8';
+import { EXAMPLES, fresh, run, tick } from '../src/cpu8.ts';
 
 const memory = (i: number): number[] => {
   const mem = Array<number>(16).fill(0);

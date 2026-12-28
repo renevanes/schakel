@@ -1,9 +1,9 @@
 /* Van moederbord tot opstarten: de lessen in volgorde. */
-import moederbord from './moederbord';
-import voedingEnWarmte from './voeding-en-warmte';
-import schermEnVideokaart from './scherm-en-videokaart';
-import opstarten from './opstarten';
-import samenstellen from './samenstellen';
-import type { Les } from '../../les';
+import moederbord from './moederbord.ts';
+import voedingEnWarmte from './voeding-en-warmte.ts';
+import schermEnVideokaart from './scherm-en-videokaart.ts';
+import opstarten from './opstarten.ts';
+import samenstellen from './samenstellen.ts';
+import type { Les } from '../../les.ts';
 
 export const LESSEN: Les[] = [moederbord, voedingEnWarmte, schermEnVideokaart, opstarten, samenstellen];

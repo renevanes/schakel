@@ -1,11 +1,11 @@
 /* Puzzel van de dag op het scherm. De puzzels zelf komen uit puzzle-core.ts. */
-import { fewest, lamp, puzzleOf, solvesSwitches, type Puzzle } from './puzzle-core';
-import { GATES, type GateName } from './theory-core';
-import { gateLabel, gateShape } from './gate-art';
-import { answerButton, icon as btnIcon } from './icons';
-import { localDay } from './practice-core';
-import { save, store, view } from './shared';
-import { t } from './i18n';
+import { fewest, lamp, puzzleOf, solvesSwitches, type Puzzle } from './puzzle-core.ts';
+import { GATES, type GateName } from './theory-core.ts';
+import { gateLabel, gateShape } from './gate-art.ts';
+import { answerButton, icon as btnIcon } from './icons.ts';
+import { localDay } from './practice-core.ts';
+import { save, store, view } from './shared.ts';
+import { t } from './i18n.ts';
 
 const KEY = (day: number): string => 'puzzel-' + day;
 export const solvedToday = (): boolean => !!store.games?.[KEY(localDay())];

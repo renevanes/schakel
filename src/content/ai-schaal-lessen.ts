@@ -5,7 +5,7 @@
  * Teksten staan als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  * Proefjes in ai-vak.ts, rekenregels in ai-vak-core.ts.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Rekenwerk: n = miljard gewichten, d = miljard woordstukjes, kaarten = aantal videokaarten. */

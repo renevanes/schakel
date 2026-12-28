@@ -1,6 +1,6 @@
-import { codeles } from '../../codeles';
-import { P, lv } from './hulp';
-import { digitOn } from '../code-microbit/hulp';
+import { codeles } from '../../codeles.ts';
+import { P, lv } from './hulp.ts';
+import { digitOn } from '../code-microbit/hulp.ts';
 
 export default codeles({
   slug: 'hoogste-temperatuur', hoofdstuk: 'meten', invoer: ['A', 'temperatuur'],

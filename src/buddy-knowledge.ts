@@ -3,10 +3,10 @@
  * De build zet hem naast de site (kennis-nl.txt en kennis-en.txt). De chatserver haalt hem daar op,
  * zodat het maatje altijd weet wat er op de gepubliceerde site staat. Zie buddy/LEESMIJ.md.
  */
-import type { Content } from './content/types';
-import { theory } from './content/theorie';
-import { partTitles, theoryEn } from './content/en-theorie';
-import { course, levels } from './content/course';
+import type { Content } from './content/types.ts';
+import { theory } from './content/theorie.ts';
+import { partTitles, theoryEn } from './content/en-theorie.ts';
+import { course, levels } from './content/course.ts';
 
 /** [[stroomrem|resistor]] wordt "stroomrem (weerstand)", HTML-tags verdwijnen en witruimte wordt één spatie. */
 export function plain(text: string, content?: Content): string {

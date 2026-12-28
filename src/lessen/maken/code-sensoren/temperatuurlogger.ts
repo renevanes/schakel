@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { P, digits, lv, sensor, v } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { P, digits, lv, sensor, v } from './hulp.ts';
 
 export default codeles({
   slug: 'temperatuurlogger', hoofdstuk: 'data', invoer: ['A', 'temperatuur'],

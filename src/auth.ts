@@ -1,17 +1,17 @@
-import { focusTextField } from './text-focus';
+import { focusTextField } from './text-focus.ts';
 /**
  * Inloggen en registreren: een eigen pagina met twee tabbladen, voor iedereen.
  * #inloggen, #registreren, #wachtwoord-vergeten en #inlogcode. Na inloggen ga je terug naar waar je was.
  * Echte <form>'s, zodat Enter werkt en wachtwoordbeheerders de velden herkennen. Geen pop-ups (WebView).
  */
-import { t } from './i18n';
-import { icon } from './icons';
-import { setAccountLink } from './account-tool';
-import { accountState } from './profiles';
-import { doneCount, view } from './shared';
-import { AccountError, accountsOn, childLogin, login, recover, register, type Age } from './schakel-account';
-import { configured as googleOn } from './google-account';
-import { esc } from './html';
+import { t } from './i18n.ts';
+import { icon } from './icons.ts';
+import { setAccountLink } from './account-tool.ts';
+import { accountState } from './profiles.ts';
+import { doneCount, view } from './shared.ts';
+import { AccountError, accountsOn, childLogin, login, recover, register, type Age } from './schakel-account.ts';
+import { configured as googleOn } from './google-account.ts';
+import { esc } from './html.ts';
 
 const BACK = 'schakel.naInloggen';
 const AUTH = /^#(inloggen|registreren|wachtwoord-vergeten|inlogcode)$/;

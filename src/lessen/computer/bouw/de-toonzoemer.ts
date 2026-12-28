@@ -1,7 +1,7 @@
-import { bouwles } from '../../bouwles';
-import { APP_CHAPTER_ID } from '../../../content/kijk-index.gen';
-import { BUZ, CAP, CHIP, POT, PWR, R, W, ne555Hz, potTop } from '../../../core';
-import { HELP_POWER, POWER, VOEDING, bit, voedingHulp, zoemerHz } from './hulp';
+import { bouwles } from '../../bouwles.ts';
+import { APP_CHAPTER_ID } from '../../../content/kijk-index.gen.ts';
+import { BUZ, CAP, CHIP, POT, PWR, R, W, ne555Hz, potTop } from '../../../core.ts';
+import { HELP_POWER, POWER, VOEDING, bit, voedingHulp, zoemerHz } from './hulp.ts';
 
 export default bouwles({
   /** Vast nummer: het adres #les-66 en opgeslagen voortgang hangen eraan. */

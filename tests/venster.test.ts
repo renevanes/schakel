@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MIN_H, MIN_W, startVenster, velHoogte, vensterInBeeld } from '../src/venster';
+import { MIN_H, MIN_W, startVenster, velHoogte, vensterInBeeld } from '../src/venster.ts';
 
 describe('het uitlegvenster', () => {
   it('blijft helemaal in beeld, hoe ver je het ook sleept', () => {

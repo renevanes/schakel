@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { paramCount } from '../src/ai-nn';
-import { zuiver } from '../src/modellenlab-pak';
-import { netBeeld, netSvg, praatNetSvg } from '../src/modellenlab-net';
-import { plaatsen, type Beeld3 } from '../src/net3d-core';
-import { SOORT_VOORBEELDEN, begin, bewaarNet, goed, netVan, samples, stap, vanSoortVoorbeeld, verdeel, type Soort } from '../src/modellenlab-soort-core';
-import { PRAAT_VOORBEELDEN, beginPraat, vanPraatVoorbeeld, zeg } from '../src/modellenlab-praat-core';
+import { paramCount } from '../src/ai-nn.ts';
+import { zuiver } from '../src/modellenlab-pak.ts';
+import { netBeeld, netSvg, praatNetSvg } from '../src/modellenlab-net.ts';
+import { plaatsen, type Beeld3 } from '../src/net3d-core.ts';
+import { SOORT_VOORBEELDEN, begin, bewaarNet, goed, netVan, samples, stap, vanSoortVoorbeeld, verdeel, type Soort } from '../src/modellenlab-soort-core.ts';
+import { PRAAT_VOORBEELDEN, beginPraat, vanPraatVoorbeeld, zeg } from '../src/modellenlab-praat-core.ts';
 
 const plant = (): Soort => ({ ...vanSoortVoorbeeld(SOORT_VOORBEELDEN.find((v) => v.sleutel === 'plant')!, 0), laag2: 4 });
 

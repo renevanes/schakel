@@ -5,9 +5,9 @@
  * De lessen staan per deel in src/lessen/wiskunde/; hier staan de getallen voor de proefjes (wiskunde.ts) en komen de delen samen.
  * Teksten als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import type { PcLesson, Words } from './pc-lessen';
-import { WISKUNDE_LESSEN } from '../lessen/wiskunde';
-import { naarKijkles } from '../lessen/les';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import { WISKUNDE_LESSEN } from '../lessen/wiskunde/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
 
 export const WISKUNDE_CHAPTER_ID = 46;
 export const WISKUNDE_CHAPTER = {

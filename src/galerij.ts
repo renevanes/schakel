@@ -3,12 +3,12 @@
  * keurt goed en daarna kijkt Schakel het na. Alleen bijnamen, geen reacties: wel sterren en "ik heb het nagebouwd".
  * Zonder serveradres (buddy-config.json) of zonder internet blijft de galerij gewoon de voorbeelden van Schakel tonen.
  */
-import { ROBOT_WORLDS } from './content/robot-lessen';
-import { icon } from './icons';
-import { lang, t } from './i18n';
-import { accountState, scoped } from './profiles';
-import { AccountError, accountsOn, me, request } from './schakel-account';
-import { esc } from './html';
+import { ROBOT_WORLDS } from './content/robot-lessen.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
+import { accountState, scoped } from './profiles.ts';
+import { AccountError, accountsOn, me, request } from './schakel-account.ts';
+import { esc } from './html.ts';
 
 export type GallerySort = 'schakeling' | 'programma' | 'robot' | 'model';
 export type GalleryStatus = 'ouder' | 'claude' | 'gepubliceerd' | 'afgewezen';

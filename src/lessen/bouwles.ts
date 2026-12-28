@@ -5,9 +5,9 @@
  * nl-bouw.ts en en-bouw.ts maken er de lessen van die de site kent. Het nummer (id) staat in het lesbestand zelf.
  * Geen DOM.
  */
-import type { Intro, Lesson, Step } from '../content/types';
-import type { LessonText } from '../content/en';
-import type { Point } from '../content/kernpunten';
+import type { Intro, Lesson, Step } from '../content/types.ts';
+import type { LessonText } from '../content/en.ts';
+import type { Point } from '../content/kernpunten.ts';
 
 /** De Nederlandse les zonder wat nl-bouw.ts erbij zet (nummer, slug, duur, uitleg). */
 export type RawLesson = Omit<Lesson, 'id' | 'slug' | 'estimate' | 'intro' | 'steps'> & { steps: Omit<Step, 'why' | 'without'>[] };

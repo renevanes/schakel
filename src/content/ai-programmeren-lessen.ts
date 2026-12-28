@@ -5,9 +5,9 @@
  * internet werkt (keuze Rene). De lessen staan ook in de routes AI van chip tot chatbot en Hoe software werkt.
  * De proefjes staan in software.ts. Teksten als [Nederlands, Engels].
  */
-import { naarKijkles } from '../lessen/les';
-import { AI_PROGRAMMEREN } from '../lessen/maken';
-import type { PcLesson, Words } from './pc-lessen';
+import { naarKijkles } from '../lessen/les.ts';
+import { AI_PROGRAMMEREN } from '../lessen/maken/index.ts';
+import type { PcLesson, Words } from './pc-lessen.ts';
 
 export const AIP_CHAPTER_ID = 33;
 export const AIP_CHAPTER = {

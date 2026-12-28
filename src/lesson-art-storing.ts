@@ -2,9 +2,9 @@
  * Tekeningen bij Pc samenstellen, Verdieping Instellen en storingen zoeken (content/storing-lessen.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { lang } from './i18n';
-import { blokLaag as blok, klein as label, L, rond as circ, signaal as line, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { lang } from './i18n.ts';
+import { blokLaag as blok, klein as label, L, rond as circ, signaal as line, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 const scherm = (x: number, y: number, w: number, h: number, inhoud = ''): string => box(x, y, w, h, 'chip') + inhoud;
 const balk = (x: number, y: number, s: string, pct: number, hot = false): string => label(x + 22, y + 9, s) + box(x + 50, y, 120, 12, 'paper') + box(x + 50, y, 1.2 * pct, 12, hot ? 'hot' : 'screen') + tx(x + 186, y + 10, pct + '%', 'mid tiny');

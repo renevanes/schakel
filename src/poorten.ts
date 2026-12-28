@@ -1,8 +1,8 @@
-import type { State } from './core';
-import { gateLabel, gateShape } from './gate-art';
-import { t, w as word } from './i18n';
-import type { GateName } from './theory-core';
-import type { Words } from './content/proberen';
+import type { State } from './core.ts';
+import { gateLabel, gateShape } from './gate-art.ts';
+import { t, w as word } from './i18n.ts';
+import type { GateName } from './theory-core.ts';
+import type { Words } from './content/proberen.ts';
 
 /**
  * Van binnen: de poorten van een schakeling als tekening die meeleeft (wens Rene, 14 dec 2026:

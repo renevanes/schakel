@@ -2,8 +2,8 @@
  * Tekeningen bij Als het stroomnet uitvalt (deel 42-5) en Stroom en spanning uit de maat (deel 42-7).
  * viewBox 240 × 120, één tekening per uitlegkaart.
  */
-import { tx } from './term-art';
-import { L, type Art, box, dot, line, tag, wave } from './lesson-art-uitbreiding-hulp';
+import { tx } from './term-art.ts';
+import { L, type Art, box, dot, line, tag, wave } from './lesson-art-uitbreiding-hulp.ts';
 
 /** Een pijl met punt: bij stroom en spanning telt de richting. */
 const arrow = (x1: number, y1: number, x2: number, y2: number, cls = 'arrow'): string => {

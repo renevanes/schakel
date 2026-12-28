@@ -2,7 +2,7 @@
  * Tekeningen bij Ruimtevaart, Verdieping Ruimtevaart uitgerekend (content/ruimtevaart-reken.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { klein as label, L, rond as circ, signaal as line, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { klein as label, L, rond as circ, signaal as line, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 const ring = (x: number, y: number, r: number, cls = 'sig dash'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '" fill="none"/>';
 const ellips = (x: number, y: number, rx: number, ry: number, cls = 'sig'): string => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" class="' + cls + '" fill="none"/>';

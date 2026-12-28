@@ -1,8 +1,8 @@
 /** Proefjes bij Computer bouwen, deel Analoge elektronica (18-4). De lessen staan in content/analoog-lessen.ts. */
-import { DAC_KEUZES, DAC_RONDES, OPAMP_KEUZES, OPAMP_RONDES, SCOOP_LABELS, SCOOP_RIJEN, STORING_RIJEN, VERSTERK_KEUZES, VERSTERK_RONDES, WARMTE_KEUZES, WARMTE_RONDES } from './content/analoog-lessen';
-import { keuzeRondes, matchWidget, twoWayWidget } from './kijk-widgets';
-import { lang, t, w } from './i18n';
-import type { Widget } from './pc';
+import { DAC_KEUZES, DAC_RONDES, OPAMP_KEUZES, OPAMP_RONDES, SCOOP_LABELS, SCOOP_RIJEN, STORING_RIJEN, VERSTERK_KEUZES, VERSTERK_RONDES, WARMTE_KEUZES, WARMTE_RONDES } from './content/analoog-lessen.ts';
+import { keuzeRondes, matchWidget, twoWayWidget } from './kijk-widgets.ts';
+import { lang, t, w } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: 2 });
 const dec = (s: string): string => (lang === 'en' ? s.replace(',', '.') : s);

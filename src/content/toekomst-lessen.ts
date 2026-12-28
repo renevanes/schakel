@@ -4,9 +4,9 @@
  * begint bij een vraag van nu, laat het idee zien en wijst aan waar je het terugziet in een bouwles (built).
  * Teksten staan als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import type { PcLesson, Words } from './pc-lessen';
-import { TOEKOMST_LESSEN } from '../lessen/computer';
-import { naarKijkles } from '../lessen/les';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import { TOEKOMST_LESSEN } from '../lessen/computer/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
 
 export const TOEKOMST_CHAPTER_ID = 27;
 export const TOEKOMST_CHAPTER = {

@@ -2,12 +2,12 @@
  * Ideeën achter de computer: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten en gegevens staan in content/ideeen-lessen.ts, de rekenregels in ideeen-core.ts.
  */
-import { ALGO_START, ALGO_STEPS, GRID, GRID_FLIP, GROW_SIZES, GUESS_MAX, IDEEEN_CHAPTER, IDEEEN_LESSONS, PACK_START, PLACES, PROGRAMS, ROADS, ROUTE_FROM, ROUTE_TO, SORT_START, TOWER_DISKS } from './content/ideeen-lessen';
-import { badSpot, canMove, growth, inversions, isSorted, move, parity, road, runs, shortest, swapRight, towerMoves } from './ideeen-core';
-import { icon } from './icons';
-import { lang, t, w } from './i18n';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { orderWidget, twoWayWidget } from './kijk-widgets';
+import { ALGO_START, ALGO_STEPS, GRID, GRID_FLIP, GROW_SIZES, GUESS_MAX, IDEEEN_CHAPTER, IDEEEN_LESSONS, PACK_START, PLACES, PROGRAMS, ROADS, ROUTE_FROM, ROUTE_TO, SORT_START, TOWER_DISKS } from './content/ideeen-lessen.ts';
+import { badSpot, canMove, growth, inversions, isSorted, move, parity, road, runs, shortest, swapRight, towerMoves } from './ideeen-core.ts';
+import { icon } from './icons.ts';
+import { lang, t, w } from './i18n.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
+import { orderWidget, twoWayWidget } from './kijk-widgets.ts';
 import './ideeen.css';
 
 const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: 0 });

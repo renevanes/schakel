@@ -2,7 +2,7 @@
  * Data voor AI (Onder de motorkap, AI_TECH_PARTS nr 16): de gegevens voor de proefjes. De lessen staan in
  * src/lessen/ai/data, de proefjes in src/ai-data.ts. Teksten als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /** Tekst van het hele internet: de stappen van web tot woordstukjes, in de goede volgorde. */
 export const PIJPLIJN: Words[] = [

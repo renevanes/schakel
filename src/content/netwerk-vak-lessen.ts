@@ -4,7 +4,7 @@
  * hoe je een blok adressen (subnet) uitrekent, hoe routers samen de kortste weg vinden en hoe TCP niets kwijtraakt.
  * Elke kaart heeft een tekst voor Met vakwoorden (bouwer) en Technisch (maker). Proefjes in netwerk.ts, rekenregels in netwerk-core.ts.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Inpakken van binnen naar buiten. Het proefje begint door elkaar. */

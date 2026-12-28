@@ -1,7 +1,7 @@
 import { describe,it,expect } from 'vitest';
-import { emptyLog,mergeLog,rewardStats,streaks } from '../src/reward-core';
-import { encode,decode } from '../src/transfer';
-import { nl } from '../src/content/nl';
+import { emptyLog,mergeLog,rewardStats,streaks } from '../src/reward-core.ts';
+import { encode,decode } from '../src/transfer.ts';
+import { nl } from '../src/content/nl.ts';
 describe('bouwpas',()=>{
   it('houdt de reeks tot de volgende avond vast en bewaart het record na een pauze',()=>{
     expect(streaks([8,7,9,9],10)).toEqual({current:3,best:3});

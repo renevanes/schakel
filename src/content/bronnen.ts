@@ -6,8 +6,8 @@
  * dat een les erop gebaseerd is als dat niet zo is. Noemt een les een onderzoek, zet dat onderzoek dan bij de les.
  * Het bestand laadt pas op de schermen van src/bronnen.ts. In een pakket (src/pakket.ts) zijn de adressen leeg.
  */
-import data from './bronnen.json';
-import type { Words } from './pc-lessen';
+import data from './bronnen.json' with { type: 'json' };
+import type { Words } from './pc-lessen.ts';
 
 export type BronSoort = 'boek' | 'uitleg' | 'onderzoek' | 'instantie' | 'standaard' | 'maker' | 'museum';
 export interface Bron { id: string; soort: BronSoort; taal: 'nl' | 'en'; naam: Words; maker: Words; url: string; wat: Words; nagekeken: string }

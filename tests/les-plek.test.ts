@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { nl } from '../src/content/nl';
-import { UITSTAPJES } from '../src/content/uitstapjes';
-import { START_QUESTIONS } from '../src/content/startvragen';
-import { PATHS, homeOf, pathItems, pathTabs } from '../src/paths';
-import { t } from '../src/i18n';
-import { VIA_KNOP, herkomstVoor, lesPlek, metVia, onthoudHerkomst, plekKop, slugVanAdres, thuisVan, uitstapWaarde, viaVan } from '../src/les-plek';
-import { LEER_ROUTES } from '../src/content/leerroutes';
+import { nl } from '../src/content/nl.ts';
+import { UITSTAPJES } from '../src/content/uitstapjes.ts';
+import { START_QUESTIONS } from '../src/content/startvragen.ts';
+import { PATHS, homeOf, pathItems, pathTabs } from '../src/paths.ts';
+import { t } from '../src/i18n.ts';
+import { VIA_KNOP, herkomstVoor, lesPlek, metVia, onthoudHerkomst, plekKop, slugVanAdres, thuisVan, uitstapWaarde, viaVan } from '../src/les-plek.ts';
+import { LEER_ROUTES } from '../src/content/leerroutes.ts';
 
 /*
  * Een les in het geheel (docs/les-in-het-geheel.md, Rene 17 dec 2026): elke les toont pad › hoofdstuk, via elke ingang.

@@ -1,8 +1,8 @@
-import { tasks } from './field-tasks';
-import { projects } from './project-routes';
-import { t } from './i18n';
-import { C, lessonGuide, partRow, save, store, view } from './shared';
-import { conceptFigure, enableConceptZoom } from './concepts';
+import { tasks } from './field-tasks.ts';
+import { projects } from './project-routes.ts';
+import { t } from './i18n.ts';
+import { C, lessonGuide, partRow, save, store, view } from './shared.ts';
+import { conceptFigure, enableConceptZoom } from './concepts.ts';
 import './landing.css';
 
 export function renderProjects(): void {

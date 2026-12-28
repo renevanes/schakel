@@ -3,31 +3,31 @@
  * lesgegevens verdeeld over kijk-data-<n>.gen.ts) en de begrippen per kijkles (kijk-begrippen*.gen.ts).
  * Deze bestanden staan niet in git: scripts/lijsten.mjs maakt ze voor dev, test, typecheck en build.
  */
-import { KIJK_LOAD } from '../../src/content/kijk-index';
-import { PC_CHAPTER, PC_CHAPTER_ID, PC_PARTS } from '../../src/content/pc-lessen';
-import { AI_BOUW_CHAPTER, AI_BOUW_CHAPTER_ID, AI_BOUW_PARTS, AI_GEBRUIK_CHAPTER, AI_GEBRUIK_CHAPTER_ID, AI_GEBRUIK_PARTS, AI_WERELD_CHAPTER, AI_WERELD_CHAPTER_ID, AI_WERELD_PARTS, AI_WERK_CHAPTER, AI_WERK_CHAPTER_ID, AI_WERK_PARTS, AI_CHAPTER, AI_CHAPTER_ID, AI_FIRST, AI_PARTS, AI_TECH_CHAPTER, AI_TECH_CHAPTER_ID, AI_TECH_PARTS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_PARTS } from '../../src/content/ai-lessen';
-import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_PARTS } from '../../src/content/pcbouw-lessen';
-import { NET_CHAPTER, NET_CHAPTER_ID, NET_PARTS, NET_SLUGS, VEILIG_CHAPTER, VEILIG_CHAPTER_ID, VEILIG_PARTS, VEILIG_SLUGS } from '../../src/content/netwerk-lessen';
-import { APP_CHAPTER, APP_CHAPTER_ID, APP_PARTS } from '../../src/content/apparaten-lessen';
-import { ENERGIE_CHAPTER, ENERGIE_CHAPTER_ID, ENERGIE_PARTS } from '../../src/content/energie-lessen';
-import { WISKUNDE_CHAPTER, WISKUNDE_CHAPTER_ID, WISKUNDE_PARTS } from '../../src/content/wiskunde-lessen';
-import { REKEN_CHAPTER, REKEN_CHAPTER_ID } from '../../src/content/reken-lessen';
-import { VERHAAL_CHAPTER, VERHAAL_CHAPTER_ID } from '../../src/content/verhaal-lessen';
-import { DIEP_CHAPTER, DIEP_CHAPTER_ID } from '../../src/content/diep-lessen';
-import { VAK_CHAPTER, VAK_CHAPTER_ID, VAK_PARTS } from '../../src/content/vak-lessen';
-import { GESCHIEDENIS_CHAPTER, GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_PARTS } from '../../src/content/geschiedenis-lessen';
-import { TOEKOMST_CHAPTER, TOEKOMST_CHAPTER_ID } from '../../src/content/toekomst-lessen';
-import { IDEEEN_CHAPTER, IDEEEN_CHAPTER_ID, IDEEEN_PARTS } from '../../src/content/ideeen-lessen';
-import { SOFT_CHAPTER, SOFT_CHAPTER_ID } from '../../src/content/software-lessen';
-import { AIP_CHAPTER, AIP_CHAPTER_ID } from '../../src/content/ai-programmeren-lessen';
-import { TAAL_CHAPTER, TAAL_CHAPTER_ID, TOOLS_CHAPTER, TOOLS_CHAPTER_ID } from '../../src/content/programmeertalen-lessen';
-import { SDATA_CHAPTER, SDATA_CHAPTER_ID } from '../../src/content/sensor-data-lessen';
-import { BEV_CHAPTER, BEV_CHAPTER_ID, BEV_PARTS } from '../../src/content/beveiliging/pad';
-import { RUIMTE_CHAPTER, RUIMTE_CHAPTER_ID, RUIMTE_PARTS } from '../../src/content/ruimtevaart-lessen';
-import { MAAK_CHAPTER, MAAK_CHAPTER_ID } from '../../src/content/maken-uitleg-lessen';
-import { PAD_VERHALEN, PAD_VERHAAL_IDS, padVerhaalChapter } from '../../src/content/pad-verhaal';
-import type { PcLesson } from '../../src/content/pc-lessen';
-import { notInReview } from '../../src/herhalen-core';
+import { KIJK_LOAD } from '../../src/content/kijk-index.ts';
+import { PC_CHAPTER, PC_CHAPTER_ID, PC_PARTS } from '../../src/content/pc-lessen.ts';
+import { AI_BOUW_CHAPTER, AI_BOUW_CHAPTER_ID, AI_BOUW_PARTS, AI_GEBRUIK_CHAPTER, AI_GEBRUIK_CHAPTER_ID, AI_GEBRUIK_PARTS, AI_WERELD_CHAPTER, AI_WERELD_CHAPTER_ID, AI_WERELD_PARTS, AI_WERK_CHAPTER, AI_WERK_CHAPTER_ID, AI_WERK_PARTS, AI_CHAPTER, AI_CHAPTER_ID, AI_FIRST, AI_PARTS, AI_TECH_CHAPTER, AI_TECH_CHAPTER_ID, AI_TECH_PARTS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_PARTS } from '../../src/content/ai-lessen.ts';
+import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_PARTS } from '../../src/content/pcbouw-lessen.ts';
+import { NET_CHAPTER, NET_CHAPTER_ID, NET_PARTS, NET_SLUGS, VEILIG_CHAPTER, VEILIG_CHAPTER_ID, VEILIG_PARTS, VEILIG_SLUGS } from '../../src/content/netwerk-lessen.ts';
+import { APP_CHAPTER, APP_CHAPTER_ID, APP_PARTS } from '../../src/content/apparaten-lessen.ts';
+import { ENERGIE_CHAPTER, ENERGIE_CHAPTER_ID, ENERGIE_PARTS } from '../../src/content/energie-lessen.ts';
+import { WISKUNDE_CHAPTER, WISKUNDE_CHAPTER_ID, WISKUNDE_PARTS } from '../../src/content/wiskunde-lessen.ts';
+import { REKEN_CHAPTER, REKEN_CHAPTER_ID } from '../../src/content/reken-lessen.ts';
+import { VERHAAL_CHAPTER, VERHAAL_CHAPTER_ID } from '../../src/content/verhaal-lessen.ts';
+import { DIEP_CHAPTER, DIEP_CHAPTER_ID } from '../../src/content/diep-lessen.ts';
+import { VAK_CHAPTER, VAK_CHAPTER_ID, VAK_PARTS } from '../../src/content/vak-lessen.ts';
+import { GESCHIEDENIS_CHAPTER, GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_PARTS } from '../../src/content/geschiedenis-lessen.ts';
+import { TOEKOMST_CHAPTER, TOEKOMST_CHAPTER_ID } from '../../src/content/toekomst-lessen.ts';
+import { IDEEEN_CHAPTER, IDEEEN_CHAPTER_ID, IDEEEN_PARTS } from '../../src/content/ideeen-lessen.ts';
+import { SOFT_CHAPTER, SOFT_CHAPTER_ID } from '../../src/content/software-lessen.ts';
+import { AIP_CHAPTER, AIP_CHAPTER_ID } from '../../src/content/ai-programmeren-lessen.ts';
+import { TAAL_CHAPTER, TAAL_CHAPTER_ID, TOOLS_CHAPTER, TOOLS_CHAPTER_ID } from '../../src/content/programmeertalen-lessen.ts';
+import { SDATA_CHAPTER, SDATA_CHAPTER_ID } from '../../src/content/sensor-data-lessen.ts';
+import { BEV_CHAPTER, BEV_CHAPTER_ID, BEV_PARTS } from '../../src/content/beveiliging/pad.ts';
+import { RUIMTE_CHAPTER, RUIMTE_CHAPTER_ID, RUIMTE_PARTS } from '../../src/content/ruimtevaart-lessen.ts';
+import { MAAK_CHAPTER, MAAK_CHAPTER_ID } from '../../src/content/maken-uitleg-lessen.ts';
+import { PAD_VERHALEN, PAD_VERHAAL_IDS, padVerhaalChapter } from '../../src/content/pad-verhaal.ts';
+import type { PcLesson } from '../../src/content/pc-lessen.ts';
+import { notInReview } from '../../src/herhalen-core.ts';
 
 export const FILE = 'src/content/kijk-index.gen.ts';
 type Src = [mod: string, id: number, chapter: unknown, parts?: unknown, slugs?: string[]];
@@ -66,12 +66,12 @@ export async function build(): Promise<Record<string, string>> {
   }
   const out: Record<string, string> = {};
   delen.forEach((d, i) => {
-    out['src/content/kijk-data-' + (i + 1) + '.gen.ts'] = KOP + "import type { KijkIndexChapter } from './kijk-types';\n" +
+    out['src/content/kijk-data-' + (i + 1) + '.gen.ts'] = KOP + "import type { KijkIndexChapter } from './kijk-types.ts';\n" +
       'export const KIJK_DATA_' + (i + 1) + ': KijkIndexChapter[] = [' + d.join(',') + '];\n';
   });
   const ids = { PC_CHAPTER_ID, AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, AI_BOUW_CHAPTER_ID, AI_GEBRUIK_CHAPTER_ID, AI_WERELD_CHAPTER_ID, AI_WERK_CHAPTER_ID, SOFTWARE_CHAPTER_ID, PCB_CHAPTER_ID, NET_CHAPTER_ID, APP_CHAPTER_ID, ENERGIE_CHAPTER_ID, WISKUNDE_CHAPTER_ID, REKEN_CHAPTER_ID, VERHAAL_CHAPTER_ID, DIEP_CHAPTER_ID, VAK_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, TOEKOMST_CHAPTER_ID, IDEEEN_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, TAAL_CHAPTER_ID, TOOLS_CHAPTER_ID, SDATA_CHAPTER_ID, BEV_CHAPTER_ID, RUIMTE_CHAPTER_ID, VEILIG_CHAPTER_ID, MAAK_CHAPTER_ID };
-  out[FILE] = KOP + "import type { KijkIndexChapter } from './kijk-types';\n" +
-    delen.map((_, i) => 'import { KIJK_DATA_' + (i + 1) + " } from './kijk-data-" + (i + 1) + ".gen';\n").join('') +
+  out[FILE] = KOP + "import type { KijkIndexChapter } from './kijk-types.ts';\n" +
+    delen.map((_, i) => 'import { KIJK_DATA_' + (i + 1) + " } from './kijk-data-" + (i + 1) + ".gen.ts';\n").join('') +
     Object.entries(ids).map(([k, v]) => 'export const ' + k + ' = ' + v + ';\n').join('') +
     'export const AI_FIRST = ' + JSON.stringify(AI_FIRST) + ';\n' +
     'export const PAD_VERHAAL_IDS = ' + JSON.stringify(PAD_VERHAAL_IDS) + ' as const;\n' +

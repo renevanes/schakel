@@ -1,5 +1,5 @@
-import { lessonEstimate } from './lesson-guide';
-import { chipShortOf } from './chips';
+import { lessonEstimate } from './lesson-guide.ts';
+import { chipShortOf } from './chips.ts';
 import {
   BTN,
   CAP,
@@ -15,8 +15,8 @@ import {
   type ChipType,
   type Part,
   type State,
-} from '../core';
-import type { Lesson, Step } from './types';
+} from '../core.ts';
+import type { Lesson, Step } from './types.ts';
 
 type Words = [nl: string, en: string];
 type Language = 0 | 1;
@@ -35,7 +35,8 @@ class Layout {
   chips: Record<string, Chip> = {};
   used = new Map<string, number>();
   railIndex: Record<string, number> = {};
-  constructor(readonly lang: Language) {}
+  readonly lang: Language;
+  constructor(lang: Language) { this.lang = lang; }
   rail(sign: string) {
     const i = (this.railIndex[sign] ?? 1) + 1;
     this.railIndex[sign] = i;

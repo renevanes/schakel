@@ -1,5 +1,5 @@
 /** Tekeningen bij Hoe apparaten werken, deel Trein en spoor (29-19). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, goed, kader, lijn, mens, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
+import { bij, fout, goed, kader, lijn, mens, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp.ts';
 
 /** Een trein van opzij met de neus rechts; (x, y) is linksonder op de rails, w is de lengte. Een korte trein heeft één raam en twee wielen. */
 const trein = (x: number, y: number, w = 80): string => {

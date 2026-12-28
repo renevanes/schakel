@@ -1,18 +1,18 @@
 /** Het Modellenlab, werkbank Soorten herkennen: de vijf schermen. De rekenregels staan in modellenlab-soort-core.ts. */
-import { codeSoort } from './modellenlab-code';
-import { controle, getal } from './modellenlab-basis';
+import { codeSoort } from './modellenlab-code.ts';
+import { controle, getal } from './modellenlab-basis.ts';
 import {
   LAAG2, MAX_STIPPEN, MIN_SOORT, NEURONEN, SOORT_VOORBEELDEN, aantal, begin, bewaarNet, genoeg, goed, invoer, kans, sizes, leegSoort, netVan, samples, stap, toets, twijfelt, vanSoortVoorbeeld, verdeel,
   type Soort, type Stip,
-} from './modellenlab-soort-core';
-import { copyNet, forward, lossOf, paramCount, type Net } from './ai-nn';
-import { deelScherm, MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, bouwRegel, chip, chips, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
-import { metPunt, toonTrainen, type FoutPunt } from './modellenlab-train';
-import { telling, toonNet, type Verbinding } from './modellenlab-kap';
-import { lijnenUitleg, toonNetwerk, type NetBron } from './modellenlab-net';
-import { fmt } from './ai-motor';
-import { icon } from './icons';
-import { lang, t } from './i18n';
+} from './modellenlab-soort-core.ts';
+import { copyNet, forward, lossOf, paramCount, type Net } from './ai-nn.ts';
+import { deelScherm, MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, bouwRegel, chip, chips, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen.ts';
+import { metPunt, toonTrainen, type FoutPunt } from './modellenlab-train.ts';
+import { telling, toonNet, type Verbinding } from './modellenlab-kap.ts';
+import { lijnenUitleg, toonNetwerk, type NetBron } from './modellenlab-net.ts';
+import { fmt } from './ai-motor.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
 
 /* ---------- Het vlak met stippen ---------- */
 const VAK = { x: 34, y: 14, b: 196, h: 150 };

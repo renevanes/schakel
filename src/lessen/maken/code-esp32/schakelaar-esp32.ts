@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { LED_WHY, P, SWITCH, is, lv, num, off, on, press, set, v } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { LED_WHY, P, SWITCH, is, lv, num, off, on, press, set, v } from './hulp.ts';
 
 export default codeles({
   slug: 'schakelaar-esp32', hoofdstuk: 'kennen', kit: SWITCH, invoer: [],

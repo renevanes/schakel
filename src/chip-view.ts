@@ -2,10 +2,10 @@
  * Hoe een chip eruitziet op zijn eigen scherm, in het uitlegvel en op het kaartje Nieuw blokje:
  * een tekening van de pootjes met hun namen, en de lagen waaruit hij van binnen bestaat.
  */
-import { CHIP_INFO, chipShortOf, type ChipInfo } from './content/chips';
-import { lang, t } from './i18n';
-import { icon } from './icons';
-import { esc } from './html';
+import { CHIP_INFO, chipShortOf, type ChipInfo } from './content/chips.ts';
+import { lang, t } from './i18n.ts';
+import { icon } from './icons.ts';
+import { esc } from './html.ts';
 
 /** Een ~ voor de naam betekent: werkt op een 0. In het datasheet staat er een streep boven. */
 const pinName = (name: string): string => (name.startsWith('~') ? '<tspan text-decoration="overline">' + esc(name.slice(1)) + '</tspan>' : esc(name));

@@ -1,5 +1,5 @@
 /** De proefjes van AI en de wereld, deel Hoe AI doorbrak (62-8). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const AI_DOORBRAAK_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'ai-hist-van-regels-naar-kansen-p': { soort: 'sorteer', vraag: ["Meer kans op spam, of op gewone post?", "More likely spam, or ordinary mail?"], bakken: [["Spam", "Spam"], ["Gewone post", "Ordinary mail"]], items: [

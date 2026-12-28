@@ -2,9 +2,9 @@
  * Tekeningen bij 32-bit en 64-bit (src/lessen/computer/laptop/bitbreedte.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { cpu } from './lesson-art-pc-delen';
-import { L, streep as arrow, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { cpu } from './lesson-art-pc-delen.ts';
+import { L, streep as arrow, type Art } from './teken-hulp.ts';
 
 const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" class="' + cls + '"/>';
 /** Een rij bits: n vakjes van breedte s, aan of uit. */

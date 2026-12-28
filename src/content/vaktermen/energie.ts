@@ -3,7 +3,7 @@
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  * De les waar elk begrip in de gewone tekst staat, wijst TERM_LESSON in ../term-links.ts aan.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const ENERGIE_VAKTERMEN: Record<string, Vakterm> = {
   vermogen: { nl: ['Vermogen (watt)', 'hoe snel energie gaat', 'Hoeveel energie een apparaat per seconde gebruikt of geeft. Je meet het in watt (W).', 'Eén watt is één joule per seconde, een kilowatt is 1000 watt. Vermogen maal tijd is energie: 2000 watt een uur lang is 2 kilowattuur.'], w: { nl: ['vermogen', 'watt'], en: ['watt', 'watts'] } },

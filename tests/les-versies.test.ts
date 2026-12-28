@@ -1,13 +1,13 @@
 /** Versiebeheer van de lessen (src/les-versies-core.ts): elke les heeft een versie, en alleen een echte verandering geeft een nieuwe. */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'fs';
-import changelog from '../changelog.json';
-import lessen from '../versies/lessen.json';
-import stand from '../versies/stand.json';
-import { nl } from '../src/content/nl';
-import { PATHS, pathItems } from '../src/paths';
-import { regel } from '../src/les-versies-tekst';
-import { DELEN, perRegel, vergelijk, werkBij, type LesStand, type LesVersies, type Scherm, type Soort, type Stand } from '../src/les-versies-core';
+import changelog from '../changelog.json' with { type: 'json' };
+import lessen from '../versies/lessen.json' with { type: 'json' };
+import stand from '../versies/stand.json' with { type: 'json' };
+import { nl } from '../src/content/nl.ts';
+import { PATHS, pathItems } from '../src/paths.ts';
+import { regel } from '../src/les-versies-tekst.ts';
+import { DELEN, perRegel, vergelijk, werkBij, type LesStand, type LesVersies, type Scherm, type Soort, type Stand } from '../src/les-versies-core.ts';
 
 const versies = lessen as unknown as LesVersies, oudeStand = stand as unknown as Stand;
 const scherm = (kop: string, tekst = 'a', vak = 'b', beeld = 'c'): Scherm => [kop, kop + ' en', tekst, vak, beeld];
@@ -83,7 +83,7 @@ describe('versies/', () => {
   });
 
   it('volgt elke les van de site', async () => {
-    const { stand: nu } = await import('../scripts/versies/inhoud');
+    const { stand: nu } = await import('../scripts/versies/inhoud.ts');
     const slugs = [...new Set(PATHS.flatMap((p) => pathItems(nl, p).map((x) => x.slug)))];
     expect(slugs.filter((s) => !nu[s])).toEqual([]);
   }, 120_000);

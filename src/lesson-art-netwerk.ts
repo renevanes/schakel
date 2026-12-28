@@ -1,7 +1,7 @@
 /** Lestekeningen bij Netwerk en internet, en bij de beveiligingslessen die daar begonnen zijn. */
-import { battery, flow, turns, tx, wire } from './term-art';
-import { hangslot as lock, L, type Art } from './teken-hulp';
-import { bubble, device, packet, phone } from './lesson-art-hulp';
+import { battery, flow, turns, tx, wire } from './term-art.ts';
+import { hangslot as lock, L, type Art } from './teken-hulp.ts';
+import { bubble, device, packet, phone } from './lesson-art-hulp.ts';
 
 /* ---------- Netwerk en veiligheid ---------- */
 const globe = (x: number, y: number, r = 16): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="globe"/><path d="M' + (x - r) + ' ' + y + 'H' + (x + r) + 'M' + x + ' ' + (y - r) + 'q' + (-r * 0.9) + ' ' + r + ' 0 ' + 2 * r + 'q' + r * 0.9 + ' ' + -r + ' 0 ' + -2 * r + '" class="w fine"/>';

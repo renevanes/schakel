@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { CAREFUL, P, room } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { CAREFUL, P, room } from './hulp.ts';
 
 export default codeles({
   slug: 'vaker-meten', hoofdstuk: 'afstand', pad: 'robots',

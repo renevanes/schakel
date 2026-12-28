@@ -2,8 +2,8 @@
  * Tekeningen bij Ruimtevaart, deel De aarde van boven (38-4): weersatellieten, de aarde opmeten, ruimtepuin en terug door de dampkring.
  * Eén tekening per uitlegkaart, viewBox 240 × 120, in de stijl van lesson-art-ruimtevaart.ts.
  */
-import { tx } from './term-art';
-import { aarde, aardeBoog, klein as label, L, pad as line, rond as circle, satelliet as sat, sterren, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { aarde, aardeBoog, klein as label, L, pad as line, rond as circle, satelliet as sat, sterren, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 /** Een wolk met zijn midden-onder op (x, y). */
 const wolk = (x: number, y: number, s = 1, cls = 'paper'): string => '<path d="M' + (x - 20 * s) + ' ' + y + 'q' + -8 * s + ' ' + -12 * s + ' ' + 6 * s + ' ' + -14 * s + 'q' + 6 * s + ' ' + -12 * s + ' ' + 20 * s + ' ' + -6 * s + 'q' + 14 * s + ' ' + -4 * s + ' ' + 14 * s + ' ' + 10 * s + 'q' + 10 * s + ' ' + 4 * s + ' 0 ' + 10 * s + 'z" class="' + cls + '"/>';

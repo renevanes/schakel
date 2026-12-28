@@ -1,6 +1,6 @@
-import { codeles } from '../../codeles';
-import { P, img } from './hulp';
-import { litCount } from '../../../code-core';
+import { codeles } from '../../codeles.ts';
+import { P, img } from './hulp.ts';
+import { litCount } from '../../../code-core.ts';
 
 export default codeles({
   slug: 'nachtlicht-code', hoofdstuk: 'sensoren',

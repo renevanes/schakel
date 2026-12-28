@@ -2,7 +2,7 @@
  * Het Modellenlab, werkbank Een getal voorspellen: de rekenregels en de gegevens (schermen in modellenlab-getal.ts).
  * Het model is een lijn met een tot drie kolommen als invoer. Het leert op het toestel zelf.
  */
-import { gem, getal, goedGetal, isToets, naam, type Twee } from './modellenlab-basis';
+import { gem, getal, goedGetal, isToets, naam, type Twee } from './modellenlab-basis.ts';
 
 /** Een model dat een getal voorspelt. Elke rij heeft eerst de invoer en als laatste de uitkomst. */
 export interface Getal {

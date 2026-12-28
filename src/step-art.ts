@@ -2,7 +2,7 @@
  * Welke begripstekening hoort bij een bouwstap? Een stap die een nieuw soort onderdeel neerzet,
  * krijgt de tekening van dat onderdeel, maar alleen de eerste keer in een les: zo blijft elke stap kort.
  */
-import type { ChipType, Part } from './core';
+import type { ChipType, Part } from './core.ts';
 
 const CHIP: Partial<Record<ChipType, string>> = {
   '74HC00': 'nand', '74HC08': 'and', '74HC32': 'or', '74HC86': 'xor', '74HC14': 'not', '74HC74': 'flipflop',

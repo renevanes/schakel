@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RITTEN, RITTEN_START, TOETS, besteModel, doorgeschoten, foutVan, geleerd, goedGeraden, grensStap, leerstap, rittenKlaar, rittenTekst, rittenUit, stapgroottes, toetsKlopt, voorspel, vreemd, type Fietsmodel, type Rit } from '../src/ai-fiets-core';
+import { RITTEN, RITTEN_START, TOETS, besteModel, doorgeschoten, foutVan, geleerd, goedGeraden, grensStap, leerstap, rittenKlaar, rittenTekst, rittenUit, stapgroottes, toetsKlopt, voorspel, vreemd, type Fietsmodel, type Rit } from '../src/ai-fiets-core.ts';
 
 const train = (d: readonly Rit[], stap: number, n: number): Fietsmodel => { let m = { perKm: 0, vast: 0 }; for (let i = 0; i < n; i++) m = leerstap(m, d, stap); return m; };
 

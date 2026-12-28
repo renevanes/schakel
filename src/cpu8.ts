@@ -1,8 +1,8 @@
 /* De computer van Schakel op je scherm: 8-bit, 16 plekken geheugen, dezelfde opdrachten als de bouwlessen. */
-import { t } from './i18n';
-import { scoped } from './profiles';
-import { icon as btnIcon } from './icons';
-import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
+import { t } from './i18n.ts';
+import { scoped } from './profiles.ts';
+import { icon as btnIcon } from './icons.ts';
+import { highlightMotion, motionMark, motionSnapshot } from './learning-motion.ts';
 
 /** Opcodes zoals in de bouwlessen: de bovenste vier bits van een getal. */
 export const CODES = ['Stop', 'Laad', 'Plus', 'Min', 'Bewaar', 'Toon', 'Spring', 'Spring als over'] as const;

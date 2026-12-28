@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { lessonHref, readLessonAddress, stepIndex, stepKey } from '../src/lesson-links';
-import { parseLessonHash } from '../src/course-route';
-import { sceneExamples } from '../src/scene-examples';
-import { sceneReading } from '../src/lesson-scenes';
-import { nl } from '../src/content/nl';
-import type { State } from '../src/core';
+import { lessonHref, readLessonAddress, stepIndex, stepKey } from '../src/lesson-links.ts';
+import { parseLessonHash } from '../src/course-route.ts';
+import { sceneExamples } from '../src/scene-examples.ts';
+import { sceneReading } from '../src/lesson-scenes.ts';
+import { nl } from '../src/content/nl.ts';
+import type { State } from '../src/core.ts';
 
 describe('Deelbare lesadressen', () => {
   it('houdt de les, bouwstap en werkmodus samen zonder oude leslinks te breken', () => {

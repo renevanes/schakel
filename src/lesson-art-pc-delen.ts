@@ -1,5 +1,5 @@
 /** Onderdelen van een pc, voor de tekeningen bij Van jouw computer naar je laptop en Pc samenstellen. */
-import { tx } from './term-art';
+import { tx } from './term-art.ts';
 
 export const cpu = (x: number, y: number, s = 40, label = 'CPU'): string => '<rect x="' + (x - s / 2) + '" y="' + (y - s / 2) + '" width="' + s + '" height="' + s + '" rx="4" class="chip"/><path d="M' + (x - s / 2 + 3) + ' ' + (y + s / 2 - 3) + 'l7 0-7-7z" class="gold"/>' + tx(x, y + 4, label, 'mid tiny chiptx');
 export const ram = (x: number, y: number, w = 120, chips = 6): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="26" rx="2" class="pcb"/>' +

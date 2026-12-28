@@ -1,9 +1,9 @@
-import { selectTextField } from './text-focus';
+import { selectTextField } from './text-focus.ts';
 /** Bouwtest: testers bouwen een les echt na en noteren wat er gebeurt. */
-import { allParts, DIGITS, SEGMENTS, type Led, type Leds, type State } from './core';
-import type { Lesson } from './content/types';
-import { $, C, rich, save, store, view, type TestLog } from './shared';
-import { t } from './i18n';
+import { allParts, DIGITS, SEGMENTS, type Led, type Leds, type State } from './core.ts';
+import type { Lesson } from './content/types.ts';
+import { $, C, rich, save, store, view, type TestLog } from './shared.ts';
+import { t } from './i18n.ts';
 
 const lampText = (L: Lesson, out: Leds): string => {
   const seg = allParts(L).find((p) => p.t === 'seg');

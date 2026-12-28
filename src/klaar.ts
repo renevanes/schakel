@@ -4,16 +4,16 @@
  * Alle lessoorten gebruiken dit: bouwlessen, kijklessen, programmeerlessen en theorie (keuzes Rene, 15 dec 2026).
  * De kernpunten staan in src/content/kernpunten.ts; tests/klaar.test.ts keurt een les zonder kernpunten af.
  */
-import { learnedTerms } from './begrippen';
-import { lang, t } from './i18n';
-import { icon } from './icons';
-import { labLink } from './lab-link';
+import { learnedTerms } from './begrippen.ts';
+import { lang, t } from './i18n.ts';
+import { icon } from './icons.ts';
+import { labLink } from './lab-link.ts';
 
 /* Laden per pad: de kernpunten van alle lessen komen pas binnen bij het eerste Klaar-scherm (of als een les opent). */
 let KERNPUNTEN: Record<string, [string, string][]> | undefined;
 let loading: Promise<void> | undefined;
 export function loadKernpunten(): Promise<void> {
-  return (loading ??= import('./content/kernpunten').then((m) => {
+  return (loading ??= import('./content/kernpunten.ts').then((m) => {
     KERNPUNTEN = m.KERNPUNTEN;
     for (const el of document.querySelectorAll<HTMLElement>('[data-klaar-sum]')) el.outerHTML = klaarSummary(el.dataset.slug ?? '', el.dataset.learn ?? '');
   }));

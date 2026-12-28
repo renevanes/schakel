@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALL, fewest, lamp, puzzleOf, solvesSwitches } from '../src/puzzle-core';
+import { ALL, fewest, lamp, puzzleOf, solvesSwitches } from '../src/puzzle-core.ts';
 
 describe('puzzel van de dag', () => {
   const days = Array.from({ length: 1000 }, (_, i) => 20000 + i);

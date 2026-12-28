@@ -3,17 +3,17 @@
  * De gegevens staan in content/energie-lessen.ts, de rekenregels in apparaten-core.ts.
  * De proefjes van Batterijen, Stroom in huis, Zon en wind, Magneten en motoren en Energie uitgerekend stonden eerst in apparaten.ts.
  */
-import { ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, BEVEILIGINGEN, BEVEILIG_RONDES, CEL_VOLT, CLIP_DOELEN, DYNAMO_DOEL, KWH_APPARATEN, KWH_KEUZES, MOTOR_HALVE_SLAGEN, NET_RONDES, HERSTART_START, HERSTART_STAPPEN, NET_STAPPEN, OPLADEN_MAG, OPSLAG_DUUR, POWERBANKS, POWERBANK_KEUZES, POWERBANK_MAX, RIT_MOMENTEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, THUIS_ACCU, THUIS_DAGEN, THUIS_KEUZES, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, ENERGIE_CHAPTER, ENERGIE_LESSONS, ENERGIE_KETEN, ENERGIE_KETEN_START, TIL_RONDES, TIL_KEUZES, JOULE_RONDES, JOULE_KEUZES, RENDEMENT_RONDES, RENDEMENT_KEUZES, WARMTE_GEWILD, WATER_KJ, WATER_RONDES, WATER_KEUZES, GELEIDERS, WARMTE_WEGEN, WARMTE_WEG_RIJEN, RAAM_M2, RAAM_VERSCHIL, RAAM_RONDES, RAAM_KEUZES, COP_RONDES, COP_KEUZES } from './content/energie-lessen';
-import { motorRichting, paperclips, stappenVoor, accuUren, wattuur, vanHetNet, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, accuVak, draadVerlies, motorStroom, paneelWatt, pwmVolt, stroomBij, bestePunt, schijnbaarVermogen } from './apparaten-core';
-import { PANEEL_KEUZES, PANEEL_PUNTEN, SCHIJN_KEUZES, SCHIJN_RONDES, VAK_ACCU_KEUZES, VAK_ACCU_RONDES, VAK_MOTOR_KEUZES, VAK_MOTOR_OHM, VAK_MOTOR_RONDES, VAK_MOTOR_VOLT, VERLIES_KEUZES, VERLIES_OHM, VERLIES_RONDES, VERLIES_WATT } from './content/apparaten/vakroute-energie';
-import { DOUCHE_KEUZES, DOUCHE_RONDES, DRUK_KEUZES, DRUK_RONDES, GAS_KEUZES, GAS_KWH, GAS_RONDES, JAAR_UUR, KOSTEN_KEUZES, KOSTEN_RONDES, KWH_PRIJS, RIOOL_MAG, SLUIP_KEUZES, SLUIP_RONDES, VERBRUIK_POSTEN, VERBRUIK_START, WARM_KEUZES, WARM_KWH_PER_LITER, WARM_RONDES, WATER_POSTEN, WATER_START, ZUIVER_STAPPEN, ZUIVER_START } from './content/energie-thuis';
-import { METER_KEUZES } from './content/keten-lessen';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { proefSpellen } from './proef-spel';
-import { KERNENERGIE_PROEVEN } from './content/kernenergie-proeven';
-import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { icon } from './icons';
-import { lang, t, w } from './i18n';
+import { ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, BEVEILIGINGEN, BEVEILIG_RONDES, CEL_VOLT, CLIP_DOELEN, DYNAMO_DOEL, KWH_APPARATEN, KWH_KEUZES, MOTOR_HALVE_SLAGEN, NET_RONDES, HERSTART_START, HERSTART_STAPPEN, NET_STAPPEN, OPLADEN_MAG, OPSLAG_DUUR, POWERBANKS, POWERBANK_KEUZES, POWERBANK_MAX, RIT_MOMENTEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, THUIS_ACCU, THUIS_DAGEN, THUIS_KEUZES, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, ENERGIE_CHAPTER, ENERGIE_LESSONS, ENERGIE_KETEN, ENERGIE_KETEN_START, TIL_RONDES, TIL_KEUZES, JOULE_RONDES, JOULE_KEUZES, RENDEMENT_RONDES, RENDEMENT_KEUZES, WARMTE_GEWILD, WATER_KJ, WATER_RONDES, WATER_KEUZES, GELEIDERS, WARMTE_WEGEN, WARMTE_WEG_RIJEN, RAAM_M2, RAAM_VERSCHIL, RAAM_RONDES, RAAM_KEUZES, COP_RONDES, COP_KEUZES } from './content/energie-lessen.ts';
+import { motorRichting, paperclips, stappenVoor, accuUren, wattuur, vanHetNet, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, accuVak, draadVerlies, motorStroom, paneelWatt, pwmVolt, stroomBij, bestePunt, schijnbaarVermogen } from './apparaten-core.ts';
+import { PANEEL_KEUZES, PANEEL_PUNTEN, SCHIJN_KEUZES, SCHIJN_RONDES, VAK_ACCU_KEUZES, VAK_ACCU_RONDES, VAK_MOTOR_KEUZES, VAK_MOTOR_OHM, VAK_MOTOR_RONDES, VAK_MOTOR_VOLT, VERLIES_KEUZES, VERLIES_OHM, VERLIES_RONDES, VERLIES_WATT } from './content/apparaten/vakroute-energie.ts';
+import { DOUCHE_KEUZES, DOUCHE_RONDES, DRUK_KEUZES, DRUK_RONDES, GAS_KEUZES, GAS_KWH, GAS_RONDES, JAAR_UUR, KOSTEN_KEUZES, KOSTEN_RONDES, KWH_PRIJS, RIOOL_MAG, SLUIP_KEUZES, SLUIP_RONDES, VERBRUIK_POSTEN, VERBRUIK_START, WARM_KEUZES, WARM_KWH_PER_LITER, WARM_RONDES, WATER_POSTEN, WATER_START, ZUIVER_STAPPEN, ZUIVER_START } from './content/energie-thuis.ts';
+import { METER_KEUZES } from './content/keten-lessen.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
+import { proefSpellen } from './proef-spel.ts';
+import { KERNENERGIE_PROEVEN } from './content/kernenergie-proeven.ts';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { icon } from './icons.ts';
+import { lang, t, w } from './i18n.ts';
 import './apparaten.css';
 
 const num = (n: number, d = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: d, minimumFractionDigits: d });

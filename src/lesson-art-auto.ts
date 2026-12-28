@@ -2,8 +2,8 @@
  * Tekeningen bij Hoe apparaten werken, deel De auto van binnen (29-16): de verbrandingsmotor, remmen en ABS, gordel en airbag,
  * radar en camera’s, en het netwerk in je auto. Eén tekening per uitlegkaart, viewBox 240 × 120.
  */
-import { tx } from './term-art';
-import { klein as label, L, pad as line, rond as circle, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { klein as label, L, pad as line, rond as circle, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 /** Een auto van opzij met de voorkant rechts; (x, y) is linksonder. */
 const auto = (x: number, y: number, s = 1): string => '<path d="M' + x + ' ' + (y - 8 * s) + 'v' + -14 * s + 'l' + 14 * s + ' ' + -4 * s + 'l' + 14 * s + ' ' + -14 * s + 'h' + 30 * s + 'l' + 16 * s + ' ' + 16 * s + 'l' + 18 * s + ' ' + 4 * s + 'v' + 12 * s + 'z" class="part"/>' +

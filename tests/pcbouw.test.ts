@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { ACCU_KEUZES, CABLES, CAUSES, INSTALL_START, INSTALL_STEPS, KOEL_KLUSSEN, LAMPS, PCB_CHAPTER_ID, PCB_LESSONS, PCB_PARTS, PLACES, RECYCLE_START, RECYCLE_STAPPEN, SAFE_TASKS, UPGRADE_RONDES, UPGRADE_SOORTEN } from '../src/content/pcbouw-lessen';
-import { currentPath, pathItems, pathOf } from '../src/paths';
-import { PASTE_RIGHT, cpuRight, koelSnelheid, laptopWarmte, orderRight, slotVerdict } from '../src/pcbouw-core';
-import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { ACCU_KEUZES, CABLES, CAUSES, INSTALL_START, INSTALL_STEPS, KOEL_KLUSSEN, LAMPS, PCB_CHAPTER_ID, PCB_LESSONS, PCB_PARTS, PLACES, RECYCLE_START, RECYCLE_STAPPEN, SAFE_TASKS, UPGRADE_RONDES, UPGRADE_SOORTEN } from '../src/content/pcbouw-lessen.ts';
+import { currentPath, pathItems, pathOf } from '../src/paths.ts';
+import { PASTE_RIGHT, cpuRight, koelSnelheid, laptopWarmte, orderRight, slotVerdict } from '../src/pcbouw-core.ts';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal.ts';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('Pc samenstellen', () => {

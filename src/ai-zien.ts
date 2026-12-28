@@ -2,13 +2,13 @@
  * AI onder de motorkap: de proefjes van Zien, belonen en maken. Ze horen bij de kijklessen van het AI-pad (ai.ts);
  * de rekenregels staan in ai-core.ts en ai-nn.ts.
  */
-import { ANIMALS, CONV_SIZE, DIGITS, FILTERS, FRUIT, FRUIT_MAX, FRUIT_NAMES, FRUIT_START, HOUSE, KINDS, MAZE, MODEL_SIZES, NOISE_STEPS, QUESTIONS, Q_START, SHAPES_8, TREE_START, convAt, denoise, digitGuess, digitNet, digitTeach, knn, knnDiffers, mazeShortest, modelBytes, modelSums, qEpisode, qPath, treeLeaves, treeScore, type Tree } from './ai-core';
-import type { Net } from './ai-nn';
-import { fmt, stepper } from './ai-motor';
-import { bars } from './ai-taal';
-import { icon } from './icons';
-import { lang, t, w } from './i18n';
-import type { Widget } from './pc';
+import { ANIMALS, CONV_SIZE, DIGITS, FILTERS, FRUIT, FRUIT_MAX, FRUIT_NAMES, FRUIT_START, HOUSE, KINDS, MAZE, MODEL_SIZES, NOISE_STEPS, QUESTIONS, Q_START, SHAPES_8, TREE_START, convAt, denoise, digitGuess, digitNet, digitTeach, knn, knnDiffers, mazeShortest, modelBytes, modelSums, qEpisode, qPath, treeLeaves, treeScore, type Tree } from './ai-core.ts';
+import type { Net } from './ai-nn.ts';
+import { fmt, stepper } from './ai-motor.ts';
+import { bars } from './ai-taal.ts';
+import { icon } from './icons.ts';
+import { lang, t, w } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 const chips = (key: string, labels: string[], cur: number, label: string): string => '<p class="ai-words" role="group" aria-label="' + label + '">' + labels.map((l, i) => '<button type="button" class="chip" data-' + key + '="' + i + '" aria-pressed="' + (i === cur) + '">' + l + '</button>').join('') + '</p>';
 

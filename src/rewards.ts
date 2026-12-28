@@ -1,10 +1,10 @@
-import { C, icon as drawing, save, store } from './shared';
-import { icon } from './icons';
-import { localDay } from './practice-core';
-import { emptyLog, rewardStats } from './reward-core';
-import { lang, t } from './i18n';
-import { earnedIds, lessonBadges, pathStamps, STAMP_ICONS, STAMP_NAMES, type Badge } from './stempels';
-import { PATHS, pathProgress } from './paths';
+import { C, icon as drawing, save, store } from './shared.ts';
+import { icon } from './icons.ts';
+import { localDay } from './practice-core.ts';
+import { emptyLog, rewardStats } from './reward-core.ts';
+import { lang, t } from './i18n.ts';
+import { earnedIds, lessonBadges, pathStamps, STAMP_ICONS, STAMP_NAMES, type Badge } from './stempels.ts';
+import { PATHS, pathProgress } from './paths.ts';
 
 /** Een badge-icoon: een lijnicoon uit icons.ts of, voor een hoofdstuk, de tekening van dat hoofdstuk. Nooit een emoji. */
 export const badgeIcon=(name:string):string=>icon(name)||drawing(name);

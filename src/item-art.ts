@@ -5,14 +5,14 @@
  * - een kijkles de tekening van zijn eerste uitlegkaart;
  * - een programmeerles wat het voorbeeldprogramma laat zien (lichtscherm, bordje of robotspoor).
  */
-import { BOUW_ART } from './content/bouw';
-import type { Lesson } from './content/types';
-import type { CodeLessonDef } from './content/code-lessen';
-import { previewArt } from './code-preview';
-import { realWorldIcon } from './real-world';
-import { stepArts } from './step-art';
-import { artThumb, termSvg } from './term-art';
-import { thumb } from './art';
+import { BOUW_ART } from './content/bouw.ts';
+import type { Lesson } from './content/types.ts';
+import type { CodeLessonDef } from './content/code-lessen.ts';
+import { previewArt } from './code-preview.ts';
+import { realWorldIcon } from './real-world.ts';
+import { stepArts } from './step-art.ts';
+import { artThumb, termSvg } from './term-art.ts';
+import { thumb } from './art.ts';
 import './item-art.css';
 
 /** Welke tekening een bouwles het best laat zien: het blokje of onderdeel dat de les draagt, niet de draadjes en stroomremmen. */
@@ -47,14 +47,14 @@ export function buildThumb(L: Lesson): string {
  * openen. Een overzicht zet eerst een leeg vakje van dezelfde maat neer; zodra de tekeningen binnen zijn, komen ze erin.
  * Daarna gaat het meteen, zonder wachten.
  */
-type Art = typeof import('./lesson-art');
+type Art = typeof import('./lesson-art.ts');
 let art: Art | undefined, loading: Promise<Art> | undefined;
 const waiting = new Map<string, string>();
 const kijkSvg = (a: Art, slug: string): string => a.coverArt(slug) || a.makeArt(slug, 0);
 const filled = (svg: string, fallback: string): string => (svg ? box(svg) : '<span class="lthumb" aria-hidden="true">' + fallback + '</span>');
 /** Laadt de tekeningen van de kijklessen en vult de lege vakjes die al op het scherm staan. */
 export function loadLessonArt(): Promise<Art> {
-  return (loading ??= import('./lesson-art').then((a) => {
+  return (loading ??= import('./lesson-art.ts').then((a) => {
     art = a;
     if (typeof document !== 'undefined') for (const el of document.querySelectorAll<HTMLElement>('[data-cover]')) {
       const slug = el.dataset.cover!;

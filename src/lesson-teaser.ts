@@ -1,11 +1,11 @@
-import { reducedMotion } from './display-settings';
-import { t } from './i18n';
-import { icon } from './icons';
-import { highlightMotion, motionSnapshot } from './learning-motion';
-import { lessonScene, samStairAction, sceneKind } from './lesson-scenes';
-import { sceneExamples } from './scene-examples';
-import type { Lesson } from './content/types';
-import type { State } from './core';
+import { reducedMotion } from './display-settings.ts';
+import { t } from './i18n.ts';
+import { icon } from './icons.ts';
+import { highlightMotion, motionSnapshot } from './learning-motion.ts';
+import { lessonScene, samStairAction, sceneKind } from './lesson-scenes.ts';
+import { sceneExamples } from './scene-examples.ts';
+import type { Lesson } from './content/types.ts';
+import type { State } from './core.ts';
 
 /** Gebruik dezelfde ingangen als in de les, zonder een tweede rekenmodel. */
 export function circuitTeaserFrames(lesson: Lesson): readonly State[] {

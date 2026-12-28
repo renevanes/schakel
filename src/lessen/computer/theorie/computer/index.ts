@@ -1,19 +1,19 @@
 /* Theorie, deel 5: De computer. De modules in volgorde. */
-import rekenblok from './rekenblok';
-import deProcessor from './de-processor';
-import eenOpdrachtOnthouden from './een-opdracht-onthouden';
-import laatjesMetNummers from './laatjes-met-nummers';
-import deVingerDieAanwijst from './de-vinger-die-aanwijst';
-import opdrachtVoorOpdracht from './opdracht-voor-opdracht';
-import eenGetalAlsOpdracht from './een-getal-als-opdracht';
-import hetRekenhartVanDeComputer from './het-rekenhart-van-de-computer';
-import herhalenEnBeslissen from './herhalen-en-beslissen';
-import keerZonderKeer from './keer-zonder-keer';
-import toetsenWordenGetallen from './toetsen-worden-getallen';
-import lettersZijnGetallen from './letters-zijn-getallen';
-import beslissenOpNul from './beslissen-op-nul';
-import geheugenZonderStroom from './geheugen-zonder-stroom';
-import type { TheorieDeel } from '../../../theorie';
+import rekenblok from './rekenblok.ts';
+import deProcessor from './de-processor.ts';
+import eenOpdrachtOnthouden from './een-opdracht-onthouden.ts';
+import laatjesMetNummers from './laatjes-met-nummers.ts';
+import deVingerDieAanwijst from './de-vinger-die-aanwijst.ts';
+import opdrachtVoorOpdracht from './opdracht-voor-opdracht.ts';
+import eenGetalAlsOpdracht from './een-getal-als-opdracht.ts';
+import hetRekenhartVanDeComputer from './het-rekenhart-van-de-computer.ts';
+import herhalenEnBeslissen from './herhalen-en-beslissen.ts';
+import keerZonderKeer from './keer-zonder-keer.ts';
+import toetsenWordenGetallen from './toetsen-worden-getallen.ts';
+import lettersZijnGetallen from './letters-zijn-getallen.ts';
+import beslissenOpNul from './beslissen-op-nul.ts';
+import geheugenZonderStroom from './geheugen-zonder-stroom.ts';
+import type { TheorieDeel } from '../../../theorie.ts';
 
 export const DEEL: TheorieDeel = {
   titel: ["De computer", "The computer"],

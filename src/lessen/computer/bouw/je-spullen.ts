@@ -1,5 +1,5 @@
-import { bouwles } from '../../bouwles';
-import { BTN, CAP, CHIP, LDR, LED, NPN, PWR, R, W } from '../../../core';
+import { bouwles } from '../../bouwles.ts';
+import { BTN, CAP, CHIP, LDR, LED, NPN, PWR, R, W } from '../../../core.ts';
 
 export default bouwles({
   /** Vast nummer: het adres #les-1 en opgeslagen voortgang hangen eraan. */

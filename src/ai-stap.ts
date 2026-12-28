@@ -7,14 +7,14 @@ import {
   BIKE_INPUTS, BIKE_MODEL, CHANCE_CONTEXT, CHANCE_MAX, CHANCE_START, CHANCE_WORDS, CHECK_CLAIMS, CHECK_SOURCE, FILM_CASES, FILM_GOAL, FILM_INPUTS, FILM_THRESHOLD, FILM_W,
   PIX_SIZE, PIX_TARGET, PLACES, STEP_EXAMPLES, STEP_START, TOKEN_SENTENCES, WFW_START, WFW_STEPS,
   bikeModel, chanceGoal, filmSteps, learnOnce, nearestPlace, net2, pixRows, pixSame, placeDist, shares, sunnyNo, wfwText, type StepState,
-} from './ai-stap-core';
-import type { Words } from './content/pc-lessen';
-import { bars } from './ai-taal';
-import { fmt, stepper } from './ai-motor';
-import { neuronSum } from './ai-core';
-import { icon } from './icons';
-import { lang, t, w } from './i18n';
-import type { Widget } from './pc';
+} from './ai-stap-core.ts';
+import type { Words } from './content/pc-lessen.ts';
+import { bars } from './ai-taal.ts';
+import { fmt, stepper } from './ai-motor.ts';
+import { neuronSum } from './ai-core.ts';
+import { icon } from './icons.ts';
+import { lang, t, w } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 const num = (n: number): string => (n < 0 ? '−' + -n : String(n));
 const signed = (n: number): string => (n < 0 ? '− ' + -n : '+ ' + n);

@@ -1,5 +1,5 @@
 /** Tekeningen bij Netwerk en internet, deel Het slimme huis (13-13). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, goed, kader, lijn, pad, pijl, rij, rond, telefoon, vak, type Art } from './teken-hulp';
+import { bij, fout, goed, kader, lijn, pad, pijl, rij, rond, telefoon, vak, type Art } from './teken-hulp.ts';
 
 /** Een gloeilamp; (x, y) is het midden van de bol. */
 const lampje = (x: number, y: number, aan = true): string => rond(x, y, 11, aan ? 'hot' : 'part') + vak(x - 5, y + 11, 10, 7, 'chip') + (aan ? pad('M' + (x - 19) + ' ' + y + 'h-6M' + (x + 19) + ' ' + y + 'h6M' + x + ' ' + (y - 19) + 'v-6', 'arrow') : '');

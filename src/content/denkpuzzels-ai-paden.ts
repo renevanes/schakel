@@ -1,5 +1,5 @@
 /** Denkpuzzels van de AI-paden AI goed gebruiken, AI in je werk, AI en de wereld, AI bouwen en van de nieuwste delen van AI van binnen (vanaf 21 dec 2026); zelfde regels als in denkpuzzels.ts. */
-import type { Denkpuzzel } from './denkpuzzels';
+import type { Denkpuzzel } from './denkpuzzels.ts';
 
 export const AI_PADEN_PUZZELS: Record<string, Denkpuzzel> = {
   'ai-werk/63-1': {

@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { VEILIG_CHAPTER_ID } from '../src/content/netwerk-lessen';
-import { BEV_CHAPTER_ID, BEV_LESSONS, BEV_PARTS, CRIB, FEISTEL, KLADBLOK, SLEUTELWOORD, TOEVAL_RONDES, LAWINE_BEGIN, RASTER , KLOK_SOMMEN, KLOK_KEUZES, RSA_KLEIN, RSA_KEUZES, STEMPEL, LENGTE_RONDES, LENGTE_KEUZES, HYBRIDE_STAPPEN, HYBRIDE_START, QUANTUM_RIJEN , ACME_STAPPEN, ACME_START, TLS_VERSIES, TLS_START, HANDDRUK_STAPPEN, HANDDRUK_START, MIDDEN_RIJEN, CERT_BEWERINGEN, KETENS, INTREK_RIJEN, CT_RIJEN, VOORWAARTS_RIJEN, THUIS_RIJEN, WAARBIJ_RONDES, WAARBIJ_KEUZES } from '../src/content/beveiliging/pad';
-import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
-import { PATHS } from '../src/paths';
-import { HART, bitsVerschil, blokken, cbc, cribPlekken, ecb, feistel, feistelTerug, klein, rijGoed, schuifRij, sleutelVoor, slechtToeval, toevalsRij, vigenere, xorTekst , verjaardagKans, machtMod, omgekeerde, stempel } from '../src/beveiliging-core';
+import { VEILIG_CHAPTER_ID } from '../src/content/netwerk-lessen.ts';
+import { BEV_CHAPTER_ID, BEV_LESSONS, BEV_PARTS, CRIB, FEISTEL, KLADBLOK, SLEUTELWOORD, TOEVAL_RONDES, LAWINE_BEGIN, RASTER , KLOK_SOMMEN, KLOK_KEUZES, RSA_KLEIN, RSA_KEUZES, STEMPEL, LENGTE_RONDES, LENGTE_KEUZES, HYBRIDE_STAPPEN, HYBRIDE_START, QUANTUM_RIJEN , ACME_STAPPEN, ACME_START, TLS_VERSIES, TLS_START, HANDDRUK_STAPPEN, HANDDRUK_START, MIDDEN_RIJEN, CERT_BEWERINGEN, KETENS, INTREK_RIJEN, CT_RIJEN, VOORWAARTS_RIJEN, THUIS_RIJEN, WAARBIJ_RONDES, WAARBIJ_KEUZES } from '../src/content/beveiliging/pad.ts';
+import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal.ts';
+import { PATHS } from '../src/paths.ts';
+import { HART, bitsVerschil, blokken, cbc, cribPlekken, ecb, feistel, feistelTerug, klein, rijGoed, schuifRij, sleutelVoor, slechtToeval, toevalsRij, vigenere, xorTekst , verjaardagKans, machtMod, omgekeerde, stempel } from '../src/beveiliging-core.ts';
 
 describe('pad Beveiliging', () => {
   it('heeft lessen met kaarten, niveaus en vragen', () => {
@@ -110,8 +110,8 @@ describe('Beveiliging, deel Certificaten en het slotje', () => {
   });
 });
 
-import { ADRES_RONDES, ADRESBOEK, BEWERING_RIJEN, DRIEA_KEUZES, DRIEA_RONDES, JWT_INHOUD, JWT_KOP, JWT_RIJEN, KERBEROS_START, KERBEROS_STAPPEN, OAUTH_RIJEN, OIDC_KEUZES, OIDC_RONDES, ROLLEN_RIJEN, SAML_START, SAML_STAPPEN, SESSIE_RIJEN, SSO_KEUZES, SSO_RONDES, TOTP, TOTP_KEUZES, VERTREK_RIJEN } from '../src/content/beveiliging/pad';
-import { base64url, miniCode, tijdstap, vanBase64url } from '../src/beveiliging-core';
+import { ADRES_RONDES, ADRESBOEK, BEWERING_RIJEN, DRIEA_KEUZES, DRIEA_RONDES, JWT_INHOUD, JWT_KOP, JWT_RIJEN, KERBEROS_START, KERBEROS_STAPPEN, OAUTH_RIJEN, OIDC_KEUZES, OIDC_RONDES, ROLLEN_RIJEN, SAML_START, SAML_STAPPEN, SESSIE_RIJEN, SSO_KEUZES, SSO_RONDES, TOTP, TOTP_KEUZES, VERTREK_RIJEN } from '../src/content/beveiliging/pad.ts';
+import { base64url, miniCode, tijdstap, vanBase64url } from '../src/beveiliging-core.ts';
 
 describe('Beveiliging, deel Inloggen en toegang', () => {
   it('husselt de volgordeproefjes echt', () => {
@@ -151,7 +151,7 @@ describe('Beveiliging, deel Inloggen en toegang', () => {
   });
 });
 
-import { DOT1X_KEUZES, DOT1X_RONDES, OPSTART_START, OPSTART_STAPPEN, PIN_KEUZES, PIN_RONDES, SCHIJF_RIJEN, TPM_KEUZES, TPM_RONDES, VPN_RIJEN, WIFI_START, WIFI_TIJD, WIREGUARD_RIJEN } from '../src/content/beveiliging/pad';
+import { DOT1X_KEUZES, DOT1X_RONDES, OPSTART_START, OPSTART_STAPPEN, PIN_KEUZES, PIN_RONDES, SCHIJF_RIJEN, TPM_KEUZES, TPM_RONDES, VPN_RIJEN, WIFI_START, WIFI_TIJD, WIREGUARD_RIJEN } from '../src/content/beveiliging/pad.ts';
 
 describe('Beveiliging, deel Schijven, wifi en tunnels', () => {
   it('husselt de volgordeproefjes echt', () => {

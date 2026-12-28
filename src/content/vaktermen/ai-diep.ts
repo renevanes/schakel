@@ -2,7 +2,7 @@
  * Vaktermen uit de deep dive van Hoe AI werkt (hoofdstuk 17, delen 6 tot en met 10; 18 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const AI_DIEP_VAKTERMEN: Record<string, Vakterm> = {
   momentum: { nl: ['Momentum (vaart)', 'onthouden waar je heen ging', 'Bij het leren tel je bij elke nieuwe helling een deel van de vorige stap op, zoals een bal die vaart krijgt.', 'v ← 0,9 × v + helling, en dan gewicht ← gewicht − leertempo × v. In een vlakke richting groeit de stap tot zo’n tien keer; heen en weer in een steile richting heft zich op.'], w: { nl: ['momentum', 'Nesterov-momentum'], en: ['momentum', 'Nesterov momentum'] } },

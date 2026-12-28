@@ -1,5 +1,5 @@
 /** English texts per age level. See niveaus.ts. In English the parts are called board, light, brake, button, valve, block, bucket and gatekeeper; the real name follows in brackets. */
-import type { LevelTexts } from './niveaus';
+import type { LevelTexts } from './niveaus.ts';
 
 export const niveausEn: LevelTexts = {
   'je-spullen': {

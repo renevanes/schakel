@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { KIJK_DATA } from '../src/content/kijk-index.gen';
-import { VERPLAATST } from '../src/content/verplaatst';
-import { moveProgress } from '../src/progress-core';
-import type { Store } from '../src/shared';
+import { KIJK_DATA } from '../src/content/kijk-index.gen.ts';
+import { VERPLAATST } from '../src/content/verplaatst.ts';
+import { moveProgress } from '../src/progress-core.ts';
+import type { Store } from '../src/shared.ts';
 
 const slugs = new Set(KIJK_DATA.flatMap((c) => c.lessons.map((l) => l.slug)));
 

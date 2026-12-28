@@ -7,7 +7,7 @@
  * tests/bibliotheek.test.ts keurt een les zonder onderwerp af, en een onderwerp zonder les.
  * Teksten in het Nederlands met de Engelse vertaling erbij, zoals in leerroutes.ts.
  */
-import type { PathKey } from '../paths';
+import type { PathKey } from '../paths.ts';
 
 type Words = readonly [nl: string, en: string];
 export type OnderwerpKey = 'rekenen' | 'ai' | 'netwerk' | 'software' | 'apparaten' | 'geschiedenis' | 'data' | 'natuurkunde' | 'energie' | 'wiskunde';

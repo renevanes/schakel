@@ -3,7 +3,7 @@
  * Zolang er nog geen ingestuurde projecten zijn, staan hier voorbeelden van Schakel zelf. Ingestuurde projecten
  * komen via het GitHub-formulier "Project voor de galerij" binnen; Claude kijkt ze na en zet ze hier, met de bijnaam die erbij stond.
  */
-import type { Program } from '../code-core';
+import type { Program } from '../code-core.ts';
 
 type W = [string, string];
 export interface GalleryItem { key: string; title: W; about: W; by: string; world?: string; program: Program }

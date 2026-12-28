@@ -1,5 +1,5 @@
 /** Rekenregels van de denkpuzzels, los van het scherm (denkpuzzel.ts). */
-import type { Denkpuzzel } from './content/denkpuzzels';
+import type { Denkpuzzel } from './content/denkpuzzels.ts';
 
 /** Een getal uit het invulvak: komma of punt als decimaalteken, spaties en een punt tussen duizendtallen mogen. */
 export function readNumber(raw: string, en = false): number | undefined {

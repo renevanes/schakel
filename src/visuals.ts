@@ -2,19 +2,19 @@
  * Plaatjes die het idee van een les laten zien in plaats van het uit te leggen in zinnen:
  * de stroomweg als rondje, wat er gebeurt bij elke stand van de knoppen, en welke onderdelen je bij een stap pakt.
  */
-import { stapAantal } from './content/bouw';
-import { thumb } from './art';
-import { rebuilt } from './content/nagebouwd';
-import type { Lesson } from './content/types';
-import { SEGMENTS, terminals, type Leds, type Part } from './core';
-import { t } from './i18n';
-import { tipAttrs } from './tips';
-import { chipShort } from './chip-view';
-import { chipByType } from './content/chips';
-import { C, LED_CSS } from './shared';
-import { CHIP_PART, TERM_OF, ioRows, predictRows, stops, storyRows, type IoRow, type PCell } from './visuals-core';
-import { speakElement } from './speech';
-import { icon } from './icons';
+import { stapAantal } from './content/bouw.ts';
+import { thumb } from './art.ts';
+import { rebuilt } from './content/nagebouwd.ts';
+import type { Lesson } from './content/types.ts';
+import { SEGMENTS, terminals, type Leds, type Part } from './core.ts';
+import { t } from './i18n.ts';
+import { tipAttrs } from './tips.ts';
+import { chipShort } from './chip-view.ts';
+import { chipByType } from './content/chips.ts';
+import { C, LED_CSS } from './shared.ts';
+import { CHIP_PART, TERM_OF, ioRows, predictRows, stops, storyRows, type IoRow, type PCell } from './visuals-core.ts';
+import { speakElement } from './speech.ts';
+import { icon } from './icons.ts';
 
 /** Onderdelen zonder eigen begrip heten zoals op het proefbord. */
 const PLAIN = (): Record<string, string> => ({ buzzer: t('zoemer'), pot: t('draaiknop') });

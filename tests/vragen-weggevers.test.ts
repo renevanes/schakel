@@ -1,13 +1,13 @@
 import { expect, test } from 'vitest';
-import { KIJK, PATHS } from '../src/paths';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { beginner } from '../src/content/course-beginner';
-import { theoryModules } from '../src/content/theorie';
-import { theoryEn } from '../src/content/en-theorie';
-import { lessonQuestions } from '../src/content/lesson-questions';
-import { extraLessonQuestions } from '../src/content/lesson-questions-extra';
-import { verraadt } from '../src/vragen-regels';
+import { KIJK, PATHS } from '../src/paths.ts';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { beginner } from '../src/content/course-beginner.ts';
+import { theoryModules } from '../src/content/theorie.ts';
+import { theoryEn } from '../src/content/en-theorie.ts';
+import { lessonQuestions } from '../src/content/lesson-questions.ts';
+import { extraLessonQuestions } from '../src/content/lesson-questions-extra.ts';
+import { verraadt } from '../src/vragen-regels.ts';
 
 /**
  * Een vraag mag het antwoord niet verraden. Als het goede antwoord veel langer is dan elk fout antwoord,

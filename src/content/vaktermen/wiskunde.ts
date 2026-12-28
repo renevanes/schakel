@@ -3,7 +3,7 @@
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  * De les waar elk begrip in de gewone tekst staat, wijst TERM_LESSON in ../term-links.ts aan.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const WISKUNDE_VAKTERMEN: Record<string, Vakterm> = {
   verhouding: { nl: ['Verhouding', 'hoeveel van het een bij het ander', 'Een vergelijking van twee hoeveelheden, zoals 16:9 bij een scherm: bij elke 16 breed horen 9 hoog.', 'Vermenigvuldig of deel je beide getallen met hetzelfde, dan blijft de verhouding gelijk: 1920:1080 is ook 16:9. Een schaal als 1:100 is een verhouding tussen tekening en werkelijkheid.'], w: { nl: ['verhouding', 'verhoudingen'], en: ['ratio', 'ratios'] } },

@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { P, seen } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { P, seen } from './hulp.ts';
 
 export default codeles({
   slug: 'je-naam', hoofdstuk: 'lichtjes',

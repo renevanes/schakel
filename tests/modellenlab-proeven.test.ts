@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_NIET, MAX_RUNS, noteer, zuiverExtra, type Extra, type Run } from '../src/modellenlab-basis';
-import { NAAR_LAB, labLink } from '../src/lab-link';
-import { vreemdeRij } from '../src/modellenlab-core';
-import { inpakken, uitpakken } from '../src/modellenlab-pak';
-import { PROEVEN, foutGetal, metJas } from '../src/modellenlab-proeven';
+import { MAX_NIET, MAX_RUNS, noteer, zuiverExtra, type Extra, type Run } from '../src/modellenlab-basis.ts';
+import { NAAR_LAB, labLink } from '../src/lab-link.ts';
+import { vreemdeRij } from '../src/modellenlab-core.ts';
+import { inpakken, uitpakken } from '../src/modellenlab-pak.ts';
+import { PROEVEN, foutGetal, metJas } from '../src/modellenlab-proeven.ts';
 
 const breuk = (s: string): number => Number(s.replace(',', '.').replace(/%$/, ''));
 /** De getallen die op het scherm staan, per kant. */

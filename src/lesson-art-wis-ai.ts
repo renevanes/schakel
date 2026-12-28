@@ -1,5 +1,5 @@
 /** Tekeningen bij Wiskunde achter techniek, deel De wiskunde achter AI (46-5). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, groot, kader, lijn, pad, pijl, rij, rond, vak, type Art, tandwiel } from './teken-hulp';
+import { bij, groot, kader, lijn, pad, pijl, rij, rond, vak, type Art, tandwiel } from './teken-hulp.ts';
 
 /** Een staaf vanaf de onderlijn y omhoog. */
 const staaf = (x: number, y: number, h: number, cls = 'part'): string => vak(x, y - h, 24, h, cls);

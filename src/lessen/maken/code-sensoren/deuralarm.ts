@@ -1,6 +1,6 @@
-import { codeles } from '../../codeles';
-import { KIT_DOOR, P, lv, moreThan } from './hulp';
-import { isImage, litCount } from '../../../code-core';
+import { codeles } from '../../codeles.ts';
+import { KIT_DOOR, P, lv, moreThan } from './hulp.ts';
+import { isImage, litCount } from '../../../code-core.ts';
 
 export default codeles({
   slug: 'deuralarm', hoofdstuk: 'alarm', kit: KIT_DOOR, invoer: [],

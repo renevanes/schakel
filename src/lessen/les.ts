@@ -4,8 +4,8 @@
  * naarKijkles maakt er de vorm van die de lesspeler (renderKijkLesson in pc.ts) nu kent.
  * Geen DOM.
  */
-import type { BoardSpot, PcLesson, PcQuestion, Words } from '../content/pc-lessen';
-import type { Point } from '../content/kernpunten';
+import type { BoardSpot, PcLesson, PcQuestion, Words } from '../content/pc-lessen.ts';
+import type { Point } from '../content/kernpunten.ts';
 
 /**
  * Eén uitlegscherm: kop, gewone tekst, en de tekst voor Met vakwoorden (bouwer) en Technisch (maker).

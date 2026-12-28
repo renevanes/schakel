@@ -1,16 +1,16 @@
 /** Het Modellenlab, leren door te spelen: bouw een veld, laat de robot leren en kijk wat hij onthoudt. De rekenregels staan in modellenlab-spel-core.ts. */
-import { rng } from './ai-nn';
-import { fmt } from './ai-motor';
+import { rng } from './ai-nn.ts';
+import { fmt } from './ai-motor.ts';
 import {
   BREED, GROOT, HOOG, KLEIN, KUIL, LATER, LEEG, MODDER, MUUR, NIEUWSGIERIG, PUNTEN, VAKKEN, VELDEN, bereikbaar, beste, doel, einde, leegKennis, leerstap, leg, loop, naar, vanVeld, zetStart, zuiverVeld,
   type Ronde, type Veld,
-} from './modellenlab-spel-core';
-import { gem } from './modellenlab-basis';
-import { chip, chips, speelAf, tabs, vul } from './modellenlab-gemeen';
-import { reducedMotion } from './display-settings';
-import { icon } from './icons';
-import { lang, t } from './i18n';
-import { scoped } from './profiles';
+} from './modellenlab-spel-core.ts';
+import { gem } from './modellenlab-basis.ts';
+import { chip, chips, speelAf, tabs, vul } from './modellenlab-gemeen.ts';
+import { reducedMotion } from './display-settings.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
+import { scoped } from './profiles.ts';
 
 const OPSLAG = 'schakel.labveld', C = 20;
 const X = (s: number): number => (s % BREED) * C, Y = (s: number): number => Math.floor(s / BREED) * C;

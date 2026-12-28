@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { bouwEn } from '../src/content/en-bouw';
-import { bouwNl } from '../src/content/nl-bouw';
-import { LESSEN as ESP32 } from '../src/lessen/maken/code-esp32';
-import { LESSEN as MICROBIT } from '../src/lessen/maken/code-microbit';
-import { LESSEN as PICO } from '../src/lessen/maken/code-pico';
-import { LESSEN as ROBOTS } from '../src/lessen/maken/code-robots';
-import { LESSEN as SENSOREN } from '../src/lessen/maken/code-sensoren';
+import { bouwEn } from '../src/content/en-bouw.ts';
+import { bouwNl } from '../src/content/nl-bouw.ts';
+import { LESSEN as ESP32 } from '../src/lessen/maken/code-esp32/index.ts';
+import { LESSEN as MICROBIT } from '../src/lessen/maken/code-microbit/index.ts';
+import { LESSEN as PICO } from '../src/lessen/maken/code-pico/index.ts';
+import { LESSEN as ROBOTS } from '../src/lessen/maken/code-robots/index.ts';
+import { LESSEN as SENSOREN } from '../src/lessen/maken/code-sensoren/index.ts';
 
 /*
  * Kort waarom per stap (keuze Rene, 24 dec 2026): de opdracht blijft kort, met eronder een paar zinnen

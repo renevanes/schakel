@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { city, districtSvg } from '../src/stad';
-import { PATHS, pathItems } from '../src/paths';
+import { nl } from '../src/content/nl.ts';
+import { city, districtSvg } from '../src/stad.ts';
+import { PATHS, pathItems } from '../src/paths.ts';
 
 describe('Schakelstad', () => {
   it('heeft een wijk per pad met een gebouw per les', () => {

@@ -13,19 +13,19 @@
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'crypto';
 import { writeFileSync } from 'fs';
-import { KIJK_LOAD } from '../src/content/kijk-index';
-import { KERNPUNTEN } from '../src/content/kernpunten';
-import { lessonArt, makeArt } from '../src/lesson-art';
-import type { PcLesson } from '../src/content/pc-lessen';
-import { theory, THEORY_BASE } from '../src/content/theorie';
-import { partTitles, theoryEn } from '../src/content/en-theorie';
-import { CODE_LESSONS } from '../src/content/code-lessen';
-import { ROBOT_LESSONS } from '../src/content/robot-lessen';
-import { SENSOR_LESSONS } from '../src/content/sensor-lessen';
-import { PICO_LESSONS } from '../src/content/pico-lessen';
-import { ESP32_LESSONS } from '../src/content/esp32-lessen';
-import { bouwNl } from '../src/content/nl-bouw';
-import { bouwEn } from '../src/content/en-bouw';
+import { KIJK_LOAD } from '../src/content/kijk-index.ts';
+import { KERNPUNTEN } from '../src/content/kernpunten.ts';
+import { lessonArt, makeArt } from '../src/lesson-art.ts';
+import type { PcLesson } from '../src/content/pc-lessen.ts';
+import { theory, THEORY_BASE } from '../src/content/theorie.ts';
+import { partTitles, theoryEn } from '../src/content/en-theorie.ts';
+import { CODE_LESSONS } from '../src/content/code-lessen.ts';
+import { ROBOT_LESSONS } from '../src/content/robot-lessen.ts';
+import { SENSOR_LESSONS } from '../src/content/sensor-lessen.ts';
+import { PICO_LESSONS } from '../src/content/pico-lessen.ts';
+import { ESP32_LESSONS } from '../src/content/esp32-lessen.ts';
+import { bouwNl } from '../src/content/nl-bouw.ts';
+import { bouwEn } from '../src/content/en-bouw.ts';
 
 /** Een codeles bevat functies (check): daarvan telt de tekst, zonder witruimte en zonder de namen die vitest aan imports geeft. */
 const fn = (x: unknown): unknown => (typeof x === 'function' ? String(x).replace(/\(0,\s*__vite?_(?:ssr_)?import_\d+__\.(\w+)\)/g, '$1').replace(/__vite?_(?:ssr_)?import_\d+__\./g, '').replace(/\s+/g, '') : Array.isArray(x) ? x.map(fn) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, fn(v)])) : x);

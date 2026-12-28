@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { P, TRAFFIC, lv, off, on, states, wait } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { P, TRAFFIC, lv, off, on, states, wait } from './hulp.ts';
 
 export default codeles({
   slug: 'stoplicht-pico', hoofdstuk: 'kennen', kit: TRAFFIC, invoer: [],

@@ -6,9 +6,9 @@
  * - Alle lessen klaar.
  * - Echt gebouwd: alle lessen klaar en minstens de helft echt gebouwd (met onderdelen, of op je eigen bordje).
  */
-import type { Content } from './content/types';
-import { PATHS, pathItems, pathProgress, type PathDef, type ProgressStore } from './paths';
-import { t } from './i18n';
+import type { Content } from './content/types.ts';
+import { PATHS, pathItems, pathProgress, type PathDef, type ProgressStore } from './paths.ts';
+import { t } from './i18n.ts';
 
 export type Stamps = 0 | 1 | 2 | 3;
 /** Hoeveel stempels je in een pad hebt (0 tot 3), en de naam van de laatste. */

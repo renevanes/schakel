@@ -3,10 +3,10 @@
  * Laden per pad: de puzzels zelf (content/denkpuzzels.ts) komen pas binnen als er een blok getekend wordt;
  * tot dan staat er een leeg, verborgen blok dat daarna wordt ingevuld.
  */
-import type { Denkpuzzel } from './content/denkpuzzels';
-import { icon } from './icons';
-import { t, w } from './i18n';
-import { store } from './shared';
+import type { Denkpuzzel } from './content/denkpuzzels.ts';
+import { icon } from './icons.ts';
+import { t, w } from './i18n.ts';
+import { store } from './shared.ts';
 
 const gameKey = (key: string): string => 'denkpuzzel-' + key;
 export const puzzleSolved = (key: string): boolean => !!store.games?.[gameKey(key)];
@@ -14,7 +14,7 @@ export const puzzleHref = (key: string): string => '#denkpuzzel-' + key.replace(
 
 let PUZZELS: Record<string, Denkpuzzel> | undefined;
 let loading: Promise<void> | undefined;
-const load = (): Promise<void> => (loading ??= import('./content/denkpuzzels').then((m) => {
+const load = (): Promise<void> => (loading ??= import('./content/denkpuzzels.ts').then((m) => {
   PUZZELS = m.DENKPUZZELS;
   for (const el of document.querySelectorAll<HTMLElement>('[data-dp-slot]')) el.outerHTML = puzzleBlockFor(el.dataset.dpSlot ?? '');
 }));

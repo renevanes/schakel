@@ -1,43 +1,43 @@
-import { coverDescription } from './computer-cover';
-import { bouwSlugs, kijkEstimate, kijkOf, pathOf } from './paths';
-import { herkomstVoor, lesPlek, plekKop } from './les-plek';
-import { jumpToLessonItem, lessonHref, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links';
-import { artTeaser, mountArtTeaser } from './lesson-teaser';
+import { coverDescription } from './computer-cover.ts';
+import { bouwSlugs, kijkEstimate, kijkOf, pathOf } from './paths.ts';
+import { herkomstVoor, lesPlek, plekKop } from './les-plek.ts';
+import { jumpToLessonItem, lessonHref, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links.ts';
+import { artTeaser, mountArtTeaser } from './lesson-teaser.ts';
 /**
  * Van jouw computer naar je laptop: het lesscherm van een kijkles (#pc-…, het adres is de slug).
  * Zelfde opbouw als de andere lessen: voorblad, uitleg, een proefje op het scherm, vragen en klaar.
  * De teksten staan in content/pc-lessen.ts, de rekenregels van de proefjes in pc-core.ts.
  */
-import { lessonArtNow, loadLessonArt } from './item-art';
+import { lessonArtNow, loadLessonArt } from './item-art.ts';
 /* De tekeningen laden pas met de les (tekeningen later laden, 17 dec 2026); main.ts en renderPcLesson wachten erop. */
 const lessonArt = (slug: string, n: number): string => lessonArtNow().lessonArt(slug, n);
 const makeArt = (slug: string, n: number): string => lessonArtNow().makeArt(slug, n);
-import type { BoardSpot, PcLesson, PcWidget, Words } from './content/pc-lessen';
-import { BOARD_SPOTS } from './content/moederbord';
-import { KIJK_DATA, PC_CHAPTER_ID } from './content/kijk-index.gen';
-import { TEGELIJK_PROEVEN } from './content/tegelijk-proeven';
-import { proefSpellen } from './proef-spel';
-import { BITS_DOEL, BITS_MAX, BITS_MIN, BITS_START, addressable, biggest, BOOT_START, BOOT_STEPS, MICRO_LINES, MICRO_OPS, MICRO_START, microRight, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick, type PcPick, type PcSlot } from './pc-core';
-import { icon, nameLinks } from './icons';
-import { kijkQuestion, questionStatus } from './question-core';
-import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot, skipAllRow } from './question-view';
-import { lang, t, w } from './i18n';
-import { earn } from './rewards';
-import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind';
-import { pace, setPace } from './pace';
-import { coverEstimate, readAloud } from './visuals';
-import { $, C, levelFor, lesBeeld, linkTerms, save, store, view } from './shared';
-import { easierButton, levelPill, levelSwitch, type Level } from './levels';
-import { levelClick } from './level-switch';
-import { markLooked, markViewed, plekEinde, questionCounts, updateLooked, viewSummary } from './lesson-progress';
-import { klaarHead, klaarScreen, klaarSummary } from './klaar';
-import { verderKijken } from './verder-kijken';
-import { kaartTekst } from './kaart-tekst';
-import { leesKop, leesTekst } from './leesbaar';
-import { ookIn, uitstapBlok } from './uitstapjes';
-import { lesVoet } from './les-versies-link';
-import { routeTermsNote } from './begrippen';
-import { alsoInNote } from './komt-ook-voor';
+import type { BoardSpot, PcLesson, PcWidget, Words } from './content/pc-lessen.ts';
+import { BOARD_SPOTS } from './content/moederbord.ts';
+import { KIJK_DATA, PC_CHAPTER_ID } from './content/kijk-index.gen.ts';
+import { TEGELIJK_PROEVEN } from './content/tegelijk-proeven.ts';
+import { proefSpellen } from './proef-spel.ts';
+import { BITS_DOEL, BITS_MAX, BITS_MIN, BITS_START, addressable, biggest, BOOT_START, BOOT_STEPS, MICRO_LINES, MICRO_OPS, MICRO_START, microRight, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick, type PcPick, type PcSlot } from './pc-core.ts';
+import { icon, nameLinks } from './icons.ts';
+import { kijkQuestion, questionStatus } from './question-core.ts';
+import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot, skipAllRow } from './question-view.ts';
+import { lang, t, w } from './i18n.ts';
+import { earn } from './rewards.ts';
+import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind.ts';
+import { pace, setPace } from './pace.ts';
+import { coverEstimate, readAloud } from './visuals.ts';
+import { $, C, levelFor, lesBeeld, linkTerms, save, store, view } from './shared.ts';
+import { easierButton, levelPill, levelSwitch, type Level } from './levels.ts';
+import { levelClick } from './level-switch.ts';
+import { markLooked, markViewed, plekEinde, questionCounts, updateLooked, viewSummary } from './lesson-progress.ts';
+import { klaarHead, klaarScreen, klaarSummary } from './klaar.ts';
+import { verderKijken } from './verder-kijken.ts';
+import { kaartTekst } from './kaart-tekst.ts';
+import { leesKop, leesTekst } from './leesbaar.ts';
+import { ookIn, uitstapBlok } from './uitstapjes.ts';
+import { lesVoet } from './les-versies-link.ts';
+import { routeTermsNote } from './begrippen.ts';
+import { alsoInNote } from './komt-ook-voor.ts';
 import './pc.css';
 
 const num = (n: number, digits = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: digits });
@@ -276,7 +276,7 @@ const PC_SET: KijkSet = {
   end: t('Je hebt nu elk onderdeel van een pc gezien, en je weet hoe hij veel dingen tegelijk doet. Wil je verder bouwen? In het pad Computer bouwen staan nog de extra lessen Eigen chips.'),
 };
 /* Laden per pad: de pc-lessen zelf komen pas als je er een opent. */
-export const renderPcLesson = (slug: string): void => { Promise.all([import('./content/pc-lessen'), loadLessonArt()]).then(([m]) => { PC_SET.lessons = m.PC_LESSONS; renderKijkLesson(PC_SET, slug); }); };
+export const renderPcLesson = (slug: string): void => { Promise.all([import('./content/pc-lessen.ts'), loadLessonArt()]).then(([m]) => { PC_SET.lessons = m.PC_LESSONS; renderKijkLesson(PC_SET, slug); }); };
 
 export function renderKijkLesson(set: KijkSet, slug: string): void {
   const found = set.lessons.find((x) => x.slug === slug);

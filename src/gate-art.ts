@@ -2,8 +2,8 @@
  * Tekeningen van poorten in de vorm die bouwers gebruiken: EN is een D-vorm, OF een puntige boog,
  * NIET een driehoek, en een rondje aan de punt betekent omgekeerd. Draadjes met stroom kleuren geel.
  */
-import type { GateName } from './theory-core';
-import { lang } from './i18n';
+import type { GateName } from './theory-core.ts';
+import { lang } from './i18n.ts';
 
 /** De Nederlandse namen naast de echte: EN (AND). */
 export const GATE_NL: Record<GateName, string> = { NOT: 'NIET', AND: 'EN', OR: 'OF', NAND: 'NEN', NOR: 'NOF', XOR: 'ANDERS', XNOR: 'XNOR' };

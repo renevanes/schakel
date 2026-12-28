@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { canRetry, correctQuestion, indexedQuestion, localQuestion, questionKey, questionOrder, questionStatus, questionSummary, readAttempt, recordAnswer, reopenIncorrect, validQuestion, type BilingualQuestion, type Question } from '../src/question-core';
-import { withoutProfileData } from '../src/progress-core';
+import { canRetry, correctQuestion, indexedQuestion, localQuestion, questionKey, questionOrder, questionStatus, questionSummary, readAttempt, recordAnswer, reopenIncorrect, validQuestion, type BilingualQuestion, type Question } from '../src/question-core.ts';
+import { withoutProfileData } from '../src/progress-core.ts';
 
 const one = indexedQuestion('samen', 'Hoeveel is 1 + 1 in binair?', ['10', '00', '11', '01'], 0, '10 heeft een tweetal.');
 const many: Question = { ...one, id: 'veel', kind: 'multiple', answer: ['0', '3'] };

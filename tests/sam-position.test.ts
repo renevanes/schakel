@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { readPosition, relativePosition } from '../src/sam-position';
+import { readPosition, relativePosition } from '../src/sam-position.ts';
 
 describe('De losse chatknop van Sam', () => {
   const area = { left: 6, top: 58, width: 264, height: 500 };

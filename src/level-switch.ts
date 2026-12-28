@@ -1,6 +1,6 @@
 /** Het knopje Uitleg bovenaan een les en de knop Zeg het makkelijker. Zie levelSwitch en easierButton in levels.ts. */
-import { easierLevel, levelOf, levelSwitch, type Level } from './levels';
-import { levelFor, setLessonLevel } from './shared';
+import { easierLevel, levelOf, levelSwitch, type Level } from './levels.ts';
+import { levelFor, setLessonLevel } from './shared.ts';
 
 /** Verwerk een tik op het knopje Uitleg, een niveau in het menu of Zeg het makkelijker. Geeft true als de tik hierover ging. */
 export function levelClick(b: HTMLElement, key: string, after: (l: Level) => void): boolean {

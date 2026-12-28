@@ -2,9 +2,9 @@
  * Tekeningen bij de Technische delen Een model doorgelicht en Lange teksten van AI van binnen (21 dec 2026), één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { fout as nee, goed as ok, L, lijnDun as line, pad, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp';
-import { bar, bot, chipje, doc, klok, kromme, label, loep, persoon } from './teken-ai';
+import { tx } from './term-art.ts';
+import { fout as nee, goed as ok, L, lijnDun as line, pad, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp.ts';
+import { bar, bot, chipje, doc, klok, kromme, label, loep, persoon } from './teken-ai.ts';
 
 
 export const AI_BINNEN_MEER_ART: Record<string, Art[]> = {

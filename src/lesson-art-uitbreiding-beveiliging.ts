@@ -2,8 +2,8 @@
  * Tekeningen bij uitgebreide lessen van Beveiliging. Zelfgetekende SVG, viewBox 240 × 120.
  * Deel 1 staat in lesson-art-uitbreiding.ts, dat beide delen samenvoegt.
  */
-import { L, arrow, bars, bit, box, dot, line, rek, tag, type Art, tel } from './lesson-art-uitbreiding-hulp';
-import { tx } from './term-art';
+import { L, arrow, bars, bit, box, dot, line, rek, tag, type Art, tel } from './lesson-art-uitbreiding-hulp.ts';
+import { tx } from './term-art.ts';
 
 const doos = (x: number, y: number): string => box(x, y, 40, 50, 'paper', 3) + line('M' + (x + 8) + ' ' + (y + 14) + 'h24M' + (x + 8) + ' ' + (y + 24) + 'h24M' + (x + 8) + ' ' + (y + 34) + 'h16', 'w fine');
 

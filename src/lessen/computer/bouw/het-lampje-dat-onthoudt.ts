@@ -1,6 +1,6 @@
-import { bouwles } from '../../bouwles';
-import { BTN, CHIP, LED, PWR, R, W } from '../../../core';
-import { BLOCK_POWER, BLOKJE_STROOM, HELP_BLOCK_10, HELP_POWER, LOOSE, LOS, POWER, VOEDING, voedingHulp } from './hulp';
+import { bouwles } from '../../bouwles.ts';
+import { BTN, CHIP, LED, PWR, R, W } from '../../../core.ts';
+import { BLOCK_POWER, BLOKJE_STROOM, HELP_BLOCK_10, HELP_POWER, LOOSE, LOS, POWER, VOEDING, voedingHulp } from './hulp.ts';
 
 export default bouwles({
   /** Vast nummer: het adres #les-13 en opgeslagen voortgang hangen eraan. */

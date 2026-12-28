@@ -4,7 +4,7 @@
  * (inbreken met toestemming, een aanval afhandelen, verdachte software veilig bekijken).
  * De lessen horen bij NET_LESSONS (zelfde lesscherm en proefjes in netwerk.ts); VEILIG_SLUGS zet ze in het pad Beveiliging.
  */
-import type { Words } from '../pc-lessen';
+import type { Words } from '../pc-lessen.ts';
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Goed idee of niet, bij een wachtwoordkluis. */

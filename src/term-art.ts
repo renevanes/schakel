@@ -4,12 +4,12 @@
  * het werkt offline en haalt niets van buiten. Wie minder beweging wil, ziet een stilstaand plaatje.
  * De opmaak staat in term-art.css; de poorten komen uit gate-art.ts.
  */
-import { gateShape, gateShort } from './gate-art';
-import type { GateName } from './theory-core';
-import { lang, t } from './i18n';
-import { chipById } from './content/chips';
-import { chipPinout } from './chip-view';
-import { symbol } from './icons';
+import { gateShape, gateShort } from './gate-art.ts';
+import type { GateName } from './theory-core.ts';
+import { lang, t } from './i18n.ts';
+import { chipById } from './content/chips.ts';
+import { chipPinout } from './chip-view.ts';
+import { symbol } from './icons.ts';
 import './term-art.css';
 
 const text = (x: number, y: number, s: string, cls = ''): string => '<text x="' + x + '" y="' + y + '" class="tx ' + cls + '">' + s + '</text>';

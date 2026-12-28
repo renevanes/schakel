@@ -3,19 +3,19 @@
  * Een pad bestaat uit hoofdstukken (C.chapters). Een pad zonder lessen staat als Komt eraan, met de hoofdstukken die gepland zijn.
  * Hier staat ook de status van een les. Geen DOM; draait ook in de tests.
  */
-import { loadVragen } from './vragen-laden';
-import type { Content, Lesson } from './content/types';
-import { CODE_CHAPTERS, CODE_LESSONS, type CodeChapterDef, type CodeLessonDef } from './content/code-lessen';
-import { ROBOT_CHAPTERS, ROBOT_LESSONS } from './content/robot-lessen';
-import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
-import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
-import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
-import type { PcLesson, Words } from './content/pc-lessen';
-import { TAAL_CHAPTER_ID, TOOLS_CHAPTER_ID, MAAK_CHAPTER_ID, AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, AI_BOUW_CHAPTER_ID, AI_GEBRUIK_CHAPTER_ID, AI_WERELD_CHAPTER_ID, AI_WERK_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, ENERGIE_CHAPTER_ID, WISKUNDE_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
-import { KIJK_LOAD } from './content/kijk-index';
-import { lang, t, w } from './i18n';
-import { lessonHref, readLessonAddress } from './lesson-links';
-import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes';
+import { loadVragen } from './vragen-laden.ts';
+import type { Content, Lesson } from './content/types.ts';
+import { CODE_CHAPTERS, CODE_LESSONS, type CodeChapterDef, type CodeLessonDef } from './content/code-lessen.ts';
+import { ROBOT_CHAPTERS, ROBOT_LESSONS } from './content/robot-lessen.ts';
+import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen.ts';
+import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen.ts';
+import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen.ts';
+import type { PcLesson, Words } from './content/pc-lessen.ts';
+import { TAAL_CHAPTER_ID, TOOLS_CHAPTER_ID, MAAK_CHAPTER_ID, AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, AI_BOUW_CHAPTER_ID, AI_GEBRUIK_CHAPTER_ID, AI_WERELD_CHAPTER_ID, AI_WERK_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, ENERGIE_CHAPTER_ID, WISKUNDE_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen.ts';
+import { KIJK_LOAD } from './content/kijk-index.ts';
+import { lang, t, w } from './i18n.ts';
+import { lessonHref, readLessonAddress } from './lesson-links.ts';
+import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes.ts';
 
 /** Kleur van een tegel of route: een pad, of de kleur van een oud bordjespad (styles.css --pad-*). */
 export type PadKleur = PathKey | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32';

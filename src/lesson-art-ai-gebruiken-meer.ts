@@ -2,9 +2,9 @@
  * Tekeningen bij de delen 5 tot en met 7 van AI goed gebruiken (21 dec 2026), één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { fout as nee, goed as ok, L, lijnDun as line, pad, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp';
-import { bot, chipje, doc, drie, foto, golf, jij, klok, kromme, label, loep, munt, persoon, phone, slot } from './teken-ai';
+import { tx } from './term-art.ts';
+import { fout as nee, goed as ok, L, lijnDun as line, pad, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp.ts';
+import { bot, chipje, doc, drie, foto, golf, jij, klok, kromme, label, loep, munt, persoon, phone, slot } from './teken-ai.ts';
 
 
 export const AI_GEBRUIKEN_MEER_ART: Record<string, Art[]> = {

@@ -1,6 +1,6 @@
 /** Tekeningen bij Hoe apparaten werken, deel Printen, laag voor laag (29-18). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, goed, groot, kader, lijn, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
-import { tx } from './term-art';
+import { bij, fout, goed, groot, kader, lijn, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp.ts';
+import { tx } from './term-art.ts';
 
 /** Een spuitmond van een 3D-printer; (x, y) is de punt. */
 const spuit = (x: number, y: number): string => vak(x - 12, y - 34, 24, 22, 'chip') + pad('M' + (x - 9) + ' ' + (y - 12) + 'h18l-6 12h-6Z', 'part') + lijn(x, y - 50, x, y - 34, 'w thick');

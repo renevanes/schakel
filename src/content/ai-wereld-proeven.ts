@@ -1,5 +1,5 @@
 /** De proefjes van het pad AI en de wereld: sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const AI_WERELD_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'ai-wereld-p-bias': { soort: 'sorteer', vraag: ["Waar komt het door?", "What causes it?"], bakken: [["Oude keuzes in de data", "Old choices in the data"], ["Te weinig voorbeelden", "Too few examples"]], items: [

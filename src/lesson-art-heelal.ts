@@ -2,7 +2,7 @@
  * Tekeningen bij het pad Ruimtevaart, deel Kijken naar het heelal (content/ruimtevaart-heelal.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { klein as label, L, pad as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { klein as label, L, pad as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 const sterren = (pts: [number, number][]): string => pts.map(([x, y]) => circ(x, y, 1.6, 'dot')).join('');
 /** Een kleurenstrook van violet naar rood, met donkere streepjes op de plekken in xs (0..1). */

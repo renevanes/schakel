@@ -5,14 +5,14 @@
  * - welke begrippen samenhangen,
  * - zoeken door begrippen, lessen, theorie en onderdelen.
  */
-import { NOT_TERMS, TERM_INTRO, TERM_MODULE, TERM_RELATED, TERM_WORDS } from './content/term-links';
-import { CHIP_INFO, chipById, chipByType } from './content/chips';
-import { VAKTERMEN } from './content/vaktermen';
-import { PROEVEN } from './content/proberen';
-import type { TheoryModule } from './content/theorie';
-import { bestPlace, buildSearchIndex, foldText, plainText, searchIndex, suggestQuery, matchWord, queryWords, type IndexHit, type MatchKind, type SearchIndex } from './zoek-core';
-import { ANDERE_WOORDEN, VULWOORDEN } from './content/zoekwoorden';
-import type { Content, Lesson } from './content/types';
+import { NOT_TERMS, TERM_INTRO, TERM_MODULE, TERM_RELATED, TERM_WORDS } from './content/term-links.ts';
+import { CHIP_INFO, chipById, chipByType } from './content/chips.ts';
+import { VAKTERMEN } from './content/vaktermen.ts';
+import { PROEVEN } from './content/proberen.ts';
+import type { TheoryModule } from './content/theorie.ts';
+import { bestPlace, buildSearchIndex, foldText, plainText, searchIndex, suggestQuery, matchWord, queryWords, type IndexHit, type MatchKind, type SearchIndex } from './zoek-core.ts';
+import { ANDERE_WOORDEN, VULWOORDEN } from './content/zoekwoorden.ts';
+import type { Content, Lesson } from './content/types.ts';
 
 export type Lang = 'nl' | 'en';
 

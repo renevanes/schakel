@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { LED_WHY, ONE, P, blinks, lv, off, on, wait } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { LED_WHY, ONE, P, blinks, lv, off, on, wait } from './hulp.ts';
 
 export default codeles({
   slug: 'lampje-op-het-prikbord', hoofdstuk: 'kennen', kit: ONE, invoer: [],

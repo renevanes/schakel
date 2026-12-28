@@ -1,8 +1,8 @@
 /* Draadloos uitgerekend: de lessen in volgorde. */
-import vakKanalenEnStoring from './vak-kanalen-en-storing';
-import vakOmDeBeurt from './vak-om-de-beurt';
-import vakSignaalsterkte from './vak-signaalsterkte';
-import vakSnelheidKiezen from './vak-snelheid-kiezen';
-import type { Les } from '../../les';
+import vakKanalenEnStoring from './vak-kanalen-en-storing.ts';
+import vakOmDeBeurt from './vak-om-de-beurt.ts';
+import vakSignaalsterkte from './vak-signaalsterkte.ts';
+import vakSnelheidKiezen from './vak-snelheid-kiezen.ts';
+import type { Les } from '../../les.ts';
 
 export const LESSEN: Les[] = [vakKanalenEnStoring, vakOmDeBeurt, vakSignaalsterkte, vakSnelheidKiezen];

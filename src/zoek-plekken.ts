@@ -2,12 +2,12 @@
  * De plekken die je ook kunt zoeken, naast lessen en begrippen: paden, hoofdstukken, routes en de labs om zelf te proberen.
  * Alles komt uit wat bij het openen al geladen is. Geen DOM; begrippen.ts zet ze in de zoeklijst.
  */
-import type { SearchItem } from './begrippen-core';
-import type { Content } from './content/types';
-import { LEER_ROUTES } from './content/leerroutes';
-import { PAD_PROGRAMMA } from './content/pad-programma';
-import { t, w as wd } from './i18n';
-import { PATHS, pathTabs } from './paths';
+import type { SearchItem } from './begrippen-core.ts';
+import type { Content } from './content/types.ts';
+import { LEER_ROUTES } from './content/leerroutes.ts';
+import { PAD_PROGRAMMA } from './content/pad-programma.ts';
+import { t, w as wd } from './i18n.ts';
+import { PATHS, pathTabs } from './paths.ts';
 
 
 export function zoekPlekken(c: Content): SearchItem[] {

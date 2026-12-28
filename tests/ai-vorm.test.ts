@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { PLANTEN } from '../src/ai-groei-core';
-import { paramCount } from '../src/ai-nn';
+import { PLANTEN } from '../src/ai-groei-core.ts';
+import { paramCount } from '../src/ai-nn.ts';
 import {
   BORD_STAPPEN, BORD_TOETS, KRING_STAPPEN, KRING_TOETS, bordData, bordNet, bordStap, deelGoed, gewichten, kring, kringNet, kringStap, neuronErbij,
   perLaag, plantGoed, plantNet, plantStap, snoei, snoeiMasker, snoeiStap, taalmodelGetallen, tekstBij, telParameters,
-} from '../src/ai-vorm-core';
+} from '../src/ai-vorm-core.ts';
 
 const gem = (a: number[]): number => Math.round((a.reduce((x, y) => x + y, 0) / a.length) * 100);
 const vijf = [1, 2, 3, 4, 5];

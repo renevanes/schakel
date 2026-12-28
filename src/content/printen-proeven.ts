@@ -1,5 +1,5 @@
 /** De proefjes van Hoe apparaten werken, deel Printen, laag voor laag (29-18). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const PRINTEN_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'app-inkt-in-druppels-p': { soort: 'volgorde', stappen: [

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mayFocusTextField } from '../src/text-focus';
+import { mayFocusTextField } from '../src/text-focus.ts';
 
 describe('automatische invoerfocus zonder ongewenst mobiel toetsenbord', () => {
   it('weigert autofocus op telefoons, ook als de WebView geen grove aanwijzer meldt', () => {

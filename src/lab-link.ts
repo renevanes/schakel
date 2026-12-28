@@ -1,6 +1,6 @@
 /** Aan het eind van een les over zelf modellen maken: ga verder met je eigen gegevens in het Modellenlab (modellenlab.ts). */
-import { t } from './i18n';
-import { icon } from './icons';
+import { t } from './i18n.ts';
+import { icon } from './icons.ts';
 
 /** Per les de plek in het lab, en wat je daar kunt doen. */
 export const NAAR_LAB: Record<string, () => [adres: string, tekst: string]> = {

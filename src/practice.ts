@@ -1,13 +1,13 @@
-import { kindTag } from './lesson-kind';
-import { earn } from './rewards';
-import { C, save, store, view } from './shared';
-import { t, w } from './i18n';
-import { answerButton, icon } from './icons';
-import { thumb } from './art';
-import { dailyWins, localDay, recordAnswer } from './practice-core';
-import { KIJK, kijkLoaded, kijkReviewable, loadKijk } from './paths';
-import { ROUND, buildCards, kijkCards, ready, todayCards, todayCount, type ReviewCard } from './herhalen-core';
-import type { Lesson } from './content/types';
+import { kindTag } from './lesson-kind.ts';
+import { earn } from './rewards.ts';
+import { C, save, store, view } from './shared.ts';
+import { t, w } from './i18n.ts';
+import { answerButton, icon } from './icons.ts';
+import { thumb } from './art.ts';
+import { dailyWins, localDay, recordAnswer } from './practice-core.ts';
+import { KIJK, kijkLoaded, kijkReviewable, loadKijk } from './paths.ts';
+import { ROUND, buildCards, kijkCards, ready, todayCards, todayCount, type ReviewCard } from './herhalen-core.ts';
+import type { Lesson } from './content/types.ts';
 
 const asks = () => ({ part: t('Welk onderdeel zie je?'), word: t('Welk woord past hierbij?') });
 

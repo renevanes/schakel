@@ -1,9 +1,9 @@
-import { LEER_ROUTES } from '../src/content/leerroutes';
+import { LEER_ROUTES } from '../src/content/leerroutes.ts';
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { PATHS, pathItems } from '../src/paths';
-import { START_QUESTIONS } from '../src/content/startvragen';
-import { allLessons, clip, sitemap, staticPages } from '../src/vindbaar';
+import { nl } from '../src/content/nl.ts';
+import { PATHS, pathItems } from '../src/paths.ts';
+import { START_QUESTIONS } from '../src/content/startvragen.ts';
+import { allLessons, clip, sitemap, staticPages } from '../src/vindbaar.ts';
 
 /* Vindbaar (groeiplan 15 dec 2026): een gewone pagina per pad, les en begrip, zodat een zoekmachine elke les kan vinden. */
 describe('losse pagina\'s per pad, les en begrip', () => {

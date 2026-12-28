@@ -4,9 +4,9 @@
  * een opdracht die zichzelf aanroept en wat een computer nooit kan uitrekenen. Ze staan ook in de route Computerwetenschap.
  * De proefjes staan in ideeen.ts, de rekenregels in ideeen-core.ts. Teksten als [Nederlands, Engels].
  */
-import type { PcLesson, Words } from './pc-lessen';
-import { IDEEEN_LESSEN } from '../lessen/computer';
-import { naarKijkles } from '../lessen/les';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import { IDEEEN_LESSEN } from '../lessen/computer/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
 
 export const IDEEEN_CHAPTER_ID = 30;
 export const IDEEEN_CHAPTER = {

@@ -3,9 +3,9 @@
  * vóór de programmeerlessen van hetzelfde hoofdstuk (sensor-lessen.ts, chapter 'data'): eerst lezen, dan zelf loggen.
  * Het proefje staat in src/sensor-data.ts. Teksten als [Nederlands, Engels].
  */
-import { naarKijkles } from '../lessen/les';
-import { DATA } from '../lessen/maken';
-import type { PcLesson, Words } from './pc-lessen';
+import { naarKijkles } from '../lessen/les.ts';
+import { DATA } from '../lessen/maken/index.ts';
+import type { PcLesson, Words } from './pc-lessen.ts';
 
 export const SDATA_CHAPTER_ID = 34;
 /** De sleutel is die van het programmeerhoofdstuk, zodat de kijkles en de programmeerlessen één hoofdstuk zijn. */

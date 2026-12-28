@@ -3,7 +3,7 @@
  * Zeven kijklessen over hoe computers zich beschermen. Alles vanuit wie beschermt: je leert begrijpen en beveiligen, niet inbreken.
  * De proefjes staan in netwerk.ts, de rekenregels in netwerk-core.ts. Teksten als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Het bericht dat onderweg veranderd is: zet het terug tot de vingerafdruk weer klopt. */

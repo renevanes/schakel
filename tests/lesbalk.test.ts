@@ -45,7 +45,7 @@ describe('vaste lesbalk', () => {
     expect(src('levels.ts')).not.toMatch(/>Aa</);
   });
   it('het weergaveknopje biedt elke beeldinstelling, en Sam staat op een eigen scherm', async () => {
-    const { DISPLAY_CHOICES } = await import('../src/display-settings');
+    const { DISPLAY_CHOICES } = await import('../src/display-settings.ts');
     /* Alleen het beeld in het menu (Rene, 14 dec 2026). Sams uiterlijk kies je in de chat of op Meer > Sam en voorlezen. */
     for (const key of Object.keys(DISPLAY_CHOICES)) {
       if (key === 'sam') expect(src('display-menu.ts')).not.toContain('samLookRow');
@@ -60,8 +60,8 @@ describe('vaste lesbalk', () => {
 });
 
 /* De niveauknop staat in elke les (keuze Rene, 13 dec 2026), dus elke kijkles in Computer bouwen heeft teksten per niveau. */
-import { LEVELS, levelIcon, levelPill, levelSwitch } from '../src/levels';
-import { KIJK, PATHS } from '../src/paths';
+import { LEVELS, levelIcon, levelPill, levelSwitch } from '../src/levels.ts';
+import { KIJK, PATHS } from '../src/paths.ts';
 describe('niveauteksten in Computer bouwen en het AI-pad', () => {
   it('elke uitlegkaart van een kijkles heeft Met vakwoorden en Technisch', () => {
     const chapters = PATHS.filter((p) => p.key === 'computer' || p.key === 'ai').flatMap((p) => p.chapters);

@@ -3,17 +3,17 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin, type UserConfig } from 'vite';
-import { en } from './src/content/en';
-import { nl } from './src/content/nl';
-import { vulBouw } from './src/content/bouw';
-import { knowledge } from './src/buddy-knowledge';
-import { padKennis } from './src/pad-kennis';
-import { kits } from './src/kits';
-import { loadKijk } from './src/paths';
-import { PAKKETTEN, type Pakket } from './src/pakket';
-import type { Catalogus } from './src/content/catalogus';
-import type { Bron } from './src/content/bronnen';
-import { sitemap, staticPages, SITE, VINDBAAR_CSS } from './src/vindbaar';
+import { en } from './src/content/en.ts';
+import { nl } from './src/content/nl.ts';
+import { vulBouw } from './src/content/bouw.ts';
+import { knowledge } from './src/buddy-knowledge.ts';
+import { padKennis } from './src/pad-kennis.ts';
+import { kits } from './src/kits.ts';
+import { loadKijk } from './src/paths.ts';
+import { PAKKETTEN, type Pakket } from './src/pakket.ts';
+import type { Catalogus } from './src/content/catalogus.ts';
+import type { Bron } from './src/content/bronnen.ts';
+import { sitemap, staticPages, SITE, VINDBAAR_CSS } from './src/vindbaar.ts';
 
 /**
  * Schrijft sw.js met de lijst van alle bestanden van deze build. De service worker zet ze bij het
@@ -64,7 +64,7 @@ self.addEventListener('fetch', (e) => {
 /** Laden per pad: in de site laden de bouwlessen pas als je er een opent. Het bouwen heeft ze allemaal nodig, in beide talen. */
 let bouw: Promise<void> | undefined;
 const bouwAlles = (): Promise<void> => (bouw ??= (async () => {
-  const [{ bouwNl }, { bouwEn }] = await Promise.all([import('./src/content/nl-bouw'), import('./src/content/en-bouw')]);
+  const [{ bouwNl }, { bouwEn }] = await Promise.all([import('./src/content/nl-bouw.ts'), import('./src/content/en-bouw.ts')]);
   const lessen = bouwNl();
   vulBouw(en.lessons, bouwEn(lessen));
   vulBouw(nl.lessons, lessen);

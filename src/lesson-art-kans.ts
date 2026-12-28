@@ -1,5 +1,5 @@
 /** Tekeningen bij Wiskunde achter techniek, deel Kans en toeval (46-4). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, goed, groot, kader, lijn, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
+import { bij, fout, goed, groot, kader, lijn, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp.ts';
 
 /** Een dobbelsteen met `n` ogen; (x, y) is het midden, s de zijde. */
 const steen = (x: number, y: number, n: number, s = 30, cls = 'part'): string => {

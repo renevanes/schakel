@@ -2,7 +2,7 @@
  * Vaktermen uit het pad Beveiliging, deel Inloggen en toegang.
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const INLOG_VAKTERMEN: Record<string, Vakterm> = {
   authn: { nl: ['Authenticatie en autorisatie', 'bewijzen wie je bent, en wat je mag', 'Authenticatie is bewijzen dat je echt bent wie je zegt. Autorisatie is daarna vaststellen wat je mag.', 'In het Engels vaak AuthN en AuthZ. Gebroken toegangscontrole, waarbij de autorisatie ontbreekt of te ruim is, staat al jaren bovenaan de lijst van OWASP. Een klassiek voorbeeld is IDOR: alleen een nummer in het adres veranderen en andermans gegevens zien.'], w: { nl: ['authenticatie', 'autorisatie', 'AuthN', 'AuthZ', 'IDOR', 'OWASP', 'gebroken toegangscontrole'], en: ['authentication', 'authorization', 'AuthN', 'AuthZ', 'IDOR', 'OWASP', 'broken access control'] } },

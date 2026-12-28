@@ -3,17 +3,17 @@
  * (plan Vinden en ontdekken, keuze Rene 24 dec 2026). Welke lessen dat zijn rekent scripts/lijsten/verder.ts vooraf uit;
  * die lijst laadt pas bij het eerste blok. Er wordt niets bijgehouden over wie wat bekijkt.
  */
-import { homeOf } from './paths';
-import { itemThumb } from './pages';
-import { C, store } from './shared';
-import { icon } from './icons';
-import { t } from './i18n';
+import { homeOf } from './paths.ts';
+import { itemThumb } from './pages.ts';
+import { C, store } from './shared.ts';
+import { icon } from './icons.ts';
+import { t } from './i18n.ts';
 
 import './verder-kijken.css';
 
 let lijst: Map<string, string[]> | undefined, laden: Promise<void> | undefined;
 function laad(): Promise<void> {
-  return (laden ??= import('./content/verder.gen').then(({ VERDER_LESSEN: s, VERDER_NRS }) => {
+  return (laden ??= import('./content/verder.gen.ts').then(({ VERDER_LESSEN: s, VERDER_NRS }) => {
     lijst = new Map(s.map((slug, i) => [slug, VERDER_NRS[i].map((n) => s[n])]));
     for (const el of document.querySelectorAll<HTMLElement>('[data-verder]')) el.outerHTML = blok(el.dataset.verder!);
   }));

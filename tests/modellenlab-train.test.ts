@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { foutLijn, meestVerschoven, metPunt, vanNaar, type FoutPunt } from '../src/modellenlab-train';
-import { NAAM_VOORBEELDEN, beginLeren, besteStap, leerVerder, vanNaamVoorbeeld } from '../src/modellenlab-naam-core';
+import { foutLijn, meestVerschoven, metPunt, vanNaar, type FoutPunt } from '../src/modellenlab-train.ts';
+import { NAAM_VOORBEELDEN, beginLeren, besteStap, leerVerder, vanNaamVoorbeeld } from '../src/modellenlab-naam-core.ts';
 
 describe('Het scherm Trainen van het Modellenlab', () => {
   it('bewaart de weg van de fout zonder dat de lijst blijft groeien', () => {

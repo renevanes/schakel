@@ -1,4 +1,4 @@
-import { t } from './i18n';
+import { t } from './i18n.ts';
 
 export const projects = [
   { key:'seinlamp', image:'btn', title:t('Sein een geheim bericht'), goal:t('Bouw een lamp die je met een drukknop laat knipperen.'), before:t('Hier kun je beginnen. Je leert eerst je spullen kennen.'), challenge:t('Spreek met iemand twee tekens af. Kan de ander jouw bericht lezen als je alleen de lamp gebruikt?'), lessons:['je-spullen','het-prikbord','je-eerste-lampje','de-seinlamp'] },

@@ -1,10 +1,10 @@
-import { vragenBanken } from './vragen-laden';
-import { lang } from './i18n';
-import { answerButton, icon } from './icons';
-import { canRetry, correctQuestion, localQuestion, questionKey, questionOrder, questionStatus, questionSummary, readAttempt, recordAnswer, reopenIncorrect, type Attempt, type Question, type QuestionRound } from './question-core';
-import { save, store } from './shared';
+import { vragenBanken } from './vragen-laden.ts';
+import { lang } from './i18n.ts';
+import { answerButton, icon } from './icons.ts';
+import { canRetry, correctQuestion, localQuestion, questionKey, questionOrder, questionStatus, questionSummary, readAttempt, recordAnswer, reopenIncorrect, type Attempt, type Question, type QuestionRound } from './question-core.ts';
+import { save, store } from './shared.ts';
 import './question.css';
-import { esc } from './html';
+import { esc } from './html.ts';
 
 const word = (nl: string, en: string) => lang === 'en' ? en : nl;
 export const extraQuestions = (key: string) => {

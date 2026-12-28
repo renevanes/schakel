@@ -2,22 +2,22 @@
  * Hoe apparaten werken: de proefjes op het scherm (#app-*). Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * Teksten staan per deel in content/apparaten/, de gegevens in content/apparaten-lessen.ts, de rekenregels in apparaten-core.ts.
  */
-import { proefSpellen } from './proef-spel';
-import { VLIEGEN_PROEVEN } from './content/vliegen-proeven';
-import { TREIN_PROEVEN } from './content/trein-proeven';
-import { KRACHT_PROEVEN } from './content/kracht-proeven';
-import { LICHT_PROEVEN } from './content/licht-proeven';
-import { PRINTEN_PROEVEN } from './content/printen-proeven';
-import { BETAAL_STAPPEN, BAND_KEUZES, BAND_RONDES, BLOK_KEUZES, BLOK_RONDES, DB_KEUZES, DB_RONDES, DCT_KEUZES, DCT_RONDES, RC_KEUZES, RC_RONDES, SHANNON_KEUZES, SHANNON_RONDES, ECHO_KEUZES, ECHO_RONDES, FOTO_STAPPEN, GPS_KEUZES, GPS_RONDES, SENSOREN, SENSOR_RONDES, TELEFOON_DELEN, TELEFOON_RONDES, IR_KNOPPEN, IR_RONDES, KOEL_STAPPEN, MAGNETRON_KEUZES, MAGNETRON_RONDES, PANNEN, WAS_OVERGANGEN, WAS_STANDEN, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
-import { bandbreedte, blokSterkte, dbErbij, kantelHz, shannonMax, echoAfstand, gpsKm, bitsNaarPauzes, magnetronSec, pauzesNaarBits, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
-import { VIDEO_KETEN_STAPPEN, VIDEO_KETEN_START } from './content/keten-lessen';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { AUTO_SENSOREN, AUTO_SENSOR_RIJEN, BOTSING, BOTSING_START, REMWEG_KEUZES, REMWEG_RONDES, VIERTAKT, VIERTAKT_START, VOORRANG, VOORRANG_START } from './content/apparaten/de-auto-van-binnen';
-import { icon } from './icons';
-import { geluidskaart, speel } from './geluid';
-import { lang, t, w } from './i18n';
-import { LICHAAM_ECHO_KEUZES, LICHAAM_ECHO_RONDES, GEHOOR_RIJEN, HART_KEUZES, HART_RONDES, MRI_START, MRI_STAPPEN, RONTGEN_RIJEN, echoDiepteMm, slagenPerMinuut } from './content/apparaten/kijken-in-je-lichaam';
+import { proefSpellen } from './proef-spel.ts';
+import { VLIEGEN_PROEVEN } from './content/vliegen-proeven.ts';
+import { TREIN_PROEVEN } from './content/trein-proeven.ts';
+import { KRACHT_PROEVEN } from './content/kracht-proeven.ts';
+import { LICHT_PROEVEN } from './content/licht-proeven.ts';
+import { PRINTEN_PROEVEN } from './content/printen-proeven.ts';
+import { BETAAL_STAPPEN, BAND_KEUZES, BAND_RONDES, BLOK_KEUZES, BLOK_RONDES, DB_KEUZES, DB_RONDES, DCT_KEUZES, DCT_RONDES, RC_KEUZES, RC_RONDES, SHANNON_KEUZES, SHANNON_RONDES, ECHO_KEUZES, ECHO_RONDES, FOTO_STAPPEN, GPS_KEUZES, GPS_RONDES, SENSOREN, SENSOR_RONDES, TELEFOON_DELEN, TELEFOON_RONDES, IR_KNOPPEN, IR_RONDES, KOEL_STAPPEN, MAGNETRON_KEUZES, MAGNETRON_RONDES, PANNEN, WAS_OVERGANGEN, WAS_STANDEN, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen.ts';
+import { bandbreedte, blokSterkte, dbErbij, kantelHz, shannonMax, echoAfstand, gpsKm, bitsNaarPauzes, magnetronSec, pauzesNaarBits, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core.ts';
+import { VIDEO_KETEN_STAPPEN, VIDEO_KETEN_START } from './content/keten-lessen.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { AUTO_SENSOREN, AUTO_SENSOR_RIJEN, BOTSING, BOTSING_START, REMWEG_KEUZES, REMWEG_RONDES, VIERTAKT, VIERTAKT_START, VOORRANG, VOORRANG_START } from './content/apparaten/de-auto-van-binnen.ts';
+import { icon } from './icons.ts';
+import { geluidskaart, speel } from './geluid.ts';
+import { lang, t, w } from './i18n.ts';
+import { LICHAAM_ECHO_KEUZES, LICHAAM_ECHO_RONDES, GEHOOR_RIJEN, HART_KEUZES, HART_RONDES, MRI_START, MRI_STAPPEN, RONTGEN_RIJEN, echoDiepteMm, slagenPerMinuut } from './content/apparaten/kijken-in-je-lichaam.ts';
 import './apparaten.css';
 
 const num = (n: number, d = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: d, minimumFractionDigits: d });

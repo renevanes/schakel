@@ -1,6 +1,6 @@
 /* Hulpjes die meer bouwlessen delen: hulpvragen, uitlegzinnen en kleine rekenfuncties. */
-import { ne555Hz, potTop, type State } from '../../../core';
-import type { Pair, Triple } from '../../../content/en';
+import { ne555Hz, potTop, type State } from '../../../core.ts';
+import type { Pair, Triple } from '../../../content/en.ts';
 
 export const bit = (v: boolean | undefined) => (v ? 1 : 0);
 export const knopHulp = { q: 'Zit de knop over de middengleuf, met twee pootjes links en twee rechts?', fix: 'Trek de knop los, draai hem een kwartslag en druk hem opnieuw vast. Hij past maar op één manier goed.' };

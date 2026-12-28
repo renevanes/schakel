@@ -1,10 +1,10 @@
-import { reducedMotion } from './display-settings';
+import { reducedMotion } from './display-settings.ts';
 /** Lesmodellen, geen bedradingsschema’s: echte lesuitgangen sturen de getekende wereld. */
-import type { Lesson } from './content/types';
-import { num, type Leds, type State } from './core';
-import { t } from './i18n';
-import { samWalker } from './sam';
-import { motionMark } from './learning-motion';
+import type { Lesson } from './content/types.ts';
+import { num, type Leds, type State } from './core.ts';
+import { t } from './i18n.ts';
+import { samWalker } from './sam.ts';
+import { motionMark } from './learning-motion.ts';
 import './lesson-scenes.css';
 
 export const sceneKeys = {

@@ -2,8 +2,8 @@
  * Tekeningen bij Microcontroller van binnen in Zelf apparaten maken (content/maken-binnen-lessen.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { blokLaag as blok, klein as label, L, rond as circ, signaal as line, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { blokLaag as blok, klein as label, L, rond as circ, signaal as line, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 /** Een rij bits; aan bevat de posities (van rechts, 0 = rechts) die 1 zijn. */
 const bits = (x: number, y: number, n: number, aan: number[], s = 18): string => Array.from({ length: n }, (_, i) => {

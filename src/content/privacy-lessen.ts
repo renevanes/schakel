@@ -3,7 +3,7 @@
  * Hoe een zoekmachine kiest, hoe je een bron en een foto nakijkt, wat apps over je weten en wat versleuteling van begin tot eind betekent.
  * De proefjes staan in netwerk.ts. Teksten als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Van vraag tot lijst: wat een zoekmachine na elkaar doet. */

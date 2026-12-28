@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { theoryModules } from '../src/content/theorie';
-import { theoryPicture } from '../src/course-pictures';
-import { VAKTERMEN } from '../src/content/vaktermen';
-import { termArt, termArtIds, theoryArt, theoryArtKeys } from '../src/term-art';
+import { nl } from '../src/content/nl.ts';
+import { theoryModules } from '../src/content/theorie.ts';
+import { theoryPicture } from '../src/course-pictures.ts';
+import { VAKTERMEN } from '../src/content/vaktermen.ts';
+import { termArt, termArtIds, theoryArt, theoryArtKeys } from '../src/term-art.ts';
 
 describe('de tekeningen bij begrippen', () => {
   /* Vaktermen (src/content/vaktermen.ts) hebben nog geen eigen tekening. */

@@ -2,9 +2,9 @@
  * Tekeningen bij de Kern van AI bouwen en inzetten (21 dec 2026): drie delen over een eigen AI-hulp, één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { fout as nee, goed as ok, L, lijnDun as line, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp';
-import { bar, bot, chipje, doc, drie, jij, klok, kromme, label, loep, munt, persoon, phone, slot } from './teken-ai';
+import { tx } from './term-art.ts';
+import { fout as nee, goed as ok, L, lijnDun as line, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp.ts';
+import { bar, bot, chipje, doc, drie, jij, klok, kromme, label, loep, munt, persoon, phone, slot } from './teken-ai.ts';
 
 
 export const AI_BOUW_ART: Record<string, Art[]> = {

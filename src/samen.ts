@@ -2,17 +2,17 @@
  * Samen maken (#samen): de uitdaging van de maand, alle uitdagingen en de galerij (niet in een pakket, zie pakket.ts).
  * Delen gaat met een link of QR-code waar alles in zit. Met een Schakel-account stuur je een project in voor de galerij (galerij.ts).
  */
-import { encodeProgram } from './code-core';
-import { loadGallery } from './galerij';
-import { goalsSection } from './bouwopdrachten-view';
-import { accountsOn } from './schakel-account';
-import { GALLERY } from './content/galerij';
-import { ROBOT_WORLDS } from './content/robot-lessen';
-import { CHALLENGES, challengeOfMonth, challengeSlug, type ChallengeDef } from './content/uitdagingen';
-import { icon } from './icons';
-import { ZONDER_DIENSTEN } from './pakket';
-import { lang, t, w } from './i18n';
-import { store, view } from './shared';
+import { encodeProgram } from './code-core.ts';
+import { loadGallery } from './galerij.ts';
+import { goalsSection } from './bouwopdrachten-view.ts';
+import { accountsOn } from './schakel-account.ts';
+import { GALLERY } from './content/galerij.ts';
+import { ROBOT_WORLDS } from './content/robot-lessen.ts';
+import { CHALLENGES, challengeOfMonth, challengeSlug, type ChallengeDef } from './content/uitdagingen.ts';
+import { icon } from './icons.ts';
+import { ZONDER_DIENSTEN } from './pakket.ts';
+import { lang, t, w } from './i18n.ts';
+import { store, view } from './shared.ts';
 
 const MONTHS = (): string[] => lang === 'en'
   ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']

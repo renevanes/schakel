@@ -1,6 +1,6 @@
-import { codeles } from '../../codeles';
-import { FOLLOW, LINE_TRACK, P, room } from './hulp';
-import { lineDistance } from '../../../code-core';
+import { codeles } from '../../codeles.ts';
+import { FOLLOW, LINE_TRACK, P, room } from './hulp.ts';
+import { lineDistance } from '../../../code-core.ts';
 
 export default codeles({
   slug: 'volg-de-lijn', hoofdstuk: 'lijn', pad: 'robots',

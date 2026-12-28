@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { stripTerms, type Lang } from '../src/begrippen-core';
-import { VAKTERMEN } from '../src/content/vaktermen';
-import { vaktermenEn } from '../src/content/en-vaktermen';
-import { GEWOON, NAMEN } from './gewone-woorden';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { stripTerms, type Lang } from '../src/begrippen-core.ts';
+import { VAKTERMEN } from '../src/content/vaktermen.ts';
+import { vaktermenEn } from '../src/content/en-vaktermen.ts';
+import { GEWOON, NAMEN } from './gewone-woorden.ts';
 
 /* Alle tekst uit src/content, per taal, gesplitst in niveauteksten (Met vakwoorden en Technisch) en de rest. */
 const mods = import.meta.glob(['../src/content/*.ts', '../src/content/*/*.ts', '!../src/content/vaktermen/*.ts'], { eager: true }) as Record<string, Record<string, unknown>>;

@@ -1,14 +1,14 @@
 /** #versies-<les>: alle versies van een les, de nieuwste eerst, met de datum en wat er veranderde (keuze Rene, 26 dec 2026). */
-import { homeOf } from './paths';
-import { lesAdres } from './bronnen-link';
-import { datumTekst } from './les-versies-link';
-import { regel } from './les-versies-tekst';
-import type { LesVersie, LesVersies } from './les-versies-core';
-import { $, C, view } from './shared';
-import { t } from './i18n';
-import { blader } from './blader';
+import { homeOf } from './paths.ts';
+import { lesAdres } from './bronnen-link.ts';
+import { datumTekst } from './les-versies-link.ts';
+import { regel } from './les-versies-tekst.ts';
+import type { LesVersie, LesVersies } from './les-versies-core.ts';
+import { $, C, view } from './shared.ts';
+import { t } from './i18n.ts';
+import { blader } from './blader.ts';
 import './les-versies.css';
-import { esc } from './html';
+import { esc } from './html.ts';
 
 
 export function renderLesVersies(h: string, alle: LesVersies): void {

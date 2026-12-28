@@ -3,7 +3,7 @@
  * bovenaan het onderwerpscherm AI. Elke ingang wijst naar het pad, de hoofdstukken of de route die er nu het best bij past.
  * bron telt de lessen: een pad met (een begin van) hoofdstuksleutels, of een route.
  */
-import type { PathKey } from '../paths';
+import type { PathKey } from '../paths.ts';
 
 type Words = readonly [nl: string, en: string];
 

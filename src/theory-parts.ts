@@ -1,7 +1,7 @@
 /** De theoriedelen in de gekozen taal. Laadt pas met de les (les-laden.ts), want de theorie is groot. */
-import { theory, type TheoryModule } from './content/theorie';
-import { pack } from './lang-pack';
-import { lang } from './i18n';
+import { theory, type TheoryModule } from './content/theorie.ts';
+import { pack } from './lang-pack.ts';
+import { lang } from './i18n.ts';
 
 export function theoryParts(): { title: string; modules: TheoryModule[] }[] {
   const { partTitles, theoryEn } = pack;

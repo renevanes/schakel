@@ -2,8 +2,8 @@
  * Tekeningen bij Van computer tot software, deel Besturingssysteem van binnen (content/os-lessen.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { klein as label, L, padOpen as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { klein as label, L, padOpen as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 const app = (x: number, y: number, s: string, cls = 'paper'): string => box(x, y, 40, 28, cls) + tx(x + 20, y + 18, s, 'mid tiny' + (cls === 'chip' ? ' chiptx' : ''));
 const muur = (y: number): string => line('M10 ' + y + 'h220', 'sig dash');

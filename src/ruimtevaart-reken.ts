@@ -2,10 +2,10 @@
  * Ruimtevaart, Verdieping Ruimtevaart uitgerekend (38-3): de proefjes bij de vijf lessen in content/ruimtevaart-reken.ts.
  * ruimtevaart.ts neemt ze op in zijn widgets.
  */
-import { BUDGET_KEUZES, BUDGET_RONDES, KEPLER_KEUZES, KEPLER_RONDES, MARS_START, MARS_STAPPEN, STROOM_LABELS, STROOM_RIJEN, ZWAK_KEUZES, ZWAK_RONDES } from './content/ruimtevaart-reken';
-import { keuzeRondes, matchWidget, orderWidget } from './kijk-widgets';
-import { t, w, num } from './i18n';
-import type { Widget } from './pc';
+import { BUDGET_KEUZES, BUDGET_RONDES, KEPLER_KEUZES, KEPLER_RONDES, MARS_START, MARS_STAPPEN, STROOM_LABELS, STROOM_RIJEN, ZWAK_KEUZES, ZWAK_RONDES } from './content/ruimtevaart-reken.ts';
+import { keuzeRondes, matchWidget, orderWidget } from './kijk-widgets.ts';
+import { t, w, num } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 
 export const REKEN_WIDGETS: Record<string, Widget> = {

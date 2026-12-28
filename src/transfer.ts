@@ -1,6 +1,6 @@
-import type { BuilderLog } from './reward-core';
+import type { BuilderLog } from './reward-core.ts';
 /** Overzetcode: voortgang meenemen naar een ander toestel, zonder account of server. Geen DOM; draait ook in de tests. */
-import type { Content } from './content/types';
+import type { Content } from './content/types.ts';
 
 export interface Carry { builder?: BuilderLog; kit?: boolean; done: string[]; have: string[]; order: string[] }
 

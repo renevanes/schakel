@@ -4,7 +4,7 @@
  * sterren. De lessen zelf staan in src/lessen/ruimtevaart/; hier de gegevens van de proefjes (src/ruimtevaart.ts). Teksten als [Nederlands, Engels];
  * levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /* ---------------------------------------------------------------- Gegevens voor de proefjes */
 /** Hoeveel keer breder dan je pupil, en hoeveel keer meer licht dat geeft. */

@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
-import { AI_PARTS, AI_TECH_PARTS } from '../src/content/ai-lessen';
-import { PAD_VERHALEN } from '../src/content/pad-verhaal';
-import { VERHAAL_CHAPTER } from '../src/content/verhaal-lessen';
-import { KIJK } from '../src/paths';
+import { AI_PARTS, AI_TECH_PARTS } from '../src/content/ai-lessen.ts';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal.ts';
+import { VERHAAL_CHAPTER } from '../src/content/verhaal-lessen.ts';
+import { KIJK } from '../src/paths.ts';
 
 /**
  * Lessen gaan over de inhoud, niet over het leren of de route zelf (Rene, 14 dec 2026: "Dit lijkt meer over het leren

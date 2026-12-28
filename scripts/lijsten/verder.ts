@@ -4,19 +4,19 @@
  * woorden in de titel en het doel extra. Wat met de hand gekozen is gaat voor: src/content/verder-kies.ts en de uitstapjes.
  * tests/verder-kijken.test.ts bewaakt de regels.
  */
-import { KIJK_LOAD } from '../../src/content/kijk-index';
-import { VERDER_KIES } from '../../src/content/verder-kies';
-import { UITSTAPJES } from '../../src/content/uitstapjes';
-import { KERNPUNTEN } from '../../src/content/kernpunten';
-import { VULWOORDEN } from '../../src/content/zoekwoorden';
-import { theoryModules } from '../../src/content/theorie';
-import { nl } from '../../src/content/nl';
-import { collect } from '../../src/begrippen-plekken';
-import { fold, moduleText } from '../../src/begrippen-core';
-import { PATHS, codeSet, isExtra, nextInPath, pathItems, pathTabs } from '../../src/paths';
-import { loadBouw } from '../../src/bouw-laden';
-import { lessonsOf } from '../../src/vindbaar';
-import { KOP } from './kijk';
+import { KIJK_LOAD } from '../../src/content/kijk-index.ts';
+import { VERDER_KIES } from '../../src/content/verder-kies.ts';
+import { UITSTAPJES } from '../../src/content/uitstapjes.ts';
+import { KERNPUNTEN } from '../../src/content/kernpunten.ts';
+import { VULWOORDEN } from '../../src/content/zoekwoorden.ts';
+import { theoryModules } from '../../src/content/theorie.ts';
+import { nl } from '../../src/content/nl.ts';
+import { collect } from '../../src/begrippen-plekken.ts';
+import { fold, moduleText } from '../../src/begrippen-core.ts';
+import { PATHS, codeSet, isExtra, nextInPath, pathItems, pathTabs } from '../../src/paths.ts';
+import { loadBouw } from '../../src/bouw-laden.ts';
+import { lessonsOf } from '../../src/vindbaar.ts';
+import { KOP } from './kijk.ts';
 
 export const VERDER = 'src/content/verder.gen.ts';
 const AANTAL = 3;

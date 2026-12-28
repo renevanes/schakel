@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { OPLICHTING_PROEVEN } from '../src/content/oplichting-proeven';
-import { SLIM_HUIS_PROEVEN } from '../src/content/slim-huis-proeven';
-import { WACHTTIJD_PROEVEN } from '../src/content/wachttijd-proeven';
+import { OPLICHTING_PROEVEN } from '../src/content/oplichting-proeven.ts';
+import { SLIM_HUIS_PROEVEN } from '../src/content/slim-huis-proeven.ts';
+import { WACHTTIJD_PROEVEN } from '../src/content/wachttijd-proeven.ts';
 import { readFileSync } from 'node:fs';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { DEVICES, MESSAGES, NET_CHAPTER_ID, NET_LESSONS, NET_SLUGS, VEILIG_SLUGS, PACKET_START, PACKETS, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from '../src/content/netwerk-lessen';
-import { currentPath, pathItems, pathOf } from '../src/paths';
-import { slotTijd, downloadSec, glasMs, satMs, WIRE_WORD, YEAR, bitsOf, fingerprint, guessSeconds, numberOf, powMod, shift } from '../src/netwerk-core';
-import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, PATCH_START, PATCH_STEPS } from '../src/content/beveiliging-lessen';
-import { CEL_KEUZES, CEL_MBIT, CEL_RONDES, DC_KEUZES, DC_RONDES, DOWNLOAD_KEUZES, DOWNLOAD_MBIT, DOWNLOAD_RONDES, KABEL_KEUZES, KABEL_RONDES, SAT_KEUZES, SAT_RONDES } from '../src/content/internet-lessen';
-import { PAD_VERHALEN } from '../src/content/pad-verhaal';
-import { DH_A, DH_B, DH_G, DH_KEUZES, DH_P, SLOT_CODE } from '../src/content/beveiliging-vak-lessen';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { DEVICES, MESSAGES, NET_CHAPTER_ID, NET_LESSONS, NET_SLUGS, VEILIG_SLUGS, PACKET_START, PACKETS, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from '../src/content/netwerk-lessen.ts';
+import { currentPath, pathItems, pathOf } from '../src/paths.ts';
+import { slotTijd, downloadSec, glasMs, satMs, WIRE_WORD, YEAR, bitsOf, fingerprint, guessSeconds, numberOf, powMod, shift } from '../src/netwerk-core.ts';
+import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, PATCH_START, PATCH_STEPS } from '../src/content/beveiliging-lessen.ts';
+import { CEL_KEUZES, CEL_MBIT, CEL_RONDES, DC_KEUZES, DC_RONDES, DOWNLOAD_KEUZES, DOWNLOAD_MBIT, DOWNLOAD_RONDES, KABEL_KEUZES, KABEL_RONDES, SAT_KEUZES, SAT_RONDES } from '../src/content/internet-lessen.ts';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal.ts';
+import { DH_A, DH_B, DH_G, DH_KEUZES, DH_P, SLOT_CODE } from '../src/content/beveiliging-vak-lessen.ts';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('Netwerk en veiligheid', () => {
@@ -86,20 +86,20 @@ describe('Netwerk en veiligheid', () => {
 
 describe('vakroute protocollen en routering', () => {
   it('rekent blokken adressen uit', async () => {
-    const { adressenIn } = await import('../src/netwerk-core');
+    const { adressenIn } = await import('../src/netwerk-core.ts');
     expect(adressenIn(24)).toBe(256);
     expect(adressenIn(26)).toBe(64);
     expect(adressenIn(28, true)).toBe(14);
     expect(adressenIn(30, true)).toBe(2);
   });
   it('vindt de kortste weg, ook via een omweg', async () => {
-    const { kortsteWeg } = await import('../src/netwerk-core');
-    const { VERBINDINGEN, WEG_DOELEN, WEG_KEUZES, SUBNET_RONDES, SUBNET_KEUZES, TCP_RONDES, TCP_KEUZES } = await import('../src/content/netwerk-vak-lessen');
+    const { kortsteWeg } = await import('../src/netwerk-core.ts');
+    const { VERBINDINGEN, WEG_DOELEN, WEG_KEUZES, SUBNET_RONDES, SUBNET_KEUZES, TCP_RONDES, TCP_KEUZES } = await import('../src/content/netwerk-vak-lessen.ts');
     const d = kortsteWeg(VERBINDINGEN, 'A');
     expect(d).toEqual({ A: 0, C: 1, B: 3, D: 4, E: 7 });
     /* Elk goed antwoord staat tussen de keuzes. */
     for (const r of WEG_DOELEN) expect(WEG_KEUZES).toContain(d[r]);
-    const { adressenIn } = await import('../src/netwerk-core');
+    const { adressenIn } = await import('../src/netwerk-core.ts');
     for (const r of SUBNET_RONDES) expect(SUBNET_KEUZES).toContain(adressenIn(r.prefix, r.bruikbaar));
     for (const r of TCP_RONDES) expect(TCP_KEUZES).toContain(r.seq + r.len);
   });
@@ -107,20 +107,20 @@ describe('vakroute protocollen en routering', () => {
 
 describe('vakroute draadloos', () => {
   it('rekent kanalen, dBm en bits per punt goed uit', async () => {
-    const { kanalenVrij, kanaalMHz, dbmOpAfstand, bitsBijSnr } = await import('../src/netwerk-core');
+    const { kanalenVrij, kanaalMHz, dbmOpAfstand, bitsBijSnr } = await import('../src/netwerk-core.ts');
     expect([kanaalMHz(1), kanaalMHz(6), kanaalMHz(11)]).toEqual([2412, 2437, 2462]);
     expect(kanalenVrij(1, 6)).toBe(true);
     expect(kanalenVrij(1, 3)).toBe(false);
     expect(dbmOpAfstand(-20, 2)).toBe(-26);
     expect(dbmOpAfstand(-20, 16)).toBe(-44);
-    const { QAM_TABEL } = await import('../src/content/netwerk-draadloos-lessen');
+    const { QAM_TABEL } = await import('../src/content/netwerk-draadloos-lessen.ts');
     expect(bitsBijSnr(30, QAM_TABEL)).toBe(8);
     expect(bitsBijSnr(15, QAM_TABEL)).toBe(2);
     expect(bitsBijSnr(3, QAM_TABEL)).toBe(0);
   });
   it('heeft elk goed antwoord tussen de keuzes, en beide soorten kanaalparen', async () => {
-    const { kanalenVrij, dbmOpAfstand, bitsBijSnr } = await import('../src/netwerk-core');
-    const d = await import('../src/content/netwerk-draadloos-lessen');
+    const { kanalenVrij, dbmOpAfstand, bitsBijSnr } = await import('../src/netwerk-core.ts');
+    const d = await import('../src/content/netwerk-draadloos-lessen.ts');
     for (const r of d.DBM_RONDES) expect(d.DBM_KEUZES).toContain(dbmOpAfstand(d.DBM_OP_1M, r.m, r.muur));
     for (const r of d.SNELHEID_RONDES) expect(d.SNELHEID_KEUZES).toContain(bitsBijSnr(r.signaal - r.ruis, d.QAM_TABEL));
     const vrij = d.KANAAL_PAREN.map(([a, b]) => kanalenVrij(a, b));

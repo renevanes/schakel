@@ -8,9 +8,9 @@ import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { build } from 'vite';
-import { siteConfig } from '../vite.config';
-import statistiek from '../src/statistiek-config.json';
-import buddy from '../src/buddy-config.json';
+import { siteConfig } from '../vite.config.ts';
+import statistiek from '../src/statistiek-config.json' with { type: 'json' };
+import buddy from '../src/buddy-config.json' with { type: 'json' };
 
 /** Namen die alleen in de code staan: XML-naamruimten. Een browser haalt ze niet op. */
 const NAAMRUIMTEN = ['http://www.w3.org/2000/svg', 'http://www.w3.org/1999/xhtml', 'http://www.w3.org/1999/xlink'];

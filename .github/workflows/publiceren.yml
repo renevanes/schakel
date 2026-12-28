@@ -69,7 +69,7 @@ jobs:
       # van buiten. Het komt bij elke release (stap Versie vastleggen hieronder).
       - name: Organisatiepakket bouwen
         run: |
-          npx vite build --mode organisatie
+          npx vite build --configLoader native --mode organisatie
           node scripts/pakket.mjs organisatie
           node scripts/grootte.mjs dist-organisatie
           unzip -tq dist-pakketten/schakel-organisatie-*.zip
@@ -114,7 +114,7 @@ jobs:
 
       - name: Site opnieuw bouwen met de downloadknop van de app
         if: steps.app.outputs.uit == 'ja'
-        run: npx vite build
+        run: npx vite build --configLoader native
 
       - name: Versie vastleggen, taggen en uitbrengen
         if: steps.versie.outputs.nieuw == 'ja'

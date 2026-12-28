@@ -2,17 +2,17 @@
  * Hoe software werkt: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten en gegevens staan in content/software-lessen.ts.
  */
-import { APP_START, APP_STEPS, BUG_AT, BUG_LINES, DISCOUNT_FROM, LAST_GOOD, PROMPTS, SOFT_CHAPTER, SOFT_LESSONS, SQUARE_SIZES, TEST_AMOUNTS, VAR_LINES, VAR_NAMES, VERSIONS } from './content/software-lessen';
-import { AGENT_KEUZES, AGENT_LOG, AIP_CHAPTER, AIP_LESSONS, CONTEXT, RISICO, UITLEG, VERZINT, VOORSPEL, type AipRegel, type AipRonde } from './content/ai-programmeren-lessen';
-import { STRENG, TAAL_CHAPTER, TAAL_LESSONS, TAAL_PROEVEN, TOOLS_CHAPTER, TOOLS_LESSONS, TOOLS_PROEVEN, ZELFDE } from './content/programmeertalen-lessen';
-import { KETEN_STAPPEN } from './content/vertrouwen-lessen';
-import { icon } from './icons';
-import { lang, t, w } from './i18n';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { orderWidget, twoWayWidget } from './kijk-widgets';
-import { proefSpel } from './proef-spel';
+import { APP_START, APP_STEPS, BUG_AT, BUG_LINES, DISCOUNT_FROM, LAST_GOOD, PROMPTS, SOFT_CHAPTER, SOFT_LESSONS, SQUARE_SIZES, TEST_AMOUNTS, VAR_LINES, VAR_NAMES, VERSIONS } from './content/software-lessen.ts';
+import { AGENT_KEUZES, AGENT_LOG, AIP_CHAPTER, AIP_LESSONS, CONTEXT, RISICO, UITLEG, VERZINT, VOORSPEL, type AipRegel, type AipRonde } from './content/ai-programmeren-lessen.ts';
+import { STRENG, TAAL_CHAPTER, TAAL_LESSONS, TAAL_PROEVEN, TOOLS_CHAPTER, TOOLS_LESSONS, TOOLS_PROEVEN, ZELFDE } from './content/programmeertalen-lessen.ts';
+import { KETEN_STAPPEN } from './content/vertrouwen-lessen.ts';
+import { icon } from './icons.ts';
+import { lang, t, w } from './i18n.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
+import { orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { proefSpel } from './proef-spel.ts';
 import './software.css';
-import { esc } from './html';
+import { esc } from './html.ts';
 
 const say = (root: HTMLElement, s: string): void => { root.querySelector('[data-say]')!.textContent = s; };
 /** Code met de namen van de vakjes in de taal van de lezer. */

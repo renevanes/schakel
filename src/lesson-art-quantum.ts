@@ -2,8 +2,8 @@
  * Tekeningen bij Computer bouwen, deel Quantumcomputers van binnen (src/lessen/computer/quantum/): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { klein as label, L, padOpen as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { klein as label, L, padOpen as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 const klein = (x: number, y: number, s: string): string => tx(x, y, s, 'mid small');
 const r1 = (n: number): string => String(Math.round(n * 10) / 10);

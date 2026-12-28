@@ -3,9 +3,9 @@
  * In het laatste hoofdstuk maakt het bordje een eigen webpagina in je thuis-wifi: je telefoon ziet de metingen en drukt op knoppen.
  * Er gaat niets naar een clouddienst. Geen van deze lessen is al met een echte ESP32 nagebouwd; dat staat ook in de les.
  */
-import type { CodeChapterDef, CodeLessonDef } from './code-lessen';
-import { naarCodeles } from '../lessen/codeles';
-import { LESSEN } from '../lessen/maken/code-esp32';
+import type { CodeChapterDef, CodeLessonDef } from './code-lessen.ts';
+import { naarCodeles } from '../lessen/codeles.ts';
+import { LESSEN } from '../lessen/maken/code-esp32/index.ts';
 
 
 type W = [string, string];

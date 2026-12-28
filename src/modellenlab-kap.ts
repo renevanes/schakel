@@ -2,10 +2,10 @@
  * Het Modellenlab, onder de motorkap: de verbindingen van een model als tekening, met hun gewichten. Je kiest een verbinding,
  * verandert het gewicht en ziet meteen wat dat doet. Er wordt niets bewaard: het model zelf blijft zoals het getraind is.
  */
-import type { Code } from './modellenlab-code';
-import { chip, chips, esc, mooi, tabs, vul } from './modellenlab-gemeen';
-import { icon } from './icons';
-import { t } from './i18n';
+import type { Code } from './modellenlab-code.ts';
+import { chip, chips, esc, mooi, tabs, vul } from './modellenlab-gemeen.ts';
+import { icon } from './icons.ts';
+import { t } from './i18n.ts';
 
 /** Een verbinding van een bolletje naar een bolletje in de volgende laag. */
 export interface Verbinding { laag: number; van: number; naar: number; /** Hoe ver je het gewicht kunt verschuiven, naar beide kanten. */ ruim: number; /** Hoe zwaar hij meetelt, van 0 tot 1. */ zwaar: () => number; lees: () => number; zet: (v: number) => void }

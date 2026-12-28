@@ -1,10 +1,10 @@
 /** Een overzicht wordt nooit langer door een knop, en elk hoofdstuk en elke les heeft een plaatje (wens Rene, 24 dec 2026). */
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { nl } from '../src/content/nl';
-import { PATHS, codeSet, pathItems } from '../src/paths';
-import { coverArt, makeArt } from '../src/lesson-art';
-import { buildThumb } from '../src/item-art';
+import { nl } from '../src/content/nl.ts';
+import { PATHS, codeSet, pathItems } from '../src/paths.ts';
+import { coverArt, makeArt } from '../src/lesson-art.ts';
+import { buildThumb } from '../src/item-art.ts';
 
 describe('overzichten', () => {
   it('bladeren in plaats van een lijst die steeds langer wordt', () => {

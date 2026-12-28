@@ -4,9 +4,9 @@
  * Elk pad, elke route en elke startvraag hoort bij precies één onderwerp; tests/start-onderwerpen.test.ts kijkt dat na.
  * hoofdstukken: losse hoofdstukken uit een pad dat bij een ander onderwerp hoort ('pad/hoofdstuk', zoals op de padpagina).
  */
-import type { PadKleur, PathKey } from '../paths';
-import type { QuestionArt } from '../start-art';
-import type { OnderwerpKey } from './onderwerpen';
+import type { PadKleur, PathKey } from '../paths.ts';
+import type { QuestionArt } from '../start-art.ts';
+import type { OnderwerpKey } from './onderwerpen.ts';
 
 export interface StartOnderwerp {
   key: OnderwerpKey;

@@ -1,5 +1,5 @@
-import { lang } from './i18n';
-import type { Widget } from './pc';
+import { lang } from './i18n.ts';
+import type { Widget } from './pc.ts';
 const w = (nl: string,en: string): string => lang === 'en' ? en : nl;
 export const draaiTrommel = (pos: number) => (pos + 1) % 6;
 export const trommelVak = [3, 5, 2, 0, 7, 1];

@@ -6,9 +6,9 @@
  * Teksten staan als [Nederlands, Engels].
  * De lessen staan per deel in apparaten/; hier staan de getallen voor de proefjes en komen de delen samen.
  */
-import type { PcLesson, Words } from './pc-lessen';
-import { APP_LESSEN } from '../lessen/apparaten';
-import { naarKijkles } from '../lessen/les';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import { APP_LESSEN } from '../lessen/apparaten/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
 
 export const APP_CHAPTER_ID = 29;
 export const APP_CHAPTER = {

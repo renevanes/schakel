@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { CORNER_TRACK, P, SMOOTH, lap, room } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { CORNER_TRACK, P, SMOOTH, lap, room } from './hulp.ts';
 
 export default codeles({
   slug: 'soepel-bijsturen', hoofdstuk: 'lijn', pad: 'robots',

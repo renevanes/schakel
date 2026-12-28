@@ -2,13 +2,13 @@
  * Het Modellenlab: een neuraal netwerk als tekening, met lagen, neuronen en bij elke lijn een gewicht. Tik je op een neuron, dan
  * staan de gewichten bij zijn lijnen en zie je hoe hij rekent. De tekening volgt het model, ook terwijl het oefent.
  */
-import { forward, type Net } from './ai-nn';
-import { fmt } from './ai-motor';
-import { t } from './i18n';
-import { esc, procent, vul } from './modellenlab-gemeen';
-import { kijkvak } from './modellenlab-kijkvak';
-import type { Beeld3, Lijn3 } from './net3d-core';
-import { kansenNa, lees, plekken, type PraatNet } from './praat-net';
+import { forward, type Net } from './ai-nn.ts';
+import { fmt } from './ai-motor.ts';
+import { t } from './i18n.ts';
+import { esc, procent, vul } from './modellenlab-gemeen.ts';
+import { kijkvak } from './modellenlab-kijkvak.ts';
+import type { Beeld3, Lijn3 } from './net3d-core.ts';
+import { kansenNa, lees, plekken, type PraatNet } from './praat-net.ts';
 
 const kort = (v: number): string => fmt(v, 2), rood = (v: number): string => (v < 0 ? 'min' : 'plus');
 /** Smal op een telefoon, breed als er plek is: zo blijft de tekst overal leesbaar. */

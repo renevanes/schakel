@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { VOORBEELDEN, vanVoorbeeld } from '../src/modellenlab-core';
-import { MAX_UITLEG, STAPPEN, type Bank } from '../src/modellenlab-gemeen';
-import { GETAL } from '../src/modellenlab-getal';
-import { NAAM } from '../src/modellenlab-naam';
-import { PRAAT } from '../src/modellenlab-praat';
-import { SOORT } from '../src/modellenlab-soort';
+import { VOORBEELDEN, vanVoorbeeld } from '../src/modellenlab-core.ts';
+import { MAX_UITLEG, STAPPEN, type Bank } from '../src/modellenlab-gemeen.ts';
+import { GETAL } from '../src/modellenlab-getal.ts';
+import { NAAM } from '../src/modellenlab-naam.ts';
+import { PRAAT } from '../src/modellenlab-praat.ts';
+import { SOORT } from '../src/modellenlab-soort.ts';
 
 describe('Modellenlab: de uitleg over de fout', () => {
   it('elk voorbeeld van elke werkbank heeft fouten die kleiner worden door te trainen', () => {

@@ -1,5 +1,5 @@
 /** Lesadressen staan geheel in het fragment, ook op GitHub Pages en in de Android-app. */
-import { t } from './i18n';
+import { t } from './i18n.ts';
 
 export type WorkMode = 'real' | 'digital';
 /** via: de ingang waarlangs je de les opende (src/les-plek.ts), zoals vraag-video, route-beveiliging of les-<slug>.<stap>. */

@@ -1,6 +1,6 @@
-import { codeles } from '../../codeles';
-import { FOLLOW, LINE_TRACK, P, drive, near, room } from './hulp';
-import { box, isImage } from '../../../code-core';
+import { codeles } from '../../codeles.ts';
+import { FOLLOW, LINE_TRACK, P, drive, near, room } from './hulp.ts';
+import { box, isImage } from '../../../code-core.ts';
 
 export default codeles({
   slug: 'bezorgrobot', hoofdstuk: 'eindproject', pad: 'robots',

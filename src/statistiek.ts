@@ -4,8 +4,8 @@
  * Het meet niet: zonder token in statistiek-config.json, buiten de echte site (zoals bij het bouwen of testen),
  * zonder internet, als de browser vraagt om niet te volgen, en als je Tel mij niet mee aanzet bij Over Schakel.
  */
-import config from './statistiek-config.json';
-import { ZONDER_DIENSTEN } from './pakket';
+import config from './statistiek-config.json' with { type: 'json' };
+import { ZONDER_DIENSTEN } from './pakket.ts';
 
 export const STATS_TOKEN: string = (config as { token: string }).token;
 const KEY = 'schakel.nietmeten';

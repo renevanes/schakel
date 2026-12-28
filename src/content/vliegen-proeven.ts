@@ -1,5 +1,5 @@
 /** De proefjes van Hoe apparaten werken, deel Vliegen (29-17). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const VLIEGEN_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'app-waarom-een-vliegtuig-vliegt-p': { soort: 'sorteer', vraag: ["Geeft dit meer of minder draagkracht?", "Does this give more or less lift?"], bakken: [["Meer", "More"], ["Minder", "Less"]], items: [

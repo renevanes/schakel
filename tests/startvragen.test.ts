@@ -1,15 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { en } from '../src/content/en';
-import { nl } from '../src/content/nl';
-import { lang, t } from '../src/i18n';
-import { START_QUESTIONS } from '../src/content/startvragen';
-import { homeOf, kijkEstimate, kijkLesson } from '../src/paths';
-import { lessonHref, readLessonAddress, recentQuestion, useLessonLinks, leaveLessonLinks } from '../src/lesson-links';
-import { questionSeries, seriesProgress } from '../src/question-series';
-import { lesPlek } from '../src/les-plek';
-import { questionArt } from '../src/start-art';
-import { startQuestions } from '../src/start-questions';
+import { en } from '../src/content/en.ts';
+import { nl } from '../src/content/nl.ts';
+import { lang, t } from '../src/i18n.ts';
+import { START_QUESTIONS } from '../src/content/startvragen.ts';
+import { homeOf, kijkEstimate, kijkLesson } from '../src/paths.ts';
+import { lessonHref, readLessonAddress, recentQuestion, useLessonLinks, leaveLessonLinks } from '../src/lesson-links.ts';
+import { questionSeries, seriesProgress } from '../src/question-series.ts';
+import { lesPlek } from '../src/les-plek.ts';
+import { questionArt } from '../src/start-art.ts';
+import { startQuestions } from '../src/start-questions.ts';
 
 describe('Startvragen in beeld', () => {
   const content = lang === 'en' ? en : nl;

@@ -1,5 +1,5 @@
-import type { Words } from './pc-lessen';
-import { ZONDER_DIENSTEN } from '../pakket';
+import type { Words } from './pc-lessen.ts';
+import { ZONDER_DIENSTEN } from '../pakket.ts';
 export const WERELD_TIJD: Record<string,{jaar:number;label:Words}> = {
   'geschiedenis-magnetische-trommel': {jaar:1932,label:['magnetische trommel','magnetic drum']},
   'geschiedenis-computer-speelt-muziek': {jaar:1951,label:['computermuziek','computer music']},

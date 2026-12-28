@@ -1,5 +1,5 @@
 /* Hulpjes voor de codelessen in deze map: programma's, onderdelen en controles die meer lessen gebruiken. */
-import { box, lineDistance, type Expr, type Program, type Runner, type World } from '../../../code-core';
+import { box, lineDistance, type Expr, type Program, type Runner, type World } from '../../../code-core.ts';
 
 export const P = (p: Partial<Program>): Program => ({ start: [], steeds: [], knopA: [], knopB: [], schud: [], ...p });
 export const room = (w: number, h: number, extra: World['walls'] = []): World['walls'] => [...box(0, 0, w, h), ...extra];

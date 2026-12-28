@@ -2,7 +2,7 @@
  * Vaktermen uit Netwerk en internet, hoofdstukken Het web en je apps en Je netwerk thuis (plan verdieping, 18 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const WEB_VAKTERMEN: Record<string, Vakterm> = {
   statuscode: { nl: ['Statuscode', 'het getal dat zegt hoe het ging', 'Het getal van drie cijfers waarmee een webserver zijn antwoord begint, zoals 200 (gelukt) of 404 (niet gevonden).', 'Het eerste cijfer zegt de soort: 2 gelukt, 3 kijk ergens anders, 4 fout aan jouw kant, 5 fout bij de server. Bekend zijn ook 301 (verhuisd), 403 (geen toegang), 429 (te veel vragen) en 503 (even niet beschikbaar).'], w: { nl: ['statuscode', 'statuscodes'], en: ['status code', 'status codes'] } },

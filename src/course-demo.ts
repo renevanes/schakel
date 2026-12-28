@@ -1,7 +1,7 @@
-import { t } from './i18n';
-import { icon } from './icons';
-import { toBits } from './theory-core';
-import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
+import { t } from './i18n.ts';
+import { icon } from './icons.ts';
+import { toBits } from './theory-core.ts';
+import { highlightMotion, motionMark, motionSnapshot } from './learning-motion.ts';
 
 type Command = 'LADEN' | 'ERBIJ' | 'TONEN' | 'STOP';
 const commandLabel = (op: Command) => ({

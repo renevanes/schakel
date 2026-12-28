@@ -1,4 +1,4 @@
-import type { BilingualQuestion } from '../question-core';
+import type { BilingualQuestion } from '../question-core.ts';
 
 const opt = (id: string, nl: string, en: string) => ({ id, text: [nl, en] as const });
 

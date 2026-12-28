@@ -6,13 +6,13 @@
  * Ontbreekt een tekst voor Technisch, dan neemt Schakel die van Met vakwoorden, en anders de gewone. Geen DOM.
  * De interne sleutels (ontdekker, bouwer, maker) blijven, zodat opgeslagen voortgang blijft werken.
  */
-import { tipAttrs } from './tips';
-import { icon } from './icons';
-import type { Content, Lesson } from './content/types';
-import type { LevelText, LevelTexts } from './content/niveaus';
-import { t } from './i18n';
-import { ZONDER_DIENSTEN } from './pakket';
-import { esc as attr } from './html';
+import { tipAttrs } from './tips.ts';
+import { icon } from './icons.ts';
+import type { Content, Lesson } from './content/types.ts';
+import type { LevelText, LevelTexts } from './content/niveaus.ts';
+import { t } from './i18n.ts';
+import { ZONDER_DIENSTEN } from './pakket.ts';
+import { esc as attr } from './html.ts';
 
 export type Level = 'ontdekker' | 'bouwer' | 'maker';
 export const LEVELS: { key: Level; name: string; short: string; sub: string; icon: string }[] = [

@@ -2,8 +2,8 @@
  * Tekeningen bij het pad Hoe apparaten werken (content/apparaten/ en pad-verhaal-apparaten.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120). Golven, lucht, oren en luidsprekers.
  */
-import { lamp, tx, wire } from './term-art';
-import { bitRij as bitRow, blokHoog as blok, L, streep as arrow, vakRond as box, type Art } from './teken-hulp';
+import { lamp, tx, wire } from './term-art.ts';
+import { bitRij as bitRow, blokHoog as blok, L, streep as arrow, vakRond as box, type Art } from './teken-hulp.ts';
 
 const dot = (x: number, y: number, r = 3, cls = 'air'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
 const f1 = (n: number): string => n.toFixed(1);

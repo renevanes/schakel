@@ -3,14 +3,14 @@
  * terwijl er nog vragen open staan (wens Rene, 14 dec 2026). Zo kun je de vragen overslaan, meteen door naar
  * de volgende les, en later zien wat je nog moet doen.
  */
-import { C, save, store } from './shared';
-import { t } from './i18n';
-import { icon } from './icons';
-import { findCodeLesson } from './paths';
-import type { LesPlek } from './les-plek';
-import { buildThumb, codeThumb, kijkThumb } from './item-art';
-import { questionStatus, type Question } from './question-core';
-import { attemptFor } from './question-view';
+import { C, save, store } from './shared.ts';
+import { t } from './i18n.ts';
+import { icon } from './icons.ts';
+import { findCodeLesson } from './paths.ts';
+import type { LesPlek } from './les-plek.ts';
+import { buildThumb, codeThumb, kijkThumb } from './item-art.ts';
+import { questionStatus, type Question } from './question-core.ts';
+import { attemptFor } from './question-view.ts';
 
 /** Onthoud dat je dit scherm van de les hebt gezien. */
 export function markViewed(slug: string, key: string): void {

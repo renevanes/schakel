@@ -1,7 +1,7 @@
-import { t, lang } from './i18n';
-import { icon } from './icons';
-import { SPEECH_RATES, canSpeak, getSpeech, onSpeechProblem, onVoices, saveSpeech, speakSample, speechState, voiceChoices, type SpeechRate, type SpeechState } from './speech';
-import { esc as attr } from './html';
+import { t, lang } from './i18n.ts';
+import { icon } from './icons.ts';
+import { SPEECH_RATES, canSpeak, getSpeech, onSpeechProblem, onVoices, saveSpeech, speakSample, speechState, voiceChoices, type SpeechRate, type SpeechState } from './speech.ts';
+import { esc as attr } from './html.ts';
 
 /**
  * Keuzes voor voorlezen: tempo en stem. Staan in het menu Weergave in de les en op Meer > Weergave en leesbaarheid,

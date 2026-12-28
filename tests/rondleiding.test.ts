@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { ui as EN_UI } from '../src/content/en-ui';
-import { TOUR, TOUR_PARTS, unseenParts } from '../src/rondleiding-core';
-import { withoutProfileData } from '../src/progress-core';
+import { ui as EN_UI } from '../src/content/en-ui.ts';
+import { TOUR, TOUR_PARTS, unseenParts } from '../src/rondleiding-core.ts';
+import { withoutProfileData } from '../src/progress-core.ts';
 
 /*
  * Rondleiding in de les (wens Rene, 14 dec 2026): de eerste keer licht Schakel de knoppen in de les één voor één op.

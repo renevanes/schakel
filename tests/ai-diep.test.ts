@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { BEELD_EN_GELUID, LEREN_BETER, SPELEN, TAALMODEL_VAN_BINNEN, VEILIG } from '../src/lessen/ai';
-import { naarKijkles } from '../src/lessen/les';
-import { AI_TECH_LESSONS, AI_TECH_PARTS } from '../src/content/ai-lessen';
+import { BEELD_EN_GELUID, LEREN_BETER, SPELEN, TAALMODEL_VAN_BINNEN, VEILIG } from '../src/lessen/ai/index.ts';
+import { naarKijkles } from '../src/lessen/les.ts';
+import { AI_TECH_LESSONS, AI_TECH_PARTS } from '../src/content/ai-lessen.ts';
 import {
   BATCH_SIZES, INIT_SCALES, OPTIM_RATES, RIDGE_LAMBDAS, batchNoise, batchOk, batchSteps, initOk, initSpread, optimEnd, optimOk, ridgeBest, ridgeErrors, searchBest, searchOk, SEARCH_POINTS,
   BPE_GOAL, MOE_ACTIVE, MOE_COUNTS, PICK_OPEN, PICK_SURE, PPL_MODELS, avgLoss, bpeMerge, bpePairs, bpeStart, bpeTotal, maskAllowed, maskOk, moeActive, moeOk, moeTotal, perplexity, pickKeep, pickOk, pickRenorm, pplBest, ropeScore, wordLoss,
   BANDIT_EPS, GAMMAS, REWARDS, bandit, farValue, gammaOk, pathValues, pgAdvantages, pgOk, rewardOk, treeChoice, treePositions, treeValue,
   GUIDE_W, PATCH_SIZES, WINDOWS_MS, alphaBar, cleanPixel, clipMatrix, clipOk, clipProbs, freqStep, guideOk, guided, melFrames, noiseOk, noisyPixel, patchCost, patchOk, patchTokens, patchValues, snr, windowOk,
   KL_LEVELS, STEER_ALPHAS, attackAny, attackOk, goldReward, klBest, prefOk, prefProb, safetyCounts, safetyOk, steerNorm, steerOk, steerScore,
-} from '../src/ai-diep-core';
+} from '../src/ai-diep-core.ts';
 
 const DELEN = [LEREN_BETER, TAALMODEL_VAN_BINNEN, SPELEN, BEELD_EN_GELUID, VEILIG].map((d) => d.map(naarKijkles));
 const slugs = (ls: { slug: string }[]): string[] => ls.map((l) => l.slug);

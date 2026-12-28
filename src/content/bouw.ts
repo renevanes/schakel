@@ -5,8 +5,8 @@
  * dus in gebruik, zodat alle verwijzingen blijven kloppen.
  * Vraagt iets een deel van een les op voordat die geladen is, dan geeft dat een duidelijke fout in plaats van een lege les.
  */
-import type { Lesson } from './types';
-import { BOUW_INDEX } from './bouw-index.gen';
+import type { Lesson } from './types.ts';
+import { BOUW_INDEX } from './bouw-index.gen.ts';
 
 export interface BouwInfo {
   id: number; slug: string; chapter: number; estimate: Lesson['estimate']; parts: [string, number][];

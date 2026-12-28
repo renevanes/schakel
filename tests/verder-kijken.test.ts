@@ -1,9 +1,9 @@
 /** Verder kijken (src/verder-kijken.ts): elke les wijst naar drie verwante lessen, en naar elke les wordt verwezen. */
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { VERDER_LESSEN, VERDER_NRS } from '../src/content/verder.gen';
-import { VERDER_KIES } from '../src/content/verder-kies';
-import { PATHS, chapterOf, homeOf, nextInPath, pathItems } from '../src/paths';
+import { nl } from '../src/content/nl.ts';
+import { VERDER_LESSEN, VERDER_NRS } from '../src/content/verder.gen.ts';
+import { VERDER_KIES } from '../src/content/verder-kies.ts';
+import { PATHS, chapterOf, homeOf, nextInPath, pathItems } from '../src/paths.ts';
 
 const alle = [...new Set(PATHS.flatMap((p) => pathItems(nl, p).map((x) => x.slug)))];
 const naar = new Map(VERDER_LESSEN.map((s, i) => [s, VERDER_NRS[i].map((n) => VERDER_LESSEN[n])]));

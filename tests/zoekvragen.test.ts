@@ -3,14 +3,14 @@
  * Valt er een vraag af, kijk dan eerst of de les verhuisd is, en vul anders ANDERE_WOORDEN aan (src/content/zoekwoorden.ts).
  */
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { theoryModules } from '../src/content/theorie';
-import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen';
-import { allLessons } from '../src/vindbaar';
-import { libraryBase } from '../src/bibliotheek-index';
-import { search, searchItems, zoekBreed } from '../src/begrippen-core';
-import { ANDERE_WOORDEN } from '../src/content/zoekwoorden';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { theoryModules } from '../src/content/theorie.ts';
+import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen.ts';
+import { allLessons } from '../src/vindbaar.ts';
+import { libraryBase } from '../src/bibliotheek-index.ts';
+import { search, searchItems, zoekBreed } from '../src/begrippen-core.ts';
+import { ANDERE_WOORDEN } from '../src/content/zoekwoorden.ts';
 
 /* De bibliotheek heeft de taal van de site, en Node is Engels; vindbaar.ts geeft de lessen altijd in het Nederlands. */
 const items = searchItems(nl, theoryModules(), 'nl', allLessons(nl).map((l) => ({ ...l, pathTitle: '' })), KIJK_TERMS);

@@ -3,7 +3,7 @@
  * ruimtepuin en terug door de dampkring. De lessen staan in src/lessen/ruimtevaart/aarde/, de proefjes in ruimtevaart.ts.
  * Teksten als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /** Het weer van boven: welke weersatelliet past bij de taak? 0 = stil boven Europa, 1 = laag over de polen. */
 export const WEER_SATS: Words[] = [['Stil boven Europa (36.000 km)', 'Still above Europe (36,000 km)'], ['Laag over de polen (800 km)', 'Low over the poles (800 km)']];

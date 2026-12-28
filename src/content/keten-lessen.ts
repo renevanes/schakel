@@ -6,7 +6,7 @@
  * - app-de-slimme-meter: meten, terugleveren en het net in balans thuis (Hoe apparaten werken)
  * Teksten staan als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 /** Proefje keten-verstuur: de 6 schakels van een chatbericht in volgorde. */

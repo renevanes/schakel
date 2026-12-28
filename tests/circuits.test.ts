@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { allParts, checkCircuit, DIGITS, flowPaths, hidden, isScreenKey, numState, SEGMENTS, settle, simulate, type Leds, type Mem, type State } from '../src/core';
-import { nl } from '../src/content/nl';
+import { allParts, checkCircuit, DIGITS, flowPaths, hidden, isScreenKey, numState, SEGMENTS, settle, simulate, type Leds, type Mem, type State } from '../src/core.ts';
+import { nl } from '../src/content/nl.ts';
 
 const les = (title: string) => nl.lessons.find((l) => l.title === title)!;
 const firstState = (set: State | State[] | undefined): State => (Array.isArray(set) ? {} : { ...set });

@@ -3,8 +3,8 @@
  * komen de andere op dezelfde plek. Een knop die de lijst langer maakt (Meer, Toon alles) gebruiken we niet.
  * Welke bladzijde of welk tabblad openstaat, staat in de geschiedenis van de browser: met Terug kom je op dezelfde plek uit.
  */
-import { t } from './i18n';
-import { icon } from './icons';
+import { t } from './i18n.ts';
+import { icon } from './icons.ts';
 import './blader.css';
 
 type Stand = Record<string, unknown>;

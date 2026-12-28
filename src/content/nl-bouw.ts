@@ -4,13 +4,13 @@
  * dat in de lessen zelf staat. Start, Lessen en de padpagina's gebruiken de lijst in bouw-index.gen.ts,
  * die scripts/lijsten.mjs bij dev, test en build vanzelf maakt.
  */
-import { lessonEstimate } from './lesson-guide';
-import { workshop } from './workshop';
-import { calculator } from './rekenmachine';
-import { computer } from './computer';
-import type { Lesson } from './types';
-import { LESSEN } from '../lessen/computer/bouw';
-import { bouwSlug } from '../lessen/bouwles';
+import { lessonEstimate } from './lesson-guide.ts';
+import { workshop } from './workshop.ts';
+import { calculator } from './rekenmachine.ts';
+import { computer } from './computer.ts';
+import type { Lesson } from './types.ts';
+import { LESSEN } from '../lessen/computer/bouw/index.ts';
+import { bouwSlug } from '../lessen/bouwles.ts';
 
 let cache: Lesson[] | undefined;
 /** Alle bouwlessen, in de volgorde van de site. */

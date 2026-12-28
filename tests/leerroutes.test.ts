@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen';
+import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen.ts';
 import { readFileSync, readdirSync } from 'fs';
-import { nl } from '../src/content/nl';
-import { LEER_ROUTES, MATEN, type Maat } from '../src/content/leerroutes';
-import { homeOf, itemMinutes, kijkLesson, nextInPath, routeItems, routesWith, setRouteMaat } from '../src/paths';
-import { lesPlek } from '../src/les-plek';
-import { t } from '../src/i18n';
+import { nl } from '../src/content/nl.ts';
+import { LEER_ROUTES, MATEN, type Maat } from '../src/content/leerroutes.ts';
+import { homeOf, itemMinutes, kijkLesson, nextInPath, routeItems, routesWith, setRouteMaat } from '../src/paths.ts';
+import { lesPlek } from '../src/les-plek.ts';
+import { t } from '../src/i18n.ts';
 
 /* Routes (plan invalshoeken, 15 dec 2026): lessen uit alle paden op een rij. */
 describe('routes', () => {
@@ -101,9 +101,9 @@ describe('lesteksten', () => {
   });
 });
 
-import { theoryModules } from '../src/content/theorie';
-import { termMap } from '../src/begrippen-core';
-import { lessonTerms, ROUTE_TERMS_MAX, routeNewTerms, termSpots } from '../src/begrippen-plekken';
+import { theoryModules } from '../src/content/theorie.ts';
+import { termMap } from '../src/begrippen-core.ts';
+import { lessonTerms, ROUTE_TERMS_MAX, routeNewTerms, termSpots } from '../src/begrippen-plekken.ts';
 
 /* Een route haalt lessen uit verschillende paden. Elk begrip moet in de route uitgelegd zijn vóór of bij het eerste gebruik. */
 describe('begrippen in een route', () => {
@@ -134,8 +134,8 @@ describe('begrippen in een route', () => {
 
 describe('Komt ook voor in', () => {
   it('noemt op het voorblad elke route met de les, met het hoofdstuk erbij', async () => {
-    const { alsoInNote } = await import('../src/komt-ook-voor');
-    const { LEER_ROUTES } = await import('../src/content/leerroutes');
+    const { alsoInNote } = await import('../src/komt-ook-voor.ts');
+    const { LEER_ROUTES } = await import('../src/content/leerroutes.ts');
     for (const r of LEER_ROUTES) for (const ch of r.chapters) for (const [slug] of ch.lessen) {
       const html = alsoInNote(slug);
       expect(html, slug).toContain('href="#route-' + r.key + '/' + ch.id + '"');

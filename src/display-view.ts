@@ -1,9 +1,9 @@
-import { DEFAULT_DISPLAY, DISPLAY_CHOICES, getDisplay, saveDisplay, type DisplaySetting } from './display-settings';
-import { t } from './i18n';
-import { speechSettingsCard } from './speech-view';
-import { view } from './shared';
+import { DEFAULT_DISPLAY, DISPLAY_CHOICES, getDisplay, saveDisplay, type DisplaySetting } from './display-settings.ts';
+import { t } from './i18n.ts';
+import { speechSettingsCard } from './speech-view.ts';
+import { view } from './shared.ts';
 import './display.css';
-import { samLookRow } from './sam-kiezen';
+import { samLookRow } from './sam-kiezen.ts';
 
 /** De instellingen voor het beeld. Sams uiterlijk staat op een eigen scherm (#sam), net als voorlezen. */
 type Beeld = Exclude<DisplaySetting, 'sam'>;

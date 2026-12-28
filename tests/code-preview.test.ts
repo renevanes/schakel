@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { codeSet } from '../src/paths';
-import { previewArt } from '../src/code-preview';
+import { codeSet } from '../src/paths.ts';
+import { previewArt } from '../src/code-preview.ts';
 
 describe('Zo ziet het eruit bij programmeerlessen', () => {
   for (const k of ['programmeren', 'robots', 'sensoren', 'pico', 'esp32']) for (const L of codeSet(k).lessons)

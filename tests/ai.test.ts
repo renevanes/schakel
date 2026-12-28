@@ -1,22 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { AI_BOUW_LESSONS, AI_BOUW_PARTS, AI_GEBRUIK_LESSONS, AI_WERELD_LESSONS, AI_WERK_LESSONS, AI_CHAPTER_ID, AI_START, AI_LESSONS, AI_MAIN_LESSONS, AI_TECH_CHAPTER_ID, AI_TECH_LESSONS, AI_TECH_PARTS, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from '../src/content/ai-lessen';
-import { AI_GEBRUIK_PROEVEN } from '../src/content/ai-gebruik-proeven';
-import { AI_WERELD_PROEVEN as WERELD_PROEVEN } from '../src/content/ai-wereld-proeven';
-import { AI_ONTSTAAN_PROEVEN } from '../src/content/ai-ontstaan-proeven';
-import { AI_DOORBRAAK_PROEVEN } from '../src/content/ai-doorbraak-proeven';
-import { AI_WERK_PROEVEN } from '../src/content/ai-werk-proeven';
-import { AI_BOUW_PROEVEN } from '../src/content/ai-bouw-proeven';
-import { AI_MEER_PROEVEN } from '../src/content/ai-meer-proeven';
-import { AI_VORM_PROEVEN } from '../src/content/ai-vorm-proeven';
-import { AI_MAAT_PROEVEN } from '../src/content/ai-maat-proeven';
-import { currentPath, isExtra, kijkOf, pathItems, pathOf, pathProgress } from '../src/paths';
-import { START_TRAIN, START_TEST, startGuess } from '../src/ai-start';
-import { BAD_WRITE, FILE_BYTES, TARGET_TRIANGLES, TRIANGLE_STEPS, asPixels, asText, fps, gameGoal, ownerOf, writeAs } from '../src/ai-software-core';
-import { CHATBOT_START, CHATBOT_STEPS, FIT_TEST, FIT_TRAIN, LAYER_START, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, oneNeuronXor, pixelFires, shapeGrid } from '../src/ai-core';
-import { BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, followers, isMajority, learnStep, learnedRight, osStats, runLines, schedule } from '../src/ai-core';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { AI_BOUW_LESSONS, AI_BOUW_PARTS, AI_GEBRUIK_LESSONS, AI_WERELD_LESSONS, AI_WERK_LESSONS, AI_CHAPTER_ID, AI_START, AI_LESSONS, AI_MAIN_LESSONS, AI_TECH_CHAPTER_ID, AI_TECH_LESSONS, AI_TECH_PARTS, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from '../src/content/ai-lessen.ts';
+import { AI_GEBRUIK_PROEVEN } from '../src/content/ai-gebruik-proeven.ts';
+import { AI_WERELD_PROEVEN as WERELD_PROEVEN } from '../src/content/ai-wereld-proeven.ts';
+import { AI_ONTSTAAN_PROEVEN } from '../src/content/ai-ontstaan-proeven.ts';
+import { AI_DOORBRAAK_PROEVEN } from '../src/content/ai-doorbraak-proeven.ts';
+import { AI_WERK_PROEVEN } from '../src/content/ai-werk-proeven.ts';
+import { AI_BOUW_PROEVEN } from '../src/content/ai-bouw-proeven.ts';
+import { AI_MEER_PROEVEN } from '../src/content/ai-meer-proeven.ts';
+import { AI_VORM_PROEVEN } from '../src/content/ai-vorm-proeven.ts';
+import { AI_MAAT_PROEVEN } from '../src/content/ai-maat-proeven.ts';
+import { currentPath, isExtra, kijkOf, pathItems, pathOf, pathProgress } from '../src/paths.ts';
+import { START_TRAIN, START_TEST, startGuess } from '../src/ai-start.ts';
+import { BAD_WRITE, FILE_BYTES, TARGET_TRIANGLES, TRIANGLE_STEPS, asPixels, asText, fps, gameGoal, ownerOf, writeAs } from '../src/ai-software-core.ts';
+import { CHATBOT_START, CHATBOT_STEPS, FIT_TEST, FIT_TRAIN, LAYER_START, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, oneNeuronXor, pixelFires, shapeGrid } from '../src/ai-core.ts';
+import { BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, followers, isMajority, learnStep, learnedRight, osStats, runLines, schedule } from '../src/ai-core.ts';
 
 const AI_WERELD_PROEVEN = { ...WERELD_PROEVEN, ...AI_ONTSTAAN_PROEVEN, ...AI_DOORBRAAK_PROEVEN };
 
@@ -148,7 +148,7 @@ describe('Hoe AI werkt', () => {
 
 describe('AI onder de motorkap: de rekenkern', () => {
   it('terugrekenen geeft dezelfde hellingen als een heel klein beetje schuiven', async () => {
-    const { makeNet, grads, sampleLoss, predict, copyNet } = await import('../src/ai-nn');
+    const { makeNet, grads, sampleLoss, predict, copyNet } = await import('../src/ai-nn.ts');
     for (const acts of [['sigmoid', 'sigmoid'], ['relu', 'lineair']] as const) {
       const n = makeNet([3, 4, 2], [...acts], 7), x = [0.3, -0.8, 0.5], t = [0.2, 0.9];
       const g = grads(n, x, t), eps = 1e-6;
@@ -160,21 +160,21 @@ describe('AI onder de motorkap: de rekenkern', () => {
     }
   });
   it('leert een ANDERS met twee lagen', async () => {
-    const { makeNet, train, predict, lossOf } = await import('../src/ai-nn');
+    const { makeNet, train, predict, lossOf } = await import('../src/ai-nn.ts');
     const data = [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]].map(([a, b, y]) => ({ x: [a, b], t: [y] }));
     const n0 = makeNet([2, 3, 1], ['sigmoid', 'sigmoid'], 3), n = train(n0, data, 2, 3000);
     expect(lossOf(n, data)).toBeLessThan(lossOf(n0, data) / 10);
     for (const d of data) expect(Math.round(predict(n, d.x)[0])).toBe(d.t[0]);
   });
   it('rekent een laag als rij keer rij', async () => {
-    const { matVec } = await import('../src/ai-nn');
+    const { matVec } = await import('../src/ai-nn.ts');
     expect(matVec([[1, 2, 0], [0, 1, 3]], [2, 1, 2])).toEqual([4, 7]);
   });
 });
 
 describe('Van score naar kans: de proefjes', () => {
   it('kan elk proefje af, en rekent hetzelfde als de lessen', async () => {
-    const { GEWICHTEN_BEGIN, KANSEN, KETTINGEN, MAIL_OMA, MAIL_PRIJS, SCORES_BEGIN, aankomst, filterGoed, kansFout, kansenUit, mailScore } = await import('../src/ai-score-core');
+    const { GEWICHTEN_BEGIN, KANSEN, KETTINGEN, MAIL_OMA, MAIL_PRIJS, SCORES_BEGIN, aankomst, filterGoed, kansFout, kansenUit, mailScore } = await import('../src/ai-score-core.ts');
     const les = [1, 2, -4];
     expect([mailScore(MAIL_PRIJS, les), mailScore(MAIL_OMA, les)]).toEqual([4, -3]);
     expect([filterGoed(GEWICHTEN_BEGIN), filterGoed(les)]).toEqual([false, true]);
@@ -186,7 +186,7 @@ describe('Van score naar kans: de proefjes', () => {
 });
 describe('Van gewicht naar fout: de proefjes', () => {
   it('kan elk proefje af, en rekent hetzelfde als de lessen', async () => {
-    const { DAL_GEWICHTEN, DOEL_MIN, DUW_GEWICHTEN, GEWICHT_BEGIN, GEWICHT_MAX, RITTEN, goedeKant, ritFout, zegt } = await import('../src/ai-gewicht-core');
+    const { DAL_GEWICHTEN, DOEL_MIN, DUW_GEWICHTEN, GEWICHT_BEGIN, GEWICHT_MAX, RITTEN, goedeKant, ritFout, zegt } = await import('../src/ai-gewicht-core.ts');
     const goed = DOEL_MIN / RITTEN[RITTEN.length - 1];
     expect(Number.isInteger(goed) && goed <= GEWICHT_MAX && goed !== GEWICHT_BEGIN).toBe(true);
     expect(zegt(5, 4)).toBe(20);
@@ -199,24 +199,24 @@ describe('Van gewicht naar fout: de proefjes', () => {
 
 describe('AI onder de motorkap: de proefjes', () => {
   it('de beste lijn met stapjes van 0,5 heeft fout 1,25, en het begin is ver weg', async () => {
-    const { bestLineLoss, lineLoss, LINE_START } = await import('../src/ai-core');
+    const { bestLineLoss, lineLoss, LINE_START } = await import('../src/ai-core.ts');
     expect(bestLineLoss()).toBeCloseTo(1.25);
     expect(lineLoss(LINE_START.a, LINE_START.b)).toBeGreaterThan(100);
   });
   it('bergaf met de goede kant komt binnen tien stapjes beneden, bergop niet', async () => {
-    const { VALLEY_START, valleyStep, downhill, atBottom } = await import('../src/ai-core');
+    const { VALLEY_START, valleyStep, downhill, atBottom } = await import('../src/ai-core.ts');
     let w = VALLEY_START, k = 0;
     while (!atBottom(w) && k < 10) { w = valleyStep(w, downhill(w)); k++; }
     expect(atBottom(w)).toBe(true);
     expect(valleyStep(VALLEY_START, 1)).toBeGreaterThan(VALLEY_START);
   });
   it('de leersnelheden laten elk gedrag zien, en precies één is het snelst', async () => {
-    const { LEARN_RATES, rateResult, fastestRate } = await import('../src/ai-core');
+    const { LEARN_RATES, rateResult, fastestRate } = await import('../src/ai-core.ts');
     expect(new Set(LEARN_RATES.map(rateResult))).toEqual(new Set(['traag', 'goed', 'schommelt', 'ontploft']));
     expect(fastestRate()).toBe(0.45);
   });
   it('terugrekenen in de keten klopt met de kettingregel en brengt de fout onder 0,01', async () => {
-    const { CHAIN, CHAIN_DONE, chainCalc, chainLearn } = await import('../src/ai-core');
+    const { CHAIN, CHAIN_DONE, chainCalc, chainLearn } = await import('../src/ai-core.ts');
     const g = chainCalc({ w1: CHAIN.w1, w2: CHAIN.w2, steps: 0 });
     expect([g.y, g.loss, g.dy, g.dw2, g.dw1]).toEqual([1, 4, -4, -2, -8]);
     let c = { w1: CHAIN.w1, w2: CHAIN.w2, steps: 0 };
@@ -224,7 +224,7 @@ describe('AI onder de motorkap: de proefjes', () => {
     expect(c.steps).toBeLessThan(15);
   });
   it('de laag met de hand heeft precies één antwoord', async () => {
-    const { MAT_W, MAT_GOAL, MAT_MAX } = await import('../src/ai-core');
+    const { MAT_W, MAT_GOAL, MAT_MAX } = await import('../src/ai-core.ts');
     const hits: number[][] = [];
     for (let a = 0; a <= MAT_MAX; a++) for (let b = 0; b <= MAT_MAX; b++) for (let c = 0; c <= MAT_MAX; c++) { const x = [a, b, c]; if (MAT_W.every((r, j) => r.reduce((s, w, i) => s + w * x[i], 0) === MAT_GOAL[j])) hits.push(x); }
     expect(hits).toEqual([[2, 1, 2]]);
@@ -233,7 +233,7 @@ describe('AI onder de motorkap: de proefjes', () => {
 
 describe('AI onder de motorkap: netwerken die praten', () => {
   it('rekent met woorden: koning − man + vrouw is koningin, en meer', async () => {
-    const { WORD_VECS, wordSum, WORD_SUM_START, WORD_SUM_GOAL } = await import('../src/ai-core');
+    const { WORD_VECS, wordSum, WORD_SUM_START, WORD_SUM_GOAL } = await import('../src/ai-core.ts');
     const ix = (s: string) => WORD_VECS.findIndex((x) => x.w[0] === s);
     expect(wordSum(ix('koning'), ix('man'), ix('vrouw'))).toBe(ix('koningin'));
     expect(wordSum(ix('prins'), ix('jongen'), ix('meisje'))).toBe(ix('prinses'));
@@ -242,7 +242,7 @@ describe('AI onder de motorkap: netwerken die praten', () => {
     expect(WORD_SUM_GOAL).toBe(ix('koningin'));
   });
   it('aandacht telt op tot 1 en hij kijkt het meest naar kat', async () => {
-    const { attention, ATTN_WORDS, ATTN_GOAL } = await import('../src/ai-core');
+    const { attention, ATTN_WORDS, ATTN_GOAL } = await import('../src/ai-core.ts');
     for (let i = 0; i < ATTN_WORDS.length; i++) expect(attention(i).reduce((a, b) => a + b, 0)).toBeCloseTo(1);
     const a = attention(ATTN_GOAL).slice(0, ATTN_GOAL);
     expect(a.indexOf(Math.max(...a))).toBe(1);
@@ -250,18 +250,18 @@ describe('AI onder de motorkap: netwerken die praten', () => {
     expect(ATTN_WORDS[ATTN_GOAL]).toEqual(['hij', 'it']);
   });
   it('de blokken maken de kansen steeds scherper, en tellen op tot 100', async () => {
-    const { BLOCK_STAGES } = await import('../src/ai-core');
+    const { BLOCK_STAGES } = await import('../src/ai-core.ts');
     for (const s of BLOCK_STAGES) expect(s.p.reduce((a, b) => a + b, 0)).toBe(100);
     BLOCK_STAGES.forEach((s, i) => { if (i) expect(s.p[0]).toBeGreaterThan(BLOCK_STAGES[i - 1].p[0]); });
   });
   it('lage temperatuur kiest vijf keer hetzelfde, hoge temperatuur minstens drie woorden', async () => {
-    const { sampleWords, TEMPS } = await import('../src/ai-core');
+    const { sampleWords, TEMPS } = await import('../src/ai-core.ts');
     expect(new Set(sampleWords(TEMPS[0], 1)).size).toBe(1);
     const rounds = [1, 2, 3, 4, 5].map((r) => new Set(sampleWords(TEMPS[TEMPS.length - 1], r)).size);
     expect(rounds.some((n) => n >= 3)).toBe(true);
   });
   it('het venster vindt de naam alleen als hij erin past, in beide talen', async () => {
-    const { windowAnswer, STORY, STORY_QUESTION, WINDOWS, STORY_NAME } = await import('../src/ai-core');
+    const { windowAnswer, STORY, STORY_QUESTION, WINDOWS, STORY_NAME } = await import('../src/ai-core.ts');
     for (const k of [0, 1]) {
       const r = WINDOWS.map((n) => windowAnswer(STORY[k], STORY_QUESTION[k], n));
       expect(r[0].right).toBe(false);
@@ -272,7 +272,7 @@ describe('AI onder de motorkap: netwerken die praten', () => {
 
 describe('AI onder de motorkap: zien, belonen en maken', () => {
   it('de buren zijn het soms oneens, maar niet op de startplek', async () => {
-    const { FRUIT_MAX, FRUIT_START, knn, knnDiffers } = await import('../src/ai-core');
+    const { FRUIT_MAX, FRUIT_START, knn, knnDiffers } = await import('../src/ai-core.ts');
     expect(knnDiffers(...FRUIT_START)).toBe(false);
     let spots = 0;
     for (let x = 0; x <= FRUIT_MAX[0]; x++) for (let y = 0; y <= FRUIT_MAX[1]; y++) if (knnDiffers(x, y)) spots++;
@@ -281,37 +281,37 @@ describe('AI onder de motorkap: zien, belonen en maken', () => {
     expect(knn(6, 4, 5).vote).toBe(1);
   });
   it('een boom met veren en vacht heeft alle dieren goed, de startboom niet', async () => {
-    const { ANIMALS, TREE_START, treeScore } = await import('../src/ai-core');
+    const { ANIMALS, TREE_START, treeScore } = await import('../src/ai-core.ts');
     expect(treeScore(TREE_START)).toBeLessThan(ANIMALS.length);
     expect(treeScore([2, -1, 3])).toBe(ANIMALS.length);
   });
   it('het filter vindt de staande randen van het huisje', async () => {
-    const { CONV_SIZE, FILTERS, HOUSE, convMap } = await import('../src/ai-core');
+    const { CONV_SIZE, FILTERS, HOUSE, convMap } = await import('../src/ai-core.ts');
     const m = convMap(HOUSE, FILTERS[0].k);
     expect(m).toHaveLength(CONV_SIZE);
     expect(Math.max(...m.flat())).toBeGreaterThan(1);
     expect(Math.min(...m.flat())).toBeLessThan(-1);
   });
   it('de cijferherkenner herkent alle tien cijfers en leert bij', async () => {
-    const { DIGITS, digitGuess, digitNet, digitTeach } = await import('../src/ai-core');
+    const { DIGITS, digitGuess, digitNet, digitTeach } = await import('../src/ai-core.ts');
     const n = digitNet();
     DIGITS.forEach((d, k) => expect(digitGuess(n, d).best).toBe(k));
     const odd = [...DIGITS[7]]; odd[0] = 0; odd[20] = 1; odd[21] = 1;
     expect(digitGuess(digitTeach(n, odd, 7), odd).best).toBe(7);
   });
   it('het robotje leert de kortste weg', async () => {
-    const { Q_START, qEpisode, qPath, mazeShortest } = await import('../src/ai-core');
+    const { Q_START, qEpisode, qPath, mazeShortest } = await import('../src/ai-core.ts');
     let s = Q_START();
     for (let i = 0; i < 100; i++) s = qEpisode(s);
     expect(qPath(s.q).length - 1).toBe(mazeShortest());
   });
   it('ruis weghalen eindigt bij het plaatje', async () => {
-    const { NOISE_STEPS, SHAPES_8, denoise } = await import('../src/ai-core');
+    const { NOISE_STEPS, SHAPES_8, denoise } = await import('../src/ai-core.ts');
     expect(denoise(0, NOISE_STEPS, 3)).toEqual(SHAPES_8[0].img);
     expect(denoise(0, 0, 3)).not.toEqual(SHAPES_8[0].img);
   });
   it('de cijferherkenner heeft 442 gewichten, en modellen groeien', async () => {
-    const { MODEL_SIZES } = await import('../src/ai-core');
+    const { MODEL_SIZES } = await import('../src/ai-core.ts');
     expect(MODEL_SIZES[1].params).toBe(442);
     for (let i = 1; i < MODEL_SIZES.length; i++) expect(MODEL_SIZES[i].params).toBeGreaterThan(MODEL_SIZES[i - 1].params);
   });
@@ -319,7 +319,7 @@ describe('AI onder de motorkap: zien, belonen en maken', () => {
 
 describe('AI onder de motorkap: opleiding en eindproject', () => {
   it('heeft zeven hoofddelen (Het verhaal voorop) en twee verdiepingsdelen die elk bij een les beginnen, in volgorde', async () => {
-    const { AI_PARTS } = await import('../src/content/ai-lessen');
+    const { AI_PARTS } = await import('../src/content/ai-lessen.ts');
     expect(AI_PARTS).toHaveLength(12);
     expect(AI_TECH_PARTS).toHaveLength(17);
     expect(AI_BOUW_PARTS).toHaveLength(9);
@@ -332,7 +332,7 @@ describe('AI onder de motorkap: opleiding en eindproject', () => {
     expect(AI_MAIN_LESSONS[AI_MAIN_LESSONS.findIndex((l) => l.slug === AI_PARTS[10].first) - 1]?.slug).toBe('ai-eindproject');
   });
   it('een eindproject gaat heel door een link en leert eigen tekeningen', async () => {
-    const { gridToPx, projDecode, projEncode, projReady, projScore, projTrain } = await import('../src/ai-core');
+    const { gridToPx, projDecode, projEncode, projReady, projScore, projTrain } = await import('../src/ai-core.ts');
     const shapes = [[0, 4, 6, 8, 12, 16, 18, 20, 24], [1, 2, 3, 5, 9, 10, 14, 15, 19, 21, 22, 23], [2, 7, 12, 17, 22]];
     const ex = shapes.flatMap((on, c) => [0, 1, 2, 3].map((k) => { const g = Array.from({ length: 25 }, (_, i) => (on.includes(i) ? 1 : 0)); if (k) g[(k * 7 + c) % 25] ^= 1; return { px: gridToPx(g), c, test: k === 3 }; }));
     const p = { names: ['kruis, groot', 'rondje', 'streep~'], ex };

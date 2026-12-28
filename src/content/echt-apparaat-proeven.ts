@@ -1,5 +1,5 @@
 /** De proefjes van Zelf apparaten maken, deel Van prikbord naar echt apparaat. Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const ECHT_APPARAAT_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'maak-solderen-p': { soort: 'volgorde', stappen: [

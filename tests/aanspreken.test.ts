@@ -1,8 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { en } from '../src/content/en';
-import { nl } from '../src/content/nl';
+import { en } from '../src/content/en.ts';
+import { nl } from '../src/content/nl.ts';
 
 /**
  * Schakel is voor iedereen die wil leren, vanaf 8 jaar (AGENTS.md). Een tekst spreekt de lezer daarom nooit aan

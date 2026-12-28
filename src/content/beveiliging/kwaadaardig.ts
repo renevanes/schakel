@@ -1,5 +1,5 @@
 /** Kwaadaardige software (beveiliging 35-8): de gegevens voor de proefjes. */
-import type { Words } from '../pc-lessen';
+import type { Words } from '../pc-lessen.ts';
 
 /** Virus, worm en trojaans paard: welke soort past bij de beschrijving? */
 export const KWAAD_SOORTEN: Words[] = [['Virus', 'Virus'], ['Computerworm', 'Computer worm'], ['Trojaans paard', 'Trojan horse'], ['Spionagesoftware', 'Spyware']];

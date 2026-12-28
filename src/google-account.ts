@@ -1,7 +1,7 @@
-import config from './firebase-config.json';
-import { ZONDER_DIENSTEN } from './pakket';
-import { googleNamespace } from './profiles';
-import { loadProfile } from './shared';
+import config from './firebase-config.json' with { type: 'json' };
+import { ZONDER_DIENSTEN } from './pakket.ts';
+import { googleNamespace } from './profiles.ts';
+import { loadProfile } from './shared.ts';
 
 interface User { uid: string; displayName: string | null; getIdToken(): Promise<string> }
 interface Auth { currentUser: User | null; authStateReady(): Promise<void> }

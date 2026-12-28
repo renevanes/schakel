@@ -2,17 +2,17 @@
  * Denkpuzzel bij een hoofdstuk (keuze Rene, 16 dec 2026): één probleem zonder stappenplan, met twee hints en een uitwerking.
  * Adres #denkpuzzel-<pad>-<hoofdstuk>. Opgelost staat in store.games onder denkpuzzel-<pad>/<hoofdstuk>.
  */
-import { DENKPUZZELS, type Denkpuzzel } from './content/denkpuzzels';
-import { pathOf } from './paths';
-import { isRight, readNumber } from './denkpuzzel-core';
-import { icon } from './icons';
-import { lang, t, w } from './i18n';
-import { save, store, view } from './shared';
+import { DENKPUZZELS, type Denkpuzzel } from './content/denkpuzzels.ts';
+import { pathOf } from './paths.ts';
+import { isRight, readNumber } from './denkpuzzel-core.ts';
+import { icon } from './icons.ts';
+import { lang, t, w } from './i18n.ts';
+import { save, store, view } from './shared.ts';
 
 const gameKey = (key: string): string => 'denkpuzzel-' + key;
 
 export const puzzleFor = (pad: string, hoofdstuk: string): Denkpuzzel | undefined => DENKPUZZELS[pad + '/' + hoofdstuk];
-import { puzzleSolved } from './denkpuzzel-blok';
+import { puzzleSolved } from './denkpuzzel-blok.ts';
 
 export function renderDenkpuzzel(arg: string): void {
   const i = arg.indexOf('-'), pad = arg.slice(0, i), hoofdstuk = arg.slice(i + 1), key = pad + '/' + hoofdstuk, p = DENKPUZZELS[key], path = pathOf(pad);

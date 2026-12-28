@@ -1,6 +1,6 @@
-import { codeles } from '../../codeles';
-import { P, img } from './hulp';
-import { isImage, type ImageName } from '../../../code-core';
+import { codeles } from '../../codeles.ts';
+import { P, img } from './hulp.ts';
+import { isImage, type ImageName } from '../../../code-core.ts';
 
 export default codeles({
   slug: 'steen-papier-schaar', hoofdstuk: 'spelletjes',

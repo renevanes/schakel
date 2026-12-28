@@ -2,8 +2,8 @@
  * Tekeningen bij het pad Energie en elektriciteit: het verhaal Waar energie vandaan komt en de hoofdstukken Wat energie is en Warmte.
  * viewBox 240 × 120, één tekening per uitlegkaart, in de stijl van de andere lestekeningen (lesson-art-energie-vak.ts).
  */
-import { tx } from './term-art';
-import { huisje as huis, L, lijn as line, pad as path, rond as dot, staaf, streep as arrow, vakPapier as box, warmte, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { huisje as huis, L, lijn as line, pad as path, rond as dot, staaf, streep as arrow, vakPapier as box, warmte, type Art } from './teken-hulp.ts';
 
 /** De zon met acht stralen. */
 const zon = (x: number, y: number, r = 10): string => dot(x, y, r, 'sun') +

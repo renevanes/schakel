@@ -4,9 +4,9 @@
  * langste is, drie kernpunten, hoofdstukken van 3 tot 8 lessen, en alleen lessen van Schakel die echt bestaan.
  * Een fout houdt het bouwen tegen; een "let op" niet. Geen DOM en geen bestandssysteem.
  */
-import { indexedQuestion, validQuestion } from '../question-core';
-import { overDeLes, verraadt } from '../vragen-regels';
-import { leesInhoud, type Bestanden, type EigenInhoud, type EigenLes, type Melding } from './lezen';
+import { indexedQuestion, validQuestion } from '../question-core.ts';
+import { overDeLes, verraadt } from '../vragen-regels.ts';
+import { leesInhoud, type Bestanden, type EigenInhoud, type EigenLes, type Melding } from './lezen.ts';
 
 /** Wat de controle van Schakel zelf moet weten: welke lessen er zijn. */
 export interface Schakel {

@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { LED_WHY, P, REMOTE, WIFI_WHY, lv, num, off, on, set, tap, val } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { LED_WHY, P, REMOTE, WIFI_WHY, lv, num, off, on, set, tap, val } from './hulp.ts';
 
 export default codeles({
   slug: 'lamp-via-telefoon', hoofdstuk: 'slimhuis', kit: REMOTE, invoer: [],

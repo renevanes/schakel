@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { knowledge, plain } from '../src/buddy-knowledge';
-import { answerHtml, forServer, pageSummary } from '../src/buddy-core';
-import { allowedOrigin, concerns, overview, readAnswer, readChat, sameSecret, scrub, type ChatRow } from '../buddy/src/logic';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { knowledge, plain } from '../src/buddy-knowledge.ts';
+import { answerHtml, forServer, pageSummary } from '../src/buddy-core.ts';
+import { allowedOrigin, concerns, overview, readAnswer, readChat, sameSecret, scrub, type ChatRow } from '../buddy/src/logic.ts';
 
 describe('de kennis van het chatmaatje', () => {
   it('bevat elke les met haar adres, in beide talen', () => {
@@ -87,7 +87,7 @@ describe('de chatserver', () => {
 
 describe('Sam in een les', () => {
   it('stelt uitleg over de les voor, en over de stap als je in een stap zit', async () => {
-    const { lessonOffer } = await import('../src/buddy-core');
+    const { lessonOffer } = await import('../src/buddy-core.ts');
     const cover = lessonOffer({ title: 'Je eerste lampje' });
     expect(cover.chips.map((c) => c.label)).toEqual(['Explain this lesson']);
     expect(cover.intro).toContain('Je eerste lampje');
@@ -98,7 +98,7 @@ describe('Sam in een les', () => {
     expect(step.chips[1].question).toContain('"Je eerste lampje"');
   });
   it('zet een les met $ of een aanhalingsteken in de naam letterlijk in de vraag', async () => {
-    const { lessonOffer } = await import('../src/buddy-core');
+    const { lessonOffer } = await import('../src/buddy-core.ts');
     expect(lessonOffer({ title: '$& les' }).chips[0].question).toContain('"$& les"');
   });
 });

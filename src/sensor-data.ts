@@ -2,12 +2,12 @@
  * Metingen bewaren en lezen: het proefje bij de kijkles Een grafiek lezen. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten en de metingen staan in content/sensor-data-lessen.ts.
  */
-import { DAG, SDATA_CHAPTER, SDATA_LESSONS, UITSCHIETER, average } from './content/sensor-data-lessen';
-import { DB_RIJEN, DB_ZOEKEN, TEKEN_VOORBEELDEN, VALKUIL_ZINNEN } from './content/data-lessen';
-import { twoWayWidget } from './kijk-widgets';
-import { icon } from './icons';
-import { lang, t, w } from './i18n';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
+import { DAG, SDATA_CHAPTER, SDATA_LESSONS, UITSCHIETER, average } from './content/sensor-data-lessen.ts';
+import { DB_RIJEN, DB_ZOEKEN, TEKEN_VOORBEELDEN, VALKUIL_ZINNEN } from './content/data-lessen.ts';
+import { twoWayWidget } from './kijk-widgets.ts';
+import { icon } from './icons.ts';
+import { lang, t, w } from './i18n.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
 import './sensor-data.css';
 
 const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: 1 });

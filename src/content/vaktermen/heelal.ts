@@ -2,7 +2,7 @@
  * Vaktermen uit het pad Ruimtevaart, deel Kijken naar het heelal (plan verdieping, 18 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const HEELAL_VAKTERMEN: Record<string, Vakterm> = {
   lichtjaar: { nl: ['Lichtjaar', 'hoe ver licht in een jaar komt', 'Een afstand, geen tijd: hoe ver licht in een jaar reist, bijna 10 biljoen kilometer. De ster het dichtst bij de zon staat 4,2 lichtjaar weg.', '1 lichtjaar = 9,46 · 10¹² km. Sterrenkundigen gebruiken ook de parsec: 3,26 lichtjaar, de afstand waarop een ster een halve boogseconde verschuift als de aarde een half rondje om de zon maakt.'], w: { nl: ['lichtjaar', 'lichtjaren'], en: ['light year', 'light years', 'light-year', 'light-years'] } },

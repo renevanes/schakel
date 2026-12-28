@@ -2,7 +2,7 @@
  * Vaktermen over software, bestanden en programmeren: van computer tot software, en de gewone woorden voor programma’s, bestanden en code.
  * VAKTERMEN in ../vaktermen.ts neemt ze op; daar staat ook de uitleg van de vorm.
  */
-import type { Vakterm } from '../vaktermen';
+import type { Vakterm } from '../vaktermen.ts';
 
 export const SOFTWARE_VAKTERMEN: Record<string, Vakterm> = {
   /* Van computer tot software. */

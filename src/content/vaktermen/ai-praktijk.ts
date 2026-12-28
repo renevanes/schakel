@@ -2,7 +2,7 @@
  * Vaktermen uit Onder de motorkap, deel AI in de praktijk bouwen (plan verdieping, 18 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const AI_PRAKTIJK_VAKTERMEN: Record<string, Vakterm> = {
   rag: { nl: ['RAG', 'eerst opzoeken, dan antwoorden', 'Je zoekt eerst de stukken tekst op die bij de vraag passen en zet ze in het bericht. Het taalmodel antwoordt dan uit die tekst, met bron.', 'Retrieval-augmented generation. Documenten in stukken knippen, per stuk een embedding maken, bij een vraag de dichtstbijzijnde stukken zoeken (vaak samen met gewoon woordzoeken) en die in de prompt zetten.'], w: { nl: ['RAG'], en: ['RAG'] } },
