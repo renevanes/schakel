@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.159",
+    "date": "2026-12-28",
+    "changes": [
+      "De code van een nieuwe groep is nu echt niet te raden.",
+      "Sam leest tekens als < en & in lesteksten altijd goed."
+    ]
+  },
+  {
     "version": "1.158",
     "date": "2026-12-28",
     "changes": [
