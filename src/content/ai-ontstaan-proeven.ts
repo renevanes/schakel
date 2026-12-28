@@ -28,7 +28,7 @@ export const AI_ONTSTAAN_PROEVEN: Record<string, Extract<Proef, { soort: 'sortee
     [["1956: onderzoekers plannen een zomer aan denkende machines", "1956: researchers plan a summer on thinking machines"], 0],
     [["1966: een commissie vindt vertalen met de computer te duur", "1966: a committee finds computer translation too expensive"], 1],
     [["1973: Lighthill ziet geen grote ontdekking", "1973: Lighthill sees no big discovery"], 1],
-    [["1981: Japan begint een groot plan voor redenerende machines", "1981: Japan starts a big plan for reasoning machines"], 0],
+    [["1982: Japan begint een groot plan voor redenerende machines", "1982: Japan starts a big plan for reasoning machines"], 0],
     [["1985: grote bedrijven willen een expert in een doos", "1985: large companies want an expert in a box"], 0],
     [["1987: speciale AI-computers verkopen niet meer", "1987: special AI computers no longer sell"], 1],
   ] },

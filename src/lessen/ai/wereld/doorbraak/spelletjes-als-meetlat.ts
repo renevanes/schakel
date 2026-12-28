@@ -10,7 +10,7 @@ export default les({
       kop: ["Waarom altijd spelletjes?", "Why always games?"],
       tekst: ["Of een machine slim is, is lastig te meten. Of hij een spel wint, zie je meteen. Daarom gebruiken onderzoekers al sinds de jaren vijftig spelletjes als meetlat. De regels passen op een blaadje, je kunt duizenden partijen per dag spelen en er zijn mensen om je mee te vergelijken. Lang dacht men ook: wie goed schaakt, is slim, dus een machine die goed schaakt ook. Dat laatste bleek niet te kloppen, en juist dat was leerzaam.", "Whether a machine is smart is hard to measure. Whether it wins a game you see at once. That is why researchers have used games as a yardstick since the 1950s. The rules fit on a sheet of paper, you can play thousands of games a day and there are people to compare with. For a long time they also thought: whoever plays chess well is smart, so a machine that plays chess well is too. That last part turned out to be wrong, and that is exactly what was instructive."],
       bouwer: ["Een schaakcomputer kan niet eens de stukken neerzetten. Voor een kleuter is dat makkelijk. Een meetlat meet dus alleen wat erop staat: goed zijn in een spel is iets anders dan de wereld snappen.", "A chess computer cannot even set up the pieces. For a toddler that is easy. So a yardstick only measures what is on it: being good at a game is different from understanding the world."],
-      maker: ["Spellen verschillen in vier dingen: hoeveel zetten er zijn, of je alles ziet, of er toeval in zit en hoeveel spelers er zijn. Schaken scoort laag op alle vier. Poker verbergt kaarten, en dat lukte tegen toppers pas in 2017.", "Games differ in four things: how many moves there are, whether you see everything, whether chance is involved and how many players there are. Chess scores low on all four. Poker hides cards, and beating top players at it only worked in 2017."]
+      maker: ["Spellen verschillen in vier dingen: hoeveel zetten er zijn, of je alles ziet, of er toeval in zit en hoeveel spelers er zijn. Bij schaken zie je alles, is er geen toeval en zijn er maar twee spelers. Poker verbergt kaarten, en dat lukte tegen toppers pas in 2017.", "Games differ in four things: how many moves there are, whether you see everything, whether chance is involved and how many players there are. In chess you see everything, there is no chance involved and there are only two players. Poker hides cards, and beating top players at it only worked in 2017."]
     },
     {
       kop: ["Deep Blue: rekenen, rekenen, rekenen", "Deep Blue: calculate, calculate, calculate"],
@@ -75,7 +75,7 @@ export default les({
         ["AlphaGo", "AlphaGo"],
         ["AlphaZero", "AlphaZero"]
       ],
-      why: ["Dammen in de jaren vijftig, schaken in 1997, de quiz in 2011, go in 2016 en alle bordspellen samen in 2017.", "Draughts in the 1950s, chess in 1997, the quiz in 2011, go in 2016 and several board games together in 2017."],
+      why: ["Dammen in de jaren vijftig, schaken in 1997, de quiz in 2011, go in 2016 en drie bordspellen met één methode in 2017.", "Draughts in the 1950s, chess in 1997, the quiz in 2011, go in 2016 and three board games with one method in 2017."],
       kind: "order"
     }
   ],

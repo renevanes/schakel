@@ -4,7 +4,7 @@ export default les({
   slug: "ai-hist-van-regels-naar-kansen",
   titel: ["Van regels naar kansen", "From rules to probabilities"],
   doel: ["Ontdek hoe tellen het won van uitleggen: spraak, vertalen, spam en filmtips gingen beter toen computers kansen leerden uit voorbeelden.", "Discover how counting beat explaining: speech, translation, spam and film tips got better when computers learned probabilities from examples."],
-  leer: ["Tussen 1975 en 2010 verdween het woord AI uit de mode, maar het werk ging door onder een andere naam. In plaats van regels van vakmensen kwamen er kansen, geteld in grote stapels voorbeelden. Meer voorbeelden hielpen vaak beter dan slimmere regels.", "Between 1975 and 2010 the word AI went out of fashion, but the work continued under another name. Instead of rules from specialists there came probabilities, counted in large piles of examples. More examples often helped more than smarter rules."],
+  leer: ["Na de tweede winter raakte het woord AI uit de mode, maar het werk ging door onder andere namen. In plaats van regels van vakmensen kwamen er kansen, geteld in grote stapels voorbeelden. Meer voorbeelden hielpen vaak beter dan slimmere regels.", "After the second winter the word AI went out of fashion, but the work continued under other names. Instead of rules from specialists there came probabilities, counted in large piles of examples. More examples often helped more than smarter rules."],
   kaarten: [
     {
       kop: ["Luisteren door te tellen", "Listening by counting"],

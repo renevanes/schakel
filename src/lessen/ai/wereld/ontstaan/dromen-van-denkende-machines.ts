@@ -9,7 +9,7 @@ export default les({
     {
       kop: ["De eend die niet echt at", "The duck that did not really eat"],
       tekst: ["In 1739 liet Jacques de Vaucanson in Parijs een mechanische eend zien. Hij klapperde met zijn vleugels, pikte graan op en poepte even later. Het publiek dacht dat de eend zijn eten echt verteerde. Later bleek dat het graan in een bakje bleef liggen, en dat de poep er vooraf al in zat. Toch was de eend knap werk: honderden bewegende delen deden een dier na. De vraag bleef hangen: is iets nadoen hetzelfde als het echt kunnen?", "In 1739 Jacques de Vaucanson showed a mechanical duck in Paris. It flapped its wings, picked up grain and pooped a little later. The audience thought the duck really digested its food. Later it turned out that the grain stayed in a small box, and that the poop had been put in beforehand. Still, the duck was clever work: hundreds of moving parts imitated an animal. The question remained: is imitating something the same as really being able to do it?"],
-      bouwer: ["Zo’n bewegende machine in de vorm van een dier of mens heet een automaat. Hij volgt altijd dezelfde bewegingen, vastgelegd in tandwielen en nokken. Hij merkt niets van zijn omgeving en kan dus ook niets kiezen.", "Such a moving machine in the shape of an animal or person is called an automaton. It always follows the same movements, fixed in gears and cams. It notices nothing of its surroundings, so it cannot choose anything either."],
+      bouwer: ["Zo’n bewegende machine in de vorm van een dier of mens heet een automaat. Hij volgt altijd dezelfde bewegingen, vastgelegd in tandwielen en nokken (bobbels op een draaiende as). Hij merkt niets van zijn omgeving en kan dus ook niets kiezen.", "Such a moving machine in the shape of an animal or person is called an automaton. It always follows the same movements, fixed in gears and cams (bumps on a turning shaft). It notices nothing of its surroundings, so it cannot choose anything either."],
       maker: ["Vaucanson ontwierp later ook een weefgetouw dat zichzelf bestuurde. Joseph Jacquard bouwde daarop voort met ponskaarten. Zo loopt er een lijn van speelgoed voor het hof naar machines met een los programma.", "Vaucanson later also designed a loom that controlled itself. Joseph Jacquard built on it with punched cards. So a line runs from toys for the court to machines with a separate program."]
     },
     {
@@ -40,7 +40,7 @@ export default les({
   proef: {
     w: "ai-hist-dromen-van-denkende-machines-p",
     kop: ["Proefje: van droom naar vraag", "Try it: from dream to question"],
-    tekst: ["Vijf ideeën uit twee eeuwen. Welk idee kwam eerst?", "Five ideas from two centuries. Which idea came first?"],
+    tekst: ["Vijf ideeën uit bijna drie eeuwen. Welk idee kwam eerst?", "Five ideas from almost three centuries. Which idea came first?"],
     opdracht: ["Zet de vijf ideeën op volgorde, van oud naar nieuw.", "Put the five ideas in order, from old to new."]
   },
   vragen: [
