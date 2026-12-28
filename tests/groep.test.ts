@@ -15,6 +15,7 @@ describe('groepen zonder server', () => {
     expect(cleanName('  <b>Super  Sam</b> ')).toBe('bSuper Sam/b');
     expect(cleanName('x'.repeat(50)).length).toBe(24);
     expect(newGroupId(() => 0.5)).toMatch(/^[a-z2-9]{8}$/);
+    expect(newGroupId()).toMatch(/^[a-z2-9]{8}$/);
   });
 });
 

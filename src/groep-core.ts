@@ -17,8 +17,11 @@ const dec = (code: string): unknown => {
 };
 const str = (x: unknown, max: number): x is string => typeof x === 'string' && x.length > 0 && x.length <= max;
 
+/** Een getal van 0 tot 1 dat niet te voorspellen is, anders dan Math.random. */
+const veiligToeval = (): number => crypto.getRandomValues(new Uint32Array(1))[0]! / 2 ** 32;
+
 /** Maak een korte groepscode die niet te raden is, met letters die je niet verwart. */
-export function newGroupId(rand: () => number = Math.random): string {
+export function newGroupId(rand: () => number = veiligToeval): string {
   const abc = 'abcdefghjkmnpqrstuvwxyz23456789';
   return Array.from({ length: 8 }, () => abc[Math.floor(rand() * abc.length)]).join('');
 }

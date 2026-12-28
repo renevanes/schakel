@@ -60,7 +60,7 @@ const raden: Widget = {
     '<div class="row"><button type="button" class="btn" data-mid>' + t('Neem het midden') + '</button><button type="button" class="btn primary" data-try>' + icon('check') + t('Gok') + '</button></div>' +
     '<p class="pc-big" data-said aria-live="polite"></p><p data-say role="status"></p>',
   mount: (root, done) => {
-    const secret = 1 + Math.floor(Math.random() * GUESS_MAX);
+    const doel = 1 + Math.floor(Math.random() * GUESS_MAX);
     let lo = 1, hi = GUESS_MAX, g = 50, tries = 0, found = false;
     const draw = () => {
       root.querySelector('[data-lo]')!.textContent = String(lo);
@@ -75,10 +75,10 @@ const raden: Widget = {
       else if ('mid' in b.dataset) g = Math.floor((lo + hi) / 2);
       else if ('try' in b.dataset) {
         tries++;
-        const said = g === secret ? t('Goed! Het was ') + secret + '.' : g < secret ? g + t(': hoger') : g + t(': lager');
+        const said = g === doel ? t('Goed! Het was ') + doel + '.' : g < doel ? g + t(': hoger') : g + t(': lager');
         root.querySelector('[data-said]')!.textContent = said;
-        if (g < secret) lo = Math.max(lo, g + 1); else if (g > secret) hi = Math.min(hi, g - 1);
-        if (g === secret) { found = true; say(root, t('Gevonden in ') + tries + t(' gokken. Wie steeds het midden neemt, heeft er nooit meer dan 7 nodig.')); done(); }
+        if (g < doel) lo = Math.max(lo, g + 1); else if (g > doel) hi = Math.min(hi, g - 1);
+        if (g === doel) { found = true; say(root, t('Gevonden in ') + tries + t(' gokken. Wie steeds het midden neemt, heeft er nooit meer dan 7 nodig.')); done(); }
         else say(root, t('Gok ') + tries + '. ' + t('Kies weer het midden van wat over is.'));
       }
       draw(); b.focus();
