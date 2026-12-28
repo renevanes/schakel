@@ -36,6 +36,8 @@ describe('regels voor invoer', () => {
     expect(normCode('abcd efgh')).toBe('ABCDEFGH');
     expect(randomCode(2)).toMatch(/^[A-Z2-9]{4}-[A-Z2-9]{4}$/);
     expect(randomCode(4)).not.toMatch(/[01OI]/);
+    // Alle 32 tekens komen voor, dus elke byte wijst een bestaand teken aan.
+    expect(new Set(randomCode(1000).replaceAll('-', '')).size).toBe(32);
     expect(okProgress(CODE)).toBe(true);
     expect(okProgress('iets anders')).toBe(false);
   });

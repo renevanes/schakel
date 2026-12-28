@@ -16,6 +16,7 @@ describe('de kennis van het chatmaatje', () => {
     const k = knowledge(nl, 'nl');
     expect(k).not.toMatch(/<\/?(b|p|ul|li|span|button)\b/);
     expect(k).not.toContain('[[');
+    expect(plain('5 &lt; 6 &amp; 7, en &amp;lt;b&amp;gt; blijft staan')).toBe('5 < 6 & 7, en &lt;b&gt; blijft staan');
     expect(plain('Pak een [[stroomrem|weerstand]] en <b>a5</b>.', nl)).toBe('Pak een stroomrem (' + nl.glossary.weerstand.inline + ') en a5 .');
   });
   it('blijft gelijk zolang de inhoud gelijk blijft, zodat de server hem kan hergebruiken', () => {

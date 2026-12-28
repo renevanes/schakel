@@ -17,7 +17,7 @@ export function plain(text: string, content?: Content): string {
     })
     .replace(/<li>/g, ' - ')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') // &amp; als laatste, anders wordt &amp;lt; een <
     .replace(/\s+/g, ' ')
     .trim();
 }

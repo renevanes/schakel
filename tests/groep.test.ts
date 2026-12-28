@@ -14,7 +14,9 @@ describe('groepen zonder server', () => {
   it('maakt bijnamen veilig en kort', () => {
     expect(cleanName('  <b>Super  Sam</b> ')).toBe('bSuper Sam/b');
     expect(cleanName('x'.repeat(50)).length).toBe(24);
-    expect(newGroupId(() => 0.5)).toMatch(/^[a-z2-9]{8}$/);
+    const codes = Array.from({ length: 500 }, newGroupId);
+    for (const c of codes) expect(c).toMatch(/^[a-hjkmnp-z2-9]{8}$/);
+    expect(new Set(codes.join('')).size).toBe(31);
   });
 });
 

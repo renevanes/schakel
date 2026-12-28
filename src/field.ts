@@ -7,9 +7,10 @@ import { expectedLights } from './field-model.ts';
 import { C, view } from './shared.ts';
 
 export function renderField(): void {
-  const [,key,number] = location.hash.slice(1).split('-');
-  const project = projects.find(p => p.key === key);
-  if (!project || !tasks[key]) { location.replace('#pad-computer'); return; }
+  const [,gevraagd,number] = location.hash.slice(1).split('-');
+  const project = projects.find(p => p.key === gevraagd);
+  if (!project || !tasks[project.key]) { location.replace('#pad-computer'); return; }
+  const key = project.key; // de sleutel uit onze eigen lijst, niet de tekst uit het adres
   const route = tasks[key];
   const index = Math.max(0, Math.min(route.length-1,Number(number || 1)-1));
   if (!Number.isInteger(index)) { location.replace('#project-'+key); return; }

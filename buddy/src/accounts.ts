@@ -15,6 +15,7 @@ export interface Db {
 const DAY = 86_400_000;
 /** Cloudflare Workers staat hooguit 100.000 rondes PBKDF2 toe. */
 const ROUNDS = 100_000;
+/** Precies 32 tekens: elk teken is dan vijf willekeurige bits en komt even vaak voor. */
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const ACCOUNT_LIMITS = { builders: 20, progress: 150_000, sessionDays: 180, accountDays: 730 } as const;
 
@@ -45,7 +46,7 @@ export const okProgress = (v: unknown): v is string =>
 
 export function randomCode(groups: number): string {
   const bytes = crypto.getRandomValues(new Uint8Array(groups * 4));
-  const chars = [...bytes].map((b) => CODE_CHARS[b % CODE_CHARS.length]).join('');
+  const chars = [...bytes].map((b) => CODE_CHARS[b >> 3]).join('');
   return chars.match(/.{4}/g)!.join('-');
 }
 

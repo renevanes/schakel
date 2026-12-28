@@ -18,9 +18,12 @@ const dec = (code: string): unknown => {
 const str = (x: unknown, max: number): x is string => typeof x === 'string' && x.length > 0 && x.length <= max;
 
 /** Maak een korte groepscode die niet te raden is, met letters die je niet verwart. */
-export function newGroupId(rand: () => number = Math.random): string {
+export function newGroupId(): string {
   const abc = 'abcdefghjkmnpqrstuvwxyz23456789';
-  return Array.from({ length: 8 }, () => abc[Math.floor(rand() * abc.length)]).join('');
+  let id = '';
+  // Vijf willekeurige bits geven 0 tot en met 31. De 31 heeft geen teken en valt weg, zo komt elk teken even vaak voor.
+  while (id.length < 8) id += abc[crypto.getRandomValues(new Uint8Array(1))[0]! >> 3] ?? '';
+  return id;
 }
 /** Haal rare tekens uit een bijnaam of groepsnaam en maak hem niet te lang. */
 export const cleanName = (s: string, max = 24): string => s.replace(/[<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, max);
