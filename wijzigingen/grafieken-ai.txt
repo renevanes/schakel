@@ -1,2 +1,0 @@
-In twaalf lessen op Technisch niveau van Hoe AI werkt kloppen de grafieken nu: de lijn liep in achttien tekeningen verkeerd of viel buiten beeld.
-In het Engels heet de keuze bij wat een app aan het besturingssysteem vraagt nu Ask first in plaats van Questions.

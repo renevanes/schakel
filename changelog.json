@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.156",
+    "date": "2026-12-28",
+    "changes": [
+      "In twaalf lessen op Technisch niveau van Hoe AI werkt kloppen de grafieken nu: de lijn liep in achttien tekeningen verkeerd of viel buiten beeld.",
+      "In het Engels heet de keuze bij wat een app aan het besturingssysteem vraagt nu Ask first in plaats van Questions."
+    ]
+  },
+  {
     "version": "1.155",
     "date": "2026-12-26",
     "changes": [
