@@ -1,10 +1,10 @@
 /** Proefjes bij Computer bouwen, deel Quantumcomputers van binnen (18-6). De lessen staan in src/lessen/computer/quantum/. */
-import { FOUT_RONDES, KANS_KEUZES, KANS_RONDES, RITME_KEUZES, RITME_RONDES, SOORTEN, SOORT_RIJEN } from './content/quantum-lessen';
-import { CNOT, DOELEN, HA, XA, POORT, begin, gelijk, groverRondes, kansen, machten, markeer, meet, periode, spiegel, verstrengeld, welkeOm, type Toestand } from './quantum-core';
-import { keuzeRondes, matchWidget } from './kijk-widgets';
-import { icon } from './icons';
-import { lang, t, w } from './i18n';
-import type { Widget } from './pc';
+import { FOUT_RONDES, KANS_KEUZES, KANS_RONDES, RITME_KEUZES, RITME_RONDES, SOORTEN, SOORT_RIJEN } from './content/quantum-lessen.ts';
+import { CNOT, DOELEN, HA, XA, POORT, begin, gelijk, groverRondes, kansen, machten, markeer, meet, periode, spiegel, verstrengeld, welkeOm, type Toestand } from './quantum-core.ts';
+import { keuzeRondes, matchWidget } from './kijk-widgets.ts';
+import { icon } from './icons.ts';
+import { lang, t, w } from './i18n.ts';
+import type { Widget } from './pc.ts';
 import './quantum.css';
 
 const num = (n: number, d = 2): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { minimumFractionDigits: 0, maximumFractionDigits: d });

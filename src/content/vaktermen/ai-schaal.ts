@@ -2,7 +2,7 @@
  * Vaktermen uit Hoe AI werkt deel 17-5, Grote modellen trainen en bewaken (18 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const AI_SCHAAL_VAKTERMEN: Record<string, Vakterm> = {
   schaalwet: { nl: ['Schaalwet', 'groter wordt voorspelbaar beter', 'Een regelmatige lijn die zegt hoeveel kleiner de fout van een model wordt als je meer gewichten, tekst of rekenwerk gebruikt.', 'Het verlies daalt ongeveer als een macht van het rekenwerk: op logaritmische assen een rechte lijn. Met kleine proefmodellen meet je die lijn en voorspel je waar een groot model uitkomt. Bij een vast budget is zo’n 20 woordstukjes per gewicht het beste.'], w: { nl: ['schaalwet', 'schaalwetten'], en: ['scaling law', 'scaling laws'] } },

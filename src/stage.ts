@@ -1,11 +1,11 @@
-import { reducedMotion } from './display-settings';
+import { reducedMotion } from './display-settings.ts';
 /**
  * De 3D-bouwweergave: een draaibaar prikbord met onderdelen.
  * Tekent wat core.ts beschrijft; hier staat geen kennis over de schakeling zelf.
  */
 import * as T from 'three';
-import { CHIPS, buzzerTones, isSip, isWide, flowPaths, onBoard, parseHole, terminals, type Circuit, type FlowPath, type FlowStep, type Hole, type Leds, type Part, type State } from './core';
-import { COLS, holeName, twoLegged } from './proefbord-core';
+import { CHIPS, buzzerTones, isSip, isWide, flowPaths, onBoard, parseHole, terminals, type Circuit, type FlowPath, type FlowStep, type Hole, type Leds, type Part, type State } from './core.ts';
+import { COLS, holeName, twoLegged } from './proefbord-core.ts';
 
 const X: Record<string, number> = { 'L+': 0, 'L-': 1, a: 2.5, b: 3.5, c: 4.5, d: 5.5, e: 6.5, f: 9.5, g: 10.5, h: 11.5, i: 12.5, j: 13.5, 'R+': 15, 'R-': 16 };
 const COL: Record<string, number> = { red: 0xe23b3b, green: 0x2fb457, yellow: 0xf2c200, blue: 0x3b7de2, orange: 0xe8730c, purple: 0x8a4fd3, black: 0x1b222b, metal: 0xb9bec4 };
@@ -69,7 +69,11 @@ export class Stage {
   private dragRing: T.Mesh | null = null;
   private previewGroup = new T.Group();
 
-  constructor(private el: HTMLElement, private rows = 30, private boards = 1) {
+  private el: HTMLElement;
+  private rows: number;
+  private boards: number;
+  constructor(el: HTMLElement, rows = 30, boards = 1) {
+    this.el = el; this.rows = rows; this.boards = boards;
     this.renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     el.prepend(this.renderer.domElement);

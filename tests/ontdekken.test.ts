@@ -1,12 +1,12 @@
 /** Ontdekken (src/ontdekken.ts): hoofdstukvragen, plekken om je heen en Verras me. */
 import { describe, expect, it } from 'vitest';
-import { HANDVOL, NIET_LOS, PROEF_LESSEN, alleHoofdstukken, hoofdstukVragen, kiesVragen, verrassing } from '../src/ontdekken-core';
-import { PLEKKEN } from '../src/content/plekken';
-import { ONDERWERPEN } from '../src/content/onderwerpen';
-import { PAD_PROGRAMMA } from '../src/content/pad-programma';
-import { nl } from '../src/content/nl';
-import { PATHS, homeOf, pathItems, pathTabs } from '../src/paths';
-import { heeftArt } from '../src/plek-art';
+import { HANDVOL, NIET_LOS, PROEF_LESSEN, alleHoofdstukken, hoofdstukVragen, kiesVragen, verrassing } from '../src/ontdekken-core.ts';
+import { PLEKKEN } from '../src/content/plekken.ts';
+import { ONDERWERPEN } from '../src/content/onderwerpen.ts';
+import { PAD_PROGRAMMA } from '../src/content/pad-programma.ts';
+import { nl } from '../src/content/nl.ts';
+import { PATHS, homeOf, pathItems, pathTabs } from '../src/paths.ts';
+import { heeftArt } from '../src/plek-art.ts';
 
 describe('Ontdekken', () => {
   it('heeft voor elk hoofdstuk een vraag, in het Nederlands en het Engels', () => {

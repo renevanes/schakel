@@ -3,7 +3,7 @@
  * link; hoe ver iemand is blijft op het eigen toestel (sinds 20 dec 2026 gaan er geen standen meer terug).
  * Hier alleen het rekenwerk (zonder scherm), zodat het te testen is.
  */
-import { MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes';
+import { MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes.ts';
 
 export interface GroupRoute { key: string; maat: Maat }
 /** Bij een routegroep rekent elk toestel de lessen uit de route uit; ze staan dan niet in de link. */

@@ -1,5 +1,5 @@
 /** Tekeningen bij Energie en elektriciteit, deel Kernenergie (42-10). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, goed, groot, kader, lijn, mens, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
+import { bij, fout, goed, groot, kader, lijn, mens, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp.ts';
 
 /** Een atoomkern: een trosje bolletjes rond (x, y); warm zijn de protonen, licht de neutronen. */
 const atoom = (x: number, y: number, r = 5): string => ([[0, 0], [1.5, 0.4], [-1.4, 0.7], [0.4, 1.6], [-0.5, -1.5], [1.1, -1.2], [-1.6, -0.9], [-0.9, 1.9]] as const).map(([a, b], i) => rond(x + a * r, y + b * r, r, i % 2 ? 'hot' : 'part')).join('');

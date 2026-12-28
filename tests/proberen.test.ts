@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { PROEVEN } from '../src/content/proberen';
-import { lampOrder, proefCheck, proefDone, stepState } from '../src/proberen-core';
-import { sumColumns } from '../src/lesson-scenes';
-import { allParts, type Led } from '../src/core';
-import type { Leds, State } from '../src/core';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { PROEVEN } from '../src/content/proberen.ts';
+import { lampOrder, proefCheck, proefDone, stepState } from '../src/proberen-core.ts';
+import { sumColumns } from '../src/lesson-scenes.ts';
+import { allParts, type Led } from '../src/core.ts';
+import type { Leds, State } from '../src/core.ts';
 
 /*
  * Proberen met diepgang (wens Rene, 14 dec 2026). In de fase Proberen doet elke les een paar kleine proeven,

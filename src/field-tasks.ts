@@ -1,4 +1,4 @@
-import { t } from './i18n';
+import { t } from './i18n.ts';
 export interface Task { title:string; action:string; why:string }
 export const tasks: Record<string,Task[]> = {
   seinlamp:[

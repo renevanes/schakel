@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { frameSrc, giscusTheme, lessonKey, reactionsOn, takeSession, type GiscusConfig } from '../src/reacties-core';
-import { ui } from '../src/content/en-ui';
+import { frameSrc, giscusTheme, lessonKey, reactionsOn, takeSession, type GiscusConfig } from '../src/reacties-core.ts';
+import { ui } from '../src/content/en-ui.ts';
 import { readFileSync } from 'node:fs';
 
 const cfg: GiscusConfig = { repo: 'renevanes/schakel', repoId: 'R_1', les: { name: 'Announcements', id: 'DIC_les' }, idee: { name: 'Ideas', id: 'DIC_idee' } };

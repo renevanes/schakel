@@ -7,13 +7,13 @@ import {
   ADC_KEUZES, ADC_RONDES, BITS_KEUZES, BITS_RONDES, BORDJE_LABELS, BORDJE_RIJEN, DRADEN_KEUZES, DRADEN_RONDES, ECHO_KEUZES, ECHO_RONDES,
   KNOP_RIJEN, LICHT_RIJEN, LIJN_KEUZES, LIJN_RONDES, MAAK_CHAPTER, MAAK_LESSONS, ONDERBREKEN, ONDERBREKEN_START, SERVO_KEUZES, SERVO_RONDES,
   STROOM_LABELS, STROOM_RIJEN, WEB, WEB_START,
-} from './content/maken-uitleg-lessen';
-import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { lang, t, w, num } from './i18n';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { MAAK_BINNEN_WIDGETS } from './maken-binnen';
-import { ECHT_APPARAAT_PROEVEN } from './content/echt-apparaat-proeven';
-import { proefSpellen } from './proef-spel';
+} from './content/maken-uitleg-lessen.ts';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { lang, t, w, num } from './i18n.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
+import { MAAK_BINNEN_WIDGETS } from './maken-binnen.ts';
+import { ECHT_APPARAAT_PROEVEN } from './content/echt-apparaat-proeven.ts';
+import { proefSpellen } from './proef-spel.ts';
 
 
 const WIDGETS: Record<string, Widget> = {

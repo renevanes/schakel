@@ -5,20 +5,20 @@
  * - #eigen-<naam>: een eigen les, in dezelfde lesspeler als de kijklessen. De opdracht staat op de plek van het proefje.
  * De lesmaker gebruikt dezelfde schermen voor Bekijk: #lesmaker-bekijk en #lesmaker-les-<naam>.
  */
-import { C, store, view } from '../shared';
-import { t, w } from '../i18n';
-import { icon as btnIcon } from '../icons';
-import { goOn, itemThumb, nextUp, ring, statusChip } from '../pages';
-import { kijkThumb } from '../item-art';
-import { renderKijkLesson, type KijkSet, type Widget } from '../pc';
-import { EIGEN_KERNPUNTEN } from '../klaar';
-import { TERM_WORDS } from '../content/term-links';
-import { homeOf, lessonStatus } from '../paths';
-import { BRONNEN, naarKijkles, orgItems, type Bron, type BronNaam, type OrgItem } from './bron';
-import type { EigenInhoud } from './lezen';
-import { makerVan } from '../bibliotheek-bron';
-import { LICENTIE } from '../bibliotheek-insturen';
-import { esc } from '../html';
+import { C, store, view } from '../shared.ts';
+import { t, w } from '../i18n.ts';
+import { icon as btnIcon } from '../icons.ts';
+import { goOn, itemThumb, nextUp, ring, statusChip } from '../pages.ts';
+import { kijkThumb } from '../item-art.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from '../pc.ts';
+import { EIGEN_KERNPUNTEN } from '../klaar.ts';
+import { TERM_WORDS } from '../content/term-links.ts';
+import { homeOf, lessonStatus } from '../paths.ts';
+import { BRONNEN, naarKijkles, orgItems, type Bron, type BronNaam, type OrgItem } from './bron.ts';
+import type { EigenInhoud } from './lezen.ts';
+import { makerVan } from '../bibliotheek-bron.ts';
+import { LICENTIE } from '../bibliotheek-insturen.ts';
+import { esc } from '../html.ts';
 
 const lessons = (n: number): string => n + (n === 1 ? t(' les') : t(' lessen'));
 

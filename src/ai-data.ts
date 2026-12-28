@@ -1,8 +1,8 @@
 /** Proefjes bij Onder de motorkap, deel Data voor AI (17-16). De lessen staan in lessen/ai/data, de gegevens in content/ai-data-lessen.ts. */
-import { DIEREN, MAG_RIJEN, OP_KEUZES, OP_RONDES, PIJPLIJN, PIJPLIJN_START, STEM_FOTOS, VOORRAAD, jarenTotOp } from './content/ai-data-lessen';
-import { keuzeRondes, orderWidget, twoWayWidget } from './kijk-widgets';
-import { t, w } from './i18n';
-import type { Widget } from './pc';
+import { DIEREN, MAG_RIJEN, OP_KEUZES, OP_RONDES, PIJPLIJN, PIJPLIJN_START, STEM_FOTOS, VOORRAAD, jarenTotOp } from './content/ai-data-lessen.ts';
+import { keuzeRondes, orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { t, w } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 
 export const AI_DATA_WIDGETS: Record<string, Widget> = {

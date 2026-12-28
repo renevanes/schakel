@@ -5,9 +5,9 @@
  * vaste kleuren, lampjes die zacht gloeien (class="glow"), en het is versiering: de naam staat er altijd naast.
  */
 
-import { huidigBeeld } from './beeld';
-import { schemaSvg } from './schema-teken';
-import { ROUTE_SCHEMA } from './path-art-schema';
+import { huidigBeeld } from './beeld.ts';
+import { schemaSvg } from './schema-teken.ts';
+import { ROUTE_SCHEMA } from './path-art-schema.ts';
 
 const glow = (x: number, y: number, c: string, i = 0): string =>
   '<g class="glow" style="animation-delay:' + (i * 0.35).toFixed(2) + 's"><circle cx="' + x + '" cy="' + y + '" r="9" fill="' + c + '" opacity=".28"/><circle cx="' + x + '" cy="' + y + '" r="5" fill="' + c + '"/></g>';

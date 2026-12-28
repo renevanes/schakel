@@ -2,9 +2,9 @@
  * Chatanalyse in Beheer: wat vragen kinderen aan het maatje, en waar schiet de site tekort?
  * De beheersleutel van de chatserver blijft alleen in dit tabblad. Alles uit de chats wordt als tekst getoond, nooit als HTML.
  */
-import { buddyUrl } from './buddy';
-import { C } from './shared';
-import { t } from './i18n';
+import { buddyUrl } from './buddy.ts';
+import { C } from './shared.ts';
+import { t } from './i18n.ts';
 
 const KEY = 'schakel.maatje.beheer';
 

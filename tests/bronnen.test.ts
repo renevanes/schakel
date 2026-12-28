@@ -4,12 +4,12 @@
  */
 import { readFileSync } from 'fs';
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { course } from '../src/content/course';
-import { WERELD_BRONNEN } from '../src/content/geschiedenis-wereld';
-import { BRONNEN, HOOFDSTUK_BRONNEN, LES_BRONNEN } from '../src/content/bronnen';
-import { homeOf, PATHS, pathTabs } from '../src/paths';
-import { staticPages } from '../src/vindbaar';
+import { nl } from '../src/content/nl.ts';
+import { course } from '../src/content/course.ts';
+import { WERELD_BRONNEN } from '../src/content/geschiedenis-wereld.ts';
+import { BRONNEN, HOOFDSTUK_BRONNEN, LES_BRONNEN } from '../src/content/bronnen.ts';
+import { homeOf, PATHS, pathTabs } from '../src/paths.ts';
+import { staticPages } from '../src/vindbaar.ts';
 // @ts-expect-error het script is gewoon JavaScript
 import { isWeg } from '../scripts/bronnencontrole.mjs';
 

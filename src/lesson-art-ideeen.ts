@@ -2,8 +2,8 @@
  * Tekeningen bij de route Ideeën achter de computer (content/ideeen-lessen.ts): één per uitlegkaart.
  * viewBox 240 × 120, in de stijl van de andere lestekeningen.
  */
-import { tx } from './term-art';
-import { L, stipDot as dot, streep as arrow, vakRond as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { L, stipDot as dot, streep as arrow, vakRond as box, type Art } from './teken-hulp.ts';
 
 /** Een rij vakjes met getallen; hot zet een vakje in de kijker. */
 const cells = (x: number, y: number, ns: (number | string)[], hot: number[] = [], s = 26): string => ns.map((n, i) => box(x + i * s, y, s - 4, 24, hot.includes(i) ? 'hot' : 'paper') + tx(x + i * s + (s - 4) / 2, y + 16, String(n), 'mid small')).join('');

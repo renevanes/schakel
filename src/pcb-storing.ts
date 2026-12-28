@@ -2,10 +2,10 @@
  * Pc samenstellen, Verdieping Instellen en storingen zoeken (11-5): de proefjes bij de vijf lessen in
  * content/storing-lessen.ts. pcbouw.ts neemt ze op in zijn widgets.
  */
-import { BIOS_LABELS, BIOS_RIJEN, START_START, START_STAPPEN, STUUR_RIJEN, TRAAG_KEUZES, TRAAG_RONDES, VAST_LABELS, VAST_RIJEN } from './content/storing-lessen';
-import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { t, w } from './i18n';
-import type { Widget } from './pc';
+import { BIOS_LABELS, BIOS_RIJEN, START_START, START_STAPPEN, STUUR_RIJEN, TRAAG_KEUZES, TRAAG_RONDES, VAST_LABELS, VAST_RIJEN } from './content/storing-lessen.ts';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { t, w } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 
 export const STORING_WIDGETS: Record<string, Widget> = {

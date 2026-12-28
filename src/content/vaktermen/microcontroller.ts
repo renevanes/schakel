@@ -2,7 +2,7 @@
  * Vaktermen uit Zelf apparaten maken, Verdieping Microcontroller van binnen (plan verdieping, 18 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const MICRO_VAKTERMEN: Record<string, Vakterm> = {
   vectortabel: { nl: ['Vectortabel', 'tabel met beginadressen', 'Een tabel aan het begin van het flashgeheugen met het adres waar de chip begint, en per seintje het adres van het stukje programma dat erbij hoort.', 'Op een Cortex-M staat op adres 0 de beginwaarde van de stapel en op adres 4 het startadres na een herstart; daarna de foutmeldingen en de seintjes van de onderdelen, elk 4 bytes.'], w: { nl: ['vectortabel'], en: ['vector table'] } },

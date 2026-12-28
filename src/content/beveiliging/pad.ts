@@ -5,9 +5,9 @@
  * tekening per kaart (lesson-art-beveiliging.ts), een eigen proefje (beveiliging.ts, rekenwerk in beveiliging-core.ts)
  * en vragen. De lessen staan per deel in deze map. Teksten staan als [Nederlands, Engels].
  */
-import type { PcLesson, Words } from '../pc-lessen';
-import { BEV_LESSEN } from '../../lessen/beveiliging';
-import { naarKijkles } from '../../lessen/les';
+import type { PcLesson, Words } from '../pc-lessen.ts';
+import { BEV_LESSEN } from '../../lessen/beveiliging/index.ts';
+import { naarKijkles } from '../../lessen/les.ts';
 
 export const BEV_CHAPTER_ID = 35;
 export const BEV_CHAPTER = {

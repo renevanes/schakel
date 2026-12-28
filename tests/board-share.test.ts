@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { decodeBoard, encodeBoard } from '../src/board-share';
-import { LED, R, W } from '../src/core';
+import { decodeBoard, encodeBoard } from '../src/board-share.ts';
+import { LED, R, W } from '../src/core.ts';
 
 describe('schakeling delen met een link', () => {
   it('pakt een schakeling in en weer uit', async () => {

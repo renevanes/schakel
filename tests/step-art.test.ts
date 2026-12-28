@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { stepArts } from '../src/step-art';
-import { termArtIds } from '../src/term-art';
+import { nl } from '../src/content/nl.ts';
+import { stepArts } from '../src/step-art.ts';
+import { termArtIds } from '../src/term-art.ts';
 
 describe('de tekeningen tussen de bouwstappen', () => {
   const ids = new Set(termArtIds());

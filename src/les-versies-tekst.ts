@@ -1,7 +1,7 @@
 /** De wijzigingen van een les in gewone woorden, voor het scherm #versies-<les> (src/les-versies.ts). Geen DOM. */
-import { lang, t } from './i18n';
-import type { Soort, Wijziging } from './les-versies-core';
-import { esc } from './html';
+import { lang, t } from './i18n.ts';
+import type { Soort, Wijziging } from './les-versies-core.ts';
+import { esc } from './html.ts';
 
 
 /** Wijzigingen zonder aantal of titels. */

@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { LED_WHY, P, SMART, is, less, light, lv, num, off, on, set, tap, v, wait } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { LED_WHY, P, SMART, is, less, light, lv, num, off, on, set, tap, v, wait } from './hulp.ts';
 
 export default codeles({
   slug: 'slim-nachtlampje', hoofdstuk: 'slimhuis', kit: SMART, invoer: [],

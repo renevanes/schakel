@@ -2,8 +2,8 @@
  * Tekeningen bij Computer bouwen, deel Programmeerbare chips (content/fpga-lessen.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { klein as label, L, padOpen as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { klein as label, L, padOpen as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 const code = (x: number, y: number, s: string): string => tx(x, y, s, 'tiny');
 /** Een raster van blokjes (cols × rows) met draden ertussen; aan = indexen die oplichten. */

@@ -7,7 +7,7 @@
  * Alle puzzels gebruiken twee poorten achter elkaar: A en B gaan in de eerste, dat antwoord en C in de tweede.
  * Geen DOM; draait ook in de tests.
  */
-import { GATES, type GateName } from './theory-core';
+import { GATES, type GateName } from './theory-core.ts';
 
 export type PuzzleKind = 'schakel' | 'poort' | 'voorspel';
 export interface Puzzle { day: number; kind: PuzzleKind; g1: GateName; g2: GateName; inputs: [boolean, boolean, boolean]; rows: [boolean, boolean, boolean][]; options: GateName[] }

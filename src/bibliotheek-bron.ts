@@ -3,10 +3,10 @@
  * bibliotheek.ts zet ze in de bibliotheek op Lessen; src/organisatie/bron.ts (bron 'bibliotheek') speelt ze af als #bib-<les>.
  * Geen DOM.
  */
-import type { Bestanden, EigenInhoud } from './organisatie/lezen';
-import { leesBibliotheek, type Bibliotheek, type Maker } from './bibliotheek-insturen';
-import { SCHAKEL, type ExtraLibItem } from './bibliotheek-index';
-import { lang } from './i18n';
+import type { Bestanden, EigenInhoud } from './organisatie/lezen.ts';
+import { leesBibliotheek, type Bibliotheek, type Maker } from './bibliotheek-insturen.ts';
+import { SCHAKEL, type ExtraLibItem } from './bibliotheek-index.ts';
+import { lang } from './i18n.ts';
 
 const ruw = import.meta.glob('/bibliotheek/*/**/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const BESTANDEN: Bestanden = Object.fromEntries(Object.entries(ruw).map(([p, s]) => [p.replace(/^\/bibliotheek\//, ''), s]));

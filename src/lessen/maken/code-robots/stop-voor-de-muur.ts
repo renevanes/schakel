@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { P, drive, room } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { P, drive, room } from './hulp.ts';
 
 export default codeles({
   slug: 'stop-voor-de-muur', hoofdstuk: 'afstand', pad: 'robots',

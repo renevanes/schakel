@@ -1,9 +1,9 @@
 /**
  * Tekeningen bij de vakroute van Hoe AI werkt (content/ai-vak-lessen.ts): één per uitlegkaart, met de getallen van het voorbeeld.
  */
-import { tx } from './term-art';
-import { lang } from './i18n';
-import { L, streep as arrow, vakPapier as box, type Art, grafiek as curve } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { lang } from './i18n.ts';
+import { L, streep as arrow, vakPapier as box, type Art, grafiek as curve } from './teken-hulp.ts';
 
 const n = (s: string): string => (lang === 'en' ? s.replace(/(\d),(\d)/g, '$1.$2').replace(/; /g, ', ') : s);
 /** Een rij of kolom getallen in vakjes. */

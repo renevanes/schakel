@@ -2,7 +2,7 @@
  * Vaktermen uit het pad Beveiliging, deel Schijven, wifi en tunnels.
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const OPSLAG_VAKTERMEN: Record<string, Vakterm> = {
   schijfversleuteling: { nl: ['Schijfversleuteling (BitLocker, FileVault)', 'alles op de schijf onleesbaar', 'Alles wat op de schijf staat wordt versleuteld opgeslagen, zodat een gestolen schijf niets prijsgeeft.', 'Windows heeft BitLocker, macOS FileVault en Linux LUKS. Het beschermt gegevens in rust (data at rest), niet onderweg; daarvoor is TLS. Het helpt alleen als het apparaat uit staat of vergrendeld is.'], w: { nl: ['schijfversleuteling', 'BitLocker', 'FileVault', 'LUKS', 'data at rest'], en: ['disk encryption', 'BitLocker', 'FileVault', 'LUKS', 'data at rest'] } },

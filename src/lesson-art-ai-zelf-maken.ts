@@ -1,5 +1,5 @@
 /** Tekeningen bij Hoe AI werkt, deel Maak zelf een model (10-12). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, goed, groot, huis, kader, lijn, mens, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
+import { bij, fout, goed, groot, huis, kader, lijn, mens, pad, pijl, rij, rond, vak, type Art } from './teken-hulp.ts';
 
 /** Een grafiek met kilometers naar rechts en minuten omhoog. */
 const assen = (): string => pad('M30 8V100H226', 'w') + bij(206, 113, 'kilometers', 'kilometres') + bij(52, 14, 'minuten', 'minutes');

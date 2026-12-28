@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { DENKPUZZELS } from '../src/content/denkpuzzels';
-import { PAD_PROGRAMMA } from '../src/content/pad-programma';
-import { PAD_VERHALEN } from '../src/content/pad-verhaal';
-import { VERHAAL_CHAPTER_ID } from '../src/content/verhaal-lessen';
-import { isRight, readNumber } from '../src/denkpuzzel-core';
+import { DENKPUZZELS } from '../src/content/denkpuzzels.ts';
+import { PAD_PROGRAMMA } from '../src/content/pad-programma.ts';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal.ts';
+import { VERHAAL_CHAPTER_ID } from '../src/content/verhaal-lessen.ts';
+import { isRight, readNumber } from '../src/denkpuzzel-core.ts';
 
 /* Verhaalhoofdstukken (korte lessen zonder spullen) krijgen geen puzzel. */
 const VERHAAL = new Set([String(VERHAAL_CHAPTER_ID), ...PAD_VERHALEN.map((v) => String(v.id))]);

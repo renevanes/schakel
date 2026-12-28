@@ -3,8 +3,8 @@
  * Van computer tot software (content/software-route-lessen.ts): één per uitlegkaart.
  * viewBox 240 × 120, in de stijl van de andere lestekeningen.
  */
-import { tx } from './term-art';
-import { L, streep as arrow, vakRond as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { L, streep as arrow, vakRond as box, type Art } from './teken-hulp.ts';
 
 /** Een vakje met een naam erboven en een waarde erin. */
 const vak = (x: number, y: number, name: string, val: string, cls = 'paper'): string => tx(x + 30, y - 6, name, 'mid tiny') + box(x, y, 60, 34, cls) + tx(x + 30, y + 23, val, 'mid small');

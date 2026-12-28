@@ -1,5 +1,5 @@
 /** De proefjes van Beveiliging, deel Oplichting en je telefoon (39-5). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const OPLICHTING_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'net-nepmedewerker-bank-p': { soort: 'sorteer', vraag: ["Zou een echte bank dit doen?", "Would a real bank do this?"], bakken: [["Kan echt zijn", "Could be real"], ["Altijd nep", "Always fake"]], items: [

@@ -2,8 +2,8 @@
  * Tekeningen bij uitgebreide lessen van Hoe apparaten werken. Zelfgetekende SVG, viewBox 240 × 120.
  * lesson-art-uitbreiding.ts voegt dit samen met de andere delen.
  */
-import { L, arrow, bars, bit, box, dot, line, tag, wave, type Art, tel } from './lesson-art-uitbreiding-hulp';
-import { tx } from './term-art';
+import { L, arrow, bars, bit, box, dot, line, tag, wave, type Art, tel } from './lesson-art-uitbreiding-hulp.ts';
+import { tx } from './term-art.ts';
 
 
 export const UITBREIDING_APPARATEN: Record<string, Art[]> = {

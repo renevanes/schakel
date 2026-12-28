@@ -1,16 +1,16 @@
 /** Het Modellenlab, werkbank Een getal voorspellen: de vijf schermen. De rekenregels staan in modellenlab-core.ts. */
-import { codeGetal } from './modellenlab-code';
+import { codeGetal } from './modellenlab-code.ts';
 import {
   MAX_KOLOMMEN, MAX_RIJEN, MIN_RIJEN, VOORBEELDEN, buiten, ernaast, gebrek, kwadraat, leeg, leegGetal, leer, leesLijst, oefenRijen, ontspoord,
   stapgroottes, toets, toetsRijen, uitgeleerd, uitkomst, vanVoorbeeld, vreemdeRij, zegt, type Getal, type Lijn,
-} from './modellenlab-core';
-import { controle, getal, type Extra } from './modellenlab-basis';
-import { blader, deelScherm, MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, doorgeschoten, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
-import { metPunt, toonTrainen, type FoutPunt } from './modellenlab-train';
-import { telling, toonNet, type Verbinding } from './modellenlab-kap';
-import { fmt } from './ai-motor';
-import { icon } from './icons';
-import { lang, t } from './i18n';
+} from './modellenlab-core.ts';
+import { controle, getal, type Extra } from './modellenlab-basis.ts';
+import { blader, deelScherm, MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, doorgeschoten, esc, getalVeld, invulbaar, mooi, naamVeld, oordeelHtml, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen.ts';
+import { metPunt, toonTrainen, type FoutPunt } from './modellenlab-train.ts';
+import { telling, toonNet, type Verbinding } from './modellenlab-kap.ts';
+import { fmt } from './ai-motor.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
 
 /* ---------- Tekeningen ---------- */
 const rond = (n: number): number => { const p = 10 ** Math.floor(Math.log10(n)); return [1, 2, 5, 10].map((f) => f * p).find((x) => x >= n * 0.999)!; };

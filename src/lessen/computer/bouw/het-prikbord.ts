@@ -1,4 +1,4 @@
-import { bouwles } from '../../bouwles';
+import { bouwles } from '../../bouwles.ts';
 
 
 export default bouwles({

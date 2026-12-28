@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { samTip } from '../src/sam';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { lessonScene, SAM_WALK_MS, samStairAction, samWalkElapsed, sceneKeys, sceneReading } from '../src/lesson-scenes';
-import { stepPicture } from '../src/course-pictures';
-import { course } from '../src/content/course';
-import { t } from '../src/i18n';
-import { sceneExamples } from '../src/scene-examples';
+import { samTip } from '../src/sam.ts';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { lessonScene, SAM_WALK_MS, samStairAction, samWalkElapsed, sceneKeys, sceneReading } from '../src/lesson-scenes.ts';
+import { stepPicture } from '../src/course-pictures.ts';
+import { course } from '../src/content/course.ts';
+import { t } from '../src/i18n.ts';
+import { sceneExamples } from '../src/scene-examples.ts';
 
 const get=(slug:string)=>nl.lessons.find(l=>l.slug===slug)!;
 describe('visuele lessen',()=>{

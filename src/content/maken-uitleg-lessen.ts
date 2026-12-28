@@ -4,9 +4,9 @@
  * MAKEN_DELEN (paths.ts, veld uitleg). Het proefje staat in src/maken-uitleg.ts. Teksten als [Nederlands, Engels];
  * levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import { naarKijkles } from '../lessen/les';
-import { BINNEN, ECHT_APPARAAT, UITLEG } from '../lessen/maken';
-import type { PcLesson, Words } from './pc-lessen';
+import { naarKijkles } from '../lessen/les.ts';
+import { BINNEN, ECHT_APPARAAT, UITLEG } from '../lessen/maken/index.ts';
+import type { PcLesson, Words } from './pc-lessen.ts';
 
 export const MAAK_CHAPTER_ID = 40;
 export const MAAK_CHAPTER = {

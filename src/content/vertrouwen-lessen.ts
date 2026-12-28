@@ -5,7 +5,7 @@
  * - prog-code-van-anderen (open source, bibliotheken en ketenveiligheid, in Hoe software werkt)
  * Teksten staan als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 /** Proefje passkey: houdt een passkey deze aanval tegen? */

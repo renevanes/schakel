@@ -1,7 +1,7 @@
 /** Het Modellenlab, tekeningen herkennen: de voorbeelden van Schakel en het netwerk van 25 puntjes naar drie soorten. */
-import { PROJ_KINDS, gridToPx, projScore, pxToGrid, type Project } from './ai-core';
-import { makeNet, rng, type Net, type Sample } from './ai-nn';
-import { isToets } from './modellenlab-basis';
+import { PROJ_KINDS, gridToPx, projScore, pxToGrid, type Project } from './ai-core.ts';
+import { makeNet, rng, type Net, type Sample } from './ai-nn.ts';
+import { isToets } from './modellenlab-basis.ts';
 
 export const ZIJDE = 5, NEURONEN_T = [4, 8, 12] as const, LEERSTAP_T = 2;
 type Punt = [x: number, y: number];

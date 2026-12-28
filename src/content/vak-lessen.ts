@@ -4,9 +4,9 @@
  * uit, met een voorbeeld per kaart. Teksten staan als [Nederlands, Engels]; levels: bouwer = Met vakwoorden,
  * maker = Technisch. De rekenregels van de proefjes staan in vak-core.ts. De drie lessen over voeding staan in voeding-lessen.ts.
  */
-import type { PcLesson, Words } from './pc-lessen';
-import { VAK_LESSEN } from '../lessen/computer';
-import { naarKijkles } from '../lessen/les';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import { VAK_LESSEN } from '../lessen/computer/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
 
 
 export const VAK_CHAPTER_ID = 18;

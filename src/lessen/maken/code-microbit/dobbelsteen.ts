@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { P, digitOn } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { P, digitOn } from './hulp.ts';
 
 export default codeles({
   slug: 'dobbelsteen', hoofdstuk: 'knoppen',

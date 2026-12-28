@@ -2,8 +2,8 @@
  * Tekeningen bij de nieuwe Data-lessen (content/data-lessen.ts) en Vertrouwen-lessen (content/vertrouwen-lessen.ts).
  * viewBox 240 × 120, één tekening per uitlegkaart, in de stijl van de andere lestekeningen.
  */
-import { tx } from './term-art';
-import { hangslotKlein as lock, L, lijnVlak as line, streep as arrow, vakPapier as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { hangslotKlein as lock, L, lijnVlak as line, streep as arrow, vakPapier as box, type Art } from './teken-hulp.ts';
 
 
 export const DATA_VERTROUWEN_ART: Record<string, Art[]> = {

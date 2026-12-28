@@ -1,7 +1,7 @@
-import { DISPLAY_CHOICES, getDisplay, saveDisplay } from './display-settings';
-import { t } from './i18n';
-import { samAvatar, type SamLook } from './sam-avatars';
-import { refreshSam } from './sam';
+import { DISPLAY_CHOICES, getDisplay, saveDisplay } from './display-settings.ts';
+import { t } from './i18n.ts';
+import { samAvatar, type SamLook } from './sam-avatars.ts';
+import { refreshSam } from './sam.ts';
 
 /** De namen van de vier uiterlijken van Sam. */
 export function samLookName(look: SamLook): string {

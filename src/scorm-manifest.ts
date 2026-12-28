@@ -2,7 +2,7 @@
  * imsmanifest.xml voor het SCORM 1.2-pakket (src/scorm-core.ts). Eén onderdeel per route of eigen hoofdstuk; ze openen allemaal
  * index.html, met hun doel erachter. Geen DOM, geen node: scripts/pakket.mjs roept dit aan via scripts/scorm/manifest.ts.
  */
-import { doelParameters, type Doel } from './scorm-core';
+import { doelParameters, type Doel } from './scorm-core.ts';
 
 export interface Onderdeel { titel: string; doel: Doel }
 

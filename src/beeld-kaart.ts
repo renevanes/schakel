@@ -1,8 +1,8 @@
 /** Een vakje met een groot plaatje bovenaan: een onderwerp, een hoofdstuk of een les in een overzicht. */
-import type { HoofdstukVraag } from './ontdekken-core';
-import { itemThumb } from './pages';
-import { store } from './shared';
-import { t } from './i18n';
+import type { HoofdstukVraag } from './ontdekken-core.ts';
+import { itemThumb } from './pages.ts';
+import { store } from './shared.ts';
+import { t } from './i18n.ts';
 import './beeld-kaart.css';
 
 export interface Beeld { href: string; kleur: string; plaatje: string; titel: string; sub: string; onder?: string; klaar?: boolean }

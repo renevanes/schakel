@@ -1,5 +1,5 @@
 /** De proefjes van Netwerk en internet, deel Wachttijd op internet (13-14). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const WACHTTIJD_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'net-heen-en-terug-p': { soort: 'volgorde', stappen: [

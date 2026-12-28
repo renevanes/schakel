@@ -3,8 +3,8 @@
  * maakt, met de onderdelen benoemd. De gewone plaatjes (path-art.ts, route-art.ts) zijn al getekend zoals Helder het
  * vraagt: echte verhoudingen, geen gezichtjes. Die tonen Speels en Helder allebei.
  */
-import { t } from './i18n';
-import { A, F, L, M, P, arrow, box, down, label, m } from './schema-teken';
+import { t } from './i18n.ts';
+import { A, F, L, M, P, arrow, box, down, label, m } from './schema-teken.ts';
 
 /** Een LED als schemasymbool: driehoek met streep en twee pijltjes, liggend op een draad. */
 const led = (x: number, y: number): string =>

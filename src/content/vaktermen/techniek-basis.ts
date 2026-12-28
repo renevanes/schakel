@@ -2,7 +2,7 @@
  * Basisbegrippen uit de andere paden die al in de lessen stonden maar geen eigen uitleg hadden (wens Rene, 24 dec 2026):
  * onderdelen, energie, golven, ruimte, netwerk, pc, beveiliging en rekenen. TERM_LESSON in ../term-links.ts wijst de les aan.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const TECHNIEK_BASIS_VAKTERMEN: Record<string, Vakterm> = {
   potmeter: { nl: ['Potmeter (draaiknop)', 'stroomrem die je kunt draaien', 'Een draaiknop waarmee je een spanning traploos hoger of lager zet. De volledige naam is potentiometer.', 'Binnenin ligt een strook die stroom afremt, met een loper die eroverheen schuift. Aan de ene kant zit plus, aan de andere kant min, en de loper geeft een spanning ertussenin: een spanningsdeler die je kunt draaien. Je vindt ze in volumeknoppen en in het gaspedaal van een auto.'], w: { nl: ['potmeter', 'potmeters', 'potentiometer', 'potentiometers'], en: ['potentiometer', 'potentiometers'] } },

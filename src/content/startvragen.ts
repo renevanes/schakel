@@ -1,4 +1,4 @@
-import type { QuestionArt } from '../start-art';
+import type { QuestionArt } from '../start-art.ts';
 
 type Text = [nl: string, en: string];
 /** Eén reeks per vraag. De kernles (slug) kan ook later in de reeks aan bod komen. */

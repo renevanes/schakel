@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { COUNTER, P, lv, press } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { COUNTER, P, lv, press } from './hulp.ts';
 
 export default codeles({
   slug: 'teller-in-de-shell', hoofdstuk: 'knoppen', kit: COUNTER, invoer: [],

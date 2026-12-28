@@ -1,9 +1,9 @@
 /** De proefjes van Van score naar kans (17-23). De rekenregels staan in ai-score-core.ts. */
-import { GEWICHTEN_BEGIN, GEWICHT_GRENS, KANSEN, KANS_DOEL, KETTINGEN, MAIL_OMA, MAIL_PRIJS, SCORES_BEGIN, SCORE_GRENS, START, aankomst, filterGoed, kansFout, kansenUit, mailScore } from './ai-score-core';
-import { fmt, stepper } from './ai-motor';
-import { t } from './i18n';
-import { icon } from './icons';
-import type { Widget } from './pc';
+import { GEWICHTEN_BEGIN, GEWICHT_GRENS, KANSEN, KANS_DOEL, KETTINGEN, MAIL_OMA, MAIL_PRIJS, SCORES_BEGIN, SCORE_GRENS, START, aankomst, filterGoed, kansFout, kansenUit, mailScore } from './ai-score-core.ts';
+import { fmt, stepper } from './ai-motor.ts';
+import { t } from './i18n.ts';
+import { icon } from './icons.ts';
+import type { Widget } from './pc.ts';
 
 const knopVan = (e: Event): HTMLElement | null => (e.target as HTMLElement).closest<HTMLElement>('button');
 /** Een getal op twee cijfers achter de komma. */

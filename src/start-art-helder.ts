@@ -2,7 +2,7 @@
  * De startvragen in de beeldstijl Helder (Met vakwoorden, en de stijl voor wie nog geen niveau koos).
  * Echte verhoudingen, geen gezichtjes, inkt met één rustig accent, hooguit twee korte labels. Zie beeld.ts.
  */
-import { t } from './i18n';
+import { t } from './i18n.ts';
 
 const I = '#183347', T = '#1f7f8c', S = '#dfeaee', S2 = '#c4d6de', G = '#e9a93c', W = '#fff', Q = '#5f7886';
 /** Een kort label in gewone letters. Minstens 7 eenheden hoog, zodat het op een telefoon leesbaar blijft. */

@@ -2,9 +2,9 @@
  * Tekeningen bij de stap-voor-staplessen van Hoe AI werkt (content/ai-stap/): één per uitlegkaart.
  * Elke tekening laat het voorbeeld van de kaart zien, met de getallen die in de tekst staan.
  */
-import { tx } from './term-art';
-import { lang } from './i18n';
-import { codeTekst as code, L, pixels as grid, streep as arrow, synaps as line, vakCode as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { lang } from './i18n.ts';
+import { codeTekst as code, L, pixels as grid, streep as arrow, synaps as line, vakCode as box, type Art } from './teken-hulp.ts';
 
 const n = (s: string): string => (lang === 'en' ? s.replace(/(\d),(\d)/g, '$1.$2').replace(/ miljard/, ' billion') : s);
 const node = (x: number, y: number, label: string, fire = false, r = 14): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="neuron' + (fire ? ' fire' : '') + '"/>' + tx(x, y + 4, label, 'mid tiny');

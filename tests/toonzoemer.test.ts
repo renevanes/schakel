@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { buzzerTones, checkCircuit, type Part } from '../src/core';
-import { nl } from '../src/content/nl';
-import { KIJK_DATA } from '../src/content/kijk-index.gen';
-import { KIJK, PATHS, bouwSlugs, pathItems } from '../src/paths';
+import { buzzerTones, checkCircuit, type Part } from '../src/core.ts';
+import { nl } from '../src/content/nl.ts';
+import { KIJK_DATA } from '../src/content/kijk-index.gen.ts';
+import { KIJK, PATHS, bouwSlugs, pathItems } from '../src/paths.ts';
 
 const les = nl.lessons.find((l) => l.slug === 'de-toonzoemer')!;
 const zonder = (weg: (p: Part) => boolean) => ({ ...les, steps: les.steps.map((s) => ({ ...s, add: s.add.filter((p) => !weg(p)) })) });

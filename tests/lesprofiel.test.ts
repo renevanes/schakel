@@ -9,8 +9,8 @@
  * tests/uitleg-schermen.test.ts.
  */
 import { describe, expect, it } from 'vitest';
-import { KIJK_LOAD } from '../src/content/kijk-index';
-import type { PcLesson } from '../src/content/pc-lessen';
+import { KIJK_LOAD } from '../src/content/kijk-index.ts';
+import type { PcLesson } from '../src/content/pc-lessen.ts';
 
 const plain = (s: string): string => s.replace(/<[^>]+>/g, ' ').replace(/\[\[([^|\]]+)(\|[^\]]*)?\]\]/g, '$1');
 // Een zin kan ook eindigen op een citaat: ‘Leg breuken uit met pizza’s.’ Daarna begint een nieuwe zin met een hoofdletter.

@@ -4,9 +4,9 @@
  * Alles blijft op je eigen toestel, in store.practice. Een les komt pas de dag nadat je eraan begon in de herhaling,
  * zodat je niet dezelfde vragen krijgt die je net in de les beantwoordde.
  */
-import type { Content, Lesson } from './content/types';
-import type { PcLesson } from './content/pc-lessen';
-import { lessonCards, localDay, shuffle, type PracticeLog } from './practice-core';
+import type { Content, Lesson } from './content/types.ts';
+import type { PcLesson } from './content/pc-lessen.ts';
+import { lessonCards, localDay, shuffle, type PracticeLog } from './practice-core.ts';
 
 /** Eén herhaalvraag, uit een bouwles of een kijkles. */
 export interface ReviewCard {

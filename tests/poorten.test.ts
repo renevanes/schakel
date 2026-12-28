@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { allParts, type State } from '../src/core';
-import { PROEVEN } from '../src/content/proberen';
-import { DIAGRAMS, VRAGEN, diagramDelen, diagramDoos, diagramSvg, diagramValues, lampGroups } from '../src/poorten';
+import { nl } from '../src/content/nl.ts';
+import { allParts, type State } from '../src/core.ts';
+import { PROEVEN } from '../src/content/proberen.ts';
+import { DIAGRAMS, VRAGEN, diagramDelen, diagramDoos, diagramSvg, diagramValues, lampGroups } from '../src/poorten.ts';
 
 /*
  * Van binnen (wens Rene, 14 dec 2026): bij Proberen zie je de poorten van de schakeling, die meeleven met de knoppen.

@@ -1,5 +1,5 @@
 /** Tekenhulpjes die lesson-art.ts, lesson-art-netwerk.ts en lesson-art-ai-basis.ts delen. */
-import { tx } from './term-art';
+import { tx } from './term-art.ts';
 
 export const device = (x: number, y: number, label: string): string => '<rect x="' + (x - 22) + '" y="' + (y - 14) + '" width="44" height="28" rx="3" class="screen"/><path d="M' + (x - 28) + ' ' + (y + 17) + 'h56" class="w"/>' + tx(x, y + 32, label, 'mid tiny');
 export const bubble = (x: number, y: number, w: number, h: number, cls = ''): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" class="bubble ' + cls + '"/><path d="M' + (x + 14) + ' ' + (y + h) + 'l-4 10 14-10" class="bubble ' + cls + '"/>';

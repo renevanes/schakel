@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { GALERIJ_MODELLEN } from '../src/modellenlab-galerij-core';
-import { inpakken, uitpakken } from '../src/modellenlab-pak';
-import { toets as toetsGetal } from '../src/modellenlab-core';
-import { toets as toetsSoort } from '../src/modellenlab-soort-core';
-import { MIN_WOORDEN, toets as toetsNaam } from '../src/modellenlab-naam-core';
-import { beginPraat, praatStap, praatToets } from '../src/modellenlab-praat-core';
-import { GALLERY_LIMITS, decodeCode, isModel, readEntry, textsIn } from '../buddy/src/gallery';
+import { GALERIJ_MODELLEN } from '../src/modellenlab-galerij-core.ts';
+import { inpakken, uitpakken } from '../src/modellenlab-pak.ts';
+import { toets as toetsGetal } from '../src/modellenlab-core.ts';
+import { toets as toetsSoort } from '../src/modellenlab-soort-core.ts';
+import { MIN_WOORDEN, toets as toetsNaam } from '../src/modellenlab-naam-core.ts';
+import { beginPraat, praatStap, praatToets } from '../src/modellenlab-praat-core.ts';
+import { GALLERY_LIMITS, decodeCode, isModel, readEntry, textsIn } from '../buddy/src/gallery.ts';
 
 describe('de galerij van het Modellenlab', () => {
   it.each(GALERIJ_MODELLEN.flatMap((g) => [0, 1].map((taal) => [g.sleutel, taal, g] as const)))('%s (taal %i): getraind, heel en goed in de toets', async (_, taal, g) => {

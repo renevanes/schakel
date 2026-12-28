@@ -2,8 +2,8 @@
  * Tekeningen bij Hoe AI werkt, deel Data voor AI (17-16): tekst van het internet, mensen die labelen, auteursrecht
  * en wat er gebeurt als de tekst opraakt. Eén tekening per uitlegkaart, viewBox 240 × 120.
  */
-import { tx } from './term-art';
-import { klein as label, L, pad as line, rond as circle, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { klein as label, L, pad as line, rond as circle, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 /** Een blad tekst; (x, y) is linksboven. */
 const blad = (x: number, y: number, w = 26, h = 32): string => box(x, y, w, h, 'paper') + [8, 14, 20, 26].filter((d) => d < h - 2).map((d) => line('M' + (x + 4) + ' ' + (y + d) + 'h' + (w - 8), 'w fine')).join('');

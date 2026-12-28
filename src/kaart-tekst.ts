@@ -3,8 +3,8 @@
  * De meeste teksten voor Met vakwoorden en Technisch zijn een aanvulling. Die staan onder de gewone uitleg, als eigen alinea,
  * zodat je op elk niveau het hele verhaal leest. Geen DOM.
  */
-import type { PcCard, Words } from './content/pc-lessen';
-import type { Level } from './levels';
+import type { PcCard, Words } from './content/pc-lessen.ts';
+import type { Level } from './levels.ts';
 
 export function kaartTekst(c: PcCard, level: Level): Words {
   const key = level === 'maker' && c.levels?.maker ? 'maker' : level !== 'ontdekker' && c.levels?.bouwer ? 'bouwer' : undefined;

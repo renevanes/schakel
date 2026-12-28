@@ -2,16 +2,16 @@
  * Oefen meer: steeds een nieuwe opgave bij een theoriemodule. Het niveau past zich aan:
  * twee keer goed op rij maakt het moeilijker, fout maakt het makkelijker. Zo oefen je wat je nog lastig vindt.
  */
-import { kindTag } from './lesson-kind';
-import { theory } from './content/theorie';
-import { theoryParts } from './theory';
-import { chainQuestion, gateQuestion } from './gate-art';
-import { t } from './i18n';
-import { answerButton } from './icons';
-import { levelGauge } from './visuals';
-import { save, store, view } from './shared';
-import { makeExercise, type Exercise, type Fig } from './exercises-core';
-import { toBits, truthTable, weights } from './theory-core';
+import { kindTag } from './lesson-kind.ts';
+import { theory } from './content/theorie.ts';
+import { theoryParts } from './theory.ts';
+import { chainQuestion, gateQuestion } from './gate-art.ts';
+import { t } from './i18n.ts';
+import { answerButton } from './icons.ts';
+import { levelGauge } from './visuals.ts';
+import { save, store, view } from './shared.ts';
+import { makeExercise, type Exercise, type Fig } from './exercises-core.ts';
+import { toBits, truthTable, weights } from './theory-core.ts';
 
 const lampRow = (bits: boolean[]): string => '<div class="lamps big">' + bits.map((b, i) => '<span class="lamp' + (b ? ' on' : '') + '" style="--c:#e0b000"><i></i>' + weights(bits.length)[i] + '</span>').join('') + '</div>';
 

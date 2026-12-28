@@ -4,7 +4,7 @@
  * (MAAK_CHAPTER_ID in maken-uitleg-lessen.ts) en staan in MAKEN_DELEN (paths.ts) in het deel 'binnen'.
  * De proefjes staan in src/maken-binnen.ts. Teksten als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 /* ---------------------------------------------------------------- Gegevens voor de proefjes */

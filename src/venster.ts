@@ -6,8 +6,8 @@
  * Met het knopje in de balk wissel je tussen klein en groot. Met de speld pin je een begrip vast als notitie (notities.ts). Schakel onthoudt de maat en de plek.
  * De rekenregels (vensterInBeeld) hebben geen DOM, zodat de tests ze kunnen nalopen.
  */
-import { icon } from './icons';
-import { t } from './i18n';
+import { icon } from './icons.ts';
+import { t } from './i18n.ts';
 
 export interface Rect { x: number; y: number; w: number; h: number }
 /** Vanaf deze breedte is het uitleg een los venster; smaller is het een vel van onderen. */

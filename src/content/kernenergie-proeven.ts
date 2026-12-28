@@ -1,5 +1,5 @@
 /** De proefjes van Energie en elektriciteit, deel Kernenergie (42-10). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const KERNENERGIE_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'energie-uit-een-atoomkern-p': { soort: 'sorteer', vraag: ["Wat doet de kettingreactie?", "What does the chain reaction do?"], bakken: [["Dooft uit", "Dies out"], ["Blijft gelijk", "Stays steady"], ["Groeit", "Grows"]], items: [

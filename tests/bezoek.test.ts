@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { counts, createStats, fillDays, statsReady } from '../buddy/src/bezoek';
+import { counts, createStats, fillDays, statsReady } from '../buddy/src/bezoek.ts';
 
 const g = (visits: number, count: number, dimensions: Record<string, string>) => ({ count, sum: { visits }, dimensions });
 const NOW = Date.parse('2026-12-14T12:00:00Z');

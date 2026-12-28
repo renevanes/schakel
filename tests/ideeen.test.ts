@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { ALGO_START, ALGO_STEPS, GRID, GRID_FLIP, IDEEEN_CHAPTER_ID, IDEEEN_LESSONS, PACK_START, PLACES, PROGRAMS, ROADS, ROUTE_FROM, ROUTE_TO, SORT_START, TOWER_DISKS } from '../src/content/ideeen-lessen';
-import { badSpot, canMove, growth, inversions, isSorted, move, parity, runs, shortest, swapRight, towerMoves, unpack } from '../src/ideeen-core';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { pathOf } from '../src/paths';
+import { ALGO_START, ALGO_STEPS, GRID, GRID_FLIP, IDEEEN_CHAPTER_ID, IDEEEN_LESSONS, PACK_START, PLACES, PROGRAMS, ROADS, ROUTE_FROM, ROUTE_TO, SORT_START, TOWER_DISKS } from '../src/content/ideeen-lessen.ts';
+import { badSpot, canMove, growth, inversions, isSorted, move, parity, runs, shortest, swapRight, towerMoves, unpack } from '../src/ideeen-core.ts';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { pathOf } from '../src/paths.ts';
 
 describe('Ideeën achter de computer', () => {
   it('heeft negen lessen met minstens vijf kaarten, een proefje en drie vragen, in het Nederlands en het Engels', () => {

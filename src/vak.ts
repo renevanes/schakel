@@ -2,14 +2,14 @@
  * Vakroute Computer bouwen: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten staan in content/vak-lessen.ts, de rekenregels in vak-core.ts.
  */
-import { VAK_CHAPTER, VAK_LESSONS } from './content/vak-lessen';
-import { BUS_GOAL, CAPS, UART_GOAL, WIDTHS, bitsToCode, traceOhm, traceOk, uartBytes, charge, halfTime, lockStep, rcOk, tau, COUNTDOWN, DIVIDER_GOAL, MAJORITY, OPS, TIMING_GATES, bandwidth, clockNs, divider, dividerOk, encode, formula, gateCount, memBytes, mhz, nandCmos, places, rowBits, timingOk, CLK_Q_NS, SETUP_NS, GATE_NS } from './vak-core';
-import { lang, t } from './i18n';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { VOEDING_WIDGETS } from './voeding';
-import { ANALOOG_WIDGETS } from './analoog';
-import { FPGA_WIDGETS } from './fpga';
-import { QUANTUM_WIDGETS } from './quantum';
+import { VAK_CHAPTER, VAK_LESSONS } from './content/vak-lessen.ts';
+import { BUS_GOAL, CAPS, UART_GOAL, WIDTHS, bitsToCode, traceOhm, traceOk, uartBytes, charge, halfTime, lockStep, rcOk, tau, COUNTDOWN, DIVIDER_GOAL, MAJORITY, OPS, TIMING_GATES, bandwidth, clockNs, divider, dividerOk, encode, formula, gateCount, memBytes, mhz, nandCmos, places, rowBits, timingOk, CLK_Q_NS, SETUP_NS, GATE_NS } from './vak-core.ts';
+import { lang, t } from './i18n.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
+import { VOEDING_WIDGETS } from './voeding.ts';
+import { ANALOOG_WIDGETS } from './analoog.ts';
+import { FPGA_WIDGETS } from './fpga.ts';
+import { QUANTUM_WIDGETS } from './quantum.ts';
 import './vak.css';
 
 const num = (n: number, digits = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { minimumFractionDigits: digits, maximumFractionDigits: digits });

@@ -2,8 +2,8 @@
  * Tekeningen bij Het verhaal van de andere paden (content/pad-verhaal.ts) en bij de derde verhaalles van Computer bouwen en AI: één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { lamp, tx, wire } from './term-art';
-import { L, npn as transistor, pixels as grid, router, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp';
+import { lamp, tx, wire } from './term-art.ts';
+import { L, npn as transistor, pixels as grid, router, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp.ts';
 
 /** Drie vakjes met pijlen ertussen: zo loopt iets van links naar rechts. */
 const three = (a: string, b: string, c: string, cls = 'part'): string => box(8, 40, 64, 36, cls) + tx(40, 62, a, 'mid tiny') + arrow(74, 58, 86, 58) + box(88, 40, 64, 36, cls) + tx(120, 62, b, 'mid tiny') + arrow(154, 58, 166, 58) + box(168, 40, 64, 36, cls) + tx(200, 62, c, 'mid tiny');

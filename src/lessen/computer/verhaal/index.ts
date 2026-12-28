@@ -1,7 +1,7 @@
 /* Het verhaal van de computer: de lessen in volgorde. */
-import watDoetEenComputer from './wat-doet-een-computer';
-import schakelaartjes from './schakelaartjes';
-import vanRekenkamerTotTelefoon from './van-rekenkamer-tot-telefoon';
-import type { Les } from '../../les';
+import watDoetEenComputer from './wat-doet-een-computer.ts';
+import schakelaartjes from './schakelaartjes.ts';
+import vanRekenkamerTotTelefoon from './van-rekenkamer-tot-telefoon.ts';
+import type { Les } from '../../les.ts';
 
 export const LESSEN: Les[] = [watDoetEenComputer, schakelaartjes, vanRekenkamerTotTelefoon];

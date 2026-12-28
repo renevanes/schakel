@@ -1,9 +1,9 @@
-import { course } from './content/course';
+import { course } from './content/course.ts';
 /** Sam: een portret dat je zelf kiest in chat en knop, en een lopende maker in hoodie in de traplampscène. */
-import { t } from './i18n';
+import { t } from './i18n.ts';
 import './sam.css';
-import { getDisplay } from './display-settings';
-import { samAvatar } from './sam-avatars';
+import { getDisplay } from './display-settings.ts';
+import { samAvatar } from './sam-avatars.ts';
 
 /* De lopende Sam is een gewone, moderne maker in een hoodie, net als het portret Hoodie. Geen bril, geen stripfiguur. */
 const palette = {

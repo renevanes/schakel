@@ -1,5 +1,5 @@
-import type { Level } from '../levels';
-import type { QuestionArt } from '../start-art';
+import type { Level } from '../levels.ts';
+import type { QuestionArt } from '../start-art.ts';
 
 type Text = [nl: string, en: string];
 /**

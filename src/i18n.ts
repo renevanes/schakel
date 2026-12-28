@@ -1,5 +1,5 @@
 /** Taal: Nederlands is de bron, Engels is een vertaling eroverheen. De keuze staat op het toestel. */
-import { pack } from './lang-pack';
+import { pack } from './lang-pack.ts';
 
 export type Lang = 'nl' | 'en';
 const KEY = 'schakel.lang';

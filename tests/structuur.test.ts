@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { PATHS, pathTabs } from '../src/paths';
-import { LEER_ROUTES } from '../src/content/leerroutes';
+import { nl } from '../src/content/nl.ts';
+import { PATHS, pathTabs } from '../src/paths.ts';
+import { LEER_ROUTES } from '../src/content/leerroutes.ts';
 
 /*
  * De structuur van paden, hoofdstukken en routes (doorlichting 18 dec 2026).

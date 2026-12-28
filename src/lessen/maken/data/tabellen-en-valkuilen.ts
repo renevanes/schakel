@@ -1,4 +1,4 @@
-import { les } from '../../les';
+import { les } from '../../les.ts';
 
 export default les({
   slug: "data-tabellen-en-valkuilen",

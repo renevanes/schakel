@@ -3,7 +3,7 @@
  * Staat op de padpagina (#pad-<key>) onder Wat je leert. De hoofdstukken zelf komen uit paths.ts; die staan hier niet nog een keer.
  * Elke tekst is [Nederlands, Engels]. Noem geen leeftijden: iedereen kiest zelf een niveau.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 export interface PadProgramma {
   /** Twee of drie zinnen: waar dit pad over gaat en wat je aan het eind gemaakt hebt. */

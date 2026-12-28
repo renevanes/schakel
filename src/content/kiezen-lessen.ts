@@ -4,7 +4,7 @@
  * specificaties lezen. Net als de rest van het pad zonder winkels of prijzen.
  * De lessen zelf staan in src/lessen/pc-samenstellen/; de proefjes staan in pcbouw.ts, de tekeningen in lesson-art-kiezen.ts.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Welk onderdeel telt het meest bij deze klus? */

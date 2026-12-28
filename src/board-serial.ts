@@ -14,7 +14,11 @@ export interface PortLike {
 }
 export type BoardKind = 'microbit' | 'pico' | 'esp32';
 export type FlashError = 'geen-keuze' | 'geen-micropython' | 'fout-in-code' | 'verbinding';
-export class FlashProblem extends Error { constructor(public code: FlashError, public detail = '') { super(code); } }
+export class FlashProblem extends Error {
+  public code: FlashError;
+  public detail: string;
+  constructor(code: FlashError, detail = '') { super(code); this.code = code; this.detail = detail; }
+}
 
 /** Kan deze browser het? Niet in de Android-app (WebView) en niet zonder Web Serial. */
 export const serialSupported = (): boolean => typeof navigator !== 'undefined' && 'serial' in navigator && window.isSecureContext;

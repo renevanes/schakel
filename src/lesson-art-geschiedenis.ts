@@ -2,8 +2,8 @@
  * Tekeningen bij de route Hoe de computer ontstond (content/geschiedenis-lessen.ts): één per uitlegkaart.
  * We tekenen de machine of het idee, geen personen. viewBox 240 × 120, in de stijl van de andere lestekeningen.
  */
-import { LOOP, battery, lamp, toggle, tx, wire } from './term-art';
-import { L, npn, stipDot as dot, streep as arrow, vakRond as box, type Art } from './teken-hulp';
+import { LOOP, battery, lamp, toggle, tx, wire } from './term-art.ts';
+import { L, npn, stipDot as dot, streep as arrow, vakRond as box, type Art } from './teken-hulp.ts';
 
 
 /** Een tandwiel met tien tanden en een cijfer erin. */

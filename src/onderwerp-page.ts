@@ -4,23 +4,23 @@
  * Ook het scherm #routes met alle routes, en de rij Leer je voor je werk? op Start.
  * Alles komt uit wat bij het openen al geladen is (pathItems en de lijst van de kijklessen): lessen laden hiervoor niet.
  */
-import { C, store, view } from './shared';
-import { t, w as wd } from './i18n';
-import { icon as btnIcon } from './icons';
-import { PATHS, pathItems, pathTabs, routeMaat, routeProgress, type PathDef } from './paths';
-import { EXTRA, ONDERWERPEN, PER_HOOFDSTUK, type OnderwerpKey } from './content/onderwerpen';
-import { START_ONDERWERPEN, type StartOnderwerp } from './content/start-onderwerpen';
-import { LEER_ROUTES, routeOf } from './content/leerroutes';
-import { questionByKey } from './question-series';
-import { questionArt } from './start-art';
-import { questionCard } from './start-questions';
-import { routeCard } from './route-page';
-import { pathCard } from './pages';
-import { alleHoofdstukken } from './ontdekken-core';
-import { aantalLessen as lessen, beeldKaart, beeldLijst, hoofdstukKaart } from './beeld-kaart';
-import { blader, tabbladen, type Tab } from './blader';
-import { AI_INGANGEN, type AiIngang } from './content/ai-ingangen';
-import { aiIngangArt } from './ai-ingang-art';
+import { C, store, view } from './shared.ts';
+import { t, w as wd } from './i18n.ts';
+import { icon as btnIcon } from './icons.ts';
+import { PATHS, pathItems, pathTabs, routeMaat, routeProgress, type PathDef } from './paths.ts';
+import { EXTRA, ONDERWERPEN, PER_HOOFDSTUK, type OnderwerpKey } from './content/onderwerpen.ts';
+import { START_ONDERWERPEN, type StartOnderwerp } from './content/start-onderwerpen.ts';
+import { LEER_ROUTES, routeOf } from './content/leerroutes.ts';
+import { questionByKey } from './question-series.ts';
+import { questionArt } from './start-art.ts';
+import { questionCard } from './start-questions.ts';
+import { routeCard } from './route-page.ts';
+import { pathCard } from './pages.ts';
+import { alleHoofdstukken } from './ontdekken-core.ts';
+import { aantalLessen as lessen, beeldKaart, beeldLijst, hoofdstukKaart } from './beeld-kaart.ts';
+import { blader, tabbladen, type Tab } from './blader.ts';
+import { AI_INGANGEN, type AiIngang } from './content/ai-ingangen.ts';
+import { aiIngangArt } from './ai-ingang-art.ts';
 
 
 

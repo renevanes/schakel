@@ -2,8 +2,8 @@
  * Tekeningen bij Grote modellen trainen en bewaken, Hoe AI werkt deel 17-5 (content/ai-schaal-lessen.ts).
  * viewBox 240 × 120, één tekening per uitlegkaart, in de stijl van de andere lestekeningen.
  */
-import { tx } from './term-art';
-import { assen, L, lijn as line, pad as path, stipSignaal as dot, streep as arrow, vakPapier as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { assen, L, lijn as line, pad as path, stipSignaal as dot, streep as arrow, vakPapier as box, type Art } from './teken-hulp.ts';
 
 /** Een videokaart: een plat blok met een chip erop. */
 const kaart = (x: number, y: number, w = 36, h = 22, cls = 'part'): string => box(x, y, w, h, cls) + box(x + w / 2 - 7, y + h / 2 - 6, 14, 12, 'chip');

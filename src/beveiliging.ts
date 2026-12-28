@@ -2,17 +2,17 @@
  * Pad Beveiliging: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten en gegevens staan in content/beveiliging/, het rekenwerk in beveiliging-core.ts.
  */
-import { ADRES_RONDES, ADRESBOEK, BEWERING_RIJEN, DRIEA_KEUZES, DRIEA_RONDES, JWT_INHOUD, JWT_KOP, JWT_RIJEN, KERBEROS_START, KERBEROS_STAPPEN, OAUTH_RIJEN, OIDC_KEUZES, OIDC_RONDES, ROLLEN_RIJEN, SAML_START, SAML_STAPPEN, SESSIE_RIJEN, SSO_KEUZES, SSO_RONDES, TOTP, TOTP_KEUZES, VERTREK_RIJEN } from './content/beveiliging/pad';
-import { ACME_START, ACME_STAPPEN, CERT_BEWERINGEN, CERT_VELDEN, CT_RIJEN, HANDDRUK_START, HANDDRUK_STAPPEN, INTREK_RIJEN, KETENS, MIDDEN_RIJEN, THUIS_RIJEN, TLS_START, TLS_VERSIES, VOORWAARTS_RIJEN, WAARBIJ_KEUZES, WAARBIJ_RONDES } from './content/beveiliging/pad';
-import { BEV_CHAPTER, BEV_LESSONS, BEWAARWIJZEN, CRIB, FEISTEL, HYBRIDE_START, HYBRIDE_STAPPEN, KLADBLOK, KLOK_KEUZES, KLOK_SOMMEN, LAWINE_BEGIN, LENGTE_KEUZES, LENGTE_RONDES, QUANTUM_RIJEN, RASTER, RSA_KEUZES, RSA_KLEIN, SLEUTELWOORD, STEMPEL, TOEVAL_RONDES } from './content/beveiliging/pad';
-import { DOT1X_KEUZES, DOT1X_RONDES, OPSTART_START, OPSTART_STAPPEN, PIN_KEUZES, PIN_RONDES, SCHIJF_RIJEN, TPM_KEUZES, TPM_RONDES, VPN_RIJEN, WIFI_START, WIFI_TIJD, WIREGUARD_RIJEN } from './content/beveiliging/pad';
-import { BOTNET_KEUZES, BOTNET_RONDES, KWAAD_MANIEREN, KWAAD_SCANNER_RIJEN, KWAAD_SOORT_RIJEN, KWAAD_SOORTEN, KWAAD_WEGEN, botnetGbit } from './content/beveiliging/kwaadaardig';
-import { base64url, miniCode, tijdstap } from './beveiliging-core';
-import { ABC, HART, bitsVerschil, blokken, cbc, cribPast, ecb, feistelHeen, feistelTerug, klein, machtMod, nibble, omgekeerde, rijGoed, stempel, verjaardagKans, schuifRij, slechtToeval, toevalsRij, vigenere, xorTekst } from './beveiliging-core';
-import { icon } from './icons';
-import { lang, t, w, num } from './i18n';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
+import { ADRES_RONDES, ADRESBOEK, BEWERING_RIJEN, DRIEA_KEUZES, DRIEA_RONDES, JWT_INHOUD, JWT_KOP, JWT_RIJEN, KERBEROS_START, KERBEROS_STAPPEN, OAUTH_RIJEN, OIDC_KEUZES, OIDC_RONDES, ROLLEN_RIJEN, SAML_START, SAML_STAPPEN, SESSIE_RIJEN, SSO_KEUZES, SSO_RONDES, TOTP, TOTP_KEUZES, VERTREK_RIJEN } from './content/beveiliging/pad.ts';
+import { ACME_START, ACME_STAPPEN, CERT_BEWERINGEN, CERT_VELDEN, CT_RIJEN, HANDDRUK_START, HANDDRUK_STAPPEN, INTREK_RIJEN, KETENS, MIDDEN_RIJEN, THUIS_RIJEN, TLS_START, TLS_VERSIES, VOORWAARTS_RIJEN, WAARBIJ_KEUZES, WAARBIJ_RONDES } from './content/beveiliging/pad.ts';
+import { BEV_CHAPTER, BEV_LESSONS, BEWAARWIJZEN, CRIB, FEISTEL, HYBRIDE_START, HYBRIDE_STAPPEN, KLADBLOK, KLOK_KEUZES, KLOK_SOMMEN, LAWINE_BEGIN, LENGTE_KEUZES, LENGTE_RONDES, QUANTUM_RIJEN, RASTER, RSA_KEUZES, RSA_KLEIN, SLEUTELWOORD, STEMPEL, TOEVAL_RONDES } from './content/beveiliging/pad.ts';
+import { DOT1X_KEUZES, DOT1X_RONDES, OPSTART_START, OPSTART_STAPPEN, PIN_KEUZES, PIN_RONDES, SCHIJF_RIJEN, TPM_KEUZES, TPM_RONDES, VPN_RIJEN, WIFI_START, WIFI_TIJD, WIREGUARD_RIJEN } from './content/beveiliging/pad.ts';
+import { BOTNET_KEUZES, BOTNET_RONDES, KWAAD_MANIEREN, KWAAD_SCANNER_RIJEN, KWAAD_SOORT_RIJEN, KWAAD_SOORTEN, KWAAD_WEGEN, botnetGbit } from './content/beveiliging/kwaadaardig.ts';
+import { base64url, miniCode, tijdstap } from './beveiliging-core.ts';
+import { ABC, HART, bitsVerschil, blokken, cbc, cribPast, ecb, feistelHeen, feistelTerug, klein, machtMod, nibble, omgekeerde, rijGoed, stempel, verjaardagKans, schuifRij, slechtToeval, toevalsRij, vigenere, xorTekst } from './beveiliging-core.ts';
+import { icon } from './icons.ts';
+import { lang, t, w, num } from './i18n.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets.ts';
 import './beveiliging.css';
 
 

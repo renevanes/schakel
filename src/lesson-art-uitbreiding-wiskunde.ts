@@ -2,8 +2,8 @@
  * Tekeningen bij uitgebreide lessen van Wiskunde. Zelfgetekende SVG, viewBox 240 × 120.
  * lesson-art-uitbreiding.ts voegt dit samen met de andere delen.
  */
-import { L, arrow, bars, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp';
-import { tx } from './term-art';
+import { L, arrow, bars, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp.ts';
+import { tx } from './term-art.ts';
 
 const assen = (): string => line('M24 100H226M24 100V12', 'w fine');
 

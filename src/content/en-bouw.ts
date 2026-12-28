@@ -2,13 +2,13 @@
  * De bouwlessen in het Engels. De Engelse tekst gaat over de Nederlandse lessen heen (zie en.ts).
  * Laden per pad: dit bestand laadt pas samen met nl-bouw.ts, als je een bouwles opent.
  */
-import { workshop } from './workshop';
-import { calculator } from './rekenmachine';
-import { computer } from './computer';
-import { LESSEN } from '../lessen/computer/bouw';
-import { bouwSlug } from '../lessen/bouwles';
-import type { LessonText } from './en';
-import type { Lesson } from './types';
+import { workshop } from './workshop.ts';
+import { calculator } from './rekenmachine.ts';
+import { computer } from './computer.ts';
+import { LESSEN } from '../lessen/computer/bouw/index.ts';
+import { bouwSlug } from '../lessen/bouwles.ts';
+import type { LessonText } from './en.ts';
+import type { Lesson } from './types.ts';
 
 /* De Engelse tekst staat bij de Nederlandse les in src/lessen/computer/bouw. */
 const lessons: Record<string, LessonText> = Object.fromEntries(LESSEN.map((l) => [bouwSlug(l.nl.title), l.en]));

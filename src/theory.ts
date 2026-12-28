@@ -1,29 +1,29 @@
-import { leesKop, leesTekst } from './leesbaar';
-import { kindTag } from './lesson-kind';
-import { klaarHead, klaarScreen } from './klaar';
-import { theoryPicture } from './course-pictures';
-import { theoryArt } from './term-art';
-import { extraTheoryArt } from './theory-art-verdieping';
-import { mountStairScene } from './lesson-scenes';
-import { artTeaser, mountArtTeaser } from './lesson-teaser';
+import { leesKop, leesTekst } from './leesbaar.ts';
+import { kindTag } from './lesson-kind.ts';
+import { klaarHead, klaarScreen } from './klaar.ts';
+import { theoryPicture } from './course-pictures.ts';
+import { theoryArt } from './term-art.ts';
+import { extraTheoryArt } from './theory-art-verdieping.ts';
+import { mountStairScene } from './lesson-scenes.ts';
+import { artTeaser, mountArtTeaser } from './lesson-teaser.ts';
 /**
  * De tab Theorie: van één schakelaar tot een processor. Elke module is een rijtje korte kaarten
  * met een proefje, daarna opdrachten. De rekenkern staat in theory-core.ts, de tekst in content/theorie.ts.
  */
-import { type TheoryCard, type TheoryModule, type Widget } from './content/theorie';
-import { gateFigure, gateLabel, gateShort } from './gate-art';
-import { lang, t } from './i18n';
-import { computerSim } from './pages';
-import { $, C, linkTerms, save, store, view } from './shared';
-import { lessonThumb, nextUpNote } from './lesson-progress';
-import { icon, nameLinks } from './icons';
-import { indexedQuestion, questionStatus } from './question-core';
-import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot, skipAllRow } from './question-view';
-import { addColumns, alu, gate, latch, subtract, toBits, truthTable, weights, type AluOp, type GateName } from './theory-core';
-import { GAMES, gameIcon } from './games';
+import { type TheoryCard, type TheoryModule, type Widget } from './content/theorie.ts';
+import { gateFigure, gateLabel, gateShort } from './gate-art.ts';
+import { lang, t } from './i18n.ts';
+import { computerSim } from './pages.ts';
+import { $, C, linkTerms, save, store, view } from './shared.ts';
+import { lessonThumb, nextUpNote } from './lesson-progress.ts';
+import { icon, nameLinks } from './icons.ts';
+import { indexedQuestion, questionStatus } from './question-core.ts';
+import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot, skipAllRow } from './question-view.ts';
+import { addColumns, alu, gate, latch, subtract, toBits, truthTable, weights, type AluOp, type GateName } from './theory-core.ts';
+import { GAMES, gameIcon } from './games.ts';
 
 /* ---------- Tekst in de gekozen taal ---------- */
-import { theoryParts } from './theory-parts';
+import { theoryParts } from './theory-parts.ts';
 export { theoryParts };
 const allModules = (): TheoryModule[] => theoryParts().flatMap((p) => p.modules);
 const theoryLog = (): Record<string, number> => (store.theory ??= {});

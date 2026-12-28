@@ -3,7 +3,7 @@
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  * De les waar elk begrip in de gewone tekst staat, wijst TERM_LESSON in ../term-links.ts aan.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const HOOFDSTUK_VAKTERMEN: Record<string, Vakterm> = {
   draagkracht: { nl: ["Draagkracht (lift)", "duw omhoog op een vleugel", "De kracht die een vleugel omhoog duwt doordat hij lucht omlaag buigt.", "De draagkracht groeit met de snelheid in het kwadraat, met de dichtheid van de lucht en met het vleugeloppervlak. Vliegt een toestel recht en even hoog, dan is hij precies zo groot als het gewicht."], w: { nl: ["draagkracht"], en: ["lift force", "called lift"] } },

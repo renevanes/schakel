@@ -5,7 +5,7 @@
  *
  * pins: de namen uit het datasheet, pootje 1 eerst. Een ~ ervoor betekent: werkt op een 0 (in het datasheet een streep erboven).
  */
-import type { Term } from './types';
+import type { Term } from './types.ts';
 
 type Text = { t: string; kid: string; s: string; x: string; pins: string; inside: string };
 export interface Layer { n: number; nl: string; en: string; term?: string }

@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 const { currentUser } = vi.hoisted(() => ({ currentUser: vi.fn() }));
-vi.mock('../src/google-account', () => ({currentUser}));
-import { allowed, readReview, writeReview } from '../src/admin-data';
+vi.mock('../src/google-account.ts', () => ({currentUser}));
+import { allowed, readReview, writeReview } from '../src/admin-data.ts';
 
 function server(body: object, status = 200) {
   currentUser.mockReturnValue({uid:'builder', getIdToken:async () => 'test'});

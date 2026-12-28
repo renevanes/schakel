@@ -2,8 +2,8 @@
  * Tekeningen bij uitgebreide lessen van Netwerk en internet. Zelfgetekende SVG, viewBox 240 × 120.
  * lesson-art-uitbreiding.ts voegt dit samen met de andere delen.
  */
-import { L, arrow, bars, bit, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp';
-import { tx } from './term-art';
+import { L, arrow, bars, bit, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp.ts';
+import { tx } from './term-art.ts';
 
 const pc = (x: number, y: number): string => box(x, y, 40, 28, 'part', 3) + line('M' + (x + 12) + ' ' + (y + 34) + 'h16', 'w');
 const srv = (x: number, y: number): string => box(x, y, 34, 50, 'chip', 3) + line('M' + (x + 6) + ' ' + (y + 12) + 'h22M' + (x + 6) + ' ' + (y + 24) + 'h22M' + (x + 6) + ' ' + (y + 36) + 'h22', 'w fine');

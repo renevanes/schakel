@@ -3,7 +3,7 @@
  * een aanval afhandelen en verdachte software bekijken (plan verdieping, 18 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const VERDEDIGEN_VAKTERMEN: Record<string, Vakterm> = {
   simkaartwissel: { nl: ['Simkaartwissel (SIM swap)', 'je telefoonnummer kapen', 'Een aanvaller laat de provider jouw nummer op een nieuwe simkaart zetten, en krijgt zo jouw sms-codes.', 'Hij doet zich bij de klantenservice voor als jou, vaak met gegevens uit een lek. Daarom is sms de zwakste herstelroute; een app met codes of een sleutel op je apparaat is sterker.'], w: { nl: ['simkaartwissel', 'SIM swap'], en: ['SIM swap', 'SIM swapping'] } },

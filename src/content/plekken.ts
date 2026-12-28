@@ -3,7 +3,7 @@
  * Elk ding wijst naar één les. vak is het gebied in de tekening waar je op tikt (x, y, breedte, hoogte in 400 × 300);
  * de tekening zelf staat in src/plek-art.ts, onder dezelfde sleutel. tests/ontdekken.test.ts kijkt alles na.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 export type PlekKey = 'thuis' | 'straat' | 'werk' | 'ruimte';
 export interface Ding { key: string; naam: Words; vraag: Words; les: string; vak: readonly [number, number, number, number] }

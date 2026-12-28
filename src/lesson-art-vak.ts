@@ -1,10 +1,10 @@
 /**
  * Tekeningen bij de vakroute Computer bouwen (content/vak-lessen.ts): één per uitlegkaart, met de getallen van het voorbeeld.
  */
-import { battery, lamp, resistor, tx, wire, LOOP } from './term-art';
-import { gateShape } from './gate-art';
-import { lang } from './i18n';
-import { bitRij as bitRow, blokHoog as blok, L, streep as arr, streep as arrow, vakRond as box, type Art } from './teken-hulp';
+import { battery, lamp, resistor, tx, wire, LOOP } from './term-art.ts';
+import { gateShape } from './gate-art.ts';
+import { lang } from './i18n.ts';
+import { bitRij as bitRow, blokHoog as blok, L, streep as arr, streep as arrow, vakRond as box, type Art } from './teken-hulp.ts';
 
 const n = (nl: string): string => (lang === 'en' ? nl.replace(/(\d),(\d)/g, '$1.$2') : nl);
 const dot = (x: number, y: number): string => '<circle cx="' + x + '" cy="' + y + '" r="3.5" class="dot"/>';

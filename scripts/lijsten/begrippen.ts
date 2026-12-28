@@ -1,10 +1,10 @@
 /** Maakt de begrippen per kijkles (src/content/kijk-begrippen*.gen.ts). Heeft kijk-index.gen.ts al nodig. Staat niet in git. */
-import { KIJK_LOAD } from '../../src/content/kijk-index';
-import { collect } from '../../src/begrippen-plekken';
-import { findTerms } from '../../src/begrippen-core';
-import { nl } from '../../src/content/nl';
-import { en } from '../../src/content/en';
-import { DEEL, KOP } from './kijk';
+import { KIJK_LOAD } from '../../src/content/kijk-index.ts';
+import { collect } from '../../src/begrippen-plekken.ts';
+import { findTerms } from '../../src/begrippen-core.ts';
+import { nl } from '../../src/content/nl.ts';
+import { en } from '../../src/content/en.ts';
+import { DEEL, KOP } from './kijk.ts';
 
 export const TERMS = 'src/content/kijk-begrippen.gen.ts';
 
@@ -26,7 +26,7 @@ export async function buildTerms(): Promise<Record<string, string>> {
   }
   const files: Record<string, string> = {};
   delen.forEach((d, i) => { files['src/content/kijk-begrippen-' + (i + 1) + '.gen.ts'] = KOP + 'export const KIJK_TERMS_' + (i + 1) + ': Record<string, string[]> = {' + d.join(',') + '};\n'; });
-  files[TERMS] = KOP + delen.map((_, i) => 'import { KIJK_TERMS_' + (i + 1) + " } from './kijk-begrippen-" + (i + 1) + ".gen';\n").join('') +
+  files[TERMS] = KOP + delen.map((_, i) => 'import { KIJK_TERMS_' + (i + 1) + " } from './kijk-begrippen-" + (i + 1) + ".gen.ts';\n").join('') +
     '/** Per kijkles de begrippen: [nl gewoon, nl vakwoorden, nl technisch, en gewoon, en vakwoorden, en technisch]. */\n' +
     'export const KIJK_TERMS: Record<string, string[]> = { ' + delen.map((_, i) => '...KIJK_TERMS_' + (i + 1)).join(', ') + ' };\n';
   return files;

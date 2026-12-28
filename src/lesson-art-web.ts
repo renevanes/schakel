@@ -2,8 +2,8 @@
  * Tekeningen bij Het web en je apps en Je netwerk thuis (Netwerk delen 11 en 12, content/web-en-thuis-lessen.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { etiket as tag, hangslot as lock, L, oog as eye, pad as line, poppetjeNaam as person, scherm as screen, server, streep as arrow, vakRond as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { etiket as tag, hangslot as lock, L, oog as eye, pad as line, poppetjeNaam as person, scherm as screen, server, streep as arrow, vakRond as box, type Art } from './teken-hulp.ts';
 
 /** Een telefoon, staand. */
 const phone = (x: number, y: number, cls = 'screen'): string => box(x - 10, y - 18, 20, 36, 'part') + box(x - 7, y - 14, 14, 26, cls);

@@ -2,7 +2,7 @@
  * Vaktermen over veilig online: wachtwoorden, aanvallen, versleutelen en je gegevens.
  * VAKTERMEN in ../vaktermen.ts neemt ze op; daar staat ook de uitleg van de vorm.
  */
-import type { Vakterm } from '../vaktermen';
+import type { Vakterm } from '../vaktermen.ts';
 
 export const VEILIG_VAKTERMEN: Record<string, Vakterm> = {
   /* Veilig online (17 dec 2026) */

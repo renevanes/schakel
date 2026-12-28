@@ -1,7 +1,7 @@
 /**
  * De rekenregels achter de proefjes van Van jouw computer naar je laptop. Geen DOM; draait ook in de tests.
  */
-import type { Words } from './content/pc-lessen';
+import type { Words } from './content/pc-lessen.ts';
 
 /** Hoeveel jaar jouw computer (één tik per seconde) bezig is met wat een laptop van ghz gigahertz in één seconde doet. */
 export const yearsAtOneTick = (ghz: number): number => (ghz * 1e9) / (365.25 * 24 * 3600);

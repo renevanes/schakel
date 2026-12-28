@@ -2,11 +2,11 @@
  * AI onder de motorkap: de proefjes van Rekenen met fouten. Ze horen bij de kijklessen van het AI-pad (ai.ts);
  * de rekenregels staan in ai-core.ts en ai-nn.ts.
  */
-import { CHAIN, CHAIN_DONE, LEARN_RATES, LINE_A, LINE_B, LINE_POINTS, LINE_START, LINE_STEP, MAT_GOAL, MAT_MAX, MAT_W, VALLEY_MIN, VALLEY_START, atBottom, bestLineLoss, chainCalc, chainLearn, descend, downhill, fastestRate, lineLoss, rateResult, valley, valleySlope, valleyStep, type ChainState } from './ai-core';
-import { relu, sigmoid } from './ai-nn';
-import { icon } from './icons';
-import { lang, t } from './i18n';
-import type { Widget } from './pc';
+import { CHAIN, CHAIN_DONE, LEARN_RATES, LINE_A, LINE_B, LINE_POINTS, LINE_START, LINE_STEP, MAT_GOAL, MAT_MAX, MAT_W, VALLEY_MIN, VALLEY_START, atBottom, bestLineLoss, chainCalc, chainLearn, descend, downhill, fastestRate, lineLoss, rateResult, valley, valleySlope, valleyStep, type ChainState } from './ai-core.ts';
+import { relu, sigmoid } from './ai-nn.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 /** Een getal met hoogstens d cijfers achter de komma, met een komma in het Nederlands. */
 export const fmt = (n: number, d = 2): string => { const s = String(Math.round(n * 10 ** d) / 10 ** d); return lang === 'en' ? s.replace('-', '−') : s.replace('.', ',').replace('-', '−'); };

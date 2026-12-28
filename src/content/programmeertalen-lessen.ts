@@ -5,11 +5,11 @@
  * De cijfers en namen in de tools-lessen zijn van eind 2026 en verouderen snel: kijk ze een paar keer per jaar na.
  * De proefjes staan in software.ts. Teksten als [Nederlands, Engels].
  */
-import { naarKijkles } from '../lessen/les';
-import { TALEN, TOOLS } from '../lessen/maken';
-import type { AipRonde } from './ai-programmeren-lessen';
-import type { Proef } from './pad-verhaal';
-import type { PcLesson, Words } from './pc-lessen';
+import { naarKijkles } from '../lessen/les.ts';
+import { TALEN, TOOLS } from '../lessen/maken/index.ts';
+import type { AipRonde } from './ai-programmeren-lessen.ts';
+import type { Proef } from './pad-verhaal.ts';
+import type { PcLesson, Words } from './pc-lessen.ts';
 
 export const TAAL_CHAPTER_ID = 64;
 export const TAAL_CHAPTER = {

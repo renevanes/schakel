@@ -5,13 +5,13 @@
  * - Optelrace: tel binair op, tegen de klok.
  * - Poortdetective: ontdek welke poort er verstopt zit, met zo min mogelijk proberen.
  */
-import { gateLabel, gateShape, gateShort } from './gate-art';
-import { t } from './i18n';
-import { icon } from './icons';
-import { save, store, view } from './shared';
+import { gateLabel, gateShape, gateShort } from './gate-art.ts';
+import { t } from './i18n.ts';
+import { icon } from './icons.ts';
+import { save, store, view } from './shared.ts';
 import {
   addColumns, bitsTarget, DETECTIVE_SETS, evaluate, fromBits, gate, inputsOf, makeMystery, makePuzzle, stillPossible, sumTask, toBits, weights, type GateName, type Node, type Puzzle,
-} from './theory-core';
+} from './theory-core.ts';
 
 export type GameKey = 'poortpuzzel' | 'bits-op-tijd' | 'optelrace' | 'poortdetective';
 export const GAMES = (): { key: GameKey; title: string; sub: string }[] => [

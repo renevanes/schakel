@@ -3,8 +3,8 @@
  * - de stroomweg: welke onderdelen de stroom passeert van plus naar min, voor een brandend lampje;
  * - het wat-gebeurt-er-plaatje: elke stand van de knoppen met de lampjes die dan branden.
  */
-import { allParts, flowPaths, lamps, type Leds, type Part, type State } from './core';
-import type { Lesson } from './content/types';
+import { allParts, flowPaths, lamps, type Leds, type Part, type State } from './core.ts';
+import type { Lesson } from './content/types.ts';
 
 export const CHIP_PART: Record<string, string> = {
   '74HC00': 'c00', '74HC08': 'c08', '74HC86': 'c86', '74HC283': 'c283', '74HC74': 'c74', '74HC161': 'c161',

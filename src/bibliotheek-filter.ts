@@ -4,8 +4,8 @@
  * zodat je een gefilterde lijst kunt delen. Meerdere waarden binnen één filter: een les past bij één ervan (OF).
  * Tussen filters: een les past bij allemaal (EN). tests/bibliotheek.test.ts kijkt dit na.
  */
-import { foldText } from './zoek-core';
-import type { LibItem } from './bibliotheek-index';
+import { foldText } from './zoek-core.ts';
+import type { LibItem } from './bibliotheek-index.ts';
 
 /** De filters, in de volgorde van de knoppen. maker verschijnt pas als er lessen van een andere maker zijn. */
 export const DIMS = ['onderwerp', 'niveau', 'duur', 'vorm', 'beroep', 'maker'] as const;

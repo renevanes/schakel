@@ -2,8 +2,8 @@
  * Tekeningen bij Wat je wel en niet in een chatbot zet (content/ai-chatbot-gegevens.ts): één per uitlegkaart.
  * viewBox 240 × 120, in de stijl van de andere lestekeningen.
  */
-import { tx } from './term-art';
-import { ballon as bubble, L, lijnVlak as line, serverBreed as server, streep as arrow, vakPapier as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { ballon as bubble, L, lijnVlak as line, serverBreed as server, streep as arrow, vakPapier as box, type Art } from './teken-hulp.ts';
 
 const laptop = (x: number, y: number): string => box(x, y, 56, 38, 'part') + box(x + 4, y + 4, 48, 30, 'screen') + '<path d="M' + (x - 6) + ' ' + (y + 42) + 'h68" class="w thick"/>';
 const lock = (x: number, y: number): string => '<path d="M' + (x - 7) + ' ' + y + 'v-7a7 7 0 0 1 14 0v7" class="w"/><rect x="' + (x - 10) + '" y="' + y + '" width="20" height="15" rx="3" class="lockbody"/>';

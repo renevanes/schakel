@@ -1,5 +1,5 @@
 /** Tekeningen bij AI van binnen, deel Modellen die meer kunnen (17-19). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, goed, groot, kader, lijn, mens, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
+import { bij, fout, goed, groot, kader, lijn, mens, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp.ts';
 
 /** Twee assen zonder getallen; (x, y) is de hoek linksonder. */
 const assen = (x = 30, y = 100, w = 190, h = 88): string => pad('M' + x + ' ' + (y - h) + 'V' + y + 'H' + (x + w), 'w');

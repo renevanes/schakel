@@ -5,7 +5,7 @@
  * Op de pagina staat de stijl als data-beeld op <html>, zodat de lestekeningen via CSS meegaan (beeld.css).
  * De regels per stijl staan in docs/ontwerpregels.md.
  */
-import type { Level } from './levels';
+import type { Level } from './levels.ts';
 
 export type Beeld = 'speels' | 'helder' | 'schema';
 export const BEELDEN: readonly Beeld[] = ['speels', 'helder', 'schema'];

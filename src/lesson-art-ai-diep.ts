@@ -1,9 +1,9 @@
 /**
  * Tekeningen bij de deep dive van Hoe AI werkt (content/ai-diep/): één per uitlegkaart, met de getallen van het voorbeeld.
  */
-import { tx } from './term-art';
-import { lang } from './i18n';
-import { L, padOpen as line, streep as arrow, vakPapier as box, type Art, grafiek as curve } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { lang } from './i18n.ts';
+import { L, padOpen as line, streep as arrow, vakPapier as box, type Art, grafiek as curve } from './teken-hulp.ts';
 
 const n = (s: string): string => (lang === 'en' ? s.replace(/(\d),(\d)/g, '$1.$2') : s);
 const dot = (x: number, y: number, r = 4, cls = 'dot'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';

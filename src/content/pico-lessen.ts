@@ -4,9 +4,9 @@
  * De Pico heeft geen scherm: Toon getal en Laat tekst lopen schrijven een regel in de shell, zoals print() in Thonny.
  * Geen van deze lessen is al met een echte Pico nagebouwd; dat staat ook in de les.
  */
-import type { CodeChapterDef, CodeLessonDef } from './code-lessen';
-import { naarCodeles } from '../lessen/codeles';
-import { LESSEN } from '../lessen/maken/code-pico';
+import type { CodeChapterDef, CodeLessonDef } from './code-lessen.ts';
+import { naarCodeles } from '../lessen/codeles.ts';
+import { LESSEN } from '../lessen/maken/code-pico/index.ts';
 
 
 type W = [string, string];

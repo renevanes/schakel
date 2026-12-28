@@ -1,5 +1,5 @@
 /** Tekeningen bij AI van binnen, deel De bouw van een netwerk (17-20). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, goed, groot, huis, kader, lijn, mens, pad, pijl, rij, rond, vak, type Art, net } from './teken-hulp';
+import { bij, goed, groot, huis, kader, lijn, mens, pad, pijl, rij, rond, vak, type Art, net } from './teken-hulp.ts';
 
 export const AI_VORM_ART: Record<string, Art[]> = {
   'ai-vorm-wie-kiest': [

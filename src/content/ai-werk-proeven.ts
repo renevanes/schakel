@@ -1,5 +1,5 @@
 /** De proefjes van het pad AI in je werk: sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const AI_WERK_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'ai-werk-p-taken': { soort: 'sorteer', vraag: ["Met AI of zelf?", "With AI or yourself?"], bakken: [["Goed met AI", "Good with AI"], ["Liever zelf", "Better yourself"]], items: [

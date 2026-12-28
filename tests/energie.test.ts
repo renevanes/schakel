@@ -2,17 +2,17 @@
  * Pad Energie en elektriciteit (keuze Rene, 20 dec 2026): de nieuwe lessen, de verhuisde delen uit Hoe apparaten werken
  * en de rekenregels achter de nieuwe proefjes.
  */
-import { HERSTART_START, HERSTART_STAPPEN } from '../src/content/energie-lessen';
-import { SCHIJN_KEUZES, SCHIJN_RONDES } from '../src/content/apparaten/vakroute-energie';
-import { schijnbaarVermogen } from '../src/apparaten-core';
+import { HERSTART_START, HERSTART_STAPPEN } from '../src/content/energie-lessen.ts';
+import { SCHIJN_KEUZES, SCHIJN_RONDES } from '../src/content/apparaten/vakroute-energie.ts';
+import { schijnbaarVermogen } from '../src/apparaten-core.ts';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { COP_KEUZES, COP_RONDES, ENERGIE_CHAPTER_ID, ENERGIE_KETEN, ENERGIE_KETEN_START, ENERGIE_LESSONS, ENERGIE_PARTS, JOULE_KEUZES, JOULE_RONDES, RAAM_KEUZES, RAAM_M2, RAAM_RONDES, RAAM_VERSCHIL, RENDEMENT_KEUZES, RENDEMENT_RONDES, TIL_KEUZES, TIL_RONDES, WATER_KEUZES, WATER_KJ, WATER_RONDES, WARMTE_WEGEN, WARMTE_WEG_RIJEN } from '../src/content/energie-lessen';
-import { APP_LESSONS, APP_PARTS } from '../src/content/apparaten-lessen';
-import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
-import { PATHS } from '../src/paths';
-import * as T from '../src/content/energie-thuis';
-import { KERNENERGIE_PROEVEN } from '../src/content/kernenergie-proeven';
+import { COP_KEUZES, COP_RONDES, ENERGIE_CHAPTER_ID, ENERGIE_KETEN, ENERGIE_KETEN_START, ENERGIE_LESSONS, ENERGIE_PARTS, JOULE_KEUZES, JOULE_RONDES, RAAM_KEUZES, RAAM_M2, RAAM_RONDES, RAAM_VERSCHIL, RENDEMENT_KEUZES, RENDEMENT_RONDES, TIL_KEUZES, TIL_RONDES, WATER_KEUZES, WATER_KJ, WATER_RONDES, WARMTE_WEGEN, WARMTE_WEG_RIJEN } from '../src/content/energie-lessen.ts';
+import { APP_LESSONS, APP_PARTS } from '../src/content/apparaten-lessen.ts';
+import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal.ts';
+import { PATHS } from '../src/paths.ts';
+import * as T from '../src/content/energie-thuis.ts';
+import { KERNENERGIE_PROEVEN } from '../src/content/kernenergie-proeven.ts';
 
 describe('pad Energie en elektriciteit', () => {
   it('staat als pad met verhaal en hoofdstuk, met Energie uitgerekend bij Verdieping', () => {

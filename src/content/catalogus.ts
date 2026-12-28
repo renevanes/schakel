@@ -3,8 +3,8 @@
  * Alles staat in catalogus.json, zodat de wekelijkse prijsupdate (scripts/prijzen.mjs) het kan bijwerken.
  * Prijzen zijn in euro inclusief btw en zonder verzendkosten. Het eerste aanbod is de winkel die Schakel aanraadt.
  */
-import data from './catalogus.json';
-import type { Offer, PartInfo } from './types';
+import data from './catalogus.json' with { type: 'json' };
+import type { Offer, PartInfo } from './types.ts';
 
 /**
  * soort: hobby is een gewone webwinkel, groothandel verkoopt vooral aan bedrijven.

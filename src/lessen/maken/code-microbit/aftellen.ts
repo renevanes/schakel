@@ -1,6 +1,6 @@
-import { codeles } from '../../codeles';
-import { P, digitOn, img } from './hulp';
-import { isImage } from '../../../code-core';
+import { codeles } from '../../codeles.ts';
+import { P, digitOn, img } from './hulp.ts';
+import { isImage } from '../../../code-core.ts';
 
 export default codeles({
   slug: 'aftellen', hoofdstuk: 'herhalen',

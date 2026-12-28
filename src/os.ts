@@ -1,8 +1,8 @@
 /** Proefjes bij Van computer tot software, deel Besturingssysteem van binnen (16-2). De lessen staan in content/os-lessen.ts. */
-import { BEURT_KEUZES, BEURT_RONDES, HOK_LABELS, HOK_RIJEN, HULP_LABELS, HULP_RIJEN, PAGINA_KEUZES, PAGINA_RONDES, SCHRIJF_START, SCHRIJF_STAPPEN, ZELF_RIJEN } from './content/os-lessen';
-import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { t, w, num } from './i18n';
-import type { Widget } from './pc';
+import { BEURT_KEUZES, BEURT_RONDES, HOK_LABELS, HOK_RIJEN, HULP_LABELS, HULP_RIJEN, PAGINA_KEUZES, PAGINA_RONDES, SCHRIJF_START, SCHRIJF_STAPPEN, ZELF_RIJEN } from './content/os-lessen.ts';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { t, w, num } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 
 export const OS_WIDGETS: Record<string, Widget> = {

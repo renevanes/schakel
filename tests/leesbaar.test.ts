@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import { alineas, leesKop, leesTekst, zinnen, zinOpmaak } from '../src/leesbaar';
-import { KIJK } from '../src/paths';
+import { alineas, leesKop, leesTekst, zinnen, zinOpmaak } from '../src/leesbaar.ts';
+import { KIJK } from '../src/paths.ts';
 
 describe('lesteksten leesbaar', () => {
   test('een kop met een bekend label krijgt het label erboven', () => {

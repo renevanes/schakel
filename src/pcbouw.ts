@@ -2,14 +2,14 @@
  * Pc samenstellen: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten en gegevens staan in content/pcbouw-lessen.ts, de rekenregels in pcbouw-core.ts.
  */
-import { ACCU_KEUZES, KOEL_KLUSSEN, OPSLAG_RONDES, OPSLAG_SOORTEN, CABLES, CAUSES, INSTALL_START, INSTALL_STEPS, LAMPS, PCB_CHAPTER, PCB_LESSONS, PLACES, RAM_SLOTS, RECYCLE_START, RECYCLE_STAPPEN, SAFE_TASKS, UPGRADE_RONDES, UPGRADE_SOORTEN } from './content/pcbouw-lessen';
-import { PASTE_RIGHT, cpuRight, koelSnelheid, laptopWarmte, orderRight, slotVerdict } from './pcbouw-core';
-import { icon } from './icons';
-import { t, w } from './i18n';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { GEBRUIK_ONDERDELEN, GEBRUIK_RIJEN, KERN_KEUZES, KERN_RONDES, RUIMTE_KEUZES, RUIMTE_RONDES, SPEC_RIJEN, VOEDING_MATEN, VOEDING_RONDES, kernMinuten, ruimteGb, voedingMaat } from './content/kiezen-lessen';
-import { STORING_WIDGETS } from './pcb-storing';
+import { ACCU_KEUZES, KOEL_KLUSSEN, OPSLAG_RONDES, OPSLAG_SOORTEN, CABLES, CAUSES, INSTALL_START, INSTALL_STEPS, LAMPS, PCB_CHAPTER, PCB_LESSONS, PLACES, RAM_SLOTS, RECYCLE_START, RECYCLE_STAPPEN, SAFE_TASKS, UPGRADE_RONDES, UPGRADE_SOORTEN } from './content/pcbouw-lessen.ts';
+import { PASTE_RIGHT, cpuRight, koelSnelheid, laptopWarmte, orderRight, slotVerdict } from './pcbouw-core.ts';
+import { icon } from './icons.ts';
+import { t, w } from './i18n.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { GEBRUIK_ONDERDELEN, GEBRUIK_RIJEN, KERN_KEUZES, KERN_RONDES, RUIMTE_KEUZES, RUIMTE_RONDES, SPEC_RIJEN, VOEDING_MATEN, VOEDING_RONDES, kernMinuten, ruimteGb, voedingMaat } from './content/kiezen-lessen.ts';
+import { STORING_WIDGETS } from './pcb-storing.ts';
 import './pcbouw.css';
 
 

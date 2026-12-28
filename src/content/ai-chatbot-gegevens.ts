@@ -3,7 +3,7 @@
  * deel Verantwoord gebruiken. Waar je tekst heen gaat, wie hem kan lezen en hoe je een vraag stelt zonder iets geheims te delen.
  * De voorbeelden gelden op het werk en thuis. Teksten als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 /** Het proefje: wat doe je met deze tekst? */

@@ -3,8 +3,8 @@
  * Elke les rekent één begrip helemaal uit, met kleine getallen die je zelf kunt narekenen.
  * Teksten staan als [Nederlands, Engels].
  */
-import { fires, neuronSum } from './ai-core';
-import type { Words } from './content/pc-lessen';
+import { fires, neuronSum } from './ai-core.ts';
+import type { Words } from './content/pc-lessen.ts';
 
 /* ---------- Wat is een model? ---------- */
 /** Het fietsmodel: zon telt 2, warm 1, regen −3. Ja vanaf 2. */

@@ -5,10 +5,10 @@
  * begrippen per les en tekeningen laden hiervoor niet. De begrippen per les komen later via bibliotheek-core.ts.
  * Lessen van organisaties komen er later bij via registerLibItems.
  */
-import type { Content } from './content/types';
-import { PATHS, codeSet, pathItems, isExtra, kijkCounts, kijkEstimate, kijkLesson, sectionKey, sectionTitle, type PathDef, type PathItem } from './paths';
-import { EXTRA, ONDERWERPEN, PER_HOOFDSTUK, type Onderwerp, type OnderwerpKey } from './content/onderwerpen';
-import { BEROEPEN, BEROEP_EXTRA, BEROEP_PER_DEEL, type BeroepKey } from './content/beroepen';
+import type { Content } from './content/types.ts';
+import { PATHS, codeSet, pathItems, isExtra, kijkCounts, kijkEstimate, kijkLesson, sectionKey, sectionTitle, type PathDef, type PathItem } from './paths.ts';
+import { EXTRA, ONDERWERPEN, PER_HOOFDSTUK, type Onderwerp, type OnderwerpKey } from './content/onderwerpen.ts';
+import { BEROEPEN, BEROEP_EXTRA, BEROEP_PER_DEEL, type BeroepKey } from './content/beroepen.ts';
 
 type Lang = 'nl' | 'en';
 

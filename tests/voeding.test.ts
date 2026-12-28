@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { APP_LESSONS } from '../src/content/apparaten-lessen';
-import { VAK_LESSONS } from '../src/content/vak-lessen';
-import { VOEDING_PROEVEN, uitkomstVoeding, type ProefNaam } from '../src/content/voeding-lessen';
-import { VAK_ART } from '../src/lesson-art-vak';
-import { UITBREIDING_ART } from '../src/lesson-art-uitbreiding';
+import { APP_LESSONS } from '../src/content/apparaten-lessen.ts';
+import { VAK_LESSONS } from '../src/content/vak-lessen.ts';
+import { VOEDING_PROEVEN, uitkomstVoeding, type ProefNaam } from '../src/content/voeding-lessen.ts';
+import { VAK_ART } from '../src/lesson-art-vak.ts';
+import { UITBREIDING_ART } from '../src/lesson-art-uitbreiding.ts';
 
 const VOEDING = ['vak-spanning-aan-het-eind', 'vak-lading-als-buffer', 'vak-het-lampje-dimmen'];
 const VOEDING_LESSEN = VAK_LESSONS.filter((l) => VOEDING.includes(l.slug));

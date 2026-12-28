@@ -1,7 +1,7 @@
 /** Compacte, inhoudelijke illustraties bij uitleg die tot nu toe alleen tekst was. */
-import { courseSymbol } from './course-demo';
-import { t } from './i18n';
-import { icon } from './icons';
+import { courseSymbol } from './course-demo.ts';
+import { t } from './i18n.ts';
+import { icon } from './icons.ts';
 
 type Picture = readonly [description: string, ...cells: string[]];
 const circuits = (closed: boolean) => '<svg viewBox="0 0 94 49" aria-hidden="true"><path d="M7 25V9h27m20 0h32v9m0 14v10H7V33M2 25h10M4 33h6"/><path d="M34 9l20 '+(closed?'0':'-6')+'"/><circle cx="86" cy="25" r="7" class="'+(closed?'drawing-on':'')+'"/></svg>';

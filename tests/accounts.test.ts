@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
-import { checkPassword, cleanName, cleanNickname, createAccounts, hashPassword, normCode, okProgress, randomCode, type Db } from '../buddy/src/accounts';
+import { checkPassword, cleanName, cleanNickname, createAccounts, hashPassword, normCode, okProgress, randomCode, type Db } from '../buddy/src/accounts.ts';
 
 function setup() {
   const file = new DatabaseSync(':memory:');

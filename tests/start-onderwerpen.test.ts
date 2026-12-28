@@ -3,12 +3,12 @@
  * van de acht onderwerpen, zodat Start de hele site laat zien. Een nieuw pad of een nieuwe route krijgt hier dus een plek.
  */
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { PATHS, pathTabs } from '../src/paths';
-import { LEER_ROUTES } from '../src/content/leerroutes';
-import { START_QUESTIONS } from '../src/content/startvragen';
-import { ONDERWERPEN } from '../src/content/onderwerpen';
-import { START_ONDERWERPEN } from '../src/content/start-onderwerpen';
+import { nl } from '../src/content/nl.ts';
+import { PATHS, pathTabs } from '../src/paths.ts';
+import { LEER_ROUTES } from '../src/content/leerroutes.ts';
+import { START_QUESTIONS } from '../src/content/startvragen.ts';
+import { ONDERWERPEN } from '../src/content/onderwerpen.ts';
+import { START_ONDERWERPEN } from '../src/content/start-onderwerpen.ts';
 
 const eenKeer = (lijst: string[], alles: string[]) => {
   const tel = new Map<string, number>();

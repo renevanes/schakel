@@ -11,11 +11,11 @@
  * - begrippen.md (mag): begrippen die de lessen uitleggen.
  * Geen DOM en geen bestandssysteem: de bestanden komen binnen als { pad: inhoud }.
  */
-import { leesInhoud, type Bestanden, type EigenInhoud, type EigenLes, type Melding } from './organisatie/lezen';
-import { controleer, type Schakel } from './organisatie/controle';
-import { ONDERWERPEN, type OnderwerpKey } from './content/onderwerpen';
-import { BEROEPEN, type BeroepKey } from './content/beroepen';
-import type { Words } from './content/pc-lessen';
+import { leesInhoud, type Bestanden, type EigenInhoud, type EigenLes, type Melding } from './organisatie/lezen.ts';
+import { controleer, type Schakel } from './organisatie/controle.ts';
+import { ONDERWERPEN, type OnderwerpKey } from './content/onderwerpen.ts';
+import { BEROEPEN, type BeroepKey } from './content/beroepen.ts';
+import type { Words } from './content/pc-lessen.ts';
 
 /** De enige licentie voor ingestuurde lessen. */
 export const LICENTIE = 'CC BY-SA 4.0';

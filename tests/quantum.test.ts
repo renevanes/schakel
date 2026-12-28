@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CNOT, DOELEN, HA, begin, delers, gelijk, groverRondes, kansen, markeer, periode, poorten, spiegel, verstrengeld, welkeOm, kansFoutDrie } from '../src/quantum-core';
-import { FOUT_RONDES, KANS_RONDES, RITME_KEUZES, RITME_RONDES } from '../src/content/quantum-lessen';
+import { CNOT, DOELEN, HA, begin, delers, gelijk, groverRondes, kansen, markeer, periode, poorten, spiegel, verstrengeld, welkeOm, kansFoutDrie } from '../src/quantum-core.ts';
+import { FOUT_RONDES, KANS_RONDES, RITME_KEUZES, RITME_RONDES } from '../src/content/quantum-lessen.ts';
 
 /* De getallen uit de lessen van Quantumcomputers van binnen (18-6) kloppen met de rekenregels van de proefjes. */
 describe('quantumcomputers van binnen', () => {

@@ -1,4 +1,4 @@
-import type { Store } from './shared';
+import type { Store } from './shared.ts';
 
 export const resetSections = ['learning', 'work', 'tests', 'order', 'settings'] as const;
 export type ResetSection = typeof resetSections[number];

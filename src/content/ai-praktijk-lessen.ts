@@ -4,7 +4,7 @@
  * gereedschap, een agent in een lus, meten of het werkt, en kosten en zelf draaien. AI_TECH_PARTS nr 11.
  * De proefjes staan in src/ai-praktijk.ts. Teksten als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 /* ---------------------------------------------------------------- Gegevens voor de proefjes */

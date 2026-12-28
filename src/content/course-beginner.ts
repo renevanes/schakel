@@ -1,4 +1,4 @@
-import type { Words } from './course';
+import type { Words } from './course.ts';
 
 type Step = { title: Words; body: Words; term?: Words };
 type Check = { question: Words; options: readonly [Words, Words, Words, Words]; answer: 0 | 1 | 2 | 3; why: Words };

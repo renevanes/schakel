@@ -3,9 +3,9 @@
  * het grote idee van het pad, een signaal dat verandert, reist en wordt omgezet. Staat in PAD_VERHALEN (pad-verhaal.ts).
  * Teksten staan als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import { naarKijkles } from '../lessen/les';
-import { LESSEN as VERHAAL } from '../lessen/apparaten/verhaal';
-import type { PadVerhaal } from './pad-verhaal';
+import { naarKijkles } from '../lessen/les.ts';
+import { LESSEN as VERHAAL } from '../lessen/apparaten/verhaal/index.ts';
+import type { PadVerhaal } from './pad-verhaal.ts';
 
 
 export const APPARATEN_VERHAAL: PadVerhaal = {

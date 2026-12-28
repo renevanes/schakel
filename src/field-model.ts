@@ -1,5 +1,5 @@
-import type { Lesson } from './content/types';
-import type { Leds, State } from './core';
+import type { Lesson } from './content/types.ts';
+import type { Leds, State } from './core.ts';
 
 export function expectedLights(project:string, index:number, lesson:Lesson): Leds {
   let inputs:State = {};

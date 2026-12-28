@@ -2,8 +2,8 @@
  * Het Modellenlab, werkbank Soorten herkennen: twee metingen per voorbeeld, twee soorten, en een klein netwerk
  * dat zegt hoe zeker het is. De schermen staan in modellenlab-soort.ts, het netwerk in ai-nn.ts.
  */
-import { makeNet, predict, rng, trainStep, type Net, type Sample } from './ai-nn';
-import { goedGetal, isToets, naam, type Twee } from './modellenlab-basis';
+import { makeNet, predict, rng, trainStep, type Net, type Sample } from './ai-nn.ts';
+import { goedGetal, isToets, naam, type Twee } from './modellenlab-basis.ts';
 
 /** soort 0 is de eerste naam, soort 1 de tweede. */
 export type Stip = [x: number, y: number, soort: 0 | 1];

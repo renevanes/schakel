@@ -7,18 +7,18 @@
  * - #lesmaker/<bestand>: één bestand bewerken, met de meldingen eronder.
  * - #lesmaker-insturen: de eigen lessen insturen voor de bibliotheek (insturen.ts).
  */
-import { C, view } from '../shared';
-import { t } from '../i18n';
-import { icon as btnIcon } from '../icons';
-import { focusTextField } from '../text-focus';
-import { controleerMap } from './controle';
-import { schakelLessen } from './schakel';
-import { bewaarLesmaker, lesmakerBestanden } from './bron';
-import { opHunPlek, type Bestanden, type Melding } from './lezen';
-import { leesZip, maakZip } from './zip';
-import { insturenKan } from './insturen';
-import { eigenLessen } from './naar-bibliotheek';
-import { esc } from '../html';
+import { C, view } from '../shared.ts';
+import { t } from '../i18n.ts';
+import { icon as btnIcon } from '../icons.ts';
+import { focusTextField } from '../text-focus.ts';
+import { controleerMap } from './controle.ts';
+import { schakelLessen } from './schakel.ts';
+import { bewaarLesmaker, lesmakerBestanden } from './bron.ts';
+import { opHunPlek, type Bestanden, type Melding } from './lezen.ts';
+import { leesZip, maakZip } from './zip.ts';
+import { insturenKan } from './insturen.ts';
+import { eigenLessen } from './naar-bibliotheek.ts';
+import { esc } from '../html.ts';
 
 /** In de app kan de WebView geen bestanden kiezen of downloaden (android/LEESMIJ.md). */
 const inApp = typeof navigator !== 'undefined' && /SchakelApp\//.test(navigator.userAgent);

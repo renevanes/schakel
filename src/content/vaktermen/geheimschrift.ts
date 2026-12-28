@@ -2,7 +2,7 @@
  * Vaktermen uit het pad Beveiliging: geheimschrift, blokcijfers en blokstanden, en inloggen.
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const GEHEIMSCHRIFT_VAKTERMEN: Record<string, Vakterm> = {
   /* Beveiliging, deel Geheimschrift (18 dec 2026) */

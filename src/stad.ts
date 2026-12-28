@@ -4,10 +4,10 @@
  * en echt gebouwd krijgt een brandende lamp op het dak. De volgende les heeft een markering.
  * city() is zonder DOM en draait ook in de tests; districtSvg() maakt de tekening als losse SVG.
  */
-import type { Content } from './content/types';
-import { PATHS, lessonStatus, pathItems, pathProgress, statusName, type LessonStatus, type PathDef, type PathKey, type ProgressStore } from './paths';
-import { t } from './i18n';
-import { esc } from './html';
+import type { Content } from './content/types.ts';
+import { PATHS, lessonStatus, pathItems, pathProgress, statusName, type LessonStatus, type PathDef, type PathKey, type ProgressStore } from './paths.ts';
+import { t } from './i18n.ts';
+import { esc } from './html.ts';
 
 export interface Plot { slug: string; title: string; href: string; status: LessonStatus; next: boolean; last: boolean; u: number; v: number; h: number }
 export interface District { key: PathKey; title: string; name: string; plots: Plot[]; done: number; built: number; total: number }

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { nl } from '../src/content/nl';
-import { schakelLessen } from '../src/organisatie/schakel';
-import { controleerBibliotheek, leesBibliotheek, leesMakerTekst, LICENTIE } from '../src/bibliotheek-insturen';
-import { meldingenAlsTekst } from '../src/organisatie/controle';
-import type { Bestanden } from '../src/organisatie/lezen';
+import { nl } from '../src/content/nl.ts';
+import { schakelLessen } from '../src/organisatie/schakel.ts';
+import { controleerBibliotheek, leesBibliotheek, leesMakerTekst, LICENTIE } from '../src/bibliotheek-insturen.ts';
+import { meldingenAlsTekst } from '../src/organisatie/controle.ts';
+import type { Bestanden } from '../src/organisatie/lezen.ts';
 
 /* Ingestuurde lessen in de bibliotheek (docs/insturen.md): elke map in bibliotheek/ en het voorbeeld zijn foutloos. */
 const leesMap = (dir: string): Bestanden => {

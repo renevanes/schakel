@@ -2,8 +2,8 @@
  * De rekenregels achter De bouw van een netwerk en De juiste grootte vinden (AI van binnen, deel 17-20 en 17-21).
  * Alles met vaste startgetallen, zodat iedereen hetzelfde ziet en de tests de getallen uit de lessen kunnen narekenen.
  */
-import { plantGoed, plantNet, plantStap } from './ai-groei-core';
-import { copyNet, makeNet, predict, rng, trainStep, type Net, type Sample } from './ai-nn';
+import { plantGoed, plantNet, plantStap } from './ai-groei-core.ts';
+import { copyNet, makeNet, predict, rng, trainStep, type Net, type Sample } from './ai-nn.ts';
 
 /** De parameters per laag van een netwerk waarin alles met alles verbonden is: gewichten en drempels. */
 export const perLaag = (lagen: readonly number[]): { gewichten: number; drempels: number }[] => lagen.slice(1).map((n, i) => ({ gewichten: n * lagen[i], drempels: n }));

@@ -2,9 +2,10 @@
  * Houdt de code opgeruimd (28 dec 2026). Ongebruikte namen keurt tsc zelf af (noUnusedLocals in tsconfig.json);
  * deze test vindt wat tsc niet ziet: opmaak en vertalingen die niets meer gebruikt, en hulpjes die gekopieerd zijn.
  */
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ui } from '../src/content/en-ui';
+import { ui } from '../src/content/en-ui.ts';
 
 const alles = readdirSync('src', { recursive: true, encoding: 'utf8' }).map((f) => 'src/' + f.replace(/\\/g, '/'));
 const lees = (f: string): string => readFileSync(f, 'utf8');
@@ -40,5 +41,14 @@ describe('de code blijft opgeruimd', () => {
     /* XML voor het leerplatform, en code-core maakt een los HTML-bestand. */
     const MAG = ['src/html.ts', 'src/scorm-manifest.ts', 'src/code-core.ts'];
     expect(broncode.filter((f) => !MAG.includes(f) && /^(?:export )?const \w+ = \(\w+(?:: string)?\)[^\n]*'&lt;'/m.test(lees(f)))).toEqual([]);
+  });
+  it('zet de extensie in elke import: ./les.ts, niet ./les', () => {
+    const mappen = ['src', 'tests', 'scripts'].flatMap((m) => readdirSync(m, { recursive: true, encoding: 'utf8' }).map((f) => m + '/' + f.replace(/\\/g, '/')));
+    const zonder = [...mappen.filter((f) => /\.(?:ts|mjs)$/.test(f)), 'vite.config.ts', 'vitest.config.ts'].flatMap((f) =>
+      [...lees(f).matchAll(/(?:\bfrom |^import |\bimport\(|\bvi\.\w+\()'(\.\.?\/[^'\n]*)'/gm)].map((m) => m[1]).filter((pad) => !/\.[a-z]+(?:\?[\w&=]+)?$/.test(pad) || pad.endsWith('.gen')).map((pad) => pad + ' in ' + f));
+    expect(zonder).toEqual([]);
+  });
+  it('heeft een Vite-configuratie die Node zelf kan laden (vite --configLoader native)', () => {
+    expect(() => execFileSync(process.execPath, ['-e', "import('./vite.config.ts').catch((e) => { console.error(e); process.exit(1); })"], { stdio: 'pipe' })).not.toThrow();
   });
 });

@@ -1,5 +1,5 @@
 /** Tekeningen bij Netwerk en internet, deel Wachttijd op internet (13-14). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, lijn, pad, pijl, rij, rond, telefoon, vak, type Art } from './teken-hulp';
+import { bij, lijn, pad, pijl, rij, rond, telefoon, vak, type Art } from './teken-hulp.ts';
 
 /** Een server als kastje met drie laden; (x, y) is linksboven. */
 const server = (x: number, y: number): string => vak(x, y, 26, 36, 'part') + rij(3, (i) => lijn(x + 5, y + 9 + i * 9, x + 21, y + 9 + i * 9, 'w'));

@@ -14,10 +14,10 @@ import {
   patchCost, patchOk, patchTokens, patchValues, snr, windowOk,
   ATTACK_TRIES, KL_LEVELS, SAFETY_HARMFUL, SAFETY_SCORES, STEER_ALPHAS, attackAny, attackOk, attackPerTry, goldReward, klBest, klDistance, prefOk, prefProb, proxyReward,
   safetyCounts, safetyOk, steerNorm, steerOk, steerScore, steered,
-} from './ai-diep-core';
-import { icon } from './icons';
-import { lang, t } from './i18n';
-import type { Widget } from './pc';
+} from './ai-diep-core.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
+import type { Widget } from './pc.ts';
 import './ai-vak.css';
 import './ai-diep.css';
 

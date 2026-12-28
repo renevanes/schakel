@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_VRAAG, aantalGetallen, fout, kansenNa, leerStap, lees, maakPraat, nieuwGeheugen, plaatsVan, plekken } from '../src/praat-net';
+import { MAX_VRAAG, aantalGetallen, fout, kansenNa, leerStap, lees, maakPraat, nieuwGeheugen, plaatsVan, plekken } from '../src/praat-net.ts';
 
 const maat = { woorden: 9, d: 8, lang: MAX_VRAAG + 6 }, stuk = { tekst: [3, 4, 5, 1, 6, 7, 8, 2], vanaf: 3 };
 

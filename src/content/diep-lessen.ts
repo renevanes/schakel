@@ -4,9 +4,9 @@
  * Een transistor en een chip maak je niet thuis; die lessen laten zien hoe het in een fabriek gaat.
  * Elke les heeft uitleg, een proefje op het scherm en vragen (renderKijkLesson in pc.ts). Teksten als [Nederlands, Engels].
  */
-import type { PcLesson, Words } from './pc-lessen';
-import { DIEP_LESSEN } from '../lessen/computer';
-import { naarKijkles } from '../lessen/les';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import { DIEP_LESSEN } from '../lessen/computer/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
 
 export const DIEP_CHAPTER_ID = 12;
 export const DIEP_CHAPTER = { key: String(DIEP_CHAPTER_ID), title: ['Nog dieper', 'Even deeper'] as Words, sub: ['Maak zelf een stroomrem, een schakelaar en een relais, en zie hoe een chip ontstaat', 'Make your own brake, switch and relay, and see how a chip is made'] as Words, icon: 'npn' };

@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { BEELDEN, beeldVan, huidigBeeld } from '../src/beeld';
-import { QUESTION_ARTS, questionArt } from '../src/start-art';
-import { pack } from '../src/lang-pack';
-import { PATHS } from '../src/paths';
-import { LEER_ROUTES } from '../src/content/leerroutes';
-import { PAD_SCHEMA, ROUTE_SCHEMA } from '../src/path-art-schema';
+import { BEELDEN, beeldVan, huidigBeeld } from '../src/beeld.ts';
+import { QUESTION_ARTS, questionArt } from '../src/start-art.ts';
+import { pack } from '../src/lang-pack.ts';
+import { PATHS } from '../src/paths.ts';
+import { LEER_ROUTES } from '../src/content/leerroutes.ts';
+import { PAD_SCHEMA, ROUTE_SCHEMA } from '../src/path-art-schema.ts';
 
 /* Keuze Rene, 21 dec 2026: de plaatjes groeien mee met het niveau. Zie src/beeld.ts en docs/ontwerpregels.md. */
 describe('Beeldstijl per niveau', () => {

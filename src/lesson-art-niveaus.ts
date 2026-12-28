@@ -2,9 +2,9 @@
  * Tekeningen bij de voorbeeldkaarten die lessen kregen toen ze op drie niveaus kwamen (Netwerk deel 1 tot 3, Pc samenstellen, Hoe software werkt en AI laat programmeren).
  * Ze komen achter de tekeningen die de les al had, net als de kaarten zelf.
  */
-import { tx } from './term-art';
-import { cpu, mobo, ram } from './lesson-art-pc-delen';
-import { L, streep as arrow, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { cpu, mobo, ram } from './lesson-art-pc-delen.ts';
+import { L, streep as arrow, type Art } from './teken-hulp.ts';
 
 const rect = (x: number, y: number, w: number, h: number, cls = 'part', r = 4): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" class="' + cls + '"/>';
 const device = (x: number, y: number, label: string): string => rect(x - 22, y - 14, 44, 28, 'screen', 3) + '<path d="M' + (x - 28) + ' ' + (y + 17) + 'h56" class="w"/>' + tx(x, y + 30, label, 'mid tiny');

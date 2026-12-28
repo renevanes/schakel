@@ -1,28 +1,28 @@
-import { focusTextField } from './text-focus';
-import { scoped } from './profiles';
+import { focusTextField } from './text-focus.ts';
+import { scoped } from './profiles.ts';
 /**
  * Het proefbord: zelf onderdelen op een prikbord op je scherm zetten, in 3D of plat van boven.
  * Je sleept onderdelen erop, verschuift en draait ze, en Schakel rekent meteen na wat er gebeurt.
  * Gaat er iets mis, dan zegt het proefbord wat er gebeurt, waarom, en hoe je het oplost.
  * Een les kun je hier stap voor stap nabouwen, of in zijn geheel openen en veranderen.
  */
-import { BTN, CHIP, CHIPS, chipRows, isSip, isWide, LED, NPN, R, SEGMENTS, W, allParts, onBoard, parseHole, settle, terminals, type ChipType, type Circuit, type Leds, type Mem, type Part, type State } from './core';
-import type { Lesson } from './content/types';
-import { lang, t } from './i18n';
-import { BASE, COLS, addPreviousSteps, layered, powered, powerStep, stock, toolKey, buildProgress, inheritedParts, partsStillToRemove, compareLesson, diagnose, explain, flipPart, holeName, moveEnd, movePart, offBy, partName, pinned, placeProblem, proefbordCircuit, rotatePart, twoLegged, type Problem } from './proefbord-core';
-import { $, rich, store as progress, view } from './shared';
+import { BTN, CHIP, CHIPS, chipRows, isSip, isWide, LED, NPN, R, SEGMENTS, W, allParts, onBoard, parseHole, settle, terminals, type ChipType, type Circuit, type Leds, type Mem, type Part, type State } from './core.ts';
+import type { Lesson } from './content/types.ts';
+import { lang, t } from './i18n.ts';
+import { BASE, COLS, addPreviousSteps, layered, powered, powerStep, stock, toolKey, buildProgress, inheritedParts, partsStillToRemove, compareLesson, diagnose, explain, flipPart, holeName, moveEnd, movePart, offBy, partName, pinned, placeProblem, proefbordCircuit, rotatePart, twoLegged, type Problem } from './proefbord-core.ts';
+import { $, rich, store as progress, view } from './shared.ts';
 const doneStore = () => progress.done;
-import { partArt } from './art';
-import { kindTag, workModes } from './lesson-kind';
-import { icon } from './icons';
-import { chipShort } from './chip-view';
-import { chipByType } from './content/chips';
-import type { Stage } from './stage';
-import { decodeBoard, encodeBoard } from './board-share';
-import { galleryOffer, wireGalleryOffer } from './galerij';
-import { boardGoals, boardSim, goalSlug, type Sim } from './bouwopdrachten';
-import { earn } from './rewards';
-import { linkTo, sharePanel, wireShare } from './share';
+import { partArt } from './art.ts';
+import { kindTag, workModes } from './lesson-kind.ts';
+import { icon } from './icons.ts';
+import { chipShort } from './chip-view.ts';
+import { chipByType } from './content/chips.ts';
+import type { Stage } from './stage.ts';
+import { decodeBoard, encodeBoard } from './board-share.ts';
+import { galleryOffer, wireGalleryOffer } from './galerij.ts';
+import { boardGoals, boardSim, goalSlug, type Sim } from './bouwopdrachten.ts';
+import { earn } from './rewards.ts';
+import { linkTo, sharePanel, wireShare } from './share.ts';
 
 const KEY = 'schakel.proefbord';
 const X: Record<string, number> = { 'L+': 10, 'L-': 24, a: 44, b: 58, c: 72, d: 86, e: 100, f: 128, g: 142, h: 156, i: 170, j: 184, 'R+': 204, 'R-': 218 };
@@ -38,7 +38,7 @@ export const VARIANTS: Record<string, number[]> = {
   'de-seinlamp': [8], 'de-omkeerder': [8], 'het-alarm': [6], 'het-geheime-slot': [4, 5, 9], 'de-traplamp': [7], 'het-slot-zonder-chip': [4], 'het-rustlampje': [5, 9],
 };
 
-export { onProefbord } from './proefbord-core';
+export { onProefbord } from './proefbord-core.ts';
 
 /** Het proefbord dat nu open staat, zodat de navigatie het netjes kan opruimen. */
 const checkedBoards = new WeakMap<Set<string>, string>();
@@ -914,7 +914,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     draw();
   });
   hooks.after?.({setStep, redraw: draw});
-  import('./stage').then(({ Stage }) => {
+  import('./stage.ts').then(({ Stage }) => {
     if (leave !== mine) return;
     const el = $('#pb-stage');
     el.hidden = false;

@@ -1,8 +1,8 @@
 /** Proefjes bij Onder de motorkap, deel AI in de praktijk bouwen (17-11). De lessen staan in content/ai-praktijk-lessen.ts. */
-import { AANROEP_START, AANROEP_STAPPEN, AGENT_RIJEN, GEHEUGEN_KEUZES, GEHEUGEN_RONDES, GEREEDSCHAP_START, GEREEDSCHAP_STAPPEN, METEN_KEUZES, METEN_RONDES, ZOEK_LABELS, ZOEK_RIJEN } from './content/ai-praktijk-lessen';
-import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { t, w } from './i18n';
-import type { Widget } from './pc';
+import { AANROEP_START, AANROEP_STAPPEN, AGENT_RIJEN, GEHEUGEN_KEUZES, GEHEUGEN_RONDES, GEREEDSCHAP_START, GEREEDSCHAP_STAPPEN, METEN_KEUZES, METEN_RONDES, ZOEK_LABELS, ZOEK_RIJEN } from './content/ai-praktijk-lessen.ts';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { t, w } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 
 export const AI_PRAKTIJK_WIDGETS: Record<string, Widget> = {

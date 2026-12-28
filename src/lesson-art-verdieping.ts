@@ -2,9 +2,9 @@
  * Tekeningen bij de extra uitlegkaarten van Hoe AI werkt (content/ai-verdieping.ts) en van de kijklessen van Computer bouwen (content/kijk-verdieping.ts). Ze komen achter de tekeningen
  * die de les al had, net als de kaarten zelf.
  */
-import { tx } from './term-art';
-import { lang } from './i18n';
-import { codeTekst as code, L, pixels as grid, stip as dot, streep as arrow, synaps as line, vakCode as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { lang } from './i18n.ts';
+import { codeTekst as code, L, pixels as grid, stip as dot, streep as arrow, synaps as line, vakCode as box, type Art } from './teken-hulp.ts';
 
 const bar = (x: number, h: number, label: string, hl = false, w = 26): string => '<rect x="' + x + '" y="' + (98 - h) + '" width="' + w + '" height="' + h + '" rx="3" class="bar ' + (hl ? 'strong' : 'weak') + '"/>' + tx(x + w / 2, 112, label, 'mid tiny');
 const face = (x: number, y: number, r = 22): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="w"/>' + dot(x - r * 0.35, y - r * 0.2, 'hot', 2.5) + dot(x + r * 0.35, y - r * 0.2, 'hot', 2.5) + '<path d="M' + (x - r * 0.4) + ' ' + (y + r * 0.35) + 'q' + r * 0.4 + ' ' + r * 0.3 + ' ' + r * 0.8 + ' 0" class="w"/>';

@@ -1,11 +1,11 @@
 /** Wat de schermen van alle werkbanken in het Modellenlab delen. */
-import { perLaag, telParameters } from './ai-vorm-core';
-import { icon } from './icons';
-import { MAX_NAAM, type Run } from './modellenlab-basis';
-import { fmt } from './ai-motor';
-import { t } from './i18n';
-import type { LabProject } from './modellenlab-pak';
-import { esc } from './html';
+import { perLaag, telParameters } from './ai-vorm-core.ts';
+import { icon } from './icons.ts';
+import { MAX_NAAM, type Run } from './modellenlab-basis.ts';
+import { fmt } from './ai-motor.ts';
+import { t } from './i18n.ts';
+import type { LabProject } from './modellenlab-pak.ts';
+import { esc } from './html.ts';
 export { esc };
 
 export const vul = (s: string, x: Record<string, string | number>): string => Object.entries(x).reduce((a, [k, v]) => a.replace('{' + k + '}', () => String(v)), s);

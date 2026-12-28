@@ -6,8 +6,8 @@
  * Nooit antwoorden, pogingen, voorspellingen of scores: MAG_MELDEN is de hele lijst, tests/scorm.test.ts bewaakt dat.
  * Geen DOM.
  */
-import type { Maat } from './content/leerroutes';
-import { MATEN } from './content/leerroutes';
+import type { Maat } from './content/leerroutes.ts';
+import { MATEN } from './content/leerroutes.ts';
 
 /** De enige velden die Schakel ooit naar het LMS schrijft. */
 export const MAG_MELDEN = ['cmi.core.lesson_status', 'cmi.core.session_time', 'cmi.core.exit'] as const;

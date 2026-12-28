@@ -1,8 +1,8 @@
 import { expect, it, vi } from 'vitest';
-import { en } from '../src/content/en';
-import { nl } from '../src/content/nl';
-import { projects } from '../src/project-routes';
-vi.mock('../src/i18n', () => ({t:(text:string) => text}));
+import { en } from '../src/content/en.ts';
+import { nl } from '../src/content/nl.ts';
+import { projects } from '../src/project-routes.ts';
+vi.mock('../src/i18n.ts', () => ({t:(text:string) => text}));
 it('houdt de vier projectroutes bereikbaar in beide talen, met bouwlessen en echte onderdelen', () => {
   expect(new Set(projects.map(p => p.key)).size).toBe(4);
   for (const project of projects) for (const content of [nl,en]) {

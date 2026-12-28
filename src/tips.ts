@@ -1,4 +1,4 @@
-import { esc } from './html';
+import { esc } from './html.ts';
 /** Uitlegvakje bij een icoontje: tik of klik erop, of ga er met de muis of het toetsenbord op staan. */
 
 

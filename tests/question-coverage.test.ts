@@ -1,12 +1,12 @@
 import { expect, test } from 'vitest';
-import { en } from '../src/content/en';
-import { nl } from '../src/content/nl';
-import { beginner } from '../src/content/course-beginner';
-import { theoryEn } from '../src/content/en-theorie';
-import { lessonQuestions } from '../src/content/lesson-questions';
-import { extraLessonQuestions } from '../src/content/lesson-questions-extra';
-import { theoryModules } from '../src/content/theorie';
-import { codeSet, KIJK, PATHS } from '../src/paths';
+import { en } from '../src/content/en.ts';
+import { nl } from '../src/content/nl.ts';
+import { beginner } from '../src/content/course-beginner.ts';
+import { theoryEn } from '../src/content/en-theorie.ts';
+import { lessonQuestions } from '../src/content/lesson-questions.ts';
+import { extraLessonQuestions } from '../src/content/lesson-questions-extra.ts';
+import { theoryModules } from '../src/content/theorie.ts';
+import { codeSet, KIJK, PATHS } from '../src/paths.ts';
 
 const normal = (option: string) => option.normalize('NFC').trim().toLowerCase();
 function checkChoices(id: string, a: number, dutch: readonly string[], english: readonly string[]) {

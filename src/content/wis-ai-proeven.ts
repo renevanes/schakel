@@ -1,5 +1,5 @@
 /** De proefjes van Wiskunde achter techniek, deel De wiskunde achter AI (46-5). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const WIS_AI_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'wis-ai-formule-lezen-p': { soort: 'volgorde', stappen: [

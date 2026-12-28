@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { niveausNl } from '../src/content/niveaus';
-import { niveausEn } from '../src/content/en-niveaus';
-import { icon } from '../src/icons';
-import { LEVELS, applyLevel, chooseLevel, easierButton, easierLevel, lessonLevel, levelOf, levelText } from '../src/levels';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { niveausNl } from '../src/content/niveaus.ts';
+import { niveausEn } from '../src/content/en-niveaus.ts';
+import { icon } from '../src/icons.ts';
+import { LEVELS, applyLevel, chooseLevel, easierButton, easierLevel, lessonLevel, levelOf, levelText } from '../src/levels.ts';
 
 describe('de niveaus (hoe de uitleg klinkt)', () => {
   it('heeft voor elke les een tekst voor Bouwer en Maker, in beide talen', () => {

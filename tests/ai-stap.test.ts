@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ANIMALS, DAYS, clueSays, cluesOk, noorCycles, weightRight, weighted, BIKE_MODEL, CHANCE_START, CHECK_CLAIMS, FILM_CASES, FILM_GOAL, PIX_TARGET, PLACES, STEP_EXAMPLES, STEP_START, TOKEN_SENTENCES, WFW_STEPS, bikeModel, chanceGoal, filmSteps, learnOnce, nearestPlace, net2, pixSame, placeDist, shares, sunnyNo, wfwText } from '../src/ai-stap-core';
-import { AI_MAIN_LESSONS } from '../src/content/ai-lessen';
+import { ANIMALS, DAYS, clueSays, cluesOk, noorCycles, weightRight, weighted, BIKE_MODEL, CHANCE_START, CHECK_CLAIMS, FILM_CASES, FILM_GOAL, PIX_TARGET, PLACES, STEP_EXAMPLES, STEP_START, TOKEN_SENTENCES, WFW_STEPS, bikeModel, chanceGoal, filmSteps, learnOnce, nearestPlace, net2, pixSame, placeDist, shares, sunnyNo, wfwText } from '../src/ai-stap-core.ts';
+import { AI_MAIN_LESSONS } from '../src/content/ai-lessen.ts';
 
 /* De twaalf lessen die een begrip stap voor stap uitrekenen (src/lessen/ai/). */
 const STAP = ['ai-wat-is-een-model', 'ai-reken-een-neuron-na', 'ai-een-leerstap-van-dichtbij', 'ai-een-netwerk-narekenen', 'ai-een-plaatje-is-getallen', 'ai-tekst-in-stukjes', 'ai-woorden-als-plekken', 'ai-van-scores-naar-kansen', 'ai-een-antwoord-woord-voor-woord', 'ai-een-antwoord-controleren', 'ai-waarom-neuronen', 'ai-wat-is-een-gewicht'];

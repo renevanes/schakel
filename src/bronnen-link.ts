@@ -1,6 +1,6 @@
 /** De rustige link Bronnen bij een hoofdstuk en op het voorblad van een les. Klein gehouden: de bronnen zelf laden pas in src/bronnen.ts. */
-import { icon } from './icons';
-import { t } from './i18n';
+import { icon } from './icons.ts';
+import { t } from './i18n.ts';
 
 /** Het adres waarvandaan je de bronnen van een les opende, zodat je ook midden in een route weer op je les uitkomt. */
 export const lesAdres = new Map<string, string>();

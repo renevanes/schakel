@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { LEER_ROUTES } from '../src/content/leerroutes';
-import { ROUTE_ART, routeArt } from '../src/route-art';
-import { pathArt } from '../src/path-art';
-import { PATHS } from '../src/paths';
+import { LEER_ROUTES } from '../src/content/leerroutes.ts';
+import { ROUTE_ART, routeArt } from '../src/route-art.ts';
+import { pathArt } from '../src/path-art.ts';
+import { PATHS } from '../src/paths.ts';
 
 /* Elke route een eigen plaatje (wens Rene, 18 dec 2026): op Lessen stonden routes met het plaatje van hun pad, dus dubbel. */
 describe('plaatjes bij routes', () => {

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { AI_INGANGEN } from '../src/content/ai-ingangen';
-import { PATHS, pathTabs } from '../src/paths';
-import { routeOf } from '../src/content/leerroutes';
-import { aiIngangArt } from '../src/ai-ingang-art';
-import { BEELDEN } from '../src/beeld';
-import { pathArt } from '../src/path-art';
+import { nl } from '../src/content/nl.ts';
+import { AI_INGANGEN } from '../src/content/ai-ingangen.ts';
+import { PATHS, pathTabs } from '../src/paths.ts';
+import { routeOf } from '../src/content/leerroutes.ts';
+import { aiIngangArt } from '../src/ai-ingang-art.ts';
+import { BEELDEN } from '../src/beeld.ts';
+import { pathArt } from '../src/path-art.ts';
 
 /** Alles over AI op Start (keuze Rene, 21 dec 2026): zes ingangen die elk naar bestaande lessen wijzen. */
 describe('Alles over AI', () => {

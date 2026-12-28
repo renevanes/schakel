@@ -1,6 +1,6 @@
 /* Hulpjes voor de codelessen in deze map: programma's, onderdelen en controles die meer lessen gebruiken. */
-import { glyph, type Kit, type Program, type Runner } from '../../../code-core';
-import { seen } from '../code-microbit/hulp';
+import { glyph, type Kit, type Program, type Runner } from '../../../code-core.ts';
+import { seen } from '../code-microbit/hulp.ts';
 
 type W = [nl: string, en: string];
 

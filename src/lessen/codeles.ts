@@ -5,9 +5,9 @@
  * beide talen wat er gebeurt en wat je kunt doen. naarCodeles maakt er de vorm van die code.ts nu kent.
  * Geen DOM.
  */
-import type { Kit, Omgeving, Program, Runner, World } from '../code-core';
-import type { CodeInput, CodeLessonDef, CodeStepDef } from '../content/code-lessen';
-import type { Point } from '../content/kernpunten';
+import type { Kit, Omgeving, Program, Runner, World } from '../code-core.ts';
+import type { CodeInput, CodeLessonDef, CodeStepDef } from '../content/code-lessen.ts';
+import type { Point } from '../content/kernpunten.ts';
 
 type W = [nl: string, en: string];
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { PATHS } from '../src/paths';
-import { nl } from '../src/content/nl';
+import { PATHS } from '../src/paths.ts';
+import { nl } from '../src/content/nl.ts';
 
 /* Een pad of hoofdstuk met een icoonnaam die niet in ICONS (src/shared.ts) staat, toont een leeg vakje (gevonden bij AI goed gebruiken, 21 dec 2026). */
 const src = readFileSync('src/shared.ts', 'utf8');

@@ -1,42 +1,42 @@
-import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links';
-import { lesVoet } from './les-versies-link';
-import { alsoInNote } from './komt-ook-voor';
-import { klaarScreen } from './klaar';
-import { verderKijken } from './verder-kijken';
-import { markLooked, markViewed, plekEinde, questionCounts, viewSummary } from './lesson-progress';
-import { artTeaser, mountArtTeaser } from './lesson-teaser';
+import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links.ts';
+import { lesVoet } from './les-versies-link.ts';
+import { alsoInNote } from './komt-ook-voor.ts';
+import { klaarScreen } from './klaar.ts';
+import { verderKijken } from './verder-kijken.ts';
+import { markLooked, markViewed, plekEinde, questionCounts, viewSummary } from './lesson-progress.ts';
+import { artTeaser, mountArtTeaser } from './lesson-teaser.ts';
 /**
  * Programmeren op het scherm: een blokkeneditor die je met tikken bedient, een nagebootst bordje en de Python-code ernaast.
  * Werkt zonder slepen, dus ook op een telefoon. De rekenkant staat in code-core.ts; de lessen in content/code-lessen.ts.
  */
-import { CAR, IMAGES, AARDVELD, defaultInputs, magneetVeld, type Omgeving, INPUT_PARTS, averageMa, pair, fillWifi, isEsp32, isMpy, isPico, PIN_SENSORS, PLOT_POINTS, ROBOT_SENSORS, type Kit, type PartKind, type Pin, type PinSensor, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
-import { type CodeInput, type CodeLessonDef } from './content/code-lessen';
-import { previewArt } from './code-preview';
-import { codeSet, findCodeLesson } from './paths';
-import { herkomstVoor, lesPlek, plekKop } from './les-plek';
-import { challengeOf, challengeSlug } from './content/uitdagingen';
-import { ROBOT_NOTE, ROBOT_WORLDS, robotWorld } from './content/robot-lessen';
-import { SENSOR_NOTE } from './content/sensor-lessen';
-import { PICO_NOTE } from './content/pico-lessen';
-import { ESP32_NOTE } from './content/esp32-lessen';
-import { linkTo, sharePanel, wireShare } from './share';
-import { galleryOffer, wireGalleryOffer } from './galerij';
-import { ZONDER_DIENSTEN } from './pakket';
-import { samPanel, wireSam } from './sam-schrijft';
-import { flashButton, flashNote, runFlash } from './board-flash';
-import { icon } from './icons';
-import { lang, t, w } from './i18n';
-import { easierButton, levelPill, levelOf, levelSwitch, snapExtra, type Level } from './levels';
-import { levelClick } from './level-switch';
-import { earn } from './rewards';
-import { extraQuestions, mountReview, reviewSlot } from './question-view';
-import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind';
-import { pace, setPace } from './pace';
-import { coverEstimate, readAloud } from './visuals';
-import { tipAttrs } from './tips';
-import { $, C, levelFor, lesBeeld, linkTerms, save, store, view } from './shared';
+import { CAR, IMAGES, AARDVELD, defaultInputs, magneetVeld, type Omgeving, INPUT_PARTS, averageMa, pair, fillWifi, isEsp32, isMpy, isPico, PIN_SENSORS, PLOT_POINTS, ROBOT_SENSORS, type Kit, type PartKind, type Pin, type PinSensor, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core.ts';
+import { type CodeInput, type CodeLessonDef } from './content/code-lessen.ts';
+import { previewArt } from './code-preview.ts';
+import { codeSet, findCodeLesson } from './paths.ts';
+import { herkomstVoor, lesPlek, plekKop } from './les-plek.ts';
+import { challengeOf, challengeSlug } from './content/uitdagingen.ts';
+import { ROBOT_NOTE, ROBOT_WORLDS, robotWorld } from './content/robot-lessen.ts';
+import { SENSOR_NOTE } from './content/sensor-lessen.ts';
+import { PICO_NOTE } from './content/pico-lessen.ts';
+import { ESP32_NOTE } from './content/esp32-lessen.ts';
+import { linkTo, sharePanel, wireShare } from './share.ts';
+import { galleryOffer, wireGalleryOffer } from './galerij.ts';
+import { ZONDER_DIENSTEN } from './pakket.ts';
+import { samPanel, wireSam } from './sam-schrijft.ts';
+import { flashButton, flashNote, runFlash } from './board-flash.ts';
+import { icon } from './icons.ts';
+import { lang, t, w } from './i18n.ts';
+import { easierButton, levelPill, levelOf, levelSwitch, snapExtra, type Level } from './levels.ts';
+import { levelClick } from './level-switch.ts';
+import { earn } from './rewards.ts';
+import { extraQuestions, mountReview, reviewSlot } from './question-view.ts';
+import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind.ts';
+import { pace, setPace } from './pace.ts';
+import { coverEstimate, readAloud } from './visuals.ts';
+import { tipAttrs } from './tips.ts';
+import { $, C, levelFor, lesBeeld, linkTerms, save, store, view } from './shared.ts';
 import './code.css';
-import { esc } from './html';
+import { esc } from './html.ts';
 
 
 const SLOT_NAME: Record<Slot, () => string> = { start: () => t('Bij start'), steeds: () => t('Steeds'), knopA: () => t('Bij knop A'), knopB: () => t('Bij knop B'), schud: () => t('Bij schudden') };

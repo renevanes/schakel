@@ -1,6 +1,6 @@
-import { codeles } from '../../codeles';
-import { P, img, seen } from './hulp';
-import { IMAGES } from '../../../code-core';
+import { codeles } from '../../codeles.ts';
+import { P, img, seen } from './hulp.ts';
+import { IMAGES } from '../../../code-core.ts';
 
 export default codeles({
   slug: 'kloppend-hart', hoofdstuk: 'lichtjes',

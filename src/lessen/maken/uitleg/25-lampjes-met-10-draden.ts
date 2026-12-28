@@ -1,4 +1,4 @@
-import { les } from '../../les';
+import { les } from '../../les.ts';
 
 export default les({
   slug: "maak-25-lampjes-met-10-draden",

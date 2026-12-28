@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest';
 import { readFileSync } from 'fs';
-import { nl } from '../src/content/nl';
-import { theoryModules } from '../src/content/theorie';
-import { KERNPUNTEN } from '../src/content/kernpunten';
-import { PATHS, pathItems } from '../src/paths';
+import { nl } from '../src/content/nl.ts';
+import { theoryModules } from '../src/content/theorie.ts';
+import { KERNPUNTEN } from '../src/content/kernpunten.ts';
+import { PATHS, pathItems } from '../src/paths.ts';
 
 /**
  * Het Klaar-scherm van elke les toont Dit weet je nu: drie kernpunten over de inhoud (keuze Rene, 15 dec 2026).

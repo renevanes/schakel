@@ -4,9 +4,9 @@
  * Elke les heeft uitleg, een proefje op het scherm en drie vragen. Het lesscherm is renderKijkLesson uit pc.ts; de proefjes staan in src/verhaal.ts.
  * Teksten staan als [Nederlands, Engels], net als in pc-lessen.ts.
  */
-import type { PcLesson, Words } from './pc-lessen';
-import { VERHAAL_LESSEN } from '../lessen/computer';
-import { naarKijkles } from '../lessen/les';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import { VERHAAL_LESSEN } from '../lessen/computer/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
 
 export const VERHAAL_CHAPTER_ID = 15;
 export const VERHAAL_CHAPTER = { key: String(VERHAAL_CHAPTER_ID), title: ['Wat een computer doet', 'What a computer does'] as Words, sub: ['Wat een computer doet, waar hij van gemaakt is en hoe hij steeds kleiner werd', 'What a computer does, what it is made of and how it kept getting smaller'] as Words, icon: 'story' };

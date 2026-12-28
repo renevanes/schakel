@@ -1,19 +1,19 @@
-import { stepPicture } from './course-pictures';
-import { mountCourseDemo } from './course-demo';
-import { course, type CourseChapter, type Words } from './content/course';
-import { beginner } from './content/course-beginner';
-import { t, w } from './i18n';
-import { esc } from './html';
-import { indexedQuestion, type Question } from './question-core';
-import { mountQuestion, questionSlot } from './question-view';
-import { save, store } from './shared';
-import { lessonModules, theoryCard } from './theory';
-import { newChipCards } from './begrippen';
-import type { TheoryItem } from './lesson-kind';
-export { skipped } from './lesson-kind';
-import { leesKop, leesTekst } from './leesbaar';
+import { stepPicture } from './course-pictures.ts';
+import { mountCourseDemo } from './course-demo.ts';
+import { course, type CourseChapter, type Words } from './content/course.ts';
+import { beginner } from './content/course-beginner.ts';
+import { t, w } from './i18n.ts';
+import { esc } from './html.ts';
+import { indexedQuestion, type Question } from './question-core.ts';
+import { mountQuestion, questionSlot } from './question-view.ts';
+import { save, store } from './shared.ts';
+import { lessonModules, theoryCard } from './theory.ts';
+import { newChipCards } from './begrippen.ts';
+import type { TheoryItem } from './lesson-kind.ts';
+export { skipped } from './lesson-kind.ts';
+import { leesKop, leesTekst } from './leesbaar.ts';
 import './course.css';
-import type { Lesson } from './content/types';
+import type { Lesson } from './content/types.ts';
 
 /**
  * De theorie binnen een les. Leren en Bouwen zijn één les geworden: eerst de uitleg die bij deze les hoort,
@@ -26,7 +26,7 @@ const copy = (value: Words): string => esc(w(value));
 /** Het hoofdstuk van de leerlijn dat bij deze les hoort, als dat er is. */
 export const lessonChapter = (L: Lesson): CourseChapter | undefined => course.find(ch => ch.practice.lesson === L.id);
 
-export { pace, setPace } from './pace';
+export { pace, setPace } from './pace.ts';
 
 export function courseCheck(L: Lesson): Question | undefined {
   const ch = lessonChapter(L), guide = ch && beginner[ch.key];

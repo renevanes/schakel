@@ -7,11 +7,11 @@
  *   lessen van Schakel die erin staan, gaan niet mee.
  * Geen DOM.
  */
-import { controleerBibliotheek, LICENTIE, type BibNiveau } from '../bibliotheek-insturen';
-import type { Schakel } from './controle';
-import type { OnderwerpKey } from '../content/onderwerpen';
-import type { BeroepKey } from '../content/beroepen';
-import type { Bestanden, Melding } from './lezen';
+import { controleerBibliotheek, LICENTIE, type BibNiveau } from '../bibliotheek-insturen.ts';
+import type { Schakel } from './controle.ts';
+import type { OnderwerpKey } from '../content/onderwerpen.ts';
+import type { BeroepKey } from '../content/beroepen.ts';
+import type { Bestanden, Melding } from './lezen.ts';
 
 export interface InzendLes { slug: string; onderwerp: OnderwerpKey | ''; beroep: BeroepKey | ''; niveau: BibNiveau; duur: number }
 export interface Inzending { naam: string; lessen: InzendLes[] }

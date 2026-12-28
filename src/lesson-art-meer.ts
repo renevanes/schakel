@@ -2,9 +2,9 @@
  * Tekeningen bij de extra uitlegkaarten uit src/content/meer-uitleg/ (wens Rene, 18 dec 2026: minstens vijf uitlegschermen per les).
  * Ze komen achter de tekeningen die de les al had, net als de kaarten zelf. Zelfgetekende SVG, viewBox 240 × 120.
  */
-import { tx } from './term-art';
-import { L, pad as line, router, stip as dot, streep as arrow, type Art } from './teken-hulp';
-import { bars, box, tag, wave } from './lesson-art-uitbreiding-hulp';
+import { tx } from './term-art.ts';
+import { L, pad as line, router, stip as dot, streep as arrow, type Art } from './teken-hulp.ts';
+import { bars, box, tag, wave } from './lesson-art-uitbreiding-hulp.ts';
 
 /** Vakjes onder elkaar met een pijl ertussen: een rij stappen. */
 const steps = (x: number, items: string[], w = 120): string => items.map((s, i) => tag(x, 6 + i * 28, w, s) + (i ? arrow(x + w / 2, i * 28 - 1, x + w / 2, 5 + i * 28) : '')).join('');

@@ -2,7 +2,7 @@
  * Vaktermen uit Computer bouwen, deel Quantumcomputers van binnen (18-6, 20 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const QUANTUM_VAKTERMEN: Record<string, Vakterm> = {
   amplitude: { nl: ['Amplitude', 'hoeveelheid bij een stand', 'Het getal dat bij elke stand van een qubit hoort. De kans dat je die stand meet is de amplitude in het kwadraat.', 'Een complex getal; de kwadraten van de groottes tellen op tot 1. Amplitudes kunnen elkaar versterken of uitdoven, kansen niet.'], w: { nl: ['amplitude', 'amplitudes'], en: ['amplitude', 'amplitudes'] } },

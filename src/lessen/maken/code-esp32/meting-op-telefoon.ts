@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { P, WEB_METER, WIFI_WHY, light, lv, set, val, wait } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { P, WEB_METER, WIFI_WHY, light, lv, set, val, wait } from './hulp.ts';
 
 export default codeles({
   slug: 'meting-op-telefoon', hoofdstuk: 'slimhuis', kit: WEB_METER, invoer: [],

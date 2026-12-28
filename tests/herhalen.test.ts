@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { KIJK } from '../src/paths';
-import { ROUND, buildCards, kijkCards, rank, ready, todayCards, todayCount } from '../src/herhalen-core';
-import { recordAnswer } from '../src/practice-core';
+import { nl } from '../src/content/nl.ts';
+import { KIJK } from '../src/paths.ts';
+import { ROUND, buildCards, kijkCards, rank, ready, todayCards, todayCount } from '../src/herhalen-core.ts';
+import { recordAnswer } from '../src/practice-core.ts';
 
 const w = (x: readonly [string, string]): string => x[0];
 const kijk = KIJK.flatMap((k) => k.lessons);

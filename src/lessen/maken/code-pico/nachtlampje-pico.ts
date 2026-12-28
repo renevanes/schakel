@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { LED_WHY, NIGHT, P, less, lv, off, on } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { LED_WHY, NIGHT, P, less, lv, off, on } from './hulp.ts';
 
 export default codeles({
   slug: 'nachtlampje-pico', hoofdstuk: 'meten', kit: NIGHT, invoer: [],

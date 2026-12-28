@@ -4,7 +4,7 @@
  * voor gereedschap (MCP), veilig laten werken en agents die samenwerken. AI_TECH_PARTS nr 13. Proefjes in src/ai-denken.ts.
  * Teksten als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 /* ---------------------------------------------------------------- Gegevens voor de proefjes */

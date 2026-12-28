@@ -2,7 +2,7 @@
  * Vaktermen uit Onder de motorkap, delen Nadenken voor je antwoordt en Een agent en zijn harnas (Rene, 19 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const AI_DENKEN_VAKTERMEN: Record<string, Vakterm> = {
   gedachtegang: { nl: ['Gedachtegang (chain of thought)', 'tussenstappen opschrijven', 'De tussenstappen die een taalmodel opschrijft voordat het antwoordt. Zo krijgt het meer rekenwerk en een kladblok dat het kan teruglezen.', 'Elk token kost een vaste hoeveelheid rekenwerk. Met tussenstappen in het contextvenster kan een transformer opgaven oplossen die niet in één keer door zijn lagen passen.'], w: { nl: ['gedachtegang', 'gedachtegangen'], en: ['chain of thought', 'chains of thought'] } },

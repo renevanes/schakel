@@ -1,5 +1,5 @@
 /** De proefjes van de nieuwere delen van Hoe AI werkt en AI van binnen (21 dec 2026): sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const AI_MEER_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'ai-kern-p-plaatje': { soort: 'volgorde', stappen: [

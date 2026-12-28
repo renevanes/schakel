@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   KANS_START, NAMEN_DOEL, PLAATSEN, PLAATS_OEFEN, PLAATS_TOETS, PLANTEN, TEKENS, WIND_OEFEN, WIND_TOETS,
   kansCitroen, kansFout, kansGoed, kansStap, letterFout, letterGetallen, letterKansen, letterNet, letterStap, plantGoed, plantNet, plantStap, trainWind, twijfelt, verzinVijf, voorbeelden, windFout, type Invoer,
-} from '../src/ai-groei-core';
-import { paramCount, rng } from '../src/ai-nn';
+} from '../src/ai-groei-core.ts';
+import { paramCount, rng } from '../src/ai-nn.ts';
 
 describe('Modellen die meer kunnen', () => {
   it('wind helpt, de jas alleen bij het oefenen', () => {

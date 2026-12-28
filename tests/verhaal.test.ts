@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { VERHAAL_CHAPTER_ID, VERHAAL_LESSONS, bitsOf, codeOf } from '../src/content/verhaal-lessen';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { PATHS, pathItems } from '../src/paths';
+import { VERHAAL_CHAPTER_ID, VERHAAL_LESSONS, bitsOf, codeOf } from '../src/content/verhaal-lessen.ts';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { PATHS, pathItems } from '../src/paths.ts';
 
 describe('Het verhaal: het begin van Computer bouwen', () => {
   it('staat vooraan in Computer bouwen, vóór Je spullen, en telt mee in de hoofdroute', () => {

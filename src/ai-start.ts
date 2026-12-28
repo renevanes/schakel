@@ -1,7 +1,7 @@
 /** Eerste AI-proefje: echt voorspellen met de dichtstbijzijnde tekening. Toetskaarten blijven apart. */
-import { answerButton, icon } from './icons';
-import { t } from './i18n';
-import type { Widget } from './pc';
+import { answerButton, icon } from './icons.ts';
+import { t } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 type Digit = 0 | 1;
 interface Drawing { digit: Digit; pixels: string }

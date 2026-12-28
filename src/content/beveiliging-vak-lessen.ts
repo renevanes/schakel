@@ -4,7 +4,7 @@
  * in het openbaar een geheime sleutel afspreken, en hoe je een aanval in een logboek herkent. Alles vanuit wie beschermt.
  * Elke kaart heeft een tekst voor Met vakwoorden (bouwer) en Technisch (maker). Proefjes in netwerk.ts, rekenregels in netwerk-core.ts.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Het slot dat cijfer voor cijfer vergelijkt. De code heeft geen nul, zodat aanvullen met nullen nooit per ongeluk klopt. */

@@ -4,9 +4,9 @@
  * De lessen zelf staan in src/lessen/ruimtevaart/; hier de gegevens van de proefjes (src/ruimtevaart.ts). Teksten als [Nederlands, Engels];
  * levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import type { PcLesson, Words } from './pc-lessen';
-import { RUIMTE_LESSEN } from '../lessen/ruimtevaart';
-import { naarKijkles } from '../lessen/les';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import { RUIMTE_LESSEN } from '../lessen/ruimtevaart/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
 
 export const RUIMTE_CHAPTER_ID = 38;
 export const RUIMTE_CHAPTER = {

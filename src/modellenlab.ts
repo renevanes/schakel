@@ -3,28 +3,28 @@
  * de balk met stappen, bewaren en delen. Elke werkbank heeft een eigen bestand met zijn schermen (modellenlab-getal.ts, modellenlab-soort.ts, modellenlab-naam.ts).
  * Elke stap is één scherm met een eigen adres: #modellenlab/<nummer>/<stap>.
  */
-import { MAX_NIET, MAX_PROJECTEN, noteer, type Run } from './modellenlab-basis';
-import { STAPPEN, esc, kaartHtml, vul, type Bank, type Stap, deelScherm } from './modellenlab-gemeen';
-import { renderBeweeg } from './modellenlab-beweeg';
-import { GETAL } from './modellenlab-getal';
-import { NAAM } from './modellenlab-naam';
-import { PRAAT } from './modellenlab-praat';
-import { SOORT, toonKijknet } from './modellenlab-soort';
-import { inpakken, uitpakken, type LabProject } from './modellenlab-pak';
-import { galleryOffer, loadGallery, wireGalleryOffer } from './galerij';
-import { GALERIJ_MODELLEN } from './modellenlab-galerij-core';
-import { renderProef, renderProeven } from './modellenlab-proef';
-import { renderMeten, zetBronnen } from './modellenlab-meet';
-import { IDEEEN } from './modellenlab-meet-core';
-import { renderSpel } from './modellenlab-spel';
-import { renderTeken } from './modellenlab-teken';
-import { NEURONEN_T } from './modellenlab-teken-core';
-import { toonBouw } from './modellenlab-bouw';
-import { toonFouten, toonUitleg } from './modellenlab-uitleg';
-import { icon } from './icons';
-import { lang, t } from './i18n';
-import { linkTo, sharePanel, wireShare } from './share';
-import { save, store, uiIcon, view } from './shared';
+import { MAX_NIET, MAX_PROJECTEN, noteer, type Run } from './modellenlab-basis.ts';
+import { STAPPEN, esc, kaartHtml, vul, type Bank, type Stap, deelScherm } from './modellenlab-gemeen.ts';
+import { renderBeweeg } from './modellenlab-beweeg.ts';
+import { GETAL } from './modellenlab-getal.ts';
+import { NAAM } from './modellenlab-naam.ts';
+import { PRAAT } from './modellenlab-praat.ts';
+import { SOORT, toonKijknet } from './modellenlab-soort.ts';
+import { inpakken, uitpakken, type LabProject } from './modellenlab-pak.ts';
+import { galleryOffer, loadGallery, wireGalleryOffer } from './galerij.ts';
+import { GALERIJ_MODELLEN } from './modellenlab-galerij-core.ts';
+import { renderProef, renderProeven } from './modellenlab-proef.ts';
+import { renderMeten, zetBronnen } from './modellenlab-meet.ts';
+import { IDEEEN } from './modellenlab-meet-core.ts';
+import { renderSpel } from './modellenlab-spel.ts';
+import { renderTeken } from './modellenlab-teken.ts';
+import { NEURONEN_T } from './modellenlab-teken-core.ts';
+import { toonBouw } from './modellenlab-bouw.ts';
+import { toonFouten, toonUitleg } from './modellenlab-uitleg.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
+import { linkTo, sharePanel, wireShare } from './share.ts';
+import { save, store, uiIcon, view } from './shared.ts';
 import './ai.css';
 import './modellenlab.css';
 

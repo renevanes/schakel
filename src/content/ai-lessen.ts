@@ -3,16 +3,16 @@
  * Elke les heeft uitleg, één proefje op het scherm en vragen, net als Van jouw computer naar je laptop (pc-lessen.ts).
  * Het doel is snappen hoe het werkt, en AI het programmeren te laten doen terwijl jij controleert.
  */
-import type { PcLesson, Words } from './pc-lessen';
-import { AI_START } from './ai-verhaal';
-import { AI_DIEP_PARTS } from './ai-diep/index';
-import { AI_BOUW_LESSEN, AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
-import { AI_GEBRUIK_LESSEN } from '../lessen/ai/gebruiken';
-import { AI_WERELD_LESSEN } from '../lessen/ai/wereld';
-import { AI_WERK_LESSEN } from '../lessen/ai/werk';
-import { AI_BOUW_KERN_LESSEN } from '../lessen/ai/bouwen';
-import { naarKijkles } from '../lessen/les';
-import { SOFTWARE_LESSEN } from '../lessen/computer';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import { AI_START } from './ai-verhaal.ts';
+import { AI_DIEP_PARTS } from './ai-diep/index.ts';
+import { AI_BOUW_LESSEN, AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai/index.ts';
+import { AI_GEBRUIK_LESSEN } from '../lessen/ai/gebruiken/index.ts';
+import { AI_WERELD_LESSEN } from '../lessen/ai/wereld/index.ts';
+import { AI_WERK_LESSEN } from '../lessen/ai/werk/index.ts';
+import { AI_BOUW_KERN_LESSEN } from '../lessen/ai/bouwen/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
+import { SOFTWARE_LESSEN } from '../lessen/computer/index.ts';
 export { AI_START };
 
 /** Het hoofdstuk van het pad. Bouwlessen met dit hoofdstuk (zoals Het neuron) staan tussen de kijklessen in. */

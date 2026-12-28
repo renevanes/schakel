@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHIP, LED, PWR, TG, W, settle, type Circuit, type Mem, type State } from '../src/core';
+import { CHIP, LED, PWR, TG, W, settle, type Circuit, type Mem, type State } from '../src/core.ts';
 
 /**
  * De simulator doet wat de echte chip doet, ook bij de pootjes die een les niet gebruikt.
@@ -49,7 +49,7 @@ describe('echte chipgedrag', () => {
 
 describe('het lettervenster (HD44780)', () => {
   it('laat de tweede regel pas zien na commando 56', async () => {
-    const { LCD_START, lcdApply, lcdLeds } = await import('../src/core');
+    const { LCD_START, lcdApply, lcdLeds } = await import('../src/core.ts');
     let st = lcdApply(LCD_START(), 0, 12);
     st = lcdApply(st, 0, 192);
     st = lcdApply(st, 1, 72);

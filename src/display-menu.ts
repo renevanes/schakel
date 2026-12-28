@@ -1,6 +1,6 @@
-import { DISPLAY_CHOICES, getDisplay, saveDisplay, type DisplaySetting } from './display-settings';
-import { t } from './i18n';
-import { esc as attr } from './html';
+import { DISPLAY_CHOICES, getDisplay, saveDisplay, type DisplaySetting } from './display-settings.ts';
+import { t } from './i18n.ts';
+import { esc as attr } from './html.ts';
 
 /**
  * Het knopje Weergave, in de kop van elk scherm en in de vaste lesbalk: alleen hoe het beeld eruitziet. Licht of donker, contrast,

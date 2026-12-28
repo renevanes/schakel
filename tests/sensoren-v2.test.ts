@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AARDVELD, MAGNEET_MAX, Runner, cleanProgram, emptyProgram, magneetVeld, toPython, verloopOp, type Omgeving, type Program } from '../src/code-core';
+import { AARDVELD, MAGNEET_MAX, Runner, cleanProgram, emptyProgram, magneetVeld, toPython, verloopOp, type Omgeving, type Program } from '../src/code-core.ts';
 
 const sensor = (s: 'geluid' | 'magneet' | 'temperatuur') => ({ k: 'sensor' as const, s });
 const show = (s: 'geluid' | 'magneet' | 'temperatuur'): Program => ({ ...emptyProgram(), steeds: [{ k: 'zet', n: 'x', e: sensor(s) }] });

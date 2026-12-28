@@ -5,21 +5,21 @@
  * Een proefje is een sorteerspel, een volgordespel of een eigen proefje (wielen, pin).
  * Teksten staan als [Nederlands, Engels], net als in verhaal-lessen.ts.
  */
-import { naarKijkles } from '../lessen/les';
-import { LESSEN as VERHAAL_PROGRAMMEREN } from '../lessen/maken/verhaal-programmeren';
-import { LESSEN as VERHAAL_ROBOTS } from '../lessen/maken/verhaal-robots';
-import { LESSEN as VERHAAL_SENSOREN } from '../lessen/maken/verhaal-sensoren';
-import { LESSEN as VERHAAL_PICO } from '../lessen/maken/verhaal-pico';
-import { LESSEN as VERHAAL_ESP32 } from '../lessen/maken/verhaal-esp32';
-import { LESSEN as VERHAAL_SAMENSTELLEN } from '../lessen/pc-samenstellen/verhaal';
-import { LESSEN as VERHAAL_NETWERK } from '../lessen/netwerk/verhaal';
-import type { PcLesson, Words } from './pc-lessen';
-import { APPARATEN_VERHAAL } from './pad-verhaal-apparaten';
-import { BEVEILIGING_VERHAAL } from './pad-verhaal-beveiliging';
-import { RUIMTEVAART_VERHAAL } from './pad-verhaal-ruimtevaart';
-import { ENERGIE_VERHAAL } from './pad-verhaal-energie';
-import { WISKUNDE_VERHAAL } from './pad-verhaal-wiskunde';
-import { AI_BINNEN_VERHAAL, AI_BOUWEN_VERHAAL, AI_GEBRUIKEN_VERHAAL, AI_WERELD_VERHAAL, AI_WERK_VERHAAL } from './pad-verhaal-ai';
+import { naarKijkles } from '../lessen/les.ts';
+import { LESSEN as VERHAAL_PROGRAMMEREN } from '../lessen/maken/verhaal-programmeren/index.ts';
+import { LESSEN as VERHAAL_ROBOTS } from '../lessen/maken/verhaal-robots/index.ts';
+import { LESSEN as VERHAAL_SENSOREN } from '../lessen/maken/verhaal-sensoren/index.ts';
+import { LESSEN as VERHAAL_PICO } from '../lessen/maken/verhaal-pico/index.ts';
+import { LESSEN as VERHAAL_ESP32 } from '../lessen/maken/verhaal-esp32/index.ts';
+import { LESSEN as VERHAAL_SAMENSTELLEN } from '../lessen/pc-samenstellen/verhaal/index.ts';
+import { LESSEN as VERHAAL_NETWERK } from '../lessen/netwerk/verhaal/index.ts';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import { APPARATEN_VERHAAL } from './pad-verhaal-apparaten.ts';
+import { BEVEILIGING_VERHAAL } from './pad-verhaal-beveiliging.ts';
+import { RUIMTEVAART_VERHAAL } from './pad-verhaal-ruimtevaart.ts';
+import { ENERGIE_VERHAAL } from './pad-verhaal-energie.ts';
+import { WISKUNDE_VERHAAL } from './pad-verhaal-wiskunde.ts';
+import { AI_BINNEN_VERHAAL, AI_BOUWEN_VERHAAL, AI_GEBRUIKEN_VERHAAL, AI_WERELD_VERHAAL, AI_WERK_VERHAAL } from './pad-verhaal-ai.ts';
 
 /** Het hoofdstuk Het verhaal per pad, met een eigen nummer. */
 export const PAD_VERHAAL_IDS = { programmeren: 19, robots: 20, sensoren: 21, pico: 22, esp32: 23, samenstellen: 24, netwerk: 25, apparaten: 28, beveiliging: 36, ruimtevaart: 37, energie: 41, wiskunde: 45, 'ai-binnen': 47, 'ai-bouwen': 48, 'ai-gebruiken': 49, 'ai-wereld': 50, 'ai-werk': 51 } as const;

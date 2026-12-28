@@ -1,5 +1,5 @@
 /** De proefjes van Hoe apparaten werken, deel Kracht en beweging (29-20). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const KRACHT_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'app-kracht-en-massa-p': { soort: 'sorteer', vraag: ["Wat gebeurt er met de snelheid?", "What happens to the speed?"], bakken: [["Neemt toe", "Goes up"], ["Blijft gelijk", "Stays the same"], ["Neemt af", "Goes down"]], items: [

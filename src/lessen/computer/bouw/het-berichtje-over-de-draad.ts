@@ -1,7 +1,7 @@
-import { bouwles } from '../../bouwles';
-import { NET_CHAPTER_ID } from '../../../content/kijk-index.gen';
-import { BTN, CHIP, LED, PWR, R, TG, W } from '../../../core';
-import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
+import { bouwles } from '../../bouwles.ts';
+import { NET_CHAPTER_ID } from '../../../content/kijk-index.gen.ts';
+import { BTN, CHIP, LED, PWR, R, TG, W } from '../../../core.ts';
+import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp.ts';
 
 export default bouwles({
   /** Vast nummer: het adres #les-60 en opgeslagen voortgang hangen eraan. */

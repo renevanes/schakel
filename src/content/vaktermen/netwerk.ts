@@ -2,7 +2,7 @@
  * Vaktermen van het pad Netwerk en veiligheid: de vakroute protocollen en routering, en het netwerk thuis en onderweg.
  * VAKTERMEN in ../vaktermen.ts neemt ze op; daar staat ook de uitleg van de vorm.
  */
-import type { Vakterm } from '../vaktermen';
+import type { Vakterm } from '../vaktermen.ts';
 
 export const NETWERK_VAKTERMEN: Record<string, Vakterm> = {
   /* Netwerk, vakroute protocollen en routering (17 dec 2026). */

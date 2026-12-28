@@ -1,9 +1,9 @@
-import { allowed, readReview, writeReview, type ReviewState } from './admin-data';
-import { configured, currentUser } from './google-account';
-import { C, view, lessonGuide, VERSION } from './shared';
-import { t } from './i18n';
-import { buddyCard } from './admin-buddy';
-import { visitsCard } from './admin-bezoek';
+import { allowed, readReview, writeReview, type ReviewState } from './admin-data.ts';
+import { configured, currentUser } from './google-account.ts';
+import { C, view, lessonGuide, VERSION } from './shared.ts';
+import { t } from './i18n.ts';
+import { buddyCard } from './admin-buddy.ts';
+import { visitsCard } from './admin-bezoek.ts';
 
 export function renderAdmin(): void {
   const root = document.createElement('section');

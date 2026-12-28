@@ -2,12 +2,12 @@
  * Het verhaal van het AI-pad (#ai-verhaal-*) en het deel AI om je heen: de proefjes.
  * Teksten en rekenregels staan in content/ai-verhaal.ts en content/ai-omjeheen.ts; het lesscherm is renderKijkLesson uit pc.ts.
  */
-import { AI_TIJDLIJN, AI_TIJDLIJN_START, GUESS_CASES, GUESS_KINDS, STEM_THRESHOLD, stemSum, stemYes } from './content/ai-verhaal';
-import { AGENT_START, AGENT_STEPS, FAIR_TOTAL, FEED_TOPICS, SOUND_HEARD, SOUND_WORDS, WHERE_CASES, fairScores, feed, feedShare, soundDiff, soundGuess } from './content/ai-omjeheen';
-import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { icon } from './icons';
-import type { Widget } from './pc';
-import { t, w } from './i18n';
+import { AI_TIJDLIJN, AI_TIJDLIJN_START, GUESS_CASES, GUESS_KINDS, STEM_THRESHOLD, stemSum, stemYes } from './content/ai-verhaal.ts';
+import { AGENT_START, AGENT_STEPS, FAIR_TOTAL, FEED_TOPICS, SOUND_HEARD, SOUND_WORDS, WHERE_CASES, fairScores, feed, feedShare, soundDiff, soundGuess } from './content/ai-omjeheen.ts';
+import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { icon } from './icons.ts';
+import type { Widget } from './pc.ts';
+import { t, w } from './i18n.ts';
 import './verhaal.css';
 
 

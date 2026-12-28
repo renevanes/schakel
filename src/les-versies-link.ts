@@ -2,10 +2,10 @@
  * De rustige regel onder het voorblad van een les: Bronnen, en de versie van de les met de datum. Een tik op de versie opent
  * #versies-<les> (src/les-versies.ts). De lijst met versies laadt pas als er een voorblad op het scherm staat.
  */
-import { icon } from './icons';
-import { t } from './i18n';
-import { lesBronnen } from './bronnen-link';
-import type { LesVersies } from './les-versies-core';
+import { icon } from './icons.ts';
+import { t } from './i18n.ts';
+import { lesBronnen } from './bronnen-link.ts';
+import type { LesVersies } from './les-versies-core.ts';
 
 let laden: Promise<LesVersies> | undefined;
 export const loadLesVersies = (): Promise<LesVersies> => (laden ??= import('../versies/lessen.json').then((m) => m.default as unknown as LesVersies));

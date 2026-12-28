@@ -1,16 +1,16 @@
 import { expect, test } from 'vitest';
-import { en } from '../src/content/en';
-import { nl } from '../src/content/nl';
-import { beginner } from '../src/content/course-beginner';
-import { theoryEn } from '../src/content/en-theorie';
-import { lessonQuestions } from '../src/content/lesson-questions';
-import { extraLessonQuestions } from '../src/content/lesson-questions-extra';
-import { PAD_PROGRAMMA } from '../src/content/pad-programma';
-import { theoryModules } from '../src/content/theorie';
-import { GENERATORS, makeExercise } from '../src/exercises-core';
-import { KIJK } from '../src/paths';
-import { DENKPUZZELS } from '../src/content/denkpuzzels';
-import { META } from '../src/vragen-regels';
+import { en } from '../src/content/en.ts';
+import { nl } from '../src/content/nl.ts';
+import { beginner } from '../src/content/course-beginner.ts';
+import { theoryEn } from '../src/content/en-theorie.ts';
+import { lessonQuestions } from '../src/content/lesson-questions.ts';
+import { extraLessonQuestions } from '../src/content/lesson-questions-extra.ts';
+import { PAD_PROGRAMMA } from '../src/content/pad-programma.ts';
+import { theoryModules } from '../src/content/theorie.ts';
+import { GENERATORS, makeExercise } from '../src/exercises-core.ts';
+import { KIJK } from '../src/paths.ts';
+import { DENKPUZZELS } from '../src/content/denkpuzzels.ts';
+import { META } from '../src/vragen-regels.ts';
 
 /**
  * Vragen gaan altijd over de inhoud: hoe iets werkt, waarom, en voorbeelden (vaste regel van Rene, 14 dec 2026).

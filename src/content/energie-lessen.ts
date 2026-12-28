@@ -6,9 +6,9 @@
  * De lessen staan per deel in src/lessen/energie/; hier staan de getallen voor de proefjes (energie.ts) en komen de delen samen.
  * Teksten als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import type { PcLesson, Words } from './pc-lessen';
-import { ENERGIE_LESSEN } from '../lessen/energie';
-import { naarKijkles } from '../lessen/les';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import { ENERGIE_LESSEN } from '../lessen/energie/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
 
 export const ENERGIE_CHAPTER_ID = 42;
 export const ENERGIE_CHAPTER = {

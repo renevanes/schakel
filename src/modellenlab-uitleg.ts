@@ -3,10 +3,10 @@
  * vandaan komt, hoe één voorbeeld wordt nagekeken, hoe alle fouten samen één getal worden en hoe dat getal kleiner wordt.
  * Alles met de eigen gegevens en het eigen model, zoals het nu is.
  */
-import { balk, esc, vul, type Fouten, type Stap } from './modellenlab-gemeen';
-import { icon } from './icons';
-import { t } from './i18n';
-import { view } from './shared';
+import { balk, esc, vul, type Fouten, type Stap } from './modellenlab-gemeen.ts';
+import { icon } from './icons.ts';
+import { t } from './i18n.ts';
+import { view } from './shared.ts';
 
 /** De uitleg bij de andere stappen: een kopje met een stukje tekst. */
 const TEKST: Record<Exclude<Stap, 'trainen'>, () => [string, string][]> = {

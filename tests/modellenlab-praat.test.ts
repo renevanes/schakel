@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { zuiver } from '../src/modellenlab-pak';
+import { zuiver } from '../src/modellenlab-pak.ts';
 import {
   MIN_BLOKKEN, PRAAT_VOORBEELDEN, antwoordWoorden, beginPraat, leegPraat, leesGesprek, maakBlok, plakWoorden, praatFout, praatGebrek, praatOordeel, praatSleutel, praatStap, praatToets, vanPraatVoorbeeld, verdeelPraat, vraagWoorden,
   woordenlijst, zeg, zuiverPraat,
-} from '../src/modellenlab-praat-core';
+} from '../src/modellenlab-praat-core.ts';
 
 describe('Modellenlab: leren praten', () => {
   it('knipt en plakt woorden zonder iets kwijt te raken', () => {

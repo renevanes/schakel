@@ -1,7 +1,7 @@
 /** De plattegrond van een pad of route (keuze Rene, 24 dec 2026): alle hoofdstukken bij elkaar, zoeken en vegen. */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { veegRichting, zoekInLessen } from '../src/plattegrond-core';
+import { veegRichting, zoekInLessen } from '../src/plattegrond-core.ts';
 
 const les = (slug: string, title: string, h: string) => ({ l: { slug, title }, h: { title: h } });
 const alle = [les('a', 'Wat geluid is', 'Geluid'), les('b', 'Je oor', 'Geluid'), les('c', 'Muziek streamen', 'Geluid als getallen'), les('d', 'Radiogolven', 'Radio')];

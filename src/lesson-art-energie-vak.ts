@@ -2,8 +2,8 @@
  * Tekeningen bij Energie uitgerekend, Hoe apparaten werken deel 29-12 (content/apparaten/vakroute-energie.ts).
  * viewBox 240 × 120, één tekening per uitlegkaart, in de stijl van de andere lestekeningen.
  */
-import { tx } from './term-art';
-import { assen, L, lijn as line, pad as path, streep as arrow, vakPapier as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { assen, L, lijn as line, pad as path, streep as arrow, vakPapier as box, type Art } from './teken-hulp.ts';
 
 /** Een accucel staand, met plus bovenop. */
 const cel = (x: number, y: number, w = 16, h = 30, cls = 'part'): string => box(x, y, w, h, cls) + box(x + w / 2 - 3, y - 4, 6, 4, 'chip');

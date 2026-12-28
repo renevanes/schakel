@@ -5,8 +5,8 @@
  * In de uitwerking staat het antwoord letterlijk, zonder punt tussen duizendtallen (de test kijkt dat na).
  * Teksten als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
-import { AI_PADEN_PUZZELS } from './denkpuzzels-ai-paden';
+import type { Words } from './pc-lessen.ts';
+import { AI_PADEN_PUZZELS } from './denkpuzzels-ai-paden.ts';
 
 export interface Denkpuzzel {
   titel: Words;

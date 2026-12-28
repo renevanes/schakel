@@ -1,5 +1,5 @@
 /** De proefjes van Wiskunde achter techniek, deel Kans en toeval (46-4). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const KANS_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'wis-wat-een-kans-is-p': { soort: 'sorteer', vraag: ["Hoe groot is deze kans?", "How big is this chance?"], bakken: [["Kleiner dan de helft", "Less than half"], ["Precies de helft", "Exactly half"], ["Groter dan de helft", "More than half"]], items: [

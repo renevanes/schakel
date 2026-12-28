@@ -2,7 +2,7 @@
  * Vaktermen uit Ruimtevaart, Verdieping Ruimtevaart uitgerekend (plan verdieping, 18 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const RUIMTE_REKEN_VAKTERMEN: Record<string, Vakterm> = {
   overstapbaan: { nl: ['Overstapbaan', 'halve ellips tussen twee banen', 'De zuinigste weg van de ene baan naar de andere: een halve ellips die de binnenste baan en de buitenste baan net raakt.', 'Beschreven door Walter Hohmann in 1925. Je hebt twee motorstoten nodig: één om de ellips in te gaan en één om aan het eind rond te maken. Naar Mars duurt zo’n halve ellips ruim acht maanden.'], w: { nl: ['overstapbaan', 'overstapbanen'], en: ['transfer orbit', 'transfer orbits'] } },

@@ -2,7 +2,7 @@
  * Waarom een mens het laatste woord houdt: een kijkles in het AI-pad, deel Verantwoord gebruiken en zelf maken
  * (plan Schakel voor ondernemingen, stap 6). Ook in de route AI op het werk. Het proefje staat in ai.ts. Teksten als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /** Het proefje: mag een AI dit alleen doen (yes), of hoort een mens te beslissen? */
 export const TOEZICHT_TAKEN: { what: Words; yes: boolean }[] = [

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { allParts, settle, type Mem, type State, type Wire } from '../src/core';
-import { orderList } from '../src/order';
+import { nl } from '../src/content/nl.ts';
+import { allParts, settle, type Mem, type State, type Wire } from '../src/core.ts';
+import { orderList } from '../src/order.ts';
 
 describe('de fysieke bouwroute', () => {
   it('bewaart oude adressen en voegt beide optelproeven in vóór de rekenmachine', () => {

@@ -3,7 +3,7 @@
  * Aanbevelingen, spraak, eerlijke voorbeelden, AI-assistenten die zelf stappen zetten, en waar AI rekent.
  * Proefjes in src/ai-verhaal.ts, rekenregels hier (zonder DOM, ook voor de tests). Teksten als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 /* ---------- Aanbevelingen ---------- */

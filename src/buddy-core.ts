@@ -1,6 +1,6 @@
 /** Het chatmaatje zonder scherm: het gesprek bijhouden en een antwoord veilig opmaken. buddy.ts tekent het. */
-import { t } from './i18n';
-import { esc } from './html';
+import { t } from './i18n.ts';
+import { esc } from './html.ts';
 
 export interface Turn { rol: 'kind' | 'maatje'; tekst: string; id?: string; oordeel?: boolean; /** Gezegd tijdens oefenen of lesadvies. */ doel?: Doel; /** De tekening onder het antwoord: adres van een les, met het nummer van de uitlegkaart. */ beeld?: string }
 /** Wat Sam in dit gesprek doet: oefenvragen stellen of lessen uitzoeken. Zonder doel beantwoordt Sam vragen. */

@@ -2,8 +2,8 @@
  * Tekeningen bij de vakroute draadloos, Netwerk deel 9 (content/netwerk-draadloos-lessen.ts).
  * viewBox 240 × 120, één tekening per uitlegkaart, in de stijl van de andere lestekeningen.
  */
-import { tx } from './term-art';
-import { L, lijn as line, stipSignaal as dot, streep as arrow, vakPapier as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { L, lijn as line, stipSignaal as dot, streep as arrow, vakPapier as box, type Art } from './teken-hulp.ts';
 
 /** Een router met antenne en golfjes naar rechts. */
 const router = (x: number, y: number, label = 'Router'): string => box(x, y, 40, 22, 'chip') + tx(x + 20, y + 15, label, 'mid tiny chiptx') + line(x + 30, y, x + 30, y - 12) +

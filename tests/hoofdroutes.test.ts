@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { PATHS } from '../src/paths';
+import { PATHS } from '../src/paths.ts';
 
 /* Computer bouwen en het AI-pad zijn de twee hoofdroutes (keuze Rene, 13 dec 2026); de andere paden staan eronder. */
 describe('twee hoofdroutes', () => {

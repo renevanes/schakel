@@ -2,8 +2,8 @@
  * Tekeningen bij de Ketenlessen en De slimme meter (content/keten-lessen.ts).
  * viewBox 240 × 120, één tekening per uitlegkaart, in de stijl van de andere lestekeningen.
  */
-import { tx } from './term-art';
-import { hangslotKlein as lock, L, streep as arrow, vakPapier as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { hangslotKlein as lock, L, streep as arrow, vakPapier as box, type Art } from './teken-hulp.ts';
 
 
 export const KETEN_ART: Record<string, Art[]> = {

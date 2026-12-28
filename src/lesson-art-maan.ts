@@ -1,5 +1,5 @@
 /** Tekeningen bij Ruimtevaart, deel Terug naar de Maan (38-5). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, goed, kader, lijn, mens, ovaal, pad, pijl, rij, rond, telefoon, vak, type Art } from './teken-hulp';
+import { bij, fout, goed, kader, lijn, mens, ovaal, pad, pijl, rij, rond, telefoon, vak, type Art } from './teken-hulp.ts';
 
 /** Een eerste trap van een raket, rechtop; (x, y) is de onderkant van de motor. */
 const trap = (x: number, y: number, poten = false): string => vak(x - 6, y - 46, 12, 42, 'part') + vak(x - 4, y - 5, 8, 5, 'chip') + lijn(x - 12, y - 42, x + 12, y - 42, 'w thick') + (poten ? lijn(x - 5, y - 12, x - 15, y + 3, 'w thick') + lijn(x + 5, y - 12, x + 15, y + 3, 'w thick') : '');

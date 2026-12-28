@@ -3,8 +3,8 @@
  * De chatserver haalt de cijfers bij Cloudflare Web Analytics (buddy/src/bezoek.ts); de site ziet nooit de sleutel van Cloudflare.
  * Welke pagina iemand opent telt Cloudflare niet: Schakel wisselt van scherm na het #-teken.
  */
-import { buddyUrl } from './buddy';
-import { lang, t } from './i18n';
+import { buddyUrl } from './buddy.ts';
+import { lang, t } from './i18n.ts';
 
 const KEY = 'schakel.maatje.beheer';
 

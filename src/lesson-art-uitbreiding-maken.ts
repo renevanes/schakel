@@ -2,8 +2,8 @@
  * Tekeningen bij uitgebreide lessen van Zelf apparaten maken. Zelfgetekende SVG, viewBox 240 × 120.
  * lesson-art-uitbreiding.ts voegt dit samen met de andere delen.
  */
-import { L, arrow, bars, bit, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp';
-import { tx } from './term-art';
+import { L, arrow, bars, bit, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp.ts';
+import { tx } from './term-art.ts';
 
 const bord = (x: number, y: number, w = 90, h = 70): string => box(x, y, w, h, 'part', 6);
 

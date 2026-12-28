@@ -2,10 +2,10 @@
  * Het Modellenlab, het scherm Trainen van alle werkbanken. Eén overzicht: links de knoppen, rechts wat er in een stap gebeurt (met een
  * eigen voorbeeld), wat het model nu kan en hoe de fout daalt. Op een breed scherm staat dat naast elkaar; op een smal scherm kies je er één.
  */
-import { fmt } from './ai-motor';
-import { icon } from './icons';
-import { t } from './i18n';
-import { speelAf, tabs, vul } from './modellenlab-gemeen';
+import { fmt } from './ai-motor.ts';
+import { icon } from './icons.ts';
+import { t } from './i18n.ts';
+import { speelAf, tabs, vul } from './modellenlab-gemeen.ts';
 
 /** De fout na een stap: bij het oefenen, en als de werkbank dat meet ook op voorbeelden die het model niet oefent. */
 export type FoutPunt = [n: number, oefen: number, nieuw?: number];

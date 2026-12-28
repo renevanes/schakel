@@ -1,5 +1,5 @@
 /** Tekeningen bij Hoe apparaten werken, deel Vliegen (29-17). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, goed, kader, lijn, mens, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
+import { bij, fout, goed, kader, lijn, mens, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp.ts';
 
 /** Een vliegtuig van opzij met de neus rechts; (x, y) is het midden. */
 const toestel = (x: number, y: number, s = 1): string => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + pad('M-46 0q-4 -4 -8 -20h10l12 14h56q18 0 24 8q-6 8 -24 8h-62q-8 0 -8 -10Z', 'part') + pad('M-4 4l-22 18h10l30 -18Z', 'chip') + '</g>';

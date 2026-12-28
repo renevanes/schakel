@@ -1,18 +1,18 @@
 /** Het Modellenlab, werkbank Leren praten: de vijf schermen en de motorkap. Het model staat in modellenlab-praat-core.ts. */
-import { controle } from './modellenlab-basis';
+import { controle } from './modellenlab-basis.ts';
 import {
   EINDE, MATEN, MAX_BLOKKEN, MAX_LEREN, MAX_TEKENS, MAX_VRAGEN, MIN_BLOKKEN, PER_STAP, PRAAT_VOORBEELDEN, antwoordWoorden, beginPraat, eersteWoord, klopt, leegPraat, leesGesprek, maakBlok, praatFout, praatGebrek, praatGok, praatOordeel, praatSleutel, praatStap,
   praatToets, vanPraatVoorbeeld, verdeelPraat, vraagWoorden, zeg, type Praat, type PraatLeren, type Zin,
-} from './modellenlab-praat-core';
-import { kansenNa, lees, plekken, type Deel, type PraatNet } from './praat-net';
-import { toonTrainen } from './modellenlab-train';
-import { blader, deelScherm, MAX_UITLEG, OORDEEL_KORT, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, tabs, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
-import { kijkvak } from './modellenlab-kijkvak';
-import { praatNetSvg } from './modellenlab-net';
-import { fmt } from './ai-motor';
-import { icon } from './icons';
-import { lang, t } from './i18n';
-import { scoped } from './profiles';
+} from './modellenlab-praat-core.ts';
+import { kansenNa, lees, plekken, type Deel, type PraatNet } from './praat-net.ts';
+import { toonTrainen } from './modellenlab-train.ts';
+import { blader, deelScherm, MAX_UITLEG, OORDEEL_KORT, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, tabs, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen.ts';
+import { kijkvak } from './modellenlab-kijkvak.ts';
+import { praatNetSvg } from './modellenlab-net.ts';
+import { fmt } from './ai-motor.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
+import { scoped } from './profiles.ts';
 
 /* ---------- De gewichten op dit toestel ---------- */
 const OPSLAG = 'schakel.labnet';

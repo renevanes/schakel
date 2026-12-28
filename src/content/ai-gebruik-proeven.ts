@@ -1,5 +1,5 @@
 /** De proefjes van het pad AI goed gebruiken: sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const AI_GEBRUIK_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'ai-gebruik-p-vragen': { soort: 'sorteer', vraag: ["Wat vertelt dit stukje?", "What does this bit tell?"], bakken: [["Wat je wilt", "What you want"], ["Voor wie", "For whom"], ["De vorm", "The form"]], items: [

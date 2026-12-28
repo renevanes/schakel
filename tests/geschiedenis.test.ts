@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { AANKOMST, ACCU_WH, DAG_UUR, GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_LESSONS, LETTER_A, PAKKETJES, RUIT, TIJD, TURING_START } from '../src/content/geschiedenis-lessen';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { PATHS } from '../src/paths';
-import { APPARATEN, KERNEN, LICHT, LIJN_NM, SOMMEN, TOEKOMST_CHAPTER_ID, TOEKOMST_LESSONS } from '../src/content/toekomst-lessen';
-import { blokkenKeuze, halveDraai, isZeker, kansen, lichtScherp, meet, omdraaien, rekenTijd, batteryHours, booleLamp, plusOne, postAsk, postStart, postTap, rowValue, sameCard, tapeValue, turingStart, turingStep, turnWheel, type Turing } from '../src/geschiedenis-core';
+import { AANKOMST, ACCU_WH, DAG_UUR, GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_LESSONS, LETTER_A, PAKKETJES, RUIT, TIJD, TURING_START } from '../src/content/geschiedenis-lessen.ts';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { PATHS } from '../src/paths.ts';
+import { APPARATEN, KERNEN, LICHT, LIJN_NM, SOMMEN, TOEKOMST_CHAPTER_ID, TOEKOMST_LESSONS } from '../src/content/toekomst-lessen.ts';
+import { blokkenKeuze, halveDraai, isZeker, kansen, lichtScherp, meet, omdraaien, rekenTijd, batteryHours, booleLamp, plusOne, postAsk, postStart, postTap, rowValue, sameCard, tapeValue, turingStart, turingStep, turnWheel, type Turing } from '../src/geschiedenis-core.ts';
 
 describe('route Hoe de computer ontstond', () => {
   it('heeft lessen met genoeg uitleg op elk niveau, een eigen proefje en vragen', () => {

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { Robot, Runner, emptyProgram, toPython, box, type World } from '../src/code-core';
-import { ROBOT_CHAPTERS, ROBOT_LESSONS } from '../src/content/robot-lessen';
-import { PATHS, findCodeLesson, pathItems } from '../src/paths';
-import { nl } from '../src/content/nl';
-import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+import { Robot, Runner, emptyProgram, toPython, box, type World } from '../src/code-core.ts';
+import { ROBOT_CHAPTERS, ROBOT_LESSONS } from '../src/content/robot-lessen.ts';
+import { PATHS, findCodeLesson, pathItems } from '../src/paths.ts';
+import { nl } from '../src/content/nl.ts';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal.ts';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 const open: World = { w: 200, h: 200, walls: box(0, 0, 200, 200), start: { x: 100, y: 100, h: 0 } };

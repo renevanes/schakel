@@ -1,18 +1,18 @@
-import { focusTextField, textFocusTarget } from './text-focus';
+import { focusTextField, textFocusTarget } from './text-focus.ts';
 /** Sam biedt ingebouwde lestips. De AI-chat verschijnt pas met een ingestelde chatserver. */
-import config from './buddy-config.json';
-import { answerHtml, forServer, leesBeeld, lesRegels, lessonOffer, newSession, pageSummary, type Doel, type LessonSpot, type Turn } from './buddy-core';
-import { lang, t } from './i18n';
-import { samPortrait, samTip } from './sam';
-import { moveSam } from './sam-position';
-import { samLookRow } from './sam-kiezen';
-import { icon } from './icons';
-import { tile } from './bibliotheek';
-import { libraryBase } from './bibliotheek-index';
-import { startTour } from './rondleiding';
-import { C, levelFor, loadBouwLessen, view } from './shared';
-import { lessonHref, readLessonAddress } from './lesson-links';
-import { loadLessonArt } from './item-art';
+import config from './buddy-config.json' with { type: 'json' };
+import { answerHtml, forServer, leesBeeld, lesRegels, lessonOffer, newSession, pageSummary, type Doel, type LessonSpot, type Turn } from './buddy-core.ts';
+import { lang, t } from './i18n.ts';
+import { samPortrait, samTip } from './sam.ts';
+import { moveSam } from './sam-position.ts';
+import { samLookRow } from './sam-kiezen.ts';
+import { icon } from './icons.ts';
+import { tile } from './bibliotheek.ts';
+import { libraryBase } from './bibliotheek-index.ts';
+import { startTour } from './rondleiding.ts';
+import { C, levelFor, loadBouwLessen, view } from './shared.ts';
+import { lessonHref, readLessonAddress } from './lesson-links.ts';
+import { loadLessonArt } from './item-art.ts';
 
 const KEY = 'schakel.maatje';
 const OK_KEY = 'schakel.maatje.ok';
@@ -360,7 +360,7 @@ export function mountBuddy(): void {
       const context = pageContext(), les = taak ? taak.les : lessonHash(), niveau = levelFor(readLessonAddress(les ?? '').base);
       const asked = state.beurten.filter((b) => b.rol === 'kind').slice(taak?.doel === 'advies' ? -5 : -2).map((b) => b.tekst).join(' ');
       /* De passende lessen zoekt de site zelf uit. Lukt dat niet, dan antwoordt Sam zonder. */
-      const kennis = await Promise.all([import('./sam-lessen'), loadBouwLessen()]).then(([m]) => m.lesKennis(C, asked, les, niveau, taak?.doel === 'advies' ? 25 : 12)).catch(() => ({ lessen: [], lestekst: '', lesadres: '' }));
+      const kennis = await Promise.all([import('./sam-lessen.ts'), loadBouwLessen()]).then(([m]) => m.lesKennis(C, asked, les, niveau, taak?.doel === 'advies' ? 25 : 12)).catch(() => ({ lessen: [], lestekst: '', lesadres: '' }));
       const res = await fetch(buddyUrl + '/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

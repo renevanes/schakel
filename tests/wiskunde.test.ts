@@ -1,13 +1,13 @@
 /** Het pad Wiskunde achter techniek: opbouw, lessen en de getallen achter de proefjes. */
 import { describe, expect, it } from 'vitest';
-import { PATHS } from '../src/paths';
-import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
-import { WISKUNDE_VERHAAL } from '../src/content/pad-verhaal-wiskunde';
+import { PATHS } from '../src/paths.ts';
+import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal.ts';
+import { WISKUNDE_VERHAAL } from '../src/content/pad-verhaal-wiskunde.ts';
 import {
   ACCU_LIJN, AFLEES_DOELEN, AS_MAX, BITS_DOELEN, EENHEDEN_KEUZES, EENHEDEN_RONDES, GROEI_MAX_JAAR, HELLING_RONDES, LOG_KEUZES, LOG_RONDES, METINGEN, METING_KEUZES, METING_RONDES,
   NOTATIE_KEUZES, NOTATIE_RONDES, OMGEKEERD_DOELEN, OMGEKEERD_MAX, OMGEKEERD_MIN, OMGEKEERD_STAP, OMGEKEERD_WATT, PIEK_DOELEN, PROCENT_KEUZES, PROCENT_RONDES, STAVEN,
   VERHOUDING_MAX, VERHOUDING_RONDES, VERHOUDING_STAP, VOORVOEGSELS, VOORVOEGSEL_RIJEN, WISKUNDE_CHAPTER_ID, WISKUNDE_LESSONS, WISKUNDE_PARTS, gewoneGroei, verdubbelGroei, zonKw,
-} from '../src/content/wiskunde-lessen';
+} from '../src/content/wiskunde-lessen.ts';
 
 describe('pad Wiskunde achter techniek', () => {
   it('heeft een verhaal en één hoofdstuk met vijf delen die elk met een bestaande les beginnen', () => {

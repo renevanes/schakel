@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_NAAM, getal } from '../src/modellenlab-basis';
-import { MAX_RIJEN, MIN_RIJEN, VOORBEELDEN, beste, buiten, ernaast, gebrek, leeg, leer, leesLijst, oefenRijen, ontspoord, stapgroottes, toets, toetsRijen, uitgeleerd, vanVoorbeeld, vreemdeRij, type Getal } from '../src/modellenlab-core';
-import { inpakken, uitpakken, zuiver } from '../src/modellenlab-pak';
-import { MAX_STAPPEN, MIN_WOORDEN, NAAM_VOORBEELDEN, besteStap, leesWoorden, lerenVan, letterKans, toets as toetsNaam, vanNaamVoorbeeld, type Naam } from '../src/modellenlab-naam-core';
-import { MIN_SOORT, SOORT_VOORBEELDEN, aantal, begin, bewaarNet, genoeg, goed, kans, netVan, samples, stap, toets as toetsSoort, vanSoortVoorbeeld, verdeel, type Soort } from '../src/modellenlab-soort-core';
+import { MAX_NAAM, getal } from '../src/modellenlab-basis.ts';
+import { MAX_RIJEN, MIN_RIJEN, VOORBEELDEN, beste, buiten, ernaast, gebrek, leeg, leer, leesLijst, oefenRijen, ontspoord, stapgroottes, toets, toetsRijen, uitgeleerd, vanVoorbeeld, vreemdeRij, type Getal } from '../src/modellenlab-core.ts';
+import { inpakken, uitpakken, zuiver } from '../src/modellenlab-pak.ts';
+import { MAX_STAPPEN, MIN_WOORDEN, NAAM_VOORBEELDEN, besteStap, leesWoorden, lerenVan, letterKans, toets as toetsNaam, vanNaamVoorbeeld, type Naam } from '../src/modellenlab-naam-core.ts';
+import { MIN_SOORT, SOORT_VOORBEELDEN, aantal, begin, bewaarNet, genoeg, goed, kans, netVan, samples, stap, toets as toetsSoort, vanSoortVoorbeeld, verdeel, type Soort } from '../src/modellenlab-soort-core.ts';
 
 const train = (p: Getal, maat: number, n: number): Getal => {
   const o = oefenRijen(p), stap = stapgroottes(o, p.aan)[maat];

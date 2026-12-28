@@ -4,7 +4,7 @@
  * SOFTWARE_PARTS). De proefjes staan in src/os.ts. Teksten als [Nederlands, Engels]; levels: bouwer = Met vakwoorden,
  * maker = Technisch. Let op: kaal "kern" en "driver" zijn andere begrippen (processorkern, aanstuurtrap).
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 /* ---------------------------------------------------------------- Gegevens voor de proefjes */

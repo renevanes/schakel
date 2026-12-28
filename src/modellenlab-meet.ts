@@ -2,14 +2,14 @@
  * Het Modellenlab: meten met een bordje (#modellenlab/<nummer>/meten). De waarden van de sensoren lopen vanzelf mee; een tik zet ze bij de
  * gegevens. Rechtstreeks meten kan alleen in een browser met Web Serial. Anders typ je de waarden, of gebruik je het nagebootste bordje.
  */
-import { canFlash, problem } from './board-flash';
-import { pickPort, volg, type BoardKind } from './board-serial';
-import { fmt } from './ai-motor';
-import { icon } from './icons';
-import { t } from './i18n';
-import { getal } from './modellenlab-basis';
-import { chip, chips, esc, getalVeld, invulbaar, mooi, vul } from './modellenlab-gemeen';
-import { BEREIK, LAATSTE, SENSOREN, gemeten, isVol, kolommen, leesMeting, meetCode, neemOp, pinNaam, zegtNu, type Bord, type Meetbaar, type Sensor } from './modellenlab-meet-core';
+import { canFlash, problem } from './board-flash.ts';
+import { pickPort, volg, type BoardKind } from './board-serial.ts';
+import { fmt } from './ai-motor.ts';
+import { icon } from './icons.ts';
+import { t } from './i18n.ts';
+import { getal } from './modellenlab-basis.ts';
+import { chip, chips, esc, getalVeld, invulbaar, mooi, vul } from './modellenlab-gemeen.ts';
+import { BEREIK, LAATSTE, SENSOREN, gemeten, isVol, kolommen, leesMeting, meetCode, neemOp, pinNaam, zegtNu, type Bord, type Meetbaar, type Sensor } from './modellenlab-meet-core.ts';
 
 const BORDEN = (): [Bord, string][] => [['nep', t('Nagebootst')], ['microbit', 'micro:bit'], ['pico', 'Raspberry Pi Pico'], ['esp32', 'ESP32']];
 function sensorNaam(bord: Bord, s: Sensor): string {

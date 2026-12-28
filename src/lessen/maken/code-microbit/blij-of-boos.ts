@@ -1,6 +1,6 @@
-import { codeles } from '../../codeles';
-import { P, img } from './hulp';
-import { isImage } from '../../../code-core';
+import { codeles } from '../../codeles.ts';
+import { P, img } from './hulp.ts';
+import { isImage } from '../../../code-core.ts';
 
 export default codeles({
   slug: 'blij-of-boos', hoofdstuk: 'knoppen',

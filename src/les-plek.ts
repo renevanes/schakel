@@ -5,13 +5,13 @@
  * Verder, de terugknop en een gedeelde link hem volgen. Zonder ingang volgen Sluiten en Verder het hoofdstuk.
  * Geen DOM; draait ook in de tests.
  */
-import type { Content } from './content/types';
-import { routeOf } from './content/leerroutes';
-import { chapterOf, homeOf, isExtra, nextInPath, routeItems, routeMaat, type PathDef } from './paths';
-import { questionByKey, questionSeries } from './question-series';
-import { lessonHref, readLessonAddress } from './lesson-links';
-import { t, w as wd } from './i18n';
-import { BRONNEN, orgItems } from './organisatie/bron';
+import type { Content } from './content/types.ts';
+import { routeOf } from './content/leerroutes.ts';
+import { chapterOf, homeOf, isExtra, nextInPath, routeItems, routeMaat, type PathDef } from './paths.ts';
+import { questionByKey, questionSeries } from './question-series.ts';
+import { lessonHref, readLessonAddress } from './lesson-links.ts';
+import { t, w as wd } from './i18n.ts';
+import { BRONNEN, orgItems } from './organisatie/bron.ts';
 
 export interface Thuis { pad: PathDef; hoofdstuk: string; extra: boolean; padHref: string; href: string; n: number; van: number }
 export type ViaSoort = 'vraag' | 'route' | 'les' | 'organisatie';

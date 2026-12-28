@@ -1,5 +1,5 @@
 /** Tekeningen bij AI van binnen, deel Van gewicht naar fout (17-22). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, goed, groot, kader, lijn, pad, pijl, rij, rond, vak, type Art, assenVast as assen } from './teken-hulp';
+import { bij, goed, groot, kader, lijn, pad, pijl, rij, rond, vak, type Art, assenVast as assen } from './teken-hulp.ts';
 
 /** Een draaiknop met een getal eronder; hoek in graden, 0 is recht omhoog. */
 const knop = (x: number, y: number, r: number, hoek: number, getal = ''): string => { const a = (hoek * Math.PI) / 180; return rond(x, y, r, 'part') + lijn(x, y, x + Math.sin(a) * (r - 3), y - Math.cos(a) * (r - 3), 'w thick') + (getal ? bij(x, y + r + 13, getal) : ''); };

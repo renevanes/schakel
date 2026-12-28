@@ -45,12 +45,12 @@ function unreadable(svg: string): string[] {
 }
 
 async function allArt(): Promise<[string, string][]> {
-  const { lessonArtKeys, lessonArt, makeArt } = await import('../src/lesson-art');
-  const { termArtIds, termArt } = await import('../src/term-art');
-  const { previewArt } = await import('../src/code-preview');
+  const { lessonArtKeys, lessonArt, makeArt } = await import('../src/lesson-art.ts');
+  const { termArtIds, termArt } = await import('../src/term-art.ts');
+  const { previewArt } = await import('../src/code-preview.ts');
   const lessons = [
-    ...(await import('../src/content/code-lessen')).CODE_LESSONS, ...(await import('../src/content/robot-lessen')).ROBOT_LESSONS,
-    ...(await import('../src/content/sensor-lessen')).SENSOR_LESSONS, ...(await import('../src/content/esp32-lessen')).ESP32_LESSONS,
+    ...(await import('../src/content/code-lessen.ts')).CODE_LESSONS, ...(await import('../src/content/robot-lessen.ts')).ROBOT_LESSONS,
+    ...(await import('../src/content/sensor-lessen.ts')).SENSOR_LESSONS, ...(await import('../src/content/esp32-lessen.ts')).ESP32_LESSONS,
   ];
   const items: [string, string][] = [];
   for (const k of lessonArtKeys()) {
@@ -66,14 +66,14 @@ describe('tekst in de tekeningen', () => {
   for (const taal of ['nl', 'en'] as const) {
     it('blijft binnen het plaatje (' + taal + ')', async () => {
       vi.resetModules();
-      vi.doMock('../src/i18n', async (orig) => ({ ...(await orig<typeof import('../src/i18n')>()), lang: taal, ...(taal === 'nl' ? { t: (x: string) => x } : {}) }));
-      if (taal === 'en') (await import('../src/lang-pack')).fillPack(await import('../src/content/en-pack'));
+      vi.doMock('../src/i18n.ts', async (orig) => ({ ...(await orig<typeof import('../src/i18n.ts')>()), lang: taal, ...(taal === 'nl' ? { t: (x: string) => x } : {}) }));
+      if (taal === 'en') (await import('../src/lang-pack.ts')).fillPack(await import('../src/content/en-pack.ts'));
       const items = await allArt();
       expect(items.length).toBeGreaterThan(500);
       const bad = items.flatMap(([k, svg]) => overflow(svg).map((o) => k + ' ' + o));
       expect(bad).toEqual([]);
       expect(items.flatMap(([k, svg]) => unreadable(svg).map((o) => k + ' ' + o))).toEqual([]);
-      vi.doUnmock('../src/i18n');
+      vi.doUnmock('../src/i18n.ts');
     });
   }
   it('vindt tekst die uit het plaatje loopt', () => {

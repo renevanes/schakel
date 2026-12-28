@@ -3,8 +3,8 @@
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120): raketten, de aarde, banen,
  * satellieten en schotels.
  */
-import { tx } from './term-art';
-import { aarde, aardeBoog, klein as label, L, pad as line, rond as circle, satelliet as sat, sterren, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { aarde, aardeBoog, klein as label, L, pad as line, rond as circle, satelliet as sat, sterren, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 /** Een raket rechtop met zijn neus bij (x, y); s is de schaal, vuur zet een vlam onderaan. */
 const rocket = (x: number, y: number, s = 1, vuur = true): string => {

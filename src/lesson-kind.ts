@@ -1,10 +1,10 @@
-import { displaySwitch } from './display-menu';
-import { accountTool } from './account-tool';
-import { icon } from './icons';
-import { tipAttrs } from './tips';
-import { lang, setLang, t } from './i18n';
-import { speakSwitch } from './speech-view';
-import { reactTool } from './reacties-tool';
+import { displaySwitch } from './display-menu.ts';
+import { accountTool } from './account-tool.ts';
+import { icon } from './icons.ts';
+import { tipAttrs } from './tips.ts';
+import { lang, setLang, t } from './i18n.ts';
+import { speakSwitch } from './speech-view.ts';
+import { reactTool } from './reacties-tool.ts';
 
 const kinds = {
   doel: ['target', () => t('Lesdoel')],

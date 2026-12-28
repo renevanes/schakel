@@ -4,7 +4,7 @@
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  * De les waar elk begrip in de gewone tekst staat, wijst TERM_LESSON in ../term-links.ts aan.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const GATEN_VAKTERMEN: Record<string, Vakterm> = {
   /* ---------- De aarde van boven ---------- */

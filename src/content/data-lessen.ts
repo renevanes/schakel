@@ -4,7 +4,7 @@
  * De proefjes staan in src/sensor-data.ts, de tekeningen in src/lesson-art-data-vertrouwen.ts.
  * Teksten staan als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 
 /** Proefje databank-index: namen in een tabel en de stappen met en zonder index. */

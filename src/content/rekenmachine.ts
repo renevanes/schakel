@@ -3,12 +3,12 @@
  * De gaatjes worden hier uitgedeeld: elk pootje krijgt een vrij gaatje op zijn strip, en elk lampje een lege
  * strip vlakbij. Nederlands en Engels gebruiken dezelfde onderdelen, dus ook dezelfde gaatjes.
  */
-import { lessonEstimate } from './lesson-guide';
+import { lessonEstimate } from './lesson-guide.ts';
 import {
   CAP, CHIP, CHIPS, DIGITS, LED, PWR, R, SEG, SEG_PINS, SEGMENTS, W, num, numState, onBoard, parseHole, pinHole, segHole, terminals,
   type Btn, type Chip, type ChipType, type LedColor, type Leds, type Part, type State, type Wire,
-} from '../core';
-import type { Input, Lesson, Step } from './types';
+} from '../core.ts';
+import type { Input, Lesson, Step } from './types.ts';
 
 export type Words = [nl: string, en: string];
 export type Language = 0 | 1;

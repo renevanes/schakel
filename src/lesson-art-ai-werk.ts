@@ -2,9 +2,9 @@
  * Tekeningen bij het pad AI in je werk (21 dec 2026): het verhaal vooraan en de vier delen, één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { fout as nee, goed as ok, L, lijnDun as line, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp';
-import { bar, bot, chipje, doc, drie, golf, jij, klok, kromme, label, loep, persoon, phone, slot } from './teken-ai';
+import { tx } from './term-art.ts';
+import { fout as nee, goed as ok, L, lijnDun as line, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp.ts';
+import { bar, bot, chipje, doc, drie, golf, jij, klok, kromme, label, loep, persoon, phone, slot } from './teken-ai.ts';
 
 
 export const AI_WERK_ART: Record<string, Art[]> = {

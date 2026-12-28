@@ -4,18 +4,18 @@
  * Een tik op een les opent eerst het kijkje: wat je er leert en hoe lang hij duurt. Met Vorige en Volgende, of vegen, blader je door.
  * De padpagina (pages.ts) en de routepagina (route-page.ts) geven hun hoofdstukken door; de opbouw is overal dezelfde.
  */
-import { C, loadBouwLessen, store, view } from './shared';
-import { t } from './i18n';
-import { icon } from './icons';
-import { beeldKaart, beeldLijst } from './beeld-kaart';
-import { blader, standVan, zetStand } from './blader';
-import { libraryBase, type LibItem } from './bibliotheek-index';
-import { klaarPoints, loadKernpunten } from './klaar';
-import { statusChip } from './pages';
-import { zoekLessen } from './begrippen';
-import { veegRichting, zoekInLessen } from './plattegrond-core';
+import { C, loadBouwLessen, store, view } from './shared.ts';
+import { t } from './i18n.ts';
+import { icon } from './icons.ts';
+import { beeldKaart, beeldLijst } from './beeld-kaart.ts';
+import { blader, standVan, zetStand } from './blader.ts';
+import { libraryBase, type LibItem } from './bibliotheek-index.ts';
+import { klaarPoints, loadKernpunten } from './klaar.ts';
+import { statusChip } from './pages.ts';
+import { zoekLessen } from './begrippen.ts';
+import { veegRichting, zoekInLessen } from './plattegrond-core.ts';
 import './plattegrond.css';
-import { esc } from './html';
+import { esc } from './html.ts';
 
 export interface PlatLes { slug: string; title: string; goal: string; href: string; nr: number; /** Een functie: de tekeningen komen later binnen. */ plaatje: () => string; /** Het pad waar de les thuishoort, alleen bij een route. */ uit?: string }
 export interface PlatHoofdstuk {

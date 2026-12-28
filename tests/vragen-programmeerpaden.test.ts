@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { lessonQuestions, werkingVragen } from '../src/content/lesson-questions';
-import { codeSet, PATHS } from '../src/paths';
+import { lessonQuestions, werkingVragen } from '../src/content/lesson-questions.ts';
+import { codeSet, PATHS } from '../src/paths.ts';
 
 const coding = PATHS.filter(p => p.code).flatMap(p => codeSet(p.key).lessons.map(l => 'code-' + l.slug));
 

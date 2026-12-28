@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { P, near, room } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { P, near, room } from './hulp.ts';
 
 export default codeles({
   slug: 'uit-het-doolhof', hoofdstuk: 'beslissen', pad: 'robots',

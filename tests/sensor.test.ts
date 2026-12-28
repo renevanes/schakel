@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { Runner, emptyProgram, toPython, type Kit, type Program } from '../src/code-core';
-import { SENSOR_CHAPTERS, SENSOR_LESSONS } from '../src/content/sensor-lessen';
-import { PATHS, findCodeLesson, pathItems } from '../src/paths';
-import { SDATA_LESSONS } from '../src/content/sensor-data-lessen';
-import { nl } from '../src/content/nl';
-import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+import { Runner, emptyProgram, toPython, type Kit, type Program } from '../src/code-core.ts';
+import { SENSOR_CHAPTERS, SENSOR_LESSONS } from '../src/content/sensor-lessen.ts';
+import { PATHS, findCodeLesson, pathItems } from '../src/paths.ts';
+import { SDATA_LESSONS } from '../src/content/sensor-data-lessen.ts';
+import { nl } from '../src/content/nl.ts';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal.ts';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('de aansluitingen', () => {

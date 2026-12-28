@@ -1,6 +1,6 @@
 /** Tekeningen bij AI en de wereld, deel Hoe AI ontstond (62-7). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { L, bij, fout, groot, kader, lijn, mens, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
-import { tx } from './term-art';
+import { L, bij, fout, groot, kader, lijn, mens, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp.ts';
+import { tx } from './term-art.ts';
 
 /** Een beeldscherm met een voet; (x, y) is linksboven. */
 const scherm = (x: number, y: number, w: number, h: number): string => vak(x, y, w, h, 'chip') + vak(x + 4, y + 4, w - 8, h - 8, 'part') + lijn(x + w / 2, y + h, x + w / 2, y + h + 8, 'w thick') + lijn(x + w / 2 - 12, y + h + 8, x + w / 2 + 12, y + h + 8, 'w thick');

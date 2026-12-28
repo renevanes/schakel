@@ -2,9 +2,9 @@
  * Elke startvraag krijgt een eigen tekening, in drie beeldstijlen (beeld.ts). Hier staat Speels, voor Gewone woorden;
  * Helder en Schema staan in start-art-helder.ts en start-art-schema.ts. Alleen het relevante onderdeel beweegt.
  */
-import { huidigBeeld, type Beeld } from './beeld';
-import { HELDER } from './start-art-helder';
-import { PAPIER, SCHEMA } from './start-art-schema';
+import { huidigBeeld, type Beeld } from './beeld.ts';
+import { HELDER } from './start-art-helder.ts';
+import { PAPIER, SCHEMA } from './start-art-schema.ts';
 const ink = '#183347', aqua = '#52dec5', gold = '#ffbf40', coral = '#ff795d', blue = '#65bafa', lilac = '#b39bff';
 const phone = (x: number, colour: string, screen: string) => `<g transform="translate(${x} 12)">
   <rect x="2" y="3" width="43" height="76" rx="9" fill="${ink}"/>

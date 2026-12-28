@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   addColumns, alu, dFlipFlop, fromBits, fullAdder, gate, latch, makeMystery, makePuzzle, solutions, stillPossible, subtract, toBits, truthTable, weights,
-} from '../src/theory-core';
+} from '../src/theory-core.ts';
 
 describe('de poorten', () => {
   it('EN is alleen 1 als beide ingangen 1 zijn, OF als er minstens één 1 is', () => {
@@ -76,9 +76,9 @@ describe('de spelletjes', () => {
   });
 });
 
-import { theory } from '../src/content/theorie';
-import { theoryEn, partTitles } from '../src/content/en-theorie';
-import { nl } from '../src/content/nl';
+import { theory } from '../src/content/theorie.ts';
+import { theoryEn, partTitles } from '../src/content/en-theorie.ts';
+import { nl } from '../src/content/nl.ts';
 describe('de theorie-inhoud', () => {
   const mods = theory.flatMap((p) => p.modules);
   it('heeft dertig modules, van stroom en spanning tot de processor, elk met kaarten en minstens drie vragen', () => {
@@ -103,8 +103,8 @@ describe('de theorie-inhoud', () => {
   });
 });
 
-import { GENERATORS, makeExercise } from '../src/exercises-core';
-import { BTN as _B } from '../src/core';
+import { GENERATORS, makeExercise } from '../src/exercises-core.ts';
+import { BTN as _B } from '../src/core.ts';
 describe('oefen meer', () => {
   it('heeft voor elke module opgaven, en elke opgave heeft precies één goed antwoord', () => {
     for (const m of theory.flatMap((p) => p.modules)) {

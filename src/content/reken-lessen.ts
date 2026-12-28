@@ -4,9 +4,9 @@
  * Bij elke les hoort een bouwles uit Computer bouwen waarin je het echt maakt (bouw).
  * Teksten staan als [Nederlands, Engels], net als in pc-lessen.ts.
  */
-import type { PcLesson, Words } from './pc-lessen';
-import { REKEN_LESSEN } from '../lessen/computer';
-import { naarKijkles } from '../lessen/les';
+import type { PcLesson, Words } from './pc-lessen.ts';
+import { REKEN_LESSEN } from '../lessen/computer/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
 
 export const REKEN_CHAPTER_ID = 14;
 export const REKEN_CHAPTER = { key: String(REKEN_CHAPTER_ID), title: ['Rekenen met lampjes', 'Calculating with lights'] as Words, sub: ['Van een schakelaar en een lampje tot plus, min, keer en delen', 'From a switch and a light to plus, minus, times and divide'] as Words, icon: 'calc' };
@@ -19,7 +19,7 @@ export const KEER_TASK = { a: 3, b: 5 };
 export const DELEN_TASK = { a: 13, b: 4 };
 
 /** Uitstapjes: bij deze bouwlessen staat een kaart naar de kijkles die het eenvoudig laat zien. */
-export { REKEN_LINKS } from './reken-links';
+export { REKEN_LINKS } from './reken-links.ts';
 
 
 /** De lessen zelf staan in src/lessen/computer/, elk in één bestand. */

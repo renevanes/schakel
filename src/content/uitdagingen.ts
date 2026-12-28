@@ -2,8 +2,8 @@
  * De uitdaging van de maand: elke maand een nieuwe opdracht zonder stappenplan, voor in het programmeerlab of het robotlab.
  * Elke uitdaging heeft een nakijker (check) en een voorbeeldoplossing die de tests gebruiken; de oplossing laat Schakel pas zien als je erom vraagt.
  */
-import { IMAGES, isImage, litCount, type Program, type Runner } from '../code-core';
-import { digitOn, seen, type CodeInput } from './code-lessen';
+import { IMAGES, isImage, litCount, type Program, type Runner } from '../code-core.ts';
+import { digitOn, seen, type CodeInput } from './code-lessen.ts';
 
 type W = [string, string];
 export interface ChallengeDef {

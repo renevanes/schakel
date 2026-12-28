@@ -3,7 +3,7 @@
  * Hoe AI een stem of gezicht nadoet, waarom je fraude herkent aan het verzoek en niet aan de stem, en wat echt helpt.
  * Het proefje staat in ai.ts. Teksten als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /** Je baas belt en vraagt snel geld over te maken. Helpt dit om na te gaan of het echt is (yes), of bewijst het niets? */
 export const NEPSTEM_TEKENS: { what: Words; yes: boolean }[] = [

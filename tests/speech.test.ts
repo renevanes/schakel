@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { appVoiceLabel, bestVoice, cleanSpeech, DEFAULT_SPEECH, speechChunks, speechSpans, stateFor, voiceLang, voicesFor, voiceScore } from '../src/speech';
-import { deviceKind, speakSwitch, speechWhy, voiceSteps } from '../src/speech-view';
+import { appVoiceLabel, bestVoice, cleanSpeech, DEFAULT_SPEECH, speechChunks, speechSpans, stateFor, voiceLang, voicesFor, voiceScore } from '../src/speech.ts';
+import { deviceKind, speakSwitch, speechWhy, voiceSteps } from '../src/speech-view.ts';
 
 const v = (name: string, lang: string, def = false) => ({ name, lang, localService: true, default: def });
 

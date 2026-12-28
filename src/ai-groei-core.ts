@@ -3,7 +3,7 @@
  * Een model met meer invoer, een model dat een kans geeft, een netwerk met een verborgen laag en een taalmodel op letters.
  * Alle ritten, vruchten en planten zijn verzonnen; de plaatsnamen bestaan echt. De proefjes staan in ai-groei.ts.
  */
-import { makeNet, predict, rng, sigmoid, trainStep, type Net, type Sample } from './ai-nn';
+import { makeNet, predict, rng, sigmoid, trainStep, type Net, type Sample } from './ai-nn.ts';
 
 /* ---------- 1. Meer invoer: afstand, wind en de kleur van je jas ---------- */
 export interface WindRit { km: number; wind: 0 | 1; jas: 0 | 1; min: number }

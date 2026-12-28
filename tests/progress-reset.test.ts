@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { REPLACED_LESSONS, moveProgress, withoutProfileData, resetSections, profilePhotoKey, profileStorageKey } from '../src/progress-core';
-import { emptyProgram } from '../src/code-core';
-import { findCodeLesson } from '../src/paths';
-import type { Store } from '../src/shared';
+import { REPLACED_LESSONS, moveProgress, withoutProfileData, resetSections, profilePhotoKey, profileStorageKey } from '../src/progress-core.ts';
+import { emptyProgram } from '../src/code-core.ts';
+import { findCodeLesson } from '../src/paths.ts';
+import type { Store } from '../src/shared.ts';
 
 describe('lokale lesvoortgang op nul zetten', () => {
   it('wist afgeronde en begonnen lessen, hervatpunten, badges en oefenresultaten', () => {

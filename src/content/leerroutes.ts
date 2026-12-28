@@ -8,7 +8,7 @@
  * Teksten in het Nederlands met de Engelse vertaling erbij, zoals in pad-programma.ts. tests/leerroutes.test.ts kijkt na dat elke les bestaat,
  * dat elk hoofdstuk lessen heeft in Kennismaken of Volledig, en dat een les in een route niet naar een eerdere les verwijst zonder hem te noemen.
  */
-import type { PadKleur } from '../paths';
+import type { PadKleur } from '../paths.ts';
 
 export type Maat = 'kort' | 'volledig' | 'vak';
 export const MATEN: Maat[] = ['kort', 'volledig', 'vak'];

@@ -3,7 +3,7 @@
  * de MRI-scanner, je hartslag meten en het gehoorapparaat. Hoe de apparaten werken, niet wat een arts ermee besluit.
  * De proefjes staan in apparaten.ts, de tekeningen in lesson-art-lichaam.ts.
  */
-import type { Words } from '../pc-lessen';
+import type { Words } from '../pc-lessen.ts';
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Wat houdt röntgenstraling tegen (wit op de foto) en wat laat het door (donker)? */

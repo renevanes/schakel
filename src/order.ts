@@ -1,6 +1,6 @@
 /** Rekent uit wat je moet kopen voor een keuze van lessen. Geen DOM; draait ook in de tests. */
-import type { Content } from './content/types';
-import { ZONDER_DIENSTEN } from './pakket';
+import type { Content } from './content/types.ts';
+import { ZONDER_DIENSTEN } from './pakket.ts';
 
 export interface OrderLine { id: string; n: number }
 

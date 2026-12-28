@@ -1,5 +1,5 @@
 /** Tekeningen bij AI van binnen, deel De juiste grootte vinden (17-21). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, goed, groot, kader, lijn, mens, pad, pijl, rij, rond, vak, type Art, net } from './teken-hulp';
+import { bij, fout, goed, groot, kader, lijn, mens, pad, pijl, rij, rond, vak, type Art, net } from './teken-hulp.ts';
 
 /** Twee staven naast elkaar: goed bij het oefenen en goed op de toets, op een schaal tot 100. */
 const paar = (x: number, oefen: number, toets: number): string => vak(x, 92 - oefen * 0.7, 18, oefen * 0.7) + vak(x + 21, 92 - toets * 0.7, 18, toets * 0.7, 'hot') + bij(x + 9, 88 - oefen * 0.7, String(oefen)) + bij(x + 30, 88 - toets * 0.7, String(toets));

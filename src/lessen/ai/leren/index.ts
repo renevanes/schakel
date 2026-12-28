@@ -1,8 +1,8 @@
 /* Hoe een netwerk leert: de lessen in volgorde. */
-import lerenVanVoorbeelden from './leren-van-voorbeelden';
-import eenLeerstapVanDichtbij from './een-leerstap-van-dichtbij';
-import lagenVanNeuronen from './lagen-van-neuronen';
-import eenNetwerkNarekenen from './een-netwerk-narekenen';
-import type { Les } from '../../les';
+import lerenVanVoorbeelden from './leren-van-voorbeelden.ts';
+import eenLeerstapVanDichtbij from './een-leerstap-van-dichtbij.ts';
+import lagenVanNeuronen from './lagen-van-neuronen.ts';
+import eenNetwerkNarekenen from './een-netwerk-narekenen.ts';
+import type { Les } from '../../les.ts';
 
 export const LESSEN: Les[] = [lerenVanVoorbeelden, eenLeerstapVanDichtbij, lagenVanNeuronen, eenNetwerkNarekenen];

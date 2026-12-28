@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { IMAGES, Runner, decodeProgram, emptyProgram, encodeProgram, glyph, isGlyph, isImage, screen, toPython, type Program } from '../src/code-core';
-import { CODE_CHAPTERS, CODE_LESSONS } from '../src/content/code-lessen';
+import { IMAGES, Runner, decodeProgram, emptyProgram, encodeProgram, glyph, isGlyph, isImage, screen, toPython, type Program } from '../src/code-core.ts';
+import { CODE_CHAPTERS, CODE_LESSONS } from '../src/content/code-lessen.ts';
 
 describe('het nagebootste bordje', () => {
   it('laat een plaatje zien bij start', () => {

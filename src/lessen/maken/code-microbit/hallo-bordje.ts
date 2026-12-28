@@ -1,6 +1,6 @@
-import { codeles } from '../../codeles';
-import { P, img } from './hulp';
-import { isImage, litCount } from '../../../code-core';
+import { codeles } from '../../codeles.ts';
+import { P, img } from './hulp.ts';
+import { isImage, litCount } from '../../../code-core.ts';
 
 export default codeles({
   slug: 'hallo-bordje', hoofdstuk: 'kennen',

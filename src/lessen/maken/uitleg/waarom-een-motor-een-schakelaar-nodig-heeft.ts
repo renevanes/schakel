@@ -1,4 +1,4 @@
-import { les } from '../../les';
+import { les } from '../../les.ts';
 
 export default les({
   slug: "maak-waarom-een-motor-een-schakelaar-nodig-heeft",

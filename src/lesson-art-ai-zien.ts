@@ -3,8 +3,8 @@
  * Modellen die zien en horen (content/ai-zien-lessen.ts) en Kleine modellen op je telefoon (content/ai-klein-lessen.ts):
  * één per uitlegkaart. Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { blad as doc, klein as label, L, padOpen as line, regels, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { blad as doc, klein as label, L, padOpen as line, regels, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 const model = (x: number, y: number, s = L('model', 'model')): string => box(x, y, 56, 44, 'chip') + tx(x + 28, y + 26, s, 'mid tiny chiptx');
 /** Een raster van n × n tegels; hot zijn de nummers die oplichten. */

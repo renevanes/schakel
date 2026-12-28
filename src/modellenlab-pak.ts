@@ -1,9 +1,9 @@
 /** Modellen uit het Modellenlab in- en uitpakken, voor de opslag en voor een link. Een gedeeld model zit helemaal in de link. */
-import { zuiverExtra, type Extra } from './modellenlab-basis';
-import { zuiverGetal, type Getal } from './modellenlab-core';
-import { zuiverNaam, type Naam } from './modellenlab-naam-core';
-import { zuiverPraat, type Praat } from './modellenlab-praat-core';
-import { zuiverSoort, type Soort } from './modellenlab-soort-core';
+import { zuiverExtra, type Extra } from './modellenlab-basis.ts';
+import { zuiverGetal, type Getal } from './modellenlab-core.ts';
+import { zuiverNaam, type Naam } from './modellenlab-naam-core.ts';
+import { zuiverPraat, type Praat } from './modellenlab-praat-core.ts';
+import { zuiverSoort, type Soort } from './modellenlab-soort-core.ts';
 
 export type LabProject = (Getal | Soort | Naam | Praat) & Extra;
 /** Kijkt een model na dat uit een link of uit de opslag komt. */

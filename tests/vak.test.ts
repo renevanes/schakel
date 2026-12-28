@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { VAK_CHAPTER_ID, VAK_LESSONS } from '../src/content/vak-lessen';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { bitsToCode, charge, flipflopsFor, halfTime, lockStep, rcOk, tau, traceOhm, traceOk, uartBytes, uartFrame, COUNTDOWN, MAJORITY, bandwidth, decode, encode, hcReads, memBytes, nandCmos, places, clockNs, divider, dividerOk, formula, gateCount, mhz, parallel, timingOk } from '../src/vak-core';
+import { VAK_CHAPTER_ID, VAK_LESSONS } from '../src/content/vak-lessen.ts';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { bitsToCode, charge, flipflopsFor, halfTime, lockStep, rcOk, tau, traceOhm, traceOk, uartBytes, uartFrame, COUNTDOWN, MAJORITY, bandwidth, decode, encode, hcReads, memBytes, nandCmos, places, clockNs, divider, dividerOk, formula, gateCount, mhz, parallel, timingOk } from '../src/vak-core.ts';
 
 describe('vakroute Computer bouwen', () => {
   it('heeft lessen met genoeg uitleg, een eigen proefje en vragen', () => {

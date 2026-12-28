@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { type State, type Leds } from '../src/core';
-import { highlightMotion, motionSnapshot } from '../src/learning-motion';
-import { lessonScene, sceneKind, sceneReading } from '../src/lesson-scenes';
-import { sceneExamples } from '../src/scene-examples';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { type State, type Leds } from '../src/core.ts';
+import { highlightMotion, motionSnapshot } from '../src/learning-motion.ts';
+import { lessonScene, sceneKind, sceneReading } from '../src/lesson-scenes.ts';
+import { sceneExamples } from '../src/scene-examples.ts';
 
 const lesson = (slug: string) => nl.lessons.find(l => l.slug === slug)!;
 const run = (slug: string) => {

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { Runner, emptyProgram, toPython, type Program } from '../src/code-core';
-import { PICO_CHAPTERS, PICO_LESSONS } from '../src/content/pico-lessen';
-import { PATHS, findCodeLesson, pathItems } from '../src/paths';
-import { nl } from '../src/content/nl';
-import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+import { Runner, emptyProgram, toPython, type Program } from '../src/code-core.ts';
+import { PICO_CHAPTERS, PICO_LESSONS } from '../src/content/pico-lessen.ts';
+import { PATHS, findCodeLesson, pathItems } from '../src/paths.ts';
+import { nl } from '../src/content/nl.ts';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal.ts';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 const lesson = (slug: string) => PICO_LESSONS.find((l) => l.slug === slug)!;

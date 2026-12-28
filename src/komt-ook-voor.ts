@@ -2,9 +2,9 @@
  * Komt ook voor in (plan invalshoeken, keuze Rene 17 dec 2026): op het lesvoorblad de routes waarin deze les ook staat,
  * met het hoofdstuk van de route. Tik je erop, dan open je dat hoofdstuk van de route; je voortgang telt daar meteen mee.
  */
-import { t, w as wd } from './i18n';
-import { icon as btnIcon } from './icons';
-import { routeContext, routesWith } from './paths';
+import { t, w as wd } from './i18n.ts';
+import { icon as btnIcon } from './icons.ts';
+import { routeContext, routesWith } from './paths.ts';
 
 
 export function alsoInNote(slug: string): string {

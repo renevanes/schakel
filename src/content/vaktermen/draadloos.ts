@@ -2,7 +2,7 @@
  * Vaktermen uit Netwerk deel 9, de vakroute draadloos (18 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const DRAADLOOS_VAKTERMEN: Record<string, Vakterm> = {
   wifikanaal: { nl: ['Wifi-kanaal', 'strookje van de band', 'Een genummerd strookje frequenties waarop een wifi-router zendt. Routers op hetzelfde kanaal zenden om de beurt.', 'Op 2,4 GHz ligt het midden van kanaal k op 2407 + 5 × k megahertz, maar een signaal is 20 megahertz breed. Daarom overlappen kanalen die minder dan 5 nummers uit elkaar liggen; 1, 6 en 11 storen elkaar niet.'], w: { nl: ['wifi-kanaal', 'wifi-kanalen'], en: ['wifi channel', 'wifi channels'] } },

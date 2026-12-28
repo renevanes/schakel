@@ -2,8 +2,8 @@
  * Tekeningen bij de uitleglessen van Zelf apparaten maken (content/maken-uitleg-lessen.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { klein as label, L, pad as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { klein as label, L, pad as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 /** Een bordje met een raster van 5 × 5 lampjes; aan bevat de nummers (0..24) die branden. */
 const bordje = (x: number, y: number, aan: number[] = [], s = 1): string => box(x, y, 70 * s, 56 * s, 'chip') +

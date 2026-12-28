@@ -1,8 +1,8 @@
 /** Lestekeningen bij de eerste delen van Hoe AI werkt en het verhaal vooraf. */
-import { lamp, termSvg, turns, tx, wire } from './term-art';
-import { lang } from './i18n';
-import { L, type Art } from './teken-hulp';
-import { bubble, codeLines, layers, phone } from './lesson-art-hulp';
+import { lamp, termSvg, turns, tx, wire } from './term-art.ts';
+import { lang } from './i18n.ts';
+import { L, type Art } from './teken-hulp.ts';
+import { bubble, codeLines, layers, phone } from './lesson-art-hulp.ts';
 
 const animal = (x: number, y: number, r = 16, dog = false, tilt = 0): string => '<g transform="rotate(' + tilt + ' ' + x + ' ' + y + ')">' +
   (dog ? '<ellipse cx="' + (x - r) + '" cy="' + (y - r * 0.2) + '" rx="' + r * 0.35 + '" ry="' + r * 0.7 + '" class="case"/><ellipse cx="' + (x + r) + '" cy="' + (y - r * 0.2) + '" rx="' + r * 0.35 + '" ry="' + r * 0.7 + '" class="case"/>'

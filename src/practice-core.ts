@@ -1,4 +1,4 @@
-import type { Content, Lesson } from './content/types';
+import type { Content, Lesson } from './content/types.ts';
 
 export interface PracticeMark { day: number; correct: boolean; due: number; streak: number; lastWin?: number }
 export type PracticeLog = Record<string, PracticeMark>;

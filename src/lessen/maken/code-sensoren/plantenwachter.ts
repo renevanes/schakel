@@ -1,6 +1,6 @@
-import { codeles } from '../../codeles';
-import { KIT_PLANT, P, lessThan, lv } from './hulp';
-import { isImage } from '../../../code-core';
+import { codeles } from '../../codeles.ts';
+import { KIT_PLANT, P, lessThan, lv } from './hulp.ts';
+import { isImage } from '../../../code-core.ts';
 
 export default codeles({
   slug: 'plantenwachter', hoofdstuk: 'plant', kit: KIT_PLANT, invoer: [],

@@ -1,6 +1,6 @@
-import { bouwles } from '../../bouwles';
-import { CHIP, DIGITS, PWR, R, SEG, SEGMENTS, TG, W, num, type State } from '../../../core';
-import { HELP_POWER, POWER, VOEDING, voedingHulp } from './hulp';
+import { bouwles } from '../../bouwles.ts';
+import { CHIP, DIGITS, PWR, R, SEG, SEGMENTS, TG, W, num, type State } from '../../../core.ts';
+import { HELP_POWER, POWER, VOEDING, voedingHulp } from './hulp.ts';
 
 export default bouwles({
   /** Vast nummer: het adres #les-21 en opgeslagen voortgang hangen eraan. */

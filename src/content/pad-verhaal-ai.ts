@@ -3,13 +3,13 @@
  * Elk drie korte kijklessen zonder spullen over het grote idee van het pad. Staan in PAD_VERHALEN (pad-verhaal.ts).
  * Teksten staan als [Nederlands, Engels]; levels: bouwer = Met vakwoorden, maker = Technisch.
  */
-import { naarKijkles } from '../lessen/les';
-import { LESSEN as VERHAAL_BINNEN } from '../lessen/ai/verhaal-binnen';
-import { LESSEN as VERHAAL_BOUWEN } from '../lessen/ai/verhaal-bouwen';
-import { LESSEN as VERHAAL_GEBRUIKEN } from '../lessen/ai/verhaal-gebruiken';
-import { LESSEN as VERHAAL_WERELD } from '../lessen/ai/verhaal-wereld';
-import { LESSEN as VERHAAL_WERK } from '../lessen/ai/verhaal-werk';
-import type { PadVerhaal } from './pad-verhaal';
+import { naarKijkles } from '../lessen/les.ts';
+import { LESSEN as VERHAAL_BINNEN } from '../lessen/ai/verhaal-binnen/index.ts';
+import { LESSEN as VERHAAL_BOUWEN } from '../lessen/ai/verhaal-bouwen/index.ts';
+import { LESSEN as VERHAAL_GEBRUIKEN } from '../lessen/ai/verhaal-gebruiken/index.ts';
+import { LESSEN as VERHAAL_WERELD } from '../lessen/ai/verhaal-wereld/index.ts';
+import { LESSEN as VERHAAL_WERK } from '../lessen/ai/verhaal-werk/index.ts';
+import type { PadVerhaal } from './pad-verhaal.ts';
 
 export const AI_BINNEN_VERHAAL: PadVerhaal = {
   pad: 'ai-binnen', id: 47, titel: ['Wat er in een model zit', 'What is inside a model'],

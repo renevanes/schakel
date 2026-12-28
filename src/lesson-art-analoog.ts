@@ -2,8 +2,8 @@
  * Tekeningen bij Computer bouwen, deel Analoge elektronica (content/analoog-lessen.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { klein as label, L, padOpen as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { klein as label, L, padOpen as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 /** Een golf van n perioden over breedte b, amplitude a, rond hoogte y. */
 const golf = (x: number, y: number, b: number, a: number, n = 2, cls = 'sig'): string => {

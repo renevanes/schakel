@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { Runner, emptyProgram } from '../src/code-core';
-import { CHALLENGES, challengeOfMonth } from '../src/content/uitdagingen';
-import { robotWorld, ROBOT_WORLDS } from '../src/content/robot-lessen';
+import { Runner, emptyProgram } from '../src/code-core.ts';
+import { CHALLENGES, challengeOfMonth } from '../src/content/uitdagingen.ts';
+import { robotWorld, ROBOT_WORLDS } from '../src/content/robot-lessen.ts';
 
 describe('de uitdaging van de maand', () => {
   it('heeft voor elke maand precies één uitdaging', () => {

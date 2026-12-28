@@ -3,9 +3,9 @@
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120): letters in vakjes, bits, sloten,
  * sleutels en blokken.
  */
-import { tx } from './term-art';
-import { lang } from './i18n';
-import { hangslot as lock, L, oog as eye, pad as line, poppetjeNaam as person, scherm as screen, server, streep as arrow, vakRond as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { lang } from './i18n.ts';
+import { hangslot as lock, L, oog as eye, pad as line, poppetjeNaam as person, scherm as screen, server, streep as arrow, vakRond as box, type Art } from './teken-hulp.ts';
 
 /** Een rij letters of cijfers in vakjes; hot zet een vakje in de kleur van iets dat opvalt. */
 const cells = (x: number, y: number, s: string, size = 16, hot: number[] = [], cls = 'paper'): string => [...s].map((c, i) =>

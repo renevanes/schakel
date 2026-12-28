@@ -54,7 +54,7 @@ const schrijf = (bestanden) => {
 /* Bij een eerste keer bestaan de lijsten nog niet, maar de bronnen van fase 2 en 3 importeren ze wel. Een lege lijst is
    dan genoeg: de bouwlessen en de begrippen worden uit de lessen zelf gemaakt, niet uit de lijsten. */
 const LEEG = {
-  'src/content/bouw-index.gen.ts': "import type { BouwInfo } from './bouw';\nexport const BOUW_INDEX: BouwInfo[] = [];\n",
+  'src/content/bouw-index.gen.ts': "import type { BouwInfo } from './bouw.ts';\nexport const BOUW_INDEX: BouwInfo[] = [];\n",
   'src/content/kijk-begrippen.gen.ts': 'export const KIJK_TERMS: Record<string, string[]> = {};\n',
 };
 for (const [f, inhoud] of Object.entries(LEEG)) if (!existsSync(f)) writeFileSync(f, inhoud);

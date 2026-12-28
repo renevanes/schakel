@@ -4,7 +4,7 @@
  * Je netwerk thuis (13-12): de router, adressen in huis, wifi in elke kamer, een gastnetwerk en zoeken als het niet werkt.
  * De lessen horen bij NET_LESSONS (zelfde lesscherm); de proefjes staan in netwerk.ts, de tekeningen in lesson-art-web.ts.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 type Row = { what: Words; yes: boolean };
 

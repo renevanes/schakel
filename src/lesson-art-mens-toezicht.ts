@@ -2,8 +2,8 @@
  * Tekeningen bij Waarom een mens het laatste woord houdt (content/ai-mens-toezicht.ts): één per uitlegkaart.
  * viewBox 240 × 120, in de stijl van de andere lestekeningen.
  */
-import { tx } from './term-art';
-import { L, lijnVlak as line, poppetje as person, streep as arrow, vakPapier as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { L, lijnVlak as line, poppetje as person, streep as arrow, vakPapier as box, type Art } from './teken-hulp.ts';
 
 const ai = (x: number, y: number): string => box(x, y, 40, 34, 'chip') + tx(x + 20, y + 21, 'AI', 'mid small chiptx');
 const page = (x: number, y: number, w = 40, h = 50, rows = 4): string => box(x, y, w, h) + Array.from({ length: rows }, (_, i) => line(x + 6, y + 12 + i * 9, w - 12 - (i % 2) * 8)).join('');

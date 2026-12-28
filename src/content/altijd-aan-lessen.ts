@@ -3,7 +3,7 @@
  * Hoe een datacenter blijft werken als er iets kapotgaat, en hoe het werk over veel servers en plekken verdeeld wordt.
  * De proefjes staan in netwerk.ts, de rekenregels in netwerk-core.ts. Teksten als [Nederlands, Engels].
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Dubbel bewaren: twee schijven met gegevens en een controleschijf. In elke ronde is één schijf kapot (0, 1 of 2 = de controleschijf). */

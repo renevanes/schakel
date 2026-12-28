@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { theoryModules } from '../src/content/theorie';
-import { didYouMean, search, searchIndexOf, searchItems, snippet } from '../src/begrippen-core';
-import { libraryBase } from '../src/bibliotheek-index';
-import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen';
-import { lang } from '../src/i18n';
-import { buildSearchIndex, editDistance, highlight, matchWord, searchIndex, stems, suggestQuery, tokenize } from '../src/zoek-core';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { theoryModules } from '../src/content/theorie.ts';
+import { didYouMean, search, searchIndexOf, searchItems, snippet } from '../src/begrippen-core.ts';
+import { libraryBase } from '../src/bibliotheek-index.ts';
+import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen.ts';
+import { lang } from '../src/i18n.ts';
+import { buildSearchIndex, editDistance, highlight, matchWord, searchIndex, stems, suggestQuery, tokenize } from '../src/zoek-core.ts';
 
 const items = searchItems(nl, theoryModules(), 'nl', libraryBase(nl), KIJK_TERMS);
 const enItems = searchItems(en, theoryModules(), 'en', libraryBase(en), KIJK_TERMS);

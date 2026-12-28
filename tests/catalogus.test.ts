@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { catalogus, dateText } from '../src/content/catalogus';
-import { nl } from '../src/content/nl';
+import { catalogus, dateText } from '../src/content/catalogus.ts';
+import { nl } from '../src/content/nl.ts';
 
 const today = new Date().toISOString().slice(0, 10);
 const offers = Object.entries(catalogus.onderdelen).flatMap(([id, c]) => c.aanbod.map((a) => ({ id, ...a })));

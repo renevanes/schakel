@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { realWorld } from '../src/content/echt';
-import { REAL_ICONS } from '../src/real-world';
-import { ioRows, predictRows, stops, storyRows } from '../src/visuals-core';
+import { nl } from '../src/content/nl.ts';
+import { realWorld } from '../src/content/echt.ts';
+import { REAL_ICONS } from '../src/real-world.ts';
+import { ioRows, predictRows, stops, storyRows } from '../src/visuals-core.ts';
 
 const les = (slug: string) => nl.lessons.find((l) => l.slug === slug)!;
 

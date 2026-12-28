@@ -2,7 +2,7 @@
  * Vaktermen uit het pad Beveiliging, deel Certificaten en het slotje.
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const CERTIFICAAT_VAKTERMEN: Record<string, Vakterm> = {
   x509: { nl: ["X.509 (opbouw van een certificaat)", "de vaste vorm van een certificaat", "De afspraak die vastlegt hoe een certificaat is opgebouwd: onderwerp, uitgever, geldigheid, openbare sleutel, uitbreidingen en handtekening.", "Een X.509-certificaat is in ASN.1 beschreven en met DER als bytes opgeschreven. Als tekstbestand staat het vaak in base64 tussen BEGIN CERTIFICATE-regels; dat heet PEM."], w: { nl: ["X.509", "ASN.1", "DER", "PEM", "tbsCertificate"], en: ["X.509", "ASN.1", "DER", "PEM", "tbsCertificate"] } },

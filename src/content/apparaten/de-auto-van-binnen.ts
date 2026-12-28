@@ -3,7 +3,7 @@
  * gordel en airbag, radar en camera’s, en het netwerk in je auto. De lessen staan in src/lessen/apparaten/auto/,
  * de proefjes in apparaten.ts, de tekeningen in lesson-art-auto.ts. De elektrische auto staat in het pad Energie en elektriciteit.
  */
-import type { Words } from '../pc-lessen';
+import type { Words } from '../pc-lessen.ts';
 
 /** De verbrandingsmotor: vier stappen en de volgende ronde. */
 export const VIERTAKT: Words[] = [

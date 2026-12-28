@@ -6,25 +6,25 @@
  * Bij het openen laadt niets extra: de lijst komt uit bibliotheek-index.ts, de tekeningen via loadLessonArt (eerst een leeg vakje).
  * Pas als iemand zoekt, laadt de zoeklijst van de zoekknop erbij, zodat je ook in gewone taal en op begrip vindt.
  */
-import { C, loadBouwLessen, store, view } from './shared';
-import { lang, t } from './i18n';
-import { icon as btnIcon } from './icons';
-import { tipAttrs } from './tips';
-import { ONDERWERPEN } from './content/onderwerpen';
-import { BEROEPEN } from './content/beroepen';
-import { DUREN, LESVORMEN, NIVEAUS, SCHAKEL, beroepText, libraryBase, onderwerpText, registerLibItems, type LibItem } from './bibliotheek-index';
-import { bibItems } from './bibliotheek-bron';
-import { DIMS, countLib, emptyFilters, filterLib, hasFilters, libHash, parseLibHash, presentValues, type Dim, type LibState, type LibTab } from './bibliotheek-filter';
-import { zoekLessen } from './begrippen';
-import { MAIN_ROUTES, itemThumb, pathCard, pathNowCard, statusChip } from './pages';
-import { routeCard } from './route-page';
-import { onderwerpKaarten } from './onderwerp-page';
-import { PATHS } from './paths';
-import { LEER_ROUTES } from './content/leerroutes';
-import { beeldKaart, beeldLijst } from './beeld-kaart';
-import { blader } from './blader';
+import { C, loadBouwLessen, store, view } from './shared.ts';
+import { lang, t } from './i18n.ts';
+import { icon as btnIcon } from './icons.ts';
+import { tipAttrs } from './tips.ts';
+import { ONDERWERPEN } from './content/onderwerpen.ts';
+import { BEROEPEN } from './content/beroepen.ts';
+import { DUREN, LESVORMEN, NIVEAUS, SCHAKEL, beroepText, libraryBase, onderwerpText, registerLibItems, type LibItem } from './bibliotheek-index.ts';
+import { bibItems } from './bibliotheek-bron.ts';
+import { DIMS, countLib, emptyFilters, filterLib, hasFilters, libHash, parseLibHash, presentValues, type Dim, type LibState, type LibTab } from './bibliotheek-filter.ts';
+import { zoekLessen } from './begrippen.ts';
+import { MAIN_ROUTES, itemThumb, pathCard, pathNowCard, statusChip } from './pages.ts';
+import { routeCard } from './route-page.ts';
+import { onderwerpKaarten } from './onderwerp-page.ts';
+import { PATHS } from './paths.ts';
+import { LEER_ROUTES } from './content/leerroutes.ts';
+import { beeldKaart, beeldLijst } from './beeld-kaart.ts';
+import { blader } from './blader.ts';
 import './bibliotheek.css';
-import { esc } from './html';
+import { esc } from './html.ts';
 
 /* De ingestuurde lessen uit bibliotheek/<maker>/ (docs/insturen.md) staan achter de lessen van de paden. */
 registerLibItems(bibItems());

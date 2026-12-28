@@ -2,16 +2,16 @@
  * Tekeningen bij de kaarten waarmee lessen zijn uitgebreid (wens Rene, 20 dec 2026: meer stappen en uitgebreidere tekst).
  * Ze komen achter de tekeningen die de les al had, net als de kaarten zelf. Zelfgetekende SVG, viewBox 240 × 120.
  */
-import { L, arrow, bars, bit, box, dot, line, rek, tag, wave, type Art } from './lesson-art-uitbreiding-hulp';
-import { tx } from './term-art';
-import { UITBREIDING_BEVEILIGING } from './lesson-art-uitbreiding-beveiliging';
-import { UITBREIDING_APPARATEN } from './lesson-art-uitbreiding-apparaten';
-import { UITBREIDING_NETWERK } from './lesson-art-uitbreiding-netwerk';
-import { UITBREIDING_PC } from './lesson-art-uitbreiding-pc';
-import { UITBREIDING_MAKEN } from './lesson-art-uitbreiding-maken';
-import { UITBREIDING_RUIMTE } from './lesson-art-uitbreiding-ruimte';
-import { UITBREIDING_ENERGIE } from './lesson-art-uitbreiding-energie';
-import { UITBREIDING_WISKUNDE } from './lesson-art-uitbreiding-wiskunde';
+import { L, arrow, bars, bit, box, dot, line, rek, tag, wave, type Art } from './lesson-art-uitbreiding-hulp.ts';
+import { tx } from './term-art.ts';
+import { UITBREIDING_BEVEILIGING } from './lesson-art-uitbreiding-beveiliging.ts';
+import { UITBREIDING_APPARATEN } from './lesson-art-uitbreiding-apparaten.ts';
+import { UITBREIDING_NETWERK } from './lesson-art-uitbreiding-netwerk.ts';
+import { UITBREIDING_PC } from './lesson-art-uitbreiding-pc.ts';
+import { UITBREIDING_MAKEN } from './lesson-art-uitbreiding-maken.ts';
+import { UITBREIDING_RUIMTE } from './lesson-art-uitbreiding-ruimte.ts';
+import { UITBREIDING_ENERGIE } from './lesson-art-uitbreiding-energie.ts';
+import { UITBREIDING_WISKUNDE } from './lesson-art-uitbreiding-wiskunde.ts';
 const EERSTE: Record<string, Art[]> = {
   'app-stappenmotor-en-servo': [
     [['Eén rondje schuift de kop 40 mm: 200 stappen van 0,2 mm.', 'One turn moves the head 40 mm: 200 steps of 0.2 mm.'],

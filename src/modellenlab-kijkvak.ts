@@ -2,12 +2,12 @@
  * Het Modellenlab: het vak waarin je een netwerk bekijkt, plat of in 3D, met gereedschap om in te zoomen, te draaien, te schuiven
  * en het voorbeeld laag voor laag te volgen. Wat er te zien is, geeft de aanroeper mee.
  */
-import { t } from './i18n';
-import { icon } from './icons';
-import { chip, chips } from './modellenlab-gemeen';
-import type { Net3D } from './net3d';
-import type { Beeld3 } from './net3d-core';
-import { tipAttrs } from './tips';
+import { t } from './i18n.ts';
+import { icon } from './icons.ts';
+import { chip, chips } from './modellenlab-gemeen.ts';
+import type { Net3D } from './net3d.ts';
+import type { Beeld3 } from './net3d-core.ts';
+import { tipAttrs } from './tips.ts';
 
 export interface Kijk { plat: (el: HTMLElement) => void; beeld: () => Beeld3; kies: (sleutel: string) => void; drie?: boolean }
 /** Op een telefoon staan deze knoppen alleen op het grote scherm: anders duwen ze het netwerk uit beeld. */
@@ -38,7 +38,7 @@ export function kijkvak(o: Kijk): { el: HTMLElement; teken: () => void } {
     if (stage && !stage.weg) { if (!stage.el.isConnected || stage.el.parentElement !== toon) toon.replaceChildren(stage.el); stage.toon(beeld()); return; }
     if (laadt) return;
     laadt = true; toon.innerHTML = '<p class="note">' + t('Het 3D-beeld laadt.') + '</p>';
-    import('./net3d').then(({ Net3D }) => {
+    import('./net3d.ts').then(({ Net3D }) => {
       laadt = false;
       if (!drie) return;
       stage = new Net3D(o.kies); toon.replaceChildren(stage.el); stage.toon(beeld()); tools();

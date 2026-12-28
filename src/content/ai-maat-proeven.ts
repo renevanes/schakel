@@ -1,5 +1,5 @@
 /** Proefjes bij De juiste grootte vinden (17-21). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const AI_MAAT_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'ai-maat-stap-voor-stap-p': { soort: 'volgorde', stappen: [

@@ -2,7 +2,7 @@
  * Vaktermen uit Van computer tot software, deel Besturingssysteem van binnen (plan verdieping, 18 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const OS_VAKTERMEN: Record<string, Vakterm> = {
   systeemaanroep: { nl: ['Systeemaanroep', 'vraag aan het besturingssysteem', 'Een app die iets buiten zijn eigen geheugen nodig heeft, zoals een bestand of het netwerk, vraagt het besturingssysteem. Dat kijkt of het mag en doet het werk.', 'Een speciale opdracht (syscall, svc) laat de processor naar de beschermde stand springen, op een vaste ingang. Linux heeft er zo’n 350, zoals read, write en open.'], w: { nl: ['systeemaanroep', 'systeemaanroepen'], en: ['system call', 'system calls'] } },

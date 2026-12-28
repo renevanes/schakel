@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { symbol, icon } from '../src/icons';
-import { tx } from '../src/term-art';
-import { lessonBadges, STAMP_ICONS } from '../src/stempels';
-import { nl as C } from '../src/content/nl';
+import { symbol, icon } from '../src/icons.ts';
+import { tx } from '../src/term-art.ts';
+import { lessonBadges, STAMP_ICONS } from '../src/stempels.ts';
+import { nl as C } from '../src/content/nl.ts';
 
 /*
  * Geen emoji op de site (14 dec 2026). Rene vindt 🎯, 💡, 🔥 en dergelijke "te standaard AI".

@@ -4,9 +4,9 @@
  * kijkt hem na. Lezen gaat per bestand en per regel, zodat elke melding zegt waar iets staat.
  * Geen DOM en geen bestandssysteem: de bestanden komen binnen als { pad: inhoud }.
  */
-import type { Kaart } from '../lessen/les';
-import type { PcQuestion, Words } from '../content/pc-lessen';
-import type { Point } from '../content/kernpunten';
+import type { Kaart } from '../lessen/les.ts';
+import type { PcQuestion, Words } from '../content/pc-lessen.ts';
+import type { Point } from '../content/kernpunten.ts';
 
 export type Ernst = 'fout' | 'let op';
 /** Een melding van het lezen of de controle: wat er mis is, in welk bestand en op welke regel. */

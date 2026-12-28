@@ -2,10 +2,10 @@
  * Het Modellenlab: meten met een bordje. Welke sensoren er zijn, het programma dat het bordje draait, en hoe een
  * meting een voorbeeld wordt. Het scherm staat in modellenlab-meet.ts, de verbinding in board-serial.ts.
  */
-import type { BoardKind } from './board-serial';
-import { MAX_GETAL, gem, type Twee } from './modellenlab-basis';
-import { MAX_RIJEN, uitkomst, type Getal } from './modellenlab-core';
-import { MAX_STIPPEN, kans, netVan, type Soort } from './modellenlab-soort-core';
+import type { BoardKind } from './board-serial.ts';
+import { MAX_GETAL, gem, type Twee } from './modellenlab-basis.ts';
+import { MAX_RIJEN, uitkomst, type Getal } from './modellenlab-core.ts';
+import { MAX_STIPPEN, kans, netVan, type Soort } from './modellenlab-soort-core.ts';
 
 /** nep: een nagebootst bordje met schuiven, voor wie geen bordje heeft. */
 export type Bord = BoardKind | 'nep';

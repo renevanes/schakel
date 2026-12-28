@@ -2,15 +2,15 @@
  * Het verhaal: de proefjes van het eerste deel van Computer bouwen (#verhaal-*).
  * Het lesscherm zelf is renderKijkLesson uit pc.ts. Teksten staan in content/verhaal-lessen.ts.
  */
-import { LETTERS_MIN, TIJDLIJN, VERHAAL_CHAPTER, VERHAAL_LESSONS, bitsOf, codeOf } from './content/verhaal-lessen';
-import { PAD_VERHALEN, beweging, padVerhaalChapter, padVerhaalOf, type Proef, type Wiel } from './content/pad-verhaal';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { sorteer, volgorde } from './proef-spel';
+import { LETTERS_MIN, TIJDLIJN, VERHAAL_CHAPTER, VERHAAL_LESSONS, bitsOf, codeOf } from './content/verhaal-lessen.ts';
+import { PAD_VERHALEN, beweging, padVerhaalChapter, padVerhaalOf, type Proef, type Wiel } from './content/pad-verhaal.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
+import { sorteer, volgorde } from './proef-spel.ts';
 export { volgorde };
-import { icon } from './icons';
-import { t, w } from './i18n';
+import { icon } from './icons.ts';
+import { t, w } from './i18n.ts';
 import './verhaal.css';
-import { esc } from './html';
+import { esc } from './html.ts';
 
 
 const lights = (bits: number[]): string => '<span class="vh-bits" aria-hidden="true">' + bits.map((b) => '<i' + (b ? ' class="on"' : '') + '></i>').join('') + '</span>';

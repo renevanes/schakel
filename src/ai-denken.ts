@@ -1,12 +1,12 @@
 /** Proefjes bij Onder de motorkap, delen Nadenken voor je antwoordt (17-12), Een agent en zijn harnas (17-13), Modellen die zien en horen (17-14) en Kleine modellen op je telefoon (17-15), en bij twee Kern-lessen in AI om je heen. De lessen staan in content/ai-denken-lessen.ts en content/ai-harnas-lessen.ts. */
-import { DENK_RIJEN, HARDOP_START, HARDOP_STAPPEN, MEELEES_RIJEN, NAKIJK_RIJEN, STEM_KEUZES, STEM_RONDES } from './content/ai-denken-lessen';
-import { GEHEUGEN_LABELS, GEHEUGEN_RIJEN, HARNAS_LABELS, HARNAS_RIJEN, SAMEN_START, SAMEN_STAPPEN, STEKKER_START, STEKKER_STAPPEN, VEILIG_LABELS, VEILIG_RIJEN, VENSTER_KEUZES, VENSTER_RONDES } from './content/ai-harnas-lessen';
-import { KERN_DENK_RIJEN, KERN_HARNAS_LABELS, KERN_HARNAS_RIJEN } from './content/ai-denken-kern';
-import { DELEN_RIJEN, FILM_KEUZES, FILM_RONDES, MIS_RIJEN, STEM_START, STEM_STAPPEN as STEM_ZIEN_STAPPEN, TEGEL_KEUZES, TEGEL_RONDES } from './content/ai-zien-lessen';
-import { ACCU_KEUZES, ACCU_RONDES, REDEN_LABELS, REDEN_RIJEN, REKENAAR_LABELS, REKENAAR_RIJEN, SAMEN_KLEIN_START, SAMEN_KLEIN_STAPPEN, SNEL_KEUZES, SNEL_RONDES } from './content/ai-klein-lessen';
-import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { lang, t, w } from './i18n';
-import type { Widget } from './pc';
+import { DENK_RIJEN, HARDOP_START, HARDOP_STAPPEN, MEELEES_RIJEN, NAKIJK_RIJEN, STEM_KEUZES, STEM_RONDES } from './content/ai-denken-lessen.ts';
+import { GEHEUGEN_LABELS, GEHEUGEN_RIJEN, HARNAS_LABELS, HARNAS_RIJEN, SAMEN_START, SAMEN_STAPPEN, STEKKER_START, STEKKER_STAPPEN, VEILIG_LABELS, VEILIG_RIJEN, VENSTER_KEUZES, VENSTER_RONDES } from './content/ai-harnas-lessen.ts';
+import { KERN_DENK_RIJEN, KERN_HARNAS_LABELS, KERN_HARNAS_RIJEN } from './content/ai-denken-kern.ts';
+import { DELEN_RIJEN, FILM_KEUZES, FILM_RONDES, MIS_RIJEN, STEM_START, STEM_STAPPEN as STEM_ZIEN_STAPPEN, TEGEL_KEUZES, TEGEL_RONDES } from './content/ai-zien-lessen.ts';
+import { ACCU_KEUZES, ACCU_RONDES, REDEN_LABELS, REDEN_RIJEN, REKENAAR_LABELS, REKENAAR_RIJEN, SAMEN_KLEIN_START, SAMEN_KLEIN_STAPPEN, SNEL_KEUZES, SNEL_RONDES } from './content/ai-klein-lessen.ts';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { lang, t, w } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 const getal = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
 

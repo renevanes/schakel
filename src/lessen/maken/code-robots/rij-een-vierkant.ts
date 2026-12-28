@@ -1,5 +1,5 @@
-import { codeles } from '../../codeles';
-import { P, drive, near, room } from './hulp';
+import { codeles } from '../../codeles.ts';
+import { P, drive, near, room } from './hulp.ts';
 
 export default codeles({
   slug: 'rij-een-vierkant', hoofdstuk: 'bochten', pad: 'robots',

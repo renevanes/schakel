@@ -1,6 +1,6 @@
-import { codeles } from '../../codeles';
-import { KIT_SERVO, P, lv } from './hulp';
-import { isImage } from '../../../code-core';
+import { codeles } from '../../codeles.ts';
+import { KIT_SERVO, P, lv } from './hulp.ts';
+import { isImage } from '../../../code-core.ts';
 
 export default codeles({
   slug: 'slagboom', hoofdstuk: 'schakelen', kit: KIT_SERVO, invoer: ['A', 'B'],

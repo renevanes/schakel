@@ -2,9 +2,9 @@
  * Tekeningen van apparaten uit het dagelijks leven, voor het kaartje In het echt.
  * Eenvoudige lijntekeningen in de kleuren van Schakel; het lichtje (class="glow") laat zien wat jouw schakeling doet.
  */
-import { realWorld } from './content/echt';
-import type { Lesson } from './content/types';
-import { lang, t } from './i18n';
+import { realWorld } from './content/echt.ts';
+import type { Lesson } from './content/types.ts';
+import { lang, t } from './i18n.ts';
 
 const D: Record<string, string> = {
   pcb: '<rect x="6" y="10" width="36" height="28" rx="3" class="fill"/><path d="M12 18h10v8h8M12 32h6v-6M36 16v8h-6M36 32h-8"/><rect x="20" y="14" width="8" height="6" class="dark"/><circle cx="12" cy="18" r="2" class="glow"/><circle cx="36" cy="32" r="2"/>',

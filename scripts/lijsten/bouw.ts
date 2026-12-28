@@ -1,8 +1,8 @@
 /** Maakt src/content/bouw-index.gen.ts: de lijst van alle bouwlessen zonder hun schakeling, stappen en uitleg. Staat niet in git. */
-import { bouwNl } from '../../src/content/nl-bouw';
-import { bouwEn } from '../../src/content/en-bouw';
-import { rekenArtId } from '../../src/item-art';
-import type { BouwInfo } from '../../src/content/bouw';
+import { bouwNl } from '../../src/content/nl-bouw.ts';
+import { bouwEn } from '../../src/content/en-bouw.ts';
+import { rekenArtId } from '../../src/item-art.ts';
+import type { BouwInfo } from '../../src/content/bouw.ts';
 
 export const FILE = 'src/content/bouw-index.gen.ts';
 
@@ -19,7 +19,7 @@ export function make(): string {
     };
   });
   return '/* Gemaakt door scripts/lijsten.mjs (npm run lijsten). Staat niet in git; niet met de hand aanpassen. */\n' +
-    "import type { BouwInfo } from './bouw';\n" +
+    "import type { BouwInfo } from './bouw.ts';\n" +
     'export const BOUW_INDEX: BouwInfo[] = ' + JSON.stringify(list) + ';\n';
 }
 

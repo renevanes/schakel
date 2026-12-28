@@ -1,6 +1,6 @@
-import { codeles } from '../../codeles';
-import { P, SLEEPER, blinks, light, lv, on, sleep, wait } from './hulp';
-import { averageMa } from '../../../code-core';
+import { codeles } from '../../codeles.ts';
+import { P, SLEEPER, blinks, light, lv, on, sleep, wait } from './hulp.ts';
+import { averageMa } from '../../../code-core.ts';
 
 export default codeles({
   slug: 'zuinig-meten-esp32', hoofdstuk: 'meten', kit: SLEEPER, invoer: [],

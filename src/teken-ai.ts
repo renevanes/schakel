@@ -2,8 +2,8 @@
  * Symbolen voor de tekeningen van de AI-hoofdstukken (lesson-art-ai-*-meer.ts en verwanten): ballonnen van jij en de
  * chatbot, een telefoon, een slot, een klok en meer (viewBox 240 × 120). Algemene vormen staan in teken-hulp.ts.
  */
-import { tx } from './term-art';
-import { lijnDun as line, pad, vakCode as box } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { lijnDun as line, pad, vakCode as box } from './teken-hulp.ts';
 
 /** Een vakje met tekst erin. */
 export const label = (x: number, y: number, w: number, h: number, s: string, cls = 'part'): string => box(x, y, w, h, cls) + tx(x + w / 2, y + h / 2 + 4, s, cls === 'chip' ? 'mid tiny chiptx' : 'mid tiny');

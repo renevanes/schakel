@@ -3,11 +3,11 @@
  * Zelfde vorm als de programmeerlessen; elke les heeft een speelveld (world). Afmetingen in centimeters.
  * Geen van deze lessen is al met een echte robotauto nagebouwd; dat staat ook in de les.
  */
-import { box, type World } from '../code-core';
-import type { CodeChapterDef, CodeLessonDef } from './code-lessen';
-import { naarCodeles } from '../lessen/codeles';
-import { LESSEN } from '../lessen/maken/code-robots';
-import { CORNER_TRACK, LINE_TRACK, NOT_BUILT, room } from '../lessen/maken/code-robots/hulp';
+import { box, type World } from '../code-core.ts';
+import type { CodeChapterDef, CodeLessonDef } from './code-lessen.ts';
+import { naarCodeles } from '../lessen/codeles.ts';
+import { LESSEN } from '../lessen/maken/code-robots/index.ts';
+import { CORNER_TRACK, LINE_TRACK, NOT_BUILT, room } from '../lessen/maken/code-robots/hulp.ts';
 
 
 export const ROBOT_CHAPTERS: CodeChapterDef[] = [

@@ -1,8 +1,8 @@
-import type { Lesson } from './content/types';
-import type { Proef } from './content/proberen';
-import { t, w as word } from './i18n';
-import { icon } from './icons';
-import { proefCheck } from './proberen-core';
+import type { Lesson } from './content/types.ts';
+import type { Proef } from './content/proberen.ts';
+import { t, w as word } from './i18n.ts';
+import { icon } from './icons.ts';
+import { proefCheck } from './proberen-core.ts';
 import './proberen.css';
 
 /**

@@ -2,11 +2,11 @@
  * Tekeningen bij de extra uitlegkaarten van de theorie (content/theorie-verdieping.ts), één per kaart.
  * Ze komen achter de kaarten die een module al had; THEORY_BASE zegt waar de extra kaarten beginnen.
  */
-import { artFigure, battery, lamp, resistor, tx, wire } from './term-art';
-import { gateShape } from './gate-art';
-import { THEORY_BASE } from './content/theorie';
-import { lang } from './i18n';
-import { L, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp';
+import { artFigure, battery, lamp, resistor, tx, wire } from './term-art.ts';
+import { gateShape } from './gate-art.ts';
+import { THEORY_BASE } from './content/theorie.ts';
+import { lang } from './i18n.ts';
+import { L, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp.ts';
 
 /** Een rij lampjes voor bits, links de hoogste. */
 const bits = (x: number, y: number, s: string, gap = 22, r = 8): string => [...s].map((c, i) => c === ' ' ? '' : lamp(x + i * gap, y, c === '1', r)).join('');

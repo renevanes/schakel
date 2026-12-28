@@ -3,7 +3,7 @@
  * met de nummers 6 tot en met 10. Nummer 5 is Grote modellen trainen en bewaken (ai-schaal-lessen.ts).
  * Een nieuw deel komt hier bij: ai-lessen.ts neemt de lessen en delen in één keer over.
  */
-import type { Words } from '../pc-lessen';
+import type { Words } from '../pc-lessen.ts';
 
 export const AI_DIEP_PARTS: { title: Words; sub: Words; first: string; nr: number }[] = [
   { title: ['Leren beter laten gaan', 'Making learning work better'], sub: ['Op Technisch niveau: slimmer bergaf, kleine porties, overleren tegengaan, goed beginnen en het leertempo plannen', 'At Technical level: smarter downhill, small portions, preventing overfitting, starting well and planning the learning rate'], first: 'ai-vak-slimmer-bergaf', nr: 6 },

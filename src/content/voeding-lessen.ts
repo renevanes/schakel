@@ -2,7 +2,7 @@
  * Voeding van een schakeling, in de vakroute Computer bouwen (vak-lessen.ts): spanning die een kabel kost, een emmertje
  * als buffer en dimmen door snel te schakelen. Elke les heeft kaarten op drie niveaus, een proefje (voeding.ts) en vragen.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 type Stand = { label: Words; value: number };
 export const VOEDING_PROEVEN = {

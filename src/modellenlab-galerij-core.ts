@@ -2,13 +2,13 @@
  * De galerij van het Modellenlab: modellen van Schakel die al getraind zijn. De gegevens zijn verzonnen; het trainen gebeurt
  * pas als je een model opent, met dezelfde rekenregels als in de werkbanken. De schermen staan in modellenlab.ts.
  */
-import { stapgroottes, leeg, leer, oefenRijen, type Getal } from './modellenlab-core';
-import type { Twee } from './modellenlab-basis';
-import { leesWoorden, type Naam } from './modellenlab-naam-core';
-import type { LabProject } from './modellenlab-pak';
-import { leesGesprek, type Praat } from './modellenlab-praat-core';
-import { WEER_HULP } from './modellenlab-praat-voorbeelden';
-import { begin, bewaarNet, samples, stap, strooi, verdeel, type Soort } from './modellenlab-soort-core';
+import { stapgroottes, leeg, leer, oefenRijen, type Getal } from './modellenlab-core.ts';
+import type { Twee } from './modellenlab-basis.ts';
+import { leesWoorden, type Naam } from './modellenlab-naam-core.ts';
+import type { LabProject } from './modellenlab-pak.ts';
+import { leesGesprek, type Praat } from './modellenlab-praat-core.ts';
+import { WEER_HULP } from './modellenlab-praat-voorbeelden.ts';
+import { begin, bewaarNet, samples, stap, strooi, verdeel, type Soort } from './modellenlab-soort-core.ts';
 
 export interface GalerijModel { sleutel: string; bank: LabProject['bank']; titel: Twee; over: Twee; maak: (taal: 0 | 1) => LabProject }
 

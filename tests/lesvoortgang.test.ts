@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { nl } from '../src/content/nl';
-import { PATHS, isExtra, lessonStatus, nextInPath, pathItems, pathProgress } from '../src/paths';
+import { nl } from '../src/content/nl.ts';
+import { PATHS, isExtra, lessonStatus, nextInPath, pathItems, pathProgress } from '../src/paths.ts';
 
 /*
  * Vragen overslaan en meteen door naar de volgende les (Rene, 14 dec 2026).

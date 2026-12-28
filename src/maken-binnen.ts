@@ -5,10 +5,10 @@
 import {
   GEHEUGEN_LABELS, GEHEUGEN_RIJEN, ONDERBREKING_RIJEN, OPSTARTEN, OPSTARTEN_START, PIN_KEUZES, PIN_RONDES, TIMER_KEUZES, TIMER_RONDES,
   VASTLOPEN_LABELS, VASTLOPEN_RIJEN,
-} from './content/maken-binnen-lessen';
-import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { t, w, num } from './i18n';
-import type { Widget } from './pc';
+} from './content/maken-binnen-lessen.ts';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets.ts';
+import { t, w, num } from './i18n.ts';
+import type { Widget } from './pc.ts';
 
 
 export const MAAK_BINNEN_WIDGETS: Record<string, Widget> = {

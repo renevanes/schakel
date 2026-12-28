@@ -1,16 +1,16 @@
-import { focusTextField } from './text-focus';
-import { canResetLocalProgress, progressReset } from './progress-reset';
-import { t } from './i18n';
-import { currentUser, configured, login as googleLogin, logout as googleLogout, prepareGoogle, readBackup, saveBackup } from './google-account';
-import { profiles, createLocal, selectLocal, localProfile, accountState } from './profiles';
-import { view, doneCount, nextLesson, exportCode, importCode } from './shared';
+import { focusTextField } from './text-focus.ts';
+import { canResetLocalProgress, progressReset } from './progress-reset.ts';
+import { t } from './i18n.ts';
+import { currentUser, configured, login as googleLogin, logout as googleLogout, prepareGoogle, readBackup, saveBackup } from './google-account.ts';
+import { profiles, createLocal, selectLocal, localProfile, accountState } from './profiles.ts';
+import { view, doneCount, nextLesson, exportCode, importCode } from './shared.ts';
 import {
   AccountError, accountsOn, addBuilder, changePassword, deleteAccount, download, logout, me, newCode,
   removeBuilder, syncState, sync, useBuilder, type Builder,
-} from './schakel-account';
-import { rememberReturn } from './auth';
-import { galleryAccount } from './galerij';
-import { ZONDER_DIENSTEN } from './pakket';
+} from './schakel-account.ts';
+import { rememberReturn } from './auth.ts';
+import { galleryAccount } from './galerij.ts';
+import { ZONDER_DIENSTEN } from './pakket.ts';
 
 /** Foutcodes van de server in gewone woorden. */
 function problem(e: unknown): string {

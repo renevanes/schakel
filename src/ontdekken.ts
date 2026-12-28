@@ -3,17 +3,17 @@
  * Vier tabs: een handvol hoofdstukvragen (PAD_PROGRAMMA.vragen), Om je heen (plekken.ts), Verras me en Proberen.
  * #plek-<key> is het scherm van één plek. Er wordt niets bijgehouden over wat je bekijkt; Verras me kijkt alleen welke lessen je al af hebt.
  */
-import { C, store, view } from './shared';
-import { lang, t, w as wd } from './i18n';
-import { icon } from './icons';
-import { homeOf } from './paths';
-import { PROEF_LESSEN, hoofdstukVragen, kiesVragen, verrassing, type HoofdstukVraag } from './ontdekken-core';
-import { ONDERWERPEN, type OnderwerpKey } from './content/onderwerpen';
-import { PLEKKEN, type Plek } from './content/plekken';
-import { itemThumb } from './pages';
-import { plekArt } from './plek-art';
-import { beeldKaart, beeldLijst, hoofdstukKaart } from './beeld-kaart';
-import { tabbladen } from './blader';
+import { C, store, view } from './shared.ts';
+import { lang, t, w as wd } from './i18n.ts';
+import { icon } from './icons.ts';
+import { homeOf } from './paths.ts';
+import { PROEF_LESSEN, hoofdstukVragen, kiesVragen, verrassing, type HoofdstukVraag } from './ontdekken-core.ts';
+import { ONDERWERPEN, type OnderwerpKey } from './content/onderwerpen.ts';
+import { PLEKKEN, type Plek } from './content/plekken.ts';
+import { itemThumb } from './pages.ts';
+import { plekArt } from './plek-art.ts';
+import { beeldKaart, beeldLijst, hoofdstukKaart } from './beeld-kaart.ts';
+import { tabbladen } from './blader.ts';
 
 import './ontdekken.css';
 

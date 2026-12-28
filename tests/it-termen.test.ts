@@ -6,11 +6,11 @@
  *   de portier van je router is geen logische poort, "carry it out" is geen carry.
  */
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { NOT_TERMS, TERM_WORDS } from '../src/content/term-links';
-import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen';
-import { findTerms, groepeer, termMatcher, type Lang } from '../src/begrippen-core';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { NOT_TERMS, TERM_WORDS } from '../src/content/term-links.ts';
+import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen.ts';
+import { findTerms, groepeer, termMatcher, type Lang } from '../src/begrippen-core.ts';
 
 const glossary = { nl: nl.glossary, en: en.glossary };
 const found = (text: string, lang: Lang = 'nl') => [...findTerms(text, glossary[lang], lang)];

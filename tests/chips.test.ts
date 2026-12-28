@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { theoryModules } from '../src/content/theorie';
-import { CHIPS } from '../src/core';
-import { CHIP_INFO, chipByType } from '../src/content/chips';
-import { DIEP_LESSONS } from '../src/content/diep-lessen';
-import { lessonText, newChips, pathLessons, placedChips, priorTerms, termMap } from '../src/begrippen-core';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { theoryModules } from '../src/content/theorie.ts';
+import { CHIPS } from '../src/core.ts';
+import { CHIP_INFO, chipByType } from '../src/content/chips.ts';
+import { DIEP_LESSONS } from '../src/content/diep-lessen.ts';
+import { lessonText, newChips, pathLessons, placedChips, priorTerms, termMap } from '../src/begrippen-core.ts';
 
 const modules = theoryModules();
 const map = termMap(nl, modules, 'nl');
@@ -65,7 +65,7 @@ describe('geen les noemt een chip zonder uitleg', () => {
 
 describe('een chipnaam zegt overal wat de chip is', () => {
   it('elke chip heeft een korte omschrijving in beide talen', async () => {
-    const { chipShortOf } = await import('../src/content/chips');
+    const { chipShortOf } = await import('../src/content/chips.ts');
     for (const c of CHIP_INFO) for (const l of ['nl', 'en'] as const) {
       const s = chipShortOf(c.type, l);
       expect(s.length, c.type + ' ' + l).toBeGreaterThan(4);
@@ -74,7 +74,7 @@ describe('een chipnaam zegt overal wat de chip is', () => {
     }
   });
   it('in lopende tekst komt de omschrijving achter de naam, tenzij die er al staat', async () => {
-    const { chipNote } = await import('../src/content/chips');
+    const { chipNote } = await import('../src/content/chips.ts');
     expect(chipNote('hc86', ' op het bord', 'nl')).toBe(' (vier ANDERS-poorten)');
     expect(chipNote('hc86', ' (vier ANDERS-poorten)', 'nl')).toBe('');
     expect(chipNote('hc86', ' · poot 1 in e2', 'nl')).toBe(' (vier ANDERS-poorten)');

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { BTN, CHIP, LED, NPN, R, W, allParts, terminals } from '../src/core';
-import { nl } from '../src/content/nl';
-import { t } from '../src/i18n';
-import { BASE, addPreviousSteps, inheritedParts, partsStillToRemove, buildProgress, layered, powered, stock, toolKey, compareLesson, diagnose, explain, flipPart, moveEnd, movePart, offBy, onProefbord, pinned, placeProblem, proefbordCircuit, rotatePart } from '../src/proefbord-core';
+import { BTN, CHIP, LED, NPN, R, W, allParts, terminals } from '../src/core.ts';
+import { nl } from '../src/content/nl.ts';
+import { t } from '../src/i18n.ts';
+import { BASE, addPreviousSteps, inheritedParts, partsStillToRemove, buildProgress, layered, powered, stock, toolKey, compareLesson, diagnose, explain, flipPart, moveEnd, movePart, offBy, onProefbord, pinned, placeProblem, proefbordCircuit, rotatePart } from '../src/proefbord-core.ts';
 
 const keys = (p: Parameters<typeof terminals>[0]) => terminals(p).map((h) => h.key);
 const lamp = [R('L+:5', 'a5', 220), LED('c5', 'c8', 'red', 'D1'), W('a8', 'L-:8')];

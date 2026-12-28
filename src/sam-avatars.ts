@@ -1,4 +1,4 @@
-import { DISPLAY_CHOICES } from './display-settings';
+import { DISPLAY_CHOICES } from './display-settings.ts';
 /**
  * De vier uiterlijken van Sam (keuze Rene, 14 dec 2026: modern, niet nerdy, en iedereen kiest zelf).
  * Elk portret krijgt eigen id's, omdat Sam vaak twee keer tegelijk in beeld staat (chatkop en ronde knop):

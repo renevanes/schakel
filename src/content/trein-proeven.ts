@@ -1,5 +1,5 @@
 /** De proefjes van Hoe apparaten werken, deel Trein en spoor (29-19). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const TREIN_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'app-stroom-van-de-bovenleiding-p': { soort: 'volgorde', stappen: [

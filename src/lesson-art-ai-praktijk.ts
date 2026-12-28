@@ -2,8 +2,8 @@
  * Tekeningen bij Onder de motorkap, deel AI in de praktijk bouwen (content/ai-praktijk-lessen.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { blad as doc, klein as label, L, modelBlok as model, padOpen as line, regels, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { blad as doc, klein as label, L, modelBlok as model, padOpen as line, regels, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 const app = (x: number, y: number): string => box(x, y, 50, 40, 'paper') + tx(x + 25, y + 24, 'app', 'mid tiny');
 

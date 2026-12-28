@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { rng, trainStep } from '../src/ai-nn';
-import { DUUR, MAAT, MAX_OPNAMES, PUNTEN, STAP_B, boots, gelijk, goedB, kenmerken, klaarOmTeLeren, nieuwNetB, omkeringen, samplesB, verdeelB, voorbeeldenB, zegtB, zuiverB, type Bron } from '../src/modellenlab-beweeg-core';
+import { rng, trainStep } from '../src/ai-nn.ts';
+import { DUUR, MAAT, MAX_OPNAMES, PUNTEN, STAP_B, boots, gelijk, goedB, kenmerken, klaarOmTeLeren, nieuwNetB, omkeringen, samplesB, verdeelB, voorbeeldenB, zegtB, zuiverB, type Bron } from '../src/modellenlab-beweeg-core.ts';
 
 const BRONNEN: Bron[] = ['telefoon', 'vlak'];
 const leer = (bron: Bron, op = voorbeeldenB(bron)) => { const b = { namen: ['a', 'b', 'c'], op }, d = verdeelB(b); let n = nieuwNetB(bron); for (let i = 0; i < 400; i++) n = trainStep(n, samplesB(d.oefen), STAP_B); return { n, d, b }; };

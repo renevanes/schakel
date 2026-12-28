@@ -4,9 +4,9 @@
  * Knoppen en lampjes tellen in de volgorde waarin je ze neerzet: de eerste knop is A, het eerste lampje is lampje 1.
  * Geen scherm hier, zodat de tests elke opdracht kunnen narekenen met een voorbeeldoplossing.
  */
-import { flowPaths, settle, type Leds, type Mem, type Part, type State } from './core';
-import { t } from './i18n';
-import { BASE, proefbordCircuit } from './proefbord-core';
+import { flowPaths, settle, type Leds, type Mem, type Part, type State } from './core.ts';
+import { t } from './i18n.ts';
+import { BASE, proefbordCircuit } from './proefbord-core.ts';
 
 export interface Sim {
   parts: Part[]; buttons: string[]; leds: string[];

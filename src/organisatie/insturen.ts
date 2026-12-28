@@ -5,22 +5,22 @@
  * de workflow Ingestuurde lessen zet het daarna in een pull request, waar wij het nalezen (docs/insturen.md).
  * Niet in het organisatiepakket: daar praat Schakel met geen enkele server (src/pakket.ts).
  */
-import { C, view } from '../shared';
-import { t, w } from '../i18n';
-import { icon as btnIcon } from '../icons';
-import { ONDERWERPEN } from '../content/onderwerpen';
-import { BEROEPEN } from '../content/beroepen';
-import { accountState } from '../profiles';
-import { AccountError, accountsOn, request } from '../schakel-account';
-import { rememberReturn } from '../auth';
-import { ZONDER_DIENSTEN } from '../pakket';
-import type { BibNiveau } from '../bibliotheek-insturen';
-import { controleerMap } from './controle';
-import { schakelLessen } from './schakel';
-import { lesmakerBestanden } from './bron';
-import type { Melding } from './lezen';
-import { controleerInzending, eigenLessen, mapNaam, type Inzending, type InzendLes } from './naar-bibliotheek';
-import { esc } from '../html';
+import { C, view } from '../shared.ts';
+import { t, w } from '../i18n.ts';
+import { icon as btnIcon } from '../icons.ts';
+import { ONDERWERPEN } from '../content/onderwerpen.ts';
+import { BEROEPEN } from '../content/beroepen.ts';
+import { accountState } from '../profiles.ts';
+import { AccountError, accountsOn, request } from '../schakel-account.ts';
+import { rememberReturn } from '../auth.ts';
+import { ZONDER_DIENSTEN } from '../pakket.ts';
+import type { BibNiveau } from '../bibliotheek-insturen.ts';
+import { controleerMap } from './controle.ts';
+import { schakelLessen } from './schakel.ts';
+import { lesmakerBestanden } from './bron.ts';
+import type { Melding } from './lezen.ts';
+import { controleerInzending, eigenLessen, mapNaam, type Inzending, type InzendLes } from './naar-bibliotheek.ts';
+import { esc } from '../html.ts';
 
 
 /** Kan er vanaf deze site ingestuurd worden? Niet in een pakket en niet zonder server. */

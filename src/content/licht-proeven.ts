@@ -1,5 +1,5 @@
 /** De proefjes van Hoe apparaten werken, deel Licht en lenzen (29-21). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const LICHT_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'app-licht-kaatst-terug-p': { soort: 'sorteer', vraag: ["Wat gebeurt er met het licht?", "What happens to the light?"], bakken: [["Het spiegelt", "It reflects neatly"], ["Het gaat alle kanten op", "It goes in all directions"]], items: [

@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { nl } from '../src/content/nl';
-import { START_UITLEG } from '../src/content/startvragen-uitleg';
-import { START_QUESTIONS } from '../src/content/startvragen';
-import { lang } from '../src/i18n';
-import { headNiveaus, LEVELS } from '../src/levels';
-import { RONDE, rondeVan, startQuestions } from '../src/start-questions';
+import { nl } from '../src/content/nl.ts';
+import { START_UITLEG } from '../src/content/startvragen-uitleg.ts';
+import { START_QUESTIONS } from '../src/content/startvragen.ts';
+import { lang } from '../src/i18n.ts';
+import { headNiveaus, LEVELS } from '../src/levels.ts';
+import { RONDE, rondeVan, startQuestions } from '../src/start-questions.ts';
 
 /* Keuze Rene, 26 dec 2026: Start laat zien dat Schakel op drie niveaus uitlegt, met knoppen boven de grote vraag. */
 describe('Niveaus op Start', () => {

@@ -1,8 +1,8 @@
 /** De paden met hun hoofdstukken voor de kennis van Sam (buddy-knowledge.ts), in de gevraagde taal, ook als Node een andere taal heeft. Alleen voor het bouwen van de site. */
-import type { PadKennis } from './buddy-knowledge';
-import { ui } from './content/en-ui';
-import type { Content } from './content/types';
-import { KIJK, MAKEN_DELEN, PATHS, kijkOf, pathItems, sectionKey } from './paths';
+import type { PadKennis } from './buddy-knowledge.ts';
+import { ui } from './content/en-ui.ts';
+import type { Content } from './content/types.ts';
+import { KIJK, MAKEN_DELEN, PATHS, kijkOf, pathItems, sectionKey } from './paths.ts';
 
 export function padKennis(c: Content, lng: 'nl' | 'en'): PadKennis[] {
   const k = lng === 'en' ? 1 : 0, vertaal = (s: string) => (k ? ui[s] ?? s : s);

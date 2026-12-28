@@ -1,10 +1,10 @@
 import './progress-reset.css';
-import { currentUser } from './google-account';
-import { t } from './i18n';
-import { accountState, scoped } from './profiles';
-import { profilePhotoKey, resetSections } from './progress-core';
-import { resetLocalProfileData } from './shared';
-import { removePhotos } from './werkplaats';
+import { currentUser } from './google-account.ts';
+import { t } from './i18n.ts';
+import { accountState, scoped } from './profiles.ts';
+import { profilePhotoKey, resetSections } from './progress-core.ts';
+import { resetLocalProfileData } from './shared.ts';
+import { removePhotos } from './werkplaats.ts';
 
 export const canResetLocalProgress = (): boolean => !currentUser() && !accountState()?.bouwer;
 

@@ -1,13 +1,13 @@
 /* De codelessen in volgorde. */
-import vochtmeter from './vochtmeter';
-import hoogsteTemperatuur from './hoogste-temperatuur';
-import temperatuurlogger from './temperatuurlogger';
-import vochtgrafiek from './vochtgrafiek';
-import ventilator from './ventilator';
-import slagboom from './slagboom';
-import plantenwachter from './plantenwachter';
-import deuralarm from './deuralarm';
-import codeslot from './codeslot';
-import type { CodeLes } from '../../codeles';
+import vochtmeter from './vochtmeter.ts';
+import hoogsteTemperatuur from './hoogste-temperatuur.ts';
+import temperatuurlogger from './temperatuurlogger.ts';
+import vochtgrafiek from './vochtgrafiek.ts';
+import ventilator from './ventilator.ts';
+import slagboom from './slagboom.ts';
+import plantenwachter from './plantenwachter.ts';
+import deuralarm from './deuralarm.ts';
+import codeslot from './codeslot.ts';
+import type { CodeLes } from '../../codeles.ts';
 
 export const LESSEN: CodeLes[] = [vochtmeter, hoogsteTemperatuur, temperatuurlogger, vochtgrafiek, ventilator, slagboom, plantenwachter, deuralarm, codeslot];

@@ -1,14 +1,14 @@
-import { beeldVan } from './beeld';
-import { START_QUESTIONS, type StartQuestion } from './content/startvragen';
-import { START_UITLEG } from './content/startvragen-uitleg';
-import type { Content } from './content/types';
-import { reducedMotion } from './display-settings';
-import { lang, t } from './i18n';
-import { icon } from './icons';
-import { LEVELS, levelIcon, levelOf, type Level } from './levels';
-import { questionSeries } from './question-series';
-import { questionArt } from './start-art';
-import { tipAttrs } from './tips';
+import { beeldVan } from './beeld.ts';
+import { START_QUESTIONS, type StartQuestion } from './content/startvragen.ts';
+import { START_UITLEG } from './content/startvragen-uitleg.ts';
+import type { Content } from './content/types.ts';
+import { reducedMotion } from './display-settings.ts';
+import { lang, t } from './i18n.ts';
+import { icon } from './icons.ts';
+import { LEVELS, levelIcon, levelOf, type Level } from './levels.ts';
+import { questionSeries } from './question-series.ts';
+import { questionArt } from './start-art.ts';
+import { tipAttrs } from './tips.ts';
 
 /* Hoe lang één niveau van een vraag in beeld blijft, lang genoeg om de zin te lezen. */
 const STEP_MS = 4000;

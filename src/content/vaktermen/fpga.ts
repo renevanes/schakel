@@ -2,7 +2,7 @@
  * Vaktermen uit Computer bouwen, deel Programmeerbare chips (plan verdieping, 18 dec 2026).
  * VAKTERMEN in ../vaktermen.ts neemt de Nederlandse op, vaktermenEn in ../en-vaktermen.ts de Engelse.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const FPGA_VAKTERMEN: Record<string, Vakterm> = {
   fpga: { nl: ['FPGA', 'chip die je zelf bedraadt', 'Een chip vol lege blokjes en draden met schakelaars ertussen. Jij stelt in wat elk blokje doet en wat met wat verbonden is.', 'Field-programmable gate array. Bestaat uit logische blokken (opzoektabellen en flipflops), instelbare verbindingen en vaste blokken voor geheugen en vermenigvuldigen. De instelling staat meestal in SRAM en wordt bij het aanzetten geladen.'], w: { nl: ['FPGA', 'FPGA’s', 'FPGAs'], en: ['FPGA', 'FPGAs'] } },

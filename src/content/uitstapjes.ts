@@ -4,7 +4,7 @@
  * De tekst legt in twee of drie zinnen genoeg uit om verder te kunnen; de knop Dieper opent de andere les; de sluitknop daar brengt je terug naar je les.
  * Komt ook voor in rekent Schakel hieruit zelf uit. tests/uitstapjes.test.ts bewaakt dat elk uitstapje klopt.
  */
-import type { Words } from './pc-lessen';
+import type { Words } from './pc-lessen.ts';
 
 export interface Uitstapje { from: string; card: number; to: string; p: Words }
 

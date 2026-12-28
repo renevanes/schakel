@@ -4,10 +4,10 @@
  * Het hoofdonderwerp staat in het midden (x 40 tot 160): op een telefoon snijdt de opmaak de zijkanten eraf.
  * De achtergrond loopt aan alle kanten door, zodat elk vak helemaal gevuld is; het vak zelf snijdt hem af (landing.css).
  */
-import { huidigBeeld, type Beeld } from './beeld';
-import type { AiIngang } from './content/ai-ingangen';
-import { PAD_SCHEMA } from './path-art-schema';
-import { schemaSvg } from './schema-teken';
+import { huidigBeeld, type Beeld } from './beeld.ts';
+import type { AiIngang } from './content/ai-ingangen.ts';
+import { PAD_SCHEMA } from './path-art-schema.ts';
+import { schemaSvg } from './schema-teken.ts';
 
 type Key = AiIngang['key'];
 const I = '#183347', W = '#fff', G = '#f2b440', Q = '#5f7886', S2 = '#c4d6de', OK = '#2f9e57';

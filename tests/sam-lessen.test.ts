@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { en } from '../src/content/en';
-import { nl } from '../src/content/nl';
-import { leesBeeld, lesRegels } from '../src/buddy-core';
-import { knowledge } from '../src/buddy-knowledge';
-import { padKennis } from '../src/pad-kennis';
-import { PATHS } from '../src/paths';
-import { lesIndex, lesTekst, naarHint, zoekLessen } from '../src/sam-lessen';
-import { LIMITS, lastQuestion, readAnswer, readChat, systemPrompt, taskText, type ChatRequest } from '../buddy/src/logic';
+import { en } from '../src/content/en.ts';
+import { nl } from '../src/content/nl.ts';
+import { leesBeeld, lesRegels } from '../src/buddy-core.ts';
+import { knowledge } from '../src/buddy-knowledge.ts';
+import { padKennis } from '../src/pad-kennis.ts';
+import { PATHS } from '../src/paths.ts';
+import { lesIndex, lesTekst, naarHint, zoekLessen } from '../src/sam-lessen.ts';
+import { LIMITS, lastQuestion, readAnswer, readChat, systemPrompt, taskText, type ChatRequest } from '../buddy/src/logic.ts';
 
 /* Sam kent alle lessen (22 dec 2026): de vaste kennis heeft alleen de bouwlessen helemaal, de rest zoekt de site per vraag op. */
 const ix = lesIndex(en);

@@ -2,9 +2,9 @@
  * Tekeningen bij de verhalen vooraan de paden AI van binnen en AI bouwen en inzetten (21 dec 2026): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { L, lijnDun as line, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp';
-import { label, phone } from './teken-ai';
+import { tx } from './term-art.ts';
+import { L, lijnDun as line, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp.ts';
+import { label, phone } from './teken-ai.ts';
 
 /** Kolommen netwerk: n neuronen per laag, met lijnen tussen de lagen. */
 const net = (x: number, y: number, lagen: number[], dx = 34, h = 80): string => {

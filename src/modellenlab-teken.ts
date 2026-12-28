@@ -1,15 +1,15 @@
 /** Het Modellenlab, tekeningen herkennen: teken iets en zie in het netwerk wat elk neuron ermee doet. De voorbeelden staan in modellenlab-teken-core.ts. */
-import { PROJ_NAMES, gridToPx, projReady, pxToGrid, type Project } from './ai-core';
-import { loadProject } from './ai-eind';
-import { forward, lossOf, paramCount, trainStep } from './ai-nn';
-import { fmt } from './ai-motor';
-import { balk, bouwRegel, chip, chips, esc, procent, speelAf, tabs, vul } from './modellenlab-gemeen';
-import { kijkvak } from './modellenlab-kijkvak';
-import { lijnenUitleg, netBeeld } from './modellenlab-net';
-import { LEERSTAP_T, NEURONEN_T, ZIJDE, kaart, nieuwNet, oefen, uitslag, voorbeelden } from './modellenlab-teken-core';
-import type { Beeld3 } from './net3d-core';
-import { icon } from './icons';
-import { lang, t } from './i18n';
+import { PROJ_NAMES, gridToPx, projReady, pxToGrid, type Project } from './ai-core.ts';
+import { loadProject } from './ai-eind.ts';
+import { forward, lossOf, paramCount, trainStep } from './ai-nn.ts';
+import { fmt } from './ai-motor.ts';
+import { balk, bouwRegel, chip, chips, esc, procent, speelAf, tabs, vul } from './modellenlab-gemeen.ts';
+import { kijkvak } from './modellenlab-kijkvak.ts';
+import { lijnenUitleg, netBeeld } from './modellenlab-net.ts';
+import { LEERSTAP_T, NEURONEN_T, ZIJDE, kaart, nieuwNet, oefen, uitslag, voorbeelden } from './modellenlab-teken-core.ts';
+import type { Beeld3 } from './net3d-core.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
 
 const raster = reeksVan(ZIJDE * ZIJDE);
 function reeksVan(n: number): number[] { return Array.from({ length: n }, (_, i) => i); }

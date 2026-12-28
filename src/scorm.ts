@@ -2,11 +2,11 @@
  * SCORM in de site (src/scorm-core.ts): alleen in het SCORM-pakket. Bij het openen meldt Schakel zich bij het LMS en gaat naar
  * de route of het hoofdstuk van het onderdeel. Na elke stap kijkt hij of alle lessen af zijn; bij het sluiten geeft hij de tijd door.
  */
-import { C, store } from './shared';
-import { VASTE_MAAT, routeItems, setRouteMaat } from './paths';
-import { routeOf } from './content/leerroutes';
-import { BRONNEN, orgItems } from './organisatie/bron';
-import { doelPagina, leesDoel, scormSessie, zoekApi, type Doel } from './scorm-core';
+import { C, store } from './shared.ts';
+import { VASTE_MAAT, routeItems, setRouteMaat } from './paths.ts';
+import { routeOf } from './content/leerroutes.ts';
+import { BRONNEN, orgItems } from './organisatie/bron.ts';
+import { doelPagina, leesDoel, scormSessie, zoekApi, type Doel } from './scorm-core.ts';
 
 const SESSIE_KEY = 'schakel-scorm-doel';
 

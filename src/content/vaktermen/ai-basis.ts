@@ -2,7 +2,7 @@
  * Basisbegrippen van AI die al in de lessen stonden maar geen eigen uitleg hadden (wens Rene, 24 dec 2026): de perceptron,
  * gewichten, terugrekenen, overleren, de Turingtest en meer. TERM_LESSON in ../term-links.ts wijst de les aan.
  */
-import type { Vakterm, VaktermText } from '../vaktermen';
+import type { Vakterm, VaktermText } from '../vaktermen.ts';
 
 export const AI_BASIS_VAKTERMEN: Record<string, Vakterm> = {
   perceptron: { nl: ['Perceptron', 'het eerste neuron dat zelf leerde', 'Eén kunstmatig neuron dat zijn ingangen weegt, optelt, ja of nee zegt, en na elke fout zijn gewichten een stapje bijstelt.', 'Bedacht door de Amerikaan Frank Rosenblatt en in 1958 getoond. De perceptronregel is simpel: is het antwoord goed, verander dan niets; is het fout, schuif dan de gewichten van de ingangen die aan stonden een stapje de goede kant op. Kan één rechte lijn de voorbeelden scheiden, dan vindt hij die altijd. Een ANDERS-poort (XOR) lukt niet: daar zijn meer lagen voor nodig.'], w: { nl: ['perceptron', 'perceptrons', 'perceptronregel', 'meerlaagse perceptron'], en: ['perceptron', 'perceptrons', 'perceptron rule', 'multilayer perceptron'] } },

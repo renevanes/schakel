@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { cleanDisplay, DEFAULT_DISPLAY } from '../src/display-settings';
+import { cleanDisplay, DEFAULT_DISPLAY } from '../src/display-settings.ts';
 
 describe('weergavevoorkeuren', () => {
   it('volgt het toestel bij een nieuwe of ongeldige instelling', () => {
@@ -19,8 +19,8 @@ describe('weergavevoorkeuren', () => {
 
 describe('uiterlijk van Sam', () => {
   it('heeft voor elke keuze een eigen plaatje met unieke id\'s', async () => {
-    const { samAvatar } = await import('../src/sam-avatars');
-    const { DISPLAY_CHOICES } = await import('../src/display-settings');
+    const { samAvatar } = await import('../src/sam-avatars.ts');
+    const { DISPLAY_CHOICES } = await import('../src/display-settings.ts');
     for (const look of DISPLAY_CHOICES.sam) {
       const a = samAvatar(look), b = samAvatar(look);
       expect(a).toContain('class="sam-portrait sam-' + look + '"');
@@ -30,8 +30,8 @@ describe('uiterlijk van Sam', () => {
   });
 
   it('laat elk uiterlijk rustig bewegen, en staat stil als iemand minder beweging wil', async () => {
-    const { samAvatar } = await import('../src/sam-avatars');
-    const { DISPLAY_CHOICES } = await import('../src/display-settings');
+    const { samAvatar } = await import('../src/sam-avatars.ts');
+    const { DISPLAY_CHOICES } = await import('../src/display-settings.ts');
     const css = readFileSync('src/sam.css', 'utf8');
     const rustig = css.match(/@media \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/)?.[1] ?? '';
     for (const look of DISPLAY_CHOICES.sam) {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { lessonOverview, type PhaseGroup } from '../src/lesson-kind';
-import { t } from '../src/i18n';
+import { lessonOverview, type PhaseGroup } from '../src/lesson-kind.ts';
+import { t } from '../src/i18n.ts';
 
 /* Zo gaat de les is één knopje naast duur en moeilijkheid (keuze Rene, 14 dec 2026), geen blok met tegels meer. */
 describe('Zo gaat de les als knopje', () => {

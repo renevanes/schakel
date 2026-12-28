@@ -2,12 +2,12 @@
 import {
   KNOP_STAP, MAX_RITTEN, MIN_RITTEN, PER_KM, RITTEN, RITTEN_START, TOETS, VAST, besteModel, doorgeschoten, ernaast, foutVan, geleerd, goedGeraden, leerstap,
   ritGoed, rittenKlaar, rittenTekst, rittenUit, stapgroottes, toetsKlopt, voorspel, vreemd, type Fietsmodel, type Rit,
-} from './ai-fiets-core';
-import { fmt, stepper } from './ai-motor';
-import { icon } from './icons';
-import { lang, t } from './i18n';
-import type { Widget } from './pc';
-import { save, store } from './shared';
+} from './ai-fiets-core.ts';
+import { fmt, stepper } from './ai-motor.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
+import type { Widget } from './pc.ts';
+import { save, store } from './shared.ts';
 
 const eigen = (): Rit[] | null => rittenUit(store.aiRitten);
 /** De ritten waarmee het model oefent: die van de lezer, of anders het voorbeeld. */

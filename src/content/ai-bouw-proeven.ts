@@ -1,5 +1,5 @@
 /** De proefjes van het Kern-deel van AI bouwen en inzetten: sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const AI_BOUW_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'ai-bouw-p-klus': { soort: 'sorteer', vraag: ["AI-hulp of iets anders?", "AI helper or something else?"], bakken: [["Past bij een AI-hulp", "Suits an AI helper"], ["Kies iets anders", "Choose something else"]], items: [

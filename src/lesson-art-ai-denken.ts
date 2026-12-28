@@ -3,8 +3,8 @@
  * Een agent en zijn harnas (content/ai-harnas-lessen.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { blad as doc, klein as label, L, modelBlok as model, padOpen as line, regels, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp';
+import { tx } from './term-art.ts';
+import { blad as doc, klein as label, L, modelBlok as model, padOpen as line, regels, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp.ts';
 
 const blokjes = (x: number, y: number, n: number, hot: number[] = [], size = 16): string => Array.from({ length: n }, (_, i) => box(x + i * (size + 4), y, size, size, hot.includes(i) ? 'hot' : 'paper')).join('');
 /** Een harnas: een kader om het model met vier vakjes eromheen. */

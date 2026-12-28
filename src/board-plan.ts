@@ -1,6 +1,6 @@
-import { chipRows, isSip, isWide, terminals, type Circuit, type Hole, type Leds, type Part, type State } from './core';
-import { t } from './i18n';
-import { chipShort } from './chip-view';
+import { chipRows, isSip, isWide, terminals, type Circuit, type Hole, type Leds, type Part, type State } from './core.ts';
+import { t } from './i18n.ts';
+import { chipShort } from './chip-view.ts';
 
 const columns = ['L+', 'L-', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'R+', 'R-'];
 /** Elk bord is 260 breed; borden liggen naast elkaar. */
@@ -37,10 +37,12 @@ export class BoardPlan {
   private zoom: { x: number; y: number } | null = null;
   private readonly svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   private readonly grid: string;
+  private lesson: Circuit;
   constructor(
     el: HTMLElement,
-    private lesson: Circuit,
+    lesson: Circuit,
   ) {
+    this.lesson = lesson;
     this.svg.classList.add('board-plan');
     this.svg.setAttribute('role', 'img');
     this.svg.setAttribute('aria-label', t('Bouwtekening van boven'));

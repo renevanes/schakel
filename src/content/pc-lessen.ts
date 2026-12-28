@@ -3,8 +3,8 @@
  * Je bouwt hier niets op het prikbord. Elke les heeft uitleg, één proefje op het scherm en vragen.
  * Teksten staan als [Nederlands, Engels], net als in code-lessen.ts.
  */
-import { PC_LESSEN } from '../lessen/computer';
-import { naarKijkles } from '../lessen/les';
+import { PC_LESSEN } from '../lessen/computer/index.ts';
+import { naarKijkles } from '../lessen/les.ts';
 export type Words = [string, string];
 
 /** Het proefje op het scherm. Zie src/pc.ts. */
@@ -56,7 +56,7 @@ export const PC_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Sneller door tegelijk', 'Faster by working at once'], sub: ['De lopende band in de processor, dichtbij is sneller, werk verdelen over kernen, de videokaart en waarom twee keer zoveel niet twee keer zo snel is', 'The assembly line in the processor, close by is faster, dividing work over cores, the graphics card and why twice as many is not twice as fast'], first: 'pc-lopende-band' },
 ];
 
-export { BOARD_SPOTS } from './moederbord';
+export { BOARD_SPOTS } from './moederbord.ts';
 
 
 

@@ -1,6 +1,6 @@
-import { courseSymbol, mountCourseDemo } from './course-demo';
-import { t } from './i18n';
-import { view } from './shared';
+import { courseSymbol, mountCourseDemo } from './course-demo.ts';
+import { t } from './i18n.ts';
+import { view } from './shared.ts';
 import './course.css';
 
 /**

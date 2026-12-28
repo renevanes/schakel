@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CHIP, LCD_START, LED, POWER_OFF, lcdApply, PWR, TG, W, allParts, checkCircuit, numState, onBoard, parseHole, pinHole, settle, type Chip, type Circuit, type Mem, type Part, type State } from '../src/core';
-import { computer } from '../src/content/computer';
+import { CHIP, LCD_START, LED, POWER_OFF, lcdApply, PWR, TG, W, allParts, checkCircuit, numState, onBoard, parseHole, pinHole, settle, type Chip, type Circuit, type Mem, type Part, type State } from '../src/core.ts';
+import { computer } from '../src/content/computer.ts';
 
 /**
  * Een geheugenchip (AS6C1008) met een poortje (74HC245) ervoor. P1-P4 kiezen de plek, D1-D8 het getal.

@@ -1,9 +1,9 @@
 /** De proefjes van Van gewicht naar fout (17-22). De rekenregels staan in ai-gewicht-core.ts. */
-import { DAL_GEWICHTEN, DOEL_MIN, DUW, DUW_GEWICHTEN, GEWICHT_BEGIN, GEWICHT_MAX, RITTEN, RIT_KM, ernaast, goedeKant, ritFout, zegt } from './ai-gewicht-core';
-import { fmt, stepper } from './ai-motor';
-import { t } from './i18n';
-import { icon } from './icons';
-import type { Widget } from './pc';
+import { DAL_GEWICHTEN, DOEL_MIN, DUW, DUW_GEWICHTEN, GEWICHT_BEGIN, GEWICHT_MAX, RITTEN, RIT_KM, ernaast, goedeKant, ritFout, zegt } from './ai-gewicht-core.ts';
+import { fmt, stepper } from './ai-motor.ts';
+import { t } from './i18n.ts';
+import { icon } from './icons.ts';
+import type { Widget } from './pc.ts';
 
 const knopVan = (e: Event): HTMLElement | null => (e.target as HTMLElement).closest<HTMLElement>('button');
 const min = (n: number): string => '<b>' + fmt(n) + ' min</b>';

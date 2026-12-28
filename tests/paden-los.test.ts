@@ -1,12 +1,12 @@
 import { expect, test } from 'vitest';
-import { RULE_OR_LEARNED } from '../src/ai-core';
-import { AI_LESSEN, AI_TECH_LESSEN } from '../src/lessen/ai';
-import { vaktermenEn } from '../src/content/en-vaktermen';
-import { nl } from '../src/content/nl';
-import { en } from '../src/content/en';
-import { PAD_PROGRAMMA } from '../src/content/pad-programma';
-import { VAKTERMEN } from '../src/content/vaktermen';
-import { KIJK, PATHS, codeSet, pathLessons } from '../src/paths';
+import { RULE_OR_LEARNED } from '../src/ai-core.ts';
+import { AI_LESSEN, AI_TECH_LESSEN } from '../src/lessen/ai/index.ts';
+import { vaktermenEn } from '../src/content/en-vaktermen.ts';
+import { nl } from '../src/content/nl.ts';
+import { en } from '../src/content/en.ts';
+import { PAD_PROGRAMMA } from '../src/content/pad-programma.ts';
+import { VAKTERMEN } from '../src/content/vaktermen.ts';
+import { KIJK, PATHS, codeSet, pathLessons } from '../src/paths.ts';
 
 /**
  * Elk pad is te volgen zonder zelfgebouwde computer (Rene, 15 dec 2026). Buiten Computer bouwen verwijst geen tekst naar

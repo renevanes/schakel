@@ -1,5 +1,5 @@
 /** Proefjes bij De bouw van een netwerk (17-20). Sorteer- en volgordespellen uit een beschrijving (proefSpel in src/proef-spel.ts). */
-import type { Proef } from './pad-verhaal';
+import type { Proef } from './pad-verhaal.ts';
 
 export const AI_VORM_PROEVEN: Record<string, Extract<Proef, { soort: 'sorteer' | 'volgorde' }>> = {
   'ai-vorm-wie-kiest-p': { soort: 'sorteer', vraag: ["Wie of wat bepaalt dit?", "Who or what decides this?"], bakken: [["Ligt vast door de vraag", "Fixed by the question"], ["Kiest de maker", "Chosen by the maker"], ["Leert het netwerk", "Learned by the network"]], items: [

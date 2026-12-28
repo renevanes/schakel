@@ -4,13 +4,13 @@
  * niets van buiten op zolang je er niet om vraagt. In de Android-app reageer je via de site in je browser,
  * want inloggen bij GitHub lukt niet in de app zelf.
  */
-import { getDisplay } from './display-settings';
-import { icon } from './icons';
-import { lang, t } from './i18n';
-import { view } from './shared';
-import { TITLE_KEY } from './reacties-tool';
-import { GENERAL_TERM, GISCUS, GISCUS_ORIGIN, SESSION_KEY, SITE_URL, category, discussionsUrl, frameSrc, giscusTheme, lessonKey, reactionsOn, takeSession } from './reacties-core';
-import { esc } from './html';
+import { getDisplay } from './display-settings.ts';
+import { icon } from './icons.ts';
+import { lang, t } from './i18n.ts';
+import { view } from './shared.ts';
+import { TITLE_KEY } from './reacties-tool.ts';
+import { GENERAL_TERM, GISCUS, GISCUS_ORIGIN, SESSION_KEY, SITE_URL, category, discussionsUrl, frameSrc, giscusTheme, lessonKey, reactionsOn, takeSession } from './reacties-core.ts';
+import { esc } from './html.ts';
 
 const inApp = typeof window !== 'undefined' && !!(window as unknown as { SchakelApp?: unknown }).SchakelApp;
 

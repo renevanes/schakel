@@ -2,10 +2,10 @@
  * Nog dieper: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten en gegevens staan in content/diep-lessen.ts, de rekenregels in diep-core.ts.
  */
-import { CHIP_YEARS, DIEP_CHAPTER, DIEP_LESSONS } from './content/diep-lessen';
-import { coil, conducts, glow, isNpn, lcdDark, lcdMatches, pencilMilliamp, pencilOhm, readEeprom, readSram, relayLamp, switchPower, wiringGate, writeBit, type Cells, type Layer, type Wiring } from './diep-core';
-import { lang, t, w } from './i18n';
-import { renderKijkLesson, type KijkSet, type Widget } from './pc';
+import { CHIP_YEARS, DIEP_CHAPTER, DIEP_LESSONS } from './content/diep-lessen.ts';
+import { coil, conducts, glow, isNpn, lcdDark, lcdMatches, pencilMilliamp, pencilOhm, readEeprom, readSram, relayLamp, switchPower, wiringGate, writeBit, type Cells, type Layer, type Wiring } from './diep-core.ts';
+import { lang, t, w } from './i18n.ts';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
 import './diep.css';
 
 const num = (n: number, digits = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: digits });
