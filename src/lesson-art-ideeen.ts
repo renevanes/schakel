@@ -3,14 +3,8 @@
  * viewBox 240 × 120, in de stijl van de andere lestekeningen.
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { L, stipDot as dot, streep as arrow, vakRond as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const dot = (x: number, y: number, r = 5, cls = 'dot'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
 /** Een rij vakjes met getallen; hot zet een vakje in de kijker. */
 const cells = (x: number, y: number, ns: (number | string)[], hot: number[] = [], s = 26): string => ns.map((n, i) => box(x + i * s, y, s - 4, 24, hot.includes(i) ? 'hot' : 'paper') + tx(x + i * s + (s - 4) / 2, y + 16, String(n), 'mid small')).join('');
 /** Een balkje voor een staafgrafiek. */

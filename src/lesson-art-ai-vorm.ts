@@ -1,11 +1,5 @@
 /** Tekeningen bij AI van binnen, deel De bouw van een netwerk (17-20). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, goed, groot, huis, kader, lijn, mens, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
-
-/** Een netwerkje: per laag een kolom rondjes, alles verbonden met alles. (x, y) is het midden van de eerste kolom; hot is de laag die opvalt. */
-const net = (x: number, y: number, lagen: readonly number[], dx = 36, dy = 20, r = 6, hot = -1): string => {
-  const p = lagen.map((n, k) => Array.from({ length: n }, (_, i) => [x + k * dx, y + (i - (n - 1) / 2) * dy] as const));
-  return p.slice(1).map((laag, k) => laag.map(([a, b]) => p[k].map(([c, d]) => lijn(c, d, a, b, 'w fine')).join('')).join('')).join('') + p.map((laag, k) => laag.map(([a, b]) => rond(a, b, r, k === hot ? 'hot' : k ? 'part' : 'chip')).join('')).join('');
-};
+import { bij, goed, groot, huis, kader, lijn, mens, pad, pijl, rij, rond, vak, type Art, net } from './teken-hulp';
 
 export const AI_VORM_ART: Record<string, Art[]> = {
   'ai-vorm-wie-kiest': [

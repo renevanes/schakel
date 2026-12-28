@@ -6,7 +6,6 @@ import { L, arrow, bars, box, dot, line, tag, wave, type Art } from './lesson-ar
 import { tx } from './term-art';
 
 const schroef = (x: number, y: number, r: number, cls = 'part'): string => dot(x, y, cls, r) + line('M' + (x - r / 2) + ' ' + y + 'h' + r + 'M' + x + ' ' + (y - r / 2) + 'v' + r, 'w fine');
-const fan = (x: number, y: number, r = 22): string => box(x - r - 4, y - r - 4, 2 * r + 8, 2 * r + 8, 'part', 4) + '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="w"/>' + dot(x, y, 'chip', 6);
 
 export const UITBREIDING_PC: Record<string, Art[]> = {
   'pcb-veilig-beginnen': [

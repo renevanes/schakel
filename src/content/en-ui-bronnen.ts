@@ -14,7 +14,6 @@ export const UI_BRONNEN: Record<string, string> = {
   "De lessen zijn in eigen woorden geschreven. Bij deze bronnen kun je de uitleg nakijken en verder lezen.": "The lessons are written in our own words. With these sources you can check the explanation and read on.",
   "De lessen zijn in eigen woorden geschreven. Hier kun je de uitleg nakijken en verder lezen.": "The lessons are written in our own words. Here you can check the explanations and read on.",
   "Zoek een naam of maker": "Search a name or maker",
-  "Toon meer": "Show more",
   "1 bron": "1 source",
   " bronnen": " sources",
   "Geen bron gevonden. Probeer een ander woord, of kies alle soorten en alle paden.": "No source found. Try another word, or choose all kinds and all paths.",

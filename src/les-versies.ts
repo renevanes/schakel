@@ -8,8 +8,8 @@ import { $, C, view } from './shared';
 import { t } from './i18n';
 import { blader } from './blader';
 import './les-versies.css';
+import { esc } from './html';
 
-const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 export function renderLesVersies(h: string, alle: LesVersies): void {
   const slug = h.slice('versies-'.length), thuis = homeOf(C, slug), lijst = alle[slug];

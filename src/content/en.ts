@@ -181,9 +181,6 @@ function need<T>(value: T | undefined, what: string): T {
   if (value === undefined) throw new Error('Geen Engelse tekst voor ' + what);
   return value;
 }
-function same(a: number, b: number, what: string): void {
-  if (a !== b) throw new Error('De Engelse tekst van ' + what + ' heeft ' + a + ' regels, de Nederlandse ' + b);
-}
 
 export const en: Content = {
   checked: checkedSince('en'),

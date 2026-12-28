@@ -420,12 +420,6 @@ export function toPython(p: Program, kit?: Kit): string {
     ...start, ...(globals || start.length ? [''] : []), 'while True:', ...loop, '    sleep(' + LOOP_MS + ')', ''].join('\n');
 }
 
-/** Tel de blokken, ook die binnen herhaal en als. */
-export function countBlocks(p: Program): number {
-  const n = (l: Stmt[]): number => l.reduce((s, x) => s + 1 + (x.k === 'herhaal' ? n(x.body) : x.k === 'als' ? n(x.dan) + n(x.anders) : 0), 0);
-  return SLOTS.reduce((s, k) => s + n(p[k]), 0);
-}
-
 /* ---------- Delen: een programma in een korte code ---------- */
 export function encodeProgram(p: Program): string {
   const json = JSON.stringify(p);

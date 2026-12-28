@@ -11,11 +11,10 @@ import { blokkenKeuze, halveDraai, isZeker, kansen, lichtScherp, meet, omdraaien
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import type { PcLesson } from './content/pc-lessen';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import './verhaal.css';
 import './geschiedenis.css';
 
-const w = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 
 /** Les 1: drie tandwielen met tien standen. Tik een wiel een tand verder, of tik Plus 1. */
 const tandwielen: Widget = {

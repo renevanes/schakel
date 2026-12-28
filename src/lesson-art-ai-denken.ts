@@ -4,18 +4,8 @@
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { blad as doc, klein as label, L, modelBlok as model, padOpen as line, regels, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp';
 
-type Art = readonly [caption: readonly [nl: string, en: string], svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '" fill="none"/>';
-const circ = (x: number, y: number, r: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const label = (x: number, y: number, s: string): string => tx(x, y, s, 'mid tiny');
-const model = (x: number, y: number): string => box(x, y, 56, 44, 'chip') + tx(x + 28, y + 26, L('model', 'model'), 'mid tiny chiptx');
-const regels = (x: number, y: number, n: number, w = 50, hot = -1): string => Array.from({ length: n }, (_, i) => line('M' + x + ' ' + (y + i * 10) + 'h' + (w - (i % 2) * 12), i === hot ? 'sig hot' : 'w fine')).join('');
-const doc = (x: number, y: number, hot = false): string => box(x, y, 34, 42, hot ? 'hot' : 'paper') + regels(x + 6, y + 10, 3, 22);
 const blokjes = (x: number, y: number, n: number, hot: number[] = [], size = 16): string => Array.from({ length: n }, (_, i) => box(x + i * (size + 4), y, size, size, hot.includes(i) ? 'hot' : 'paper')).join('');
 /** Een harnas: een kader om het model met vier vakjes eromheen. */
 const harnas = (x: number, y: number): string => box(x, y, 120, 96, 'paper') + box(x + 32, y + 26, 56, 44, 'chip') + tx(x + 60, y + 52, L('model', 'model'), 'mid tiny chiptx')

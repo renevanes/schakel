@@ -1,8 +1,6 @@
 /** Tekeningen bij Wiskunde achter techniek, deel De wiskunde achter AI (46-5). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, groot, kader, lijn, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
+import { bij, groot, kader, lijn, pad, pijl, rij, rond, vak, type Art, tandwiel } from './teken-hulp';
 
-/** Een tandwiel met n tanden rond (x, y). */
-const tandwiel = (x: number, y: number, r: number, n: number, cls = 'part'): string => rij(n, (i) => { const a = (i / n) * Math.PI * 2; return rond(+(x + Math.cos(a) * r).toFixed(1), +(y + Math.sin(a) * r).toFixed(1), 3.5, cls); }) + rond(x, y, r, cls) + rond(x, y, 4, 'chip');
 /** Een staaf vanaf de onderlijn y omhoog. */
 const staaf = (x: number, y: number, h: number, cls = 'part'): string => vak(x, y - h, 24, h, cls);
 

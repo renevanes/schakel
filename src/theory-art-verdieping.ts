@@ -6,13 +6,8 @@ import { artFigure, battery, lamp, resistor, tx, wire } from './term-art';
 import { gateShape } from './gate-art';
 import { THEORY_BASE } from './content/theorie';
 import { lang } from './i18n';
+import { L, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'code'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const dot = (x: number, y: number, cls = 'hot', r = 5): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
 /** Een rij lampjes voor bits, links de hoogste. */
 const bits = (x: number, y: number, s: string, gap = 22, r = 8): string => [...s].map((c, i) => c === ' ' ? '' : lamp(x + i * gap, y, c === '1', r)).join('');
 const mono = (x: number, y: number, s: string, cls = 'small'): string => tx(x, y, s, 'mid ' + cls);

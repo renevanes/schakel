@@ -1033,7 +1033,7 @@ const EERSTE: Record<string, Art[]> = {
   ],
   'geschiedenis-kralen-en-tandwielen': [
     [['Twee schalen langs elkaar schuiven: 2 keer 3 lees je af bij 6.', 'Slide two scales past each other: 2 times 3 you read at 6.'],
-      box(10, 30, 220, 24, 'paper', 2) + box(50, 54, 180, 24, 'paper', 2) + ['1', '2', '3', '4', '6', '8'].map((n, i) => { const x = 10 + Math.log10(+n) * 200; return line('M' + x + ' 30v8', 'w') + tx(x, 48, n, 'mid tiny'); }).join('') + ['1', '2', '3'].map((n) => { const x = 50 + Math.log10(+n) * 200; return line('M' + x + ' 70v8', 'w') + tx(x, 68, n, 'mid tiny'); }).join('') + line('M' + (10 + Math.log10(6) * 200) + ' 24V96', 'sig hot')],
+      box(10, 30, 220, 24, 'paper', 2) + box(50, 54, 180, 24, 'paper', 2) + ['1', '2', '3', '4', '6', '8'].map((n) => { const x = 10 + Math.log10(+n) * 200; return line('M' + x + ' 30v8', 'w') + tx(x, 48, n, 'mid tiny'); }).join('') + ['1', '2', '3'].map((n) => { const x = 50 + Math.log10(+n) * 200; return line('M' + x + ' 70v8', 'w') + tx(x, 68, n, 'mid tiny'); }).join('') + line('M' + (10 + Math.log10(6) * 200) + ' 24V96', 'sig hot')],
   ],
   'geschiedenis-magnetische-trommel': [
     [['De ZEBRA: een trommel met 8192 woorden, ontworpen in Nederland.', 'The ZEBRA: a drum of 8192 words, designed in the Netherlands.'],

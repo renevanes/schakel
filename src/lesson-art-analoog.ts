@@ -3,19 +3,12 @@
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { klein as label, L, padOpen as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp';
 
-type Art = readonly [caption: readonly [nl: string, en: string], svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '" fill="none"/>';
-const circ = (x: number, y: number, r: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const label = (x: number, y: number, s: string): string => tx(x, y, s, 'mid tiny');
 /** Een golf van n perioden over breedte b, amplitude a, rond hoogte y. */
 const golf = (x: number, y: number, b: number, a: number, n = 2, cls = 'sig'): string => {
   const p = b / n;
-  return line('M' + x + ' ' + y + Array.from({ length: n }, (_, i) => 'q' + p / 4 + ' ' + -a * 2 + ' ' + p / 2 + ' 0q' + p / 4 + ' ' + a * 2 + ' ' + p / 2 + ' 0').join(''), cls);
+  return line('M' + x + ' ' + y + Array.from({ length: n }, (_) => 'q' + p / 4 + ' ' + -a * 2 + ' ' + p / 2 + ' 0q' + p / 4 + ' ' + a * 2 + ' ' + p / 2 + ' 0').join(''), cls);
 };
 /** Transistor (NPN) met basis links, collector boven, emitter onder, rond (x, y). */
 const transistor = (x: number, y: number): string => circ(x, y, 16, 'paper') + line('M' + (x - 22) + ' ' + y + 'h14M' + (x - 8) + ' ' + (y - 10) + 'v20M' + (x - 8) + ' ' + (y - 4) + 'l12 -10v-12M' + (x - 8) + ' ' + (y + 4) + 'l12 10v12') + arrow(x - 2, y + 9, x + 4, y + 14);

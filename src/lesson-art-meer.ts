@@ -3,17 +3,9 @@
  * Ze komen achter de tekeningen die de les al had, net als de kaarten zelf. Zelfgetekende SVG, viewBox 240 × 120.
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { L, pad as line, router, stip as dot, streep as arrow, type Art } from './teken-hulp';
+import { bars, box, tag, wave } from './lesson-art-uitbreiding-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part', r = 5): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number, cls = 'arrow'): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="' + cls + '"/>';
-const dot = (x: number, y: number, cls = 'hot', r = 5): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const line = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '"/>';
-/** Een vakje met een woord erin. */
-const tag = (x: number, y: number, w: number, s: string, cls = 'part'): string => box(x, y, w, 22, cls, 4) + tx(x + w / 2, y + 15, s, 'mid tiny' + (cls === 'code' ? ' codetx' : cls === 'chip' ? ' chiptx' : ''));
 /** Vakjes onder elkaar met een pijl ertussen: een rij stappen. */
 const steps = (x: number, items: string[], w = 120): string => items.map((s, i) => tag(x, 6 + i * 28, w, s) + (i ? arrow(x + w / 2, i * 28 - 1, x + w / 2, 5 + i * 28) : '')).join('');
 /** Vakjes naast elkaar met een pijl ertussen. */
@@ -21,22 +13,13 @@ const chain = (items: string[], y = 48, cls = 'part'): string => {
   const w = Math.floor((232 - (items.length - 1) * 10) / items.length);
   return items.map((s, i) => tag(4 + i * (w + 10), y, w, s, cls) + (i ? arrow(4 + i * (w + 10) - 9, y + 11, 4 + i * (w + 10) - 1, y + 11) : '')).join('');
 };
-/** Liggende balkjes met een naam en een waarde. */
-const bars = (rows: [label: string, w: number, value: string, cls?: string][], y0 = 14, gap = 32): string =>
-  rows.map(([label, w, value, cls], i) => tx(8, y0 + i * gap + 11, label, 'tiny') + box(84, y0 + i * gap, w, 14, 'bar ' + (cls ?? 'strong'), 3) + tx(90 + w, y0 + i * gap + 11, value, 'tiny')).join('');
 /** Een lijn door punten, met assen. */
 const graph = (pts: [number, number][], cls = 'sig'): string => line('M20 104H228M20 104V12', 'w fine') + line('M' + pts.map((p) => p.join(' ')).join('L'), cls);
 const phone = (x: number, y: number): string => box(x - 16, y - 28, 32, 56, 'screen', 6);
-const router = (x: number, y: number): string => '<circle cx="' + x + '" cy="' + y + '" r="11" class="router"/>' + tx(x, y + 4, 'R', 'mid tiny');
 const packet = (x: number, y: number, n: string, cls = 'packet'): string => box(x, y, 24, 16, cls, 3) + tx(x + 12, y + 12, n, 'mid tiny');
 const house = (x: number, y: number): string => '<path d="M' + (x - 26) + ' ' + (y + 28) + 'V' + y + 'L' + x + ' ' + (y - 22) + 'L' + (x + 26) + ' ' + y + 'V' + (y + 28) + 'Z" class="house"/>';
 const globe = (x: number, y: number, r = 16): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="globe"/>';
 const lockIcon = (x: number, y: number): string => line('M' + (x - 6) + ' ' + y + 'v-6a6 6 0 0 1 12 0v6') + box(x - 9, y, 18, 14, 'lockbody', 3);
-const wave = (x: number, y: number, w: number, a: number, n: number, cls = 'sig'): string => {
-  let d = 'M' + x + ' ' + y;
-  for (let i = 0; i < n; i++) { const s = w / n; d += 'q' + s / 4 + ' ' + -a + ' ' + s / 2 + ' 0t' + s / 2 + ' 0'; }
-  return line(d, cls);
-};
 const car = (x: number, y: number): string => box(x - 16, y - 20, 32, 40, 'part', 8) + box(x - 24, y - 10, 8, 20, 'chip', 2) + box(x + 16, y - 10, 8, 20, 'chip', 2);
 const bulb = (x: number, y: number, on = true): string => dot(x, y, on ? 'hot' : 'off', 9) + box(x - 5, y + 8, 10, 7, 'chip', 1);
 

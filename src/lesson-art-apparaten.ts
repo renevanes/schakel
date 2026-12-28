@@ -3,13 +3,8 @@
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120). Golven, lucht, oren en luidsprekers.
  */
 import { lamp, tx, wire } from './term-art';
-import { lang } from './i18n';
+import { bitRij as bitRow, blokHoog as blok, L, streep as arrow, vakRond as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
 const dot = (x: number, y: number, r = 3, cls = 'air'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
 const f1 = (n: number): string => n.toFixed(1);
 
@@ -76,8 +71,6 @@ function stairs(x: number, y: number, w: number, a: number, p: number, bits: num
   for (let k = 0; k < n; k++) { const v = Math.round(((Math.sin((k / n) * p * 2 * Math.PI) + 1) / 2) * m) / m * 2 - 1; d += (k ? 'L' : 'M') + f1(x + (k / n) * w) + ' ' + f1(y - a * v) + 'H' + f1(x + ((k + 1) / n) * w); }
   return '<path d="' + d + '" class="' + cls + '"/>';
 }
-/** Een rijtje bits als vakjes met 0 en 1. */
-const bitRow = (x: number, y: number, bits: string, size = 16): string => [...bits].map((b, i) => box(x + i * (size + 2), y, size, size, b === '1' ? 'code' : 'paper') + tx(x + i * (size + 2) + size / 2, y + size - 4, b, b === '1' ? 'mid tiny codetx' : 'mid tiny')).join('');
 /** Een wiel met spaken. */
 const wheel = (x: number, y: number, r: number, spokes: number, turn = 0): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="part"/>' + Array.from({ length: spokes }, (_, i) => { const a = turn + (i / spokes) * 2 * Math.PI; return '<path d="M' + x + ' ' + y + 'L' + f1(x + r * Math.cos(a)) + ' ' + f1(y + r * Math.sin(a)) + '" class="w"/>'; }).join('');
 /** Een telefoon met een scherm. */
@@ -97,8 +90,6 @@ function mod(x: number, y: number, w: number, a: number, soort: 'AM' | 'FM', dra
 }
 /** Een resonantiepiek. */
 const piek = (x: number, y: number, w: number, h: number, mid: number, br = 0.06): string => '<path d="' + Array.from({ length: 101 }, (_, i) => { const u = i / 100; return (i ? 'L' : 'M') + f1(x + u * w) + ' ' + f1(y - h / (1 + ((u - mid) / br) ** 2)); }).join('') + '" class="sig"/>';
-/** Een blokje met een kort woord. */
-const blok = (x: number, y: number, w: number, label: string, cls = 'chip'): string => box(x, y, w, 26, cls) + tx(x + w / 2, y + 17, label, 'mid tiny' + (cls === 'chip' ? ' chiptx' : cls === 'code' ? ' codetx' : ''));
 
 /** Een oog van opzij: bol met lens en pupil. */
 const eyeSide = (x: number, y: number, r = 34): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="paper"/><ellipse cx="' + (x - r + 6) + '" cy="' + y + '" rx="5" ry="12" class="code"/><path d="M' + (x + r - 4) + ' ' + (y - 20) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + r - 4) + ' ' + (y + 20) + '" class="sig hot"/>';
@@ -489,7 +480,7 @@ export const APPARATEN_ART: Record<string, Art[]> = {
     [['Helderheid voor elk pixel, kleur voor elk blokje van vier.', 'Brightness for every pixel, colour for every block of four.'],
       pixGrid(20, 30, 4, 16, (i, j) => (i + j) % 2 === 0) + pixGrid(150, 30, 2, 32, (i, j) => i === j)],
     [['Een blokje van acht bij acht als som van vaste patronen.', 'A block of eight by eight as a sum of fixed patterns.'],
-      pixGrid(20, 20, 8, 10, (i, j) => i < 4) + tx(115, 64, '+', 'mid') + pixGrid(130, 20, 8, 10, (i, j) => (i + j) % 2 === 0)],
+      pixGrid(20, 20, 8, 10, (i) => i < 4) + tx(115, 64, '+', 'mid') + pixGrid(130, 20, 8, 10, (i, j) => (i + j) % 2 === 0)],
     [['Van het ene beeldje naar het volgende verandert maar een stukje.', 'From one frame to the next only a small piece changes.'],
       box(20, 30, 90, 60, 'screen') + '<circle cx="50" cy="60" r="9" class="hot"/>' + box(130, 30, 90, 60, 'screen') + '<circle cx="174" cy="60" r="9" class="hot"/><circle cx="160" cy="60" r="9" class="sig dash"/>'],
     [['Confetti: bijna elk pixel verandert, dus de video moet veel sturen.', 'Confetti: almost every pixel changes, so the video has to send a lot.'],
@@ -505,7 +496,7 @@ export const APPARATEN_ART: Record<string, Art[]> = {
     [['Drie straaltjes vallen door hetzelfde gaatje op hun eigen kleur.', 'Three beams fall through the same hole onto their own colour.'],
       '<path d="M30 40L150 60M30 60L150 60M30 80L150 60" class="sig"/>' + box(150, 30, 6, 60, 'part') + '<circle cx="190" cy="48" r="7" style="fill:#e5484d"/><circle cx="190" cy="62" r="7" style="fill:#30a46c"/><circle cx="190" cy="76" r="7" style="fill:#3e63dd"/>'],
     [['Een plat scherm zet steeds één rij aan en stuurt alle kolommen tegelijk.', 'A flat screen switches on one row at a time and drives all columns at once.'],
-      pixGrid(60, 16, 6, 15, (i, j) => j === 2) + arrow(30, 55, 54, 55) + tx(30, 48, L('rij', 'row'), 'mid tiny')],
+      pixGrid(60, 16, 6, 15, (_, j) => j === 2) + arrow(30, 55, 54, 55) + tx(30, 48, L('rij', 'row'), 'mid tiny')],
   ],
   'app-het-beeldsignaal': [
     [['Hoog waar het licht is, laag waar het donker is.', 'High where it is light, low where it is dark.'],

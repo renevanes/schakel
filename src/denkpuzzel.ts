@@ -6,14 +6,13 @@ import { DENKPUZZELS, type Denkpuzzel } from './content/denkpuzzels';
 import { pathOf } from './paths';
 import { isRight, readNumber } from './denkpuzzel-core';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import { save, store, view } from './shared';
 
-const w = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 const gameKey = (key: string): string => 'denkpuzzel-' + key;
 
 export const puzzleFor = (pad: string, hoofdstuk: string): Denkpuzzel | undefined => DENKPUZZELS[pad + '/' + hoofdstuk];
-import { puzzleHref, puzzleSolved } from './denkpuzzel-blok';
+import { puzzleSolved } from './denkpuzzel-blok';
 
 export function renderDenkpuzzel(arg: string): void {
   const i = arg.indexOf('-'), pad = arg.slice(0, i), hoofdstuk = arg.slice(i + 1), key = pad + '/' + hoofdstuk, p = DENKPUZZELS[key], path = pathOf(pad);

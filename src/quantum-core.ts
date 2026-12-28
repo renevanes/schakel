@@ -68,8 +68,6 @@ export function delers(a: number, n: number): [number, number] | null {
 }
 
 /* ---------- Fouten verbeteren met drie qubits ---------- */
-/** Twee controles: is qubit 1 gelijk aan 2, en 2 gelijk aan 3? Uit de uitkomsten volgt welke omviel (0 = geen). */
-export const controles = (bits: number[]): [boolean, boolean] => [bits[0] !== bits[1], bits[1] !== bits[2]];
 export const welkeOm = ([c1, c2]: [boolean, boolean]): number => (c1 && c2 ? 2 : c1 ? 1 : c2 ? 3 : 0);
 /** De kans dat drie qubits samen fout gaan als elk met kans p omvalt: twee of drie tegelijk. */
 export const kansFoutDrie = (p: number): number => 3 * p * p * (1 - p) + p * p * p;

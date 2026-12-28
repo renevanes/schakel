@@ -11,6 +11,7 @@ import { accountState } from './profiles';
 import { doneCount, view } from './shared';
 import { AccountError, accountsOn, childLogin, login, recover, register, type Age } from './schakel-account';
 import { configured as googleOn } from './google-account';
+import { esc } from './html';
 
 const BACK = 'schakel.naInloggen';
 const AUTH = /^#(inloggen|registreren|wachtwoord-vergeten|inlogcode)$/;
@@ -48,7 +49,6 @@ export function strength(pw: string): number {
   return pw.length >= 10 && kinds >= 2 ? 2 : 1;
 }
 
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 interface FieldOpts { name: string; label: string; type?: string; auto: string; hint?: string; max?: number; placeholder?: string }
 function fieldHtml(o: FieldOpts): string {

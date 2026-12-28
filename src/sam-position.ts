@@ -9,6 +9,7 @@ export function readPosition(value: string | null): Point | undefined {
     const p = JSON.parse(value ?? 'null');
     if (Number.isFinite(p?.x) && Number.isFinite(p?.y)) return { x: clamp(p.x), y: clamp(p.y) };
   } catch { /* met de standaardplek beginnen */ }
+  return undefined;
 }
 
 export function relativePosition(x: number, y: number, area: Bounds): Point {

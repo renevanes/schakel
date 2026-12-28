@@ -4,7 +4,6 @@ import { en } from '../src/content/en';
 import { niveausNl } from '../src/content/niveaus';
 import { niveausEn } from '../src/content/en-niveaus';
 import { icon } from '../src/icons';
-import { t } from '../src/i18n';
 import { LEVELS, applyLevel, chooseLevel, easierButton, easierLevel, lessonLevel, levelOf, levelText } from '../src/levels';
 
 describe('de niveaus (hoe de uitleg klinkt)', () => {

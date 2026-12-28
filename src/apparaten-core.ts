@@ -22,8 +22,6 @@ export const zelfdeToon = (f: number, a: number, doel: [number, number]): boolea
 export const veiligeUren = (db: number): number => 8 / 2 ** ((db - 85) / 3);
 export const oorVeilig = (db: number, uur: number): boolean => uur <= veiligeUren(db);
 
-/** De trechter van een luidspreker: stroom vooruit duwt naar voren (1), achteruit trekt terug (-1), geen stroom is het midden. */
-export const trechter = (stroom: -1 | 0 | 1): -1 | 0 | 1 => stroom;
 /** Hoe vaak de trechter van richting wisselde: van voren naar achteren telt als één keer heen en weer, en andersom ook. */
 export function heenEnWeer(standen: number[]): number {
   const s = standen.filter((x) => x !== 0);

@@ -29,6 +29,7 @@ import { LEVELS, levelIcon } from './levels';
 import { $, C, icon as pathIcon, linkTerms, view } from './shared';
 import { les } from './les-laden';
 import { activeRouteSlugs, homeOf, kijkLesson } from './paths';
+import { esc } from './html';
 
 const modules = () => les().theory.theoryParts().flatMap((p) => p.modules);
 let mapCache: TermMap | null = null, itemCache: SearchItem[] | null = null, itemLessen: LibItem[] | null = null;
@@ -42,7 +43,6 @@ const items = (): SearchItem[] => {
 let spotCache: TermSpots | null = null;
 /** Waar elk begrip staat in alle lessen, ook de kijk- en programmeerlessen. Rekent Schakel uit de lessen zelf uit. */
 const spots = (): TermSpots => (spotCache ??= termSpots(C, modules(), lang, map(), les().kijkTerms));
-const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 /** Waar een les staat, zoals boven de titel van de les: pad › hoofdstuk. */
 const plekVan = (slug: string): string => { const th = thuisVan(C, slug); return th ? kruimelTekst(th) : ''; };

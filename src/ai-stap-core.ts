@@ -59,8 +59,6 @@ export const PIX_TARGET = ['00100', '01110', '10101', '00100', '00100'].join('')
 export const PIX_SIZE = 5;
 export const pixRows = (g: number[]): string[] => Array.from({ length: PIX_SIZE }, (_, r) => g.slice(r * PIX_SIZE, r * PIX_SIZE + PIX_SIZE).join(' '));
 export const pixSame = (g: number[]): boolean => g.every((v, i) => v === PIX_TARGET[i]);
-/** Grijswaarden: 0 is zwart, 255 is wit. */
-export const GRAYS = [0, 64, 128, 192, 255];
 
 /* ---------- Tekst in stukjes ---------- */
 /** Elke zin met zijn stukjes (tokens) en het nummer van elk stukje in de woordenlijst van het model. */
@@ -69,7 +67,6 @@ export const TOKEN_SENTENCES: { nl: [string, number][]; en: [string, number][] }
   { nl: [['Ik', 1452], [' fiets', 30115], [' naar', 2112], [' school', 5410], ['.', 13]], en: [['I', 40], [' cycle', 6772], [' to', 284], [' school', 1524], ['.', 13]] },
   { nl: [['Onge', 25711], ['loof', 40981], ['lijk', 7720], ['!', 0]], en: [['Un', 3118], ['belie', 35514], ['vable', 11203], ['!', 0]] },
 ];
-export const tokenCount = (k: number, en: boolean): number => TOKEN_SENTENCES[k][en ? 'en' : 'nl'].length;
 
 /* ---------- Woorden als plekken ---------- */
 /** Elk woord met twee getallen: hoe levend (0-9) en hoe groot (0-9). */

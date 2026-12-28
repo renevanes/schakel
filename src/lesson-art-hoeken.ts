@@ -1,8 +1,6 @@
 /** Tekeningen bij Wiskunde achter techniek, deel Hoeken en afstanden (46-6). Eén tekening per uitlegkaart, viewBox 240 × 120. */
 import { bij, lijn, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
 
-/** Een assenstelsel met de oorsprong in (x, y). */
-const assen = (x: number, y: number, w: number, h: number): string => pijl(x, y, x + w, y) + pijl(x, y, x, y - h);
 /** Een ruitjesveld van n bij m vakjes van s breed, linksboven op (x, y). */
 const ruit = (x: number, y: number, n: number, m: number, s: number): string => rij(n + 1, (i) => lijn(x + i * s, y, x + i * s, y + m * s, 'w thin')) + rij(m + 1, (i) => lijn(x, y + i * s, x + n * s, y + i * s, 'w thin'));
 

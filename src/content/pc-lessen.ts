@@ -58,7 +58,6 @@ export const PC_PARTS: { title: Words; sub: Words; first: string }[] = [
 
 export { BOARD_SPOTS } from './moederbord';
 
-const q = (qq: Words, opts: Words[], why: Words): PcQuestion => ({ q: qq, opts, a: 0, why });
 
 
 /** De lessen zelf staan in src/lessen/computer/, elk in één bestand. */

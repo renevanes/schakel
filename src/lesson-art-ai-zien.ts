@@ -4,18 +4,9 @@
  * één per uitlegkaart. Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { blad as doc, klein as label, L, padOpen as line, regels, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp';
 
-type Art = readonly [caption: readonly [nl: string, en: string], svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '" fill="none"/>';
-const circ = (x: number, y: number, r: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const label = (x: number, y: number, s: string): string => tx(x, y, s, 'mid tiny');
 const model = (x: number, y: number, s = L('model', 'model')): string => box(x, y, 56, 44, 'chip') + tx(x + 28, y + 26, s, 'mid tiny chiptx');
-const regels = (x: number, y: number, n: number, w = 50, hot = -1): string => Array.from({ length: n }, (_, i) => line('M' + x + ' ' + (y + i * 10) + 'h' + (w - (i % 2) * 12), i === hot ? 'sig hot' : 'w fine')).join('');
-const doc = (x: number, y: number, hot = false): string => box(x, y, 34, 42, hot ? 'hot' : 'paper') + regels(x + 6, y + 10, 3, 22);
 /** Een raster van n × n tegels; hot zijn de nummers die oplichten. */
 const raster = (x: number, y: number, n: number, size: number, hot: number[] = []): string => Array.from({ length: n * n }, (_, i) => box(x + (i % n) * size, y + Math.floor(i / n) * size, size - 2, size - 2, hot.includes(i) ? 'hot' : 'paper')).join('');
 /** Een telefoon, staand. */

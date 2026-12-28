@@ -12,7 +12,7 @@
  */
 import { BTN, LED, PWR, R, W, settle, type Circuit, type Part, type State } from './core';
 import { lang, t } from './i18n';
-import { addColumns, alu, gate, inputsOf, latch, rng, subtract, toBits, truthTable, type AluOp, type GateName } from './theory-core';
+import { addColumns, alu, gate, inputsOf, latch, rng, subtract, toBits, type AluOp, type GateName } from './theory-core';
 
 export type Fig = { tableOf: GateName } | { gate: GateName; a: boolean; b: boolean } | { bits: boolean[] } | { gates: [GateName, GateName]; a: boolean; b: boolean; c: boolean };
 export type Exercise =
@@ -36,7 +36,6 @@ const near = (r: () => number, n: number, max: number): number[] => {
   for (const d of shuffle(r, [1, -1, 2, -2, 4, -4, 8, -8])) { const x = n + d; if (x >= 0 && x <= max && x !== n) out.add(x); if (out.size === 3) break; }
   return [...out];
 };
-const onOff = (v: boolean): string => (v ? t('aan') : t('uit'));
 export const gateNameNl = (g: GateName): string => ({ NOT: 'NIET', AND: 'EN', OR: 'OF', NAND: 'NEN', NOR: 'NOF', XOR: 'ANDERS', XNOR: 'XNOR' })[g];
 const gname = (g: GateName): string => (lang === 'en' ? g : gateNameNl(g));
 
@@ -137,7 +136,7 @@ const leakGen: Gen = (level, r) => {
     kept ? f(t('Je ververst na {k} tikken, voordat hij na {n} tikken onder de helft zakt.'), { k: every, n: empty }) : f(t('Na {n} tikken lees je al een 0. Verversen na {k} tikken is te laat.'), { k: every, n: empty }));
 };
 /** Geheugen zonder stroom: wat staat er nog na stroom eraf, in werkgeheugen of in een EEPROM? */
-const keepGen: Gen = (level, r) => {
+const keepGen: Gen = (_level, r) => {
   const value = 1 + Math.floor(r() * 255), place = Math.floor(r() * 16), lasting = r() < 0.5;
   const kind = lasting ? t('geheugen dat blijft (EEPROM)') : t('werkgeheugen (RAM)'), answer = lasting ? String(value) : t('Niets meer: het is weg');
   return mc(r, f(t('Op plek {p} van het {k} staat {v}. Je haalt de stroom eraf en zet hem weer aan. Wat staat er op plek {p}?'), { p: place, k: kind, v: value }), answer, [lasting ? t('Niets meer: het is weg') : String(value), String(255 - value === value ? 0 : 255 - value)],
@@ -369,13 +368,3 @@ export function makeExercise(slug: string, level: number, seed: number): Exercis
   return readBits(at, r);
 }
 
-/** Het juiste antwoord van een opgave, voor de tests en om na te kijken. */
-export function rightAnswer(e: Exercise): string {
-  switch (e.kind) {
-    case 'mc': return e.opts[e.a];
-    case 'table': return truthTable(e.gate).map((x) => +x.out).join('');
-    case 'tobits': return b2(toBits(e.n, e.width));
-    case 'number': return String(e.answer);
-    case 'plan': return String(e.wrong);
-  }
-}

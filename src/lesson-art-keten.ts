@@ -3,14 +3,8 @@
  * viewBox 240 × 120, één tekening per uitlegkaart, in de stijl van de andere lestekeningen.
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { hangslotKlein as lock, L, streep as arrow, vakPapier as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const lock = (x: number, y: number): string => '<path d="M' + (x - 6) + ' ' + y + 'v-6a6 6 0 0 1 12 0v6" class="w"/><rect x="' + (x - 9) + '" y="' + y + '" width="18" height="14" rx="3" class="lockbody"/>';
 
 export const KETEN_ART: Record<string, Art[]> = {
   'net-een-tik-op-verstuur': [

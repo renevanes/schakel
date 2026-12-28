@@ -4,11 +4,10 @@
  */
 import type { Words } from './content/pc-lessen';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { t, w } from './i18n';
 import type { Widget } from './pc';
 import './pcbouw.css';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 
 export /** Kies bij elke regel een plek uit een lijst, en kijk na. */
 function matchWidget(rows: { what: Words; right: number }[], options: () => string[]): Widget {

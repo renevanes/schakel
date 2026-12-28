@@ -5,28 +5,13 @@
  */
 import { tx } from './term-art';
 import { lang } from './i18n';
+import { hangslot as lock, L, oog as eye, pad as line, poppetjeNaam as person, scherm as screen, server, streep as arrow, vakRond as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '"/>';
 /** Een rij letters of cijfers in vakjes; hot zet een vakje in de kleur van iets dat opvalt. */
 const cells = (x: number, y: number, s: string, size = 16, hot: number[] = [], cls = 'paper'): string => [...s].map((c, i) =>
   (c === ' ' ? '' : box(x + i * size, y, size - 2, size, hot.includes(i) ? 'packet' : cls) + tx(x + i * size + (size - 2) / 2, y + size * 0.72, c, 'mid small' + (hot.includes(i) ? ' hot' : '')))).join('');
-/** Een hangslot, dicht of open. */
-const lock = (x: number, y: number, open = false): string => '<path d="M' + (x - 8) + ' ' + y + 'v-8a8 8 0 0 1 16 0' + (open ? 'v-4' : 'v8') + '" class="w"/><rect x="' + (x - 12) + '" y="' + y + '" width="24" height="18" rx="3" class="lockbody"/>';
 /** Een sleutel: ring, steel en twee tanden. */
 const key = (x: number, y: number, cls = 'w'): string => '<circle cx="' + x + '" cy="' + y + '" r="7" class="' + cls + '" fill="none"/>' + line('M' + (x + 7) + ' ' + y + 'h26M' + (x + 27) + ' ' + y + 'v6M' + (x + 21) + ' ' + y + 'v4', cls);
-/** Een poppetje met een naam eronder. */
-const person = (x: number, y: number, label = ''): string => '<circle cx="' + x + '" cy="' + (y - 14) + '" r="7" class="part"/>' + line('M' + (x - 11) + ' ' + (y + 8) + 'a11 11 0 0 1 22 0') + (label ? tx(x, y + 20, label, 'mid tiny') : '');
-/** Een scherm met een voetje. */
-const screen = (x: number, y: number, w = 44, h = 28): string => box(x - w / 2, y - h / 2, w, h, 'screen') + line('M' + (x - w / 2 - 6) + ' ' + (y + h / 2 + 3) + 'h' + (w + 12));
-/** Een oog: wie meekijkt. */
-const eye = (x: number, y: number): string => '<path d="M' + (x - 10) + ' ' + y + 'q10 -9 20 0q-10 9 -20 0z" class="part"/><circle cx="' + x + '" cy="' + y + '" r="3" class="chip"/>';
-/** Een kastje (server of router). */
-const server = (x: number, y: number): string => [0, 1, 2].map((i) => box(x - 16, y - 18 + i * 12, 32, 10, 'chip') + '<circle cx="' + (x + 10) + '" cy="' + (y - 13 + i * 12) + '" r="1.8" class="hot"/>').join('');
 /** Een vel papier met regels. */
 const doc = (x: number, y: number, lines: number, w = 46, h = 60): string => box(x, y, w, h, 'paper') + Array.from({ length: lines }, (_, i) => line('M' + (x + 8) + ' ' + (y + 14 + i * 9) + 'h' + (w - 16))).join('');
 /** Een rondje met ANDERS erin: het teken ⊕. */

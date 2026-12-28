@@ -4,15 +4,8 @@
  * satellieten en schotels.
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { aarde, aardeBoog, klein as label, L, pad as line, rond as circle, satelliet as sat, sterren, streep as arrow, vak as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '"/>';
-const circle = (x: number, y: number, r: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
 /** Een raket rechtop met zijn neus bij (x, y); s is de schaal, vuur zet een vlam onderaan. */
 const rocket = (x: number, y: number, s = 1, vuur = true): string => {
   const w = 10 * s, h = 36 * s;
@@ -21,13 +14,6 @@ const rocket = (x: number, y: number, s = 1, vuur = true): string => {
     box(x - w, y + 12 * s, 2 * w, h - 4 * s) + '<path d="M' + (x - w) + ' ' + (y + 12 * s) + 'Q' + x + ' ' + (y - 6 * s) + ' ' + (x + w) + ' ' + (y + 12 * s) + 'z" class="chip"/>' +
     circle(x, y + 22 * s, 3 * s, 'globe');
 };
-/** Een satelliet: een kastje met twee zonnepanelen. */
-const sat = (x: number, y: number, s = 1): string => box(x - 26 * s, y - 5 * s, 18 * s, 10 * s, 'screen') + box(x + 8 * s, y - 5 * s, 18 * s, 10 * s, 'screen') +
-  line('M' + (x - 8 * s) + ' ' + y + 'h' + 16 * s) + box(x - 6 * s, y - 7 * s, 12 * s, 14 * s, 'chip');
-/** Een deel van de aarde als boog onderaan, of een hele aarde. */
-const aardeBoog = (y = 100): string => '<path d="M-10 120Q120 ' + (y - 24) + ' 250 120z" class="globe"/>';
-const aarde = (x: number, y: number, r: number): string => circle(x, y, r, 'globe') + '<path d="M' + (x - r * 0.5) + ' ' + (y - r * 0.4) + 'q' + r * 0.3 + ' ' + r * 0.2 + ' ' + r * 0.2 + ' ' + r * 0.6 + '" class="mountain"/>';
-const sterren = (pts: [number, number][]): string => pts.map(([x, y]) => circle(x, y, 1.4, 'dot')).join('');
 /** Een schotelantenne die naar rechtsboven kijkt. */
 const schotel = (x: number, y: number, s = 1): string => '<path d="M' + (x - 14 * s) + ' ' + (y - 4 * s) + 'q' + 10 * s + ' ' + 20 * s + ' ' + 28 * s + ' ' + -6 * s + '" class="part"/>' +
   line('M' + x + ' ' + (y + 2 * s) + 'v' + 14 * s + 'M' + (x - 8 * s) + ' ' + (y + 16 * s) + 'h' + 16 * s) + line('M' + x + ' ' + (y + 2 * s) + 'l' + 6 * s + ' -' + 12 * s);
@@ -37,7 +23,6 @@ const persoon = (x: number, y: number): string => circle(x, y - 14, 6) + line('M
 const telefoon = (x: number, y: number): string => box(x - 9, y - 15, 18, 30, 'screen') + circle(x, y + 10, 1.6, 'dot');
 /** Een golfje van een radiosignaal tussen twee punten. */
 const golf = (x1: number, y1: number, x2: number, y2: number): string => line('M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2, 'sig dash');
-const label = (x: number, y: number, s: string): string => tx(x, y, s, 'mid tiny');
 
 export const RUIMTEVAART_ART: Record<string, Art[]> = {
   /* ---------- Het verhaal ---------- */

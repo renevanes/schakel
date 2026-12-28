@@ -13,10 +13,9 @@ import { bars } from './ai-taal';
 import { fmt, stepper } from './ai-motor';
 import { neuronSum } from './ai-core';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import type { Widget } from './pc';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 const num = (n: number): string => (n < 0 ? '−' + -n : String(n));
 const signed = (n: number): string => (n < 0 ? '− ' + -n : '+ ' + n);
 const yesNo = (b: boolean | number): string => (b ? t('ja') : t('nee'));

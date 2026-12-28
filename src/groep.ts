@@ -6,11 +6,12 @@
 import { cleanName, decodeGroup, encodeGroup, newGroupId, routeGroup, type GroupDef, type GroupRoute } from './groep-core';
 import { LEER_ROUTES, MATEN, routeOf, type Maat } from './content/leerroutes';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { t, w as wd } from './i18n';
 import { statusChip } from './pages';
 import { MAAT_NAMES, PATHS, pathItems, setRouteMaat } from './paths';
 import { linkTo, sharePanel, wireShare } from './share';
 import { $, C, save, store, view } from './shared';
+import { esc } from './html';
 
 /* Groepen van vóór 20 dec 2026 hebben nog members, nick en who; die worden niet meer gebruikt. */
 interface OwnGroup { name: string; lessons: string[]; made: string; route?: GroupRoute }
@@ -18,8 +19,6 @@ interface Joined { name: string; lessons: string[]; route?: GroupRoute }
 type GroupStore = { groups?: Record<string, OwnGroup>; joined?: Record<string, Joined> };
 const gs = (): GroupStore => store as unknown as GroupStore;
 const today = (): string => new Date().toISOString().slice(0, 10);
-const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 const defOf = (id: string, g: { name: string; lessons: string[]; route?: GroupRoute }): GroupDef => {
   const r = g.route && routeOf(g.route.key);
   return r ? routeGroup(id, g.name, r, g.route!.maat) : { id, name: g.name, lessons: g.lessons };

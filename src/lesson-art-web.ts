@@ -3,19 +3,8 @@
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { etiket as tag, hangslot as lock, L, oog as eye, pad as line, poppetjeNaam as person, scherm as screen, server, streep as arrow, vakRond as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '"/>';
-const lock = (x: number, y: number, open = false): string => '<path d="M' + (x - 8) + ' ' + y + 'v-8a8 8 0 0 1 16 0' + (open ? 'v-4' : 'v8') + '" class="w"/><rect x="' + (x - 12) + '" y="' + y + '" width="24" height="18" rx="3" class="lockbody"/>';
-const person = (x: number, y: number, label = ''): string => '<circle cx="' + x + '" cy="' + (y - 14) + '" r="7" class="part"/>' + line('M' + (x - 11) + ' ' + (y + 8) + 'a11 11 0 0 1 22 0') + (label ? tx(x, y + 20, label, 'mid tiny') : '');
-const screen = (x: number, y: number, w = 44, h = 28): string => box(x - w / 2, y - h / 2, w, h, 'screen') + line('M' + (x - w / 2 - 6) + ' ' + (y + h / 2 + 3) + 'h' + (w + 12));
-const eye = (x: number, y: number): string => '<path d="M' + (x - 10) + ' ' + y + 'q10 -9 20 0q-10 9 -20 0z" class="part"/><circle cx="' + x + '" cy="' + y + '" r="3" class="chip"/>';
-const server = (x: number, y: number): string => [0, 1, 2].map((i) => box(x - 16, y - 18 + i * 12, 32, 10, 'chip') + '<circle cx="' + (x + 10) + '" cy="' + (y - 13 + i * 12) + '" r="1.8" class="hot"/>').join('');
 /** Een telefoon, staand. */
 const phone = (x: number, y: number, cls = 'screen'): string => box(x - 10, y - 18, 20, 36, 'part') + box(x - 7, y - 14, 14, 26, cls);
 /** De router thuis: een plat kastje met twee antennes en lampjes. */
@@ -27,8 +16,6 @@ const wifi = (x: number, y: number, n = 3, cls = 'w'): string => Array.from({ le
 const env = (x: number, y: number, open = false, cls = 'paper'): string => box(x, y, 40, 26, cls) + line(open ? 'M' + x + ' ' + y + 'l20 -12l20 12' : 'M' + x + ' ' + y + 'l20 14l20 -14');
 /** Een vinkje. */
 const vink = (x: number, y: number, cls = 'w'): string => line('M' + x + ' ' + y + 'l4 4l8 -9', cls);
-/** Een label met een vakje eromheen. */
-const tag = (x: number, y: number, w: number, s: string, cls = 'paper'): string => box(x, y, w, 18, cls) + tx(x + w / 2, y + 13, s, 'mid tiny');
 /** Een huisje. */
 const huis = (x: number, y: number, w = 70, h = 60): string => line('M' + x + ' ' + (y + 20) + 'L' + (x + w / 2) + ' ' + y + 'L' + (x + w) + ' ' + (y + 20) + 'V' + (y + h) + 'H' + x + 'Z');
 

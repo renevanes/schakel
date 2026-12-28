@@ -3,17 +3,9 @@
  * viewBox 240 × 120, in de stijl van de andere lestekeningen.
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { ballon as bubble, L, lijnVlak as line, serverBreed as server, streep as arrow, vakPapier as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const line = (x: number, y: number, w: number, cls = 'w fine'): string => '<path d="M' + x + ' ' + y + 'h' + w + '" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const bubble = (x: number, y: number, w: number, h: number): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" class="bubble"/>';
 const laptop = (x: number, y: number): string => box(x, y, 56, 38, 'part') + box(x + 4, y + 4, 48, 30, 'screen') + '<path d="M' + (x - 6) + ' ' + (y + 42) + 'h68" class="w thick"/>';
-const server = (x: number, y: number): string => [0, 1, 2].map((i) => box(x, y + i * 18, 44, 14, 'chip')).join('') + [0, 1, 2].map((i) => '<circle cx="' + (x + 36) + '" cy="' + (y + 7 + i * 18) + '" r="2" class="hot"/>').join('');
 const lock = (x: number, y: number): string => '<path d="M' + (x - 7) + ' ' + y + 'v-7a7 7 0 0 1 14 0v7" class="w"/><rect x="' + (x - 10) + '" y="' + y + '" width="20" height="15" rx="3" class="lockbody"/>';
 const person = (x: number, y: number): string => '<circle cx="' + x + '" cy="' + (y - 10) + '" r="7" class="node"/><path d="M' + (x - 11) + ' ' + (y + 12) + 'a11 11 0 0 1 22 0" class="w"/>';
 const strike = (x: number, y: number, w: number): string => '<path d="M' + x + ' ' + y + 'h' + w + '" class="redflag"/>';

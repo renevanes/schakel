@@ -3,12 +3,12 @@
  * De schermen staan in modellenlab-proef.ts. Daarna kun je hetzelfde model openen in het lab. Alle uitslagen worden hier uitgerekend; tests/modellenlab-proeven.test.ts
  * kijkt na of de uitleg erbij klopt.
  */
-import { VOORBEELDEN, beste, ernaast, leeg, leer, oefenRijen, stapgroottes, toets, toetsRijen, uitkomst, vanVoorbeeld, zegt, type Getal, type Lijn } from './modellenlab-core';
+import { VOORBEELDEN, beste, ernaast, leeg, leer, oefenRijen, stapgroottes, toetsRijen, uitkomst, vanVoorbeeld, type Getal, type Lijn } from './modellenlab-core';
 import { plaatje } from './modellenlab-getal';
 import { mooi, procent, vul } from './modellenlab-gemeen';
 import { NAAM_VOORBEELDEN, toets as toetsNaam, vanNaamVoorbeeld, type Naam } from './modellenlab-naam-core';
 import type { LabProject } from './modellenlab-pak';
-import { SOORT_VOORBEELDEN, aantal, begin, goed, leegSoort, samples, stap, vanSoortVoorbeeld, verdeel, type Soort, type Stip } from './modellenlab-soort-core';
+import { SOORT_VOORBEELDEN, begin, goed, leegSoort, samples, stap, vanSoortVoorbeeld, verdeel, type Soort, type Stip } from './modellenlab-soort-core';
 import { legenda, vlak } from './modellenlab-soort';
 import { rng, type Net } from './ai-nn';
 import { lang, t } from './i18n';

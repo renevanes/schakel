@@ -13,7 +13,7 @@ const regels = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => [m[1].trim(
 
 describe('vakjes in overzichten zijn even groot', () => {
   it('geldt voor elk soort overzicht', () => {
-    for (const k of ['.lesson-rows', '.path', '.pad-route', '.path-cards', '.sq-grid', '.ow-grid', '.ow-chs', '.ai-ingangen', '.tiles', '.term-grid', '.bron-lijst', '.badge-grid', '.gallery', '.city']) expect(gelijk, k).toContain(k);
+    for (const k of ['.lesson-rows', '.path', '.pad-route', '.path-cards', '.sq-grid', '.ow-grid', '.ai-ingangen', '.tiles', '.term-grid', '.bron-lijst', '.badge-grid', '.gallery', '.city']) expect(gelijk, k).toContain(k);
   });
   /* term-cards is lopende uitleg bij een begrip, geen vakjes. */
   it('gebruikt voor elke lijst met lessen een van deze overzichten', () => {

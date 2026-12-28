@@ -7,12 +7,12 @@ import config from './buddy-config.json';
 import { cleanProgram, SLOTS, type Program, type Slot } from './code-core';
 import { icon } from './icons';
 import { lang, t } from './i18n';
+import { esc } from './html';
 
 const base = config.url.replace(/\/$/, '');
 export const samWritesOn = Boolean(base);
 
 export interface SamAnswer { uitleg: string; programma: string; plekken: { plek: string; uitleg: string }[]; kan_niet: string }
-const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 /** Leest het antwoord van de server: het programma wordt hier nagekeken, zodat er alleen bekende blokken op je scherm komen. */
 export function readSam(a: SamAnswer, robot: boolean): { program: Program | null; answer: SamAnswer } {

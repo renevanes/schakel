@@ -1,9 +1,8 @@
 import type { State } from './core';
 import { gateLabel, gateShape } from './gate-art';
-import { t } from './i18n';
+import { t, w as word } from './i18n';
 import type { GateName } from './theory-core';
 import type { Words } from './content/proberen';
-import { lang } from './i18n';
 
 /**
  * Van binnen: de poorten van een schakeling als tekening die meeleeft (wens Rene, 14 dec 2026:
@@ -238,7 +237,6 @@ export function diagramFor(slug: string): Diagram | undefined {
   return DIAGRAMS[slug];
 }
 
-const word = (w: Words): string => w[lang === 'en' ? 1 : 0];
 
 /** De tekening zelf. hint: het nummer van een poort die even oplicht, omdat de proef ernaar wijst. */
 /** labels: de namen van de knoppen in de taal van de les; die vervangen de namen uit de spec. */

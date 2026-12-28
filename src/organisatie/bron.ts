@@ -8,8 +8,8 @@
  * Geen DOM.
  */
 import type { Content } from '../content/types';
-import type { PcLesson, Words } from '../content/pc-lessen';
-import { lang, t } from '../i18n';
+import type { PcLesson } from '../content/pc-lessen';
+import { t, w } from '../i18n';
 import { lessonHref } from '../lesson-links';
 import { homeOf } from '../paths';
 import { leesInhoud, type Bestanden, type EigenInhoud, type EigenLes } from './lezen';
@@ -27,7 +27,6 @@ export interface Bron {
   sleutel: (slug: string) => string;
 }
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 
 /* ---------- Pakket ---------- */
 

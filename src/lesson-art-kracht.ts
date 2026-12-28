@@ -1,10 +1,8 @@
 /** Tekeningen bij Hoe apparaten werken, deel Kracht en beweging (29-20). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, lijn, ovaal, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
+import { bij, lijn, ovaal, pad, pijl, rij, rond, vak, type Art, tandwiel } from './teken-hulp';
 
 /** Een auto van opzij met de neus rechts; (x, y) is linksonder op de weg. */
 const auto = (x: number, y: number, cls = 'chip'): string => pad('M' + x + ' ' + (y - 6) + 'v-12h8l8 -11h22l10 11h12v12Z', cls) + rond(x + 13, y - 5, 5, 'part') + rond(x + 47, y - 5, 5, 'part');
-/** Een tandwiel met n tanden rond (x, y). */
-const tandwiel = (x: number, y: number, r: number, n: number, cls = 'part'): string => rij(n, (i) => { const a = (i / n) * Math.PI * 2; return rond(+(x + Math.cos(a) * r).toFixed(1), +(y + Math.sin(a) * r).toFixed(1), 3.5, cls); }) + rond(x, y, r, cls) + rond(x, y, 4, 'chip');
 /** De weg of de vloer. */
 const grond = (y: number): string => lijn(10, y, 230, y, 'w thick');
 

@@ -1,5 +1,6 @@
 import { DISPLAY_CHOICES, getDisplay, saveDisplay, type DisplaySetting } from './display-settings';
 import { t } from './i18n';
+import { esc as attr } from './html';
 
 /**
  * Het knopje Weergave, in de kop van elk scherm en in de vaste lesbalk: alleen hoe het beeld eruitziet. Licht of donker, contrast,
@@ -7,7 +8,6 @@ import { t } from './i18n';
  * Taal, Sams uiterlijk en voorlezen staan hier bewust niet in (Rene, 14 dec 2026): taal heeft een eigen knop,
  * Sam kies je met een tik op Sams portret in de chat of op Meer > Sam en voorlezen (#sam).
  */
-const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 /** Half licht, half donker: het teken voor weergave en contrast. */
 export const displayIcon = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>';

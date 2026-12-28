@@ -189,7 +189,6 @@ export function bandit(eps: number, seed = 11): { total: number; pulls: number[]
   }
   return { total, pulls: N, est: Q };
 }
-export const banditBest = (): number => BANDIT_EPS.reduce((b, e) => (bandit(e).total > bandit(b).total ? e : b), BANDIT_EPS[0]);
 
 /** Vier pogingen met hun beloning; het voordeel is beloning min de vergelijkingswaarde. */
 export const PG_REWARDS = [10, 12, 9, 13];

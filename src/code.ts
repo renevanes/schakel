@@ -25,7 +25,7 @@ import { ZONDER_DIENSTEN } from './pakket';
 import { samPanel, wireSam } from './sam-schrijft';
 import { flashButton, flashNote, runFlash } from './board-flash';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import { easierButton, levelPill, levelOf, levelSwitch, snapExtra, type Level } from './levels';
 import { levelClick } from './level-switch';
 import { earn } from './rewards';
@@ -36,9 +36,8 @@ import { coverEstimate, readAloud } from './visuals';
 import { tipAttrs } from './tips';
 import { $, C, levelFor, lesBeeld, linkTerms, save, store, view } from './shared';
 import './code.css';
+import { esc } from './html';
 
-const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
-const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const SLOT_NAME: Record<Slot, () => string> = { start: () => t('Bij start'), steeds: () => t('Steeds'), knopA: () => t('Bij knop A'), knopB: () => t('Bij knop B'), schud: () => t('Bij schudden') };
 const SLOT_ICON: Record<Slot, string> = { start: 'play', steeds: 'again', knopA: 'press', knopB: 'press', schud: 'rotate' };
@@ -539,7 +538,7 @@ export function renderCodeLesson(slug: string): void {
     view.querySelectorAll<HTMLElement>('.code-phase').forEach((x) => { x.hidden = x.dataset.phase !== k; });
     if (k === 'test') check();
     if (k === 'extra') {
-      more.innerHTML = linkTerms(klaarScreen(L.slug, w(L.title), w(lv?.learn ?? L.learn), solved ? 0 : -1, true, plekKop(plek, false))) + plekEinde(plek) + verderKijken(L.slug) + (quiz.length ? reviewSlot() : '') + linkTerms(verderHtml(L, lv, solved, level));
+      more.innerHTML = linkTerms(klaarScreen(L.slug, w(L.title), w(lv?.learn ?? L.learn), solved ? 0 : -1, true, plekKop(plek, false))) + plekEinde(plek) + verderKijken(L.slug) + (quiz.length ? reviewSlot() : '') + linkTerms(verderHtml(L, lv, level));
       if (quiz.length) mountReview(more.querySelector<HTMLElement>('[data-lesson-review]')!, questionBank, quiz, { offerFirst: true, autoRetry: true });
     }
     if (k !== 'probeer') bench.stop();
@@ -615,7 +614,7 @@ function checkWhy(L: CodeLessonDef, program: Program): [string, string] | null {
 }
 
 /** Het scherm Verder: zo zit het, probeer ook, en hoe je het op je echte bordje zet. */
-function verderHtml(L: CodeLessonDef, lv: { snap: [string, string] } | null, solved: boolean, level: Level): string {
+function verderHtml(L: CodeLessonDef, lv: { snap: [string, string] } | null, level: Level): string {
   return     '<div class="card stack"><h2>' + icon('bulb') + t('Zo zit het') + '</h2><p>' + w(L.snap) + '</p>' + (lv ? snapExtra(w(lv.snap), level) : '') + easierButton(level) + '</div>' +
     '<div class="card stack"><h2>' + icon('star') + t('Probeer ook') + '</h2><p>' + w(L.challenge) + '</p></div>' +
     (isEsp32(L.kit) ? esp32Real(L) : isPico(L.kit) ? picoReal(L) :

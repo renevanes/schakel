@@ -40,7 +40,6 @@ export function toevalsRij(start: number, n: number): number[] {
 
 /** De vervangtabel (S-box) van vier bits: de eerste rij van de eerste tabel van DES. */
 export const SBOX = [14, 4, 13, 1, 2, 15, 11, 8, 3, 10, 6, 12, 5, 9, 0, 7];
-export const SBOX_TERUG = SBOX.map((_, i) => SBOX.indexOf(i));
 /** De rondefunctie van de mini-DES: ANDERS met de rondesleutel, dan door de vervangtabel. */
 export const f = (r: number, k: number): number => SBOX[(r ^ k) & 15];
 /** Eén Feistelronde heen: links wordt het oude rechts, rechts wordt links ANDERS f(rechts). */

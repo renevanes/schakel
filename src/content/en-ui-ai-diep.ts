@@ -133,8 +133,6 @@ export const UI_AI_DIEP: Record<string, string> = {
   "Vooruit kijken": "Look ahead",
   "omlaag: ": "down: ",
   "van de 200": "of the 200",
-  " keer": " times",
-  "Samen: ": "Together: ",
   /* deel 9 */
   " hertz": " hertz",
   "Beeld over: ᾱ = ": "Picture left: ᾱ = ",
@@ -179,7 +177,6 @@ export const UI_AI_DIEP: Record<string, string> = {
   "tik: ": "click: ",
   "uitgesmeerd": "smeared",
   "zonder tekst": "without text",
-  "Gok: ": "Guess: ",
   /* deel 10 */
   " pogingen: ": " attempts: ",
   "Afstand d": "Distance d",
@@ -216,5 +213,4 @@ export const UI_AI_DIEP: Record<string, string> = {
   "lengte: ": "length: ",
   "onschuldig": "innocent",
   "schadelijk": "harmful",
-  "Drempel: ": "Threshold: ",
 };

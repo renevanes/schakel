@@ -24,7 +24,6 @@ function box(els: HTMLElement[]): DOMRect {
 }
 
 let active: (() => void) | null = null;
-export const tourOpen = (): boolean => !!active;
 
 /**
  * Start de rondleiding met de stops die nu in beeld zijn. parts: welke delen; zonder: alles op dit scherm.

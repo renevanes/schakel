@@ -1,5 +1,5 @@
 import { codeles } from '../../codeles';
-import { P, lv, v } from './hulp';
+import { P, lv } from './hulp';
 import { digitOn } from '../code-microbit/hulp';
 
 export default codeles({

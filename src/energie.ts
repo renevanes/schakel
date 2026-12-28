@@ -13,10 +13,9 @@ import { proefSpellen } from './proef-spel';
 import { KERNENERGIE_PROEVEN } from './content/kernenergie-proeven';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import './apparaten.css';
 
-const w = (x: readonly [string, string]): string => (lang === 'en' ? x[1] : x[0]);
 const num = (n: number, d = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: d, minimumFractionDigits: d });
 
 /* ---------------------------------------------------------------- Wat energie is */

@@ -1,7 +1,6 @@
 /** Tekeningen bij AI van binnen, deel Van score naar kans (17-23). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, groot, kader, lijn, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
+import { bij, fout, groot, kader, lijn, pad, pijl, rij, rond, vak, type Art, assenVast as assen } from './teken-hulp';
 
-const assen = lijn(20, 102, 226, 102, 'w fine') + lijn(20, 102, 20, 10, 'w fine');
 const envelop = (x: number, y: number, w = 44, h = 28): string => vak(x, y, w, h) + pad('M' + x + ' ' + y + 'l' + w / 2 + ' ' + h * 0.55 + 'l' + w / 2 + ' ' + -h * 0.55, 'w fine');
 /** Een balk van links naar rechts met een naam ervoor en een getal erachter. */
 const balk = (y: number, naam: [string, string], breed: number, getal: [string, string], cls = 'part'): string => bij(34, y + 11, ...naam) + vak(66, y, breed, 14, cls) + bij(66 + breed + 20, y + 11, ...getal);

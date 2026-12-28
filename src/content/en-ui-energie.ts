@@ -20,7 +20,6 @@ export const UI_ENERGIE: Record<string, string> = {
   "Reken liter maal 4,2 maal het aantal graden.": "Work out litres times 4.2 times the number of degrees.",
   "Water opwarmen kost veel energie.": "Heating water takes a lot of energy.",
   "Geleidt goed": "Conducts well",
-  "Houdt tegen": "Holds back",
   "Alles goed. Metalen voeren warmte weg, stilstaande lucht houdt haar tegen.": "All correct. Metals carry heat away, still air holds it back.",
   ", U-waarde ": ", U-value ",
   "Reken U-waarde maal 2 maal 15.": "Work out the U-value times 2 times 15.",

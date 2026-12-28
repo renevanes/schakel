@@ -5,11 +5,8 @@
  */
 import { naarKijkles } from '../lessen/les';
 import { LESSEN as VERHAAL } from '../lessen/beveiliging/verhaal';
-import type { PcLesson, Words } from './pc-lessen';
 import type { PadVerhaal } from './pad-verhaal';
 
-type Card = PcLesson['cards'][number];
-const card = (h: Words, p: Words, bouwer: Words, maker: Words): Card => ({ h, p, levels: { bouwer, maker } });
 
 export const BEVEILIGING_VERHAAL: PadVerhaal = {
   pad: 'beveiliging', id: 36, titel: ['Waarom geheimen werken', 'Why secrets work'],

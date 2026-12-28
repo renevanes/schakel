@@ -2,8 +2,7 @@
 import { controle } from './modellenlab-basis';
 import { TEKENS, letterFout, letterGetallen, letterKansen, letterStap, verzinVijf, voorbeelden, type Lettermodel } from './ai-groei-core';
 import {
-  MAX_LETTERS, MAX_STAPPEN, MAX_WOORDEN, MIN_WOORDEN, NAAM_VOORBEELDEN, STAP, WARMTE, beginLeren, besteStap, leegNaam, leerVerder, leesWoorden, lerenVan, letterKans, oefenWoorden, onthoud, toets, toetsWoorden, vanNaamVoorbeeld,
-  type Leren, type Naam,
+  MAX_LETTERS, MAX_STAPPEN, MAX_WOORDEN, MIN_WOORDEN, NAAM_VOORBEELDEN, STAP, WARMTE, beginLeren, besteStap, leegNaam, leerVerder, leesWoorden, lerenVan, letterKans, oefenWoorden, onthoud, toets, toetsWoorden, vanNaamVoorbeeld, type Naam,
 } from './modellenlab-naam-core';
 import { toonTrainen, type FoutPunt } from './modellenlab-train';
 import { deelScherm, MAX_UITLEG, OORDEEL_KORT, UITLEG_STAPPEN, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';

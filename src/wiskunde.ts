@@ -14,10 +14,9 @@ import { KANS_PROEVEN } from './content/kans-proeven';
 import { WIS_AI_PROEVEN } from './content/wis-ai-proeven';
 import { HOEKEN_PROEVEN } from './content/hoeken-proeven';
 import { proefSpellen } from './proef-spel';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import './apparaten.css';
 
-const w = (x: readonly [string, string]): string => (lang === 'en' ? x[1] : x[0]);
 const num = (n: number, d = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: d });
 const svg = (inner: string): string => '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true">' + inner + '</svg>';
 const schuif = (label: string, data: string, min: number, max: number, step: number, value: number, eenheid = ''): string =>

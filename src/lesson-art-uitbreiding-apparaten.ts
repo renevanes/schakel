@@ -2,10 +2,9 @@
  * Tekeningen bij uitgebreide lessen van Hoe apparaten werken. Zelfgetekende SVG, viewBox 240 × 120.
  * lesson-art-uitbreiding.ts voegt dit samen met de andere delen.
  */
-import { L, arrow, bars, bit, box, dot, line, tag, wave, type Art } from './lesson-art-uitbreiding-hulp';
+import { L, arrow, bars, bit, box, dot, line, tag, wave, type Art, tel } from './lesson-art-uitbreiding-hulp';
 import { tx } from './term-art';
 
-const tel = (x: number, y: number): string => box(x, y, 34, 60, 'part', 6) + line('M' + (x + 12) + ' ' + (y + 54) + 'h10', 'w fine');
 
 export const UITBREIDING_APPARATEN: Record<string, Art[]> = {
   'app-de-afstandsbediening': [
@@ -238,7 +237,7 @@ export const UITBREIDING_APPARATEN: Record<string, Art[]> = {
   ],
   'app-klankkleur': [
     [['Een klankbeeld: tijd naar rechts, toonhoogte omhoog.', 'A spectrogram: time to the right, pitch upwards.'],
-      box(14, 14, 212, 92, 'code', 4) + [88, 70, 52, 34].map((y, i) => line('M24 ' + y + 'C70 ' + (y - 6) + ' 110 ' + (y + 6) + ' 150 ' + y, 'sig')).join('') + line('M190 22V100', 'sig hot')],
+      box(14, 14, 212, 92, 'code', 4) + [88, 70, 52, 34].map((y) => line('M24 ' + y + 'C70 ' + (y - 6) + ' 110 ' + (y + 6) + ' 150 ' + y, 'sig')).join('') + line('M190 22V100', 'sig hot')],
     [['De toon schuift naar de goede noot.', 'The tone is pushed to the right note.'],
       line('M14 30H226M14 60H226M14 90H226', 'w fine') + line('M20 70q30 -14 60 -6t60 -4', 'sig hot') + line('M150 60H226', 'sig') + arrow(140, 62, 150, 60)],
   ],

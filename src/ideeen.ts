@@ -3,15 +3,13 @@
  * De teksten en gegevens staan in content/ideeen-lessen.ts, de rekenregels in ideeen-core.ts.
  */
 import { ALGO_START, ALGO_STEPS, GRID, GRID_FLIP, GROW_SIZES, GUESS_MAX, IDEEEN_CHAPTER, IDEEEN_LESSONS, PACK_START, PLACES, PROGRAMS, ROADS, ROUTE_FROM, ROUTE_TO, SORT_START, TOWER_DISKS } from './content/ideeen-lessen';
-import type { Words } from './content/pc-lessen';
 import { badSpot, canMove, growth, inversions, isSorted, move, parity, road, runs, shortest, swapRight, towerMoves } from './ideeen-core';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { orderWidget, twoWayWidget } from './kijk-widgets';
 import './ideeen.css';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: 0 });
 const say = (root: HTMLElement, s: string): void => { root.querySelector('[data-say]')!.textContent = s; };
 

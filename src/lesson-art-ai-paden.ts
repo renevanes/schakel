@@ -3,17 +3,9 @@
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { L, lijnDun as line, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp';
+import { label, phone } from './teken-ai';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'code'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const dot = (x: number, y: number, cls = 'hot', r = 5): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const line = (x1: number, y1: number, x2: number, y2: number, cls = 'w fine'): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="' + cls + '"/>';
-/** Een vakje met tekst erin. */
-const label = (x: number, y: number, w: number, h: number, s: string, cls = 'part'): string => box(x, y, w, h, cls) + tx(x + w / 2, y + h / 2 + 4, s, cls === 'chip' ? 'mid tiny chiptx' : 'mid tiny');
 /** Kolommen netwerk: n neuronen per laag, met lijnen tussen de lagen. */
 const net = (x: number, y: number, lagen: number[], dx = 34, h = 80): string => {
   const pos = lagen.map((n, i) => Array.from({ length: n }, (_, j) => [x + i * dx, y + ((j + 1) * h) / (n + 1)] as const));
@@ -25,7 +17,6 @@ const net = (x: number, y: number, lagen: number[], dx = 34, h = 80): string => 
 const nums = (x: number, y: number, rows: string[]): string => rows.map((r, i) => tx(x, y + i * 13, r, 'tiny codetx')).join('');
 /** Een chatvenster met een vraag en een antwoord. */
 const chat = (x: number, y: number, vraag: string, antwoord: string): string => box(x, y, 104, 84, 'screen') + box(x + 30, y + 8, 68, 20, 'part') + tx(x + 64, y + 22, vraag, 'mid tiny') + box(x + 6, y + 36, 80, 20, 'paper') + tx(x + 46, y + 50, antwoord, 'mid tiny');
-const phone = (x: number, y: number): string => '<rect x="' + (x - 20) + '" y="' + (y - 36) + '" width="40" height="72" rx="7" class="part"/><rect x="' + (x - 15) + '" y="' + (y - 28) + '" width="30" height="52" rx="3" class="screen"/>';
 const check = (x: number, y: number, ok: boolean): string => tx(x, y, ok ? '✓' : '✗', ok ? 'mid ok' : 'mid bad');
 
 export const AI_PADEN_ART: Record<string, Art[]> = {

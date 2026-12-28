@@ -3,22 +3,14 @@
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { blokLaag as blok, klein as label, L, rond as circ, signaal as line, streep as arrow, vak as box, type Art } from './teken-hulp';
 
-type Art = readonly [caption: readonly [nl: string, en: string], svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (d: string, cls = 'sig'): string => '<path d="' + d + '" class="' + cls + '" fill="none"/>';
-const circ = (x: number, y: number, r: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const label = (x: number, y: number, s: string): string => tx(x, y, s, 'mid tiny');
 /** Een rij bits; aan bevat de posities (van rechts, 0 = rechts) die 1 zijn. */
 const bits = (x: number, y: number, n: number, aan: number[], s = 18): string => Array.from({ length: n }, (_, i) => {
   const b = n - 1 - i, on = aan.includes(b);
   return box(x + i * s, y, s - 3, 18, on ? 'hot' : 'paper') + tx(x + i * s + (s - 3) / 2, y + 13, on ? '1' : '0', 'mid tiny');
 }).join('');
 const chip = (x: number, y: number, w: number, h: number, s: string): string => box(x, y, w, h, 'chip') + tx(x + w / 2, y + h / 2 + 4, s, 'mid tiny chiptx');
-const blok = (x: number, y: number, w: number, s: string, cls = 'paper'): string => box(x, y, w, 18, cls) + tx(x + w / 2, y + 13, s, 'mid tiny' + (cls === 'chip' ? ' chiptx' : ''));
 const golf = (x: number, y: number, n: number, p: number, h = 16): string => line('M' + x + ' ' + y + Array.from({ length: n }, () => 'v-' + h + 'h' + p / 2 + 'v' + h + 'h' + p / 2).join(''));
 const stapel = (x: number, y: number, n: number, hot = -1): string => Array.from({ length: n }, (_, i) => box(x, y - i * 12, 60, 10, i === hot ? 'hot' : 'paper')).join('');
 const lamp = (x: number, y: number, aan: boolean): string => circ(x, y, 7, aan ? 'hot' : 'screen');

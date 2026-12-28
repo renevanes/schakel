@@ -5,10 +5,9 @@ import { KERN_DENK_RIJEN, KERN_HARNAS_LABELS, KERN_HARNAS_RIJEN } from './conten
 import { DELEN_RIJEN, FILM_KEUZES, FILM_RONDES, MIS_RIJEN, STEM_START, STEM_STAPPEN as STEM_ZIEN_STAPPEN, TEGEL_KEUZES, TEGEL_RONDES } from './content/ai-zien-lessen';
 import { ACCU_KEUZES, ACCU_RONDES, REDEN_LABELS, REDEN_RIJEN, REKENAAR_LABELS, REKENAAR_RIJEN, SAMEN_KLEIN_START, SAMEN_KLEIN_STAPPEN, SNEL_KEUZES, SNEL_RONDES } from './content/ai-klein-lessen';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import type { Widget } from './pc';
 
-const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
 const getal = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
 
 export const AI_DENKEN_WIDGETS: Record<string, Widget> = {

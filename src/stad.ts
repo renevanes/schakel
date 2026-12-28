@@ -7,6 +7,7 @@
 import type { Content } from './content/types';
 import { PATHS, lessonStatus, pathItems, pathProgress, statusName, type LessonStatus, type PathDef, type PathKey, type ProgressStore } from './paths';
 import { t } from './i18n';
+import { esc } from './html';
 
 export interface Plot { slug: string; title: string; href: string; status: LessonStatus; next: boolean; last: boolean; u: number; v: number; h: number }
 export interface District { key: PathKey; title: string; name: string; plots: Plot[]; done: number; built: number; total: number }
@@ -71,7 +72,6 @@ function pin(b: Plot): string {
   return '<g class="next-pin" aria-hidden="true"><path d="M' + x.toFixed(1) + ' ' + (y - 6).toFixed(1) + 'l-8 -14h16z"/><circle cx="' + x.toFixed(1) + '" cy="' + (y - 26).toFixed(1) + '" r="8.5"/></g>';
 }
 
-const esc = (x: string): string => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 /** De tekening van een wijk. De gebouwen achteraan eerst, zodat de voorste ervoor staan. */
 export function districtSvg(d: District): string {

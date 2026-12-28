@@ -1,6 +1,6 @@
 import type { Lesson } from './content/types';
-import type { Proef, Words } from './content/proberen';
-import { lang, t } from './i18n';
+import type { Proef } from './content/proberen';
+import { t, w as word } from './i18n';
 import { icon } from './icons';
 import { proefCheck } from './proberen-core';
 import './proberen.css';
@@ -10,7 +10,6 @@ import './proberen.css';
  * Eerst staat er alleen wat je doet. Zodra het gelukt is (of je tikt op Ik zie het), komen erbij:
  * wat je ziet en waarom het zo werkt. Laat het zien doet de proef voor je, als voorbeeld.
  */
-const word = (w: Words): string => w[lang === 'en' ? 1 : 0];
 
 /** sheet: op een telefoon staat de uitleg na het lukken in een paneel onderin. false = klein paneel (Gelukt, Waarom, Volgende proef), true = met Waarom erbij. */
 export function proefCard(L: Lesson, list: Proef[], at: number, open: ReadonlySet<number>, rich: (s: string) => string, sheet = false): string {

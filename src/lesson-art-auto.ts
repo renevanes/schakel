@@ -3,16 +3,8 @@
  * radar en camera’s, en het netwerk in je auto. Eén tekening per uitlegkaart, viewBox 240 × 120.
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { klein as label, L, pad as line, rond as circle, streep as arrow, vak as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="' + cls + '"/>';
-const line = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '"/>';
-const circle = (x: number, y: number, r: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => line('M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2, 'arrow');
-const label = (x: number, y: number, s: string): string => tx(x, y, s, 'mid tiny');
 /** Een auto van opzij met de voorkant rechts; (x, y) is linksonder. */
 const auto = (x: number, y: number, s = 1): string => '<path d="M' + x + ' ' + (y - 8 * s) + 'v' + -14 * s + 'l' + 14 * s + ' ' + -4 * s + 'l' + 14 * s + ' ' + -14 * s + 'h' + 30 * s + 'l' + 16 * s + ' ' + 16 * s + 'l' + 18 * s + ' ' + 4 * s + 'v' + 12 * s + 'z" class="part"/>' +
   circle(x + 20 * s, y - 6 * s, 7 * s, 'chip') + circle(x + 74 * s, y - 6 * s, 7 * s, 'chip');

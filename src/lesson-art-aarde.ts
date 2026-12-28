@@ -3,22 +3,8 @@
  * Eén tekening per uitlegkaart, viewBox 240 × 120, in de stijl van lesson-art-ruimtevaart.ts.
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { aarde, aardeBoog, klein as label, L, pad as line, rond as circle, satelliet as sat, sterren, streep as arrow, vak as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="' + cls + '"/>';
-const line = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '"/>';
-const circle = (x: number, y: number, r: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => line('M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2, 'arrow');
-const label = (x: number, y: number, s: string): string => tx(x, y, s, 'mid tiny');
-/** Een satelliet: een kastje met twee zonnepanelen. */
-const sat = (x: number, y: number, s = 1): string => box(x - 26 * s, y - 5 * s, 18 * s, 10 * s, 'screen') + box(x + 8 * s, y - 5 * s, 18 * s, 10 * s, 'screen') +
-  line('M' + (x - 8 * s) + ' ' + y + 'h' + 16 * s) + box(x - 6 * s, y - 7 * s, 12 * s, 14 * s, 'chip');
-const aardeBoog = (y = 100): string => '<path d="M-10 120Q120 ' + (y - 24) + ' 250 120z" class="globe"/>';
-const aarde = (x: number, y: number, r: number): string => circle(x, y, r, 'globe') + '<path d="M' + (x - r * 0.5) + ' ' + (y - r * 0.4) + 'q' + r * 0.3 + ' ' + r * 0.2 + ' ' + r * 0.2 + ' ' + r * 0.6 + '" class="mountain"/>';
-const sterren = (pts: [number, number][]): string => pts.map(([x, y]) => circle(x, y, 1.4, 'dot')).join('');
 /** Een wolk met zijn midden-onder op (x, y). */
 const wolk = (x: number, y: number, s = 1, cls = 'paper'): string => '<path d="M' + (x - 20 * s) + ' ' + y + 'q' + -8 * s + ' ' + -12 * s + ' ' + 6 * s + ' ' + -14 * s + 'q' + 6 * s + ' ' + -12 * s + ' ' + 20 * s + ' ' + -6 * s + 'q' + 14 * s + ' ' + -4 * s + ' ' + 14 * s + ' ' + 10 * s + 'q' + 10 * s + ' ' + 4 * s + ' 0 ' + 10 * s + 'z" class="' + cls + '"/>';
 /** Een capsule met het hitteschild naar links-onder, punt rechtsboven. */

@@ -2,10 +2,9 @@
  * Tekeningen bij uitgebreide lessen van Beveiliging. Zelfgetekende SVG, viewBox 240 × 120.
  * Deel 1 staat in lesson-art-uitbreiding.ts, dat beide delen samenvoegt.
  */
-import { L, arrow, bars, bit, box, dot, line, rek, tag, type Art } from './lesson-art-uitbreiding-hulp';
+import { L, arrow, bars, bit, box, dot, line, rek, tag, type Art, tel } from './lesson-art-uitbreiding-hulp';
 import { tx } from './term-art';
 
-const tel = (x: number, y: number): string => box(x, y, 34, 60, 'part', 6) + line('M' + (x + 12) + ' ' + (y + 54) + 'h10', 'w fine');
 const doos = (x: number, y: number): string => box(x, y, 40, 50, 'paper', 3) + line('M' + (x + 8) + ' ' + (y + 14) + 'h24M' + (x + 8) + ' ' + (y + 24) + 'h24M' + (x + 8) + ' ' + (y + 34) + 'h16', 'w fine');
 
 export const UITBREIDING_BEVEILIGING: Record<string, Art[]> = {
@@ -451,6 +450,6 @@ export const UITBREIDING_BEVEILIGING: Record<string, Art[]> = {
   ],
   'net-vak-wat-een-chip-verraadt': [
     [['Een korte dip in de stroom laat de chip één stap overslaan.', 'A short dip in the power makes the chip skip one step.'],
-      line('M10 40H100V80H106V40H230', 'sig') + dot(103, 86, 'hot', 5) + [40, 70, 130, 160, 190].map((x, i) => box(x, 92, 22, 16, 'paper', 2)).join('') + box(100, 92, 22, 16, 'code', 2)],
+      line('M10 40H100V80H106V40H230', 'sig') + dot(103, 86, 'hot', 5) + [40, 70, 130, 160, 190].map((x) => box(x, 92, 22, 16, 'paper', 2)).join('') + box(100, 92, 22, 16, 'code', 2)],
   ],
 };

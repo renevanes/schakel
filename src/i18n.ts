@@ -16,6 +16,12 @@ export const lang: Lang = detect();
 /** De Engelse tekst bij een Nederlandse brontekst. Ontbreekt die, dan blijft het Nederlands staan. */
 export const t = (s: string): string => (lang === 'en' ? pack.ui?.[s] ?? s : s);
 
+/** De tekst in de gekozen taal, uit een paar [Nederlands, Engels]. */
+export const w = (x: readonly [nl: string, en: string]): string => x[lang === 'en' ? 1 : 0];
+
+/** Een getal zoals je het in de gekozen taal schrijft: 1.234,5 of 1,234.5. */
+export const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
+
 export function setLang(to: Lang): void {
   try { localStorage.setItem(KEY, to); } catch { /* dan geldt de keuze alleen voor dit bezoek niet; de browsertaal blijft */ }
   location.reload();

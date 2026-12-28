@@ -3,15 +3,13 @@
  * Teksten en rekenregels staan in content/ai-verhaal.ts en content/ai-omjeheen.ts; het lesscherm is renderKijkLesson uit pc.ts.
  */
 import { AI_TIJDLIJN, AI_TIJDLIJN_START, GUESS_CASES, GUESS_KINDS, STEM_THRESHOLD, stemSum, stemYes } from './content/ai-verhaal';
-import type { Words } from './content/pc-lessen';
 import { AGENT_START, AGENT_STEPS, FAIR_TOTAL, FEED_TOPICS, SOUND_HEARD, SOUND_WORDS, WHERE_CASES, fairScores, feed, feedShare, soundDiff, soundGuess } from './content/ai-omjeheen';
 import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
 import type { Widget } from './pc';
-import { lang, t } from './i18n';
+import { t, w } from './i18n';
 import './verhaal.css';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 
 export const VERHAAL_AI_WIDGETS: Record<string, Widget> = {
   raden: matchWidget(GUESS_CASES, () => GUESS_KINDS.map(w)),

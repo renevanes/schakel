@@ -4,11 +4,10 @@
  */
 import type { Proef } from './content/pad-verhaal';
 import type { Widget } from './pc';
-import { lang, t } from './i18n';
+import { t, w } from './i18n';
 import './verhaal.css';
+import { esc } from './html';
 
-const w = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
-const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 /** Een vaste, door elkaar gehusselde volgorde (elke keer hetzelfde), nooit de goede volgorde zelf; gelijk aan shuffled in content/pad-verhaal.ts. */
 function shuffled(n: number): number[] {
   const out = Array.from({ length: n }, (_, i) => i);

@@ -1,12 +1,11 @@
 /** Wat Ontdekken (src/ontdekken.ts) kiest: de hoofdstukvragen, een handvol daarvan, en de les van Verras me. Geen DOM. */
 import type { Content } from './content/types';
-import { lang } from './i18n';
+import { w as wd } from './i18n';
 import { PATHS, pathItems, pathTabs, type PathDef, type PathTab } from './paths';
 import { PAD_PROGRAMMA } from './content/pad-programma';
 import type { OnderwerpKey } from './content/onderwerpen';
 import { onderwerpenVan } from './bibliotheek-index';
 
-const wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 /** Zoveel vragen staan er tegelijk. */
 export const HANDVOL = 6;
 /** Vragen die alleen in hun eigen pad te begrijpen zijn. */

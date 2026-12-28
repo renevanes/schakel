@@ -10,13 +10,13 @@ import { LEER_ROUTES, type LeerRoute } from './content/leerroutes';
 import { KERNPUNTEN } from './content/kernpunten';
 import { BRONNEN, HOOFDSTUK_BRONNEN, LES_BRONNEN, type BronSoort } from './content/bronnen';
 import { plain } from './buddy-knowledge';
+import { esc } from './html';
 
 export const SITE = 'https://renevanes.github.io/schakel/';
 
 /** Eén pagina: waar hij komt te staan (map met index.html) en de HTML. */
 export interface StaticPage { dir: string; title: string; description: string; html: string }
 
-const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** Hooguit n tekens, afgebroken op een woord. */
 export const clip = (s: string, n = 155): string => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[,;:]$/, '') + '…');
 

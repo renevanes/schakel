@@ -269,8 +269,6 @@ function seven(d: string): string {
 }
 
 let cache: Record<string, Art> | undefined;
-/** Heeft dit begrip een tekening? */
-export const hasTermArt = (id: string): boolean => id in (cache ??= arts());
 /** Klassen van de poorttekeningen (gate-art.ts) houden hun eigen naam; de rest krijgt t- ervoor, zodat geen regel van de site erin lekt. */
 const KEEP = new Set(['gate', 'gbody', 'gbody-line', 'glabel', 'wire']);
 const scope = (svg: string): string => svg.replace(/class="([^"]*)"/g, (_, c: string) => 'class="' + c.split(/\s+/).filter(Boolean).map((k) => (KEEP.has(k) ? k : 't-' + k)).join(' ') + '"');

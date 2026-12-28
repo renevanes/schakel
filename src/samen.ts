@@ -11,10 +11,9 @@ import { ROBOT_WORLDS } from './content/robot-lessen';
 import { CHALLENGES, challengeOfMonth, challengeSlug, type ChallengeDef } from './content/uitdagingen';
 import { icon } from './icons';
 import { ZONDER_DIENSTEN } from './pakket';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import { store, view } from './shared';
 
-const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
 const MONTHS = (): string[] => lang === 'en'
   ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
   : ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];

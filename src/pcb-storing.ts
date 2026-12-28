@@ -3,12 +3,10 @@
  * content/storing-lessen.ts. pcbouw.ts neemt ze op in zijn widgets.
  */
 import { BIOS_LABELS, BIOS_RIJEN, START_START, START_STAPPEN, STUUR_RIJEN, TRAAG_KEUZES, TRAAG_RONDES, VAST_LABELS, VAST_RIJEN } from './content/storing-lessen';
-import type { Words } from './content/pc-lessen';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { lang, t } from './i18n';
+import { t, w } from './i18n';
 import type { Widget } from './pc';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 
 export const STORING_WIDGETS: Record<string, Widget> = {
   'pcb-bios': matchWidget(BIOS_RIJEN, () => BIOS_LABELS.map(w)),

@@ -2,13 +2,14 @@ import { stepPicture } from './course-pictures';
 import { mountCourseDemo } from './course-demo';
 import { course, type CourseChapter, type Words } from './content/course';
 import { beginner } from './content/course-beginner';
-import { lang, t } from './i18n';
+import { t, w } from './i18n';
+import { esc } from './html';
 import { indexedQuestion, type Question } from './question-core';
 import { mountQuestion, questionSlot } from './question-view';
 import { save, store } from './shared';
 import { lessonModules, theoryCard } from './theory';
 import { newChipCards } from './begrippen';
-import type { Pace, TheoryItem } from './lesson-kind';
+import type { TheoryItem } from './lesson-kind';
 export { skipped } from './lesson-kind';
 import { leesKop, leesTekst } from './leesbaar';
 import './course.css';
@@ -20,21 +21,17 @@ import type { Lesson } from './content/types';
  * en uit de theoriekaarten die bij deze les horen.
  */
 
-const word = (value: Words): string => value[lang === 'en' ? 1 : 0];
-const escape = (value: string): string => value.replace(/[&<>"']/g, char =>
-  ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]!);
-const copy = (value: Words): string => escape(word(value));
+const copy = (value: Words): string => esc(w(value));
 
 /** Het hoofdstuk van de leerlijn dat bij deze les hoort, als dat er is. */
 export const lessonChapter = (L: Lesson): CourseChapter | undefined => course.find(ch => ch.practice.lesson === L.id);
 
 export { pace, setPace } from './pace';
-import { pace } from './pace';
 
 export function courseCheck(L: Lesson): Question | undefined {
   const ch = lessonChapter(L), guide = ch && beginner[ch.key];
   if (!guide) return;
-  return indexedQuestion('course-check', word(guide.check.question), guide.check.options.map(word), guide.check.answer, word(guide.check.why));
+  return indexedQuestion('course-check', w(guide.check.question), guide.check.options.map(w), guide.check.answer, w(guide.check.why));
 }
 
 export function recordCourseCheck(L: Lesson, correct: boolean): void {
@@ -47,7 +44,7 @@ export function lessonTheory(L: Lesson): TheoryItem[] {
   const items: TheoryItem[] = [], ch = lessonChapter(L), guide = ch && beginner[ch.key];
   /* Een blokje dat in deze les voor het eerst op het bord komt, krijgt eerst zijn eigen kaartje. */
   for (const c of newChipCards(L)) items.push({ kind: 'uitleg', label: c.label, html: c.html });
-  if (ch && guide) guide.steps.forEach((part, n) => items.push({ kind: 'uitleg', label: word(part.title), html:
+  if (ch && guide) guide.steps.forEach((part, n) => items.push({ kind: 'uitleg', label: w(part.title), html:
     '<section class="card stack"><h2 tabindex="-1">' + leesKop(copy(part.title)) + '</h2>' + stepPicture(ch.key, n) + leesTekst(copy(part.body)) + (part.term ? '<p class="course-term">' + copy(part.term) + '</p>' : '') + '</section>' }));
   for (const m of lessonModules(L.slug)) m.cards.forEach((_, k) => {
     const card = theoryCard(m.slug, k);
@@ -72,7 +69,7 @@ export function chapterDeeper(L: Lesson): string {
   return '<details class="card fold"><summary>' + t('Nieuwsgierig naar de techniek erachter?') + '</summary>' +
     '<ul class="course-flow">' + ch.flow.map(part => '<li>' + copy(part) + '</li>').join('') + '</ul>' +
     level(t('Verklaren'), ch.text.verklaren) + level(t('Ontwerpen'), ch.text.ontwerpen) +
-    (ch.sources.length ? '<h3>' + t('Naslag en bronnen') + '</h3><ul class="plain">' + ch.sources.map(source => '<li><a href="' + escape(source.url) + '">' + copy(source.label) +
+    (ch.sources.length ? '<h3>' + t('Naslag en bronnen') + '</h3><ul class="plain">' + ch.sources.map(source => '<li><a href="' + esc(source.url) + '">' + copy(source.label) +
     '</a> <span class="note">(' + t('Engelstalig') + ')</span></li>').join('') + '</ul>' : '') + '</details>';
 }
 

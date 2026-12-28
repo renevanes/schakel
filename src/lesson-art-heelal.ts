@@ -2,16 +2,8 @@
  * Tekeningen bij het pad Ruimtevaart, deel Kijken naar het heelal (content/ruimtevaart-heelal.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { lang } from './i18n';
+import { klein as label, L, pad as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp';
 
-type Art = readonly [caption: readonly [nl: string, en: string], svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '"/>';
-const circ = (x: number, y: number, r: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const label = (x: number, y: number, s: string): string => tx(x, y, s, 'mid tiny');
 const sterren = (pts: [number, number][]): string => pts.map(([x, y]) => circ(x, y, 1.6, 'dot')).join('');
 /** Een kleurenstrook van violet naar rood, met donkere streepjes op de plekken in xs (0..1). */
 const strook = (x: number, y: number, w: number, h: number, xs: number[], id: string): string =>

@@ -3,21 +3,11 @@
  */
 import { tx } from './term-art';
 import { lang } from './i18n';
+import { L, padOpen as line, streep as arrow, vakPapier as box, type Art, grafiek as curve } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
 const n = (s: string): string => (lang === 'en' ? s.replace(/(\d),(\d)/g, '$1.$2') : s);
-const box = (x: number, y: number, w: number, h: number, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '" fill="none"/>';
 const dot = (x: number, y: number, r = 4, cls = 'dot'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
 const ring = (cx: number, cy: number, rx: number, ry: number): string => '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" class="w fine" fill="none"/>';
-const curve = (f: (v: number) => number, x0: number, x1: number, X: (v: number) => number, Y: (v: number) => number, cls = 'w hot'): string => {
-  let d = '';
-  for (let v = x0; v <= x1 + 1e-9; v += (x1 - x0) / 40) d += (d ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(v).toFixed(1);
-  return line(d, cls);
-};
 const zig = (pts: [number, number][], cls = 'w hot'): string => line('M' + pts.map(([x, y]) => x + ' ' + y).join('L'), cls);
 const bars = (x: number, base: number, hs: number[], w = 14, gap = 4, hl: number[] = []): string =>
   hs.map((h, i) => '<rect x="' + (x + i * (w + gap)) + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="2" class="bar ' + (hl.includes(i) ? 'strong' : 'weak') + '"/>').join('');
@@ -51,7 +41,7 @@ export const AI_DIEP_ART: Record<string, Art[]> = {
     [['Hoe groter de portie, hoe minder ruis: met de wortel van de grootte.', 'The bigger the portion, the less noise: with the square root of the size.'],
       curve((b) => 1 / Math.sqrt(b), 1, 64, (b) => 20 + b * 3.1, (r) => 100 - r * 80) + line('M20 100H222', 'w fine') + tx(20, 112, '1', 'mid tiny') + tx(119, 112, '32', 'mid tiny') + tx(218, 112, '64', 'mid tiny') + dot(119, 86, 4) + tx(150, 78, n('0,18'), 'mid tiny hot') + tx(60, 16, L('ruis', 'noise'), 'mid tiny')],
     [['Een smalle kuil past alleen bij de oefenvoorbeelden; een breed dal werkt ook bij nieuwe.', 'A narrow pit only fits the practice examples; a wide valley also works on new ones.'],
-      curve((v) => (v < 0 ? 60 - 50 * Math.exp(-((v + 1) ** 2) * 20) : 60 - 40 * Math.exp(-((v - 1.1) ** 2) * 1.5)), -2, 2.6, (v) => 120 + v * 42, (y) => y + 20) + tx(78, 104, L('smal', 'narrow'), 'mid tiny hot') + tx(166, 104, L('breed', 'wide'), 'mid tiny') + dot(166, 41, 5)],
+      curve((v) => 10 + 60 * Math.exp(-((v + 1) ** 2) * 20) + 60 * Math.exp(-((v - 1.1) ** 2) * 1.5), -2, 2.6, (v) => 120 + v * 42, (y) => y + 20) + tx(78, 104, L('smal', 'narrow'), 'mid tiny hot') + tx(166, 104, L('breed', 'wide'), 'mid tiny') + dot(166, 84, 5)],
     [['Met 32 voorbeelden tegelijk wordt het rekenen tabel keer tabel: één keer de gewichten ophalen.', 'With 32 examples at once the calculation becomes table times table: fetching the weights once.'],
       box(14, 30, 50, 60, 'chip') + tx(39, 64, 'W', 'mid small chiptx') + Array.from({ length: 4 }, (_, i) => arrow(66, 60, 120, 24 + i * 24) + box(122, 14 + i * 24, 96, 18) + tx(170, 27 + i * 24, L('voorbeeld ', 'example ') + (i + 1), 'mid tiny')).join('') + tx(170, 116, '… 32', 'mid tiny hot')],
     [['Een groot taalmodel leert met ongeveer 4 miljoen stukjes tekst per stap.', 'A large language model learns with about 4 million pieces of text per step.'],
@@ -70,8 +60,8 @@ export const AI_DIEP_ART: Record<string, Art[]> = {
       '<g transform="rotate(-12 100 56)">' + box(80, 36, 40, 40) + tx(100, 60, L('kat', 'cat'), 'mid tiny') + '</g>' + box(130, 36, 40, 40) + tx(150, 60, L('tak', 'tac'), 'mid tiny') + box(180, 40, 32, 32, 'bar weak') + tx(196, 60, L('ka', 'ca'), 'mid tiny') +
       tx(120, 100, L('een kat blijft een kat', 'a cat stays a cat'), 'mid small')],
     [['De oefenfout blijft dalen; de fout op de aparte stapel stijgt weer. Daar stop je.', 'The practice error keeps falling; the error on the separate pile rises again. That is where you stop.'],
-      line('M20 104H226M20 104V10', 'w fine') + curve((t) => 80 * Math.exp(-t / 3), 0, 10, (t) => 22 + t * 20, (y) => 100 - (80 - y), 'w') + curve((t) => 10 + 70 * Math.exp(-t / 2.5) + 2.2 * t, 0, 10, (t) => 22 + t * 20, (y) => 104 - y) +
-      line('M106 14V104', 'arrow') + tx(106, 116, 'stop', 'mid tiny hot') + tx(200, 98, L('oefenen', 'practice'), 'mid tiny') + tx(196, 60, L('apart', 'separate'), 'mid tiny hot')],
+      line('M20 104H226M20 104V10', 'w fine') + curve((t) => 80 * Math.exp(-t / 3), 0, 10, (t) => 22 + t * 20, (y) => 98 - y, 'w') + curve((t) => 10 + 70 * Math.exp(-t / 2.5) + 2.2 * t, 0, 10, (t) => 22 + t * 20, (y) => 104 - y) +
+      line('M106 14V104', 'arrow') + tx(106, 116, 'stop', 'mid tiny hot') + tx(200, 114, L('oefenen', 'practice'), 'mid tiny') + tx(196, 60, L('apart', 'separate'), 'mid tiny hot')],
     [['Te hard remmen maakt de kromme bijna recht: dan mist hij de golf helemaal.', 'Braking too hard makes the curve almost straight: then it misses the wave completely.'],
       line('M10 60H230', 'w fine') + curve((x) => x * 0.35, -1, 1, (x) => 120 + x * 105, (y) => 60 - y * 45) + curve((x) => Math.sin(Math.PI * x) * 0.8, -1, 1, (x) => 120 + x * 105, (y) => 60 - y * 45, 'w fine') + tx(60, 112, n('λ = 1'), 'mid tiny hot') + tx(180, 112, L('golf gemist', 'wave missed'), 'mid tiny')],
   ],
@@ -106,8 +96,8 @@ export const AI_DIEP_ART: Record<string, Art[]> = {
     [['Dezelfde instelling met drie keer ander toeval: de scores verschillen een procent.', 'The same setting with three different random seeds: the scores differ by a percent.'],
       bars(40, 96, [62, 70, 66], 30, 12) + tx(55, 110, 'seed 1', 'mid tiny') + tx(97, 110, 'seed 2', 'mid tiny') + tx(139, 110, 'seed 3', 'mid tiny') + tx(196, 50, '± 1%', 'mid small hot')],
     [['Tijdens het leren volg je de fouten: een groeiende kloof wijst op overleren.', 'During learning you follow the errors: a growing gap points to overfitting.'],
-      line('M20 100H226M20 100V12', 'w fine') + curve((t) => 80 * Math.exp(-t / 3), 0, 10, (t) => 22 + t * 20, (y) => 100 - (80 - y), 'w') + curve((t) => 70 * Math.exp(-t / 3) + 4 + t * 1.2, 0, 10, (t) => 22 + t * 20, (y) => 96 - (70 - y), 'w hot') +
-      tx(200, 98, L('oefenen', 'practice'), 'mid tiny') + tx(200, 58, L('apart', 'separate'), 'mid tiny hot')],
+      line('M20 100H226M20 100V12', 'w fine') + curve((t) => 80 * Math.exp(-t / 3), 0, 10, (t) => 22 + t * 20, (y) => 98 - y, 'w') + curve((t) => 70 * Math.exp(-t / 3) + 4 + t * 1.2, 0, 10, (t) => 22 + t * 20, (y) => 98 - y, 'w hot') +
+      tx(200, 114, L('oefenen', 'practice'), 'mid tiny') + tx(200, 72, L('apart', 'separate'), 'mid tiny hot')],
   ],
   'ai-vak-stukjes-maken': [
     [['Letters zijn te klein, hele woorden te veel: stukjes zitten ertussenin.', 'Letters are too small, whole words too many: pieces sit in between.'],
@@ -409,7 +399,7 @@ export const AI_DIEP_ART: Record<string, Art[]> = {
       tx(120, 104, L('welke is beter?', 'which is better?'), 'mid small hot')],
     [['De kans dat A wint is σ(score A − score B): 0,5 bij gelijk, 0,73 bij één punt verschil.', 'The chance that A wins is σ(score A − score B): 0.5 when equal, 0.73 at one point difference.'],
       curve((v) => 1 / (1 + Math.exp(-v)), -3, 3, (v) => 120 + v * 34, (y) => 100 - y * 84) + line('M14 100H226M120 100V12', 'w fine') + dot(120, 58, 4) + dot(154, 39, 4) +
-      tx(100, 62, n('0,5'), 'mid tiny') + tx(176, 34, n('0,73'), 'mid tiny hot') + tx(154, 112, '+1', 'mid tiny')],
+      tx(100, 62, n('0,5'), 'mid tiny') + tx(178, 52, n('0,73'), 'mid tiny hot') + tx(154, 112, '+1', 'mid tiny')],
     [['Een taalmodel met één uitgang geeft een score; het gekozen antwoord moet hoger.', 'A language model with one output gives a score; the chosen answer must be higher.'],
       box(14, 30, 70, 50) + tx(49, 52, L('vraag +', 'question +'), 'mid tiny') + tx(49, 66, L('antwoord', 'answer'), 'mid tiny') + arrow(88, 55, 110, 55) + box(114, 34, 56, 42, 'chip') + tx(142, 58, 'r', 'mid small chiptx') +
       arrow(174, 55, 190, 55) + box(194, 40, 36, 30, 'lamp on') + tx(212, 59, '2,1'.replace(',', L(',', '.')), 'mid tiny')],
@@ -426,7 +416,7 @@ export const AI_DIEP_ART: Record<string, Art[]> = {
       box(20, 30, 90, 60, 'lamp on') + tx(65, 60, L('bekend', 'known'), 'mid tiny') + box(130, 30, 90, 60, 'bar weak') + tx(175, 56, L('vreemd', 'strange'), 'mid tiny') + tx(175, 72, '?', 'mid small hot')],
     [['De score stijgt mee met d; de echte kwaliteit stijgt eerst en zakt dan.', 'The score rises with d; the real quality rises first and then drops.'],
       line('M20 100H226M20 100V12', 'w fine') + curve((d) => d, 0.05, 8, (d) => 20 + d * 25, (y) => 100 - y * 10, 'w') + curve((d) => d * (1 - 0.5 * Math.log(d)), 0.05, 8, (d) => 20 + d * 25, (y) => 100 - y * 10, 'w hot') +
-      dot(70, 87, 4) + tx(204, 14, L('score', 'score'), 'mid tiny') + tx(200, 92, L('echt', 'real'), 'mid tiny hot') + tx(70, 112, 'd = 2', 'mid tiny')],
+      dot(70, 87, 4) + tx(204, 14, L('score', 'score'), 'mid tiny') + tx(164, 80, L('echt', 'real'), 'mid tiny hot') + tx(70, 112, 'd = 2', 'mid tiny')],
     [['‘Weet je het zeker?’ en het model verandert een goed antwoord: naar de mond praten.', '‘Are you sure?’ and the model changes a correct answer: telling people what they want to hear.'],
       box(14, 20, 100, 28, 'lamp on') + tx(64, 38, '7 × 8 = 56', 'mid tiny') + box(126, 20, 100, 28) + tx(176, 38, L('weet je het zeker?', 'are you sure?'), 'mid tiny') +
       arrow(64, 52, 64, 70) + box(14, 72, 100, 28, 'bar weak') + tx(64, 90, L('sorry, 54', 'sorry, 54'), 'mid tiny hot')],
@@ -463,7 +453,7 @@ export const AI_DIEP_ART: Record<string, Art[]> = {
     [['Een computer zoekt een rijtje rare woorden dat het model laat toegeven.', 'A computer searches for a row of strange words that makes the model give in.'],
       box(14, 34, 110, 30) + tx(69, 53, L('vraag', 'question'), 'mid tiny') + box(128, 34, 98, 30, 'bar weak') + tx(177, 53, 'zx!! ]{ ok', 'mid tiny hot') + tx(120, 96, L('onleesbaar, maar het werkt', 'unreadable, but it works'), 'mid tiny')],
     [['2 % per poging wordt 64 % bij 50 pogingen: 1 − 0,98⁵⁰.', '2 % per attempt becomes 64 % with 50 attempts: 1 − 0.98⁵⁰.'],
-      line('M20 100H226M20 100V12', 'w fine') + curve((k) => 1 - 0.98 ** k, 0, 100, (k) => 20 + k * 2, (y) => 100 - y * 84) + dot(120, 46, 4) + tx(120, 112, '50', 'mid tiny') + tx(150, 40, '64 %', 'mid tiny hot')],
+      line('M20 100H226M20 100V12', 'w fine') + curve((k) => 1 - 0.98 ** k, 0, 100, (k) => 20 + k * 2, (y) => 100 - y * 84) + dot(120, 46, 4) + tx(120, 112, '50', 'mid tiny') + tx(144, 60, '64 %', 'mid tiny hot')],
     [['Drie lagen die elk 10 % doorlaten: nog 0,1 % komt erdoor.', 'Three layers that each let 10 % through: only 0.1 % gets through.'],
       [0, 1, 2].map((i) => box(40 + i * 60, 20, 14, 80, 'chip')).join('') + bars(14, 100, [60], 14, 0) + bars(70, 100, [24], 14, 0) + bars(130, 100, [10], 14, 0) + bars(190, 100, [3], 14, 0, [0]) +
       tx(120, 114, n('100 → 10 → 1 → 0,1'), 'mid tiny hot')],

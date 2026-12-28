@@ -16,11 +16,10 @@ import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widg
 import { AUTO_SENSOREN, AUTO_SENSOR_RIJEN, BOTSING, BOTSING_START, REMWEG_KEUZES, REMWEG_RONDES, VIERTAKT, VIERTAKT_START, VOORRANG, VOORRANG_START } from './content/apparaten/de-auto-van-binnen';
 import { icon } from './icons';
 import { geluidskaart, speel } from './geluid';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import { LICHAAM_ECHO_KEUZES, LICHAAM_ECHO_RONDES, GEHOOR_RIJEN, HART_KEUZES, HART_RONDES, MRI_START, MRI_STAPPEN, RONTGEN_RIJEN, echoDiepteMm, slagenPerMinuut } from './content/apparaten/kijken-in-je-lichaam';
 import './apparaten.css';
 
-const w = (x: readonly [string, string]): string => (lang === 'en' ? x[1] : x[0]);
 const num = (n: number, d = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: d, minimumFractionDigits: d });
 
 const speelKnop = (): string => '<button type="button" class="btn ghost" data-play>' + icon('play') + t('Speel') + '</button>';

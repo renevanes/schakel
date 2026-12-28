@@ -4,17 +4,9 @@
  */
 import { tx } from './term-art';
 import { lang } from './i18n';
+import { codeTekst as code, L, pixels as grid, stip as dot, streep as arrow, synaps as line, vakCode as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'code'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (x1: number, y1: number, x2: number, y2: number, cls = 'synapse'): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="' + cls + '"/>';
-const code = (x: number, y: number, s: string, cls = 'small'): string => tx(x, y, s, 'mid codetx ' + cls);
-const dot = (x: number, y: number, cls = 'hot', r = 5): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
 const bar = (x: number, h: number, label: string, hl = false, w = 26): string => '<rect x="' + x + '" y="' + (98 - h) + '" width="' + w + '" height="' + h + '" rx="3" class="bar ' + (hl ? 'strong' : 'weak') + '"/>' + tx(x + w / 2, 112, label, 'mid tiny');
-const grid = (x: number, y: number, rows: string[], s = 12): string => rows.map((r, i) => [...r].map((c, j) => '<rect x="' + (x + j * s) + '" y="' + (y + i * s) + '" width="' + (s - 1) + '" height="' + (s - 1) + '" rx="1.5" class="pixel ' + (c === '1' ? 'on' : 'off') + '"/>').join('')).join('');
 const face = (x: number, y: number, r = 22): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="w"/>' + dot(x - r * 0.35, y - r * 0.2, 'hot', 2.5) + dot(x + r * 0.35, y - r * 0.2, 'hot', 2.5) + '<path d="M' + (x - r * 0.4) + ' ' + (y + r * 0.35) + 'q' + r * 0.4 + ' ' + r * 0.3 + ' ' + r * 0.8 + ' 0" class="w"/>';
 const tree = (x: number, y: number): string => '<path d="M' + x + ' ' + (y + 30) + 'V' + (y + 10) + '" class="w"/><circle cx="' + x + '" cy="' + y + '" r="14" class="part"/>';
 

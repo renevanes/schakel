@@ -1,7 +1,7 @@
 import { kindTag } from './lesson-kind';
 import { earn } from './rewards';
 import { C, save, store, view } from './shared';
-import { lang, t } from './i18n';
+import { t, w } from './i18n';
 import { answerButton, icon } from './icons';
 import { thumb } from './art';
 import { dailyWins, localDay, recordAnswer } from './practice-core';
@@ -9,7 +9,6 @@ import { KIJK, kijkLoaded, kijkReviewable, loadKijk } from './paths';
 import { ROUND, buildCards, kijkCards, ready, todayCards, todayCount, type ReviewCard } from './herhalen-core';
 import type { Lesson } from './content/types';
 
-const w = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 const asks = () => ({ part: t('Welk onderdeel zie je?'), word: t('Welk woord past hierbij?') });
 
 /** Alle herhaalvragen uit lessen die klaar zijn, uit alle paden. */

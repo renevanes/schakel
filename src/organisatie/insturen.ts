@@ -6,7 +6,7 @@
  * Niet in het organisatiepakket: daar praat Schakel met geen enkele server (src/pakket.ts).
  */
 import { C, view } from '../shared';
-import { lang, t } from '../i18n';
+import { t, w } from '../i18n';
 import { icon as btnIcon } from '../icons';
 import { ONDERWERPEN } from '../content/onderwerpen';
 import { BEROEPEN } from '../content/beroepen';
@@ -20,9 +20,8 @@ import { schakelLessen } from './schakel';
 import { lesmakerBestanden } from './bron';
 import type { Melding } from './lezen';
 import { controleerInzending, eigenLessen, mapNaam, type Inzending, type InzendLes } from './naar-bibliotheek';
+import { esc } from '../html';
 
-const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const w = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 
 /** Kan er vanaf deze site ingestuurd worden? Niet in een pakket en niet zonder server. */
 export const insturenKan = (): boolean => !ZONDER_DIENSTEN && accountsOn;

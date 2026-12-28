@@ -1,12 +1,12 @@
 import { t, lang } from './i18n';
 import { icon } from './icons';
 import { SPEECH_RATES, canSpeak, getSpeech, onSpeechProblem, onVoices, saveSpeech, speakSample, speechState, voiceChoices, type SpeechRate, type SpeechState } from './speech';
+import { esc as attr } from './html';
 
 /**
  * Keuzes voor voorlezen: tempo en stem. Staan in het menu Weergave in de les en op Meer > Weergave en leesbaarheid,
  * met een eigen scherm Betere stem (#betere-stem) dat uitlegt hoe je een mooiere stem op je toestel zet.
  */
-const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const code = (): 'nl' | 'en' => lang === 'en' ? 'en' : 'nl';
 
 export const rateLabels = (): Record<SpeechRate, string> => ({ slow: t('Rustig'), normal: t('Gewoon'), fast: t('Vlot') });

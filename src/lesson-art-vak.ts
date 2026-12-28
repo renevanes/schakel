@@ -1,15 +1,12 @@
 /**
  * Tekeningen bij de vakroute Computer bouwen (content/vak-lessen.ts): één per uitlegkaart, met de getallen van het voorbeeld.
  */
-import { battery, lamp, resistor, tx, wire } from './term-art';
+import { battery, lamp, resistor, tx, wire, LOOP } from './term-art';
 import { gateShape } from './gate-art';
 import { lang } from './i18n';
+import { bitRij as bitRow, blokHoog as blok, L, streep as arr, streep as arrow, vakRond as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
 const n = (nl: string): string => (lang === 'en' ? nl.replace(/(\d),(\d)/g, '$1.$2') : nl);
-const LOOP = 'M30 60V28H210V92H30Z';
 const dot = (x: number, y: number): string => '<circle cx="' + x + '" cy="' + y + '" r="3.5" class="dot"/>';
 const vres = (x: number, y: number, h = 30): string => '<rect x="' + (x - 7) + '" y="' + y + '" width="14" height="' + h + '" rx="3" class="part"/>';
 const seg = (x: number, w: number, fill: string, label: string, y = 40, h = 24): string =>
@@ -20,21 +17,15 @@ const cell = (x: number, y: number, s: string, on = false): string => '<rect x="
 const fet = (x: number, y: number, open: boolean, label: string, p = false): string => '<rect x="' + (x - 16) + '" y="' + (y - 11) + '" width="32" height="22" rx="4" class="' + (open ? 'lamp on' : 'paper') + '"' + (p ? ' stroke-dasharray="4 3"' : '') + '/>' + tx(x, y + 4, label, 'mid tiny');
 const chipBox = (x: number, y: number, w: number, h: number, label: string): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="chip"/>' + tx(x + w / 2, y + h / 2 + 4, label, 'mid tiny chiptx');
 const paperBox = (x: number, y: number, w: number, h: number, label: string, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>' + tx(x + w / 2, y + h / 2 + 4, label, 'mid tiny');
-const arr = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
 
 /** Condensator: twee platen met aansluitdraden, verticaal of horizontaal. */
 const capV = (x: number, y: number): string => '<path d="M' + (x - 12) + ' ' + y + 'H' + (x + 12) + 'M' + (x - 12) + ' ' + (y + 7) + 'H' + (x + 12) + '" class="w thick"/>';
-const capH = (x: number, y: number): string => '<path d="M' + x + ' ' + (y - 12) + 'V' + (y + 12) + 'M' + (x + 7) + ' ' + (y - 12) + 'V' + (y + 12) + '" class="w thick"/>';
 /** Oplaadkromme van x0 tot x1, van y0 (leeg) naar y1 (vol), met tijdconstante k (deel van de breedte). */
 const rcCurve = (x0: number, x1: number, y0: number, y1: number, k = 0.25): string =>
   '<path d="M' + Array.from({ length: 41 }, (_, i) => { const f = i / 40; return (x0 + f * (x1 - x0)).toFixed(1) + ' ' + (y0 + (y1 - y0) * (1 - Math.exp(-f / k))).toFixed(1); }).join('L') + '" class="w hot"/>';
 const state = (x: number, y: number, label: string, on = false, end = false): string => '<circle cx="' + x + '" cy="' + y + '" r="15" class="' + (on ? 'lamp on' : 'paper') + '"' + (end ? ' stroke-width="4"' : '') + '/>' + tx(x, y + 4, label, 'mid tiny');
 
 /* Bij de lessen over voeding. */
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const blok = (x: number, y: number, w: number, label: string, cls = 'chip'): string => box(x, y, w, 26, cls) + tx(x + w / 2, y + 17, label, 'mid tiny' + (cls === 'chip' ? ' chiptx' : cls === 'code' ? ' codetx' : ''));
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const bitRow = (x: number, y: number, bits: string, size = 16): string => [...bits].map((b, i) => box(x + i * (size + 2), y, size, size, b === '1' ? 'code' : 'paper') + tx(x + i * (size + 2) + size / 2, y + size - 4, b, b === '1' ? 'mid tiny codetx' : 'mid tiny')).join('');
 const lijnen = (x: number, y: number, w: number, k: number, gap = 8, cls = 'sig'): string => Array.from({ length: k }, (_, i) => '<path d="M' + x + ' ' + (y + i * gap) + 'H' + (x + w) + '" class="' + cls + '"/>').join('');
 
 export const VAK_ART: Record<string, Art[]> = {

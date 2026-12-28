@@ -3,14 +3,8 @@
  * We tekenen de machine of het idee, geen personen. viewBox 240 × 120, in de stijl van de andere lestekeningen.
  */
 import { LOOP, battery, lamp, toggle, tx, wire } from './term-art';
-import { lang } from './i18n';
+import { L, npn, stipDot as dot, streep as arrow, vakRond as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const dot = (x: number, y: number, r = 5, cls = 'dot'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
 
 /** Een tandwiel met tien tanden en een cijfer erin. */
 const gear = (x: number, y: number, r: number, digit = '', hot = false): string =>
@@ -28,8 +22,6 @@ const cloth = (x: number, y: number, rows: string[], s = 10): string => rows.map
 const relay = (x: number, y: number, closed: boolean): string => '<rect x="' + (x - 18) + '" y="' + y + '" width="36" height="22" rx="3" class="iron"/>' +
   Array.from({ length: 5 }, (_, i) => '<ellipse cx="' + (x - 12 + i * 6) + '" cy="' + (y + 11) + '" rx="2.5" ry="11" class="coil"/>').join('') +
   '<path d="M' + (x - 22) + ' ' + (y - 6) + 'L' + (x + 20) + ' ' + (y - (closed ? 6 : 18)) + '" class="w thick"/>' + dot(x + 24, y - 6, 3);
-/** Een stroomdeurtje (transistor): zwart lijfje met drie pootjes. */
-const npn = (x: number, y: number): string => '<path d="M' + (x - 10) + ' ' + (y + 6) + 'V' + (y - 6) + 'a10 10 0 0 1 20 0V' + (y + 6) + 'Z" class="chip"/><path d="M' + (x - 6) + ' ' + (y + 6) + 'v18M' + x + ' ' + (y + 6) + 'v18M' + (x + 6) + ' ' + (y + 6) + 'v18" class="w"/>';
 /** Een radiobuis: glas met een gloeidraadje. */
 const tube = (x: number, y: number, s = 1): string => '<rect x="' + (x - 7 * s) + '" y="' + (y - 16 * s) + '" width="' + 14 * s + '" height="' + 28 * s + '" rx="' + 7 * s + '" class="paper"/>' +
   '<path d="M' + (x - 3 * s) + ' ' + (y + 6 * s) + 'v' + -12 * s + 'h' + 6 * s + 'v' + 12 * s + '" class="w hot"/><rect x="' + (x - 8 * s) + '" y="' + (y + 12 * s) + '" width="' + 16 * s + '" height="' + 5 * s + '" class="chip"/>';

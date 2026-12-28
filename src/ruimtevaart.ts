@@ -11,15 +11,12 @@ import {
 import {
   LICHTTIJD_KEUZES, LICHTTIJD_RONDES, OPENING_KEUZES, OPENING_RONDES, OVERGANG_KEUZES, OVERGANG_RONDES, STERLICHT_LABELS, STERLICHT_RIJEN, WAAR_LABELS, WAAR_RIJEN,
 } from './content/ruimtevaart-heelal';
-import type { Words } from './content/pc-lessen';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { lang, t } from './i18n';
+import { t, w, num } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { REKEN_WIDGETS } from './ruimtevaart-reken';
 import { OGEN, OGEN_RIJEN, PUIN_KEUZES, PUIN_RONDES, TERUG, TERUG_START, WEER_RIJEN, WEER_SATS } from './content/ruimtevaart-aarde';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
-const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
 
 const WIDGETS: Record<string, Widget> = {
   ...REKEN_WIDGETS,

@@ -12,6 +12,7 @@ import type { Content, Lesson } from './content/types';
 import type { LevelText, LevelTexts } from './content/niveaus';
 import { t } from './i18n';
 import { ZONDER_DIENSTEN } from './pakket';
+import { esc as attr } from './html';
 
 export type Level = 'ontdekker' | 'bouwer' | 'maker';
 export const LEVELS: { key: Level; name: string; short: string; sub: string; icon: string }[] = [
@@ -65,7 +66,6 @@ export function applyLevel(c: Content, texts: LevelTexts, level: Level | ((slug:
 }
 
 /** Niveaunamen en korte schermteksten in een attribuut: zonder opmaak, dus alleen de bijzondere tekens omzetten. */
-const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /**
  * Het icoon van een niveau: een lachende tekstballon, een open boek of een tandwiel. Overal hetzelfde: op het knopje, in het

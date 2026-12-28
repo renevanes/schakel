@@ -1,10 +1,9 @@
 /** Proefjes bij Onder de motorkap, deel AI in de praktijk bouwen (17-11). De lessen staan in content/ai-praktijk-lessen.ts. */
 import { AANROEP_START, AANROEP_STAPPEN, AGENT_RIJEN, GEHEUGEN_KEUZES, GEHEUGEN_RONDES, GEREEDSCHAP_START, GEREEDSCHAP_STAPPEN, METEN_KEUZES, METEN_RONDES, ZOEK_LABELS, ZOEK_RIJEN } from './content/ai-praktijk-lessen';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { lang, t } from './i18n';
+import { t, w } from './i18n';
 import type { Widget } from './pc';
 
-const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
 
 export const AI_PRAKTIJK_WIDGETS: Record<string, Widget> = {
   praktijkAanroep: orderWidget(AANROEP_STAPPEN, AANROEP_START, () => t('Zo gaat elke vraag heen en weer, en het hele gesprek gaat steeds opnieuw mee.')),

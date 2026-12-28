@@ -3,13 +3,10 @@
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
 import { cpu } from './lesson-art-pc-delen';
+import { L, streep as arrow, type Art } from './teken-hulp';
 
-type Art = readonly [caption: readonly [nl: string, en: string], svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
 const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
 /** Een rij bits: n vakjes van breedte s, aan of uit. */
 const row = (x: number, y: number, n: number, s: number, h: number, on: (i: number) => boolean): string =>
   Array.from({ length: n }, (_, i) => box(x + i * s, y, s - Math.max(1, s * 0.25), h, 'cell' + (on(i) ? ' set' : ''))).join('');

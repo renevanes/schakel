@@ -1,11 +1,9 @@
 /** Proefjes bij Computer bouwen, deel Programmeerbare chips (18-5). De lessen staan in content/fpga-lessen.ts. */
 import { BOUW_START, BOUW_STAPPEN, OMSLAG_KEUZES, OMSLAG_RONDES, PAST_RIJEN, TABEL_KEUZES, TABEL_RONDES, TEKST_LABELS, TEKST_RIJEN } from './content/fpga-lessen';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { lang, t } from './i18n';
+import { t, w, num } from './i18n';
 import type { Widget } from './pc';
 
-const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
-const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
 
 export const FPGA_WIDGETS: Record<string, Widget> = {
   fpgaOfProcessor: twoWayWidget(PAST_RIJEN, ['chip', () => t('FPGA')], ['screen', () => t('Processor')], () => t('Veel tegelijk en precies op tijd: FPGA. Stap voor stap en vaak anders: processor.')),

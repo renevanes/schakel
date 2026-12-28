@@ -37,7 +37,6 @@ export function questionCounts(bank: string, qs: readonly Question[]): { total: 
   return { total: qs.length, answered: st.filter(s => s !== 'unanswered').length, correct: st.filter(s => s === 'correct' || s === 'improved').length };
 }
 
-
 /**
  * Het blok Zo ver ben je op het voorblad: per deel hoeveel schermen je hebt gezien, en hoeveel vragen je hebt beantwoord.
  * Alleen als je al begonnen bent en de les nog niet helemaal af is.
@@ -86,7 +85,3 @@ export function lessonThumb(slug: string): string {
 /** Kort label bij een bekeken les: wat er nog open staat. */
 export const lookedOpen = (open: number): string => open < 0 ? t('nog nakijken') : open === 1 ? t('1 vraag open') : open + t(' vragen open');
 
-/** De zin op het eindscherm: wat er nog open staat en waar je het later terugvindt. */
-export const lookedOpenText = (open: number): string =>
-  (open === 1 ? t('Eén vraag is nog niet beantwoord of nog niet goed.') : open + t(' vragen zijn nog niet beantwoord of nog niet goed.')) + ' ' +
-  t('Maak ze hieronder, of later: op het voorblad van de les zie je wat nog open staat.');
