@@ -26,7 +26,7 @@ export default les({
     },
     {
       kop: ["Het succes dat groeide in de krant", "The success that grew in the papers"],
-      tekst: ["In 1962 won het programma een partij van Robert Nealey. Kranten noemden hem een meester, en boeken namen dat jarenlang over: de computer had het dammen onder de knie. Pas veel later zochten onderzoekers het na. Nealey was een goede speler, maar geen erkende meester. Een jaar later won hij zelf, met één winst en vijf keer gelijk. En in 1966 verloor het programma alle acht partijen tegen twee echte toppers. Eén overwinning zegt dus weinig.", "In 1962 the program won a game against Robert Nealey. Newspapers called him a master, and books copied that for years: the computer had mastered draughts. Only much later did researchers look into it. Nealey was a good player, but not a recognised master. A year later he won himself, with one win and five draws. And in 1966 the program lost all eight games against two real top players. So one victory says little."],
+      tekst: ["In 1962 won het programma een partij van Robert Nealey. Kranten noemden hem een meester, en boeken namen dat jarenlang over: de computer had het dammen onder de knie. Pas veel later zochten onderzoekers het na. Nealey was een goede speler, maar geen erkende meester. Een jaar later won hij zelf, met één winst en vijf keer gelijk. En een paar jaar later verloor het programma alle acht partijen tegen twee echte toppers. Eén overwinning zegt dus weinig.", "In 1962 the program won a game against Robert Nealey. Newspapers called him a master, and books copied that for years: the computer had mastered draughts. Only much later did researchers look into it. Nealey was a good player, but not a recognised master. A year later he won himself, with one win and five draws. And a few years later the program lost all eight games against two real top players. So one victory says little."],
       bouwer: ["Dit gebeurt nog steeds. Een bericht zegt dat AI beter is dan een arts of advocaat. Vraag dan: hoeveel gevallen, tegen wie, en wie heeft het gemeten? Vaak wordt het verhaal dan kleiner, maar wel eerlijker.", "This still happens. A report says AI is better than a doctor or lawyer. Then ask: how many cases, against whom, and who measured it? Often the story then gets smaller, but more honest."],
       maker: ["Pas in 1994 werd een ander programma, Chinook, wereldkampioen checkers, het dammen op 64 velden dat Samuel ook gebruikte. In 2007 was dat spel zelfs helemaal doorgerekend: spelen beide kanten foutloos, dan wordt het altijd gelijk. Dat kostte bijna twintig jaar rekenen.", "Only in 1994 did another program, Chinook, become world champion at checkers, the draughts on 64 squares that Samuel used too. In 2007 that game was even solved completely: if both sides play perfectly, it is always a draw. That took almost twenty years of computing."]
     },
@@ -64,7 +64,7 @@ export default les({
         ["De partij is nooit gespeeld", "The game was never played"]
       ],
       a: 0,
-      why: ["Tegen echte toppers verloor het in 1966 alle acht partijen.", "Against real top players it lost all eight games in 1966."]
+      why: ["Tegen echte toppers verloor het een paar jaar later alle acht partijen.", "Against real top players it lost all eight games a few years later."]
     },
     {
       q: ["Hoe werd het programma van Samuel beter?", "How did Samuel’s program get better?"],
