@@ -3,16 +3,8 @@
  * viewBox 240 × 120, in de stijl van de andere lestekeningen.
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { ballon as bubble, L, poppetje as person, streep as arrow, telefoonVak as phone, vakPapier as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const phone = (x: number, y: number, w = 44, h = 84): string => box(x, y, w, h, 'part') + box(x + 4, y + 10, w - 8, h - 22, 'screen');
-const person = (x: number, y: number, cls = 'node'): string => '<circle cx="' + x + '" cy="' + (y - 10) + '" r="7" class="' + cls + '"/><path d="M' + (x - 11) + ' ' + (y + 12) + 'a11 11 0 0 1 22 0" class="w"/>';
-const bubble = (x: number, y: number, w: number, h: number): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" class="bubble"/>';
 /** Een geluidsgolf als rij streepjes van verschillende hoogte. */
 const wave = (x: number, y: number, n: number, cls = 'w'): string => Array.from({ length: n }, (_, i) => { const h = 6 + ((i * 7) % 5) * 5; return '<path d="M' + (x + i * 6) + ' ' + (y - h / 2) + 'v' + h + '" class="' + cls + '"/>'; }).join('');
 

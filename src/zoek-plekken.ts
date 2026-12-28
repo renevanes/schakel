@@ -6,10 +6,9 @@ import type { SearchItem } from './begrippen-core';
 import type { Content } from './content/types';
 import { LEER_ROUTES } from './content/leerroutes';
 import { PAD_PROGRAMMA } from './content/pad-programma';
-import { lang, t } from './i18n';
+import { t, w as wd } from './i18n';
 import { PATHS, pathTabs } from './paths';
 
-const wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 
 export function zoekPlekken(c: Content): SearchItem[] {
   const plek = (kind: 'pad' | 'lab', href: string, title: string, sub: string, body: string): SearchItem => ({ kind, key: href.slice(1), title, sub, href, words: title, forms: [], body });

@@ -74,7 +74,6 @@ export const UI_GATEN: Record<string, string> = {
   "Klopt dat ongeveer?": "Is that about right?",
   "Klopt ongeveer": "About right",
   "Zit ver ernaast": "Far off",
-  "echt: ": "real: ",
   "Goed gezien.": "Well spotted.",
   "Dat pakt anders uit.": "It turns out differently.",
   "Het model klopt bij gewone ritten, en zit ver ernaast bij alles wat het nooit zag.": "The model is right for ordinary rides, and far off for everything it never saw.",

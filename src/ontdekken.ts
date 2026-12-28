@@ -4,7 +4,7 @@
  * #plek-<key> is het scherm van één plek. Er wordt niets bijgehouden over wat je bekijkt; Verras me kijkt alleen welke lessen je al af hebt.
  */
 import { C, store, view } from './shared';
-import { lang, t } from './i18n';
+import { lang, t, w as wd } from './i18n';
 import { icon } from './icons';
 import { homeOf } from './paths';
 import { PROEF_LESSEN, hoofdstukVragen, kiesVragen, verrassing, type HoofdstukVraag } from './ontdekken-core';
@@ -17,7 +17,6 @@ import { tabbladen } from './blader';
 
 import './ontdekken.css';
 
-const wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 /* Wat er staat blijft staan als je via een vraag weggaat en terugkomt; anders zie je elke keer andere vragen. */
 let onderwerp: OnderwerpKey | '' = '', vragen: HoofdstukVraag[] = [], gezien = new Set<string>(), bewaar = false, les: string | undefined;
 

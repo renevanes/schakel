@@ -2,18 +2,10 @@
  * Tekeningen bij Ruimtevaart, Verdieping Ruimtevaart uitgerekend (content/ruimtevaart-reken.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
-import { tx } from './term-art';
-import { lang } from './i18n';
+import { klein as label, L, rond as circ, signaal as line, streep as arrow, vak as box, type Art } from './teken-hulp';
 
-type Art = readonly [caption: readonly [nl: string, en: string], svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (d: string, cls = 'sig'): string => '<path d="' + d + '" class="' + cls + '" fill="none"/>';
-const circ = (x: number, y: number, r: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
 const ring = (x: number, y: number, r: number, cls = 'sig dash'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '" fill="none"/>';
 const ellips = (x: number, y: number, rx: number, ry: number, cls = 'sig'): string => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" class="' + cls + '" fill="none"/>';
-const label = (x: number, y: number, s: string): string => tx(x, y, s, 'mid tiny');
 const raket = (x: number, y: number, h: number, vol: number): string => box(x, y, 24, h, 'paper') + box(x, y + h * (1 - vol), 24, h * vol, 'hot') + '<path d="M' + x + ' ' + y + 'L' + (x + 12) + ' ' + (y - 14) + 'L' + (x + 24) + ' ' + y + 'Z" class="part"/>';
 const zon = (x: number, y: number, r = 10): string => circ(x, y, r, 'hot');
 const schotel = (x: number, y: number, s = 1): string => '<path d="M' + (x - 18 * s) + ' ' + (y - 10 * s) + 'Q' + x + ' ' + (y + 14 * s) + ' ' + (x + 18 * s) + ' ' + (y - 10 * s) + '" class="part"/>' + line('M' + x + ' ' + (y + 2 * s) + 'V' + (y + 18 * s));

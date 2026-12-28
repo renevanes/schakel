@@ -5,8 +5,8 @@
 import { CHIP_INFO, chipShortOf, type ChipInfo } from './content/chips';
 import { lang, t } from './i18n';
 import { icon } from './icons';
+import { esc } from './html';
 
-const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 /** Een ~ voor de naam betekent: werkt op een 0. In het datasheet staat er een streep boven. */
 const pinName = (name: string): string => (name.startsWith('~') ? '<tspan text-decoration="overline">' + esc(name.slice(1)) + '</tspan>' : esc(name));
 const pinClass = (name: string): string => (/^(VCC|VDD)$/.test(name) ? 'plus' : /^(GND|VSS)$/.test(name) ? 'min' : '');
@@ -54,8 +54,6 @@ export function chipLessonCard(c: ChipInfo): string {
     '<div class="chip-split"><div class="stack"><p>' + c[lang].s + '</p><p>' + pinText(c[lang].pins) + '</p></div>' + chipPinout(c) + '</div>' +
     '<button class="btn" type="button" data-term="' + c.id + '">' + icon('book') + t('Meer over dit blokje') + '</button></section>';
 }
-
-export const allChips = (): ChipInfo[] => CHIP_INFO;
 
 /** Wat een chip is, in een paar woorden: 74HC86 → vier ANDERS-poorten. Leeg als de chip onbekend is. */
 export const chipShort = (type: string): string => chipShortOf(type, lang);

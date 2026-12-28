@@ -3,21 +3,12 @@
  * viewBox 240 × 120, één tekening per uitlegkaart, in de stijl van de andere lestekeningen.
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { assen, L, lijn as line, pad as path, streep as arrow, vakPapier as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (x1: number, y1: number, x2: number, y2: number, cls = 'w'): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="' + cls + '"/>';
-const path = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '"/>';
 /** Een accucel staand, met plus bovenop. */
 const cel = (x: number, y: number, w = 16, h = 30, cls = 'part'): string => box(x, y, w, h, cls) + box(x + w / 2 - 3, y - 4, 6, 4, 'chip');
 /** Een schakelaar: twee puntjes met een schuin streepje (open) of recht (dicht). */
 const schakel = (x: number, y: number, dicht: boolean): string => '<circle cx="' + x + '" cy="' + y + '" r="2" class="sig"/>' + '<circle cx="' + x + '" cy="' + (y + 16) + '" r="2" class="sig"/>' + line(x, y + 16, dicht ? x : x + 9, y + 2, dicht ? 'thick' : 'w');
-/** Assen voor een grafiek, links onder op (x0, y0). */
-const assen = (x0: number, y0: number, w: number, h: number, xl: string, yl: string): string => line(x0, y0, x0 + w, y0, 'fine') + line(x0, y0, x0, y0 - h, 'fine') + tx(x0 + w - 6, y0 + 12, xl, 'mid tiny') + tx(x0 - 2, y0 - h - 4, yl, 'tiny');
 /** De lijn van een zonnepaneel: stroom bijna vlak, dan snel naar nul. x van 0 tot 45 volt, y van 0 tot 10 ampère. */
 const ivx = (u: number): number => 40 + u * 3.8;
 const ivy = (i: number): number => 100 - i * 7.5;

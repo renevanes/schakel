@@ -11,7 +11,7 @@ import type { Words } from './content/pc-lessen';
 import { adressenIn, bitsBijSnr, dbmOpAfstand, kanalenVrij, kortsteWeg, downloadSec, glasMs, satMs, slotTijd, pariteit, serversNodig, uitUren, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
 import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, AGENT_STEPS, ATTACKS, ATTACK_GOALS, BACKUPS, NAME_BOX, KNOCKS, PATCH_START, PATCH_STEPS, SITES, WIFI } from './content/beveiliging-lessen';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { BEL_STAPPEN, CEL_KEUZES, CEL_MBIT, CEL_RONDES, CLOUD_DINGEN, DC_DINGEN, DC_KEUZES, DC_RONDES, DOWNLOAD_KEUZES, DOWNLOAD_MBIT, DOWNLOAD_RONDES, KABEL_KEUZES, KABEL_RONDES, SAT_KEUZES, SAT_RONDES, WEB_STAPPEN } from './content/internet-lessen';
@@ -26,7 +26,6 @@ import { HERSTEL_START, HERSTEL_STAPPEN, INCIDENT_START, INCIDENT_STAPPEN, KLUIS
 import { CHAT_RIJEN, COOKIE_RIJEN, DEKKING_RIJEN, DNS_START, DNS_STAPPEN, GASTEN_RIJEN, KASTJE_RIJEN, MAIL_START, MAIL_STAPPEN, PUSH_START, PUSH_STAPPEN, STATUS_KEUZES, STATUS_RONDES, STORING_START, STORING_STAPPEN, THUISADRES_RIJEN } from './content/web-en-thuis-lessen';
 import './netwerk.css';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: 0 });
 
 /** Hoe lang iets duurt, in gewone woorden. */

@@ -10,8 +10,7 @@ import { artTeaser, mountArtTeaser } from './lesson-teaser';
  * De tab Theorie: van één schakelaar tot een processor. Elke module is een rijtje korte kaarten
  * met een proefje, daarna opdrachten. De rekenkern staat in theory-core.ts, de tekst in content/theorie.ts.
  */
-import { theory, type TheoryCard, type TheoryModule, type Widget } from './content/theorie';
-import { pack } from './lang-pack';
+import { type TheoryCard, type TheoryModule, type Widget } from './content/theorie';
 import { gateFigure, gateLabel, gateShort } from './gate-art';
 import { lang, t } from './i18n';
 import { computerSim } from './pages';
@@ -20,7 +19,7 @@ import { lessonThumb, nextUpNote } from './lesson-progress';
 import { icon, nameLinks } from './icons';
 import { indexedQuestion, questionStatus } from './question-core';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot, skipAllRow } from './question-view';
-import { addColumns, alu, fromBits, gate, latch, subtract, toBits, truthTable, weights, type AluOp, type GateName } from './theory-core';
+import { addColumns, alu, gate, latch, subtract, toBits, truthTable, weights, type AluOp, type GateName } from './theory-core';
 import { GAMES, gameIcon } from './games';
 
 /* ---------- Tekst in de gekozen taal ---------- */
@@ -30,27 +29,6 @@ const allModules = (): TheoryModule[] => theoryParts().flatMap((p) => p.modules)
 const theoryLog = (): Record<string, number> => (store.theory ??= {});
 
 /* ---------- Kleine bouwstenen ---------- */
-const MOD_ICON: Record<string, string> = {
-  flow: '<path d="M4 20h32"/><circle cx="10" cy="20" r="2.5" class="f"/><circle cx="20" cy="20" r="2.5" class="f"/><circle cx="30" cy="20" r="2.5" class="f"/><path d="M28 14l6 6-6 6"/>',
-  atom: '<circle cx="20" cy="20" r="4"/><ellipse cx="20" cy="20" rx="15" ry="6"/><ellipse cx="20" cy="20" rx="15" ry="6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="15" ry="6" transform="rotate(-60 20 20)"/>',
-  np: '<rect x="5" y="10" width="15" height="20"/><rect x="20" y="10" width="15" height="20"/><text x="12.5" y="24" font-size="10" text-anchor="middle" stroke="none" fill="currentColor">N</text><text x="27.5" y="24" font-size="10" text-anchor="middle" stroke="none" fill="currentColor">P</text>',
-  diode: '<path d="M4 20h10M26 20h10M14 11l12 9-12 9z"/><path d="M26 11v18"/>',
-
-  switch: '<path d="M6 26h8l16-10M30 26h8"/><circle cx="14" cy="26" r="2"/><circle cx="30" cy="26" r="2"/>',
-  not: '<path d="M10 10l18 10-18 10z"/><circle cx="31" cy="20" r="3"/>',
-  and: '<path d="M10 9h10a11 11 0 0 1 0 22H10z"/>',
-  or: '<path d="M9 9q14 0 22 11-8 11-22 11 5-11 0-22z"/>',
-  gates: '<path d="M6 6h7a6 6 0 0 1 0 12H6zM22 22q9 0 13 6-4 6-13 6 3-6 0-12z"/><circle cx="22" cy="12" r="2"/>',
-  bits: '<circle cx="8" cy="20" r="4"/><circle cx="17" cy="20" r="4" class="f"/><circle cx="26" cy="20" r="4"/><circle cx="35" cy="20" r="4" class="f"/>',
-  bucket: '<path d="M11 10h18l-2 22H13z"/><path d="M13 22h14" class="f-line"/>',
-  plus: '<path d="M20 9v22M9 20h22"/>',
-  minus: '<path d="M9 20h22"/>',
-  latch: '<path d="M8 10h10a6 6 0 0 1 0 12H8zM8 22h10a6 6 0 0 1 0 12H8z"/><path d="M26 16c6 0 6 12 0 12"/>',
-  register: '<rect x="5" y="13" width="7" height="14"/><rect x="14" y="13" width="7" height="14"/><rect x="23" y="13" width="7" height="14"/><rect x="32" y="13" width="3" height="14"/>',
-  alu: '<path d="M6 8l12 0 2 6 2-6h12l-6 24H12z"/>',
-  cpu: '<rect x="10" y="10" width="20" height="20" rx="2"/><path d="M15 10V5M20 10V5M25 10V5M15 35v-5M20 35v-5M25 35v-5M10 15H5M10 20H5M10 25H5M35 15h-5M35 20h-5M35 25h-5"/>',
-};
-const modIcon = (k: string): string => '<svg class="icon" viewBox="0 0 40 40" aria-hidden="true">' + (MOD_ICON[k] ?? '') + '</svg>';
 const tog = (k: string, label: string, on: boolean): string => '<button class="tog" type="button" data-k="' + k + '" aria-pressed="' + on + '">' + label + '<small>' + (on ? 1 : 0) + '</small></button>';
 const lamp = (on: boolean, label = '', color = '#e0b000'): string => '<span class="lamp' + (on ? ' on' : '') + '" style="--c:' + color + '"><i></i>' + label + '</span>';
 const bitRow = (bits: boolean[], cls = ''): string => '<span class="bitrow ' + cls + '">' + bits.map((b) => '<i class="' + (b ? 'on' : '') + '">' + (b ? 1 : 0) + '</i>').join('') + '</span>';

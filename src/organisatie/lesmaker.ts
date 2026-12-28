@@ -18,8 +18,8 @@ import { opHunPlek, type Bestanden, type Melding } from './lezen';
 import { leesZip, maakZip } from './zip';
 import { insturenKan } from './insturen';
 import { eigenLessen } from './naar-bibliotheek';
+import { esc } from '../html';
 
-const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** In de app kan de WebView geen bestanden kiezen of downloaden (android/LEESMIJ.md). */
 const inApp = typeof navigator !== 'undefined' && /SchakelApp\//.test(navigator.userAgent);
 

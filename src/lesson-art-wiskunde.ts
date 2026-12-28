@@ -4,17 +4,8 @@
  * viewBox 240 × 120, één tekening per uitlegkaart, in de stijl van de andere lestekeningen (lesson-art-energie.ts).
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { L, lampje as lamp, lijn as line, pad as path, pijlRecht as pijl, rond as dot, vakPapier as box, type Art } from './teken-hulp';
 
-type Art = readonly [caption: readonly [nl: string, en: string], svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const line = (x1: number, y1: number, x2: number, y2: number, cls = 'w'): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="' + cls + '"/>';
-const path = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '"/>';
-const dot = (x: number, y: number, r: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => path('M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2, 'arrow');
-/** Een pijl met een kop naar rechts. */
-const pijl = (x1: number, y: number, x2: number): string => arrow(x1, y, x2, y) + path('M' + (x2 - 6) + ' ' + (y - 5) + 'L' + x2 + ' ' + y + 'L' + (x2 - 6) + ' ' + (y + 5), 'arrow');
 /** Een staaf in een staafdiagram, onderkant op y. */
 const staaf = (x: number, y: number, w: number, h: number, cls = 'bar'): string => '<rect x="' + x + '" y="' + (y - h).toFixed(1) + '" width="' + w + '" height="' + h.toFixed(1) + '" class="' + cls + '"/>';
 /** Twee assen met de oorsprong op (x, y). */
@@ -29,8 +20,6 @@ const scherm = (x: number, y: number, w: number, h: number): string => box(x, y 
 const batterij = (x: number, y: number, w: number, h: number, vol: number): string => box(x, y, w, h, 'part') + box(x + w, y + h / 2 - 4, 4, 8, 'part') + '<rect x="' + (x + 3) + '" y="' + (y + 3) + '" width="' + ((w - 6) * vol).toFixed(1) + '" height="' + (h - 6) + '" class="bar strong"/>';
 /** Een rij hokjes (bits), de eerste n gevuld. */
 const bits = (x: number, y: number, tot: number, n: number, s = 12): string => Array.from({ length: tot }, (_, i) => '<rect x="' + (x + i * (s + 3)) + '" y="' + y + '" width="' + s + '" height="' + s + '" class="' + (i < n ? 'bar strong' : 'paper') + '"/>').join('');
-/** Een lampje. */
-const lamp = (x: number, y: number): string => dot(x, y, 10, 'lamp on') + box(x - 5, y + 9, 10, 8, 'part');
 
 export const WISKUNDE_ART: Record<string, Art[]> = {
   /* ---------------------------------------------------------------- Het verhaal: Rekenen in de techniek */

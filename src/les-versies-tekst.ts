@@ -1,8 +1,8 @@
 /** De wijzigingen van een les in gewone woorden, voor het scherm #versies-<les> (src/les-versies.ts). Geen DOM. */
 import { lang, t } from './i18n';
 import type { Soort, Wijziging } from './les-versies-core';
+import { esc } from './html';
 
-const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 /** Wijzigingen zonder aantal of titels. */
 const VAST: Partial<Record<Soort, string>> = {

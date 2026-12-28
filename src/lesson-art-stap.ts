@@ -4,18 +4,10 @@
  */
 import { tx } from './term-art';
 import { lang } from './i18n';
+import { codeTekst as code, L, pixels as grid, streep as arrow, synaps as line, vakCode as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
 const n = (s: string): string => (lang === 'en' ? s.replace(/(\d),(\d)/g, '$1.$2').replace(/ miljard/, ' billion') : s);
-const box = (x: number, y: number, w: number, h: number, cls = 'code'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (x1: number, y1: number, x2: number, y2: number, cls = 'synapse'): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="' + cls + '"/>';
 const node = (x: number, y: number, label: string, fire = false, r = 14): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="neuron' + (fire ? ' fire' : '') + '"/>' + tx(x, y + 4, label, 'mid tiny');
-const code = (x: number, y: number, s: string, cls = 'small'): string => tx(x, y, s, 'mid codetx ' + cls);
-/** Een raster van puntjes; rows als '00100'. */
-const grid = (x: number, y: number, rows: string[], s = 12): string => rows.map((r, i) => [...r].map((c, j) => '<rect x="' + (x + j * s) + '" y="' + (y + i * s) + '" width="' + (s - 1) + '" height="' + (s - 1) + '" rx="1.5" class="pixel ' + (c === '1' ? 'on' : 'off') + '"/>').join('')).join('');
 const ARROW_UP = ['00100', '01110', '10101', '00100', '00100'];
 /** Drie ingangen met gewichten naar één neuron, met de som eronder. */
 const neuron3 = (ins: string[], ws: string[], mid: string, out: string, hot: boolean[] = [true, true, false]): string =>

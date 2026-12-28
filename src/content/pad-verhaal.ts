@@ -20,7 +20,6 @@ import { RUIMTEVAART_VERHAAL } from './pad-verhaal-ruimtevaart';
 import { ENERGIE_VERHAAL } from './pad-verhaal-energie';
 import { WISKUNDE_VERHAAL } from './pad-verhaal-wiskunde';
 import { AI_BINNEN_VERHAAL, AI_BOUWEN_VERHAAL, AI_GEBRUIKEN_VERHAAL, AI_WERELD_VERHAAL, AI_WERK_VERHAAL } from './pad-verhaal-ai';
-import { order } from './kijk-vragen';
 
 /** Het hoofdstuk Het verhaal per pad, met een eigen nummer. */
 export const PAD_VERHAAL_IDS = { programmeren: 19, robots: 20, sensoren: 21, pico: 22, esp32: 23, samenstellen: 24, netwerk: 25, apparaten: 28, beveiliging: 36, ruimtevaart: 37, energie: 41, wiskunde: 45, 'ai-binnen': 47, 'ai-bouwen': 48, 'ai-gebruiken': 49, 'ai-wereld': 50, 'ai-werk': 51 } as const;
@@ -53,8 +52,6 @@ export function beweging(l: Wiel, r: Wiel): 'stil' | 'rechtdoor' | 'achteruit' |
   return r > l ? 'bocht-links' : 'bocht-rechts';
 }
 
-type Card = PcLesson['cards'][number];
-const card = (h: Words, p: Words, bouwer: Words, maker: Words): Card => ({ h, p, levels: { bouwer, maker } });
 
 /** titel: wat het eerste hoofdstuk uitlegt (Rene, 14 dec 2026: "Het verhaal" is een rare titel). */
 export interface PadVerhaal { pad: VerhaalPad; id: number; titel: Words; sub: Words; lessons: PcLesson[]; proeven: Record<string, Proef>; end: Words }

@@ -3,29 +3,16 @@
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { fout as nee, goed as ok, klein as kop, L, lijnDun as line, pad, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp';
+import { klok, loep, phone } from './teken-ai';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'code'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (x1: number, y1: number, x2: number, y2: number, cls = 'w fine'): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="' + cls + '"/>';
-const pad = (d: string, cls: string): string => '<path d="' + d + '" class="' + cls + '"/>';
-const dot = (x: number, y: number, cls = 'hot', r = 5): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
 /** Een vakje met tekst erin. */
 const label = (x: number, y: number, w: number, h: number, s: string, cls = 'part'): string => box(x, y, w, h, cls) + tx(x + w / 2, y + h / 2 + 3, s, 'mid tiny' + (cls === 'chip' ? ' chiptx' : cls === 'code' ? ' codetx' : ''));
 /** Een codevenster met regels erin. */
 const code = (x: number, y: number, w: number, regels: string[]): string => box(x, y, w, regels.length * 13 + 9, 'code') + regels.map((r, i) => tx(x + 6, y + 14 + i * 13, r.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/ /g, '\u00a0'), 'tiny codetx')).join('');
-const kop = (x: number, y: number, s: string): string => tx(x, y, s, 'mid tiny');
-const ok = (x: number, y: number): string => tx(x, y, '✓', 'mid ok');
-const nee = (x: number, y: number): string => tx(x, y, '✗', 'mid bad');
 const persoon = (x: number, y: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="9" class="' + cls + '"/>' + pad('M' + (x - 15) + ' ' + (y + 30) + 'a15 15 0 0 1 30 0Z', cls);
-const phone = (x: number, y: number): string => '<rect x="' + (x - 20) + '" y="' + (y - 36) + '" width="40" height="72" rx="7" class="part"/><rect x="' + (x - 15) + '" y="' + (y - 28) + '" width="30" height="52" rx="3" class="screen"/>';
 const venster = (x: number, y: number, w: number, h: number): string => box(x, y, w, h, 'screen') + line(x, y + 12, x + w, y + 12) + dot(x + 7, y + 6, 'part', 2) + dot(x + 14, y + 6, 'part', 2);
 const doc = (x: number, y: number): string => box(x, y, 34, 44, 'paper') + [12, 20, 28].map((d) => line(x + 6, y + d, x + (d === 28 ? 22 : 28), y + d)).join('');
-const loep = (x: number, y: number): string => '<circle cx="' + x + '" cy="' + y + '" r="12" class="part"/>' + line(x + 9, y + 9, x + 20, y + 20, 'w');
-const klok = (x: number, y: number): string => '<circle cx="' + x + '" cy="' + y + '" r="14" class="part"/>' + line(x, y, x, y - 9, 'w') + line(x, y, x + 7, y, 'w');
 const slot = (x: number, y: number): string => box(x - 12, y, 24, 20, 'chip') + pad('M' + (x - 7) + ' ' + y + 'v-6a7 7 0 0 1 14 0v6', 'w');
 const ai = (x: number, y: number, s = 'AI'): string => label(x, y, 50, 30, s, 'chip');
 /** Een rij staven met een naam eronder: [naam, hoogte, waarde]. */

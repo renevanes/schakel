@@ -8,7 +8,6 @@ export const UI_AI_GEWICHT: Record<string, string> = {
   "Kies een gewicht.": "Choose a weight.",
   "Dit is het dal. De bodem ligt bij gewicht 4: daar klopt het model precies.": "This is the valley. The bottom is at weight 4: there the model is exactly right.",
   " van 7 gewichten geprobeerd.": " of 7 weights tried.",
-  "Gewicht ": "Weight ",
   "Volgend gewicht": "Next weight",
   "Maak kleiner": "Make smaller",
   "Maak groter": "Make bigger",

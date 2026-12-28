@@ -10,7 +10,7 @@ import { routeOf } from './content/leerroutes';
 import { chapterOf, homeOf, isExtra, nextInPath, routeItems, routeMaat, type PathDef } from './paths';
 import { questionByKey, questionSeries } from './question-series';
 import { lessonHref, readLessonAddress } from './lesson-links';
-import { lang, t } from './i18n';
+import { t, w as wd } from './i18n';
 import { BRONNEN, orgItems } from './organisatie/bron';
 
 export interface Thuis { pad: PathDef; hoofdstuk: string; extra: boolean; padHref: string; href: string; n: number; van: number }
@@ -18,7 +18,6 @@ export type ViaSoort = 'vraag' | 'route' | 'les' | 'organisatie';
 export interface Volgende { slug: string; title: string; href: string }
 export interface Via { soort: ViaSoort; waarde: string; titel: string; href: string; n?: number; van?: number; volgende?: Volgende }
 
-const wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 
 /** Het pad en hoofdstuk waar een les thuishoort, met het nummer van de les in dat hoofdstuk. */
 export function thuisVan(c: Content, slug: string): Thuis | undefined {

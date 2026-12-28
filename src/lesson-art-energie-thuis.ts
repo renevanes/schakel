@@ -3,24 +3,8 @@
  * viewBox 240 × 120, één tekening per uitlegkaart, in de stijl van lesson-art-energie.ts.
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { huisje as huis, klein as lab, L, pad as path, pijlRecht as pijl, rond as dot, staaf, streep as arrow, vakPapier as box, warmte, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const path = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => path('M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2, 'arrow');
-const dot = (x: number, y: number, r: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const lab = (x: number, y: number, s: string): string => tx(x, y, s, 'mid tiny');
-/** Een pijl met een kop naar rechts. */
-const pijl = (x1: number, y: number, x2: number): string => arrow(x1, y, x2, y) + path('M' + (x2 - 6) + ' ' + (y - 5) + 'L' + x2 + ' ' + y + 'L' + (x2 - 6) + ' ' + (y + 5), 'arrow');
-/** Drie golvende warmtestreepjes vanaf (x, y). */
-const warmte = (x: number, y: number): string => [0, 8, 16].map((d) => path('M' + (x + d) + ' ' + y + 'q-4 -6 0 -12q4 -6 0 -12', 'heat')).join('');
-/** Een huisje met de onderkant links op (x, y). */
-const huis = (x: number, y: number, w = 40, h = 30): string => path('M' + x + ' ' + y + 'v' + -h + 'l' + w / 2 + ' ' + -w / 2.5 + 'l' + w / 2 + ' ' + w / 2.5 + 'v' + h + 'z', 'house');
-/** Een staaf, onderkant op y. */
-const staaf = (x: number, y: number, w: number, h: number, cls = 'bar'): string => '<rect x="' + x + '" y="' + (y - h) + '" width="' + w + '" height="' + h + '" class="' + cls + '"/>';
 /** Een meter met een venstertje en een getal. */
 const meter = (x: number, y: number, s: string): string => box(x, y, 56, 40, 'part') + box(x + 6, y + 8, 44, 14, 'paper') + lab(x + 28, y + 19, s);
 /** Een vallende druppel. */
@@ -29,8 +13,6 @@ const druppel = (x: number, y: number): string => '<path d="M' + x + ' ' + y + '
 const water = (x: number, y: number, w: number, h: number): string => staaf(x, y + h, w, h) + path('M' + x + ' ' + y + 'q' + w / 8 + ' -4 ' + w / 4 + ' 0t' + w / 4 + ' 0t' + w / 4 + ' 0t' + w / 4 + ' 0', 'sig');
 /** Een kraan met de uitloop naar beneden op (x, y). */
 const kraan = (x: number, y: number): string => path('M' + (x - 30) + ' ' + (y - 14) + 'h30v14', 'w thick') + box(x - 22, y - 24, 10, 8, 'chip');
-/** Een lamp: bol met voetje. */
-const lamp = (x: number, y: number): string => dot(x, y, 10, 'lamp on') + box(x - 5, y + 9, 10, 8, 'part');
 /** Een radiator met ribben. */
 const radiator = (x: number, y: number): string => [0, 10, 20, 30].map((d) => box(x + d, y, 8, 36, 'part')).join('') + path('M' + x + ' ' + (y + 6) + 'h38M' + x + ' ' + (y + 30) + 'h38', 'w');
 /** Een vlammetje met de voet op (x, y). */

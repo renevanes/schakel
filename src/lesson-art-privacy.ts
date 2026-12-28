@@ -3,22 +3,12 @@
  * viewBox 240 × 120, in de stijl van de andere lestekeningen.
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { ballon as bubble, L, lijnVlak as line, poppetje as person, serverBreed as server, streep as arrow, telefoonVak as phone, vakPapier as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const line = (x: number, y: number, w: number, cls = 'w fine'): string => '<path d="M' + x + ' ' + y + 'h' + w + '" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
 /** Een webpagina met een paar regels tekst. */
 const page = (x: number, y: number, w = 40, h = 50, rows = 4, cls = 'paper'): string => box(x, y, w, h, cls) + Array.from({ length: rows }, (_, i) => line(x + 6, y + 12 + i * 9, w - 12 - (i % 2) * 8)).join('');
-const phone = (x: number, y: number, w = 44, h = 84): string => box(x, y, w, h, 'part') + box(x + 4, y + 10, w - 8, h - 22, 'screen');
-const person = (x: number, y: number, cls = 'node'): string => '<circle cx="' + x + '" cy="' + (y - 10) + '" r="7" class="' + cls + '"/><path d="M' + (x - 11) + ' ' + (y + 12) + 'a11 11 0 0 1 22 0" class="w"/>';
 const lock = (x: number, y: number, open = false): string => '<path d="M' + (x - 7) + ' ' + y + 'v-7a7 7 0 0 1 14 0' + (open ? 'v-4' : 'v7') + '" class="w"/><rect x="' + (x - 10) + '" y="' + y + '" width="20" height="15" rx="3" class="lockbody"/>';
-const server = (x: number, y: number): string => [0, 1, 2].map((i) => box(x, y + i * 18, 44, 14, 'chip')).join('') + [0, 1, 2].map((i) => '<circle cx="' + (x + 36) + '" cy="' + (y + 7 + i * 18) + '" r="2" class="hot"/>').join('');
 const photo = (x: number, y: number, w = 60, h = 44): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="photo"/><path d="M' + x + ' ' + (y + h) + 'l' + w * 0.3 + ' -' + h * 0.55 + 'l' + w * 0.2 + ' ' + h * 0.3 + 'l' + w * 0.15 + ' -' + h * 0.2 + 'l' + w * 0.35 + ' ' + h * 0.45 + 'z" class="mountain"/>';
-const bubble = (x: number, y: number, w: number, h: number): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" class="bubble"/>';
 
 export const PRIVACY_ART: Record<string, Art[]> = {
   'net-hoe-een-zoekmachine-kiest': [

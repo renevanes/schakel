@@ -31,7 +31,6 @@
 .dia-num text { font: 700 11px var(--body); fill: var(--brand-ink); text-anchor: middle; }
 .dia-num.hint :is(circle, path) { stroke: var(--hl); stroke-width: 4; }
 .dia figcaption { font-size: 0.875rem; color: var(--muted); text-align: center; }
-.dia-title { margin: 0; font-weight: 700; display: flex; align-items: center; gap: 6px; }
 .dia-dot { fill: var(--line); } .dia-dot.on { fill: #e0a800; }
 .dia-wrap { display: grid; gap: 8px; }
 .dia-tabs { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--bg); justify-self: start; }

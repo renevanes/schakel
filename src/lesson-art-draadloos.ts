@@ -3,15 +3,8 @@
  * viewBox 240 × 120, één tekening per uitlegkaart, in de stijl van de andere lestekeningen.
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { L, lijn as line, stipSignaal as dot, streep as arrow, vakPapier as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (x1: number, y1: number, x2: number, y2: number, cls = 'w'): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="' + cls + '"/>';
-const dot = (x: number, y: number, r = 3, cls = 'sig'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
 /** Een router met antenne en golfjes naar rechts. */
 const router = (x: number, y: number, label = 'Router'): string => box(x, y, 40, 22, 'chip') + tx(x + 20, y + 15, label, 'mid tiny chiptx') + line(x + 30, y, x + 30, y - 12) +
   '<path d="M' + (x + 36) + ' ' + (y - 14) + 'a8 8 0 0 1 0 10M' + (x + 41) + ' ' + (y - 18) + 'a14 14 0 0 1 0 18" class="w"/>';

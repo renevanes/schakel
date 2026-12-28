@@ -9,7 +9,6 @@ export const UI_DRAADLOOS: Record<string, string> = {
   ", achter een muur van ": ", behind a wall of ",
   "Elke keer twee keer zo ver kost 6 dB. Een muur trek je er ook af.": "Every time twice as far costs 6 dB. You subtract a wall too.",
   "Klaar: drie keer verdubbelen kost 18 dB, en één muur soms nog meer.": "Done: doubling three times costs 18 dB, and one wall sometimes even more.",
-  "Signaal ": "Signal ",
   " dBm, ruis ": " dBm, noise ",
   " dBm. Hoeveel bits per punt?": " dBm. How many bits per point?",
   "Trek de ruis van het signaal af en zoek de hoogste drempel die je haalt.": "Subtract the noise from the signal and find the highest threshold you reach.",

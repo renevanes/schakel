@@ -284,7 +284,6 @@ export function calculator(base: Lesson): Built {
   const P = new Plan(), names = new Map<Part, Words>();
   const k = kit(P);
   const name = <T extends Part>(p: T, w: Words): T => { names.set(p, w); return p; };
-  const nameAll = <T extends Part>(ps: T[], w: Words): T[] => { ps.forEach((p) => names.set(p, w)); return ps; };
   const baseParts = base.steps.flatMap((s) => s.add).filter((p) => p.t !== 'power');
   P.take([...baseParts, PWR('L')]);
   /* Het draadje Aftrekken loopt over bord 1. Op deze strips is nog plaats om het af te tappen. */

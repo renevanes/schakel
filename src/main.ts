@@ -46,7 +46,7 @@ import { allParts, buzzerTones, hidden, num, type Buzzer, type Led, type Leds, t
 import { speel } from './geluid';
 import type { Lesson } from './content/types';
 import type { Stage } from './stage';
-import { figure, thumb } from './art';
+import { figure } from './art';
 import { renderBuildTest } from './bouwtest';
 import { realWorldCard } from './real-world';
 import { lessonScene, samStairAction, sceneKind } from './lesson-scenes';
@@ -78,7 +78,7 @@ import { diagramDelen, diagramDoos, diagramFor, diagramLegend, diagramSvg, group
 import { lampOrder, proefDone, proefHints, proevenFor, stepState } from './proberen-core';
 import { bouwKlaar } from './bouw-laden';
 import { headNiveaus, levelOf } from './levels';
-import { loadBouwLessen, setLevel, levelFor, algemeenBeeld, lesBeeld, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
+import { loadBouwLessen, setLevel, levelFor, algemeenBeeld, lesBeeld, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { REPLACED_LESSONS } from './progress-core';
 import { lessonTermsSheet, newChipNote, noteBox, notesBar, priorKnowledge, routeTermsNote, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
@@ -119,7 +119,6 @@ const PHASE_KIND: Record<Phase, LessonKind> = { doel: 'doel', theorie: 'uitleg',
 /** In welke fase van de fasenbalk elke stap valt. Het voorblad (doel) staat er niet in. */
 const PHASE_GROUP: Record<Phase, '' | 'uitleg' | 'proberen' | 'bouwen' | 'testen' | 'klaar'> = { doel: '', theorie: 'uitleg', probeer: 'proberen', voorspel: 'proberen', bouw: 'bouwen', test: 'testen', snap: 'klaar', verder: 'klaar' };
 const PHASE_GROUP_NAME = (): Record<string, string> => ({ uitleg: t('Uitleg'), proberen: t('Proberen'), bouwen: t('Bouwen'), testen: t('Testen'), klaar: t('Klaar') });
-const PHASE_NAME: Record<Phase, string> = { doel: t('Doel'), theorie: t('Theorie'), probeer: t('Probeer'), voorspel: t('Voorspel'), bouw: t('Bouw'), test: t('Test'), snap: t('Snap'), verder: t('Verder') };
 
 /* ================= Les ================= */
 let stage: Stage | BoardPlan | null = null;

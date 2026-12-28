@@ -4,9 +4,9 @@ import { answerButton, icon } from './icons';
 import { canRetry, correctQuestion, localQuestion, questionKey, questionOrder, questionStatus, questionSummary, readAttempt, recordAnswer, reopenIncorrect, type Attempt, type Question, type QuestionRound } from './question-core';
 import { save, store } from './shared';
 import './question.css';
+import { esc } from './html';
 
 const word = (nl: string, en: string) => lang === 'en' ? en : nl;
-const escape = (text: string) => text.replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]!);
 export const extraQuestions = (key: string) => {
   const sources = vragenBanken().flatMap(bank => Object.hasOwn(bank, key) ? bank[key] : []);
   return [...new Map(sources.map(q => [q.id, q])).values()].map(q => localQuestion(q, lang));
@@ -42,11 +42,11 @@ export function mountQuestion(root: HTMLElement, lesson: string, q: Question, co
   const draw = (focus?: string) => {
     const attempt = readAttempt(q, attemptFor(lesson, q)), pick = attempt[round], status = questionStatus(q, attempt), answered = !!pick;
     const ids = q.kind === 'order' ? pick ?? arranged : order;
-    const prompt = escape(q.prompt);
+    const prompt = esc(q.prompt);
     /* Elke vraag begint met hetzelfde paarse label met icoon, zodat je meteen ziet: nu komt een vraag (keuze Rene, 14 dec 2026). */
-    const heading = '<p class="q-label lesson-kind kind-vraag">' + icon('quiz') + escape(config.title ?? word('Vraag', 'Question')) + '</p>' +
-      (config.intro && !answered ? '<p class="note q-intro">' + escape(config.intro) + '</p>' : '') + '<h2 class="q" tabindex="-1">' + prompt + '</h2>';
-    const optionText = (id: string) => escape(items.get(id) ?? '');
+    const heading = '<p class="q-label lesson-kind kind-vraag">' + icon('quiz') + esc(config.title ?? word('Vraag', 'Question')) + '</p>' +
+      (config.intro && !answered ? '<p class="note q-intro">' + esc(config.intro) + '</p>' : '') + '<h2 class="q" tabindex="-1">' + prompt + '</h2>';
+    const optionText = (id: string) => esc(items.get(id) ?? '');
     const check = '<button class="btn primary" type="button" data-q-confirm' + (q.kind === 'multiple' && !selected.size ? ' disabled' : '') + '>' + word('Kijk mijn antwoord na', 'Check my answer') + '</button>';
     let body: string;
     if (q.kind === 'single') {
@@ -61,14 +61,14 @@ export function mountQuestion(root: HTMLElement, lesson: string, q: Question, co
         ids.map((id, i) => {
           const move = (d: -1 | 1) => {
             const label = d < 0 ? word('Omhoog', 'Move up') : word('Omlaag', 'Move down');
-            return '<button class="btn" type="button" data-q-move="' + i + '" data-q-direction="' + d + '" aria-label="' + escape(label + ': ' + (items.get(id) ?? '')) + '"' +
+            return '<button class="btn" type="button" data-q-move="' + i + '" data-q-direction="' + d + '" aria-label="' + esc(label + ': ' + (items.get(id) ?? '')) + '"' +
               (i + d < 0 || i + d >= ids.length ? ' disabled' : '') + '><span aria-hidden="true">' + (d < 0 ? '↑' : '↓') + '</span><span class="sr">' + label + '</span></button>';
           };
           return '<li><span>' + optionText(id) + '</span>' + (answered ? '' : '<div class="q-moves">' + move(-1) + move(1) + '</div>') + '</li>';
         }).join('') + '</ol>' + (answered ? '' : check);
     }
     const explanation = answered ? '<p class="say" role="status" tabindex="-1" data-q-feedback><strong>' +
-      (round === 'retry' ? stateName(status) : stateName(correctQuestion(q, pick) ? 'correct' : 'wrong')) + '.</strong> ' + escape(q.explain) + '</p>' : '';
+      (round === 'retry' ? stateName(status) : stateName(correctQuestion(q, pick) ? 'correct' : 'wrong')) + '.</strong> ' + esc(q.explain) + '</p>' : '';
     root.innerHTML = '<section class="card stack quiz lesson-question" data-question-kind="' + q.kind + '">' + heading +
       (!answered && round === 'retry' ? '<p class="note">' + word('Herkansing. De antwoorden staan in een andere volgorde.', 'Try again. The answers are in a different order.') + '</p>' : '') +
       body + explanation + '</section>';

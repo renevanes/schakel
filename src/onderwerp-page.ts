@@ -5,7 +5,7 @@
  * Alles komt uit wat bij het openen al geladen is (pathItems en de lijst van de kijklessen): lessen laden hiervoor niet.
  */
 import { C, store, view } from './shared';
-import { lang, t } from './i18n';
+import { t, w as wd } from './i18n';
 import { icon as btnIcon } from './icons';
 import { PATHS, pathItems, pathTabs, routeMaat, routeProgress, type PathDef } from './paths';
 import { EXTRA, ONDERWERPEN, PER_HOOFDSTUK, type OnderwerpKey } from './content/onderwerpen';
@@ -23,7 +23,6 @@ import { AI_INGANGEN, type AiIngang } from './content/ai-ingangen';
 import { aiIngangArt } from './ai-ingang-art';
 
 
-const wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 
 /** Hoeveel lessen er per onderwerp zijn, zoals in de bibliotheek: de onderwerpen van het hoofdstuk, plus EXTRA per les. */
 let telling: Map<OnderwerpKey, number> | undefined;

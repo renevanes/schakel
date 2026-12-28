@@ -1,4 +1,4 @@
-import { CHIPS, chipRows, isSip, isWide, terminals, type Circuit, type Hole, type Leds, type Part, type State } from './core';
+import { chipRows, isSip, isWide, terminals, type Circuit, type Hole, type Leds, type Part, type State } from './core';
 import { t } from './i18n';
 import { chipShort } from './chip-view';
 
@@ -38,7 +38,7 @@ export class BoardPlan {
   private readonly svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   private readonly grid: string;
   constructor(
-    private el: HTMLElement,
+    el: HTMLElement,
     private lesson: Circuit,
   ) {
     this.svg.classList.add('board-plan');

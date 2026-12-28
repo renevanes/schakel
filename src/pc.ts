@@ -21,7 +21,7 @@ import { BITS_DOEL, BITS_MAX, BITS_MIN, BITS_START, addressable, biggest, BOOT_S
 import { icon, nameLinks } from './icons';
 import { kijkQuestion, questionStatus } from './question-core';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot, skipAllRow } from './question-view';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import { earn } from './rewards';
 import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind';
 import { pace, setPace } from './pace';
@@ -40,7 +40,6 @@ import { routeTermsNote } from './begrippen';
 import { alsoInNote } from './komt-ook-voor';
 import './pc.css';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 const num = (n: number, digits = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: digits });
 
 /** De plaat van een moederbord. hl licht één plek op; met live zijn de plekken aan te tikken. */

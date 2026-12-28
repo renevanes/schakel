@@ -6,12 +6,10 @@ import { ANIMALS, CONV_SIZE, DIGITS, FILTERS, FRUIT, FRUIT_MAX, FRUIT_NAMES, FRU
 import type { Net } from './ai-nn';
 import { fmt, stepper } from './ai-motor';
 import { bars } from './ai-taal';
-import type { Words } from './content/pc-lessen';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import type { Widget } from './pc';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 const chips = (key: string, labels: string[], cur: number, label: string): string => '<p class="ai-words" role="group" aria-label="' + label + '">' + labels.map((l, i) => '<button type="button" class="chip" data-' + key + '="' + i + '" aria-pressed="' + (i === cur) + '">' + l + '</button>').join('') + '</p>';
 
 /** Grote getallen in woorden: 1,5 miljard. */

@@ -81,7 +81,7 @@ export const AI_VAK_WIDGETS: Record<string, Widget> = {
       const ins = [0, 1, 2].map((i) => root.querySelector<HTMLInputElement>('[data-x' + i + ']')!);
       const show = () => {
         const x = ins.map((e) => +e.value), y = matVec(MATRIX_W, x), r = relu(y);
-        ins.forEach((e, i) => { root.querySelector('[data-show="x' + i + '"]')!.textContent = num(x[i]); });
+        ins.forEach((_, i) => { root.querySelector('[data-show="x' + i + '"]')!.textContent = num(x[i]); });
         root.querySelector('[data-calc]')!.innerHTML = MATRIX_W.map((row, k) => '<li>' + t('Rij ') + (k + 1) + ': ' + row.map((wv, i) => num(wv) + ' × ' + num(x[i])).join(' + ') + ' = <b>' + num(y[k]) + '</b></li>').join('');
         const ok = matrixOk(x);
         root.querySelector('[data-out]')!.innerHTML = t('Uit de tabel: ') + '(' + y.map((v) => num(v)).join('; ') + ')<br>' + t('Na de knik: ') + '<b>(' + r.map((v) => num(v)).join('; ') + ')</b>' + (ok ? '<br>' + t('Gelukt: precies (5, 0).') : '');
@@ -126,7 +126,7 @@ export const AI_VAK_WIDGETS: Record<string, Widget> = {
       const names = () => [t('kat'), t('hond'), t('vogel')];
       const show = () => {
         const s = ins.map((e) => +e.value), p = softmax(s), loss = crossEntropy(p, 0), g = scoreSlopes(p, 0);
-        ins.forEach((e, i) => { root.querySelector('[data-show="s' + i + '"]')!.textContent = num(s[i]); });
+        ins.forEach((_, i) => { root.querySelector('[data-show="s' + i + '"]')!.textContent = num(s[i]); });
         root.querySelector('[data-bars]')!.innerHTML = p.map((v, i) => '<span class="aivak-bar' + (i === 0 ? ' right' : '') + '"><i style="width:' + (v * 100).toFixed(1) + '%"></i><b>' + names()[i] + ' ' + num(v) + '</b></span>').join('');
         const ok = lossOk(s);
         root.querySelector('[data-out]')!.innerHTML = t('Verlies: ') + '−ln ' + num(p[0]) + ' = <b>' + num(loss) + '</b><br>' + t('Helling naar de scores: ') + g.map((v, i) => names()[i] + ' ' + num(v)).join(' · ') +
@@ -201,7 +201,7 @@ export const AI_VAK_WIDGETS: Record<string, Widget> = {
       const vec = (v: number[]) => '(' + v.map((x) => num(x)).join('; ') + ')';
       const show = () => {
         const q = ins.map((e) => +e.value), a = attend(q);
-        ins.forEach((e, i) => { root.querySelector('[data-show="q' + i + '"]')!.textContent = num(q[i]); });
+        ins.forEach((_, i) => { root.querySelector('[data-show="q' + i + '"]')!.textContent = num(q[i]); });
         root.querySelector('[data-bars]')!.innerHTML = a.weights.map((v, i) => '<span class="aivak-bar' + (i === 1 ? ' right' : '') + '"><i style="width:' + (v * 100).toFixed(1) + '%"></i><b>' + word(i) + ' ' + num(v) + '</b></span>').join('');
         root.querySelector('[data-calc]')!.innerHTML = ATT_K.map((k, i) => '<li>' + word(i) + ': ' + vec(q) + ' · ' + vec(k) + ' ÷ 1,41 = ' + num(a.scores[i]) + '</li>').join('').replace(/1,41/g, lang === 'en' ? '1.41' : '1,41');
         const ok = attOk(q);

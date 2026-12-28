@@ -5,7 +5,6 @@
 import { stapAantal } from './content/bouw';
 import { thumb } from './art';
 import { rebuilt } from './content/nagebouwd';
-import { realWorldIcon } from './real-world';
 import type { Lesson } from './content/types';
 import { SEGMENTS, terminals, type Leds, type Part } from './core';
 import { t } from './i18n';
@@ -114,7 +113,6 @@ export function digitSvg(id: string, out: Leds): string {
   return '<svg class="digit" viewBox="0 0 60 100" role="img" aria-label="' + t('Cijferschermpje') + '">' + SEGMENTS.map((s) => '<rect rx="3" ' + SEG_SHAPE[s] + ' class="' + (out[id + '.' + s] ? 'on' : '') + '" data-led="' + id + '.' + s + '"/>').join('') + '</svg>';
 }
 
-
 const QMARK = '<span class="qmark" aria-label="?">?</span>';
 
 function pcell(L: Lesson, c: PCell): string {
@@ -172,19 +170,6 @@ function predictSpecial(L: Lesson, answered: boolean): string {
   return '';
 }
 
-const SIGNATURE = ['seg', 'c4511', 'c161', 'c283', 'c74', 'c86', 'c00', 'c08', 'c555', 'c14', 'c4017', 'ldr', 'cap', 'npn', 'btn', 'led'];
-/** Het kenmerkende onderdeel van een les, als klein plaatje in het leerpad. */
-export function lessonThumb(L: Lesson): string {
-  const real = realWorldIcon(L.slug);
-  if (real) return '<span class="lthumb real-thumb" aria-hidden="true">' + real + '</span>';
-  if (L.play === 'bits') return '<span class="lthumb bits" aria-hidden="true">' + [1, 1, 0, 1].map((x) => '<i class="' + (x ? 'on' : '') + '"></i>').join('') + '</span>';
-  if (L.play === 'computer') return '<span class="lthumb" aria-hidden="true">' + thumb('c161') + '</span>';
-  if (L.play === 'board' || L.tour) return '<span class="lthumb" aria-hidden="true">' + thumb('bb') + '</span>';
-  const ids = new Set(L.parts.map(([p]) => p));
-  const id = SIGNATURE.find((x) => ids.has(x)) ?? 'led';
-  const chip = /^c(\d+)$/.exec(id)?.[1];
-  return '<span class="lthumb" aria-hidden="true">' + thumb(id, undefined, id === 'led' ? 'red' : undefined) + (chip ? '<b>' + chip + '</b>' : '') + '</span>';
-}
 
 const ICO: Record<string, string> = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -243,18 +228,8 @@ export function metaBadges(L: Lesson, more = false, format: 'full' | 'essentials
   return '<ul class="badges">' + list.join('') + '</ul>';
 }
 
-/** Tijd, niveau en "op je scherm" voor een les zonder prikbord (kijkles), net als metaBadges in een rij van het leerpad. */
-export function screenBadges(min: number, max: number, level: 1 | 2 | 3): string {
-  return '<ul class="badges">' + durationBadge(min, max, false) + difficultyBadge(level, false) + screenBadge(false) + '</ul>';
-}
-
 /** Duur en moeilijkheid op een voorblad, als knopjes met uitlegvakje (net als metaBadges in de les). */
 export function coverEstimate(min: number, max: number, level: 1 | 2 | 3): string {
   return '<ul class="badges cover-facts">' + durationBadge(min, max, true, true) + difficultyBadge(level, true, true) + '</ul>';
 }
 
-/** Uitleg bij de icoontjes, voor in het leerpad. */
-export function badgeLegend(): string {
-  return '<ul class="legend"><li>' + ico('clock') + t('ongeveer zoveel minuten') + '</li>' + LEVELS().map((l, i) => '<li>' + levelGauge((i + 1) as 1 | 2 | 3) + l + '</li>').join('') +
-    '<li>' + ico('build') + t('je bouwt op je prikbord') + '</li><li>' + ico('screen') + t('je doet het op je scherm') + '</li></ul>';
-}

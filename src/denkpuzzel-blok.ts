@@ -5,10 +5,9 @@
  */
 import type { Denkpuzzel } from './content/denkpuzzels';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { t, w } from './i18n';
 import { store } from './shared';
 
-const w = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 const gameKey = (key: string): string => 'denkpuzzel-' + key;
 export const puzzleSolved = (key: string): boolean => !!store.games?.[gameKey(key)];
 export const puzzleHref = (key: string): string => '#denkpuzzel-' + key.replace('/', '-');

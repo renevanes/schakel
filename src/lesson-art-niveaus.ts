@@ -4,13 +4,9 @@
  */
 import { tx } from './term-art';
 import { cpu, mobo, ram } from './lesson-art-pc-delen';
-import { lang } from './i18n';
+import { L, streep as arrow, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
 const rect = (x: number, y: number, w: number, h: number, cls = 'part', r = 4): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number, cls = 'arrow'): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="' + cls + '"/>';
 const device = (x: number, y: number, label: string): string => rect(x - 22, y - 14, 44, 28, 'screen', 3) + '<path d="M' + (x - 28) + ' ' + (y + 17) + 'h56" class="w"/>' + tx(x, y + 30, label, 'mid tiny');
 const phone = (x: number, y: number): string => rect(x - 16, y - 28, 32, 56, 'screen', 6);
 const lock = (x: number, y: number): string => '<path d="M' + (x - 8) + ' ' + y + 'v-8a8 8 0 0 1 16 0v8" class="w"/>' + rect(x - 12, y, 24, 18, 'lockbody', 3);

@@ -3,15 +3,8 @@
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
 import { lamp, tx, wire } from './term-art';
-import { lang } from './i18n';
+import { L, npn as transistor, pixels as grid, router, stip as dot, streep as arrow, vakCode as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'code'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const dot = (x: number, y: number, cls = 'hot', r = 5): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const grid = (x: number, y: number, rows: string[], s = 12): string => rows.map((r, i) => [...r].map((c, j) => '<rect x="' + (x + j * s) + '" y="' + (y + i * s) + '" width="' + (s - 1) + '" height="' + (s - 1) + '" rx="1.5" class="pixel ' + (c === '1' ? 'on' : 'off') + '"/>').join('')).join('');
 /** Drie vakjes met pijlen ertussen: zo loopt iets van links naar rechts. */
 const three = (a: string, b: string, c: string, cls = 'part'): string => box(8, 40, 64, 36, cls) + tx(40, 62, a, 'mid tiny') + arrow(74, 58, 86, 58) + box(88, 40, 64, 36, cls) + tx(120, 62, b, 'mid tiny') + arrow(154, 58, 166, 58) + box(168, 40, 64, 36, cls) + tx(200, 62, c, 'mid tiny');
 /** Een rondje van vakjes, voor een lus die steeds opnieuw begint. */
@@ -24,7 +17,6 @@ const car = (x: number, y: number, rot = 0): string => '<g transform="rotate(' +
 const phone = (x: number, y: number, inner = ''): string => '<rect x="' + (x - 20) + '" y="' + (y - 36) + '" width="40" height="72" rx="7" class="part"/><rect x="' + (x - 15) + '" y="' + (y - 28) + '" width="30" height="52" rx="3" class="screen"/>' + inner;
 const house = (x: number, y: number): string => '<path d="M' + (x - 28) + ' ' + (y + 30) + 'V' + y + 'L' + x + ' ' + (y - 24) + 'L' + (x + 28) + ' ' + y + 'V' + (y + 30) + 'Z" class="house"/>';
 const packet = (x: number, y: number, n: string): string => box(x, y, 26, 18, 'packet') + tx(x + 13, y + 13, n, 'mid tiny');
-const router = (x: number, y: number): string => '<circle cx="' + x + '" cy="' + y + '" r="11" class="router"/>' + tx(x, y + 4, 'R', 'mid tiny');
 const pico = (x: number, y: number): string => box(x, y, 120, 44, 'board') + box(x + 46, y + 10, 26, 24, 'chip') + Array.from({ length: 10 }, (_, i) => dot(x + 8 + i * 11.5, y + 4, 'pinhead', 2.5) + dot(x + 8 + i * 11.5, y + 40, 'pinhead', 2.5)).join('');
 
 /** Een grafiek met twee assen: de waarden van lo (onder) tot hi (boven), van links naar rechts. */
@@ -34,8 +26,6 @@ const chart = (x: number, y: number, w: number, h: number, vs: number[], lo: num
 };
 /** Een radiobuis: glas met een gloeidraadje. */
 const tube = (x: number, y: number, s = 1): string => '<rect x="' + (x - 6 * s) + '" y="' + (y - 14 * s) + '" width="' + 12 * s + '" height="' + 24 * s + '" rx="' + 6 * s + '" class="paper"/>' + '<path d="M' + (x - 3 * s) + ' ' + (y + 4 * s) + 'v' + -10 * s + 'h' + 6 * s + 'v' + 10 * s + '" class="w hot"/>' + '<rect x="' + (x - 7 * s) + '" y="' + (y + 10 * s) + '" width="' + 14 * s + '" height="' + 5 * s + '" rx="1" class="chip"/>';
-/** Een transistor: zwart lijfje met drie pootjes. */
-const transistor = (x: number, y: number): string => '<path d="M' + (x - 10) + ' ' + (y + 6) + 'V' + (y - 6) + 'a10 10 0 0 1 20 0V' + (y + 6) + 'Z" class="chip"/><path d="M' + (x - 6) + ' ' + (y + 6) + 'v18M' + x + ' ' + (y + 6) + 'v18M' + (x + 6) + ' ' + (y + 6) + 'v18" class="w"/>';
 /** Een tandwiel. */
 const gear = (x: number, y: number, r: number): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="part"/>' + Array.from({ length: 8 }, (_, i) => { const a = (i * Math.PI) / 4; return '<rect x="' + (x + Math.cos(a) * (r + 2) - 3) + '" y="' + (y + Math.sin(a) * (r + 2) - 3) + '" width="6" height="6" class="part"/>'; }).join('') + dot(x, y, 'chip', r / 3);
 /** Een blokgolf: aan en uit, met een deel aan van duty (0 tot 1). */

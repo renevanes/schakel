@@ -10,8 +10,8 @@ import { lang, t } from './i18n';
 import type { Widget } from './pc';
 import { linkTo, sharePanel, wireShare } from './share';
 import { save, store } from './shared';
+import { esc } from './html';
 
-const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const fresh = (): Project => ({ names: PROJ_NAMES.map((x) => x[lang === 'en' ? 1 : 0]), ex: [] });
 /** Het project van deze gebruiker, of een nieuw. */
 export const loadProject = (): Project => (store.aiProject && projDecode(store.aiProject)) || fresh();

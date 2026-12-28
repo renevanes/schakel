@@ -4,15 +4,8 @@
  */
 import { tx } from './term-art';
 import { lang } from './i18n';
+import { blokLaag as blok, klein as label, L, rond as circ, signaal as line, streep as arrow, vak as box, type Art } from './teken-hulp';
 
-type Art = readonly [caption: readonly [nl: string, en: string], svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (d: string, cls = 'sig'): string => '<path d="' + d + '" class="' + cls + '" fill="none"/>';
-const circ = (x: number, y: number, r: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const label = (x: number, y: number, s: string): string => tx(x, y, s, 'mid tiny');
-const blok = (x: number, y: number, w: number, s: string, cls = 'paper'): string => box(x, y, w, 18, cls) + tx(x + w / 2, y + 13, s, 'mid tiny' + (cls === 'chip' ? ' chiptx' : ''));
 const scherm = (x: number, y: number, w: number, h: number, inhoud = ''): string => box(x, y, w, h, 'chip') + inhoud;
 const balk = (x: number, y: number, s: string, pct: number, hot = false): string => label(x + 22, y + 9, s) + box(x + 50, y, 120, 12, 'paper') + box(x + 50, y, 1.2 * pct, 12, hot ? 'hot' : 'screen') + tx(x + 186, y + 10, pct + '%', 'mid tiny');
 const lampjes = (x: number, y: number, aan: number): string => ['CPU', 'DRAM', 'VGA', 'BOOT'].map((s, i) => circ(x + i * 44, y, 6, i === aan ? 'hot' : 'paper') + label(x + i * 44, y + 20, s)).join('');

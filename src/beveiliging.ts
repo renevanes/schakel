@@ -2,7 +2,6 @@
  * Pad Beveiliging: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten en gegevens staan in content/beveiliging/, het rekenwerk in beveiliging-core.ts.
  */
-import type { Words } from './content/pc-lessen';
 import { ADRES_RONDES, ADRESBOEK, BEWERING_RIJEN, DRIEA_KEUZES, DRIEA_RONDES, JWT_INHOUD, JWT_KOP, JWT_RIJEN, KERBEROS_START, KERBEROS_STAPPEN, OAUTH_RIJEN, OIDC_KEUZES, OIDC_RONDES, ROLLEN_RIJEN, SAML_START, SAML_STAPPEN, SESSIE_RIJEN, SSO_KEUZES, SSO_RONDES, TOTP, TOTP_KEUZES, VERTREK_RIJEN } from './content/beveiliging/pad';
 import { ACME_START, ACME_STAPPEN, CERT_BEWERINGEN, CERT_VELDEN, CT_RIJEN, HANDDRUK_START, HANDDRUK_STAPPEN, INTREK_RIJEN, KETENS, MIDDEN_RIJEN, THUIS_RIJEN, TLS_START, TLS_VERSIES, VOORWAARTS_RIJEN, WAARBIJ_KEUZES, WAARBIJ_RONDES } from './content/beveiliging/pad';
 import { BEV_CHAPTER, BEV_LESSONS, BEWAARWIJZEN, CRIB, FEISTEL, HYBRIDE_START, HYBRIDE_STAPPEN, KLADBLOK, KLOK_KEUZES, KLOK_SOMMEN, LAWINE_BEGIN, LENGTE_KEUZES, LENGTE_RONDES, QUANTUM_RIJEN, RASTER, RSA_KEUZES, RSA_KLEIN, SLEUTELWOORD, STEMPEL, TOEVAL_RONDES } from './content/beveiliging/pad';
@@ -11,12 +10,11 @@ import { BOTNET_KEUZES, BOTNET_RONDES, KWAAD_MANIEREN, KWAAD_SCANNER_RIJEN, KWAA
 import { base64url, miniCode, tijdstap } from './beveiliging-core';
 import { ABC, HART, bitsVerschil, blokken, cbc, cribPast, ecb, feistelHeen, feistelTerug, klein, machtMod, nibble, omgekeerde, rijGoed, stempel, verjaardagKans, schuifRij, slechtToeval, toevalsRij, vigenere, xorTekst } from './beveiliging-core';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { lang, t, w, num } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import './beveiliging.css';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 
 /** Een stepper met min en plus, voor één letter of getal. */
 const stepper = (i: number, label: string): string => '<span class="stepper"><button type="button" data-dn="' + i + '" aria-label="' + t('Minder') + ' ' + label + '">' + icon('minus') + '</button><b data-v="' + i + '"></b><button type="button" data-up="' + i + '" aria-label="' + t('Meer') + ' ' + label + '">' + icon('plus') + '</button></span>';
@@ -28,7 +26,6 @@ const beeld = (bs: number[]): string => '<div class="bev-beeld" aria-hidden="tru
 const metKop = (kop: () => string, wg: Widget): Widget => ({ html: () => kop() + wg.html(), mount: wg.mount });
 
 const pct = (x: number): string => Math.round(x * 100) + '%';
-const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
 /** RSA met kleine getallen: de vier stappen en hun goede antwoorden. */
 const RSA_N = RSA_KLEIN.p * RSA_KLEIN.q, RSA_PHI = (RSA_KLEIN.p - 1) * (RSA_KLEIN.q - 1), RSA_D = omgekeerde(RSA_KLEIN.e, RSA_PHI), RSA_C = machtMod(RSA_KLEIN.m, RSA_KLEIN.e, RSA_N);
 const RSA_VRAGEN = [

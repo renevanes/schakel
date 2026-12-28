@@ -1,12 +1,11 @@
 /** Proefjes bij Computer bouwen, deel Analoge elektronica (18-4). De lessen staan in content/analoog-lessen.ts. */
 import { DAC_KEUZES, DAC_RONDES, OPAMP_KEUZES, OPAMP_RONDES, SCOOP_LABELS, SCOOP_RIJEN, STORING_RIJEN, VERSTERK_KEUZES, VERSTERK_RONDES, WARMTE_KEUZES, WARMTE_RONDES } from './content/analoog-lessen';
 import { keuzeRondes, matchWidget, twoWayWidget } from './kijk-widgets';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import type { Widget } from './pc';
 
 const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: 2 });
 const dec = (s: string): string => (lang === 'en' ? s.replace(',', '.') : s);
-const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
 
 export const ANALOOG_WIDGETS: Record<string, Widget> = {
   versterken: keuzeRondes(VERSTERK_RONDES.length, (i) => t('Basisstroom: ') + num(VERSTERK_RONDES[i].ub) + ' µA', (i) => VERSTERK_RONDES[i].goed, VERSTERK_KEUZES, (v) => num(v) + ' mA',

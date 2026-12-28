@@ -1,12 +1,11 @@
 /** Tekeningen bij AI van binnen, deel Van gewicht naar fout (17-22). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, goed, groot, kader, lijn, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
+import { bij, goed, groot, kader, lijn, pad, pijl, rij, rond, vak, type Art, assenVast as assen } from './teken-hulp';
 
 /** Een draaiknop met een getal eronder; hoek in graden, 0 is recht omhoog. */
 const knop = (x: number, y: number, r: number, hoek: number, getal = ''): string => { const a = (hoek * Math.PI) / 180; return rond(x, y, r, 'part') + lijn(x, y, x + Math.sin(a) * (r - 3), y - Math.cos(a) * (r - 3), 'w thick') + (getal ? bij(x, y + r + 13, getal) : ''); };
 /** Het dal bij de rit van 2 km in 8 min: gewicht 1 tot 7 naar rechts, de fout omhoog. */
 const X = (w: number): number => 40 + (w - 1) * 28, Y = (w: number): number => 96 - (w - 4) ** 2 * 8.6;
 const dal = (van = 1, tot = 7, cls = 'w thick'): string => pad('M' + rij(Math.round((tot - van) * 5) + 1, (i) => (i ? 'L' : '') + X(van + i / 5).toFixed(1) + ' ' + Y(van + i / 5).toFixed(1)), cls);
-const assen = lijn(20, 102, 226, 102, 'w fine') + lijn(20, 102, 20, 10, 'w fine');
 
 export const AI_GEWICHT_ART: Record<string, Art[]> = {
   'ai-van-gewicht-naar-antwoord': [

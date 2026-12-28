@@ -6,11 +6,11 @@ import { scoped } from './profiles';
  * Gaat er iets mis, dan zegt het proefbord wat er gebeurt, waarom, en hoe je het oplost.
  * Een les kun je hier stap voor stap nabouwen, of in zijn geheel openen en veranderen.
  */
-import { BTN, CHIP, CHIPS, chipRows, isSip, isWide, LED, NPN, R, SEGMENTS, W, allParts, flowPaths, onBoard, parseHole, settle, terminals, type ChipType, type Circuit, type Leds, type Mem, type Part, type State } from './core';
+import { BTN, CHIP, CHIPS, chipRows, isSip, isWide, LED, NPN, R, SEGMENTS, W, allParts, onBoard, parseHole, settle, terminals, type ChipType, type Circuit, type Leds, type Mem, type Part, type State } from './core';
 import type { Lesson } from './content/types';
 import { lang, t } from './i18n';
 import { BASE, COLS, addPreviousSteps, layered, powered, powerStep, stock, toolKey, buildProgress, inheritedParts, partsStillToRemove, compareLesson, diagnose, explain, flipPart, holeName, moveEnd, movePart, offBy, partName, pinned, placeProblem, proefbordCircuit, rotatePart, twoLegged, type Problem } from './proefbord-core';
-import { $, C, rich, store as progress, view } from './shared';
+import { $, rich, store as progress, view } from './shared';
 const doneStore = () => progress.done;
 import { partArt } from './art';
 import { kindTag, workModes } from './lesson-kind';

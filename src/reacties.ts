@@ -10,9 +10,9 @@ import { lang, t } from './i18n';
 import { view } from './shared';
 import { TITLE_KEY } from './reacties-tool';
 import { GENERAL_TERM, GISCUS, GISCUS_ORIGIN, SESSION_KEY, SITE_URL, category, discussionsUrl, frameSrc, giscusTheme, lessonKey, reactionsOn, takeSession } from './reacties-core';
+import { esc } from './html';
 
 const inApp = typeof window !== 'undefined' && !!(window as unknown as { SchakelApp?: unknown }).SchakelApp;
-const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 /** Net terug van inloggen bij giscus? Dan staat ?giscus=… in het adres: bewaar die sessie en laad het reactievak meteen. */
 let justSignedIn = false;

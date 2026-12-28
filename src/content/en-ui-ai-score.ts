@@ -16,7 +16,6 @@ export const UI_AI_SCORE: Record<string, string> = {
   "Spam": "Spam",
   "Nieuws": "News",
   "Privé": "Private",
-  "Samen: ": "Together: ",
   "Gelukt. Alleen het verschil met de andere scores telt, en samen blijft het 100 procent.": "Done. Only the difference with the other scores counts, and together it stays 100 per cent.",
   "Spam zit nog niet boven 90 procent.": "Spam is not above 90 per cent yet.",
   "Kans op het goede antwoord": "Chance of the right answer",

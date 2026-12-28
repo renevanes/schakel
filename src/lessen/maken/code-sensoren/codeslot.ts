@@ -1,5 +1,5 @@
 import { codeles } from '../../codeles';
-import { KIT_LOCK, P, lv, v } from './hulp';
+import { KIT_LOCK, P, lv } from './hulp';
 import { isImage } from '../../../code-core';
 
 export default codeles({

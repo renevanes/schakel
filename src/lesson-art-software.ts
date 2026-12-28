@@ -4,13 +4,8 @@
  * viewBox 240 × 120, in de stijl van de andere lestekeningen.
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { L, streep as arrow, vakRond as box, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
 /** Een vakje met een naam erboven en een waarde erin. */
 const vak = (x: number, y: number, name: string, val: string, cls = 'paper'): string => tx(x + 30, y - 6, name, 'mid tiny') + box(x, y, 60, 34, cls) + tx(x + 30, y + 23, val, 'mid small');
 const phone = (x: number, y: number): string => box(x, y, 40, 72, 'part') + box(x + 4, y + 8, 32, 52, 'screen');

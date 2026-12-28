@@ -1,5 +1,5 @@
 import { codeles } from '../../codeles';
-import { P, SLEEPER, blinks, light, lv, on, set, sleep, wait } from './hulp';
+import { P, SLEEPER, blinks, light, lv, on, sleep, wait } from './hulp';
 import { averageMa } from '../../../code-core';
 
 export default codeles({

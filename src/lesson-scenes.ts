@@ -183,6 +183,7 @@ export function sceneReading(slug: string, s: State, out: Leds): { input:number;
     }
     case 'accumulate': case 'multiply': return { input:num(s,'B'), output:bitsValue(out,'R',8), line:'' };
     case 'program': return {input:Number(!!out.A0)+2*Number(!!out.A1),output:Number(!!out.D0)+2*Number(!!out.D1),line:''};
+    default: return undefined;
   }
 }
 /**

@@ -34,7 +34,7 @@ export const UITBREIDING_MAKEN: Record<string, Art[]> = {
   ],
   'maak-van-spanning-naar-getal': [
     [['Meer stapjes: fijner meten.', 'More steps: finer measuring.'],
-      line('M20 100' + [0, 1, 2, 3].map((i) => 'v-20h20').join(''), 'w') + line('M120 100' + Array.from({ length: 8 }, () => 'v-10h10').join(''), 'sig')],
+      line('M20 100' + [0, 1, 2, 3].map(() => 'v-20h20').join(''), 'w') + line('M120 100' + Array.from({ length: 8 }, () => 'v-10h10').join(''), 'sig')],
     [['Twee stroomremmen geven een derde van de spanning door.', 'Two current brakes pass on a third of the voltage.'],
       line('M60 14V30M60 90V106', 'w') + box(50, 30, 20, 24, 'part', 2) + box(50, 66, 20, 24, 'part', 2) + line('M60 54V66M60 60H130', 'w') + tx(40, 22, '9 V', 'mid tiny') + tx(170, 64, '3 V', 'mid small')],
   ],

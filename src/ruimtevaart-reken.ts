@@ -3,13 +3,10 @@
  * ruimtevaart.ts neemt ze op in zijn widgets.
  */
 import { BUDGET_KEUZES, BUDGET_RONDES, KEPLER_KEUZES, KEPLER_RONDES, MARS_START, MARS_STAPPEN, STROOM_LABELS, STROOM_RIJEN, ZWAK_KEUZES, ZWAK_RONDES } from './content/ruimtevaart-reken';
-import type { Words } from './content/pc-lessen';
 import { keuzeRondes, matchWidget, orderWidget } from './kijk-widgets';
-import { lang, t } from './i18n';
+import { t, w, num } from './i18n';
 import type { Widget } from './pc';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
-const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
 
 export const REKEN_WIDGETS: Record<string, Widget> = {
   'ruimte-budget': keuzeRondes(BUDGET_RONDES.length, (i) => t('Vol is de raket {n} keer zo zwaar als leeg. Hoeveel kilometer per seconde krijgt hij erbij?').replace('{n}', num(BUDGET_RONDES[i].keer)), (i) => BUDGET_RONDES[i].goed, BUDGET_KEUZES,

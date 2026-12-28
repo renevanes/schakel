@@ -50,7 +50,6 @@ export const UI_BEVEILIGING: Record<string, string> = {
   "Kijk nog eens: in welk plaatje herken je het hartje nog?": "Look again: in which picture can you still recognise the heart?",
   "Je weet nu hoe geheimschrift werkt, van letters verschuiven tot AES. Een goed geheim zit in de sleutel, niet in de werkwijze.": "You now know how secret writing works, from shifting letters to AES. A good secret lives in the key, not in the method.",
   "Jezelf beschermen, geheimschrift, sleutels, certificaten en inloggen": "Protecting yourself, secret writing, keys, certificates and logging in",
-  "Alles kan op het scherm. Je hebt geen spullen nodig.": "Everything works on the screen. You need no parts.",
   "Hoe je jezelf en je apparaten beschermt, hoe versleuteling echt werkt en waarom een goed geheim in de sleutel zit en niet in de werkwijze.": "How you protect yourself and your devices, how encryption really works and why a good secret lives in the key and not in the method.",
   "De Kluis": "The Vault",
   "Stap 1: hoeveel is ": "Step 1: what is ",

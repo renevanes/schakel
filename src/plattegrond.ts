@@ -15,6 +15,7 @@ import { statusChip } from './pages';
 import { zoekLessen } from './begrippen';
 import { veegRichting, zoekInLessen } from './plattegrond-core';
 import './plattegrond.css';
+import { esc } from './html';
 
 export interface PlatLes { slug: string; title: string; goal: string; href: string; nr: number; /** Een functie: de tekeningen komen later binnen. */ plaatje: () => string; /** Het pad waar de les thuishoort, alleen bij een route. */ uit?: string }
 export interface PlatHoofdstuk {
@@ -33,7 +34,6 @@ export interface PlatHoofdstuk {
 }
 export interface Plattegrond { key: string; kleur: string; href: string; title: string; hoofdstukken: PlatHoofdstuk[]; /** De groep die openstaat. */ groep: string }
 
-const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const BREED = '(min-width: 900px)';
 const breed = (): boolean => matchMedia(BREED).matches;
 const SOORT: Record<LibItem['soort'], () => string> = { kijken: () => t('Kijken en proberen'), bouwen: () => t('Bouwen'), programmeren: () => t('Programmeren'), lezen: () => t('Lezen en doen') };

@@ -3,15 +3,8 @@
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { klein as label, L, pad as line, rond as circ, streep as arrow, vak as box, type Art } from './teken-hulp';
 
-type Art = readonly [caption: readonly [nl: string, en: string], svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '"/>';
-const circ = (x: number, y: number, r: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
-const label = (x: number, y: number, s: string): string => tx(x, y, s, 'mid tiny');
 /** Een bordje met een raster van 5 × 5 lampjes; aan bevat de nummers (0..24) die branden. */
 const bordje = (x: number, y: number, aan: number[] = [], s = 1): string => box(x, y, 70 * s, 56 * s, 'chip') +
   Array.from({ length: 25 }, (_, i) => circ(x + (19 + (i % 5) * 8) * s, y + (12 + Math.floor(i / 5) * 8) * s, 2.4 * s, aan.includes(i) ? 'hot' : 'screen')).join('') +

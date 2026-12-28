@@ -6,7 +6,7 @@
  * De lesmaker gebruikt dezelfde schermen voor Bekijk: #lesmaker-bekijk en #lesmaker-les-<naam>.
  */
 import { C, store, view } from '../shared';
-import { lang, t } from '../i18n';
+import { t, w } from '../i18n';
 import { icon as btnIcon } from '../icons';
 import { goOn, itemThumb, nextUp, ring, statusChip } from '../pages';
 import { kijkThumb } from '../item-art';
@@ -14,13 +14,12 @@ import { renderKijkLesson, type KijkSet, type Widget } from '../pc';
 import { EIGEN_KERNPUNTEN } from '../klaar';
 import { TERM_WORDS } from '../content/term-links';
 import { homeOf, lessonStatus } from '../paths';
-import type { Words } from '../content/pc-lessen';
 import { BRONNEN, naarKijkles, orgItems, type Bron, type BronNaam, type OrgItem } from './bron';
 import type { EigenInhoud } from './lezen';
 import { makerVan } from '../bibliotheek-bron';
 import { LICENTIE } from '../bibliotheek-insturen';
+import { esc } from '../html';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 const lessons = (n: number): string => n + (n === 1 ? t(' les') : t(' lessen'));
 
 /** De eigen begrippen aantikbaar maken, zoals alle begrippen: ze komen in de begrippenlijst van deze site. */
@@ -117,7 +116,6 @@ const OPDRACHT: Widget = {
   },
 };
 
-const esc = (x: string): string => x.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 /** Op het voorblad van een ingestuurde les: wie hem maakte en onder welke licentie hij staat. Geen links naar buiten: het organisatiepakket heeft er geen. */
 const gemaaktDoor = (naam: string): string => '<p class="note">' + t('Gemaakt door ') + esc(naam) + ' · ' + t('Nagelezen door Schakel') + ' · ' + LICENTIE + '</p>';
 

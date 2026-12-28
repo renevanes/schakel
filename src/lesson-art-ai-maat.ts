@@ -1,11 +1,6 @@
 /** Tekeningen bij AI van binnen, deel De juiste grootte vinden (17-21). Eén tekening per uitlegkaart, viewBox 240 × 120. */
-import { bij, fout, goed, groot, kader, lijn, mens, pad, pijl, rij, rond, vak, type Art } from './teken-hulp';
+import { bij, fout, goed, groot, kader, lijn, mens, pad, pijl, rij, rond, vak, type Art, net } from './teken-hulp';
 
-/** Een netwerkje: per laag een kolom rondjes, alles verbonden met alles. (x, y) is het midden van de eerste kolom; hot is de laag die opvalt. */
-const net = (x: number, y: number, lagen: readonly number[], dx = 36, dy = 20, r = 6, hot = -1): string => {
-  const p = lagen.map((n, k) => Array.from({ length: n }, (_, i) => [x + k * dx, y + (i - (n - 1) / 2) * dy] as const));
-  return p.slice(1).map((laag, k) => laag.map(([a, b]) => p[k].map(([c, d]) => lijn(c, d, a, b, 'w fine')).join('')).join('')).join('') + p.map((laag, k) => laag.map(([a, b]) => rond(a, b, r, k === hot ? 'hot' : k ? 'part' : 'chip')).join('')).join('');
-};
 /** Twee staven naast elkaar: goed bij het oefenen en goed op de toets, op een schaal tot 100. */
 const paar = (x: number, oefen: number, toets: number): string => vak(x, 92 - oefen * 0.7, 18, oefen * 0.7) + vak(x + 21, 92 - toets * 0.7, 18, toets * 0.7, 'hot') + bij(x + 9, 88 - oefen * 0.7, String(oefen)) + bij(x + 30, 88 - toets * 0.7, String(toets));
 

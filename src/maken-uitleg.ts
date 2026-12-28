@@ -8,16 +8,13 @@ import {
   KNOP_RIJEN, LICHT_RIJEN, LIJN_KEUZES, LIJN_RONDES, MAAK_CHAPTER, MAAK_LESSONS, ONDERBREKEN, ONDERBREKEN_START, SERVO_KEUZES, SERVO_RONDES,
   STROOM_LABELS, STROOM_RIJEN, WEB, WEB_START,
 } from './content/maken-uitleg-lessen';
-import type { Words } from './content/pc-lessen';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { lang, t } from './i18n';
+import { lang, t, w, num } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { MAAK_BINNEN_WIDGETS } from './maken-binnen';
 import { ECHT_APPARAAT_PROEVEN } from './content/echt-apparaat-proeven';
 import { proefSpellen } from './proef-spel';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
-const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
 
 const WIDGETS: Record<string, Widget> = {
   'maak-bordje': matchWidget(BORDJE_RIJEN, () => BORDJE_LABELS.map(w)),

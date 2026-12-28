@@ -10,17 +10,12 @@
 .finished-design figcaption p {margin:8px 0}
 .finished-design figcaption small {color:#c3dfdf}
 .design-open {position:relative;display:grid;align-self:center;padding:0;border:0;background:transparent;cursor:zoom-in}
-.design-open img,.concept-grid img {width:100%;height:auto;display:block}
+.design-open img {width:100%;height:auto;display:block}
 .design-open span {position:absolute;bottom:8px;right:8px;background:#102e36ed;color:white;border-radius:18px;padding:4px 10px;font-size:13px}
 .design-dialog {padding:8px;background:var(--surface);color:var(--ink);border:0;border-radius:12px;max-width:96vw;max-height:96dvh}
 .design-dialog::backdrop {background:#061a21d9}
 .design-dialog img {display:block;width:min(78dvh,88vw,850px);height:auto;margin-top:8px}
-.concept-grid {list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.concept-grid a {display:flex;flex-direction:column;height:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:var(--ink)}
-.concept-grid .project-picture {width:100%}
-.concept-grid a>span:last-child {padding:12px}
-.concept-grid small {display:block;color:var(--muted);margin-top:5px}
-@media(max-width:500px){.finished-design{grid-template-columns:1fr}.design-open{width:100%}.design-open img{max-height:300px;object-fit:contain;background:#103d47}.concept-grid a>span:last-child{padding:9px}}
+@media(max-width:500px){.finished-design{grid-template-columns:1fr}.design-open{width:100%}.design-open img{max-height:300px;object-fit:contain;background:#103d47}}
 .field-check>summary {color:var(--brand);font-weight:bold;cursor:pointer}
 .field-check[open]>p,.field-check[open]>details {margin-top:12px}
 .field-output {margin:10px 0;padding:12px;background:#113540;color:#f5fbfb;border-radius:12px}
@@ -263,11 +258,10 @@
 .series-list { min-width: 0; overflow-wrap: break-word; }
 .series-list .lesson-rows { grid-template-columns: minmax(0, 1fr); }
 .series-arrow { align-self: center; color: var(--pad); }
-.series-summary, .series-time, .series-path, .series-all, .series-page .back, .series-end, a.series-link { display: flex; align-items: center; gap: 8px; }
+.series-summary, .series-time, .series-path, .series-all, .series-page .back { display: flex; align-items: center; gap: 8px; }
 .series-summary .ring { flex: none; width: 48px; height: 48px; }
 .series-time { font-size: .875rem; color: var(--muted); gap: 5px; }
-.series-path, .series-all, .series-end { min-height: 44px; font-weight: 700; text-underline-offset: 3px; }
-a.series-link { color: var(--brand); min-height: 32px; }
+.series-path, .series-all { min-height: 44px; font-weight: 700; text-underline-offset: 3px; }
 .series-all, .series-page .back { width: fit-content; }
 @media (min-width: 820px) {
   .series-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: 32px; }
@@ -310,9 +304,6 @@ a.series-link { color: var(--brand); min-height: 32px; }
 @keyframes sq-slide { 35%, 65% { transform: translateX(-42px); } }
 @keyframes sq-progress { from { transform: translateX(-22px) scaleX(.1); } }
 /* De twee hoofdroutes staan groter dan de andere paden. */
-.main-routes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-.main-routes .path-card-body b { font-size: 24px; }
-.more-title { margin: 18px 0 0; font: 700 20px/1.2 var(--display); }
 .more-paths { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
 .more-paths .path-card-body b { font-size: 18px; }
 /* Op een telefoon staan plaatje en tekst naast elkaar, zodat je de paden snel overziet. */
@@ -325,13 +316,8 @@ a.series-link { color: var(--brand); min-height: 32px; }
   .path-card-body small { font-size: 14px; }
   .path-card-go { width: 30px; height: 30px; right: 8px; bottom: 8px; }
   .path-card-meta { font-size: 13px; }
-  .main-routes .path-card { flex-direction: column; }
-  .main-routes .path-card-art { width: auto; display: block; padding: 8px 12px 0; border-right: 0; border-bottom: 4px solid var(--pad); }
-  .main-routes .path-card-art .path-art { max-height: 140px; }
-  .main-routes .path-card-body b { font-size: 21px; }
 }
 /* Op Start blijven de twee hoofdroutes groot. De andere onderwerpen en themaroutes passen in een kort overzicht. */
-#paden .main-routes .path-art { max-height: 138px; }
 #paden .more-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 #paden .more-paths .path-card { flex-direction: column; border-radius: 14px; }
 #paden .more-paths .path-card-art { width: auto; padding: 4px; border: 0; }
@@ -342,9 +328,6 @@ a.series-link { color: var(--brand); min-height: 32px; }
 #paden .more-paths .path-card-meta { padding-top: 2px; font-size: .85rem; gap: 5px; flex-wrap: wrap; }
 /* Op een telefoon past Kies je pad op één scherm: de hoofdroutes als rij, de andere paden zonder plaatje. */
 @media (max-width: 560px) {
-  #paden .main-routes .path-card { flex-direction: row; }
-  #paden .main-routes .path-card-art { width: 34%; display: flex; align-items: center; padding: 6px; border-bottom: 0; border-right: 4px solid var(--pad); }
-  #paden .main-routes .path-card-body b { font-size: 19px; }
   #paden .more-paths .path-card-art { display: none; }
 }
 @media (min-width: 680px) {
@@ -358,26 +341,11 @@ a.series-link { color: var(--brand); min-height: 32px; }
   #paden .more-paths .path-card-art { width: 34%; align-self: stretch; display: grid; align-items: center; }
 }
 /* Bovenaan een padpagina: het plaatje van het pad naast de titel, net als op de kaart. */
-.path-top { display: grid; gap: 14px; align-items: center; }
-.path-top .path-card-art { border-radius: 18px; border-bottom: 4px solid var(--pad); }
-.path-top .path-art { max-width: 260px; }
-.path-top h1 { margin: 0; }
-@media (min-width: 640px) { .path-top { grid-template-columns: 240px 1fr; } }
-.path-top .path-card-art { width: auto; display: block; padding: 10px 16px 0; border-right: 0; }
-@media (max-width: 639px) { .path-top .path-art { max-height: 150px; } }
 
 /* Een bouwproject als mijlpaal in de lesreeks: een opvallende rij met foto, tussen de lessen. */
-.path li.milestone > a { display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 14px; border: 2px dashed var(--hl); background: var(--hl-soft); text-decoration: none; color: var(--ink); }
-.path li.milestone > a.done { border-style: solid; border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--surface)); }
-.ms-pic { flex: none; width: 72px; height: 72px; border-radius: 12px; overflow: hidden; }
-.ms-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.path li.milestone > a > span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ms-kicker { display: inline-flex; align-items: center; gap: 4px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--hl); margin: 0; }
 .ms-kicker .ic { width: 16px; height: 16px; }
-.path li.milestone b { font: 700 16px/1.25 var(--display); }
-.path li.milestone small { color: var(--muted); font-size: 14px; }
 /* Op een telefoon is het plaatje van een pad klein, zodat Ga verder en de hoofdstukken sneller in beeld zijn. */
-@media (max-width: 639px) { .path-top { grid-template-columns: 96px 1fr; gap: 12px; } .path-top .path-card-art { border-radius: 12px; border-bottom-width: 3px; } .path-top .path-art { max-width: 96px; } .path-top h1 { font-size: 26px; } .path-top .lead { font-size: 15px; } }
 
 /* Het opleidingsprogramma op de padpagina: Wat je leert, Na dit pad kun je, en vier korte blokjes. */
 .programme { border-left: 6px solid var(--pad); }
@@ -409,23 +377,7 @@ a.series-link { color: var(--brand); min-height: 32px; }
 @media (min-width: 1000px) { .path-hero2 { grid-template-columns: 170px minmax(0, 1fr) 380px; } }
 
 .reis { margin: 0 0 14px; }
-.reis-h, .programme-short h2 { margin: 0 0 8px; font: 700 0.75rem/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.reis-list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(136px, 1fr); gap: 8px; margin: 0; padding: 2px 2px 6px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; }
-.reis-list li { scroll-snap-align: start; }
-.reis-stop { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
-.reis-stop:hover { border-color: var(--pad); }
-.reis-stop:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
-.reis-stop .lthumb.wide { width: 100%; height: 64px; }
-.reis-stop b { font: 700 0.9375rem/1.25 var(--display); }
-.reis-n { display: inline-flex; align-items: center; gap: 4px; font: 700 0.6875rem var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-.reis-n .ic { width: 14px; height: 14px; }
-.reis-stop.is-now { border: 2px solid var(--pad); }
-.reis-stop.is-now .reis-n { color: var(--pad); }
-.reis-stop.is-done { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); border-color: color-mix(in srgb, var(--ok) 50%, var(--line)); }
-.reis-stop.is-done .reis-n { color: var(--ok); }
-
-.programme-short { margin-bottom: 14px; gap: 8px; }
-.programme-short > p { margin: 0; font-size: 1.0625rem; }
+.reis-h { margin: 0 0 8px; font: 700 0.75rem/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .chapter-goal { display: flex; gap: 8px; align-items: flex-start; margin: 0; font: 700 1.0625rem/1.35 var(--display); color: var(--pad, var(--brand)); }
 .chapter-goal .ic { flex: none; width: 20px; height: 20px; margin-top: 2px; }
 .path-extras { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
@@ -434,10 +386,6 @@ a.series-link { color: var(--brand); min-height: 32px; }
 .path-extras .pill .ic { width: 16px; height: 16px; }
 
 /* Over dit pad en Alle spullen: twee tabbladen op één scherm. */
-.info-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); }
-.info-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px; white-space: nowrap; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 700; text-decoration: none; }
-.info-tab .ic { width: 18px; height: 18px; }
-.info-tab.is-on { color: var(--ink); border-bottom-color: var(--pad, var(--brand)); }
 .kit-sum p { margin: 0; }
 .kit-total { font-size: 1.0625rem; }
 .kit-box { gap: 8px; }
@@ -449,12 +397,6 @@ a.series-link { color: var(--brand); min-height: 32px; }
 @media (min-width: 760px) { .kit-items { grid-template-columns: 1fr 1fr; column-gap: 20px; } }
 .kit-items li { display: grid; grid-template-columns: 2.4em 1fr; }
 .kit-items li > small { color: var(--muted); }
-.kit-extra { margin: 12px 0 0; }
-.chapter-parts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--hl) 10%, var(--surface)); border: 1px solid var(--line); font-size: 0.9375rem; }
-.chapter-parts b { display: inline-flex; align-items: center; gap: 6px; }
-.chapter-parts b .ic { width: 16px; height: 16px; }
-.chapter-parts ul { display: contents; list-style: none; }
-.chapter-parts li { padding: 2px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 0.875rem; }
 .ph-facts li a { display: inline-flex; align-items: center; gap: 6px; color: inherit; }
 .kit-items li > small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 @media (max-width: 599px) { .kit-sum .row { flex-direction: column; align-items: stretch; } .kit-sum .row > * { flex: none; } }
@@ -614,11 +556,6 @@ a.series-link { color: var(--brand); min-height: 32px; }
 .ow-foot .ow-go { width: 26px; height: 26px; padding: 4px; margin-left: auto; border-radius: 50%; color: var(--pad); background: color-mix(in srgb, var(--pad) 12%, var(--surface)); }
 .ow-tile:is(:hover, :focus-visible) .ow-go { background: var(--pad); color: var(--surface); }
 /* Onderwerpscherm: losse hoofdstukken uit andere paden. */
-.ow-chs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.ow-ch { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); border-left: 4px solid var(--pad); background: var(--surface); color: var(--ink); text-decoration: none; }
-.ow-ch > span { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ow-ch small { color: var(--muted); }
-.ow-ch .ic { flex: none; width: 20px; height: 20px; color: var(--pad); }
 .ow-head .kicker { color: color-mix(in srgb, var(--pad) 80%, var(--ink)); }
 .ow-vragen { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 

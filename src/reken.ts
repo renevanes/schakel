@@ -7,12 +7,11 @@ import { addColumns, calc, divideSteps, fromLamps, lampOn, lampValues, shiftLeft
 import { twoSwitches } from './lesson-art';
 import { artThumb } from './term-art';
 import { icon, nameLinks } from './icons';
-import { lang, t } from './i18n';
+import { t, w } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { view } from './shared';
 import './reken.css';
 
-const w = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 
 /**
  * Een rij lampjes. Met key zijn het knoppen die je aan en uit tikt (data-<key>="i"), anders alleen lampjes.

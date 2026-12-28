@@ -3,13 +3,8 @@
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { etiket as tag, L, pad as line, streep as arrow, vakRond as box, type Art } from './teken-hulp';
 
-type Art = readonly [caption: readonly [nl: string, en: string], svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '"/>';
 const vink = (x: number, y: number): string => line('M' + x + ' ' + y + 'l4 4l8 -9');
 const kruis = (x: number, y: number): string => line('M' + x + ' ' + y + 'l10 10M' + (x + 10) + ' ' + y + 'l-10 10', 'w hot');
 /** Een processor: vierkant met pootjes en een label. */
@@ -25,8 +20,6 @@ const ssd = (x: number, y: number, label = 'SSD'): string => box(x, y, 64, 18, '
 const psu = (x: number, y: number, label = ''): string => box(x, y, 50, 40, 'chip') + '<circle cx="' + (x + 25) + '" cy="' + (y + 20) + '" r="13" class="part"/>' + line('M' + (x + 14) + ' ' + (y + 20) + 'h22M' + (x + 25) + ' ' + (y + 9) + 'v22') + (label ? tx(x + 25, y + 54, label, 'mid tiny') : '');
 /** Een staaf in een staafdiagram, van onder af. */
 const staaf = (x: number, h: number, label: string, cls = 'paper', base = 96): string => box(x, base - h, 24, h, cls) + tx(x + 12, base + 14, label, 'mid tiny');
-/** Een tag met tekst. */
-const tag = (x: number, y: number, w: number, s: string, cls = 'paper'): string => box(x, y, w, 18, cls) + tx(x + w / 2, y + 13, s, 'mid tiny');
 
 export const KIEZEN_ART: Record<string, Art[]> = {
   'pcb-waarvoor-gebruik-je-hem': [

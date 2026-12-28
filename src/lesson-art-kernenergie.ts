@@ -3,8 +3,6 @@ import { bij, fout, goed, groot, kader, lijn, mens, ovaal, pad, pijl, rij, rond,
 
 /** Een atoomkern: een trosje bolletjes rond (x, y); warm zijn de protonen, licht de neutronen. */
 const atoom = (x: number, y: number, r = 5): string => ([[0, 0], [1.5, 0.4], [-1.4, 0.7], [0.4, 1.6], [-0.5, -1.5], [1.1, -1.2], [-1.6, -0.9], [-0.9, 1.9]] as const).map(([a, b], i) => rond(x + a * r, y + b * r, r, i % 2 ? 'hot' : 'part')).join('');
-/** Een koeltoren met een pluim waterdamp; (x, y) is linksonder. */
-const koeltoren = (x: number, y: number): string => pad('M' + x + ' ' + y + 'q12 -26 6 -52h28q-6 26 6 52Z', 'part') + pad('M' + (x + 12) + ' ' + (y - 58) + 'q6 -8 0 -16M' + (x + 24) + ' ' + (y - 58) + 'q6 -8 0 -16', 'arrow');
 
 export const KERNENERGIE_ART: Record<string, Art[]> = {
   'energie-uit-een-atoomkern': [

@@ -24,15 +24,7 @@
 .lib-off .lib-x { margin: 0 0 0 2px; width: 14px; height: 14px; }
 .lib-chosen .lib-clear { flex: 0 0 auto; }
 .lib-count { margin: 4px 0 0; font-weight: 700; }
-.lib-rows { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 900px) { .lib-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .lib-where { margin: 0; white-space: normal; }
-.lib-lessen { list-style: none; margin: 4px 0 0; padding: 0; }
-.lib-lessen a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-.lib-lessen a > span { flex: 1; min-width: 0; font-weight: 600; }
-.lib-lessen a:hover > span { text-decoration: underline; }
-.lib-lessen small { flex: none; color: var(--muted); font-size: .85rem; }
-.lib-lessen .ic { flex: none; width: 16px; height: 16px; margin: 0; color: var(--pad, var(--brand)); }
 .lib-where { font-size: 0.8125rem; color: var(--muted); }
 .lib-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 0.8125rem; color: var(--muted); }
 .lib-meta .ic { width: 14px; height: 14px; margin-right: -6px; }

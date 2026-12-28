@@ -6,15 +6,14 @@ import { APP_START, APP_STEPS, BUG_AT, BUG_LINES, DISCOUNT_FROM, LAST_GOOD, PROM
 import { AGENT_KEUZES, AGENT_LOG, AIP_CHAPTER, AIP_LESSONS, CONTEXT, RISICO, UITLEG, VERZINT, VOORSPEL, type AipRegel, type AipRonde } from './content/ai-programmeren-lessen';
 import { STRENG, TAAL_CHAPTER, TAAL_LESSONS, TAAL_PROEVEN, TOOLS_CHAPTER, TOOLS_LESSONS, TOOLS_PROEVEN, ZELFDE } from './content/programmeertalen-lessen';
 import { KETEN_STAPPEN } from './content/vertrouwen-lessen';
-import type { Words } from './content/pc-lessen';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { orderWidget, twoWayWidget } from './kijk-widgets';
 import { proefSpel } from './proef-spel';
 import './software.css';
+import { esc } from './html';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 const say = (root: HTMLElement, s: string): void => { root.querySelector('[data-say]')!.textContent = s; };
 /** Code met de namen van de vakjes in de taal van de lezer. */
 const code = (s: string): string => Object.entries(VAR_NAMES).reduce((x, [k, v]) => x.replaceAll(k, w(v)), s);
@@ -119,7 +118,6 @@ const versies: Widget = {
 
 
 /* ---------- AI laat programmeren: de AI is nagespeeld, zodat alles zonder internet werkt ---------- */
-const esc = (x: string): string => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Rondes waarin je bij een stukje code steeds één keuze maakt. Met kansen: na je keuze zie je hoe waarschijnlijk elk stukje was. */
 function rondes(rows: AipRonde[], fout: () => string, klaar: () => string): Widget {

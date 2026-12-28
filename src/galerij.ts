@@ -8,6 +8,7 @@ import { icon } from './icons';
 import { lang, t } from './i18n';
 import { accountState, scoped } from './profiles';
 import { AccountError, accountsOn, me, request } from './schakel-account';
+import { esc } from './html';
 
 export type GallerySort = 'schakeling' | 'programma' | 'robot' | 'model';
 export type GalleryStatus = 'ouder' | 'claude' | 'gepubliceerd' | 'afgewezen';
@@ -17,7 +18,6 @@ export interface GalleryEntry {
 }
 export interface OwnEntry extends GalleryEntry { bouwer: string | null; status: GalleryStatus; reden: string; gemaakt: number }
 
-const esc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 export const galleryApi = {
   list: () => request<{ inzendingen: GalleryEntry[] }>('GET', '/galerij', undefined, '').then((r) => r.inzendingen),

@@ -6,11 +6,10 @@ import { DAG, SDATA_CHAPTER, SDATA_LESSONS, UITSCHIETER, average } from './conte
 import { DB_RIJEN, DB_ZOEKEN, TEKEN_VOORBEELDEN, VALKUIL_ZINNEN } from './content/data-lessen';
 import { twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './sensor-data.css';
 
-const w = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: 1 });
 
 /** Een dag temperatuur als grafiek. Drie knoppen: het gemiddelde erbij, de uitschieter weg, en de as vanaf 0 of ingezoomd. */

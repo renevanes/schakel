@@ -3,13 +3,11 @@
  * De teksten en gegevens staan in content/diep-lessen.ts, de rekenregels in diep-core.ts.
  */
 import { CHIP_YEARS, DIEP_CHAPTER, DIEP_LESSONS } from './content/diep-lessen';
-import type { Words } from './content/pc-lessen';
 import { coil, conducts, glow, isNpn, lcdDark, lcdMatches, pencilMilliamp, pencilOhm, readEeprom, readSram, relayLamp, switchPower, wiringGate, writeBit, type Cells, type Layer, type Wiring } from './diep-core';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './diep.css';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 const num = (n: number, digits = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: digits });
 const range = (key: string, label: string, min: number, max: number, value: number): string =>
   '<label class="field pc-range"><span>' + label + ' <b data-show="' + key + '">' + value + '</b></span><input type="range" min="' + min + '" max="' + max + '" step="1" value="' + value + '" data-' + key + '></label>';

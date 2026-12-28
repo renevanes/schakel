@@ -1,11 +1,11 @@
+import { esc } from './html';
 /** Uitlegvakje bij een icoontje: tik of klik erop, of ga er met de muis of het toetsenbord op staan. */
 
-const escAttr = (s: string): string => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** Attributen voor een knop met uitlegvakje: een kopje en een korte uitleg.
  *  Met act doet een tik meteen wat de knop doet en staat de uitleg er even bij, zoals bij bladerknoppen. */
 export function tipAttrs(head: string, body: string, act = false): string {
-  return ' data-tip="' + escAttr(body) + '" data-tip-head="' + escAttr(head) + '"' + (act ? ' data-tip-act' : ' aria-expanded="false"');
+  return ' data-tip="' + esc(body) + '" data-tip-head="' + esc(head) + '"' + (act ? ' data-tip-act' : ' aria-expanded="false"');
 }
 
 let pop: HTMLDivElement | null = null;

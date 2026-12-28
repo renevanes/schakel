@@ -4,7 +4,7 @@ import {
   EINDE, MATEN, MAX_BLOKKEN, MAX_LEREN, MAX_TEKENS, MAX_VRAGEN, MIN_BLOKKEN, PER_STAP, PRAAT_VOORBEELDEN, antwoordWoorden, beginPraat, eersteWoord, klopt, leegPraat, leesGesprek, maakBlok, praatFout, praatGebrek, praatGok, praatOordeel, praatSleutel, praatStap,
   praatToets, vanPraatVoorbeeld, verdeelPraat, vraagWoorden, zeg, type Praat, type PraatLeren, type Zin,
 } from './modellenlab-praat-core';
-import { aantalGetallen, kansenNa, lees, plekken, type Deel, type PraatNet } from './praat-net';
+import { kansenNa, lees, plekken, type Deel, type PraatNet } from './praat-net';
 import { toonTrainen } from './modellenlab-train';
 import { blader, deelScherm, MAX_UITLEG, OORDEEL_KORT, balk, chip, chips, esc, naamVeld, oordeelHtml, procent, tabs, vul, type Bank, type Fouten, type Werk } from './modellenlab-gemeen';
 import { kijkvak } from './modellenlab-kijkvak';

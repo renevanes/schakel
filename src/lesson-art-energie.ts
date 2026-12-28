@@ -3,27 +3,15 @@
  * viewBox 240 × 120, één tekening per uitlegkaart, in de stijl van de andere lestekeningen (lesson-art-energie-vak.ts).
  */
 import { tx } from './term-art';
-import { lang } from './i18n';
+import { huisje as huis, L, lijn as line, pad as path, rond as dot, staaf, streep as arrow, vakPapier as box, warmte, type Art } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
-const box = (x: number, y: number, w: number, h: number, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const line = (x1: number, y1: number, x2: number, y2: number, cls = 'w'): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="' + cls + '"/>';
-const path = (d: string, cls = 'w'): string => '<path d="' + d + '" class="' + cls + '"/>';
-const dot = (x: number, y: number, r: number, cls = 'part'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
 /** De zon met acht stralen. */
 const zon = (x: number, y: number, r = 10): string => dot(x, y, r, 'sun') +
   [0, 45, 90, 135, 180, 225, 270, 315].map((d) => { const a = (d * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return line(+(x + c * (r + 3)).toFixed(1), +(y + s * (r + 3)).toFixed(1), +(x + c * (r + 8)).toFixed(1), +(y + s * (r + 8)).toFixed(1), 'sig hot'); }).join('');
-/** Drie golvende warmtestreepjes die opstijgen vanaf (x, y). */
-const warmte = (x: number, y: number): string => [0, 8, 16].map((d) => path('M' + (x + d) + ' ' + y + 'q-4 -6 0 -12q4 -6 0 -12', 'heat')).join('');
 /** Een vlammetje met de voet op (x, y). */
 const vlam = (x: number, y: number, s = 1): string => path('M' + x + ' ' + y + 'c' + -10 * s + ' 0 ' + -12 * s + ' ' + -12 * s + ' ' + -4 * s + ' ' + -22 * s + 'c0 ' + 8 * s + ' ' + 6 * s + ' ' + 8 * s + ' ' + 6 * s + ' ' + 2 * s + 'c' + 4 * s + ' ' + 6 * s + ' ' + 10 * s + ' ' + 10 * s + ' ' + 6 * s + ' ' + 18 * s + 'c' + -2 * s + ' ' + 2 * s + ' ' + -4 * s + ' ' + 2 * s + ' ' + -8 * s + ' ' + 2 * s + 'z', 'hot');
 /** Een lampje: bol met voetje; aan of uit. */
 const lamp = (x: number, y: number, aan = true): string => dot(x, y, 10, 'lamp' + (aan ? ' on' : '')) + box(x - 5, y + 9, 10, 8, 'part');
-/** Een huisje met de onderkant links op (x, y). */
-const huis = (x: number, y: number, w = 40, h = 30): string => path('M' + x + ' ' + y + 'v' + -h + 'l' + w / 2 + ' ' + -w / 2.5 + 'l' + w / 2 + ' ' + w / 2.5 + 'v' + h + 'z', 'house');
 /** Een batterij liggend, plus rechts. */
 const batterij = (x: number, y: number, w = 40, h = 20, vol = 1): string => box(x, y, w, h, 'part') + box(x + w, y + h / 2 - 4, 4, 8, 'chip') + (vol > 0 ? '<rect x="' + (x + 3) + '" y="' + (y + 3) + '" width="' + ((w - 6) * vol).toFixed(1) + '" height="' + (h - 6) + '" class="bar strong"/>' : '');
 /** Een poppetje met de voeten op (x, y). */
@@ -41,8 +29,6 @@ const deeltjes = (x: number, y: number, n: number, snel: boolean): string => Arr
 }).join('');
 /** Een pijl met een kop naar rechts. */
 const pijl = (x1: number, y: number, x2: number): string => arrow(x1, y, x2, y) + path('M' + (x2 - 6) + ' ' + (y - 5) + 'L' + x2 + ' ' + y + 'L' + (x2 - 6) + ' ' + (y + 5), 'arrow');
-/** Een staaf in een staafdiagram, onderkant op y. */
-const staaf = (x: number, y: number, w: number, h: number, cls = 'bar'): string => '<rect x="' + x + '" y="' + (y - h) + '" width="' + w + '" height="' + h + '" class="' + cls + '"/>';
 
 export const ENERGIE_ART: Record<string, Art[]> = {
   /* ---------------------------------------------------------------- Het verhaal: Waar energie vandaan komt */

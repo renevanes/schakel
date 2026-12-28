@@ -2,14 +2,12 @@
 .lesson-scene > svg { display: block; width: 100%; max-height: 340px; background: radial-gradient(ellipse at 70% 3%, #254e63, #10293d 72%); }
 .lesson-scene svg text { user-select: none; }
 .scene-wall { fill: #315267; stroke: #91bac5; stroke-width: 2; }
-.scene-wall-inset { fill: #172f46; }
 .scene-floor { fill: #142838; }
 .scene-shell { fill: #2b5165; stroke: #9dc2ce; stroke-width: 2.5; }
 .scene-panel, .scene-door { fill: #42798a; stroke: #9dc2ce; stroke-width: 2.5; stroke-linejoin: round; }
 .scene-paper { fill: #deeee9; stroke: #a0c9d1; stroke-width: 2; }
 .scene-open { fill: #8d5b48; stroke: #ffd2a2; stroke-width: 2; }
 .scene-window { fill: #70aeb8; stroke: #d3ebe9; stroke-width: 2; }
-.scene-red { fill: #e78378; stroke: #f7c8ac; stroke-width: 2; }
 .scene-screen { fill: #102332; stroke: #a4c5c6; stroke-width: 2; }
 .scene-edge, .scene-line, .scene-rocker, .scene-track, .scene-live, .scene-stars { fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .scene-edge { stroke: #57778a; stroke-width: 3; }
@@ -18,22 +16,20 @@
 .scene-rocker { stroke: #d6f7ef; stroke-width: 5; }
 .scene-stars { stroke: #c3e3ed; stroke-width: 3; }
 .scene-bulb { fill: #597585; stroke: #a4c5ce; stroke-width: 2; }
-.scene-halo, .scene-rays, .scene-light-fan, .stair-beam, .scene-live, .scene-night { opacity: 0; }
+.scene-halo, .scene-rays, .scene-light-fan, .stair-beam, .scene-live { opacity: 0; }
 .scene-halo { fill: #ffd789; opacity: 0; }
 .scene-rays { fill: none; stroke: #ffe2a3; stroke-width: 2.5; stroke-linecap: round; }
 .stair-beam, .scene-light-fan { fill: #ffd483; }
 .scene-accent { fill: #8be4d9; }
 .scene-litFixed, .lesson-scene.active .scene-bulb { fill: #ffd77a; stroke: #ffefd2; }
 .lesson-scene.active .scene-halo { opacity: .14; }
-.lesson-scene.active .scene-rays, .lesson-scene.active .scene-night, .lesson-scene.active .scene-live { opacity: 1; }
+.lesson-scene.active .scene-rays, .lesson-scene.active .scene-live { opacity: 1; }
 .lesson-scene.active .scene-light-fan, .lesson-scene.active .stair-beam { opacity: .24; }
-.lesson-scene.active .scene-day { opacity: 0; }
 .scene-live { stroke: #89f0d7; stroke-width: 4; stroke-dasharray: 4 9; animation: scene-flow 1s linear infinite; }
 @keyframes scene-flow { to { stroke-dashoffset: -26; } }
 .scene-digits { font: 800 29px var(--mono); fill: #ffde8a; }
 .scene-caption { text-anchor: middle; font: 700 16px var(--body); fill: #d6f7ef; }
 .scene-n { font: 700 13px var(--mono); fill: #d6f7ef; }
-.stair-solid { fill: #3c6577; }
 .stair-edge { fill: none; stroke: #b6d2d7; stroke-width: 3; stroke-linejoin: round; }
 .scene-walker.walking { animation: stair-walk 2.4s linear var(--sam-delay, 0ms) both; }
 .scene-walker.down.walking { animation-direction: reverse; }
@@ -108,8 +104,6 @@
 .night-world.day .night-sensor { fill: #ffe180; }
 .night-beam { fill: #ffd789; opacity: 0; }
 .lesson-scene.active .night-beam { opacity: .46; }
-.carry-motion { opacity: 0; }
-.carry-motion.carrying { opacity: 1; }
 .scene-plunger.down { transform: translateY(6px); }
 .safe-leaf { transform-box: fill-box; transform-origin: left center; }
 .safe-leaf.open { transform: perspective(240px) rotateY(-70deg); }
@@ -143,7 +137,6 @@
   .bell-ring[data-motion-changed][data-motion-value="1"] { transform-box: fill-box; transform-origin: left center; animation: ring-out 480ms ease-out both; }
   .alarm-edge[data-motion-changed] { transform-box: fill-box; transform-origin: left center; animation: contact-move 320ms ease-out; }
   .printer-sheet[data-motion-changed][data-motion-value="1"] { animation: print-down 560ms ease-out both; }
-  .carry-motion.carrying[data-motion-changed] { animation: carry-left 520ms ease-out both; }
   .scene-live.motion-copy[data-motion-changed][data-motion-value="1"] { animation: scene-flow 470ms linear; }
   .scene-ledger-arrow[data-motion-changed] { animation: ledger-signal 520ms ease-out; }
   .scene-digits[data-motion-changed], .lab-motion-value[data-motion-changed] { animation: value-in 340ms ease-out both; }
@@ -165,7 +158,6 @@
 @keyframes ring-out { from { transform: scaleX(.24); opacity: .3; } to { transform: none; opacity: 1; } }
 @keyframes contact-move { from { transform: scaleX(.55); } to { transform: none; } }
 @keyframes print-down { from { transform: translateY(-26px); opacity: .38; } to { transform: none; opacity: 1; } }
-@keyframes carry-left { from { transform: translateX(41px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes ledger-signal { from { stroke-dasharray: 6 90; stroke-dashoffset: 6; } to { stroke-dasharray: 90 6; stroke-dashoffset: 0; } }
 @keyframes value-in { from { opacity: .38; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes segment-in { from { opacity: .30; } to { opacity: 1; } }

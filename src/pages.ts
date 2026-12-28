@@ -3,7 +3,7 @@ import { selectTextField } from './text-focus';
 import { canResetLocalProgress, progressReset } from './progress-reset';
 import { goalsSection } from './bouwopdrachten-view';
 import { machineTeaser, prepareMachineTeaser } from './course';
-import { conceptImage, enableConceptZoom } from './concepts';
+import { enableConceptZoom } from './concepts';
 import { projects } from './project-routes';
 import { pathArt } from './path-art';
 import { BoardPlan } from './board-plan';
@@ -12,12 +12,11 @@ import { rewardPanel } from './rewards';
 import { dailyGoal, reviewCard } from './practice';
 /** De schermen rond de lessen: start, leerpad, voortgang, bestellen, meer en over. */
 import { thumb } from './art';
-import { badgeLegend } from './visuals';
 import { buildThumb, codeThumb, kijkThumb } from './item-art';
 import { icon as btnIcon } from './icons';
 import { REKEN_CHAPTER_ID } from './content/kijk-index.gen';
 import { cpu8Sim } from './cpu8';
-import { city, cityLegend, district, districtSvg } from './stad';
+import { city, cityLegend, districtSvg } from './stad';
 import { pathStamps, STAMP_ICONS, STAMP_NAMES } from './stempels';
 import { scoped as scopedKey } from './profiles';
 import { solvedToday } from './puzzle';
@@ -28,7 +27,7 @@ import { dateText, shops } from './content/catalogus';
 import { PAD_PROGRAMMA } from './content/pad-programma';
 import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
 import { bouwKlaar } from './bouw-laden';
-import { loadBouwLessen, setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
+import { loadBouwLessen, setLevel, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 import { BRONNEN, heeftOrganisatie } from './organisatie/bron';
 import { startQuestions, wireQuestions } from './start-questions';
@@ -38,9 +37,9 @@ import config from './buddy-config.json';
 import { kruimelTekst, thuisVan } from './les-plek';
 import { questionArt, signalLamp } from './start-art';
 import { questionByKey, questionSeries, seriesProgress } from './question-series';
-import { LEVELS, levelName, levelOf } from './levels';
+import { LEVELS, levelOf } from './levels';
 import { lookedOpen } from './lesson-progress';
-import { KIJK, OUDE_HOOFDSTUKKEN, OUDE_PADEN, PATHS, type PathDef, STATUS_ORDER, isExtra, sectionKey, aboutHours, itemMinutes, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths';
+import { OUDE_HOOFDSTUKKEN, OUDE_PADEN, PATHS, type PathDef, isExtra, sectionKey, aboutHours, itemMinutes, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 import { accountsOn } from './schakel-account';
 import { reactionsTile } from './reacties';
@@ -48,6 +47,7 @@ import { countMe, setCountMe, statsOn } from './statistiek';
 import { weekLine } from './admin-bezoek';
 import { ZONDER_DIENSTEN } from './pakket';
 import { hoofdstukScherm, platKop, vulPlattegrond, type Plattegrond } from './plattegrond';
+import { esc } from './html';
 
 /** Voor Bestellen en Alle spullen: veilig bouwen, zonder leeftijd. */
 const safetyNote = (): string => '<p class="note safety">' + btnIcon('power') + '<span>' + t('Gebruik alleen batterijen of een USB-voeding van 5 volt, nooit het stopcontact. Bouw je voor het eerst? Doe het dan samen met een volwassene.') + '</span></p>';
@@ -519,7 +519,6 @@ export function renderProgress(reset = false): void {
 /* ================= Bestellen ================= */
 /** Printen werkt niet in de WebView van de Android-app; daar laten we de knop weg. */
 const HAS_PRINT = typeof window.print === 'function' && !(window as unknown as { SchakelApp?: unknown }).SchakelApp;
-const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const kindName = (k: Kind): string => ({
   basis: t('Prikbord, draad en voeding'), licht: t('Lampjes en schermpjes (LED)'), rem: t('Stroomremmen en sensoren (weerstand)'),
   knop: t('Knoppen (schakelaar)'), deurtje: t('Stroomdeurtjes (transistor)'), emmer: t('Emmertjes (condensator)'), blok: t('Blokjes (chip)'), bordje: t('Computerbordjes en robots (microcontroller)'), module: t('Sensoren, motoren en modules'), overig: t('Overig'),

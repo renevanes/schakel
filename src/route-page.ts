@@ -3,18 +3,17 @@
  * De routepagina ziet eruit als een padpagina (de plattegrond uit src/plattegrond.ts) met bovenaan de maat:
  * Kennismaken, Volledig of Vak. Bij elke les staat uit welk pad hij komt.
  */
-import { C, store, view, icon } from './shared';
-import { lang, t } from './i18n';
+import { C, store, view } from './shared';
+import { t, w as wd } from './i18n';
 import { icon as btnIcon } from './icons';
 import { pathArt } from './path-art';
 import { routeArt } from './route-art';
-import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes';
+import { MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes';
 import { MAAT_NAMES, VASTE_MAAT, aboutHours, itemMinutes, routeItems, routeMaat, routeProgress, setRouteMaat } from './paths';
 import { kruimelTekst, thuisVan } from './les-plek';
 import { goOn, itemThumb, ring } from './pages';
 import { hoofdstukScherm, platKop, vulPlattegrond, type Plattegrond } from './plattegrond';
 
-const wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 /** Waar een les thuishoort: pad › hoofdstuk, net als boven de titel in de les. */
 const plekVan = (slug: string, fallback: string): string => { const th = thuisVan(C, slug); return th ? kruimelTekst(th) : fallback; };
 const MAAT_ICON: Record<Maat, string> = { kort: 'eye', volledig: 'book', vak: 'chip' };

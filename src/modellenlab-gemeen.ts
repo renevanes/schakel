@@ -5,8 +5,9 @@ import { MAX_NAAM, type Run } from './modellenlab-basis';
 import { fmt } from './ai-motor';
 import { t } from './i18n';
 import type { LabProject } from './modellenlab-pak';
+import { esc } from './html';
+export { esc };
 
-export const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 export const vul = (s: string, x: Record<string, string | number>): string => Object.entries(x).reduce((a, [k, v]) => a.replace('{' + k + '}', () => String(v)), s);
 export const mooi = (n: number): string => fmt(n, Math.abs(n) >= 100 ? 0 : Math.abs(n) >= 0.1 ? 2 : 4);
 export const procent = (d: number): string => Math.round(d * 100) + '%';

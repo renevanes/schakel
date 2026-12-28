@@ -11,12 +11,11 @@ import { lesAdres } from './bronnen-link';
 import { fold } from './begrippen-core';
 import { $, C, view } from './shared';
 import { icon, nameLinks } from './icons';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import { blader } from './blader';
 import './bronnen.css';
+import { esc } from './html';
 
-const w = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
-const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 const SOORTEN: [BronSoort, string, string][] = [
   ['boek', t('Boek of cursus'), 'book'], ['uitleg', t('Uitleg en naslag'), 'info'], ['onderzoek', t('Onderzoek'), 'search'], ['instantie', t('Overheid en instanties'), 'list'],

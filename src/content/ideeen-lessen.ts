@@ -63,7 +63,6 @@ export const PROGRAMS: { what: Words; stops: boolean }[] = [
   { what: ['Begin bij 6. Even? Deel door 2. Oneven? Keer 3 plus 1. Stop bij 1.', 'Start at 6. Even? Divide by 2. Odd? Times 3 plus 1. Stop at 1.'], stops: true },
 ];
 
-type Level = [bouwer: Words, maker: Words];
 
 /** De lessen zelf staan in src/lessen/computer/, elk in één bestand. */
 export const IDEEEN_LESSONS: PcLesson[] = IDEEEN_LESSEN.map(naarKijkles);

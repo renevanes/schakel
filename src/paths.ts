@@ -13,7 +13,7 @@ import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import type { PcLesson, Words } from './content/pc-lessen';
 import { TAAL_CHAPTER_ID, TOOLS_CHAPTER_ID, MAAK_CHAPTER_ID, AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, AI_BOUW_CHAPTER_ID, AI_GEBRUIK_CHAPTER_ID, AI_WERELD_CHAPTER_ID, AI_WERK_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, ENERGIE_CHAPTER_ID, WISKUNDE_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
 import { KIJK_LOAD } from './content/kijk-index';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import { lessonHref, readLessonAddress } from './lesson-links';
 import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes';
 
@@ -147,7 +147,6 @@ export const PATHS: PathDef[] = [
 ];
 
 export const pathOf = (key: string): PathDef | undefined => PATHS.find((p) => p.key === (OUDE_PADEN.includes(key) ? 'maken' : key));
-const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
 
 /** Eén les in een pad, of het nu een bouwles of een programmeerles is. */
 export interface PathItem { slug: string; title: string; goal: string; href: string; chapter: { key: string; title: string; sub: string; icon: string }; lesson?: Lesson }
@@ -235,8 +234,6 @@ export const kijkReviewable = (slug: string): number[] => Array.from({ length: k
 export const kijkItems = (k: KijkChapter): PathItem[] => k.lessons.map((l) => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#' + l.slug, chapter: { key: k.chapter.key, title: w(k.chapter.title), sub: w(k.chapter.sub), icon: k.chapter.icon } }));
 /** De bouwlessen en maaklessen bij een kijkles, als lijst. */
 export const bouwSlugs = (L: { bouw?: string | string[] }): string[] => (L.bouw === undefined ? [] : typeof L.bouw === 'string' ? [L.bouw] : L.bouw);
-/** De kijklessen Van jouw computer naar je laptop als lessen in het pad. */
-export const pcItems = (): PathItem[] => kijkItems(KIJK[0]);
 /** Het hoofdstuk met kijklessen waar een les bij hoort. */
 export const kijkOf = (slug: string): KijkChapter | undefined => KIJK.find((k) => k.lessons.some((l) => l.slug === slug));
 /** Duur (minuten van–tot) en moeilijkheid (1–3) van een kijkles: hetzelfde op het voorblad en in de rij op de padpagina. */
@@ -335,7 +332,6 @@ export function lessonStatus(s: ProgressStore, slug: string): LessonStatus {
   return 'nieuw';
 }
 
-export const STATUS_ORDER: LessonStatus[] = ['nieuw', 'bezig', 'bekeken', 'klaar', 'gebouwd'];
 export const statusName = (s: LessonStatus): string => ({ nieuw: t('Nog niet begonnen'), bezig: t('Bezig'), bekeken: t('Bekeken'), klaar: t('Klaar'), gebouwd: t('Echt gebouwd') })[s];
 
 export interface PathProgress { total: number; done: number; built: number; started: number; next?: PathItem; share: number; extra: { total: number; done: number } }
@@ -369,7 +365,7 @@ export const isExtra = (p: PathDef, item: PathItem): boolean => !!p.extra?.inclu
 export function pathProgress(c: Content, s: ProgressStore, p: PathDef): PathProgress {
   const all = pathItems(c, p), ls = all.filter((l) => !isExtra(p, l)), more = all.filter((l) => isExtra(p, l)), st = ls.map((l) => lessonStatus(s, l.slug));
   const done = st.filter((x) => x === 'klaar' || x === 'gebouwd').length, open = (x: PathItem) => !s.done[x.slug], fresh = (x: PathItem) => open(x) && s.looked?.[x.slug] === undefined;
-  const busy = ls.filter((l, i) => st[i] === 'bezig').sort((a, b) => (s.started?.[b.slug] ?? 0) - (s.started?.[a.slug] ?? 0))[0];
+  const busy = ls.filter((_, i) => st[i] === 'bezig').sort((a, b) => (s.started?.[b.slug] ?? 0) - (s.started?.[a.slug] ?? 0))[0];
   return {
     total: ls.length, done, built: st.filter((x) => x === 'gebouwd').length, started: st.filter((x) => x === 'bezig').length,
     next: busy ?? ls.find(fresh) ?? more.find(fresh) ?? ls.find(open) ?? more.find(open), share: ls.length ? done / ls.length : 0,

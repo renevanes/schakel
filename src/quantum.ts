@@ -3,13 +3,12 @@ import { FOUT_RONDES, KANS_KEUZES, KANS_RONDES, RITME_KEUZES, RITME_RONDES, SOOR
 import { CNOT, DOELEN, HA, XA, POORT, begin, gelijk, groverRondes, kansen, machten, markeer, meet, periode, spiegel, verstrengeld, welkeOm, type Toestand } from './quantum-core';
 import { keuzeRondes, matchWidget } from './kijk-widgets';
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { lang, t, w } from './i18n';
 import type { Widget } from './pc';
 import './quantum.css';
 
 const num = (n: number, d = 2): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { minimumFractionDigits: 0, maximumFractionDigits: d });
 const pct = (x: number): string => Math.round(x * 100) + '%';
-const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
 const btn = (op: string, ic: string, tekst: string, cls = 'btn'): string => '<button type="button" class="' + cls + '" data-op="' + op + '">' + icon(ic) + tekst + '</button>';
 
 /** Balkjes voor de hoeveelheden: naar rechts is plus, naar links is min. */

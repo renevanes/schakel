@@ -6,13 +6,10 @@ import {
   GEHEUGEN_LABELS, GEHEUGEN_RIJEN, ONDERBREKING_RIJEN, OPSTARTEN, OPSTARTEN_START, PIN_KEUZES, PIN_RONDES, TIMER_KEUZES, TIMER_RONDES,
   VASTLOPEN_LABELS, VASTLOPEN_RIJEN,
 } from './content/maken-binnen-lessen';
-import type { Words } from './content/pc-lessen';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
-import { lang, t } from './i18n';
+import { t, w, num } from './i18n';
 import type { Widget } from './pc';
 
-const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
-const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
 
 export const MAAK_BINNEN_WIDGETS: Record<string, Widget> = {
   'maak-binnen-pin': keuzeRondes(PIN_RONDES.length, (i) => t('Deze pinnen moeten aan: {p}. Welk getal schrijf je in het register?').replace('{p}', PIN_RONDES[i].pinnen.join(', ')), (i) => PIN_RONDES[i].goed, PIN_KEUZES,

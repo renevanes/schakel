@@ -3,21 +3,12 @@
  */
 import { tx } from './term-art';
 import { lang } from './i18n';
+import { L, streep as arrow, vakPapier as box, type Art, grafiek as curve } from './teken-hulp';
 
-type Words = readonly [nl: string, en: string];
-type Art = readonly [caption: Words, svg: string];
-const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
 const n = (s: string): string => (lang === 'en' ? s.replace(/(\d),(\d)/g, '$1.$2').replace(/; /g, ', ') : s);
-const box = (x: number, y: number, w: number, h: number, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
 /** Een rij of kolom getallen in vakjes. */
 const cells = (x: number, y: number, vals: string[], vertical = false, s = 26, hl: number[] = []): string =>
   vals.map((v, i) => box(x + (vertical ? 0 : i * s), y + (vertical ? i * s : 0), s - 2, s - 2, hl.includes(i) ? 'lamp on' : 'paper') + tx(x + (vertical ? 0 : i * s) + (s - 2) / 2, y + (vertical ? i * s : 0) + s / 2 + 3, v, 'mid small')).join('');
-const curve = (f: (v: number) => number, x0: number, x1: number, X: (v: number) => number, Y: (v: number) => number, cls = 'w hot'): string => {
-  let d = '';
-  for (let v = x0; v <= x1 + 1e-9; v += (x1 - x0) / 40) d += (d ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(v).toFixed(1);
-  return '<path d="' + d + '" class="' + cls + '" fill="none"/>';
-};
 const valley = (extra: string): string => {
   const X = (v: number) => 30 + v * 26, Y = (v: number) => 104 - (v - 3) ** 2 * 9;
   return '<path d="M20 104H226" class="w fine"/>' + curve((v) => v, -0.2, 6.2, X, (v) => Y(v)) + tx(X(3), 117, '3', 'mid tiny') + extra.replace(/\{X(-?[\d.]+)\}/g, (_, v) => X(+v).toFixed(1)).replace(/\{Y(-?[\d.]+)\}/g, (_, v) => Y(+v).toFixed(1));

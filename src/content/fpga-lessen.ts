@@ -6,7 +6,6 @@
  */
 import type { Words } from './pc-lessen';
 
-const q = (qq: Words, opts: Words[], why: Words) => ({ q: qq, opts, a: 0, why });
 
 /* ---------------------------------------------------------------- Gegevens voor de proefjes */
 export const PAST_RIJEN: { what: Words; yes: boolean }[] = [

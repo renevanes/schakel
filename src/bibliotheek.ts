@@ -24,12 +24,12 @@ import { LEER_ROUTES } from './content/leerroutes';
 import { beeldKaart, beeldLijst } from './beeld-kaart';
 import { blader } from './blader';
 import './bibliotheek.css';
+import { esc } from './html';
 
 /* De ingestuurde lessen uit bibliotheek/<maker>/ (docs/insturen.md) staan achter de lessen van de paden. */
 registerLibItems(bibItems());
 
 const lng = (): 'nl' | 'en' => (lang === 'en' ? 'en' : 'nl');
-const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const lessen = (n: number): string => n + (n === 1 ? t(' les') : t(' lessen'));
 
 const DIM_NAME: Record<Dim, () => string> = {

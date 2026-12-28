@@ -8,11 +8,10 @@ import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { sorteer, volgorde } from './proef-spel';
 export { volgorde };
 import { icon } from './icons';
-import { lang, t } from './i18n';
+import { t, w } from './i18n';
 import './verhaal.css';
+import { esc } from './html';
 
-const w = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
-const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 const lights = (bits: number[]): string => '<span class="vh-bits" aria-hidden="true">' + bits.map((b) => '<i' + (b ? ' class="on"' : '') + '></i>').join('') + '</span>';
 
