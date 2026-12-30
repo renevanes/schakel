@@ -79,7 +79,7 @@ export default les({
       why: ["Dat adres maakt een apparaat zelf als niemand antwoordt.", "A device makes that address itself when nobody answers."]
     },
     {
-      q: ["Zet de tests van buiten naar binnen.", "Put the tests from outside in."],
+      q: ["Zet de tests in een slimme volgorde.", "Put the tests in a smart order."],
       opts: [
         ["Lampjes op het kastje", "Lights on the box"],
         ["Verbinding met de router", "Connection to the router"],
