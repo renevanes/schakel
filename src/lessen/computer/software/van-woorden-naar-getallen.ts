@@ -3,7 +3,7 @@ import { les } from '../../les.ts';
 export default les({
   slug: "ai-van-woorden-naar-getallen",
   titel: ["Van woorden naar getallen", "From words to numbers"],
-  doel: ["Zie hoe een compiler een zin als toon 30 + 12 vertaalt naar de getallen van jouw computer.", "See how a compiler translates a line like show 30 + 12 into the numbers of your computer."],
+  doel: ["Zie hoe een compiler een zin als ‘toon 30 + 12’ vertaalt naar de getallen van jouw computer.", "See how a compiler translates a line like ‘show 30 + 12’ into the numbers of your computer."],
   leer: ["Programmeurs schrijven woorden; een compiler maakt er opdrachtgetallen van.", "Programmers write words; a compiler turns them into instruction numbers."],
   kaarten: [
     {

@@ -57,4 +57,9 @@ describe('volzinnen in plaats van losse kreten', () => {
     const telegram = /(?:^|\. )[A-Z][^.:]{0,25}: [^.:]{1,40}\. [A-Z][^.:]{0,25}: /;
     expect(bijschriften.filter((s) => telegram.test(s))).toEqual([]);
   });
+  it('zet een aangehaalde zin tussen aanhalingstekens (‘een zin als ‘sorteer deze lijst’ stond’)', () => {
+    /* 30 dec 2026: zonder tekens loopt het citaat door in de zin eromheen en raakt de lezer de draad kwijt. */
+    const los = /\been (?:zin|vraag) als (?!een |deze |die |dit )[a-zë]/i;
+    expect(zinnen.filter(([, z]) => los.test(z)).map(([f, z]) => f + ': ' + z)).toEqual([]);
+  });
 });

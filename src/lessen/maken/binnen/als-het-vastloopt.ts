@@ -73,12 +73,12 @@ export default les({
       why: ["Een motor trekt bij het aangaan veel stroom en laat de batterij even wegzakken.", "A motor draws a lot of current when it starts and makes the battery dip for a moment."]
     },
     {
-      q: ["Waar zet je de waakhond terug? Kies er twee.", "Where do you reset the watchdog? Choose two."],
+      q: ["Hoe gebruik je de waakhond goed? Kies er twee.", "How do you use the watchdog well? Choose two."],
       opts: [
-        ["Op één plek in je hoofdlus", "In one place in your main loop"],
-        ["Pas na het opstarten, met een ruime tijd", "Only after starting up, with ample time"],
-        ["In elke onderbreking van de timer", "In every interrupt of the timer"],
-        ["Zo vaak mogelijk, op tien plekken", "As often as possible, in ten places"]
+        ["Zet hem terug op één plek in je hoofdlus", "Reset it in one place in your main loop"],
+        ["Zet hem pas aan na het opstarten, met ruim de tijd", "Only switch it on after starting up, with ample time"],
+        ["Zet hem terug in elke onderbreking van de timer", "Reset it in every interrupt of the timer"],
+        ["Zet hem zo vaak mogelijk terug, op tien plekken", "Reset it as often as possible, in ten places"]
       ],
       a: [0, 1],
       why: ["In een onderbreking merkt hij niet dat de hoofdlus vastzit.", "In an interrupt it does not notice that the main loop is stuck."],
