@@ -38,7 +38,7 @@ export default les({
     },
     {
       kop: ["Welke is het populairst?", "Which is the most popular?"],
-      tekst: ["Dat hangt af van hoe je telt. Eind 2026 staat Python bovenaan een lijst die kijkt naar zoekopdrachten. Op GitHub, waar programmeurs hun code bewaren, staat TypeScript bovenaan. En vraag je programmeurs wat ze gebruiken, dan noemen de meesten JavaScript. Alle drie de lijsten kloppen, maar ze meten iets anders. Kijk dus eerst wat er geteld is voor je iets gelooft.", "That depends on how you count. At the end of 2026 Python tops a list that looks at searches. On GitHub, where programmers keep their code, TypeScript is on top. And if you ask programmers what they use, most mention JavaScript. All three lists are right, but they measure something different. So check what was counted before you believe it."],
+      tekst: ["Dat hangt af van hoe je telt. Eind 2026 staat Python bovenaan een lijst die kijkt hoeveel zoekmachines over een taal vinden. Op GitHub, waar programmeurs hun code bewaren, staat TypeScript bovenaan. En vraag je programmeurs wat ze gebruiken, dan noemen de meesten JavaScript. Alle drie de lijsten kloppen, maar ze meten iets anders. Kijk dus eerst wat er geteld is voor je iets gelooft.", "That depends on how you count. At the end of 2026 Python tops a list that looks at how much search engines find about a language. On GitHub, where programmers keep their code, TypeScript is on top. And if you ask programmers what they use, most mention JavaScript. All three lists are right, but they measure something different. So check what was counted before you believe it."],
       bouwer: ["De drie lijsten heten de TIOBE-index (zoekmachines), Octoverse (activiteit op GitHub) en de enquête van Stack Overflow (wat programmeurs zelf zeggen). Kijk bij zo’n lijst dus altijd eerst wat er geteld is, voordat je er een keuze op baseert.", "The three lists are called the TIOBE index (search engines), Octoverse (activity on GitHub) and the Stack Overflow survey (what programmers say themselves). So with such a list always look first at what was counted, before you base a choice on it."],
       maker: ["Stand eind 2026: TIOBE zet Python op 1 met ruim 22 procent, gevolgd door C, Java en C++. Octoverse zet TypeScript op 1, Python op 2 en JavaScript op 3. Bij Stack Overflow noemt 62 procent JavaScript. Talen voor kleine apparaten blijven op GitHub vaak onzichtbaar, omdat die code meestal niet openbaar is.", "Status at the end of 2026: TIOBE puts Python at 1 with over 22 per cent, followed by C, Java and C++. Octoverse puts TypeScript at 1, Python at 2 and JavaScript at 3. At Stack Overflow 62 per cent mention JavaScript. Languages for small devices often stay invisible on GitHub, because that code is usually not public."]
     }
@@ -81,7 +81,7 @@ export default les({
         ["De volgorde verandert elke dag volledig", "The order changes completely every day"]
       ],
       a: 2,
-      why: ["De een telt zoekopdrachten, de ander activiteit op GitHub. Kijk dus altijd wat er gemeten is.", "One counts searches, the other activity on GitHub. So always look at what was measured."]
+      why: ["De een telt wat zoekmachines vinden, de ander activiteit op GitHub. Kijk dus altijd wat er gemeten is.", "One counts what search engines find, the other activity on GitHub. So always look at what was measured."]
     }
   ],
   kern: [
