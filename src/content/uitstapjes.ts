@@ -195,7 +195,7 @@ export const UITSTAPJES: Uitstapje[] = [
 
   /* Verhalen van programmeerpaden en vertrouwen naar andere paden. */
   { from: 'verhaal-esp32-zonder-cloud', card: 1, to: 'net-de-cloud',
-    p: ['Een slim apparaat met cloud stuurt zijn metingen steeds naar andermans computer in een datacenter. Wat de cloud precies is, zie je bij het internet van binnen.', 'A smart device with a cloud keeps sending its readings to someone else’s computer in a data centre. What the cloud actually is is shown under inside the internet.'] },
+    p: ['Een slim apparaat met cloud stuurt zijn metingen steeds naar andermans computer in een datacenter. Wat de cloud precies is, zie je bij het internet van binnen.', 'A smart device with a cloud keeps sending its readings to someone else’s computer in a data centre. You can see what the cloud actually is under inside the internet.'] },
   { from: 'verhaal-sensoren-regelen', card: 1, to: 'app-de-slimme-meter',
     p: ['Ook een thuisbatterij of autolader regelt zichzelf: hij meet via de slimme meter hoeveel ruimte er is en stuurt het vermogen bij.', 'A home battery or car charger controls itself too: it reads spare capacity from the smart meter and adjusts charging power.'] },
   { from: 'net-inloggen-zonder-wachtwoord', card: 2, to: 'app-alles-in-je-zak',

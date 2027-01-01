@@ -59,7 +59,7 @@ export default les({
       q: ["Welke klus is het best te controleren?", "Which job is easiest to check?"],
       opts: [
         ["Maak de app mooier en ook wat sneller", "Make the app nicer and a bit faster too"],
-        ["Een lege zoekopdracht toont Vul iets in", "An empty search shows Fill something in"],
+        ["Een lege zoekopdracht toont ‘Vul iets in’", "An empty search shows ‘Fill something in’"],
         ["Zorg dat alle gebruikers tevreden zijn", "Make sure all users are satisfied"],
         ["Verbeter overal de code waar dat kan", "Improve the code everywhere you can"]
       ],

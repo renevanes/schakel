@@ -151,7 +151,7 @@ export const VAK_ART: Record<string, Art[]> = {
       [[20, L('rekenaar', 'calculator')], [92, L('geheugen', 'memory')], [164, L('scherm', 'screen')]].map(([x, l]) => chipBox(+x, 14, 60, 30, String(l)) + wire('M' + (+x + 22) + ' 44V70M' + (+x + 38) + ' 44V92')).join('')],
     [['Elke adresdraad verdubbelt het aantal plekken: 1, 2, 4, 8 en 16 plekken bij 0 tot 4 draden.', 'Every address wire doubles the number of places: 1, 2, 4, 8 and 16 places with 0 to 4 wires.'],
       [1, 2, 4, 8, 16].map((v, i) => '<rect x="' + (24 + i * 40) + '" y="' + (98 - v * 5) + '" width="28" height="' + v * 5 + '" rx="3" class="bar strong"/>' + tx(38 + i * 40, 110, String(i), 'mid tiny') + tx(38 + i * 40, 92 - v * 5, String(v), 'mid tiny')).join('') + tx(80, 20, '2ⁿ', 'mid small hot')],
-    [['Twee uitgangen op één draad: alleen de uitgang die aan de beurt is staat aan, de andere staat los.', 'Two outputs on one wire: only the output whose turn it is is on, the other is loose.'],
+    [['Twee uitgangen op één draad: alleen de uitgang die aan de beurt is staat aan, de andere staat los.', 'Two outputs on one wire: only one output at a time is on, the other is loose.'],
       '<path d="M20 100H220" class="w thick"/>' + tx(120, 116, 'bus', 'mid tiny') + chipBox(30, 14, 64, 30, L('aan', 'on')) + chipBox(146, 14, 64, 30, L('los', 'loose')) +
       wire('M62 44V100', 'hot') + wire('M178 44V62M178 84V100') + '<path d="M178 62L190 80" class="w"/>' + tx(120, 70, L('maar één praat', 'only one talks'), 'mid tiny')],
     [['De bovenste adresdraad kiest: 0 is het werkgeheugen, 1 is het vaste geheugen.', 'The top address wire chooses: 0 is working memory, 1 is fixed memory.'],

@@ -62,4 +62,14 @@ describe('volzinnen in plaats van losse kreten', () => {
     const los = /\been (?:zin|vraag) als (?!een |deze |die |dit )[a-zë]/i;
     expect(zinnen.filter(([, z]) => los.test(z)).map(([f, z]) => f + ': ' + z)).toEqual([]);
   });
+
+  /* "De knop doet niets als de naam leeg is is veel beter" (1 jan 2027): een aangehaalde zin zonder aanhalingstekens. */
+  it('zet geen "is is" in een zin: haal een zin aan met ‘…’', () => {
+    const fout: string[] = [];
+    for (const f of readdirSync('src', { recursive: true, encoding: 'utf8' })) {
+      if (!f.endsWith('.ts')) continue;
+      for (const m of readFileSync(join('src', f), 'utf8').matchAll(/.{0,40}\bis is\b.{0,20}/g)) fout.push(`${f}: ${m[0]}`);
+    }
+    expect(fout).toEqual([]);
+  });
 });

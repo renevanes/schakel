@@ -4,7 +4,7 @@ export default les({
   slug: "wis-sinus-als-wiel",
   titel: ["Sinus: een draaiend wiel", "Sine: a turning wheel"],
   doel: ["Ontdek dat een sinus gewoon de hoogte van een punt op een draaiend wiel is, en waarom geluid, stroom en spellen er vol mee zitten.", "Discover that a sine is simply the height of a point on a turning wheel, and why sound, electricity and games are full of it."],
-  leer: ["Volg een punt op een draaiend wiel: hoe hoog het zit heet de sinus, hoe ver opzij de cosinus. Teken je die hoogte in de tijd, dan krijg je een golf. Zo hangen draaien en golven samen, en zo weet een spel waar je heen loopt.", "Follow a point on a turning wheel: how high it is is called the sine, how far sideways the cosine. If you draw that height over time, you get a wave. That is how turning and waves are connected, and how a game knows where you are walking."],
+  leer: ["Volg een punt op een draaiend wiel: hoe hoog het zit heet de sinus, hoe ver opzij de cosinus. Teken je die hoogte in de tijd, dan krijg je een golf. Zo hangen draaien en golven samen, en zo weet een spel waar je heen loopt.", "Follow a point on a turning wheel: its height is called the sine, how far sideways the cosine. If you draw that height over time, you get a wave. That is how turning and waves are connected, and how a game knows where you are walking."],
   kaarten: [
     {
       kop: ["Hoe hoog zit het bakje?", "How high is the cabin?"],
