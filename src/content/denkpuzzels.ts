@@ -835,6 +835,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [["Op 3 meter is het licht over een groter vlak verdeeld: 3 keer zo breed en 3 keer zo hoog.", "At 3 metres the light is spread over a larger area: 3 times as wide and 3 times as high."], ["Dat vlak is 9 keer zo groot.", "That area is 9 times as large."]],
     uitwerking: ["450 ÷ 9 = 50 lux. Dat is genoeg om niet te struikelen, maar te weinig om fijn te lezen. Zet je dezelfde lamp op 1 meter, dan heb je 9 keer zoveel licht zonder dat hij meer stroom gebruikt.", "450 ÷ 9 = 50 lux. That is enough not to trip, but too little for comfortable reading. If you put the same lamp at 1 metre, you have 9 times as much light without it using more electricity."],
   },
+  'apparaten/29-22': {
+    titel: ["De melk die te koud blijft", "The milk that stays too cold"],
+    vraag: ["Een regelaar moet melk op 72 graden houden. Hij zet de klep 4 procent open voor elke graad die de melk te koud is, en doet verder niets. Om de warmte op peil te houden moet de klep 24 procent open staan. Op hoeveel graden blijft de melk hangen?", "A controller has to keep milk at 72 degrees. It opens the valve 4 percent for every degree the milk is too cold, and does nothing else. To keep the heat level the valve has to be 24 percent open. At how many degrees does the milk get stuck?"],
+    antwoord: 66, eenheid: ["graden", "degrees"],
+    hints: [["Bij hoeveel graden verschil staat de klep op 24 procent?", "At how many degrees of difference is the valve at 24 percent?"], ["24 ÷ 4 = 6 graden te koud.", "24 ÷ 4 = 6 degrees too cold."]],
+    uitwerking: ["De klep staat pas op 24 procent als de melk 24 ÷ 4 = 6 graden te koud is, dus bij 72 − 6 = 66 graden. Een regelaar die het verschil ook optelt, duwt de klep verder open tot er niets meer overblijft.", "The valve is only at 24 percent when the milk is 24 ÷ 4 = 6 degrees too cold, so at 72 − 6 = 66 degrees. A controller that also adds up the difference pushes the valve further open until nothing remains."],
+  },
   'apparaten/29-19': {
     titel: ["Drie tellen te laat", "Three seconds late"],
     vraag: ["Een trein rijdt 144 kilometer per uur. De machinist ziet het gele sein en begint na 3 seconden te remmen. Hoeveel meter rijdt de trein in die 3 seconden?", "A train is doing 144 kilometres per hour. The driver sees the yellow signal and starts braking after 3 seconds. How many metres does the train travel in those 3 seconds?"],

@@ -78,6 +78,31 @@ export const NOT_TERMS: { nl: string[]; en: string[] } = {
   ],
 };
 
+/**
+ * Begrippen die in een les iets anders betekenen dan in de begrippenlijst, per les en per taal. Ze worden daar niet
+ * aantikbaar en tellen er niet mee als plek. Een valve is in het Engels onze naam voor een transistor, maar in deze
+ * lessen is het een gewone klep. Voor één woordgroep is NOT_TERMS hierboven genoeg.
+ */
+const KLEP = { en: ['transistor'] };
+export const NIET_IN_LES: Record<string, { nl?: string[]; en?: string[] }> = {
+  'app-een-computer-in-de-machine': { nl: ['pijplijn'], en: ['transistor', 'pijplijn'] },
+  'app-kracht-uit-lucht-en-olie': KLEP,
+  'app-bijregelen-tot-het-klopt': KLEP,
+  'app-remmen-en-abs': KLEP,
+  'app-de-wasmachine': KLEP,
+  'energie-hoeveel-water': KLEP,
+  'app-koelkast-en-warmtepomp': KLEP,
+  'energie-als-het-net-uitvalt': KLEP,
+  'energie-de-warmtepomp': KLEP,
+  'energie-water-onder-druk': KLEP,
+  'app-de-verbrandingsmotor': KLEP,
+  'app-een-echo': KLEP,
+  'app-de-robotarm': { nl: ['encoder'], en: ['encoder'] },
+  'app-veilig-stoppen': { nl: ['trainen'], en: ['trainen'] },
+};
+/** Welke begrippen in deze les niet meedoen. */
+export const nietInLes = (slug: string, lang: 'nl' | 'en'): string[] => NIET_IN_LES[slug]?.[lang] ?? [];
+
 /** Waar je bij Leren meer leest over een begrip. */
 export const TERM_MODULE: Record<string, string> = {
   nor: 'meer-poorten', nand: 'nen', xor: 'anders', and: 'en', or: 'meer-poorten', not: 'meer-poorten', poort: 'nen',
@@ -203,6 +228,14 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  lichtscherm: 'app-veilig-stoppen',
+  cobot: 'app-de-robotarm',
+  hoekmeter: 'app-de-robotarm',
+  setpoint: 'app-bijregelen-tot-het-klopt',
+  hydrauliek: 'app-kracht-uit-lucht-en-olie',
+  pneumatiek: 'app-kracht-uit-lucht-en-olie',
+  ladderdiagram: 'app-een-computer-in-de-machine',
+  plc: 'app-een-computer-in-de-machine',
   gan: 'ai-hist-van-praten-naar-doen',
   lstm: 'ai-hist-van-vertalen-naar-chatten',
   combiexplosie: 'ai-hist-twee-winters',

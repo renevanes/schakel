@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { nl } from '../src/content/nl.ts';
 import { en } from '../src/content/en.ts';
-import { NOT_TERMS, TERM_WORDS } from '../src/content/term-links.ts';
+import { NIET_IN_LES, NOT_TERMS, TERM_WORDS } from '../src/content/term-links.ts';
 import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen.ts';
 import { findTerms, groepeer, termMatcher, type Lang } from '../src/begrippen-core.ts';
 
@@ -98,5 +98,20 @@ describe('woorden met twee betekenissen', () => {
     const zin = 'Een draadloos ding, een draad, een diode, C++, c en dr.';
     const vind = (keuze: string): string[] => zin.match(new RegExp('(?<![\\p{L}])(' + keuze + ')(?![\\p{L}])', 'giu')) ?? [];
     expect(vind(groepeer(woorden, 3))).toEqual(['draadloos', 'draad', 'diode', 'C++', 'c', 'dr']);
+  });
+});
+
+describe('een woord dat in één les iets anders betekent', () => {
+  it('telt daar niet mee als begrip, en de les en het begrip bestaan', () => {
+    for (const [slug, talen] of Object.entries(NIET_IN_LES)) {
+      const rij = KIJK_TERMS[slug];
+      expect(rij, slug).toBeTruthy();
+      (['nl', 'en'] as const).forEach((lang, i) => {
+        for (const id of talen[lang] ?? []) {
+          expect(glossary[lang][id], id).toBeTruthy();
+          for (const termen of rij.slice(i * 3, i * 3 + 3)) expect(termen.split(' '), slug + ' ' + id).not.toContain(id);
+        }
+      });
+    }
   });
 });
