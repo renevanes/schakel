@@ -5,6 +5,9 @@ export type WorkMode = 'real' | 'digital';
 /** via: de ingang waarlangs je de les opende (src/les-plek.ts), zoals vraag-video, route-beveiliging of les-<slug>.<stap>. */
 export type LessonAddress = { base: string; step?: string; work?: WorkMode; via?: string };
 
+/** De lessen die met ?stap= of ?via= op een vaste stap opengaan. Een nieuw soort les hoort hier ook in (tests/lesson-links.test.ts). */
+export const LES_MET_STAPPEN = /^(code-|pc-|ai-|pcb-|net-|reken-|diep-|vak-|verhaal-|geschiedenis-|toekomst-|idee-|prog-|app-|data-|maak-|bev-|ruimte-|energie-|wis-|eigen-|bib-|lesmaker-les-)/;
+
 export function readLessonAddress(hash: string): LessonAddress {
   const [base, raw] = hash.replace(/^#/, '').split('?', 2);
   const params = new URLSearchParams(raw);

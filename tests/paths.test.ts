@@ -55,15 +55,15 @@ describe('de leerpaden', () => {
     expect(items.length).toBeGreaterThanOrEqual(60);
     /* Het pad begint met Het verhaal (kijklessen), daarna de programmeerlessen met een eigen adres. */
     expect(items.slice(0, 3).map((i) => i.slug)).toEqual(verhaal('programmeren'));
-    /* De kijklessen van Hoe software werkt en AI laat programmeren staan achteraan. */
-    const soft = items.filter((i) => i.slug.startsWith('prog-'));
+    /* De kijklessen van Hoe software werkt, Werken met een database en AI laat programmeren staan achteraan. */
+    const soft = items.filter((i) => i.slug.startsWith('prog-') || i.chapter.key === 'database');
     expect(items.slice(-soft.length)).toEqual(soft);
     for (const i of items.filter((x) => !/^(verhaal-|data-|prog-|maak-)/.test(x.slug))) expect(i.href, i.slug).toBe('#code-' + i.slug);
     expect(currentPath(nl, { done: {}, started: { [items[5].slug]: 99 } }).key).toBe('maken');
     expect(currentPath(nl, { done: {}, started: { [items[1].slug]: 99 } }).key).toBe('maken');
     /* Pico en ESP32 staan bij Verdieping; oude adressen en oude padnamen wijzen naar het nieuwe pad. */
     const tabs = pathTabs(nl, maken);
-    expect(tabs.filter((t) => t.group === 'extra').map((t) => t.id)).toEqual(['pico', 'pico-meten', 'esp32', 'esp32-huis', 'echt-apparaat', 'binnen', '32', '64', '33', '65']);
+    expect(tabs.filter((t) => t.group === 'extra').map((t) => t.id)).toEqual(['pico', 'pico-meten', 'esp32', 'esp32-huis', 'echt-apparaat', 'binnen', '32', 'database', '64', '33', '65']);
     expect(OUDE_HOOFDSTUKKEN['robots/afstand']).toBe('zien');
     expect(OUDE_HOOFDSTUKKEN['esp32/slimhuis']).toBe('esp32-huis');
     for (const k of OUDE_PADEN) expect(pathOf(k)?.key).toBe('maken');

@@ -9,6 +9,9 @@ import type { Words } from './pc-lessen.ts';
 export interface Uitstapje { from: string; card: number; to: string; p: Words }
 
 export const UITSTAPJES: Uitstapje[] = [
+  /* Werken met een database (2 jan 2027). */
+  { from: 'maak-wie-mag-wat-zien', card: 3, to: 'bev-wachtwoorden-bewaren',
+    p: ['Wachtwoorden bewaar je nooit zelf, alleen een vingerafdruk ervan. In Beveiliging zie je hoe dat werkt.', 'You never store passwords themselves, only a fingerprint of them. In Security you see how that works.'] },
   /* Hoe een fabriek werkt (2 jan 2027). */
   { from: 'app-een-computer-in-de-machine', card: 1, to: 'diep-een-poort-van-relais',
     p: ['Hoe beslist een schakelaar met een magneet iets? In Computer bouwen maak je er een poort van.', 'How does a switch with a magnet decide something? In Build a computer you turn it into a gate.'] },

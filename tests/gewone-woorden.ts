@@ -449,6 +449,8 @@ export const GEWOON: string[] = [
   'algemeens', 'asielhonden', 'doorging', 'gewrichten', 'grepen', 'instemmen', 'instemmende', 'maandbedrag', 'oefentijd', 'omsloeg', 'omzeild', 'preprint', 'slaagde', 'streept', 'stroomtarief', 'supervisory', 'tijdfouten', 'treacherous', 'verraderlijk', 'voorpublicatie', 'vroegst', 'weglaatproef', 'wegpraten',
   /* Hoe een fabriek werkt (2 jan 2027). */
   'bedieningspaneel', 'compressible', 'cyclustijd', 'eindstanden', 'handel', 'herhaalnauwkeurigheid', 'inspector', 'integratietijd', 'lockout-tagout', 'mengkraan', 'motorregelaar', 'nap', 'onderdruk', 'pasteuriseren', 'pasteurising', 'pendant', 'programmeerfout', 'repeatability', 'risicobeoordeling', 'samendrukbaar', 'scancyclus', 'schroefspindel', 'singulariteit', 'singularity', 'slingertijd', 'smoorventiel', 'spindle', 'stopcategorie', 'storingsmelding', 'teach', 'transistoruitgang', 'tweekanalig', 'veiligheidsuitgang', 'verbreekcontact', 'verhitten', 'wegkomen', 'wegrijden', 'zesassige', 'zuigleiding',
+  /* Werken met een database (2 jan 2027). */
+  'aflopend', 'ascending', 'beloften', 'bijschrijven', 'binnengekomen', 'contracting', 'datamodel', 'declaratief', 'descending', 'documentdatabase', 'hernoemen', 'inkrimpen', 'jsonb', 'kolomnaam', 'kolomsoort', 'koppeltabel', 'migratie', 'migration', 'paging', 'piling', 'playlist', 'plusteken', 'recovery', 'renaming', 'replicatie', 'sorteervolgorde', 'speellijst', 'statistieken', 'subquery', 'terugzette', 'wegstreept', 'write-ahead',
 ];
 
 /**
@@ -673,4 +675,6 @@ export const NAMEN: string[] = [
   'McCabe', 'Terneuzen', 'ZeroDivisionError',
   /* Hoe een fabriek werkt (2 jan 2027). */
   'Dick', 'Morley', 'Nichols', 'Tu', 'Ziegler',
+  /* Werken met een database (2 jan 2027). */
+  'ASC', 'Codd', 'DESC', 'Edgar', 'GitLab', 'HAVING', 'ORDER', 'PostgreSQL', 'REFERENCES', 'REVOKE', 'RPO', 'RTO', 'SQLite',
 ];

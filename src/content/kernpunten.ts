@@ -42,7 +42,7 @@ import { LESSEN as VERHAAL_BEVEILIGING } from '../lessen/beveiliging/verhaal/ind
 import { LESSEN as VERHAAL_RUIMTEVAART } from '../lessen/ruimtevaart/verhaal/index.ts';
 import { LESSEN as VERHAAL_ENERGIE } from '../lessen/energie/verhaal/index.ts';
 import { LESSEN as VERHAAL_WISKUNDE } from '../lessen/wiskunde/verhaal/index.ts';
-import { AI_PROGRAMMEREN, BINNEN, DATA, ECHT_APPARAAT, SOFTWARE, TALEN, TOOLS, UITLEG } from '../lessen/maken/index.ts';
+import { AI_PROGRAMMEREN, BINNEN, DATA, DATABASE, ECHT_APPARAAT, SOFTWARE, TALEN, TOOLS, UITLEG } from '../lessen/maken/index.ts';
 
 export type Point = [nl: string, en: string];
 
@@ -80,6 +80,7 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...kernVan(UITLEG),
   ...kernVan(BINNEN),
   ...kernVan(ECHT_APPARAAT),
+  ...kernVan(DATABASE),
   ...kernVan(SOFTWARE),
   ...kernVan(AI_PROGRAMMEREN),
   ...kernVan(TALEN),

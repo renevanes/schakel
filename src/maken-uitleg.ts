@@ -13,6 +13,7 @@ import { lang, t, w, num } from './i18n.ts';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc.ts';
 import { MAAK_BINNEN_WIDGETS } from './maken-binnen.ts';
 import { ECHT_APPARAAT_PROEVEN } from './content/echt-apparaat-proeven.ts';
+import { DATABASE_PROEVEN } from './content/database-proeven.ts';
 import { proefSpellen } from './proef-spel.ts';
 
 
@@ -36,6 +37,7 @@ const WIDGETS: Record<string, Widget> = {
     (v) => num(v), t('Elke bit verdubbelt: 2 maal 2 maal 2, zo vaak als er bits zijn.'), (i) => t('Goed: ') + num(BITS_RONDES[i].goed) + '.', t('Klaar: elke bit erbij verdubbelt het aantal stapjes.')),
   ...MAAK_BINNEN_WIDGETS,
   ...proefSpellen(ECHT_APPARAAT_PROEVEN),
+  ...proefSpellen(DATABASE_PROEVEN),
   'maak-web': orderWidget(WEB, WEB_START, () => t('Goed: eerst een adres van de router, dan vraagt je telefoon de pagina en een tik zet de lamp aan.')),
 };
 

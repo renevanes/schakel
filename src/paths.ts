@@ -57,7 +57,7 @@ export const PATHS: PathDef[] = [
   {
     key: 'maken', title: t('Zelf apparaten maken'), sub: t('Programmeer een bordje, een robotauto en slimme apparaten voor in huis'), icon: 'board',
     chapters: [PV.programmeren, MAAK_CHAPTER_ID, PV.robots, PV.sensoren, SDATA_CHAPTER_ID, PV.pico, PV.esp32, SOFT_CHAPTER_ID, TAAL_CHAPTER_ID, AIP_CHAPTER_ID, TOOLS_CHAPTER_ID], extra: [SOFT_CHAPTER_ID, TAAL_CHAPTER_ID, AIP_CHAPTER_ID, TOOLS_CHAPTER_ID],
-    extraParts: ['pico', 'pico-meten', 'esp32', 'esp32-huis', 'echt-apparaat', 'binnen'], planned: [], code: true,
+    extraParts: ['pico', 'pico-meten', 'esp32', 'esp32-huis', 'echt-apparaat', 'binnen', 'database'], planned: [], code: true,
     parts: [['mb', 1], ['cutebot', 1], ['clips', 1], ['vocht', 1], ['fan', 1], ['mosfet', 1], ['servo', 1], ['pomp', 1], ['zoemer', 1], ['reed', 1], ['bat4', 1]],
     needs: t('Een micro:bit van ongeveer 20 euro, en per hoofdstuk wat erbij komt: een robotauto, een paar sensoren en schakelmodules, en bij Verdieping een Raspberry Pi Pico of twee ESP32-bordjes. Alles kun je eerst op het scherm proberen.'),
     learn: t('Hoe je een bordje opdrachten geeft, hoe een robot meet, beslist en beweegt, en hoe apparaten in huis meten en zelf iets aanzetten.'), after: ['het-geheime-slot', 'geheimtaal-van-lampjes'],
@@ -285,6 +285,7 @@ export const MAKEN_DELEN: MaakDeel[] = [
   { key: 'echt-apparaat', title: ['Van prikbord naar echt apparaat', 'From breadboard to real device'], sub: ['Solderen, je eigen printplaat tekenen, een kastje eromheen, veilig voeden en van één naar honderd', 'Soldering, drawing your own circuit board, a case around it, powering it safely and from one to a hundred'], uitleg: ['maak-solderen', 'maak-eigen-printplaat', 'maak-een-kastje', 'maak-veilig-voeden', 'maak-van-een-naar-honderd'] },
   { key: 'binnen', title: ['Microcontroller van binnen', 'Microcontroller from the inside'], sub: ['Registers, klok, onderbrekingen, geheugen, opstarten en vastlopen', 'Registers, clock, interrupts, memory, starting up and getting stuck'], uitleg: ['maak-binnen-een-pin-is-een-vakje', 'maak-binnen-de-klok-en-de-timers', 'maak-binnen-onderbrekingen-van-binnen', 'maak-binnen-flash-en-werkgeheugen', 'maak-binnen-van-aanzetten-tot-programma', 'maak-binnen-als-het-vastloopt'] },
   { key: String(SOFT_CHAPTER_ID), title: ['', ''], sub: ['', ''], kijk: [SOFT_CHAPTER_ID] },
+  { key: 'database', title: ['Werken met een database', 'Working with a database'], sub: ['Tabellen die kloppen, vragen stellen met SQL, tabellen koppelen, wie mag wat zien en veilig bewaren', 'Tables that are right, asking questions with SQL, joining tables, who may see what and keeping data safe'], uitleg: ['maak-een-tabel-die-klopt', 'maak-vragen-stellen-met-sql', 'maak-tabellen-koppelen', 'maak-wie-mag-wat-zien', 'maak-gegevens-die-blijven'] },
   { key: String(TAAL_CHAPTER_ID), title: ['', ''], sub: ['', ''], kijk: [TAAL_CHAPTER_ID] },
   { key: String(AIP_CHAPTER_ID), title: ['', ''], sub: ['', ''], kijk: [AIP_CHAPTER_ID] },
   { key: String(TOOLS_CHAPTER_ID), title: ['', ''], sub: ['', ''], kijk: [TOOLS_CHAPTER_ID] },

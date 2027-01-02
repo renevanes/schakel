@@ -1,0 +1,1 @@
+Nieuw in Zelf apparaten maken, bij Verdieping: het hoofdstuk Werken met een database, met vijf lessen over tabellen die kloppen, vragen stellen met SQL, tabellen koppelen, wie mag wat zien en gegevens die blijven.
