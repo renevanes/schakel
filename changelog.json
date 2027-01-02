@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.165",
+    "date": "2027-01-02",
+    "changes": [
+      "Een gedeelde link naar een stap, en vernieuwen midden in een les, werkt nu ook bij de uitleglessen van Zelf apparaten maken.",
+      "Nieuw in Zelf apparaten maken, bij Verdieping: het hoofdstuk Werken met een database, met vijf lessen over tabellen die kloppen, vragen stellen met SQL, tabellen koppelen, wie mag wat zien en gegevens die blijven."
+    ]
+  },
+  {
     "version": "1.164",
     "date": "2027-01-02",
     "changes": [
