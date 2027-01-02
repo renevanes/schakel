@@ -69,6 +69,8 @@ export const HOOFDSTUK_VAKTERMEN: Record<string, Vakterm> = {
   hoekmeter: { nl: ["Hoekmeter (encoder)", "meet hoe ver iets gedraaid is", "Een sensor op een as die telt of meet hoe ver die gedraaid is.", "Een incrementele encoder telt pulsjes vanaf een beginpunt. Een absolute weet na het aanzetten meteen de hoek."], w: { nl: ["hoekmeter"], en: ["angle meter"] } },
   cobot: { nl: ["Cobot", "robot die naast mensen werkt", "Een robotarm die langzamer en zachter beweegt en stopt als hij iets voelt, zodat er mensen naast kunnen werken.", "Of het veilig is hangt af van de hele opstelling, ook van wat hij vasthoudt."], w: { nl: ["cobot", "cobots"], en: ["cobot", "cobots"] } },
   lichtscherm: { nl: ["Lichtscherm", "rij lichtstralen die een machine stopt", "Een rij onzichtbare lichtstralen. Komt er een hand doorheen, dan stopt de machine.", "De afstand tot het gevaar is minstens de snelheid van een hand (2 meter per seconde) keer de stoptijd."], w: { nl: ["lichtscherm"], en: ["light curtain"] } },
+  databasejoin: { nl: ["Koppelen (join)", "rijen met hetzelfde nummer samen", "Rijen uit twee tabellen naast elkaar zetten als hetzelfde nummer erin staat.", "INNER JOIN houdt alleen rijen met een partner, LEFT JOIN houdt ook de rijen uit de linker tabel zonder partner."], w: { nl: ["join", "LEFT JOIN", "INNER JOIN"], en: ["LEFT JOIN", "INNER JOIN"] } },
+  sqlnull: { nl: ["Leeg vakje (NULL)", "we weten het niet", "Een vakje in een database waar niets in staat: de waarde is onbekend.", "NULL is geen nul en geen lege tekst. Vergelijken met NULL geeft onbekend, daarom vraag je IS NULL."], w: { nl: ["NULL", "IS NULL"], en: ["NULL", "IS NULL"] } },
 };
 
 export const HOOFDSTUK_VAKTERMEN_EN: Record<string, VaktermText> = {
@@ -135,4 +137,6 @@ export const HOOFDSTUK_VAKTERMEN_EN: Record<string, VaktermText> = {
   hoekmeter: ["Angle meter (encoder)", "measures how far something has turned", "A sensor on a shaft that counts or measures how far it has turned.", "An incremental encoder counts pulses from a starting point. An absolute one knows the angle as soon as it is switched on."],
   cobot: ["Cobot", "robot that works next to people", "A robot arm that moves more slowly and gently and stops when it feels something, so that people can work next to it.", "Whether it is safe depends on the whole set-up, including what it holds."],
   lichtscherm: ["Light curtain", "row of light beams that stops a machine", "A row of invisible beams of light. If a hand goes through, the machine stops.", "The distance to the danger is at least the speed of a hand (2 metres per second) times the stopping time."],
+  databasejoin: ["Joining (join)", "rows with the same number together", "Putting rows from two tables next to each other if the same number is in them.", "INNER JOIN keeps only rows with a partner, LEFT JOIN also keeps the rows from the left table without a partner."],
+  sqlnull: ["Empty box (NULL)", "we do not know", "A box in a database with nothing in it: the value is unknown.", "NULL is not zero and not an empty text. Comparing with NULL gives unknown, which is why you ask IS NULL."],
 };

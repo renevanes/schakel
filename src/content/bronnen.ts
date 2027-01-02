@@ -65,6 +65,7 @@ export const HOOFDSTUK_BRONNEN: Record<string, string[]> = lijst({
   'echt-apparaat': 'adafruit-solderen kicad-beginnen rvo-ce',
   binnen: 'pico esp32 dive-into-systems',
   '32': 'python-tutorial pro-git mdn',
+  database: 'postgres-tutorial sqlite owasp-sql gitlab-2017',
   '64': 'crafting-interpreters stackoverflow tiobe',
   '33': 'claude-prompts owasp-llm effective-agents',
   '65': 'stackoverflow pro-git metr-2025',

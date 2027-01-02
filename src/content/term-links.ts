@@ -84,6 +84,8 @@ export const NOT_TERMS: { nl: string[]; en: string[] } = {
  * lessen is het een gewone klep. Voor één woordgroep is NOT_TERMS hierboven genoeg.
  */
 const KLEP = { en: ['transistor'] };
+/* Een register is hier een index, koppelen is geen draaikracht en lenen (borrow) geen aftreksom. */
+const DATABASE = { nl: ['register', 'koppel'], en: ['borrow', 'string', 'koppel'] };
 export const NIET_IN_LES: Record<string, { nl?: string[]; en?: string[] }> = {
   'app-een-computer-in-de-machine': { nl: ['pijplijn'], en: ['transistor', 'pijplijn'] },
   'app-kracht-uit-lucht-en-olie': KLEP,
@@ -99,6 +101,11 @@ export const NIET_IN_LES: Record<string, { nl?: string[]; en?: string[] }> = {
   'app-een-echo': KLEP,
   'app-de-robotarm': { nl: ['encoder'], en: ['encoder'] },
   'app-veilig-stoppen': { nl: ['trainen'], en: ['trainen'] },
+  'data-hoe-een-database-zoekt': { nl: ['register'], en: ['register'] },
+  'maak-een-tabel-die-klopt': DATABASE,
+  'maak-vragen-stellen-met-sql': DATABASE,
+  'maak-tabellen-koppelen': DATABASE,
+  'maak-gegevens-die-blijven': DATABASE,
 };
 /** Welke begrippen in deze les niet meedoen. */
 export const nietInLes = (slug: string, lang: 'nl' | 'en'): string[] => NIET_IN_LES[slug]?.[lang] ?? [];
@@ -228,6 +235,8 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  sqlnull: 'maak-vragen-stellen-met-sql',
+  databasejoin: 'maak-tabellen-koppelen',
   lichtscherm: 'app-veilig-stoppen',
   cobot: 'app-de-robotarm',
   hoekmeter: 'app-de-robotarm',

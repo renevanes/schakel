@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { lessonHref, readLessonAddress, stepIndex, stepKey } from '../src/lesson-links.ts';
+import { LES_MET_STAPPEN, lessonHref, readLessonAddress, stepIndex, stepKey } from '../src/lesson-links.ts';
 import { parseLessonHash } from '../src/course-route.ts';
 import { sceneExamples } from '../src/scene-examples.ts';
 import { sceneReading } from '../src/lesson-scenes.ts';
 import { nl } from '../src/content/nl.ts';
+import { PATHS, pathItems } from '../src/paths.ts';
 import type { State } from '../src/core.ts';
 
 describe('Deelbare lesadressen', () => {
@@ -23,6 +24,9 @@ describe('Deelbare lesadressen', () => {
     }
     for (const key of [undefined, 'vraag-0', 'vraag-02', 'vraag-2x', 'vraag-9999']) expect(stepIndex(key, 'vraag', 3)).toBe(-1);
     expect(readLessonAddress('#code-iets?stap=%3Cx%3E&werk=vreemd')).toEqual({ base: 'code-iets' });
+  });
+  it('opent elke les ook op een vaste stap, niet alleen op het voorblad', () => {
+    for (const p of PATHS) for (const it of pathItems(nl, p)) if (!it.lesson) expect(LES_MET_STAPPEN.test(it.href.slice(1)), it.href).toBe(true);
   });
   it('laat in het voorproefje van les 22 de echte teller per tik oplopen', () => {
     const lesson = nl.lessons.find(l => l.id === 22)!;

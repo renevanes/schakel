@@ -350,6 +350,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [["Verdeel eerst de 600 euro over alle lampjes.", "First divide the 600 euros over all the lights."], ["600 ÷ 200 is 3 euro per lampje. Wat komt daar nog bij?", "600 ÷ 200 is 3 euros per light. What is added to that?"]],
     uitwerking: ["De vaste kosten zijn 600 ÷ 200 = 3 euro per lampje. Met 4 euro aan onderdelen kost één lampje 7 euro. Maak je er maar 20, dan is het 30 + 4 = 34 euro.", "The fixed costs are 600 ÷ 200 = 3 euros per light. With 4 euros for parts one light costs 7 euros. If you only make 20, it is 30 + 4 = 34 euros."],
   },
+  'maken/database': {
+    titel: ["Te mooi om waar te zijn", "Too good to be true"],
+    vraag: ["Een winkel heeft 3 bestellingen van elk 40 euro. In de eerste zitten 2 producten, in de tweede 1 en in de derde 4. Iemand koppelt bestellingen aan producten en telt het bedrag op. Hoeveel euro komt eruit?", "A shop has 3 orders of 40 euros each. The first contains 2 products, the second 1 and the third 4. Someone joins orders to products and adds up the amount. How many euros come out?"],
+    antwoord: 280, eenheid: ["euro", "euros"],
+    hints: [["Na het koppelen staat er één rij per product.", "After joining there is one row per product."], ["Er zijn 2 + 1 + 4 = 7 rijen, en in elke rij staat 40 euro.", "There are 2 + 1 + 4 = 7 rows, and each row says 40 euros."]],
+    uitwerking: ["7 rijen keer 40 euro is 280 euro. De winkel verdiende maar 3 × 40 = 120 euro. Er komt geen foutmelding, dus alleen wie vooraf bedenkt wat één rij is, merkt het op.", "7 rows times 40 euros is 280 euros. The shop only earned 3 × 40 = 120 euros. There is no error message, so only someone who thinks beforehand about what one row is will notice."],
+  },
   'maken/binnen': {
     titel: ['Een knipperlicht uit een timer', 'A blinking light from a timer'],
     vraag: ['De klok van een bordje tikt 16 miljoen keer per seconde. Een deler laat elke 64e tik door naar de timer. Het lampje moet elke halve seconde omschakelen. Tot welk getal moet de timer tellen?', 'The clock of a board ticks 16 million times per second. A divider lets every 64th tick through to the timer. The light must switch over every half second. Up to which number must the timer count?'],
