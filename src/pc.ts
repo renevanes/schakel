@@ -21,6 +21,7 @@ import { BITS_DOEL, BITS_MAX, BITS_MIN, BITS_START, addressable, biggest, BOOT_S
 import { icon, nameLinks } from './icons.ts';
 import { kijkQuestion, questionStatus } from './question-core.ts';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot, skipAllRow } from './question-view.ts';
+import { nietInLes } from './content/term-links.ts';
 import { lang, t, w } from './i18n.ts';
 import { earn } from './rewards.ts';
 import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind.ts';
@@ -425,7 +426,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     if (at && !store.started?.[L.slug]) { (store.started ??= {})[L.slug] = Date.now(); save(); }
     if (at && s.kind !== 'gelezen') markViewed(L.slug, s.kind === 'lees' ? stepKey('uitleg', s.n) : keyOf(s) ?? 'klaar');
     /* Elk vakwoord en elke afkorting wordt aantikbaar, met de uitleg uit de begrippenlijst. */
-    card.innerHTML = linkTerms(body(s));
+    card.innerHTML = linkTerms(body(s), nietInLes(L.slug, lang));
     if (!at) mountArtTeaser(card);
     if (item >= 0) card.querySelector('[data-lesson-item="' + key + '"]')?.classList.add('is-addressed');
     const pos = at - 1 + (L.make && at > L.cards.length + 1 ? makeUnits - 1 : s.kind === 'maak' ? Math.max(0, item) : 0);

@@ -2,6 +2,7 @@
 import { KIJK_LOAD } from '../../src/content/kijk-index.ts';
 import { collect } from '../../src/begrippen-plekken.ts';
 import { findTerms } from '../../src/begrippen-core.ts';
+import { nietInLes } from '../../src/content/term-links.ts';
 import { nl } from '../../src/content/nl.ts';
 import { en } from '../../src/content/en.ts';
 import { DEEL, KOP } from './kijk.ts';
@@ -13,8 +14,8 @@ export async function buildTerms(): Promise<Record<string, string>> {
   const out: Record<string, string[]> = {};
   for (const mod of Object.keys(KIJK_LOAD)) for (const l of await KIJK_LOAD[mod]()) {
     out[l.slug] = (['nl', 'en'] as const).flatMap((lang) => {
-      const t = collect(l, lang, { main: [], bouwer: [], maker: [] }), g = (lang === 'en' ? en : nl).glossary;
-      return (['main', 'bouwer', 'maker'] as const).map((k) => [...findTerms(t[k].join('\n'), g, lang)].sort().join(' '));
+      const t = collect(l, lang, { main: [], bouwer: [], maker: [] }), g = (lang === 'en' ? en : nl).glossary, niet = nietInLes(l.slug, lang);
+      return (['main', 'bouwer', 'maker'] as const).map((k) => [...findTerms(t[k].join('\n'), g, lang)].filter((id) => !niet.includes(id)).sort().join(' '));
     });
   }
   const delen: string[][] = [[]];

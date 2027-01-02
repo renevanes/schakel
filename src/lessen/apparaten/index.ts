@@ -14,8 +14,9 @@ import { LESSEN as TREIN } from './trein/index.ts';
 import { LESSEN as PRINTEN } from './printen/index.ts';
 import { LESSEN as KRACHT } from './kracht/index.ts';
 import { LESSEN as LICHT } from './licht/index.ts';
+import { LESSEN as FABRIEK } from './fabriek/index.ts';
 import { LESSEN as SIGNALEN } from './signalen/index.ts';
 import type { Les } from '../les.ts';
 
-export { GELUID, GELUID_ALS_GETALLEN, RADIO, BEELD, TELEVISIE, IN_HUIS, WAAR_BEN_JE, TELEFOON, LICHAAM, AUTO, VLIEGEN, TREIN, PRINTEN, KRACHT, LICHT, SIGNALEN };
-export const APP_LESSEN: Les[] = [...GELUID, ...GELUID_ALS_GETALLEN, ...RADIO, ...BEELD, ...TELEVISIE, ...IN_HUIS, ...WAAR_BEN_JE, ...TELEFOON, ...LICHAAM, ...AUTO, ...VLIEGEN, ...TREIN, ...PRINTEN, ...KRACHT, ...LICHT, ...SIGNALEN];
+export { GELUID, GELUID_ALS_GETALLEN, RADIO, BEELD, TELEVISIE, IN_HUIS, WAAR_BEN_JE, TELEFOON, LICHAAM, AUTO, VLIEGEN, TREIN, PRINTEN, KRACHT, LICHT, FABRIEK, SIGNALEN };
+export const APP_LESSEN: Les[] = [...GELUID, ...GELUID_ALS_GETALLEN, ...RADIO, ...BEELD, ...TELEVISIE, ...IN_HUIS, ...WAAR_BEN_JE, ...TELEFOON, ...LICHAAM, ...AUTO, ...VLIEGEN, ...TREIN, ...PRINTEN, ...KRACHT, ...LICHT, ...FABRIEK, ...SIGNALEN];

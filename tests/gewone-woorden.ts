@@ -447,6 +447,8 @@ export const GEWOON: string[] = [
   'aangehaalde', 'acted', 'alarminstallatie', 'backgammon', 'beaten', 'beledigende', 'beoordeelden', 'beroepsspelers', 'bestuurde', 'blended', 'bronwoord', 'broos', 'computertaal', 'connectionism', 'connectionisme', 'creativiteit', 'creativity', 'decomposition', 'deftig', 'disputed', 'dominee', 'emulated', 'fries', 'frisian', 'hondenras', 'hoofden', 'hoopten', 'insulting', 'kennisknelpunt', 'kings', 'kleuter', 'leersignaal', 'linguist', 'machtswetten', 'mengde', 'medeschrijver', 'meubel', 'microwereld', 'microworld', 'middenscore', 'naïef', 'neocognitron', 'nokken', 'objection', 'onderzoeksgroepen', 'ontleding', 'opgeleverd', 'oprichten', 'oversees', 'overtook', 'overziet', 'posh', 'quizvraag', 'reasoned', 'reassembly', 'redeneerde', 'regelmaat', 'regularity', 'schaakstellingen', 'sloeg', 'struck', 'taalkundige', 'tekenwijze', 'toddler', 'toponderzoek', 'verrasten', 'voorloper', 'vraagtekens', 'waarschuwden', 'werkstation', 'wisselde', 'woorddrietallen',
   /* Maandronde januari 2027. */
   'algemeens', 'asielhonden', 'doorging', 'gewrichten', 'grepen', 'instemmen', 'instemmende', 'maandbedrag', 'oefentijd', 'omsloeg', 'omzeild', 'preprint', 'slaagde', 'streept', 'stroomtarief', 'supervisory', 'tijdfouten', 'treacherous', 'verraderlijk', 'voorpublicatie', 'vroegst', 'weglaatproef', 'wegpraten',
+  /* Hoe een fabriek werkt (2 jan 2027). */
+  'bedieningspaneel', 'compressible', 'cyclustijd', 'eindstanden', 'handel', 'herhaalnauwkeurigheid', 'inspector', 'integratietijd', 'lockout-tagout', 'mengkraan', 'motorregelaar', 'nap', 'onderdruk', 'pasteuriseren', 'pasteurising', 'pendant', 'programmeerfout', 'repeatability', 'risicobeoordeling', 'samendrukbaar', 'scancyclus', 'schroefspindel', 'singulariteit', 'singularity', 'slingertijd', 'smoorventiel', 'spindle', 'stopcategorie', 'storingsmelding', 'teach', 'transistoruitgang', 'tweekanalig', 'veiligheidsuitgang', 'verbreekcontact', 'verhitten', 'wegkomen', 'wegrijden', 'zesassige', 'zuigleiding',
 ];
 
 /**
@@ -669,4 +671,6 @@ export const NAMEN: string[] = [
   'ALPAC', 'Activity', 'Bahdanau', 'CASP', 'CUDA', 'Calculus', 'Cho', 'DEC', 'Doolittle', 'ELIZA', 'ELIZA’s', 'Eliza', 'Hopfield', 'Hopfieldnet', 'Hubel', 'Ideas', 'Immanent', 'Lady', 'LeCun', 'LeCun’s', 'Lisp', 'Lisp-machines', 'Logical', 'Markov', 'Markovmodel', 'McCarthy', 'McCarthy’s', 'Nervous', 'Reason', 'Roger', 'SHRDLU', 'Schank', 'Sejnowski', 'Simons', 'Stockfish', 'Terrence', 'Wiesel', 'WordNet', 'XCON',
   /* Maandronde januari 2027. */
   'McCabe', 'Terneuzen', 'ZeroDivisionError',
+  /* Hoe een fabriek werkt (2 jan 2027). */
+  'Dick', 'Morley', 'Nichols', 'Tu', 'Ziegler',
 ];
