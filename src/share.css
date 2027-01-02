@@ -12,7 +12,7 @@
 .g-table th, .g-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
 .g-table tbody th { text-align: left; font-weight: 700; }
 .g-done { color: var(--ok); font-weight: 700; }
-.g-built { color: var(--hl); font-weight: 700; }
+.g-built { color: var(--hl-ink); font-weight: 700; }
 .g-none { color: var(--muted); }
 .g-table .btn { min-height: 36px; padding: 4px 8px; }
 .g-route th:first-child { text-align: left; }

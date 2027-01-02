@@ -161,7 +161,7 @@ export const TOOLS_PROEVEN: Record<string, Spel> = {
       [['Over vijf jaar schrijft niemand nog zelf code.', 'In five years nobody will write code themselves any more.'], 1],
       [['In een onderzoek uit 2025 waren ervaren programmeurs met AI 19 procent langer bezig.', 'In a study from 2025 experienced programmers took 19 per cent longer with AI.'], 0],
       [['De beschrijving wordt belangrijker dan de code.', 'The description becomes more important than the code.'], 1],
-      [['Begin 2026 lukte een klus van ongeveer twaalf uur in de helft van de pogingen.', 'Early in 2026 a job of about twelve hours succeeded in half of the attempts.'], 0],
+      [['Eind 2026 lukte een klus van ongeveer veertig uur in de helft van de pogingen.', 'At the end of 2026 a job of about forty hours succeeded in half of the attempts.'], 0],
       [['Iedere vereniging maakt straks haar eigen app.', 'Soon every club will make its own app.'], 1],
       [['Agents worden goedkoper en maken bijna geen fouten meer.', 'Agents get cheaper and hardly make mistakes any more.'], 1],
     ],

@@ -44,7 +44,7 @@ final class Updater {
     /** Publieke helft van de sleutel waarmee updates worden ondertekend (ECDSA P-256). */
     private static final String UPDATE_KEY = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEkOm7gXJoMFtL7lTLsxzJF8ovb2+f7YkM0Q1DfkTp/O3F/aTLDy3Qaix6hFqG86aJK2aU/xsKAkQGe9j1b0fwNQ==";
     private static final String HOST = "raw.githubusercontent.com";
-    private static final int MAX_JSON = 64 * 1024, MAX_WEB = 30 * 1024 * 1024, MAX_APK = 60 * 1024 * 1024, MAX_FILES = 400;
+    private static final int MAX_JSON = 64 * 1024, MAX_WEB = 30 * 1024 * 1024, MAX_APK = 60 * 1024 * 1024, MAX_FILES = 10000;
     static final String ACTION_INSTALL_STATUS = "nl.esape.schakel.INSTALL_STATUS";
 
     interface Listener {

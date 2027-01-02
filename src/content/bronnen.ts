@@ -252,7 +252,7 @@ export const LES_BRONNEN: Record<string, string[]> = lijst({
   'data-tekens-en-emojis': 'unicode',
   'prog-versies-bewaren': 'pro-git',
   'prog-taal-de-bekende-talen': 'tiobe stackoverflow',
-  'prog-tool-waar-het-heen-gaat': 'metr-lang',
+  'prog-tool-waar-het-heen-gaat': 'metr-lang metr-2026',
   'prog-tool-het-vak-verandert': 'metr-2025',
   /* Hoe AI werkt */
   'ai-een-beslisboom': 'decision-forests',

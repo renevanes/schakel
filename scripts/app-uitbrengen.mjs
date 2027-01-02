@@ -43,15 +43,22 @@ const B = 'build/app-uit';
 rmSync(B, { recursive: true, force: true });
 mkdirSync(B, { recursive: true });
 
+/* De app weigert een update met te veel bestanden of die te groot is. Beter hier stoppen dan een update uitbrengen die geen telefoon aanneemt. */
+const updater = readFileSync('android/java/nl/esape/schakel/Updater.java', 'utf8');
+const maxFiles = Number(/MAX_FILES = (\d+)/.exec(updater)[1]), maxWeb = Number(/MAX_WEB = (\d+) \* 1024 \* 1024/.exec(updater)[1]) * 1024 * 1024;
+const aantal = walk('dist').length;
+if (aantal > maxFiles) throw new Error(`De site heeft ${aantal} bestanden en de app neemt er hooguit ${maxFiles} aan (MAX_FILES in Updater.java)`);
+
 /* De site als zip, ondertekend met de updatesleutel. De app controleert de handtekening voordat hij iets gebruikt. */
 const zip = join(B, 'web.zip');
 run('zip', ['-q', '-r', '-X', join(process.cwd(), zip), '.'], { cwd: 'dist' });
+if (statSync(zip).size > maxWeb) throw new Error(`web.zip is ${statSync(zip).size} bytes en de app neemt er hooguit ${maxWeb} aan (MAX_WEB in Updater.java)`);
 run('openssl', ['dgst', '-sha256', '-sign', join(KEYS, 'update-ec.pem'), '-out', join(B, 'web.sig'), zip]);
 const pub = execFileSync('openssl', ['ec', '-in', join(KEYS, 'update-ec.pem'), '-pubout'], { stdio: ['ignore', 'pipe', 'ignore'] });
 writeFileSync(join(B, 'update-ec.pub'), pub);
 run('openssl', ['dgst', '-sha256', '-verify', join(B, 'update-ec.pub'), '-signature', join(B, 'web.sig'), zip]);
 /* De sleutel in de app moet bij deze sleutel horen, anders weigert elke app de update. */
-const inApp = /UPDATE_KEY = "([^"]+)"/.exec(readFileSync('android/java/nl/esape/schakel/Updater.java', 'utf8'))[1];
+const inApp = /UPDATE_KEY = "([^"]+)"/.exec(updater)[1];
 const der = execFileSync('openssl', ['ec', '-in', join(KEYS, 'update-ec.pem'), '-pubout', '-outform', 'DER'], { stdio: ['ignore', 'pipe', 'ignore'] }).toString('base64');
 if (der !== inApp) {
   if (!proef) throw new Error('De updatesleutel in Updater.java hoort niet bij keys/update-ec.pem');
