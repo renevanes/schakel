@@ -124,7 +124,7 @@ export function lesPlek(c: Content, slug: string, waarde?: string, fallback = '#
   const eindKnop = via ? VIA_KNOP[via.soort]() : t('Naar het hoofdstuk');
   let eindNoot = '';
   if (!volgende) eindNoot = via?.soort === 'vraag' ? t('Dit was de laatste les bij deze vraag.') : via?.soort === 'route' ? t('Dit was de laatste les van deze route.') : via?.soort === 'organisatie' ? t('Dit was de laatste les van ') + via.titel + '.' :
-    via ? t('Ga terug naar je les: ') + via.titel + '.' : thuis?.extra ? t('Dit was de laatste les van dit hoofdstuk.') : t('Dit was de laatste les van dit pad.');
+    via ? t('Ga terug naar je les: ') + via.titel + '.' : thuis?.extra && thuis.n ? t('Dit was de laatste les van dit hoofdstuk.') : t('Dit was de laatste les van dit pad.');
   else if (!via && thuis && fromPath && thuisVan(c, fromPath.slug)?.href !== thuis.href) eindNoot = t('Dit was de laatste les van ') + thuis.hoofdstuk + '.';
   return { thuis, via, sluit, volgende, eindKnop, eindNoot };
 }
@@ -137,7 +137,7 @@ const lesNr = (n: number, van: number): string => t('les ') + n + t(' van ') + v
 export function kruimelpad(th: Thuis | undefined, nummer = true): string {
   if (!th) return '';
   return '<nav class="kruimelpad" aria-label="' + t('Waar deze les staat') + '"><a href="' + th.padHref + '">' + th.pad.title + '</a><span class="kruimel-sep" aria-hidden="true">›</span>' +
-    '<a href="' + th.href + '">' + th.hoofdstuk + '</a>' + (nummer ? '<span class="kruimel-n">' + lesNr(th.n, th.van) + '</span>' : '') + '</nav>';
+    '<a href="' + th.href + '">' + th.hoofdstuk + '</a>' + (nummer ? '<span class="kruimel-n">' + (th.n ? lesNr(th.n, th.van) : t('extra bouwles')) + '</span>' : '') + '</nav>';
 }
 
 /**

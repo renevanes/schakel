@@ -35,7 +35,7 @@ export default bouwles({
     names: ['and', 'or', 'chip'],
     deeper: [
       { level: 1, h: 'De waarheidstabel', p: 'Geen of één ingang aan: nee. Twee of drie ingangen aan: ja. Van de acht standen zeggen er vier ja.' },
-      { level: 2, h: 'Waarom zo veel poortjes?', p: 'Een echt neuron rekent met getallen: ingang keer gewicht, opgeteld. Met poortjes kan dat alleen als je alle gevallen uitschrijft: A en B, of B en C, of A en C. Voor drie ingangen gaat dat nog, voor een miljoen niet. Daarom rekent een AI met optellers, net als jouw rekenblok.' },
+      { level: 2, h: 'Waarom zo veel poortjes?', p: 'Een echt neuron rekent met getallen: ingang keer gewicht, opgeteld. Met poortjes kan dat alleen als je alle gevallen uitschrijft: A en B, of B en C, of A en C. Voor drie ingangen gaat dat nog, voor een miljoen niet. Daarom rekent een AI met optellers: schakelingen die getallen bij elkaar tellen.' },
       { level: 2, h: 'Waar kom je dit tegen?', p: 'Een meerderheidspoort zit in vliegtuigen en ruimtevaart: drie computers rekenen hetzelfde, en het antwoord dat er twee geven wint. Zo maakt één kapotte computer geen fout.' },
     ],
     challenge: 'Maak een neuron dat alleen ja zegt als alle drie aan staan. Welke draadjes heb je dan nog nodig?',
@@ -97,7 +97,7 @@ export default bouwles({
     ],
     deeper: [
       ['The truth table', 'No input or one input on: no. Two or three inputs on: yes. Of the eight combinations, four say yes.'],
-      ['Why so many gatekeepers?', 'A real neuron calculates with numbers: input times weight, added up. With gatekeepers you can only do that by writing out every case: A and B, or B and C, or A and C. For three inputs that works, for a million it does not. That is why an AI calculates with adders, just like your calculating block.'],
+      ['Why so many gatekeepers?', 'A real neuron calculates with numbers: input times weight, added up. With gatekeepers you can only do that by writing out every case: A and B, or B and C, or A and C. For three inputs that works, for a million it does not. That is why an AI calculates with adders: circuits that add numbers together.'],
       ['Where do you come across this?', 'A majority gate sits in aircraft and spacecraft: three computers calculate the same thing, and the answer two of them give wins. That way one broken computer does not cause a mistake.'],
     ],
   },

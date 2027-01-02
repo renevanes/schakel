@@ -17,7 +17,7 @@ import { veegRichting, zoekInLessen } from './plattegrond-core.ts';
 import './plattegrond.css';
 import { esc } from './html.ts';
 
-export interface PlatLes { slug: string; title: string; goal: string; href: string; nr: number; /** Een functie: de tekeningen komen later binnen. */ plaatje: () => string; /** Het pad waar de les thuishoort, alleen bij een route. */ uit?: string }
+export interface PlatLes { slug: string; title: string; goal: string; href: string; /** Het nummer, of 0 bij een extra bouwles. */ nr: number; /** Een functie: de tekeningen komen later binnen. */ plaatje: () => string; /** Het pad waar de les thuishoort, alleen bij een route. */ uit?: string }
 export interface PlatHoofdstuk {
   id: string; href: string; title: string;
   /** Hoofdstuk 2 van 16, of Verdieping. */
@@ -72,7 +72,7 @@ function openBlik(lessen: PlatLes[], begin: number, kleur: string): void {
   const teken = (): void => {
     const l = lessen[i], m = info(l.slug), knop = (stap: number, naam: string, ico: string, uit: boolean): string => '<button type="button" class="pg-rond" data-blik="' + stap + '" aria-label="' + naam + '"' + (uit ? ' disabled' : '') + '>' + icon(ico) + '</button>';
     const punten = klaarPoints(l.slug);
-    d.innerHTML = '<div class="blik-kop"><p>' + [t('Les ') + l.nr, duur(m), m ? SOORT[m.soort]() : ''].filter(Boolean).join(' · ') + '</p><button type="button" class="pg-rond" data-blik-dicht aria-label="' + t('Sluiten') + '">' + icon('x') + '</button></div>' +
+    d.innerHTML = '<div class="blik-kop"><p>' + [l.nr ? t('Les ') + l.nr : t('Extra bouwles'), duur(m), m ? SOORT[m.soort]() : ''].filter(Boolean).join(' · ') + '</p><button type="button" class="pg-rond" data-blik-dicht aria-label="' + t('Sluiten') + '">' + icon('x') + '</button></div>' +
       '<div class="blik-in"><span class="bk-art">' + l.plaatje() + '</span><h2 id="blik-h" tabindex="-1">' + l.title + '</h2>' + statusChip(l.slug) + '<p>' + l.goal + '</p>' +
       (punten.length ? '<h3>' + t('Dit leer je') + '</h3><ul>' + punten.map((p) => '<li>' + p + '</li>').join('') + '</ul>' : '') + (l.uit ? '<p class="blik-uit">' + t('uit ') + l.uit + '</p>' : '') + '</div>' +
       '<div class="blik-voet">' + knop(-1, t('Vorige'), 'back', i === 0) + '<a class="btn primary" href="' + l.href + '">' + icon('play') + t('Open de les') + '</a>' + knop(1, t('Volgende'), 'next', i === lessen.length - 1) + '</div>';
@@ -103,8 +103,8 @@ function openBlik(lessen: PlatLes[], begin: number, kleur: string): void {
 
 /* ---------- Tegels ---------- */
 const lesTegel = (l: PlatLes, kleur: string, sub?: string): string => beeldKaart({
-  href: l.href, kleur, klaar: isKlaar(l), titel: l.title, sub: sub ?? duur(info(l.slug)), onder: statusChip(l.slug),
-  plaatje: '<span class="pg-nr" data-les="' + l.slug + '">' + (isKlaar(l) ? icon('check') : l.nr) + '</span>' + l.plaatje(),
+  href: l.href, kleur, klaar: isKlaar(l), titel: l.title, sub: sub ?? (l.nr ? '' : t('Extra') + ' · ') + duur(info(l.slug)), onder: statusChip(l.slug),
+  plaatje: '<span class="pg-nr" data-les="' + l.slug + '">' + (isKlaar(l) ? icon('check') : l.nr || icon('wrench')) + '</span>' + l.plaatje(),
 });
 /** Een tik op een lestegel opent het kijkje; met Ctrl of de middelste knop opent de les zelf, zoals elke link. */
 function kijkBijTik(host: HTMLElement, lessen: PlatLes[], kleur: string): void {
@@ -160,9 +160,9 @@ export function vulPlattegrond(host: HTMLElement, p: Plattegrond, zoekNaam: stri
   const tekenKaart = (): void => {
     const lijst = p.hoofdstukken.filter((h) => h.groep === groep), anders = groepen.filter((g) => g !== groep);
     kaart.innerHTML = '<h2 class="pg-groep' + (groep === groepen[0] ? ' is-eerste' : '') + '">' + groep + '</h2>' + '<ol class="beeld-kaarten pg-tegels">' + lijst.map((h) => {
-      const n = h.lessen.filter(isKlaar).length, af = n > 0 && n === h.lessen.length;
+      const telt = h.lessen.filter((l) => l.nr), n = telt.filter(isKlaar).length, af = n > 0 && n === telt.length;
       return '<li><a class="beeld-kaart pad-' + p.kleur + (h.nu ? ' is-nu' : '') + (af ? ' done' : '') + '" href="' + h.href + '" data-hoofdstuk="' + h.id + '"><span class="bk-art"><span class="pg-nr">' + (af ? icon('check') : h.punt) + '</span>' + h.plaatje() +
-        (n ? '<i class="pg-voortgang" aria-hidden="true"><i style="width:' + Math.round(n / h.lessen.length * 100) + '%"></i></i>' : '') + '</span><span class="bk-t"><b>' + h.title + '</b></span></a></li>';
+        (n ? '<i class="pg-voortgang" aria-hidden="true"><i style="width:' + Math.round(n / telt.length * 100) + '%"></i></i>' : '') + '</span><span class="bk-t"><b>' + h.title + '</b></span></a></li>';
     }).join('') + anders.map((g) => { const n = p.hoofdstukken.filter((h) => h.groep === g).length; return '<li><button type="button" class="pg-ander" data-groep="' + esc(g) + '"><b>' + g + '</b><small>' + n + (n === 1 ? t(' hoofdstuk') : t(' hoofdstukken')) + '</small></button></li>'; }).join('') + '</ol>';
     merk();
   };

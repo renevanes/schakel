@@ -5,4 +5,4 @@ import { LESSEN as LANGERMEE } from './langer-mee/index.ts';
 import { LESSEN as STORINGEN } from './storingen/index.ts';
 import type { Les } from '../les.ts';
 
-export const PCB_LESSEN: Les[] = [...INELKAAR, ...KIEZEN, ...LANGERMEE, ...STORINGEN];
+export const PCB_LESSEN: Les[] = [...KIEZEN, ...INELKAAR, ...LANGERMEE, ...STORINGEN];
