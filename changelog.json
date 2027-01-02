@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.163",
+    "date": "2027-01-02",
+    "changes": [
+      "In Pc samenstellen kies je nu eerst je onderdelen en ga je daarna bouwen.",
+      "De les Alles in de kast legt op elk niveau uit hoe je de videokaart plaatst en het scherm aansluit.",
+      "Bouwlessen op het prikbord in Hoe AI werkt, Netwerk en internet en Hoe apparaten werken zijn een extra: ze tellen niet mee voor Kern en wijzen eerst naar Je spullen en Het prikbord."
+    ]
+  },
+  {
     "version": "1.162",
     "date": "2027-01-02",
     "changes": [
