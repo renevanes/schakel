@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { nl } from '../src/content/nl.ts';
-import { PATHS, isExtra, lessonStatus, nextInPath, pathItems, pathProgress } from '../src/paths.ts';
+import { PATHS, isExtra, isExtraBouw, lessonStatus, nextInPath, pathItems, pathProgress } from '../src/paths.ts';
 
 /*
  * Vragen overslaan en meteen door naar de volgende les (Rene, 14 dec 2026).
@@ -52,5 +52,21 @@ describe('volgende les', () => {
     expect(review).toContain("word('Sla alle vragen over', 'Skip all questions')");
     expect(review).toContain("skipAllButton(at > 0 || queue.length < qs.length, 'data-q-review-stop')");
     expect(readFileSync('src/practice.ts', 'utf8')).toContain('data-skip-one');
+  });
+});
+
+describe('extra bouwlessen (keuze Rene, 2 jan 2027)', () => {
+  const extra = PATHS.flatMap((p) => pathItems(nl, p).filter((x) => isExtraBouw(p, x)).map((item) => ({ p, item })));
+  it('telt een bouwles op het prikbord alleen in Computer bouwen mee voor Kern', () => {
+    expect(extra.map((x) => x.item.slug).sort()).toEqual(['de-toonzoemer', 'het-berichtje-over-de-draad', 'het-neuron', 'het-neuron-met-stroomremmen']);
+    for (const { p, item } of extra) expect(isExtra(p, item), item.slug).toBe(true);
+  });
+  it('gaat na een extra bouwles verder met de gewone les erna', () => {
+    for (const { p, item } of extra) {
+      const items = pathItems(nl, p), next = nextInPath(nl, item.slug)!;
+      expect(next, item.slug).toBeDefined();
+      expect(isExtra(p, next), item.slug).toBe(false);
+      expect(nextInPath(nl, items[items.indexOf(items.find((x) => x.slug === item.slug)!) - 1].slug)?.slug, item.slug).toBe(next.slug);
+    }
   });
 });

@@ -347,7 +347,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   /* Meer bouwlessen samen in één kaart, met alleen hun namen: één ding per scherm. */
   const bouwCard = () => [...new Set(bouw.map((b) => b.head))].map((head) => {
     const own = bouw.filter((b) => b.head === head);
-    return '<div class="card stack pc-built"><b>' + icon('wrench') + head + '</b>' + (own.length === 1 ? '<p>' + own[0].goal + '</p>' : '') + nameLinks(own.map((b) => ({ href: b.href, title: b.title }))) + '</div>';
+    return '<div class="card stack pc-built"><b>' + icon('wrench') + head + '</b>' + (own.length === 1 ? '<p>' + own[0].goal + '</p>' : '') + (head === t('Bouw het echt op je prikbord') ? '<p class="note">' + t('Dit is een extra. Je kunt ook gewoon verder met de volgende les.') + '</p>' : '') + nameLinks(own.map((b) => ({ href: b.href, title: b.title }))) + '</div>';
   }).join('');
   const related = () => nameLinks(set.related?.(L) ?? []);
   const builtCard = () => built && L.built ? '<div class="card stack pc-built">' + '<b>' + icon('wrench') + t('Dit bouwde je al') + '</b><p>' + w(L.built.what) + '</p><a href="#les-' + built.id + '">' + built.title + '</a></div>' : '';

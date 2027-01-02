@@ -377,6 +377,12 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   const sam = samStairAction(card, render, key => setState({ ...st, [key]: !st[key] }));
   const nav = (primary: string, back = true) => '<div class="row">' + (back && ph > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '') + '<button class="btn primary" type="button" data-go="1">' + primary + '</button></div>';
 
+  /* Een extra bouwles in een ander pad: eerst kennismaken met de spullen en het prikbord (keuze Rene, 2 jan 2027). */
+  const eerstPrikbord = (): string => {
+    const eerst = ['je-spullen', 'het-prikbord'].map((slug) => C.lessons.find((l) => l.slug === slug)!);
+    return '<div class="prior"><b>' + icon('wrench') + t('Een extra bouwles') + '</b><p class="note">' + (eerst.every((l) => store.done[l.slug]) ? t('Je kent het prikbord al, dus je kunt meteen beginnen.') : t('Nog nooit iets op een prikbord gebouwd? Doe dan eerst deze twee korte lessen uit Computer bouwen.')) + ' ' + t('Deze les telt niet mee voor Kern.') + '</p>' +
+      (eerst.every((l) => store.done[l.slug]) ? '' : nameLinks(eerst.map((l) => ({ href: '#les-' + l.id, title: l.title })))) + '</div>';
+  };
   function body(phase: Phase, out: Leds): string {
     switch (phase) {
       case 'doel': {
@@ -391,7 +397,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           plek: plekKop(plek), pills: (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
           technical: level === 'ontdekker' ? '' : '<p class="tech-name">' + L.tech + '</p>',
           media: hero,
-          options: (computer ? '' : metaBadges(L, true)) + newChipNote(L) + routeTermsNote(L.slug) + alsoInNote(L.slug) + priorKnowledge(L) + buildChoice(L) +
+          options: (computer ? '' : metaBadges(L, true) + eerstPrikbord()) + newChipNote(L) + routeTermsNote(L.slug) + alsoInNote(L.slug) + priorKnowledge(L) + buildChoice(L) +
             (tour ? '<p class="cover-all-parts">' + icon('cart') + '<span>' + t('Heb je al ervaring en wil je alles in één keer zien of bestellen?') + ' <a href="#spullen-' + path.key + '">' + t('Alle spullen voor dit pad') + '</a></span></p>' : '') +
             (L.parts.length && built && !tour ? '<details class="cover-parts cover-fold"><summary>' + icon('parts') + '<span><b>' + t('Dit heb je nodig') + '</b><small>' + partsLine(L) + '</small></span></summary>' + benchList(L, true) + '<button class="link" type="button" data-order>' + icon('cart') + t('Zet op mijn bestellijst') + '</button></details>' : ''),
           pace: theoryItems.length && !canResume ? paceChoice(pace(), built && !tour ? t('Meteen bouwen') : t('Meteen proberen')) : '',

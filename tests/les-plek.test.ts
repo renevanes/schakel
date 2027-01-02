@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { nl } from '../src/content/nl.ts';
 import { UITSTAPJES } from '../src/content/uitstapjes.ts';
 import { START_QUESTIONS } from '../src/content/startvragen.ts';
-import { PATHS, homeOf, pathItems, pathTabs } from '../src/paths.ts';
+import { PATHS, homeOf, pathItems, pathTabs, isExtraBouw } from '../src/paths.ts';
 import { t } from '../src/i18n.ts';
 import { VIA_KNOP, herkomstVoor, lesPlek, metVia, onthoudHerkomst, plekKop, slugVanAdres, thuisVan, uitstapWaarde, viaVan } from '../src/les-plek.ts';
 import { LEER_ROUTES } from '../src/content/leerroutes.ts';
@@ -22,8 +22,11 @@ describe('de plek van een les', () => {
       expect(th, item.slug).toBeDefined();
       const tab = pathTabs(nl, p).find((x) => '#pad-' + p.key + '/' + x.id === th!.href);
       expect(tab, item.slug + ' ' + th!.href).toBeDefined();
-      expect(tab!.list[th!.n - 1].slug, item.slug).toBe(item.slug);
-      expect([th!.pad.key, th!.van, th!.hoofdstuk], item.slug).toEqual([p.key, tab!.list.length, tab!.title]);
+      /* Een extra bouwles heeft nummer 0 en telt niet mee in Les x van y. */
+      const telt = tab!.list.filter((x) => !isExtraBouw(p, x));
+      if (isExtraBouw(p, item)) expect(th!.n, item.slug).toBe(0);
+      else expect(telt[th!.n - 1].slug, item.slug).toBe(item.slug);
+      expect([th!.pad.key, th!.van, th!.hoofdstuk], item.slug).toEqual([p.key, telt.length, tab!.title]);
     }
   });
 

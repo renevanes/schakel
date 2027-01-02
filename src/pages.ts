@@ -39,7 +39,7 @@ import { questionArt, signalLamp } from './start-art.ts';
 import { questionByKey, questionSeries, seriesProgress } from './question-series.ts';
 import { LEVELS, levelOf } from './levels.ts';
 import { lookedOpen } from './lesson-progress.ts';
-import { OUDE_HOOFDSTUKKEN, OUDE_PADEN, PATHS, type PathDef, isExtra, sectionKey, aboutHours, itemMinutes, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths.ts';
+import { OUDE_HOOFDSTUKKEN, OUDE_PADEN, PATHS, type PathDef, isExtra, isExtraBouw, sectionKey, aboutHours, itemMinutes, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths.ts';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion.ts';
 import { accountsOn } from './schakel-account.ts';
 import { reactionsTile } from './reacties.ts';
@@ -245,7 +245,7 @@ export function renderLearned(key: string): void {
   const p = pathOf(key);
   if (!p || !pathItems(C, p).length) { location.replace('#leren'); return; }
   try { localStorage.removeItem(scopedKey('schakel.diplomanaam')); } catch { /* niets bewaard */ }
-  const pr = pathProgress(C, store, p), items = pathItems(C, p);
+  const pr = pathProgress(C, store, p), items = pathItems(C, p).filter((x) => !isExtraBouw(p, x));
   const chapters = [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()].map((ch) => {
     const mine = items.filter((i) => i.chapter.key === ch.key);
     return { ch, total: mine.length, done: mine.filter((i) => store.done[i.slug]).length };
@@ -321,7 +321,7 @@ export function renderPath(arg: string, selected?: number): void {
   const items = pathItems(C, p), next = pr.next ?? items[0];
   /* Het nummer van een les: Les x van y in de hoofdroute, of binnen zijn extra route. Hetzelfde als op het voorblad (lessonNumber). */
   const mainItems = items.filter((x) => !isExtra(p, x));
-  const numOf = (slug: string): number => { const it = items.find((x) => x.slug === slug); if (!it) return 0; const list = isExtra(p, it) ? items.filter((x) => sectionKey(x) === sectionKey(it)) : mainItems; return list.indexOf(it) + 1; };
+  const numOf = (slug: string): number => { const it = items.find((x) => x.slug === slug); if (!it || isExtraBouw(p, it)) return 0; const list = isExtra(p, it) ? items.filter((x) => sectionKey(x) === sectionKey(it)) : mainItems; return list.indexOf(it) + 1; };
   const g = PAD_PROGRAMMA[p.key], wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
   /* De hoofdstukken: Kern, Verdieping en Oefenen. Een hoofdstuk met delen (zoals Hoe AI werkt) wordt een hoofdstuk per deel. */
   const tabs: PathTab[] = [...pathTabs(C, p)];
@@ -419,7 +419,7 @@ export function renderPathInfo(key: string, tab: 'leer' | 'spullen'): void {
       step(2, t('Dan op je scherm'), t('Je bouwt het stap voor stap in Schakel. Dat is gratis, en Schakel kijkt na of het klopt.')) +
       step(3, t('Daarna echt, als je wilt'), t('Met echte onderdelen op je eigen tafel. Na elk hoofdstuk werkt er iets.')) + '</ol></section>' +
       '<div class="stack"><div class="info-facts">' + fact(t('Voorkennis'), g ? wd(g.voorkennis) : p.needs) + fact(t('Tijd'), aboutHours(hours)) +
-      fact(t('Lessen'), items.length + (chapters > 1 ? t(', in ') + chapters + t(' hoofdstukken') : '')) + fact(t('Spullen'), spend ? t('ongeveer ') + euro(Math.round(spend)) : t('Niets nodig')) + '</div>' +
+      fact(t('Lessen'), items.length + (chapters > 1 ? t(', in ') + chapters + t(' hoofdstukken') : '')) + fact(t('Spullen'), spend && !p.parts && p.key !== 'computer' ? t('Alleen voor de extra bouwlessen') : spend ? t('ongeveer ') + euro(Math.round(spend)) : t('Niets nodig')) + '</div>' +
       (spend || p.parts ? '<a class="btn" href="#spullen-' + p.key + '">' + btnIcon('cart') + t('Alle spullen') + '</a>' : '') +
       (verder.length ? '<h2 class="info-h">' + t('Daarna verder') + '</h2><p class="programme-next">' + verder.map((x) => '<a class="pill pad-' + x.key + '" href="#pad-' + x.key + '">' + x.title + '</a>').join(' ') + '</p>' : '') + '</div></div></section>';
     return;
@@ -441,7 +441,7 @@ export function renderPathInfo(key: string, tab: 'leer' | 'spullen'): void {
   const together = '<div class="kit-groups" data-view="samen">' + merged.map((m) => '<section class="card stack kit-box"><h2>' + groupName[m.group] + '</h2><ul class="kit-items">' + m.items.map(line).join('') + '</ul></section>').join('') + '</div>';
   const chapterBox = (k: (typeof all)[number]) => '<section class="card stack kit-box"><div class="kit-head"><h2>' + k.title + '</h2><span class="price">' + euro(k.cost) + '</span></div><ul class="kit-items">' + k.items.map(line).join('') + '</ul></section>';
   const perChapter = '<div class="kit-groups" data-view="hoofdstuk" hidden>' + mainKits.map(chapterBox).join('') + '</div>';
-  view.innerHTML = head(t('Alle spullen'), '') + '<div class="kit-layout"><div class="kit-side stack"><div class="card stack kit-sum"><p class="kit-total"><span>' + t('Kern, alles samen') + '</span><b>' + euro(sum(mainKits)) + '</b></p>' +
+  view.innerHTML = head(t('Alle spullen'), '') + '<div class="kit-layout"><div class="kit-side stack"><div class="card stack kit-sum"><p class="kit-total"><span>' + (p.key === 'computer' ? t('Kern, alles samen') : t('Extra bouwlessen, alles samen')) + '</span><b>' + euro(sum(mainKits)) + '</b></p>' +
     '<p class="note">' + kinds + t(' soorten onderdelen') + ' · ' + t('zonder verzendkosten') + (open ? ' · ' + t('sommige prijzen staan bij de winkel') : '') + ' · ' + t('alles kan ook gratis op je scherm') + '</p>' +
     '<button type="button" class="btn primary" data-kit-order>' + btnIcon('cart') + t('Alles op mijn lijst') + '</button><a class="btn" href="#bestellen">' + btnIcon('next') + t('Naar Bestellen') + '</a></div>' +
     '<div class="seg" role="group" aria-label="' + t('Weergave') + '"><button type="button" data-kit-view="samen" aria-pressed="true">' + t('Alles samen') + '</button><button type="button" data-kit-view="hoofdstuk" aria-pressed="false">' + t('Per hoofdstuk') + '</button></div>' +

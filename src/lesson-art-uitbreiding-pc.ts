@@ -37,6 +37,8 @@ export const UITBREIDING_PC: Record<string, Art[]> = {
       box(40, 14, 160, 96, 'paper', 4) + arrow(10, 62, 46, 62, 'sig') + arrow(194, 40, 232, 40, 'sig hot') + arrow(140, 18, 140, 4, 'sig hot')],
     [['Kabels achter de plaat, alleen naar voren waar nodig.', 'Cables behind the plate, forward only where needed.'],
       box(30, 14, 180, 92, 'part', 4) + [40, 70].map((y) => dot(200, y, 'chip', 5)).join('') + line('M200 40C230 40 230 70 200 70', 'sig') + box(60, 30, 100, 60, 'paper', 3)],
+    [['De schermkabel gaat in de videokaart, niet in het moederbord.', 'The screen cable goes into the graphics card, not the motherboard.'],
+      box(8, 10, 120, 100, 'part', 4) + box(18, 20, 12, 28, 'chip', 2) + tx(36, 38, L('moederbord', 'motherboard'), 'tiny') + box(18, 66, 100, 26, 'part', 3) + box(10, 72, 12, 14, 'hot', 2) + tx(70, 83, L('videokaart', 'graphics card'), 'mid tiny') + box(164, 20, 66, 46, 'part', 4) + tx(197, 47, L('scherm', 'screen'), 'mid tiny') + line('M197 66V80', 'w') + line('M10 79H4V116H150V44H164', 'sig')],
   ],
   'pcb-de-eerste-keer-aan': [
     [['Eén lange en twee korte: een code.', 'One long and two short: a code.'],

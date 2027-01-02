@@ -9,10 +9,10 @@ import { naarKijkles } from '../lessen/les.ts';
 
 export const PCB_CHAPTER_ID = 11;
 export const PCB_CHAPTER = { key: String(PCB_CHAPTER_ID), title: ['Pc samenstellen', 'Building a PC'] as Words, sub: ['Zelf een echte pc in elkaar zetten, stap voor stap', 'Put a real PC together yourself, step by step'] as Words, icon: 'tools' };
-/** Delen, elk met één mijlpaal (blauwdruk, 14 dec 2026): in elkaar zetten, aanzetten en installeren, en langer mee. */
+/** Delen, elk met één mijlpaal (blauwdruk, 14 dec 2026): eerst kiezen (keuze Rene, 2 jan 2027), dan in elkaar zetten, aanzetten en installeren, en langer mee. */
 export const PCB_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
-  { title: ['In elkaar zetten en aanzetten', 'Putting it together and switching on'], sub: ['Veilig werken, processor, geheugen, SSD, alles in de kast, de eerste keer aan en het besturingssysteem erop', 'Working safely, processor, memory, SSD, everything into the case, the first start and installing the operating system'], first: 'pcb-veilig-beginnen', nr: 1 },
   { title: ['Kiezen en vergelijken', 'Choosing and comparing'], sub: ['Wat je ermee doet, processors vergelijken, geheugen en opslag uitrekenen, de voeding en een lijst met specificaties lezen', 'What you do with it, comparing processors, working out memory and storage, the power supply and reading a specification list'], first: 'pcb-waarvoor-gebruik-je-hem', nr: 4 },
+  { title: ['In elkaar zetten en aanzetten', 'Putting it together and switching on'], sub: ['Veilig werken, processor, geheugen, SSD, alles in de kast, de eerste keer aan en het besturingssysteem erop', 'Working safely, processor, memory, SSD, everything into the case, the first start and installing the operating system'], first: 'pcb-veilig-beginnen', nr: 1 },
   { title: ['Langer mee', 'Lasting longer'], sub: ['Sneller maken, schoonmaken, een nieuwe accu en wat er daarna met een apparaat gebeurt', 'Making it faster, cleaning, a new battery and what happens to a device after that'], first: 'pcb-een-oude-laptop-sneller', nr: 3 },
   { title: ['Instellen en storingen zoeken', 'Setting up and troubleshooting'], sub: ['Het BIOS instellen, stuurprogramma’s, een pc die niet start, vastlopers en een trage, warme of luide pc', 'Setting up the BIOS, device drivers, a PC that will not start, freezes and a slow, hot or loud PC'], first: 'pcb-het-bios-instellen', nr: 5 },
 ];

@@ -28,7 +28,7 @@ import { buildThumb, codeThumb, kijkThumb } from './item-art.ts';
 import { LEVELS, levelIcon } from './levels.ts';
 import { $, C, icon as pathIcon, linkTerms, view } from './shared.ts';
 import { les } from './les-laden.ts';
-import { activeRouteSlugs, homeOf, kijkLesson } from './paths.ts';
+import { activeRouteSlugs, homeOf, kijkLesson, pathOfLesson } from './paths.ts';
 import { esc } from './html.ts';
 
 const modules = () => les().theory.theoryParts().flatMap((p) => p.modules);
@@ -306,7 +306,7 @@ export function priorKnowledge(L: Lesson): string {
     .sort((a, b) => Number(L.names.includes(b.term)) - Number(L.names.includes(a.term))).slice(0, 4);
   if (!list.length) return '';
   /* Ingeklapt tot één regel met de namen; openklappen geeft de kaartjes om aan te tikken. */
-  return '<details class="prior cover-fold"><summary>' + icon('book') + '<span><b>' + t('Dit ken je al') + '</b><small>' + list.map(({ term }) => C.glossary[term].t).join(', ') + '</small></span></summary><div class="row chips">' +
+  return '<details class="prior cover-fold"><summary>' + icon('book') + '<span><b>' + (pathOfLesson(L).key === 'computer' ? t('Dit ken je al') : t('Uit Computer bouwen')) + '</b><small>' + list.map(({ term }) => C.glossary[term].t).join(', ') + '</small></span></summary><div class="row chips">' +
     list.map(({ term, lesson }) => '<button class="pill term-chip" type="button" data-term="' + term + '">' + C.glossary[term].t + ' <small>' + (chipById(term) ? chipShort(chipById(term)!.type) + ' · ' : '') + lesson.title + '</small></button>').join('') +
     '</div></details>';
 }

@@ -356,7 +356,12 @@ export function sectionTitle(item: PathItem): string {
   if (k?.parts) { let n = 0; for (const x of k.parts) { const nr = x.nr ?? ++n; if (k.id + '-' + nr === key) return w(x.title); } }
   return item.chapter.title;
 }
-export const isExtra = (p: PathDef, item: PathItem): boolean => !!p.extra?.includes(+item.chapter.key) || !!p.extraParts?.includes(sectionKey(item));
+/**
+ * Een bouwles op het prikbord buiten Computer bouwen is een extra (keuze Rene, 2 jan 2027): hij staat na zijn kijkles, maar telt niet mee
+ * voor Kern, want in die paden leer je het prikbord en de blokjes niet kennen. Het voorblad wijst eerst naar Je spullen en Het prikbord.
+ */
+export const isExtraBouw = (p: PathDef, item: PathItem): boolean => !!item.lesson && p.key !== 'computer';
+export const isExtra = (p: PathDef, item: PathItem): boolean => isExtraBouw(p, item) || !!p.extra?.includes(+item.chapter.key) || !!p.extraParts?.includes(sectionKey(item));
 /**
  * Hoe ver je bent in een pad: klaar telt gebouwd mee. Alleen de hoofdroute telt; extra routes staan apart in extra.
  * next is de les waar je mee bezig bent, anders de eerste die je nog niet hebt bekeken. Is de hoofdroute af, dan de eerste van een extra route.
@@ -381,7 +386,7 @@ export function lessonNumber(c: Content, slug: string): { n: number; of: number;
   for (const p of PATHS) {
     const items = pathItems(c, p), item = items.find((x) => x.slug === slug);
     if (!item) continue;
-    const list = isExtra(p, item) ? items.filter((x) => sectionKey(x) === sectionKey(item)) : items.filter((x) => !isExtra(p, x));
+    const list = isExtraBouw(p, item) ? items.filter((x) => isExtraBouw(p, x)) : isExtra(p, item) ? items.filter((x) => sectionKey(x) === sectionKey(item)) : items.filter((x) => !isExtra(p, x));
     return { n: list.indexOf(item) + 1, of: list.length, path: p };
   }
   return undefined;
@@ -391,6 +396,8 @@ export function nextInPath(c: Content, slug: string): PathItem | undefined {
   for (const p of PATHS) {
     const items = pathItems(c, p), item = items.find((x) => x.slug === slug);
     if (!item) continue;
+    /* Na een extra bouwles ga je verder waar je was: de eerstvolgende les die geen extra bouwles is. */
+    if (isExtraBouw(p, item)) return items.slice(items.indexOf(item) + 1).find((x) => !isExtra(p, x));
     const list = isExtra(p, item) ? items.filter((x) => sectionKey(x) === sectionKey(item)) : items.filter((x) => !isExtra(p, x));
     return list[list.indexOf(item) + 1];
   }
@@ -420,13 +427,14 @@ export function pathTabs(c: Content, p: PathDef): PathTab[] {
   cache.set(p.key, tabs);
   return tabs;
 }
-/** Het hoofdstuk waar een les thuishoort, met zijn scherm (#pad-<pad>/<hoofdstuk>) en het nummer van de les in dat hoofdstuk. */
+/** Het hoofdstuk waar een les thuishoort, met zijn scherm (#pad-<pad>/<hoofdstuk>) en het nummer van de les in dat hoofdstuk. Een extra bouwles heeft nummer 0. */
 export function chapterOf(c: Content, slug: string): { path: PathDef; tab: PathTab; n: number; of: number; href: string } | undefined {
   const home = homeOf(c, slug);
   if (!home) return undefined;
   const tab = pathTabs(c, home.path).find((x) => x.list.some((l) => l.slug === slug));
   if (!tab) return undefined;
-  return { path: home.path, tab, n: tab.list.findIndex((l) => l.slug === slug) + 1, of: tab.list.length, href: '#pad-' + home.path.key + '/' + tab.id };
+  const telt = tab.list.filter((l) => !isExtraBouw(home.path, l));
+  return { path: home.path, tab, n: telt.findIndex((l) => l.slug === slug) + 1, of: telt.length, href: '#pad-' + home.path.key + '/' + tab.id };
 }
 
 /** Het pad waar je nu mee bezig bent: waar je het laatst een les opende, anders het eerste pad met lessen. */

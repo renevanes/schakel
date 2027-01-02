@@ -46,7 +46,7 @@ describe('Hoe AI werkt', () => {
     const items = pathItems(nl, p);
     expect(items.filter((i) => !i.lesson).map((i) => i.href)).toEqual(AI_MAIN_LESSONS.map((l) => '#' + l.slug));
     expect(pathProgress(nl, { done: {} }, p).next?.slug).toBe(AI_START);
-    expect(pathProgress(nl, { done: {} }, p).extra.total).toBe(0);
+    expect(pathProgress(nl, { done: {} }, p).extra.total, 'alleen de twee bouwlessen op het prikbord zijn een extra').toBe(items.filter((i) => i.lesson).length);
     for (const ai of AI_LESSONS.filter((l) => l.bouw && nl.lessons.some((x) => x.slug === l.bouw))) {
       const at = items.findIndex((i) => i.slug === ai.slug);
       expect(items[at + 1].slug, ai.slug).toBe(ai.bouw);

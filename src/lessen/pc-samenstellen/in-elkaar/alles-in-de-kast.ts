@@ -3,7 +3,7 @@ import { les } from '../../les.ts';
 export default les({
   slug: "pcb-alles-in-de-kast",
   titel: ["Alles in de kast", "Everything into the case"],
-  doel: ["Zet het moederbord en de voeding in de kast en sluit elke kabel op de goede plek aan.", "Put the motherboard and power supply into the case and connect each cable in the right place."],
+  doel: ["Zet het moederbord, de voeding en de videokaart in de kast, en sluit elke kabel en het scherm op de goede plek aan.", "Put the motherboard, power supply and graphics card into the case, and connect each cable and the screen in the right place."],
   leer: ["Afstandhouders eerst, dan elke stekker op zijn eigen plek.", "Standoffs first, then every plug in its own place."],
   kaarten: [
     {
@@ -28,7 +28,7 @@ export default les({
       kop: ["Een voorbeeld: de volgorde in de kast", "An example: the order in the case"],
       tekst: ["Eerst het I/O-plaatje en de afstandhouders. Dan het moederbord, met processor, koeler en geheugen er al op, en de schroefjes erin. Daarna de voeding, en dan de stekkers en de kleine draadjes. De videokaart komt als laatste, want anders zit die in de weg. Het idee erachter: begin met wat diep zit en moeilijk te bereiken is, en eindig met wat groot is en in de weg zit.", "First the I/O shield and the standoffs. Then the motherboard, with processor, cooler and memory already on it, and the screws in. After that the power supply, and then the plugs and the small wires. The graphics card goes in last, because otherwise it is in the way. The idea behind it: start with what is deep inside and hard to reach, and end with what is big and in the way."],
       bouwer: ["Leg de kabels achter het plaatje waar het moederbord op zit, door de gaten met rubbertjes. Dan blijft er ruimte voor lucht en zie je beter wat waar zit.", "Run the cables behind the plate the motherboard sits on, through the holes with rubber edges. Then there is room for air and you can see better what goes where."],
-      maker: ["Een videokaart zit in de bovenste lange sleuf, die het dichtst bij de processor ligt en zestien banen heeft. Klik hem vast met het lipje aan het eind van de sleuf en schroef hem vast aan de kast, want een zware kaart trekt anders aan de sleuf.", "A graphics card goes in the top long slot, which is closest to the processor and has sixteen lanes. Click it in with the latch at the end of the slot and screw it to the case, because otherwise a heavy card pulls on the slot."]
+      maker: ["Steek de 8-pins stekker voor de processor erin voordat je een grote koeler plaatst, of leg de kabel alvast klaar achter de plaat: de aansluiting zit in een hoek waar je later nauwelijks bij kunt. Kijk vooraf ook naar de maten van de kast. Een grote luchtkoeler is zo’n 160 millimeter hoog, een lange videokaart meer dan 300 millimeter.", "Plug in the 8-pin processor cable before you fit a big cooler, or lay it ready behind the plate: the connector sits in a corner you can hardly reach later. Also check the sizes of the case beforehand. A big air cooler is about 160 millimetres high, a long graphics card more than 300 millimetres."]
     },
     {
       kop: ["Een valkuil: de kleine draadjes", "A pitfall: the small wires"],
@@ -47,6 +47,12 @@ export default les({
       tekst: ["Achter de plaat waar het moederbord op zit, is vaak een paar centimeter ruimte. Daar kun je de meeste kabels langs leiden, en ze door gaatjes met rubber randjes naar voren halen, precies waar ze nodig zijn. Zo hangt er geen bos draden voor de ventilatoren. Het hoeft niet in één keer mooi. Maak eerst alles werkend, en werk de kabels daarna pas netjes weg.", "Behind the plate the motherboard sits on, there are often a few centimetres of space. You can route most cables there, and bring them forward through holes with rubber edges, exactly where they are needed. That way there is no tangle of wires in front of the fans. It does not have to be neat in one go. First get everything working, and only then tidy the cables."],
       bouwer: ["Bind de kabels aan de achterkant losjes samen met klittenband of bindertjes, maar niet zo strak dat je ze knikt. Een voeding met losse kabels helpt: dan steek je alleen de kabels erin die je echt gebruikt. Netjes ziet het er mooi uit, maar vooral maakt het later een onderdeel vervangen of stof weghalen veel makkelijker.", "Tie the cables together loosely at the back with hook-and-loop straps or ties, but not so tight that you kink them. A power supply with detachable cables helps: then you plug in only the cables you actually use. Tidy looks nice, but above all it makes replacing a part or removing dust much easier later."],
       maker: ["Kasten hebben een moederbordplaat (tray) met doorvoeren met rubberen grommets en bevestigingspunten voor kabelbinders. Een modulaire voeding laat ongebruikte kabels weg. Voor de luchtstroom is het effect meestal klein, enkele graden, maar de toegankelijkheid voor onderhoud neemt duidelijk toe.", "Cases have a motherboard tray with pass-throughs with rubber grommets and tie-down points for cable ties. A modular power supply leaves out unused cables. For airflow the effect is usually small, a few degrees, but accessibility for maintenance clearly improves."]
+    },
+    {
+      kop: ["De videokaart en het scherm", "The graphics card and the screen"],
+      tekst: ["Heb je een losse videokaart, dan gaat die er nu in. Haal aan de achterkant van de kast de afdekplaatjes weg, zet de kaart recht boven de bovenste lange sleuf en druk tot het klikt. Schroef hem vast aan de kast en sluit zijn stroomstekker aan. De kabel van het scherm steek je in de videokaart, niet in het moederbord. Doe je dat verkeerd, dan blijft het scherm vaak zwart. Heb je geen videokaart, dan gebruik je wel de aansluiting op het moederbord.", "If you have a separate graphics card, it goes in now. Remove the cover plates at the back of the case, hold the card straight above the top long slot and press until it clicks. Screw it to the case and connect its power plug. The screen cable goes into the graphics card, not into the motherboard. If you get that wrong, the screen often stays black. If you have no graphics card, you do use the connector on the motherboard."],
+      bouwer: ["De schroef draagt het gewicht, want een zware kaart trekt anders aan de sleuf. Wil je de kaart er later uit halen, druk dan eerst het lipje aan het eind van de sleuf in. Voor het beeld gebruik je een HDMI- of DisplayPort-kabel. Heeft je scherm allebei, dan kun je ze allebei proberen als er geen beeld komt.", "The screw carries the weight, because otherwise a heavy card pulls on the slot. If you want to take the card out later, first press the latch at the end of the slot. For the picture you use an HDMI or DisplayPort cable. If your screen has both, you can try either one if there is no picture."],
+      maker: ["De bovenste lange sleuf heeft meestal zestien banen die rechtstreeks naar de processor lopen; een lagere sleuf heeft er vaak maar vier. De sleuf levert hooguit 75 watt, de rest komt via de eigen stekkers. De aansluitingen op het moederbord werken alleen als de processor zelf beeld kan maken.", "The top long slot usually has sixteen lanes that run straight to the processor; a lower slot often has only four. The slot supplies 75 watts at most, the rest comes through the card’s own plugs. The connectors on the motherboard only work if the processor can make a picture itself."]
     }
   ],
   proef: {
@@ -88,6 +94,17 @@ export default les({
       ],
       a: 0,
       why: ["De processor krijgt zijn eigen stroom via de 8-pins stekker linksboven.", "The processor gets its own power through the 8-pin plug at the top left."]
+    },
+    {
+      q: ["Je pc heeft een losse videokaart. Waar steek je de kabel van het scherm in?", "Your PC has a separate graphics card. Where do you plug in the screen cable?"],
+      opts: [
+        ["In het moederbord, bij de USB-poorten", "Into the motherboard, by the USB ports"],
+        ["In de videokaart", "Into the graphics card"],
+        ["In de voeding, naast de stekker", "Into the power supply, next to the plug"],
+        ["Dat maakt niet uit", "It makes no difference"]
+      ],
+      a: 1,
+      why: ["De videokaart maakt het beeld, dus daar komt het ook uit. De aansluiting op het moederbord is voor een pc zonder losse videokaart.", "The graphics card makes the picture, so that is where it comes out. The connector on the motherboard is for a PC without a separate graphics card."]
     }
   ],
   kern: [
