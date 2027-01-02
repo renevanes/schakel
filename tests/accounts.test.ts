@@ -103,6 +103,21 @@ describe('accounts op de server', () => {
     expect((await call('GET', '/ik', undefined, 'x'.repeat(43))).status).toBe(401);
   });
 
+  it('logt bij een nieuw wachtwoord de andere toestellen uit, maar niet dit toestel en de kinderen', async () => {
+    const { call, stop } = setup();
+    const hier = (await call('POST', '/registreren', { naam: 'bakker', wachtwoord: 'geheim123', volwassen: true })).data.token;
+    const daar = (await call('POST', '/inloggen', { naam: 'bakker', wachtwoord: 'geheim123' })).data.token;
+    const kind = await call('POST', '/bouwers', { bijnaam: 'Sam' }, hier);
+    const samen = (await call('POST', '/kindcode', { code: kind.data.code })).data.token;
+    expect((await call('POST', '/wachtwoord', { oud: 'fout12345', nieuw: 'nieuw12345' }, hier)).status).toBe(401);
+    expect((await call('GET', '/ik', undefined, daar)).status).toBe(200);
+    expect((await call('POST', '/wachtwoord', { oud: 'geheim123', nieuw: 'nieuw12345' }, hier)).status).toBe(200);
+    expect((await call('GET', '/ik', undefined, daar)).status).toBe(401);
+    expect((await call('GET', '/ik', undefined, hier)).status).toBe(200);
+    expect((await call('GET', '/ik', undefined, samen)).status).toBe(200);
+    stop();
+    expect((await call('POST', '/wachtwoord', { oud: 'nieuw12345', nieuw: 'anders12345' }, hier)).status).toBe(429);
+  });
   it('zet met de herstelcode een nieuw wachtwoord en logt andere toestellen van de ouder uit', async () => {
     const { call } = setup();
     const reg = (await call('POST', '/registreren', { naam: 'de-vries', wachtwoord: 'geheim123', volwassen: true })).data;

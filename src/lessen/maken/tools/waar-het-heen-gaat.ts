@@ -14,9 +14,9 @@ export default les({
     },
     {
       kop: ["Steeds langere klussen", "Ever longer jobs"],
-      tekst: ["Onderzoekers van METR meten hoe lang een klus is die een AI nog aankan. Ze kijken hoeveel tijd een ervaren mens ervoor nodig heeft. In 2023 ging het om klussen van een paar minuten. Begin 2026 waren het klussen van ongeveer twaalf uur. Maar let op: dan lukt het in de helft van de gevallen, dus ook vaak niet. Reken dus nooit op één poging bij iets groots.", "Researchers at METR measure how long a job is that an AI can still handle. They look at how much time an experienced person needs for it. In 2023 it was jobs of a few minutes. At the start of 2026 it was jobs of about twelve hours. But note: it then succeeds half the time, so it often fails too. So never count on a single attempt with something big."],
+      tekst: ["Onderzoekers van METR meten hoe lang een klus is die een AI nog aankan. Ze kijken hoeveel tijd een ervaren mens ervoor nodig heeft. In 2023 ging het om klussen van een paar minuten. Eind 2026 schatten ze het op ongeveer veertig uur, een hele werkweek. Maar let op: dan lukt het in de helft van de gevallen, dus ook vaak niet. Reken dus nooit op één poging bij iets groots.", "Researchers at METR measure how long a job is that an AI can still handle. They look at how much time an experienced person needs for it. In 2023 it was jobs of a few minutes. At the end of 2026 they estimated it at about forty hours, a whole working week. But note: it then succeeds half the time, so it often fails too. So never count on a single attempt with something big."],
       bouwer: ["Deze maat heet de tijdshorizon bij 50 procent kans. Vraag je meer zekerheid, zoals 80 procent, dan is de klus die lukt een stuk korter. Voor echt werk wil je vaak nog veel meer zekerheid. Daarom blijven kleine stappen met controle verstandig.", "This measure is called the time horizon at 50 per cent probability. If you ask for more certainty, such as 80 per cent, the job that succeeds is a good deal shorter. For real work you often want much more certainty still. That is why small steps with checks remain sensible."],
-      maker: ["De onderzoekers zeggen zelf dat de meting boven ongeveer zestien uur onbetrouwbaar wordt: er zijn te weinig testklussen die zo lang zijn. Ook zijn testklussen duidelijk omschreven en automatisch na te kijken, en dat geldt voor veel echt werk niet. Trek de lijn dus niet zomaar door naar over vijf jaar.", "The researchers say themselves that the measurement becomes unreliable above about sixteen hours: there are too few test jobs that long. Test jobs are also clearly described and can be checked automatically, and that is not true of much real work. So do not simply extend the line to five years from now."]
+      maker: ["Die veertig uur is heel onzeker: volgens de onderzoekers kan het ook 13 uur zijn, of veel meer. Er zijn te weinig testklussen die zo lang zijn. Ook zijn testklussen duidelijk omschreven en automatisch na te kijken, en dat geldt voor veel echt werk niet. Trek de lijn dus niet zomaar door naar over vijf jaar.", "Those forty hours are very uncertain: according to the researchers it could also be 13 hours, or much more. There are too few test jobs that long. Test jobs are also clearly described and can be checked automatically, and that is not true of much real work. So do not simply extend the line to five years from now."]
     },
     {
       kop: ["Beschrijven wordt de bron", "The description becomes the source"],
@@ -45,10 +45,10 @@ export default les({
   },
   vragen: [
     {
-      q: ["Een AI haalt klussen van twaalf uur met 50 procent kans. Wat betekent dat voor echt werk?", "An AI manages twelve-hour jobs with 50 per cent probability. What does that mean for real work?"],
+      q: ["Een AI haalt klussen van veertig uur met 50 procent kans. Wat betekent dat voor echt werk?", "An AI manages forty-hour jobs with 50 per cent probability. What does that mean for real work?"],
       opts: [
-        ["De AI werkt twaalf uur en stopt daarna", "The AI works twelve hours and then stops"],
-        ["Elke klus onder twaalf uur gaat goed", "Every job under twelve hours goes well"],
+        ["De AI werkt veertig uur en stopt daarna", "The AI works forty hours and then stops"],
+        ["Elke klus onder veertig uur gaat goed", "Every job under forty hours goes well"],
         ["Het mislukt ook vaak, dus je controleert", "It often fails too, so you check"],
         ["Een mens is dan altijd half zo snel", "A person is then always half as fast"]
       ],

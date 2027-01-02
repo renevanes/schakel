@@ -141,7 +141,7 @@ export const PROGRAMMEREN_ART: Record<string, Art[]> = {
     [['Voorstellen op GitHub die met een agent begonnen: van 17 naar ruim 40 procent.', 'Proposals on GitHub started with an agent: from 17 to over 40 per cent.'],
       staven([[L('maart', 'March'), 28, '17%'], [L('sept', 'Sept'), 66, '40%+']], 56, 44, 84)],
     [['De klus die een AI in de helft van de pogingen haalt, groeide van minuten naar uren.', 'The job an AI manages in half of the attempts grew from minutes to hours.'],
-      klok(46, 48) + kop(46, 82, '2023') + kop(46, 98, L('4 minuten', '4 minutes')) + arrow(74, 48, 128, 48) + '<circle cx="180" cy="46" r="30" class="part"/>' + line(180, 46, 180, 24, 'w') + line(180, 46, 196, 46, 'w') + kop(180, 92, '2026') + kop(180, 108, L('ongeveer 12 uur', 'about 12 hours'))],
+      klok(46, 48) + kop(46, 82, '2023') + kop(46, 98, L('4 minuten', '4 minutes')) + arrow(74, 48, 128, 48) + '<circle cx="180" cy="46" r="30" class="part"/>' + line(180, 46, 180, 24, 'w') + line(180, 46, 196, 46, 'w') + kop(180, 92, '2026') + kop(180, 108, L('ongeveer 40 uur', 'about 40 hours'))],
     [['Eerst typten mensen getallen, toen code, en nu vaak gewone taal.', 'First people typed numbers, then code, and now often plain language.'],
       label(10, 78, 64, 26, '0110 1001', 'paper') + label(88, 50, 64, 26, 'print()', 'code') + label(166, 22, 66, 26, L('maak een...', 'make a...')) + arrow(60, 74, 84, 64) + arrow(138, 46, 162, 36)],
     [['Er komen apps voor één club, en agents gebruiken zelf ook software.', 'There will be apps for one club, and agents use software themselves too.'],

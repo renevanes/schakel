@@ -5,15 +5,16 @@
  *   ANTHROPIC_API_KEY=… BEHEER_SLEUTEL=… npm start
  */
 import { createServer as http } from 'node:http';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 import { configFrom, createServer, type Db } from './server.ts';
 
 const file = new DatabaseSync(process.env.DATABASE ?? 'maatje.sqlite');
 /* Elke migratie mag vaker draaien: CREATE ... IF NOT EXISTS, en een kolom die er al is slaan we over. */
-for (const migration of ['0001_chats.sql', '0002_accounts.sql', '0003_galerij.sql', '0004_eigen_account.sql']) {
-  for (const sql of readFileSync(fileURLToPath(import.meta.resolve('../migrations/' + migration)), 'utf8').split(/;\s*\n/)) {
+const migrations = fileURLToPath(import.meta.resolve('../migrations/'));
+for (const migration of readdirSync(migrations).filter((f) => f.endsWith('.sql')).sort()) {
+  for (const sql of readFileSync(migrations + migration, 'utf8').split(/;\s*\n/)) {
     try { if (sql.replace(/--.*$/gm, '').trim()) file.exec(sql); } catch (e) { if (!/duplicate column/i.test(String(e))) throw e; }
   }
 }
@@ -23,6 +24,8 @@ const db: Db = {
   async all<T>(sql: string, params: (string | number | null)[] = []) { return file.prepare(sql).all(...(params as SQLInputValue[])) as T[]; },
 };
 
+/** Ruim genoeg voor de grootste inzending: 300.000 tekens aan lessen (lessen.ts), ook als die in JSON wat langer worden. */
+const MAX_BODY = 1_000_000;
 const server = createServer({ db, config: configFrom(process.env) });
 /** Achter een proxy (zoals nginx) staat het echte adres in X-Forwarded-For. Zet dan VERTROUW_PROXY=ja. */
 const behindProxy = process.env.VERTROUW_PROXY === 'ja';
@@ -33,7 +36,7 @@ http(async (req, res) => {
     let size = 0;
     for await (const chunk of req) {
       size += (chunk as Buffer).length;
-      if (size > 64_000) { res.writeHead(413).end(); return; }
+      if (size > MAX_BODY) { res.writeHead(413).end(); return; }
       chunks.push(chunk as Buffer);
     }
     const headers = new Headers();

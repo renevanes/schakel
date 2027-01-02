@@ -81,6 +81,9 @@ function same(a: string, b: string): boolean {
 }
 const token = (): string => b64(crypto.getRandomValues(new Uint8Array(32))).replace(/[+/=]/g, (c) => ({ '+': '-', '/': '_', '=': '' })[c]!);
 
+/** Het token waarmee dit verzoek is ingelogd. */
+const bearer = (req: Request): string => (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
+
 /* ---------- De routes onder /account/ ---------- */
 
 export interface AccountDeps {
@@ -103,7 +106,7 @@ export function createAccounts({ db, allowed, json, rounds = ROUNDS }: AccountDe
     return t;
   }
   async function session(req: Request): Promise<Session | null> {
-    const t = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
+    const t = bearer(req);
     if (!/^[A-Za-z0-9_-]{40,50}$/.test(t)) return null;
     const h = await sha(t);
     const s = await one<Session & { gezien: number }>('SELECT account, bouwer, gezien FROM sessies WHERE token = ?', [h]);
@@ -193,6 +196,8 @@ export function createAccounts({ db, allowed, json, rounds = ROUNDS }: AccountDe
     if (!acc || typeof b.oud !== 'string' || !(await checkPassword(b.oud, acc.wachtwoord))) return json({ fout: 'onjuist' }, 401);
     if (!okPassword(b.nieuw)) return json({ fout: 'wachtwoord' }, 400);
     await db.run('UPDATE accounts SET wachtwoord = ? WHERE id = ?', [await hashPassword(b.nieuw, rounds), s.account]);
+    /* Wie zijn wachtwoord wijzigt omdat iemand anders het kende, wil die ander ook uitloggen. Dit toestel en de kinderen blijven ingelogd. */
+    await db.run('DELETE FROM sessies WHERE account = ? AND bouwer IS NULL AND token <> ?', [s.account, await sha(bearer(req))]);
     return json({ ok: true }, 200);
   }
 
@@ -256,14 +261,18 @@ export function createAccounts({ db, allowed, json, rounds = ROUNDS }: AccountDe
       if (!s) return json({ fout: 'geen-toegang' }, 401);
       if (path === '/ik' && m === 'GET') return me(s);
       if (path === '/uitloggen' && m === 'POST') {
-        await db.run('DELETE FROM sessies WHERE token = ?', [await sha((req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, ''))]);
+        await db.run('DELETE FROM sessies WHERE token = ?', [await sha(bearer(req))]);
         return json({ ok: true }, 200);
       }
       const builder = path.match(/^\/bouwers\/([a-f0-9-]{36})(\/code|\/voortgang)?$/);
       if (builder?.[2] === '/voortgang' && (m === 'GET' || m === 'PUT')) return progress(req, s, builder[1]);
       /* Vanaf hier alleen de ouder of begeleider. */
       if (s.bouwer) return json({ fout: 'alleen-ouder' }, 403);
-      if (path === '/wachtwoord' && m === 'POST') return changePassword(req, s);
+      if (path === '/wachtwoord' && m === 'POST') {
+        /* Ook hier een teller: anders kan wie even bij een ingelogd toestel zit het oude wachtwoord blijven raden. */
+        if (!(await allowed('account:' + sender))) return json({ fout: 'te-snel' }, 429);
+        return changePassword(req, s);
+      }
       if (path === '/gegevens' && m === 'GET') return everything(s);
       if (path === '/' && m === 'DELETE') { await removeAccount(s); return json({ ok: true }, 200); }
       if (path === '/bouwers' && m === 'POST') {

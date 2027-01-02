@@ -343,7 +343,7 @@
 /* Bovenaan een padpagina: het plaatje van het pad naast de titel, net als op de kaart. */
 
 /* Een bouwproject als mijlpaal in de lesreeks: een opvallende rij met foto, tussen de lessen. */
-.ms-kicker { display: inline-flex; align-items: center; gap: 4px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--hl); margin: 0; }
+.ms-kicker { display: inline-flex; align-items: center; gap: 4px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--hl-ink); margin: 0; }
 .ms-kicker .ic { width: 16px; height: 16px; }
 /* Op een telefoon is het plaatje van een pad klein, zodat Ga verder en de hoofdstukken sneller in beeld zijn. */
 
